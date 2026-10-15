@@ -282,6 +282,19 @@ export function loadFileForTag(tag: TagPath) {
   }
 }
 
+export function resolvePackageImport(
+  file: CompileFile | CachedFile,
+  request: string,
+  importer = file,
+) {
+  return resolveImport(
+    getFile().markoOpts.fileSystem,
+    dirname(importer.filename),
+    request,
+    file[compile].dependencies,
+  );
+}
+
 export function loadFileForImport(
   file: CompileFile | CachedFile,
   request: string,
@@ -302,12 +315,7 @@ export function loadFileForImport(
       filename = resolve(importer.filename, "..", relativeRequest);
     } else {
       // A package's template, through the file system the compile reads.
-      filename = resolveImport(
-        getFile().markoOpts.fileSystem,
-        dirname(importer.filename),
-        relativeRequest,
-        file[compile].dependencies,
-      );
+      filename = resolvePackageImport(file, relativeRequest, importer);
       if (!filename) {
         throw new Error(
           `Cannot find module '${relativeRequest}' from '${importer.filename}'`,

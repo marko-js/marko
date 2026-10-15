@@ -514,23 +514,17 @@ const getRegisteredImports = createOutputRecord(() => {
   const file = getFile();
   const templates = new Set<t.ProgramExtra>();
   for (const child of file.ast.program.body) {
-    const local =
-      child.type === "ImportDeclaration" &&
-      child.specifiers.find(isDefaultSpecifier)?.local.name;
-    if (local && child.extra?.registeredImports?.has(local)) {
-      const extra = loadFileForImport(file, child.source.value)?.ast.program
-        .extra;
-      if (extra) templates.add(extra);
+    if (child.type !== "ImportDeclaration") continue;
+    const imports = child.extra?.registeredImports;
+    if (!imports) continue;
+    for (const { exportName, filename } of imports.values()) {
+      if (exportName === "default") {
+        templates.add(loadFileForImport(file, filename)!.ast.program.extra!);
+      }
     }
   }
   return templates;
 });
-
-function isDefaultSpecifier(
-  specifier: t.ImportDeclaration["specifiers"][number],
-) {
-  return specifier.type === "ImportDefaultSpecifier";
-}
 
 // A registered parent also renders its try bodies. Lazy children can leave
 // holes in the client's markup, so the patch still supplies those shells.

@@ -67,6 +67,12 @@ export function resolveModule(
 /** The module `request` names, resolved from `from` as Node's `require` would; a browser compile loads none. */
 export function loadModule(request: string, from: string): unknown;
 
+/** Check whether a package exposes a template to the importer without loading it. */
+export function resolvePackageImport(
+  file: t.BabelFile | TemplateFile,
+  request: string,
+  importer?: t.BabelFile | TemplateFile,
+): string | undefined;
 /** Resolve a browser import when moving it to a client entry. */
 export function resolveEntryImport(
   file: t.BabelFile | TemplateFile,

@@ -1,3 +1,5 @@
+import { dirname, join } from "path";
+
 import {
   getFile,
   getProgram,
@@ -8,6 +10,7 @@ import {
 import {
   getOutputOptions,
   getVirtualPath,
+  resolvePackageImport,
 } from "@marko/compiler/internal/translator";
 import * as t from "@marko/compiler/types";
 
@@ -163,12 +166,14 @@ export function finalizeRegistrations() {
 export function trackImport(
   importDecl: t.NodePath<t.ImportDeclaration>,
   local: string,
-  registered: RegisteredExport | undefined,
-  fnRoots?: Set<t.NodeExtra>,
+  registered: RegisteredExport | null,
 ) {
-  const binding = registered && importDecl.scope.getBinding(local);
+  if (!registered) return;
+  const binding = importDecl.scope.getBinding(local);
   if (!binding) return;
 
+  const fnRoots =
+    registered.exportName === "default" ? new Set<t.NodeExtra>() : undefined;
   const exprs = new Set<t.NodeExtra>();
   addBindingExprs(binding, exprs, new Set(), fnRoots);
   if (exprs.size) {
@@ -179,19 +184,57 @@ export function trackImport(
   }
 }
 
-/**
- * Finds the id reserved for an export, following `export ... from` hops. Each
- * template only records the exports it declares, so this resolves on demand:
- * a template in an import cycle is read while it is still analyzing, and would
- * hand out an incomplete map if the ids were pushed ahead of time.
- */
-export function resolveRegisteredExport(
+// A named import may resolve to a function or to a template. Its uses as a
+// tag and its registration must agree on the same export.
+interface ResolvedImport extends RegisteredExport {
+  /** How this template imports the default export directly, when accessible. */
+  tagImport?: string;
+}
+
+const namedImports = createAnalysisMap<
+  t.ImportSpecifier,
+  ResolvedImport | null
+>();
+
+export function resolveNamedImport(
+  specifier: t.ImportSpecifier,
+  request: string,
+  file?: TemplateFile,
+) {
+  let result = namedImports.get(specifier);
+  if (result === undefined) {
+    file ??= loadFileForImport(getFile(), request);
+    result = file
+      ? (resolveExport(file, getLiteralName(specifier.imported), request) ??
+        null)
+      : null;
+    namedImports.set(specifier, result);
+  }
+  return result;
+}
+
+// Resolve on demand: a template in an import cycle may still be analyzing.
+function resolveExport(
   file: TemplateFile,
   exportName: string,
+  request: string,
   seen = new Set<string>(),
-): RegisteredExport | undefined {
+): ResolvedImport | undefined {
   const { filename } = file;
-  const key = `${filename}\0${exportName}`;
+  if (exportName === "default") {
+    // A package may expose the barrel but keep the template private.
+    return {
+      registryId: file.metadata.marko.id,
+      exportName,
+      filename,
+      tagImport:
+        request[0] === "." ||
+        resolvePackageImport(getFile(), request) === filename
+          ? request
+          : undefined,
+    };
+  }
+  const key = filename + "\0" + exportName;
   if (seen.has(key)) return;
   seen.add(key);
 
@@ -199,39 +242,65 @@ export function resolveRegisteredExport(
     file.ast.program.extra?.[kRegisteredExports]?.get(exportName);
   if (registered) return registered;
 
-  for (const child of file.ast.program.body) {
+  function follow(
+    decl:
+      | t.ImportDeclaration
+      | t.ExportNamedDeclaration
+      | t.ExportAllDeclaration,
+    name: string,
+  ) {
+    // The re-exporting template resolves its own <tag> shorthand.
+    const source = decl.extra?.tagImport ?? decl.source!.value;
+    const child = loadFileForImport(getFile(), source, file);
+    if (!child) return;
+    let next = source;
+    if (source[0] === ".") {
+      next =
+        request[0] === "."
+          ? getVirtualPath(getFile().filename, child.filename)
+          : join(dirname(request), source).replaceAll("\\", "/");
+    }
+    return resolveExport(child, name, next, seen);
+  }
+
+  // Explicit exports shadow every star export, regardless of source order.
+  const { body } = file.ast.program;
+  for (const child of body) {
+    if (child.type !== "ExportNamedDeclaration") continue;
     if (
-      (child.type !== "ExportNamedDeclaration" &&
-        child.type !== "ExportAllDeclaration") ||
-      !child.source ||
-      (child.exportKind || "value") !== "value"
+      child.declaration &&
+      t.getOuterBindingIdentifiers(child.declaration)[exportName]
     ) {
-      continue;
+      return;
     }
-
-    const sourceFile = loadFileForImport(file, child.source.value);
-    if (!sourceFile) continue;
-
-    if (child.type === "ExportAllDeclaration") {
-      const resolved = resolveRegisteredExport(sourceFile, exportName, seen);
-      if (resolved) return resolved;
-      continue;
-    }
-
     for (const specifier of child.specifiers) {
-      if (
-        specifier.type !== "ExportSpecifier" ||
-        (specifier.exportKind || "value") !== "value" ||
-        getLiteralName(specifier.exported) !== exportName
-      ) {
-        continue;
+      if (getLiteralName(specifier.exported) !== exportName) continue;
+      if (specifier.type !== "ExportSpecifier") return;
+      const name = getLiteralName(specifier.local);
+      if (child.source) return follow(child, name);
+      // A cached template retains the AST but no Babel scope.
+      for (const decl of body) {
+        if (decl.type !== "ImportDeclaration") continue;
+        for (const imported of decl.specifiers) {
+          if (
+            imported.local.name === name &&
+            imported.type !== "ImportNamespaceSpecifier"
+          ) {
+            return follow(
+              decl,
+              imported.type === "ImportDefaultSpecifier"
+                ? "default"
+                : getLiteralName(imported.imported),
+            );
+          }
+        }
       }
-
-      const resolved = resolveRegisteredExport(
-        sourceFile,
-        specifier.local.name,
-        seen,
-      );
+      return;
+    }
+  }
+  for (const child of body) {
+    if (child.type === "ExportAllDeclaration") {
+      const resolved = follow(child, exportName);
       if (resolved) return resolved;
     }
   }

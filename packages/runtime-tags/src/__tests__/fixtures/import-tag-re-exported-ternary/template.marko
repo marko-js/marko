@@ -1,0 +1,5 @@
+import { A, B } from "./tags/barrel.marko";
+
+<let/useB=false/>
+<${useB ? B : A} x=1>Hello</>
+<button onClick() { useB = !useB }/>

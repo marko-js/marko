@@ -17,6 +17,7 @@ export {
 export { resolveEntryImport } from "./imports";
 export { loadModule, resolveModule } from "./modules";
 export { addFileDependency, getSupportingFiles } from "./taglib";
+export { resolvePackageImport } from "./tags";
 
 // Older integrations read the imports by request on the legacy result.
 export function recordAssetImport(request: string) {
