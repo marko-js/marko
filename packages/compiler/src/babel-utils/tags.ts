@@ -285,6 +285,18 @@ export function loadFileForTag(tag: TagPath) {
   }
 }
 
+// Check a package request without loading it or requiring it to be public.
+export function resolvePackageImport(
+  file: t.BabelFile | TemplateFile,
+  request: string,
+) {
+  return resolveImport(
+    getFile().markoOpts.fileSystem,
+    dirname(file.filename),
+    request,
+  );
+}
+
 export function loadFileForImport(
   file: t.BabelFile | TemplateFile,
   request: string,
@@ -296,11 +308,7 @@ export function loadFileForImport(
       filename = resolve(file.filename, "..", relativeRequest);
     } else {
       // A package's template, through the file system the compile reads.
-      filename = resolveImport(
-        getFile().markoOpts.fileSystem,
-        dirname(file.filename),
-        relativeRequest,
-      );
+      filename = resolvePackageImport(file, relativeRequest);
       if (!filename) {
         throw new Error(
           `Cannot find module '${relativeRequest}' from '${file.filename}'`,

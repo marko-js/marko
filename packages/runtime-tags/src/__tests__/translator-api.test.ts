@@ -101,6 +101,87 @@ describe("runtime-tags/translator-api", () => {
     assert.ok(!code.includes("open-tag-comment"), code);
   });
 
+  describe("re-exported tags", () => {
+    let dir: string;
+    const compileDom = (src: string) =>
+      compiler.compileSync(src, path.join(dir, "template.marko"), {
+        ...baseConfig,
+        cache: new Map(),
+        output: "dom",
+      }).code;
+
+    // Each package is linked to its realpath in a virtual store, as pnpm does.
+    before(() => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), "marko-re-export-"));
+      const addPackage = (name: string, exports?: object) => {
+        const root = path.join(dir, "node_modules/.store", name);
+        fs.mkdirSync(root, { recursive: true });
+        fs.writeFileSync(
+          path.join(root, "package.json"),
+          JSON.stringify({ name, exports }),
+        );
+        fs.writeFileSync(path.join(root, "button.marko"), "<button/>\n");
+        fs.writeFileSync(
+          path.join(root, "index.marko"),
+          `export { default as Button } from "./button.marko";\n`,
+        );
+        fs.symlinkSync(root, path.join(dir, "node_modules", name), "junction");
+      };
+      addPackage("ui");
+      addPackage("ui-index-only", {
+        "./index.marko": "./index.marko",
+      });
+      fs.writeFileSync(
+        path.join(dir, "barrel.marko"),
+        `export { default as Button } from "ui/button.marko";\n`,
+      );
+    });
+
+    after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+    for (const [kind, declaration] of [
+      [
+        "local binding",
+        'import Other from "ui/button.marko";\nexport const Local = Other;\nexport { Local as Button };',
+      ],
+      ["namespace", 'export * as Button from "ui/index.marko";'],
+      ["JavaScript export", 'export { Button } from "./other.js";'],
+    ]) {
+      it(`lets a ${kind} shadow a star export`, () => {
+        fs.writeFileSync(
+          path.join(dir, "local.marko"),
+          `${declaration}\nexport * from "./barrel.marko";\n`,
+        );
+        const code = compileDom(
+          `import { Button } from "./local.marko";\n<Button/>\n`,
+        );
+        assert.match(code, /_dynamic_tag/);
+      });
+    }
+
+    it("imports the template by the package's name", () => {
+      const code = compileDom(
+        `import { Button } from "ui/index.marko";\n<Button/>\n`,
+      );
+      assert.match(code, / from "ui\/button\.marko"/);
+    });
+
+    it("imports a template re-exported from the package by its name", () => {
+      const code = compileDom(
+        `import { Button } from "./barrel.marko";\n<Button/>\n`,
+      );
+      assert.match(code, / from "ui\/button\.marko"/);
+    });
+
+    it("stays a dynamic tag when the package does not export the template", () => {
+      const code = compileDom(
+        `import { Button } from "ui-index-only/index.marko";\n<Button/>\n`,
+      );
+      assert.match(code, /_dynamic_tag/);
+      assert.doesNotMatch(code, /button\.marko/);
+    });
+  });
+
   describe("style blocks with sourceMaps", () => {
     const styleSrc = `<style>\n  .foo { color: red }\n</style>\n<div class="foo"/>\n`;
     const compileWithSourceMaps = (sourceMaps: "both" | "inline" | true) => {

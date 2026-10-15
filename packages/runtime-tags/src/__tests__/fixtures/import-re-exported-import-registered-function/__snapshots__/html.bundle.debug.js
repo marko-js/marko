@@ -1,0 +1,39 @@
+// tags/greeting.marko
+function shout(message) {
+	return message.toUpperCase() + "!";
+}
+var greeting_default = _template("__tests__/tags/greeting.marko", (input) => {
+	const $scope0_reason = _scope_reason();
+	const $scope0_id = _scope_id();
+	_html(`<div>${_text_mark($scope0_id, "#text/0", input.message, _write_guard($scope0_reason, 0))}</div>`);
+	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/tags/greeting.marko", 0);
+});
+
+// tags/greetings.marko
+var greetings_default = _template("__tests__/tags/greetings.marko", (input) => {
+	_scope_reason();
+	const $scope0_id = _scope_id();
+	_html("<div>greetings</div>");
+});
+
+// template.marko
+_resume("__tests__/tags/greeting.marko_0/export/shout", shout);
+var template_default = _template("__tests__/template.marko", (input) => {
+	_scope_reason();
+	const $scope0_id = _scope_id();
+	let format = shout;
+	let message = "hello";
+	_html(`<button>shout</button>${_el_mark($scope0_id, "#button/0")}`);
+	_set_scope_reason(2);
+	const $childScope = _peek_scope_id();
+	greeting_default({ message });
+	_script($scope0_id, "__tests__/template.marko_0");
+	_scope($scope0_id, {
+		format,
+		message,
+		"#childScope/1": _existing_scope($childScope)
+	}, "__tests__/template.marko", 0, {
+		format: "3:6",
+		message: "4:6"
+	});
+}, 1);

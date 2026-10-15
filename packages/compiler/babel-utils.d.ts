@@ -212,6 +212,11 @@ export interface TemplateFile {
 export function loadFileForTag(
   path: t.NodePath<t.MarkoTag>,
 ): TemplateFile | undefined;
+/** Resolve a package request using the compile's file system, or return undefined. */
+export function resolvePackageImport(
+  file: t.BabelFile | TemplateFile,
+  request: string,
+): string | undefined;
 export function loadFileForImport(
   file: t.BabelFile | TemplateFile,
   template: string,

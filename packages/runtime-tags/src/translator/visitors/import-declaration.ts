@@ -16,10 +16,7 @@ import {
   getUnusedParamIdentifier,
 } from "../util/generate-uid";
 import { getMarkoOpts, getReadyId, isOutputHTML } from "../util/marko-config";
-import {
-  resolveRegisteredExport,
-  trackImport,
-} from "../util/module-registrations";
+import { resolveNamedImport, trackImport } from "../util/module-registrations";
 import {
   callRuntime,
   dynamicImport,
@@ -33,7 +30,7 @@ import {
   type LoadImportConfig,
   trackTagImport,
 } from "../util/tag-import";
-import { getLiteralName, toMemberExpression } from "../util/to-property-name";
+import { toMemberExpression } from "../util/to-property-name";
 import type { TemplateVisitor } from "../util/visitors";
 
 declare module "@marko/compiler/dist/types" {
@@ -65,7 +62,7 @@ export default {
     const { tagImport } = getImportFacts(importDecl);
     if (tagImport) {
       trackTagImport(tagImport);
-      trackRegisteredImports(importDecl);
+      trackRegisteredImports(importDecl, tagImport);
     }
 
     const loadAttrPath = getLoadAttr(importDecl);
@@ -276,42 +273,24 @@ export function applyLoadTrigger(
     : load;
 }
 
-function trackRegisteredImports(importDecl: t.NodePath<t.ImportDeclaration>) {
-  const { node } = importDecl;
-  // Type imports are already stripped: the compiler turns `stripTypes` on for
-  // every output this translator runs for.
-  const childFile = loadFileForImport(getFile(), node.source.value);
+function trackRegisteredImports(
+  importDecl: t.NodePath<t.ImportDeclaration>,
+  tagImport: string,
+) {
+  const childFile = loadFileForImport(getFile(), tagImport);
   if (!childFile) return;
 
-  for (const specifier of importDecl.get("specifiers")) {
-    let importedName = "default";
-    if (specifier.isImportSpecifier()) {
-      importedName = getLiteralName(specifier.node.imported);
-    } else if (!specifier.isImportDefaultSpecifier()) {
-      continue;
-    }
-
-    const local = specifier.node.local.name;
-    if (importedName === "default") {
-      // The server writes a template only as a binding's value, so the importing
-      // template registers it when one may.
-      trackImport(
-        importDecl,
-        local,
-        {
-          registryId: childFile.metadata.marko.id,
-          exportName: "default",
-          filename: childFile.filename,
-        },
-        new Set(),
-      );
-    } else {
-      trackImport(
-        importDecl,
-        local,
-        resolveRegisteredExport(childFile, importedName),
-      );
-    }
+  for (const specifier of importDecl.node.specifiers) {
+    if (specifier.type === "ImportNamespaceSpecifier") continue;
+    const registered =
+      specifier.type === "ImportDefaultSpecifier"
+        ? {
+            registryId: childFile.metadata.marko.id,
+            exportName: "default",
+            filename: childFile.filename,
+          }
+        : resolveNamedImport(specifier, tagImport, childFile);
+    trackImport(importDecl, specifier.local.name, registered);
   }
 }
 

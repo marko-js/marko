@@ -57,6 +57,7 @@ export {
   loadFileForImport,
   loadFileForTag,
   registerMacro,
+  resolvePackageImport,
   resolveTagImport,
 } from "./tags";
 export { normalizeTemplateString } from "./template-string";

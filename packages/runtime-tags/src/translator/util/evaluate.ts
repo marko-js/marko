@@ -1,6 +1,7 @@
 import type { types as t } from "@marko/compiler";
 
 import { isCoreTagName } from "./is-core-tag";
+import { resolveNamedImport } from "./module-registrations";
 import { concat, type Opt, reduce, some } from "./optional";
 import { isReferenceHoisted } from "./references";
 import { getImportFacts } from "./tag-import";
@@ -488,13 +489,21 @@ function getIdentifierKind(
 
   switch (binding.kind as typeof binding.kind | "local") {
     case "module": {
-      // Only a template's default export is the template.
-      if (binding.path.isImportDefaultSpecifier()) {
-        const importDecl = binding.path
-          .parentPath as t.NodePath<t.ImportDeclaration>;
-        if (MARKO_FILE_REG.test(importDecl.node.source.value)) {
-          templates = getImportFacts(importDecl);
+      const specifier = binding.path.node;
+      const importDecl = binding.path
+        .parentPath as t.NodePath<t.ImportDeclaration>;
+      if (MARKO_FILE_REG.test(importDecl.node.source.value)) {
+        const facts = getImportFacts(importDecl);
+        if (specifier.type === "ImportDefaultSpecifier") {
+          templates = facts;
           return KIND_TEMPLATE;
+        }
+        if (specifier.type === "ImportSpecifier") {
+          const resolved = resolveNamedImport(specifier, facts.tagImport!);
+          if (resolved?.tagImport) {
+            templates = resolved;
+            return KIND_TEMPLATE;
+          }
         }
       }
       break;
