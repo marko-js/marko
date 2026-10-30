@@ -7,6 +7,13 @@ site: packages/compiler/src/babel-utils/tags.ts › resolveMarkoFile
 
 # Record a load through another template as the current compile's read
 
-`loadFileForImport(file, request)` keeps what it loads in `file`'s loaded templates and lists it in `file.metadata.marko.analyzedTags`, whichever template `file` is. When a compile loads through a template already analyzed (`resolveRegisteredExport` in `packages/runtime-tags/src/translator/util/module-registrations.ts` follows a re-export chain through each child it reaches), the load lands on that cached child: its `analyzedTags`, the templates its analysis loaded (which a page entry walks), and the files `hasStaleDependency` checks for it then depend on which templates were compiled first. The read belongs to the compile doing it (`getFile()`), which goes stale for it directly rather than through the child.
+`loadFileForImport(file, request)` records a dependency on the template that supplies the resolution context. When the translator follows a re-export through a cached template, it mutates that template's `analyzedTags` and the files its page entry and cache validation walk. The result depends on compile order. Resolve relative to each re-exporting file, but record the read on the template being compiled (`getFile()`).
 
-Check: in a project where `template.marko` imports `{ shout }` from `tags/greetings.marko`, which holds only `export { shout } from "./greeting.marko"`, compile `tags/greetings.marko` (html) alone and its `meta.analyzedTags` is unset; compile `template.marko` first with the same cache and it lists `tags/greeting.marko`.
+Check by compiling these files with `compileFileSync`, `output: "html"` and a shared `cache: new Map()`.
+
+- `template.marko` imports `{ shout }` from `"./barrel.marko"` and uses `<let/format=shout/>`.
+- `barrel.marko` contains `export * from "./more.marko";`.
+- `more.marko` contains `export { shout } from "./greeting.marko";`.
+- `greeting.marko` declares `export function shout() { return "hey"; }`.
+
+Compile `barrel.marko` and `more.marko` alone and both have an unset `meta.analyzedTags`. Start with a fresh cache and compile `template.marko` first. Its list contains only `barrel.marko`. Compiling the two intermediate files now reports `more.marko` and `greeting.marko`, respectively.
