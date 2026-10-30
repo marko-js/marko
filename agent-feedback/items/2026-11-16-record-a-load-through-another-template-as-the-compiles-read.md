@@ -2,11 +2,11 @@
 type: bug
 impact: low
 effort: med
-site: packages/compiler/src/babel-utils/tags.ts › resolveMarkoFile
+site: packages/compiler/src/babel-utils/tags.ts › loadFileForImport
 ---
 
-# Record a load through another template as the current compile's read
+# Keep imports resolved through a cached template on the current compile
 
-`loadFileForImport(file, request)` keeps what it loads in `file`'s loaded templates and lists it in `file.metadata.marko.analyzedTags`, whichever template `file` is. When a compile loads through a template already analyzed (`resolveRegisteredExport` in `packages/runtime-tags/src/translator/util/module-registrations.ts` follows a re-export chain through each child it reaches), the load lands on that cached child: its `analyzedTags`, the templates its analysis loaded (which a page entry walks), and the files `hasStaleDependency` checks for it then depend on which templates were compiled first. The read belongs to the compile doing it (`getFile()`), which goes stale for it directly rather than through the child.
+`loadFileForImport` accepts a cached `TemplateFile` as the owner of a read. A translator following a re-export with `loadFileForImport(barrel, source)` mutates the cached barrel's dependencies and leaves the file it read out of the current template's analysis. This makes the dependencies reported to a bundler depend on compile order. Reserve the first argument for the active file and use the third argument for the template that resolves the request.
 
-Check: in a project where `template.marko` imports `{ shout }` from `tags/greetings.marko`, which holds only `export { shout } from "./greeting.marko"`, compile `tags/greetings.marko` (html) alone and its `meta.analyzedTags` is unset; compile `template.marko` first with the same cache and it lists `tags/greeting.marko`.
+Check with the translator in `packages/compiler/test/core.test.js` that checks each template's lookup. Add an empty `inner/tag.marko` and call `loadFileForImport(child, "./tag.marko")` while analyzing the page, after loading `inner/child.marko`. Inspect `getAnalyzedFiles` for both files. Only the child lists `inner/tag.marko`, even though its own analysis loaded nothing.
