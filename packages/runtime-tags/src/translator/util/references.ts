@@ -54,7 +54,8 @@ export interface Read {
   extra: ReadExtra;
   inOwnBody: boolean;
   getter: Getter | undefined;
-  comparedTo: t.Node | undefined;
+  /** The other side's extra, when an `===` or `!==` compares it with another value. */
+  comparedTo: t.NodeExtra | undefined;
   deferred: boolean;
   /** The outermost function holding it; none when that escapes into a call. */
   fnRoot: ReferencedFunctionExtra | undefined;
@@ -1206,7 +1207,10 @@ function addReadToExpression(
     parent.type === "BinaryExpression" &&
     (parent.operator === "===" || parent.operator === "!==")
   ) {
-    read.comparedTo = parent.left === node ? parent.right : parent.left;
+    read.comparedTo = (parent.left === node
+      ? parent.right
+      : parent.left
+    ).extra ??= {};
   }
 
   if (!getter && binding.type === BindingType.derived) {
