@@ -21,7 +21,7 @@ import runtimeInfo from "../util/runtime-info";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import { scopeIdentifier } from "../util/scope-read";
 import {
-  getBranchRendererArgs,
+  branchRendererArgs,
   ensureSection,
   ensureBodySection,
   getScopeIdIdentifier,
@@ -141,7 +141,7 @@ export default {
         const valueExpr = node.attributes[0].value;
 
         signal.build = () => {
-          const branchRenderArgs = getBranchRendererArgs(bodySection);
+          const branchRenderArgs = branchRendererArgs.get(bodySection);
           const branchParams = branchRenderArgs.pop();
           (signal.prependStatements ||= []).push(
             t.variableDeclaration("const", [

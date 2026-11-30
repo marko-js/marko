@@ -24,7 +24,6 @@ import {
   KIND_STRING,
   KIND_TEMPLATE,
 } from "./evaluate";
-import { isAnalyzing } from "./get-compile-stage";
 import { getTagName, getTagNameHint } from "./get-tag-name";
 import { isCoreTag } from "./is-core-tag";
 import { first, forEach } from "./optional";
@@ -126,7 +125,7 @@ export default function analyzeTagNameType(tag: t.NodePath<t.MarkoTag>) {
         // translate the scope its hint reads is already rewritten, and the
         // error escapes analyze batching.
         extra.tagNameUnresolved = !getTagNameBinding(tag);
-      } else if (childFile !== getFile() && isAnalyzing(childFile)) {
+      } else if (childFile.ast !== getFile().ast && childFile.analyzing) {
         // Closing a cross-file cycle: the child's analysis is incomplete, so
         // the runtime path renders it rather than composing its template.
         extra.tagNameType = TagNameType.DynamicTag;
@@ -186,7 +185,7 @@ function analyzeExpressionTagName(
         const childExtra = childFile?.ast.program.extra;
         // A template still analyzing (this one, or a cycle) has no
         // reasons to consult yet, so the name resolves to nothing known.
-        if (!childExtra || isAnalyzing(childFile!)) {
+        if (!childExtra || childFile!.analyzing) {
           tagNameTemplates = undefined;
         } else if (!tagNameTemplates.includes(childExtra)) {
           tagNameTemplates.push(childExtra);

@@ -1,11 +1,12 @@
 import path from "path";
 
 import { types as t, type MarkoMeta } from "@marko/compiler";
-import type { TagDefinition } from "@marko/compiler/babel-utils";
+import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
 import { cwd } from "@marko/compiler/modules";
 import { relativeImportPath } from "relative-import-path";
 
 import type { CompileFile } from "../util/compile-file";
+import { getFile } from "./get-file";
 
 const IMPORTS_KEY = Symbol();
 const FS_START = path.sep === "/" ? path.sep : /^(.*?:)/.exec(cwd)![1];
@@ -21,17 +22,17 @@ type ImportsMeta = MarkoMeta & {
 };
 
 export function resolveRelativePath(
-  file: t.BabelFile,
+  file: t.BabelFile | TemplateFile,
   request: string,
   tagDef?: TagDefinition,
 ) {
   if (request.startsWith(FS_START)) {
     request =
-      packageImportPath(file.opts.filename, tagDef, request) ||
-      relativeImportPath(file.opts.filename, request);
+      packageImportPath(file.filename, tagDef, request) ||
+      relativeImportPath(file.filename, request);
   }
 
-  if (file.markoOpts.optimize) {
+  if (getFile().markoOpts.optimize) {
     request = request.replace(
       /(^|\/node-modules\/)marko\/src\//,
       "$1marko/dist/",

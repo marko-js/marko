@@ -22,6 +22,7 @@ import {
 import buildStringExpression from "../../util/build-string-expression";
 import { generateUid, generateUidIdentifier } from "../../util/generate-uid";
 import { getMarkoRoot, isMarkoRoot } from "../../util/get-root";
+import { createAnalysisMap } from "../../util/state";
 import {
   getTagNameBinding,
   isUnresolvedKnownWrongTag,
@@ -38,7 +39,7 @@ declare module "@marko/compiler/dist/types" {
 
 // Keyed per refining modifier (`value:parseInt:=x` vs `value:=x`), since the
 // modifier is baked into the built handler.
-const BINDING_CHANGE_HANDLER = new WeakMap<
+const BINDING_CHANGE_HANDLER = createAnalysisMap<
   t.Identifier,
   Map<string, t.MarkoAttribute | t.Identifier>
 >();
@@ -295,13 +296,10 @@ function buildChangeHandlerAttr(
       );
 
     const refiningFnKey = refiningFn?.name ?? "";
-    let handlerByRefiningFn = BINDING_CHANGE_HANDLER.get(binding.identifier);
-    if (!handlerByRefiningFn) {
-      BINDING_CHANGE_HANDLER.set(
-        binding.identifier,
-        (handlerByRefiningFn = new Map()),
-      );
-    }
+    const handlerByRefiningFn = BINDING_CHANGE_HANDLER.ensure(
+      binding.identifier,
+      () => new Map(),
+    );
     const existingChangedAttr = handlerByRefiningFn.get(refiningFnKey);
     if (!existingChangedAttr) {
       const bindingIdentifierPath =

@@ -24,9 +24,9 @@ export default (entryFile, isHydrate) => {
     return;
   }
 
-  const visitedFiles = new Set([entryFile.opts.filename]);
+  const visitedFiles = new Set([entryFile.filename]);
   entryBuilder.visit(entryFile, entryFile, function visitChild(file) {
-    const { filename } = file.opts;
+    const { filename } = file;
     if (!visitedFiles.has(filename)) {
       visitedFiles.add(filename);
       entryBuilder.visit(file, entryFile, visitChild);
@@ -94,9 +94,9 @@ export const entryBuilder = {
   },
   visit(file, entryFile, visitChild) {
     const fileMeta = file.metadata.marko;
-    const fileName = file.opts.filename;
+    const fileName = file.filename;
     const state = (entryFile[kEntryState] ||= {
-      shouldIncludeImport: toTestFn(file.markoOpts.hydrateIncludeImports),
+      shouldIncludeImport: toTestFn(entryFile.markoOpts.hydrateIncludeImports),
       watchFiles: new Set(),
       imports: new Set(),
       lassoDeps: new Set(),
@@ -129,7 +129,7 @@ export const entryBuilder = {
 
     addBrowserImports(imports, lassoDeps, body, file, entryFile);
 
-    for (const child of file.path.node.body) {
+    for (const child of file.ast.program.body) {
       if (t.isImportDeclaration(child)) {
         const { value } = child.source;
         if (state.shouldIncludeImport(value)) {
@@ -160,7 +160,7 @@ export const entryBuilder = {
     }
 
     if (fileMeta.classHydration) {
-      const loadImports = file.path.node.extra?.loadImports;
+      const loadImports = file.ast.program.extra?.loadImports;
       for (const tag of fileMeta.tags) {
         if (loadImports?.has(tag)) continue;
         if (tag.endsWith(".marko")) {
@@ -168,7 +168,7 @@ export const entryBuilder = {
         } else if (/^@lasso\/marko-taglib\//.test(tag)) {
           state.hasComponents = true;
         } else {
-          const importedTemplates = tryGetTemplateImports(file, tag);
+          const importedTemplates = tryGetTemplateImports(entryFile, file, tag);
           if (importedTemplates) {
             for (const templateFile of importedTemplates) {
               visitTemplate(entryFile, file, templateFile, visitChild);
@@ -212,7 +212,8 @@ function visitTemplate(entryFile, file, request, visitChild) {
 }
 
 function addBrowserImports(seenImports, lassoDeps, body, file, entryFile) {
-  const { filename, sourceMaps } = file.opts;
+  const { filename } = file;
+  const { sourceMaps } = entryFile.opts;
   let s;
 
   for (let dep of file.metadata.marko.deps) {
@@ -239,7 +240,7 @@ function addBrowserImports(seenImports, lassoDeps, body, file, entryFile) {
         }
       }
 
-      dep = file.markoOpts.resolveVirtualDependency(filename, {
+      dep = entryFile.markoOpts.resolveVirtualDependency(filename, {
         map,
         code,
         virtualPath,
@@ -268,22 +269,22 @@ function addImport(seenImports, body, resolved) {
 }
 
 function resolveRelativeToEntry(entryFile, file, req) {
-  return file === entryFile
-    ? resolveRelativePath(file, req)
-    : resolveRelativePath(
-        entryFile,
-        req[0] === "." ? path.join(file.opts.filename, "..", req) : req,
-      );
+  return resolveRelativePath(
+    entryFile,
+    file === entryFile || req[0] !== "."
+      ? req
+      : path.join(file.filename, "..", req),
+  );
 }
 
 function importPath(path) {
   return t.importDeclaration([], t.stringLiteral(path));
 }
 
-function tryGetTemplateImports(file, rendererRelativePath) {
+function tryGetTemplateImports(entryFile, file, rendererRelativePath) {
   const resolvedRendererPath = tryResolveFrom(
     rendererRelativePath,
-    file.opts.filename,
+    file.filename,
   );
   let templateImports;
 
@@ -293,8 +294,11 @@ function tryGetTemplateImports(file, rendererRelativePath) {
     } else if (resolvedRendererPath.endsWith(".js")) {
       try {
         for (const statement of parseStatements(
-          file,
-          file.markoOpts.fileSystem.readFileSync(resolvedRendererPath, "utf-8"),
+          entryFile,
+          entryFile.markoOpts.fileSystem.readFileSync(
+            resolvedRendererPath,
+            "utf-8",
+          ),
         )) {
           if (statement.type === "ImportDeclaration") {
             addTemplateImport(statement.source.value);
@@ -368,8 +372,8 @@ function isLassoDep(dep) {
  * This resolution returns a direct posix relative path.
  */
 function resolveLassoManifestDepRelativeToEntry(entryFile, targetFile, dep) {
-  const entryFileName = entryFile.opts.filename;
-  const targetFileName = targetFile.opts.filename;
+  const entryFileName = entryFile.filename;
+  const targetFileName = targetFile.filename;
   if (entryFileName === targetFileName) return dep;
 
   const resolved = toPosix(

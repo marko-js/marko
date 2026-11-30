@@ -4,6 +4,7 @@ import { types as t } from "@marko/compiler";
 import {
   getTemplateId,
   resolveRelativePath,
+  type TemplateFile,
 } from "@marko/compiler/babel-utils";
 
 import { getUnusedParamIdentifier } from "./generate-uid";
@@ -49,7 +50,7 @@ export type Reach = 0 | 1 | 2;
 type EntryFile = t.BabelFile & {
   [kState]?: EntryState;
 };
-export type VisitChild = (file: t.BabelFile, reach?: Reach) => void;
+export type VisitChild = (file: TemplateFile, reach?: Reach) => void;
 const kState: unique symbol = Symbol();
 
 const builder = {
@@ -141,7 +142,7 @@ const builder = {
   // eagerly than before, since only then can it become a root or own assets.
   // The interop entry passes a `visitChild` to dispatch each file itself.
   visit(
-    file: t.BabelFile,
+    file: t.BabelFile | TemplateFile,
     entryFile: EntryFile,
     visitChild: VisitChild = (childFile, reach = 0) => {
       if (
@@ -162,7 +163,7 @@ const builder = {
       bundledAssets: new Set(),
       visited: createVisited(entryFile),
     });
-    const programExtra = file.path.node.extra;
+    const programExtra = file.ast.program.extra;
     const { assetImports } = file.metadata.marko;
     const { loadImports } = programExtra;
 
@@ -178,9 +179,7 @@ const builder = {
     state.hasClientStatement ||= hasClientStatement;
     state.lazy ||= !!loadImports;
     if (isRoot) {
-      state.roots.push(
-        resolveRelativePath(entryFile, file.opts.filename as string),
-      );
+      state.roots.push(resolveRelativePath(entryFile, file.filename));
     }
 
     // Collected during analyze (styles, css imports, etc).
@@ -194,7 +193,7 @@ const builder = {
 
     if (isRoot) state.bundledDepth++;
     // The templates its analysis loaded, which the compiler keeps on the file.
-    const analyzedFiles: ReadonlyMap<string, t.BabelFile> = (file as any)
+    const analyzedFiles: ReadonlyMap<string, TemplateFile> = (file as any)
       .___analyzedFiles;
     for (const [filename, childFile] of analyzedFiles) {
       // A lazily imported subtree is loaded by its own load entry, never here.
@@ -233,27 +232,25 @@ export function createVisited(entryFile: t.BabelFile) {
 
 function resolveRelativeToEntry(
   entryFile: t.BabelFile,
-  file: t.BabelFile,
+  file: t.BabelFile | TemplateFile,
   req: string,
 ) {
-  return file === entryFile
-    ? resolveRelativePath(file, req)
-    : resolveRelativePath(
-        entryFile,
-        req[0] === "."
-          ? path.join(file.opts.filename as string, "..", req)
-          : req,
-      );
+  return resolveRelativePath(
+    entryFile,
+    file === entryFile || req[0] !== "."
+      ? req
+      : path.join(file.filename, "..", req),
+  );
 }
 
 // Records a file reached more eagerly than before, which it then visits again.
 export function markReached(
   entryFile: t.BabelFile,
   visited: Map<string, Reach>,
-  file: t.BabelFile,
+  file: TemplateFile,
   reach: Reach,
 ) {
-  const filename = file.opts.filename as string;
+  const { filename } = file;
   const seen = visited.get(filename);
   if (seen !== undefined && seen <= reach) return false;
   visited.set(filename, reach);

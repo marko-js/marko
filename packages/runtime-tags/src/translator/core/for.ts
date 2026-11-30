@@ -35,7 +35,7 @@ import { replaceWithStatements } from "../util/replace-with-statements";
 import { callRuntime } from "../util/runtime";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import {
-  getBranchRendererArgs,
+  branchRendererArgs,
   ensureSection,
   ensureBodySection,
   getSection,
@@ -236,7 +236,7 @@ export default {
               ? forRuntimes[forType].unkeyed!
               : forRuntimes[forType].branch,
             getScopeAccessorLiteral(nodeBinding, true),
-            ...trimEmptyArgs(getBranchRendererArgs(bodySection)),
+            ...trimEmptyArgs(branchRendererArgs.get(bodySection)),
           );
         };
 

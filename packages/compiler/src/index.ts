@@ -8,6 +8,7 @@ import {
   createConfigItem,
   transformAsync,
   transformSync,
+  traverse,
   types,
 } from "@marko/compiler/internal/babel";
 import markoModules from "@marko/compiler/modules";
@@ -61,6 +62,7 @@ const hasBabel = !!(
 export async function compile(src: string, filename: string, config?: Config) {
   const markoConfig = loadDefaults(config);
   const { translator } = markoConfig;
+  compiling++;
   try {
     const babelResult = (await transformAsync(
       src,
@@ -69,12 +71,15 @@ export async function compile(src: string, filename: string, config?: Config) {
     return buildResult(src, filename, markoConfig, translator, babelResult);
   } catch (err) {
     throw appendAgentFixGuide(err, translator);
+  } finally {
+    endCompile();
   }
 }
 
 export function compileSync(src: string, filename: string, config?: Config) {
   const markoConfig = loadDefaults(config);
   const { translator } = markoConfig;
+  compiling++;
   try {
     const babelResult = transformSync(
       src,
@@ -85,6 +90,8 @@ export function compileSync(src: string, filename: string, config?: Config) {
     // Errors pass through as thrown, so nesting deep enough to overflow Babel's
     // traversal surfaces as a bare `RangeError`; such templates are pathological.
     throw appendAgentFixGuide(err, translator);
+  } finally {
+    endCompile();
   }
 }
 
@@ -284,6 +291,13 @@ function buildResult(
   }
 
   return { ast, map, code, meta };
+}
+
+// Async compiles overlap, so the last one running clears Babel's path and scope
+// caches, whose entries for a cached template's AST keep the file it was analyzed as.
+let compiling = 0;
+function endCompile() {
+  if (--compiling === 0) traverse.cache.clear();
 }
 
 export function _clearDefaults() {

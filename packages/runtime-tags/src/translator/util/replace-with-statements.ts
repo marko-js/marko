@@ -1,8 +1,10 @@
 import { types as t } from "@marko/compiler";
 
+import { createOutputMap } from "./state";
+
 // What takes a translated node's place, null when nothing does; its body writes
 // them once its own translation ends, so a body is spliced once, not per child.
-const replacements = new WeakMap<t.Node, t.Statement[] | null>();
+const replacements = createOutputMap<t.Node, t.Statement[] | null>();
 
 // Like a removed node, a replaced one is not visited further.
 export function replaceWithStatements(

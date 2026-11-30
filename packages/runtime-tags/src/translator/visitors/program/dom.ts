@@ -20,10 +20,9 @@ import {
   forEachSectionReverse,
   getDynamicTagContentClosures,
   getSectionForBody,
-  getRendererReason,
   isDynamicClosure,
   type Section,
-  setBranchRendererArgs,
+  branchRendererArgs,
 } from "../../util/sections";
 import {
   addStatement,
@@ -106,14 +105,14 @@ export default {
 
           if (!isSectionRendererElided(childSection)) {
             if (childSection.branch) {
-              setBranchRendererArgs(childSection, [
+              branchRendererArgs.set(childSection, [
                 writes,
                 walks,
                 setupIdentifier,
                 tagParamsIdentifier,
               ]);
             } else {
-              const registerReason = getRendererReason(childSection);
+              const registerReason = childSection.rendererReason;
               const registryId = getResumeRegistryId(childSection, "content");
               const objProps: t.ObjectExpression["properties"] = [];
               forEach(childSection.localClosures, (closure) => {

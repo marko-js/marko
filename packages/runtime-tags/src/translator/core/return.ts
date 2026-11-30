@@ -13,7 +13,6 @@ import {
   assertOnlyValueAttr,
   coreTagLink,
 } from "../util/assert";
-import { generateUidIdentifier } from "../util/generate-uid";
 import { getKnownAttrValues } from "../util/get-known-attr-values";
 import { getParentTag } from "../util/get-parent-tag";
 import { getTagName } from "../util/get-tag-name";
@@ -25,7 +24,7 @@ import { ensureSection, getSection } from "../util/sections";
 import { addSetupExpr } from "../util/setup-work";
 import {
   addStatement,
-  setReturnValueIdentifier,
+  getReturnValueIdentifier,
   writeSlot,
 } from "../util/signals";
 import { findSectionSlot, ensureSectionSlot, SlotKind } from "../util/slots";
@@ -100,8 +99,7 @@ export default {
           );
         }
 
-        const returnId = generateUidIdentifier("return");
-        setReturnValueIdentifier(section, returnId);
+        const returnId = getReturnValueIdentifier(section);
         replaceWithStatements(tag, [
           t.variableDeclaration("const", [
             t.variableDeclarator(returnId, attrs.value),

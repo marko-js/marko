@@ -745,7 +745,7 @@ function resolveRelativeTagEntry(file, tagDef) {
 }
 
 function getClassHydrationMode(file, visited = new Set()) {
-  const fileName = file.opts.filename;
+  const fileName = file.filename;
   const meta = file.metadata.marko;
 
   if (Object.hasOwn(meta, "classHydration")) {

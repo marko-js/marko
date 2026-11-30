@@ -37,7 +37,10 @@ import {
 import { addSetupWork } from "../util/setup-work";
 import { addStatement } from "../util/signals";
 import { ensureSlot } from "../util/slots";
-import { createAnalysisState } from "../util/state";
+import {
+  createAnalysisCounter,
+  createAnalysisKeyedCounter,
+} from "../util/state";
 import * as structure from "../util/structure";
 import {
   checkStyleInterpolations,
@@ -58,13 +61,9 @@ declare module "@marko/compiler/dist/types" {
 
 const STYLE_EXT_REG = /^style((?:\.[a-zA-Z0-9$_-]+)+)?/;
 // Same-extension <style> block count per program, so each block's virtual file path is distinct.
-const [getStyleCounts] = createAnalysisState(
-  (): Partial<Record<string, number>> => ({}),
-);
+const styleCounter = createAnalysisKeyedCounter();
 // Program-wide index of the next `<style>` custom property name.
-const [getCustomPropertyCount, setCustomPropertyCount] = createAnalysisState(
-  () => 0,
-);
+const customPropertyCounter = createAnalysisCounter();
 
 export default {
   analyze(tag) {
@@ -134,8 +133,7 @@ function createCustomPropertyNames(tag: t.NodePath<t.MarkoTag>) {
   let names: string[] | undefined;
   for (const child of tag.node.body.body) {
     if (t.isMarkoPlaceholder(child)) {
-      const index = getCustomPropertyCount();
-      setCustomPropertyCount(index + 1);
+      const index = customPropertyCounter.next();
       (names ??= []).push(customPropertyName(index));
     } else if (!t.isMarkoText(child)) {
       throw tag.hub.buildError(
@@ -343,9 +341,7 @@ function createStyleDependency(
     ext = ".module" + ext;
   }
 
-  const counts = getStyleCounts();
-  const index = counts[ext] || 0;
-  counts[ext] = index + 1;
+  const index = styleCounter.next(ext);
 
   const magicString = sourceMaps
     ? new MagicString(file.code, { filename })

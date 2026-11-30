@@ -23,7 +23,7 @@ import {
   type StructureNode,
   type StructureRef,
 } from "./sections";
-import { createOutputState, createOutputSectionState } from "./state";
+import { createOutputRecord, createOutputSectionRecord } from "./state";
 import { followsStaticText } from "./static-text";
 import { withLeadingComment } from "./with-comment";
 
@@ -334,12 +334,13 @@ function resolveRef(ref: StructureRef, part: "template" | "walks") {
 interface SectionMeta {
   walks: t.Expression | undefined;
   writes: t.Expression | undefined;
+  declared: boolean;
 }
 
-export const [getSectionMeta] = createOutputSectionState<SectionMeta>(
+export const getSectionMeta = createOutputSectionRecord<SectionMeta>(
   (section) => {
     if (!section.structure || section.dropped) {
-      return { walks: undefined, writes: undefined };
+      return { walks: undefined, writes: undefined, declared: false };
     }
     const { writes, walks, walkComment } = resolveStructure(section);
     const walkLiteral = buildStringExpression(walks, true);
@@ -349,6 +350,7 @@ export const [getSectionMeta] = createOutputSectionState<SectionMeta>(
     return {
       walks: walkLiteral,
       writes: buildStringExpression(writes, true),
+      declared: false,
     };
   },
 );
@@ -392,15 +394,14 @@ export function writeStructureExports(program: t.NodePath<t.Program>) {
 
 // Declaring a section's parts first resolves its meta, which declares the
 // sections it references, so this list is always in dependency order.
-const [getMetaDecls] = createOutputState<{
+const getMetaDecls = createOutputRecord<{
   decls: t.VariableDeclarator[];
   exportsAt?: number;
 }>(() => ({ decls: [] }));
-const declaredSectionMetas = new WeakSet<SectionMeta>();
 function declareSectionMeta(section: Section) {
   const meta = getSectionMeta(section);
-  if (!declaredSectionMetas.has(meta)) {
-    declaredSectionMetas.add(meta);
+  if (!meta.declared) {
+    meta.declared = true;
     const { walks, writes } = meta;
     const { decls } = getMetaDecls();
 

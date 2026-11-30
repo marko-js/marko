@@ -1,6 +1,7 @@
 import path from "path";
 
-import { codeFrameColumns } from "@marko/compiler/internal/babel";
+import type { TemplateFile } from "@marko/compiler/babel-utils";
+import { codeFrameColumns, types as t } from "@marko/compiler/internal/babel";
 import { cwd } from "@marko/compiler/modules";
 // Imported by name: a default import compiles to a `__toESM(mod, 1)` wrapper
 // that double-wraps once a bundler resolves kleur through its ESM entry.
@@ -115,6 +116,26 @@ export class CompileError extends Error {
   override toString() {
     return `${this.name}: ${stripAnsi(this.message)}`;
   }
+}
+
+// As Babel's `File` does: a node without a loc is framed at its first descendant
+// with one.
+export function buildNodeError(
+  { filename, code }: Pick<TemplateFile, "filename" | "code">,
+  node: t.Node | null | undefined,
+  msg: string,
+) {
+  let loc = node?.loc;
+  if (!loc && node) {
+    t.traverseFast(node, (child) => {
+      if (child.loc) {
+        loc = child.loc;
+        return t.traverseFast.stop;
+      }
+    });
+  }
+
+  return buildCodeFrameError(filename, code, loc, msg);
 }
 
 export function buildCodeFrameError(

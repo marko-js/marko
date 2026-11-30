@@ -1,5 +1,9 @@
 import { type Opt, reduce } from "./optional";
-import { createAnalysisState } from "./state";
+import {
+  createAnalysisRecord,
+  createOutputMap,
+  createOutputRecord,
+} from "./state";
 
 // Every cyclic memo's running computations, outermost first, numbered as they start:
 // a cycle may close through another memo, whose computations are then as provisional.
@@ -29,7 +33,8 @@ export function createCyclicMemo<K extends object, R>(
   // meets the same ones, unless it took one from a computation of its own.
   const provisional = new WeakMap<K, ProvisionalAnswer<R>>();
   return (key) => {
-    if (cache.has(key)) return cache.get(key)!;
+    const cached = cache.get(key);
+    if (cached !== undefined || cache.has(key)) return cached as R;
     const at = computing.get(key);
     if (at !== undefined) {
       takeCycleAnswers(at, at);
@@ -79,35 +84,27 @@ function takeCycleAnswers(at: number, to: number) {
   if (to > provisionalTo) provisionalTo = to;
 }
 
-// The memo per analysis, whose answers every output reads; `reset` starts
-// them afresh.
-export function createAnalysisMemo<K extends object, R>(
+// A memo of settled facts per output (the analysis asks its own), made when
+// first asked.
+export function createOutputMemo<K extends object, R>(
   compute: (key: K) => R,
   cycleAnswer: R,
 ) {
-  const create = () => createCyclicMemo(compute, cycleAnswer);
-  // A reset drops the memo; the next ask makes one, so a pass that never asks makes none.
-  const [getMemo, setMemo] = createAnalysisState<((key: K) => R) | null>(
-    create,
+  const getMemo = createOutputRecord(() =>
+    createCyclicMemo(compute, cycleAnswer),
   );
-  return [
-    (key: K) => {
-      let memo = getMemo();
-      if (!memo) setMemo((memo = create()));
-      return memo(key);
-    },
-    () => setMemo(null),
-  ] as const;
+  return (key: K) => getMemo()(key);
 }
 
 // Each analysis's pass memos, one slot per `createPassMemo`: a solve pass clears
 // them in one list, so a memo no pass asks costs nothing.
 let passMemoCount = 0;
-const [getPassMemos] = createAnalysisState(() =>
-  new Array<((key: never) => unknown) | undefined>(passMemoCount).fill(
-    undefined,
-  ),
-);
+const getPassMemos = createAnalysisRecord(() => {
+  // Pushed rather than filled, so the array is packed on every Node version.
+  const memos: (((key: never) => unknown) | undefined)[] = [];
+  while (memos.length < passMemoCount) memos.push(undefined);
+  return memos;
+});
 
 // An analysis memo over the reasons of the moment: each solve pass asks it
 // afresh.
@@ -139,12 +136,12 @@ interface PathKeys<K> {
   properties: Map<string, PathKeys<K>> | undefined;
 }
 
-// One key per object and property path, the same each time it is asked.
+// One key per object and property path, the same each time an analysis or an
+// output asks it.
 export function createPathKeys<K extends object>() {
-  const keys = new WeakMap<K, PathKeys<K>>();
+  const keys = createOutputMap<K, PathKeys<K>>();
   return (key: K, path: MemoPath): PathKey<K> => {
-    let pathKeys: PathKeys<K> | undefined = keys.get(key);
-    if (!pathKeys) keys.set(key, (pathKeys = createPathKeysRecord()));
+    const pathKeys = keys.ensure(key, createPathKeysRecord);
     return path === true
       ? (pathKeys.all ??= [key, path])
       : (reduce(path, ensurePropKeys<K>, pathKeys).value ??= [key, path]);

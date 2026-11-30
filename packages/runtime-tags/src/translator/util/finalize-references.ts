@@ -11,7 +11,7 @@ import {
   bindingUtil,
   compareIntersections,
   getAliasRoot,
-  getBindings,
+  allBindings,
   getAssignedObject,
   getPropertyPath,
   isDirectAlias,
@@ -21,7 +21,7 @@ import {
 } from "./bindings";
 import { finalizeContentDerives } from "./content-derives";
 import { generateUid } from "./generate-uid";
-import type { KnownTagExtra } from "./known-tag";
+import { type KnownTagExtra, settleCallSiteSources } from "./known-tag";
 import {
   every,
   concat,
@@ -54,11 +54,11 @@ import {
   type ResolvedRead,
   createResolvedRead,
   dropExpr,
-  getAssignments,
+  assignments,
   getBindingsDerivedFrom,
   getCanonicalExpr,
-  getReadsByExpression,
-  getReferenceFinalizers,
+  readsByExpression,
+  referenceFinalizers,
   getValueReferences,
   isPureExpr,
   isReferencedExtra,
@@ -86,7 +86,7 @@ import {
   mergeSources,
   withSources,
 } from "./sources";
-import { createAnalysisState } from "./state";
+import { createAnalysisSet } from "./state";
 
 // Settles reads, assignments, pruning, sources and the reasons tags add, before
 // the solve; each section's intersections are what the solve and ids read.
@@ -99,18 +99,18 @@ export function finalizeReferences() {
   resolveReads(intersectionsBySection);
   forEachSection(finalizeContentDerives);
   resolveBindings();
-  for (const finalize of getReferenceFinalizers()) {
+  forEachSection(settleCallSiteSources);
+  for (const finalize of referenceFinalizers) {
     finalize();
   }
   forEachSection(addSectionReasons);
   forEachSection(applyReasonExprs);
-  getReadsByExpression().clear();
   return intersectionsBySection;
 }
 
 // Only emitted assignments count, so pruning can ask each binding directly.
 function settleAssignments() {
-  for (const idExtra of getAssignments()) {
+  for (const idExtra of assignments) {
     if (inEmittedExpr(idExtra)) {
       const binding = idExtra.assignment;
       binding.assignments = push(binding.assignments, idExtra);
@@ -119,11 +119,10 @@ function settleAssignments() {
 }
 
 function pruneBindings() {
-  const bindings = getBindings();
-  for (const binding of bindings) {
+  for (const binding of allBindings) {
     if (binding.type !== BindingType.dom) {
       if (pruneBinding(binding)) {
-        bindings.delete(binding);
+        allBindings.delete(binding);
       }
     }
   }
@@ -131,7 +130,7 @@ function pruneBindings() {
 
 // An assignment inside a value pruning dropped leaves its binding.
 function removeDroppedAssignments() {
-  for (const idExtra of getAssignments()) {
+  for (const idExtra of assignments) {
     if (!inEmittedExpr(idExtra)) {
       const binding = idExtra.assignment;
       binding.assignments = filter(binding.assignments, inEmittedExpr);
@@ -143,7 +142,7 @@ function removeDroppedAssignments() {
 // the rest of that same pattern no longer holds it.
 function excludeAssignedChangeHandlers() {
   const excluded = new Set<Binding>();
-  for (const { assignment: binding } of getAssignments()) {
+  for (const { assignment: binding } of assignments) {
     if (
       binding.assignments &&
       binding.aliasOf &&
@@ -166,7 +165,8 @@ function excludeAssignedChangeHandlers() {
 }
 
 function resolveReads(intersectionsBySection: Map<Section, Intersection[]>) {
-  for (const [expr, reads] of getReadsByExpression()) {
+  for (const [expr, keptReads] of readsByExpression) {
+    const reads = keptReads ?? undefined;
     if (isReferencedExtra(expr)) {
       const exprBindings = resolveReferencedBindings(
         expr,
@@ -302,7 +302,7 @@ function setReadHolder(read: Read, holder: Binding) {
 // Sources, names, hoists, section membership, and closures, per binding.
 function resolveBindings() {
   const bindingNamesBySection = new Map<Section, Set<string>>();
-  for (const binding of getBindings()) {
+  for (const binding of allBindings) {
     const { name, section } = binding;
     // `$global` bindings resolve sources only: no collision rename (it
     // would burn a UID and shift later generated names), no section
@@ -594,12 +594,10 @@ function resolveIntersectionSource(
     : undefined;
 }
 
-const [getResolvedSources] = createAnalysisState(() => new Set<Binding>());
+const resolvedSources = createAnalysisSet<Binding>();
 
 function resolveBindingSources(binding: Binding) {
-  const resolvedSources = getResolvedSources();
-  if (resolvedSources.has(binding)) return;
-  resolvedSources.add(binding);
+  if (!resolvedSources.add(binding)) return;
 
   switch (binding.type) {
     case BindingType.param:

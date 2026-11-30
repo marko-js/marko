@@ -23,7 +23,7 @@ import {
 import {
   addWriteScopeBuilder,
   getBindingGetterIdentifier,
-  getHTMLSectionStatements,
+  htmlSectionStatements,
   getResumeRegistryId,
   replaceRegisteredFunctionNode,
   writeHTMLResumeStatements,
@@ -44,7 +44,8 @@ export default {
           if (!binding.getters) return;
           for (const [hoistSection, hasReference] of binding.getters) {
             if (hasReference) {
-              getHTMLSectionStatements(hoistSection || section).push(
+              htmlSectionStatements.push(
+                hoistSection || section,
                 t.variableDeclaration("const", [
                   hoistSection
                     ? t.variableDeclarator(
@@ -88,7 +89,8 @@ export default {
 
               sectionDynamicSubscribers.add(currentSection);
 
-              getHTMLSectionStatements(parentSection).push(
+              htmlSectionStatements.push(
+                parentSection,
                 t.variableDeclaration("const", [
                   t.variableDeclarator(
                     subscribersIdentifier,
@@ -114,7 +116,8 @@ export default {
       if (program.node.extra.hasGlobalRead) {
         // Declared, not rewritten: `$global` reads already resolve to this
         // binding, and one read keeps deferred callbacks off a stale chunk.
-        getHTMLSectionStatements(getSection(program)).push(
+        htmlSectionStatements.push(
+          getSection(program),
           t.variableDeclaration("const", [
             t.variableDeclarator(
               t.identifier("$global"),

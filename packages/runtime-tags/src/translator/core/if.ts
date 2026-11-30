@@ -28,7 +28,7 @@ import { replaceWithStatements } from "../util/replace-with-statements";
 import { callRuntime } from "../util/runtime";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import {
-  getBranchRendererArgs,
+  branchRendererArgs,
   ensureSection,
   ensureBodySection,
   getSection,
@@ -45,6 +45,7 @@ import {
 } from "../util/signals";
 import { ensureSlot, SlotKind } from "../util/slots";
 import { sourcesUtil } from "../util/sources";
+import { createOutputMap } from "../util/state";
 import * as structure from "../util/structure";
 import { isStaticNativeTag } from "../util/tag-name-type";
 import { toOnlyStatementOrBlock } from "../util/to-only-or-block";
@@ -52,7 +53,7 @@ import { translateByTarget } from "../util/visitors";
 import { getBranchWriteReason } from "../util/write-guard";
 import * as writer from "../util/writer";
 
-const BRANCHES_LOOKUP = new WeakMap<
+const BRANCHES_LOOKUP = createOutputMap<
   t.NodePath<t.MarkoTag>,
   [tag: t.NodePath<t.MarkoTag>, bodySection: Section | undefined][]
 >();
@@ -203,7 +204,7 @@ export const IfTag = {
             for (const [_, branchBodySection] of branches) {
               if (branchBodySection) {
                 const [template, walks, setup] =
-                  getBranchRendererArgs(branchBodySection);
+                  branchRendererArgs.get(branchBodySection);
                 rendererArgs.push(template, walks, setup);
               } else {
                 rendererArgs.push(undefined, undefined, undefined);

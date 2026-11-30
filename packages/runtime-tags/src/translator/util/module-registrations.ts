@@ -7,6 +7,7 @@ import {
   getTemplateId,
   importDefault,
   loadFileForImport,
+  type TemplateFile,
 } from "@marko/compiler/babel-utils";
 
 import { generateUid } from "./generate-uid";
@@ -28,7 +29,7 @@ import {
 import { callRuntime, getRuntimePath, importRuntime } from "./runtime";
 import { getReasonForExpr, landsRetained } from "./solve-reasons";
 import { ALWAYS, mergeSources } from "./sources";
-import { createAnalysisState } from "./state";
+import { createAnalysisMap } from "./state";
 import {
   getLiteralName,
   isValidPropertyIdentifier,
@@ -58,22 +59,20 @@ export interface RegisteredExport {
   filename: string;
 }
 
-export const [getReferencesByFn] = createAnalysisState(
-  () => new Map<RegisteredFnExtra, Set<t.NodeExtra>>(),
-);
-const [getReferencesByImport] = createAnalysisState(
-  () =>
-    new Map<
-      {
-        node: t.ImportDeclaration;
-        local: string;
-        registered: RegisteredExport;
-        /** Only for a template: the outermost functions its references sit in. */
-        fnRoots?: Set<t.NodeExtra>;
-      },
-      Set<t.NodeExtra>
-    >(),
-);
+export const referencesByFn = createAnalysisMap<
+  RegisteredFnExtra,
+  Set<t.NodeExtra>
+>();
+const referencesByImport = createAnalysisMap<
+  {
+    node: t.ImportDeclaration;
+    local: string;
+    registered: RegisteredExport;
+    /** Only for a template: the outermost functions its references sit in. */
+    fnRoots?: Set<t.NodeExtra>;
+  },
+  Set<t.NodeExtra>
+>();
 
 // Tracks a function its template may register once client code reads it,
 // reserving the id an importer registers it under when it is exported.
@@ -86,10 +85,10 @@ export function trackFunction(
     reserveExportRegistryId(fnExtra, fn, markoRoot);
     const exprs = getStaticDeclExprs(fn);
     if (exprs.size) {
-      getReferencesByFn().set(fnExtra, exprs);
+      referencesByFn.set(fnExtra, exprs);
     }
   } else {
-    getReferencesByFn().set(fnExtra, new Set([fnExtra.exprRoot]));
+    referencesByFn.set(fnExtra, new Set([fnExtra.exprRoot]));
   }
 }
 
@@ -111,7 +110,7 @@ export function canIgnoreRegister(
 // When client code reads each function; reasons may still grow, so
 // this only widens them and registration waits until they settle.
 export function addFunctionReasons() {
-  for (const [fnExtra, exprExtras] of getReferencesByFn()) {
+  for (const [fnExtra, exprExtras] of referencesByFn) {
     const reason = resolveReason(exprExtras);
     if (reason) {
       fnExtra.reason = mergeSources(fnExtra.reason, reason);
@@ -121,7 +120,7 @@ export function addFunctionReasons() {
 
 export function finalizeRegistrations() {
   const programExtra = getProgram().node.extra;
-  for (const fnExtra of getReferencesByFn().keys()) {
+  for (const fnExtra of referencesByFn.keys()) {
     if (isEverWritten(fnExtra.section, fnExtra.reason)) {
       registerFunction(fnExtra);
       programExtra.isInteractive ||= !isGuardedReason(fnExtra.reason);
@@ -131,7 +130,7 @@ export function finalizeRegistrations() {
   for (const [
     { node, local, registered, fnRoots },
     exprExtras,
-  ] of getReferencesByImport()) {
+  ] of referencesByImport) {
     const reason = fnRoots
       ? resolveTemplateReason(exprExtras)
       : resolveReason(exprExtras);
@@ -163,7 +162,7 @@ export function trackImport(
   const exprs = new Set<t.NodeExtra>();
   addBindingExprs(binding, exprs, new Set(), fnRoots);
   if (exprs.size) {
-    getReferencesByImport().set(
+    referencesByImport.set(
       { node: importDecl.node, local, registered, fnRoots },
       exprs,
     );
@@ -177,11 +176,11 @@ export function trackImport(
  * hand out an incomplete map if the ids were pushed ahead of time.
  */
 export function resolveRegisteredExport(
-  file: t.BabelFile,
+  file: TemplateFile,
   exportName: string,
   seen = new Set<string>(),
 ): RegisteredExport | undefined {
-  const filename = file.opts.filename;
+  const { filename } = file;
   const key = `${filename}\0${exportName}`;
   if (seen.has(key)) return;
   seen.add(key);

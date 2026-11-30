@@ -34,6 +34,7 @@ import {
 import { addSetupWork } from "../util/setup-work";
 import { addValue, getSignal } from "../util/signals";
 import { ensureSlot, SlotKind } from "../util/slots";
+import { createOutputMap } from "../util/state";
 import * as structure from "../util/structure";
 import { getTagFacts } from "../util/tag-facts";
 import { translateByTarget } from "../util/visitors";
@@ -42,7 +43,7 @@ import * as writer from "../util/writer";
 const kStartBinding = Symbol("<show> range start binding");
 const kStaticDisplay = Symbol("<show> static display");
 const kSingleNode = Symbol("<show> body is a single node");
-const htmlDisplayRefs = new WeakMap<t.MarkoTag, t.Identifier>();
+const htmlDisplayRefs = createOutputMap<t.MarkoTag, t.Identifier>();
 
 declare module "@marko/compiler/dist/types" {
   export interface MarkoTagExtra {

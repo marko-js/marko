@@ -5,7 +5,7 @@ import {
   resolveRelativePath,
 } from "@marko/compiler/babel-utils";
 
-import { hasAnalyzeErrors } from "../../util/analyze-errors";
+import { analyzeErrors } from "../../util/analyze-errors";
 import { addAssetImport } from "../../util/asset-imports";
 import { type Binding, BindingType } from "../../util/bindings";
 import entryBuilder from "../../util/entry-builder";
@@ -33,15 +33,11 @@ import {
 } from "../../util/runtime";
 import { createScopeIdentifiers } from "../../util/scope-read";
 import { isSectionRendererElided } from "../../util/section-renderer";
-import {
-  ensureBodySection,
-  getRendererReason,
-  settleContent,
-} from "../../util/sections";
+import { ensureBodySection, settleContent } from "../../util/sections";
 import { finalizeSetupWork } from "../../util/setup-work";
 import { solveReasons } from "../../util/solve-reasons";
 import type { TemplateVisitor } from "../../util/visitors";
-import { needsCompat } from "../tag/dynamic-tag";
+import { compat } from "../tag/dynamic-tag";
 import programDOM from "./dom";
 import programHTML from "./html";
 import { preAnalyze } from "./pre-analyze";
@@ -106,36 +102,39 @@ export default {
     exit(program) {
       // Analyze failures were already reported as diagnostics and their tags
       // skipped, so skip finalization work that assumes an error-free template.
-      if (hasAnalyzeErrors()) return;
-      settleContent(program);
-      analyzeRecursiveTags();
-      const intersectionsBySection = finalizeReferences();
-      solveReasons(intersectionsBySection);
-      finalizeRegistrations();
-      allocateIds(intersectionsBySection);
-      const programExtra = program.node.extra;
-      const paramsBinding = programExtra.binding;
-      if (paramsBinding && !paramsBinding.pruned) {
-        programExtra.paramsTree = exposeParamsTree(paramsBinding);
-      }
+      if (!analyzeErrors.enabled()) {
+        settleContent(program);
+        analyzeRecursiveTags();
+        const intersectionsBySection = finalizeReferences();
+        solveReasons(intersectionsBySection);
+        finalizeRegistrations();
+        allocateIds(intersectionsBySection);
+        const programExtra = program.node.extra;
+        const paramsBinding = programExtra.binding;
+        if (paramsBinding && !paramsBinding.pruned) {
+          programExtra.paramsTree = exposeParamsTree(paramsBinding);
+        }
 
-      const section = programExtra.section!;
+        const section = programExtra.section!;
 
-      // Anything revived or unconditionally registered against this module
-      // has to reach the client on its own.
-      programExtra.hasResumes = programExtra.sections!.some((childSection) => {
-        const reason = mapBodyParams(childSection, childSection.reason);
-        return !!(
-          (reason && !isGuardedReason(reason)) ||
-          (childSection !== section &&
-            !isSectionRendererElided(childSection) &&
-            getRendererReason(childSection))
+        // Anything revived or unconditionally registered against this module
+        // has to reach the client on its own.
+        programExtra.hasResumes = programExtra.sections!.some(
+          (childSection) => {
+            const reason = mapBodyParams(childSection, childSection.reason);
+            return !!(
+              (reason && !isGuardedReason(reason)) ||
+              (childSection !== section &&
+                !isSectionRendererElided(childSection) &&
+                childSection.rendererReason)
+            );
+          },
         );
-      });
 
-      // A template with no setup work lets its callers skip its setup export
-      // (checked when this template translates).
-      finalizeSetupWork();
+        // A template with no setup work lets its callers skip its setup export
+        // (checked when this template translates).
+        finalizeSetupWork();
+      }
     },
   },
   translate: {
@@ -271,7 +270,12 @@ export default {
         programDOM.translate.exit(program);
       }
 
-      if (needsCompat()) {
+      // The output is built: its section states go, or the cached analysis keeps them.
+      for (const section of program.node.extra.sections!) {
+        section.outputStates = undefined;
+      }
+
+      if (compat.enabled()) {
         const compatFile = getCompatRuntimeFile();
         const body: [undefined | t.Statement, ...t.Statement[]] = [undefined];
 

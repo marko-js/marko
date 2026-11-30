@@ -1,7 +1,11 @@
 import path from "path";
 
 import { type Config, types as t } from "@marko/compiler";
-import { getFile, resolveRelativePath } from "@marko/compiler/babel-utils";
+import {
+  getFile,
+  resolveRelativePath,
+  type TemplateFile,
+} from "@marko/compiler/babel-utils";
 import { generator } from "@marko/compiler/internal/babel";
 
 import * as translate6 from "..";
@@ -137,7 +141,11 @@ export function createInteropTranslator(translate5: any) {
           return translate6.internalEntryBuilder.build(entryFile);
         }
       },
-      visit(file: t.BabelFile, entryFile: EntryFile, visitChild: VisitChild) {
+      visit(
+        file: t.BabelFile | TemplateFile,
+        entryFile: EntryFile,
+        visitChild: VisitChild,
+      ) {
         const state = (entryFile[kState] ||= {
           has5: false,
           has6: false,
@@ -150,11 +158,12 @@ export function createInteropTranslator(translate5: any) {
           translate6.internalEntryBuilder.visit(file, entryFile, visitChild);
         } else {
           state.has5 = true;
-          state.needsCompat ||= !!file.path.node.extra.resumesCompat;
-          if (file.path.node.extra.resumesClassFns) {
+          const programExtra = file.ast.program.extra;
+          state.needsCompat ||= !!programExtra.resumesCompat;
+          if (programExtra.resumesClassFns) {
             // Its Tags resume registrations run when the module itself loads.
             state.classFnFiles.add(
-              resolveRelativePath(entryFile, file.opts.filename as string),
+              resolveRelativePath(entryFile, file.filename),
             );
           }
           translate5.internalEntryBuilder.visit(file, entryFile, visitChild);
@@ -179,7 +188,7 @@ export function createInteropTranslator(translate5: any) {
         entryBuilder.visit(
           entryFile,
           entryFile,
-          function visitChild(file: t.BabelFile, reach: Reach = 0) {
+          function visitChild(file: TemplateFile, reach: Reach = 0) {
             if (markReached(entryFile, visitedFiles, file, reach)) {
               entryBuilder.visit(file, entryFile, (childFile, childReach = 0) =>
                 visitChild(childFile, childReach > reach ? childReach : reach),

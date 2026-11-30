@@ -17,6 +17,7 @@ import {
   type CompileError,
 } from "../util/build-code-frame";
 import {
+  type CachedFile,
   type CompileFile,
   type FileOpts,
   type MarkoOpts,
@@ -35,7 +36,7 @@ import { stripTypes } from "./strip-types";
 /** A template's analysis as a compiler's cache keeps it. */
 interface Cached {
   time: number;
-  file: CompileFile;
+  file: CachedFile;
   contentHash: number | false;
 }
 
@@ -61,7 +62,7 @@ interface Plugin {
   visitor: t.Visitor<PluginPass>;
 }
 
-const SOURCE_FILES = new WeakMap<t.File, CompileFile>();
+const SOURCE_FILES = new WeakMap<t.File, CachedFile>();
 
 export default (api: ConfigAPI): Plugin => {
   api.assertVersion(7);
@@ -115,9 +116,11 @@ export default (api: ConfigAPI): Plugin => {
       const prevFile = getFileInternal();
       setFileInternal(file);
       curOpts = undefined;
+      const sourceFile = SOURCE_FILES.get(file.ast)!;
+      // Read once, so no finished compile stays an entry.
+      SOURCE_FILES.delete(file.ast);
       try {
-        const { ast, metadata } = file;
-        const sourceFile = SOURCE_FILES.get(ast)!;
+        const { metadata } = file;
         metadata.marko = shallowClone(sourceFile.metadata.marko);
 
         if (isMarkoOutput(markoOpts.output)) {
@@ -140,6 +143,7 @@ export default (api: ConfigAPI): Plugin => {
         const rootTranslators: t.Visitor[] = [];
         file.buildCodeFrameError = MarkoFile.prototype.buildCodeFrameError;
         file.hub.buildError = file.buildCodeFrameError.bind(file);
+        file.filename = sourceFile.filename;
         file.markoOpts = markoOpts;
         file.___taglibLookup = taglibLookup;
         file.___getMarkoFile = getMarkoFile;
@@ -147,6 +151,7 @@ export default (api: ConfigAPI): Plugin => {
         // Translate loads into a copy, so a template only it loads is not kept
         // with the cached file nor taken for one its analysis loaded.
         file.___loadedFiles = new Map(sourceFile.___analyzedFiles);
+        file.___analysisStates = file.___outputStates = undefined;
 
         // hydrate output emits only the entry bootstrap, so taglib translators are skipped.
         if (markoOpts.output !== "hydrate") {
@@ -163,6 +168,13 @@ export default (api: ConfigAPI): Plugin => {
         if (this.hasLaterPlugins) {
           file.path.scope.crawl();
         }
+      } catch (err) {
+        // A translate that threw may leave its analysis half changed, so the
+        // template is analyzed afresh next time.
+        (
+          markoOpts.cache.get(markoOpts.translator) as Map<string, Cached>
+        ).delete(sourceFile.metadata.marko.id);
+        throw err;
       } finally {
         setFileInternal(prevFile);
         file.buildCodeFrameError = prevCodeFrameError;
@@ -174,6 +186,7 @@ export default (api: ConfigAPI): Plugin => {
           cleared.___getMarkoFile =
           cleared.___analyzedFiles =
           cleared.___loadedFiles =
+          cleared.___outputStates =
             undefined;
       }
     },
@@ -194,7 +207,7 @@ function getMarkoFile(
   code: string,
   fileOpts: FileOpts,
   markoOpts: MarkoOpts,
-): CompileFile {
+): CachedFile {
   const { translator } = markoOpts;
   let compileCache = markoOpts.cache.get(translator) as
     | Map<string, Cached>
@@ -219,7 +232,7 @@ function getMarkoFile(
 
   // A template still analyzing is part of the analysis an import cycle led
   // back from, so it is current.
-  if (cached && cached.file.___compileStage !== "analyze") {
+  if (cached && !cached.file.analyzing) {
     if (cached.contentHash !== contentHash) {
       // File content changed, invalidate the cache.
       cached = undefined;
@@ -229,10 +242,7 @@ function getMarkoFile(
     }
   }
 
-  if (cached) {
-    cached.file.markoOpts = markoOpts;
-    return cached.file;
-  }
+  if (cached) return cached.file;
 
   const prevFile = getFileInternal();
 
@@ -252,10 +262,15 @@ function getMarkoFile(
       } as t.File,
     });
     const file = setFileInternal(babelFile as CompileFile);
+    file.filename = filename;
     file.markoOpts = markoOpts;
     file.___compileStage = "parse";
     file.___getMarkoFile = getMarkoFile;
-    file.___analyzedFiles = file.___loadedFiles = new Map();
+    file.___analyzedFiles = new Map();
+    file.___loadedFiles = undefined;
+    file.___analysisStates = file.___outputStates = undefined;
+    file.___hasParseErrors = false;
+    file.MIGRATOR_CACHE = file.TRANSFORMER_CACHE = undefined;
     const taglibLookup = (file.___taglibLookup = buildLookup(
       path.dirname(filename),
       translator,
@@ -270,6 +285,15 @@ function getMarkoFile(
       diagnostics: [],
       api: translator.preferAPI,
     });
+    const cachedFile: CachedFile = {
+      filename,
+      code,
+      ast: file.ast,
+      metadata: file.metadata,
+      analyzing: false,
+      ___taglibLookup: taglibLookup,
+      ___analyzedFiles: file.___analyzedFiles,
+    };
 
     parseMarko(file);
     file.path.scope.crawl(); // Initialize bindings.
@@ -278,7 +302,7 @@ function getMarkoFile(
       if (markoOpts.stripTypes) {
         stripTypes(file);
       }
-      return file;
+      return cachedFile;
     }
 
     const rootMigrators: t.Visitor[] = [];
@@ -324,7 +348,7 @@ function getMarkoFile(
     }
 
     if (isMigrate) {
-      return file;
+      return cachedFile;
     }
 
     file.path.scope.crawl(); // Migrators may have changed bindings.
@@ -348,13 +372,15 @@ function getMarkoFile(
 
     compileCache.set(id, {
       time: Date.now(),
-      file,
+      file: cachedFile,
       contentHash,
     });
 
     if (translator.analyze) {
       try {
         file.___compileStage = "analyze";
+        // Until it ends, an import cycle back here meets an unfinished analysis.
+        cachedFile.analyzing = true;
         traverseAll(file, translator.analyze);
 
         if (!markoOpts.errorRecovery) {
@@ -380,16 +406,14 @@ function getMarkoFile(
           throwAggregateError(errors);
         }
 
-        // Ready to translate; a file still at "analyze" is mid-analysis (an
-        // import cycle loaded it from inside its own analysis).
-        file.___compileStage = "translate";
+        cachedFile.analyzing = false;
       } catch (e) {
         compileCache.delete(id);
         throw e;
       }
     }
 
-    return file;
+    return cachedFile;
   } finally {
     setFileInternal(prevFile);
   }
@@ -402,7 +426,7 @@ function isErrorDiagnostic(diag: { type: string }) {
 function hasStaleDependency(cached: Cached, markoOpts: MarkoOpts) {
   const seen = new Set<string>();
   const pending = [cached.file];
-  let file: CompileFile | undefined;
+  let file: CachedFile | undefined;
 
   while ((file = pending.pop())) {
     for (const watchFile of file.metadata.marko.watchFiles) {

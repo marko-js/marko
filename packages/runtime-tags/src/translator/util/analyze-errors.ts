@@ -1,15 +1,12 @@
 import type { types as t } from "@marko/compiler";
 import { diagnosticError, getFile } from "@marko/compiler/babel-utils";
 
-import { createAnalysisState } from "./state";
+import { createAnalysisFlag } from "./state";
 
 // Recorded as diagnostics rather than thrown so one compile reports every
 // mistake, and `errorRecovery` editors keep them as recoverable diagnostics.
 
-const [hasAnalyzeErrors, setHasAnalyzeErrors] = createAnalysisState(
-  () => false,
-);
-export { hasAnalyzeErrors };
+export const analyzeErrors = createAnalysisFlag();
 
 export function reportAnalyzeError(
   path: t.NodePath<t.Node>,
@@ -28,6 +25,6 @@ export function reportAnalyzeError(
     label?: string;
     loc?: t.SourceLocation;
   };
-  setHasAnalyzeErrors(true);
+  analyzeErrors.enable();
   diagnosticError(path, { label, loc: loc ?? path.node.loc ?? undefined });
 }

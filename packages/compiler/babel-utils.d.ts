@@ -200,13 +200,22 @@ export function getArgOrSequence(
   path: t.NodePath<t.MarkoTag | t.MarkoAttribute>,
 ): t.Expression;
 
+/** A template another one loads, as its analysis left it. */
+export interface TemplateFile {
+  filename: string;
+  code: string;
+  ast: t.File;
+  metadata: t.BabelFile["metadata"];
+  /** Whether its analysis has yet to finish, as in an import cycle. */
+  analyzing: boolean;
+}
 export function loadFileForTag(
   path: t.NodePath<t.MarkoTag>,
-): t.BabelFile | undefined;
+): TemplateFile | undefined;
 export function loadFileForImport(
-  file: t.BabelFile,
+  file: t.BabelFile | TemplateFile,
   template: string,
-): t.BabelFile | undefined;
+): TemplateFile | undefined;
 
 export function normalizeTemplateString(
   quasis: Array<string | t.TemplateElement>,
@@ -297,7 +306,7 @@ export function parseTemplateLiteral(
 ): t.TemplateLiteral;
 
 export function resolveRelativePath(
-  file: t.BabelFile,
+  file: t.BabelFile | TemplateFile,
   request: string,
   tagDef?: TagDefinition,
 ): string;
@@ -318,9 +327,9 @@ export function importNamed(
   nameHint?: string,
 ): t.Identifier;
 
-export function getTaglibLookup(file: t.BabelFile): TaglibLookup;
+export function getTaglibLookup(file: t.BabelFile | TemplateFile): TaglibLookup;
 export function getTagDefForTagName(
-  file: t.BabelFile,
+  file: t.BabelFile | TemplateFile,
   tagName: string,
 ): TagDefinition | undefined;
 

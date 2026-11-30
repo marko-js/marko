@@ -9,12 +9,12 @@ import { isOutputHTML } from "./marko-config";
 import { insertStatementBefore } from "./replace-with-statements";
 import { callRuntime } from "./runtime";
 import { getScopeAccessorLiteral } from "./scope-accessor";
-import { createOutputSectionState } from "./state";
+import { createOutputSectionRecord } from "./state";
 import { getMarkerGuard, isMarkerWritten } from "./write-guard";
 
 type Write = string | t.Expression;
-const [getWrites] = createOutputSectionState<Write[]>(() => [""]);
-const [getTrailerWrites] = createOutputSectionState<Write[]>(() => [""]);
+const getWrites = createOutputSectionRecord<Write[]>(() => [""]);
+const getTrailerWrites = createOutputSectionRecord<Write[]>(() => [""]);
 
 export function writeTo(path: t.NodePath<any>, trailer?: boolean) {
   const section = getSection(path);

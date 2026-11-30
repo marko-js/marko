@@ -12,6 +12,5 @@ export default (helloTag: types.NodePath<types.MarkoTag>, t: typeof types) => {
 
 function readFileText(tag: types.NodePath<types.MarkoTag>) {
   const file = loadFileForTag(tag)!;
-  return (file.path.get("body")[0] as types.NodePath<types.MarkoText>).node
-    .value;
+  return (file.ast.program.body[0] as types.MarkoText).value;
 }
