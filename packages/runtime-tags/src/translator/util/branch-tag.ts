@@ -15,7 +15,7 @@ import {
   type Section,
 } from "./sections";
 import { findSlot, SlotKind } from "./slots";
-import { createOutputState } from "./state";
+import { createOutputSet } from "./state";
 import { toOnlyExpressionOrBlock } from "./to-only-or-block";
 import {
   getBranchWriteReason,
@@ -92,7 +92,7 @@ export function buildBranchEndArgs(
   const markerReason = getWriteReason(nodeBinding);
   const skipParentEnd = !!onlyChildParentTagName && !!markerReason;
   if (skipParentEnd) {
-    getBranchEndTags().add(nodeBinding);
+    branchEndTags.add(nodeBinding);
   }
 
   // Only an element's only child reads it: otherwise the end always writes
@@ -120,9 +120,9 @@ export function buildBranchEndArgs(
 }
 
 // Elements whose only child branch writes their end tag, after its marker.
-const [getBranchEndTags] = createOutputState(() => new Set<Binding>());
+const branchEndTags = createOutputSet<Binding>();
 export function isEndTagWrittenByBranch(nodeBinding: Binding | undefined) {
-  return !!nodeBinding && getBranchEndTags().has(nodeBinding);
+  return !!nodeBinding && branchEndTags.has(nodeBinding);
 }
 
 // Resume adopts the element before a branch's resume comments, so only

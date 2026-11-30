@@ -4,15 +4,24 @@ import { callsOtherTemplateSetup, type KnownTagExtra } from "./known-tag";
 import { forEach } from "./optional";
 import { getCanonicalExpr, getReferencedBindings } from "./references";
 import { forEachSection, type Section } from "./sections";
-import { createAnalysisSectionState } from "./state";
+import { createAnalysisMap } from "./state";
 
 // Client work keyed by nothing, or by an expression reading no binding, runs in
 // the section's setup, which callers skip when analysis found none.
 
-const [getSetupInfo] = createAnalysisSectionState(() => ({
-  always: false,
-  exprs: new Set<t.NodeExtra>(),
-}));
+interface SetupInfo {
+  always: boolean;
+  exprs: Set<t.NodeExtra>;
+}
+const setupInfoBySection = createAnalysisMap<Section, SetupInfo>();
+
+function getSetupInfo(section: Section) {
+  return setupInfoBySection.ensure(section, createSetupInfo);
+}
+
+function createSetupInfo(): SetupInfo {
+  return { always: false, exprs: new Set() };
+}
 
 // Client work the section runs when what `node` references changes.
 export function addSetupExpr(section: Section, node: t.Node) {

@@ -6,7 +6,7 @@ import {
   getDebugNames,
   getDebugNamesAsIdentifier,
 } from "./bindings";
-import { createAnalysisMemo } from "./cyclic-memo";
+import { createOutputMemo } from "./cyclic-memo";
 import { generateUid, ensureSharedUid } from "./generate-uid";
 import { first, some } from "./optional";
 import {
@@ -27,7 +27,7 @@ import {
 } from "./sections";
 import { findSectionSlot, findSlot, type Slot, SlotKind } from "./slots";
 import { compareSources, type Sources } from "./sources";
-import { createOutputSectionState } from "./state";
+import { createOutputSectionRecord } from "./state";
 import { withLeadingComment } from "./with-comment";
 
 export function isSameReason(a: Reason | undefined, b: Reason | undefined) {
@@ -53,7 +53,7 @@ interface GuardShares {
   pending: Map<number, t.ParenthesizedExpression>;
 }
 
-const [getSectionGuards] = createOutputSectionState((section: Section) => ({
+const getSectionGuards = createOutputSectionRecord((section: Section) => ({
   shares: new Map<GroupCheck, GuardShares>(),
   declarators: [
     t.variableDeclarator(
@@ -374,7 +374,7 @@ function getStaticGroupBit(body: Section, group: ParamReasonGroup) {
     : getBodyGroupBit(body.paramReasonGroups![index]);
 }
 
-const [getBodyGroupBit] = createAnalysisMemo((group: ParamReasonGroup) => {
+const getBodyGroupBit = createOutputMemo((group: ParamReasonGroup) => {
   const body = first(group).section;
   return isOnlyCalled(body) ? getCallsBit(body, group) : undefined;
 }, undefined);

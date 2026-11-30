@@ -89,8 +89,8 @@ import {
   writeSlot,
 } from "./signals";
 import { findSlot, ensureSlot, SlotKind } from "./slots";
-import { mergeSources, type Sources } from "./sources";
-import { createAnalysisState, createOutputSectionState } from "./state";
+import { mergeSources } from "./sources";
+import { createAnalysisArray, createOutputSectionArray } from "./state";
 import { toMemberExpression, toObjectProperty } from "./to-property-name";
 import {
   addDynamicAttrTagStatements,
@@ -114,12 +114,7 @@ import {
 
 // Bound after every tag in the section is set up, so a `<return>` a setup
 // sends early reaches tags that read it only once they are set up too.
-const [getTagVarBindings] = createOutputSectionState(() => [] as t.Statement[]);
-
-// Call sites settle with sources, before anything maps a param through them.
-const [getCallSiteSourcesByParam] = createAnalysisState(
-  () => new Map<ParamBinding, Sources | undefined>(),
-);
+const tagVarBindings = createOutputSectionArray<t.Statement>();
 
 const kParamsTree = Symbol("known tag params tree");
 const kKnownExprs = Symbol("known tag exprs");
@@ -151,9 +146,7 @@ export interface KnownTagExtra extends t.MarkoTagExtra {
 
 // A recursive tag (a `<define>` or template rendering itself) waits for its
 // body's analysis, as a call after a `<define>` does by position.
-const [getRecursiveTags] = createAnalysisState(
-  () => [] as t.NodePath<t.MarkoTag>[],
-);
+const recursiveTags = createAnalysisArray<t.NodePath<t.MarkoTag>>();
 
 // `childParamsTree` is another template's settled params tree.
 export function knownTagAnalyze(
@@ -184,7 +177,7 @@ export function knownTagAnalyze(
   if (childSection.program === section.program) {
     childSection.renderedBy = push(childSection.renderedBy, tagExtra);
     if (recursive) {
-      getRecursiveTags().push(tag);
+      recursiveTags.push(tag);
     } else {
       exprs = analyzeKnownTagParams(tag, exposeChildParamsTree(childSection));
     }
@@ -218,7 +211,7 @@ export function knownTagAnalyze(
 
 // Every body is analyzed now, so each recursive tag takes its callee's tree.
 export function analyzeRecursiveTags() {
-  for (const tag of getRecursiveTags()) {
+  for (const tag of recursiveTags) {
     const childSection = tag.node.extra!.childSection!;
     assertTerminates(tag, childSection);
     const exprs = analyzeKnownTagParams(
@@ -466,7 +459,8 @@ export function knownTagTranslateDOM(
         value,
         varBinding,
       );
-    getTagVarBindings(tagSection).push(
+    tagVarBindings.push(
+      tagSection,
       t.expressionStatement(
         callRuntime(
           "_var",
@@ -522,25 +516,34 @@ export function knownTagTranslateDOM(
   }
 }
 
-// What a `<define>` body's calls pass for its param. Another renderer reading
-// the body on the client already makes what the body reads always.
-export function getCallSiteSources(param: ParamBinding) {
-  const sourcesByParam = getCallSiteSourcesByParam();
-  if (sourcesByParam.has(param)) return sourcesByParam.get(param);
-  const body = param.section;
-  let sources: Sources | undefined;
-  forEach(body.renderedBy, (call) => {
-    sources = mergeSources(
-      sources,
-      getSourcesForExprs(mapParamBindingToExpr(call[kKnownExprs]!, param)),
-    );
-  });
-  sourcesByParam.set(param, sources);
-  return sources;
+// Sets what a `<define>` body's calls pass for each of its params, once their
+// sources settle and before anything maps a param through them. Another renderer
+// reading the body on the client already makes what the body reads always.
+export function settleCallSiteSources(body: Section) {
+  if (body.renderedBy) {
+    forEach(body.bindings, settleParamCallSiteSources, body.renderedBy);
+  }
+}
+
+// Only a param merges its calls' sources, so the body's other bindings skip them.
+function settleParamCallSiteSources(
+  binding: Binding,
+  calls: NonNullable<Section["renderedBy"]>,
+) {
+  if (binding.type === BindingType.param) {
+    forEach(calls, addCallSiteSources, binding as ParamBinding);
+  }
+}
+
+function addCallSiteSources(call: KnownTagExtra, param: ParamBinding) {
+  param.callSiteSources = mergeSources(
+    param.callSiteSources,
+    getSourcesForExprs(mapParamBindingToExpr(call[kKnownExprs]!, param)),
+  );
 }
 
 export function addTagVarBindings(section: Section) {
-  const bindings = getTagVarBindings(section);
+  const bindings = tagVarBindings.get(section);
   if (bindings.length) addStatement("render", section, undefined, bindings);
 }
 

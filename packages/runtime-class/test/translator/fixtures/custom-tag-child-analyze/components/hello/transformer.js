@@ -11,5 +11,5 @@ module.exports = (helloTag, t) => {
 
 function readFileText(tag) {
   const file = loadFileForTag(tag);
-  return file.path.get("body.0.value").node;
+  return file.ast.program.body[0].value;
 }

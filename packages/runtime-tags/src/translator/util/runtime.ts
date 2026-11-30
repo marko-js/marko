@@ -10,7 +10,7 @@ import {
   isOutputHTML,
 } from "./marko-config";
 import runtimeInfo from "./runtime-info";
-import { createOutputState } from "./state";
+import { createOutputSet } from "./state";
 
 export type DOMRuntimeHelpers = keyof typeof import("../../dom");
 export type HTMLRuntimeHelpers = keyof typeof import("../../html");
@@ -108,14 +108,10 @@ export const domRuntimeFeatures = [
   "placeholder",
 ] as const;
 export type DOMRuntimeFeature = (typeof domRuntimeFeatures)[number];
-const [getImportedFeatures] = createOutputState(
-  () => new Set<DOMRuntimeFeature>(),
-);
+const importedFeatures = createOutputSet<DOMRuntimeFeature>();
 export function importRuntimeFeature(feature: DOMRuntimeFeature) {
   assertTranslate("importRuntimeFeature", feature);
-  const features = getImportedFeatures();
-  if (!features.has(feature)) {
-    features.add(feature);
+  if (importedFeatures.add(feature)) {
     const program = getProgram();
     const decl = getRuntimeFeatureImport(feature);
     // Kept with the imports, since one among statements splits the bundler's

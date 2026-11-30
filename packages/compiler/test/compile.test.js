@@ -804,6 +804,132 @@ describe("compiler/compile", () => {
       assert.deepEqual(reads, [path.join(dir, "template.marko")]);
     });
 
+    it("follows a re-export with the file system of the compile doing it", () => {
+      // Importing `early` loads `inner`, and only importing `late` goes on from
+      // there to a file that the first compile's file system lacks.
+      const late = path.join(dir, "tags", "late.marko");
+      for (const [name, src] of Object.entries({
+        early: `export function early(n) { return n }\n`,
+        late: `export function late(n) { return n }\n`,
+        inner: `export { early } from "./early.marko"\nexport { late } from "./late.marko"\n`,
+        outer: `export * from "./inner.marko"\n`,
+        "my-child": `<button onClick() { input.fn(1) }/>\n`,
+      })) {
+        writeTag(name, src, -60_000);
+      }
+      const withoutLate = {
+        ...fs,
+        readFileSync(file, encoding) {
+          if (file === late) {
+            throw Object.assign(new Error("no such file"), { code: "ENOENT" });
+          }
+          return fs.readFileSync(file, encoding);
+        },
+      };
+      const compileImport = (name, cache, fileSystem) =>
+        compileSync(
+          `import { ${name} } from "./tags/outer.marko"\n<my-child fn=${name}/>\n`,
+          path.join(dir, `${name}.marko`),
+          { translator, cache, fileSystem, output: "html" },
+        ).code;
+      const cache = new Map();
+      compileImport("early", cache, withoutLate);
+      assert.equal(
+        compileImport("late", cache, fs),
+        compileImport("late", new Map(), fs),
+      );
+    });
+
+    it("asks a page entry's own compile for what its cached templates depend on", () => {
+      fs.mkdirSync(path.join(dir, "components"));
+      for (const [file, src] of Object.entries({
+        "template.marko": `<my-parent/>\n`,
+        "components/my-parent.marko": `style { .parent { color: red } }\n<my-child/>\n`,
+        "components/my-child.marko": `class {}\n<p>child</p>\n`,
+      })) {
+        fs.writeFileSync(path.join(dir, file), src);
+      }
+      const cache = new Map();
+      const compileAsking = (output) => {
+        const asked = [];
+        compileFileSync(path.join(dir, "template.marko"), {
+          translator: "marko/translator",
+          cache,
+          output,
+          resolveVirtualDependency(from, { virtualPath }) {
+            asked.push(path.basename(from));
+            return virtualPath;
+          },
+        });
+        return asked;
+      };
+      compileAsking("html");
+      assert.deepEqual(compileAsking("hydrate"), ["my-parent.marko"]);
+    });
+
+    describe("after a translate throws", () => {
+      // `<fail-translate>` throws while `globalThis.failTranslate` is set, once
+      // the content before it has started its output.
+      const FAILING = `${STATEFUL}<if=x><p>\${x}</p></if>\n<fail-translate/>\n`;
+      beforeEach(() => {
+        const files = {
+          "marko.json": JSON.stringify({
+            "<fail-translate>": {
+              analyze: "./noop.cjs",
+              translate: "./fail-translate.cjs",
+            },
+          }),
+          "noop.cjs": "module.exports = {};\n",
+          "fail-translate.cjs": `module.exports = {\n  exit(tag) {\n    if (globalThis.failTranslate) throw tag.buildCodeFrameError("failed");\n    tag.remove();\n  },\n};\n`,
+        };
+        const at = new Date(Date.now() - 60_000);
+        for (const [name, src] of Object.entries(files)) {
+          fs.writeFileSync(path.join(dir, name), src);
+          fs.utimesSync(path.join(dir, name), at, at);
+        }
+      });
+
+      const compileFailing = (file, output, cache) => {
+        globalThis.failTranslate = true;
+        try {
+          assert.throws(() => compileCode(file, output, cache), /failed/);
+        } finally {
+          delete globalThis.failTranslate;
+        }
+      };
+      const compileCode = (file, output, cache) =>
+        compileFileSync(file, { cache, output, writeVersionComment: false })
+          .code;
+
+      it("compiles the template as a fresh cache would", () => {
+        const file = path.join(dir, "failing.marko");
+        fs.writeFileSync(file, FAILING);
+        for (const failed of ["html", "dom"]) {
+          for (const output of ["html", "dom"]) {
+            const cache = new Map();
+            compileFailing(file, failed, cache);
+            assert.equal(
+              compileCode(file, output, cache),
+              compileCode(file, output, new Map()),
+            );
+          }
+        }
+      });
+
+      it("compiles a child first analyzed by its parent as a fresh cache would", () => {
+        writeTag("my-child", FAILING, -60_000);
+        const child = path.join(dir, "tags", "my-child.marko");
+        const cache = new Map();
+        compileParent(cache);
+        compileFailing(child, "html", cache);
+        assert.equal(
+          compileCode(child, "dom", cache),
+          compileCode(child, "dom", new Map()),
+        );
+        assert.equal(compileParent(cache), compileParent(new Map()));
+      });
+    });
+
     it("compiles an edited template as a fresh cache would", () => {
       const file = path.join(dir, "counter.marko");
       const src = `<let/count=0>\n<const/inc = () => count++>\n<button onClick=inc>\${count}</button>\n`;

@@ -24,7 +24,6 @@ import {
   getScopeIdIdentifier,
   getSection,
   getSectionForBody,
-  getRendererReason,
   type Section,
 } from "./sections";
 import { getContentClosureValues, getResumeRegistryId } from "./signals";
@@ -366,7 +365,7 @@ function buildContent(body: t.NodePath<t.MarkoTagBody>) {
   const bodySection = getSectionForBody(body);
   if (bodySection) {
     if (isOutputHTML()) {
-      const serialized = getRendererReason(bodySection);
+      const serialized = bodySection.rendererReason;
       (body.node.body as t.Statement[]).unshift(
         getScopeReasonStatement(bodySection),
       );

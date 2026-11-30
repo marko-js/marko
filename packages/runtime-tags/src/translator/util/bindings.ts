@@ -22,7 +22,7 @@ import {
 } from "./references";
 import { type Section } from "./sections";
 import { type Sources } from "./sources";
-import { createAnalysisState } from "./state";
+import { createAnalysisSet } from "./state";
 
 type BindingType = BindingType.Value;
 export { BindingType };
@@ -110,6 +110,9 @@ export interface Binding {
   /** Owns a scope slot read on invocation, through it or a direct alias, so
    * its signal stores it. */
   hasLazyReads: boolean;
+  /** For a `<define>` body's param, what the body's calls pass for it, once
+   * their sources settle. */
+  callSiteSources: Sources | undefined;
 }
 
 /** A param of a template or of a tag body, which its caller supplies. */
@@ -132,9 +135,9 @@ export interface Getter {
   invoked: boolean;
 }
 
-export const [getBindings] = createAnalysisState(() => new Set<Binding>());
-
-const [getNextBindingId, setNextBindingId] = createAnalysisState(() => 0);
+// Pruning deletes from it only once every binding is made, so until then its
+// size is the next one's id.
+export const allBindings = createAnalysisSet<Binding>();
 
 export function createBinding(
   name: string,
@@ -164,7 +167,7 @@ export function createBinding(
     return propBinding;
   }
 
-  const id = getNextBindingId();
+  const id = allBindings.size;
   const binding: Binding = {
     id,
     uid: id,
@@ -205,6 +208,7 @@ export function createBinding(
     pruned: undefined,
     exposed: false,
     hasLazyReads: false,
+    callSiteSources: undefined,
   };
 
   if (property) {
@@ -223,8 +227,7 @@ export function createBinding(
   // An alias only ever names a canonical binding, so one hop reaches it.
   binding.canonical = isDirectAlias(binding) ? binding.aliasOf : binding;
 
-  setNextBindingId(id + 1);
-  getBindings().add(binding);
+  allBindings.add(binding);
   return binding;
 }
 

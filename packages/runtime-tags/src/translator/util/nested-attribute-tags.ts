@@ -5,7 +5,7 @@ import { generateUid } from "./generate-uid";
 import { getParentTag } from "./get-parent-tag";
 import { getTagName } from "./get-tag-name";
 import { isConditionTag } from "./is-core-tag";
-import { createOutputState } from "./state";
+import { createOutputMap } from "./state";
 
 export interface AttrTagMeta {
   name: string;
@@ -27,17 +27,11 @@ declare module "@marko/compiler/dist/types" {
 
 // Per program because the analyze-owned meta outlives the per-output AST
 // clone, and each translate mints its own uids from its own counters.
-const [getAttrTagIdentifiers] = createOutputState(
-  () => new WeakMap<AttrTagMeta, string>(),
-);
+const attrTagIdentifiers = createOutputMap<AttrTagMeta, string>();
 export function getAttrTagIdentifier(meta: AttrTagMeta): t.Identifier {
-  const identifiers = getAttrTagIdentifiers();
-  let name = identifiers.get(meta);
-  if (!name) {
-    identifiers.set(meta, (name = generateUid(meta.name)));
-  }
-
-  return t.identifier(name);
+  return t.identifier(
+    attrTagIdentifiers.ensure(meta, (tagMeta) => generateUid(tagMeta.name)),
+  );
 }
 
 export function getAttrTagPaths(tag: t.NodePath<t.MarkoTag>) {

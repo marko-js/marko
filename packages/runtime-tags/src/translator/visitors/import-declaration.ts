@@ -5,6 +5,7 @@ import {
   importNamed,
   loadFileForImport,
   resolveRelativePath,
+  type TemplateFile,
 } from "@marko/compiler/babel-utils";
 
 import type { LoadTrigger } from "../../html/assets";
@@ -25,7 +26,7 @@ import {
   importRuntime,
   importRuntimeFeature,
 } from "../util/runtime";
-import { createOutputState } from "../util/state";
+import { createOutputMap } from "../util/state";
 import {
   getImportFacts,
   getLoadAttr,
@@ -42,11 +43,9 @@ declare module "@marko/compiler/dist/types" {
   }
 }
 
-const [getHtmlLoadWrapped] = createOutputState(() => new Map<string, string>());
+const htmlLoadWrapped = createOutputMap<string, string>();
 // The trigger each load import declares, which every load of it waits for.
-export const [getLoadTriggers] = createOutputState(
-  () => new Map<LoadImportConfig, t.Identifier>(),
-);
+export const loadTriggers = createOutputMap<LoadImportConfig, t.Identifier>();
 
 export default {
   analyze(importDecl) {
@@ -123,9 +122,7 @@ export default {
 
       // The page entry links eager templates only; a lazy one arrives through
       // its own load entry.
-      (file.path.node.extra.loadImports ??= new Set()).add(
-        loadFile.opts.filename,
-      );
+      (file.path.node.extra.loadImports ??= new Set()).add(loadFile.filename);
 
       // The compat dynamic tag this child renders through cannot read the load
       // config, so it would reference a binding this import no longer declares.
@@ -174,7 +171,7 @@ export default {
             let trigger: t.Identifier | undefined;
             if (triggerExpr) {
               trigger = generateUidIdentifier(`load_${local.name}_trigger`);
-              getLoadTriggers().set(loadImport, trigger);
+              loadTriggers.set(loadImport, trigger);
               statements.push(
                 t.variableDeclaration("const", [
                   t.variableDeclarator(trigger, triggerExpr),
@@ -191,7 +188,7 @@ export default {
               const load = t.arrowFunctionExpression(
                 [getUnusedParamIdentifier()],
                 dynamicImport(
-                  resolveRelativePath(file, loadFile.opts.filename),
+                  resolveRelativePath(file, loadFile.filename),
                   t.arrowFunctionExpression(
                     [t.identifier("mod")],
                     toMemberExpression(t.identifier("mod"), "default"),
@@ -231,21 +228,20 @@ export default {
 // Same-file lazy imports of one template share the first wrapper's triggers;
 // diverging triggers only meaningfully conflict across files, out of scope here.
 export function ensureHtmlLoadWrapped(
-  loadFile: t.BabelFile,
+  loadFile: TemplateFile,
   getTemplate: () => t.Identifier,
   triggers: LoadTrigger[] | undefined,
 ) {
   const markoOpts = getMarkoOpts();
-  const loadWrapped = getHtmlLoadWrapped();
   const readyId = getReadyId(loadFile)!;
-  const existing = loadWrapped.get(readyId);
+  const existing = htmlLoadWrapped.get(readyId);
   if (existing) return existing;
 
-  markoOpts.linkAssets!.onAsset("load", loadFile.opts.filename, readyId);
+  markoOpts.linkAssets!.onAsset("load", loadFile.filename, readyId);
 
   const template = getTemplate();
   const wrappedName = generateUid(`${template.name}_withLoadAssets`);
-  loadWrapped.set(readyId, wrappedName);
+  htmlLoadWrapped.set(readyId, wrappedName);
   getProgram().node.body.push(
     t.markoScriptlet(
       [
@@ -305,7 +301,7 @@ function trackRegisteredImports(importDecl: t.NodePath<t.ImportDeclaration>) {
         {
           registryId: childFile.metadata.marko.id,
           exportName: "default",
-          filename: childFile.opts.filename,
+          filename: childFile.filename,
         },
         new Set(),
       );

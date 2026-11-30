@@ -73,7 +73,11 @@ import {
   writeHTMLResumeStatements,
 } from "../../util/signals";
 import { ensureSlot } from "../../util/slots";
-import { createOutputState } from "../../util/state";
+import {
+  createOutputFlag,
+  createOutputMap,
+  createOutputSet,
+} from "../../util/state";
 import * as structure from "../../util/structure";
 import { isControllableAttr } from "../../util/tag-facts";
 import {
@@ -93,16 +97,12 @@ import * as ClassHydration from "./constants/class-hydration";
 
 // Keys of the statements a program adds once: a Class-API interop registration
 // is keyed by its shared renderer, however many tags reference it.
-const [getAddedStatementKeys] = createOutputState(() => new Set<string>());
+const addedStatementKeys = createOutputSet<string>();
 // This output renders a Class API tag, so it loads the compat runtime first.
-export const [needsCompat, setNeedsCompat] = createOutputState(() => false);
-const [getCompatBoundaryCalls] = createOutputState<
-  Map<string, t.CallExpression>
->(() => new Map());
+export const compat = createOutputFlag();
+const compatBoundaryCalls = createOutputMap<string, t.CallExpression>();
 function pushStatementOnce(key: string, statement: t.Statement) {
-  const keys = getAddedStatementKeys();
-  if (keys.has(key)) return false;
-  keys.add(key);
+  if (!addedStatementKeys.add(key)) return false;
   getProgram().node.body.push(statement);
   return true;
 }
@@ -306,7 +306,7 @@ export default {
           return;
         }
 
-        setNeedsCompat(true);
+        compat.enable();
 
         if (t.isStringLiteral(tagExpression)) {
           tagExpression = importDefault(
@@ -349,14 +349,14 @@ export default {
                   ),
             );
             if (pushed && registration) {
-              getCompatBoundaryCalls().set(classId, registration);
+              compatBoundaryCalls.set(classId, registration);
             }
           }
 
           // The registration is per renderer but the mode is per call site, so one
           // that cannot preserve drops it for the rest; preserving measured larger.
           if (!preserveBoundary) {
-            const emitted = getCompatBoundaryCalls().get(classId);
+            const emitted = compatBoundaryCalls.get(classId);
             if (emitted) emitted.arguments.length = 2;
           }
         } else {

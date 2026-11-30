@@ -13,7 +13,7 @@ import {
 import * as ContentType from "./constants/content-type";
 import type * as Step from "./constants/step";
 import * as StructureKind from "./constants/structure-kind";
-import { createAnalysisMemo } from "./cyclic-memo";
+import { createOutputMemo } from "./cyclic-memo";
 import { isForSelectorClosure } from "./for-selector";
 import { generateUid, generateUidIdentifier } from "./generate-uid";
 import { isCoreTag, isCoreTagName } from "./is-core-tag";
@@ -37,13 +37,13 @@ import {
   setParamReasonGroups,
 } from "./reasons";
 import { type Slot } from "./slots";
-import {
-  bindingLandsRetained,
-  getContentSites,
-  getReasonForBinding,
-} from "./solve-reasons";
+import { getContentSites, getReasonForBinding } from "./solve-reasons";
 import { ALWAYS, mergeSources, type Sources } from "./sources";
-import { createOutputSectionState } from "./state";
+import {
+  createOutputSectionRecord,
+  createOutputSectionValue,
+  type States,
+} from "./state";
 import { getPlaceholderContentType } from "./static-text";
 import { getTagContentType, getTagFacts } from "./tag-facts";
 import analyzeTagNameType, { TagNameType } from "./tag-name-type";
@@ -181,6 +181,11 @@ export interface Section {
     | undefined;
   /** Content a known child never reads, which no output renders. */
   dropped: boolean;
+  /** When client code reads its renderer, settled by the solve. */
+  rendererReason: undefined | Reason;
+  /** The content lands in a retained read as more than a dynamic tag's name,
+   * where client code may read it as is. Settled by the solve. */
+  landsRetained: boolean;
   hasAbortSignal: boolean;
   /** Count of distinct `$signal` expression roots; analyze allocates each
    * root's abort id from this so translates read, never re-derive. */
@@ -211,6 +216,8 @@ export interface Section {
   // Null for a section compiled output never renders (class-API interop
   // bodies); recorders skip it and descendants inherit it.
   structure: StructureOp[] | null;
+  /** The states of the output building it. */
+  outputStates: States | undefined;
 }
 
 /** A control flow tag's extra once analyzed: its branches render at its node. */
@@ -299,6 +306,8 @@ export function ensureBodySection(
       knownTags: undefined,
       derives: undefined,
       dropped: !!extra.dropped,
+      rendererReason: undefined,
+      landsRetained: false,
       hasAbortSignal: false,
       abortSignalExprs: 0,
       readsOwner: false,
@@ -306,6 +315,7 @@ export function ensureBodySection(
       hasReturnedVar: false,
       branch: undefined,
       structure: parentSection && !parentSection.structure ? null : [],
+      outputStates: undefined,
     };
     if (parentSection) {
       section.program = parentSection.program;
@@ -358,12 +368,14 @@ export function getSection(path: t.NodePath) {
   return section;
 }
 
-export const [getScopeIdIdentifier] = createOutputSectionState<t.Identifier>(
+export const getScopeIdIdentifier = createOutputSectionRecord<t.Identifier>(
   (section) => generateUidIdentifier(`scope${section.id}_id`),
 );
 
-export const [getBranchRendererArgs, setBranchRendererArgs] =
-  createOutputSectionState<
+// Written after the program's sections write their signals, for each branch tag's
+// renderer to read, so neither made from an initializer nor where read.
+export const branchRendererArgs =
+  createOutputSectionValue<
     [
       template?: t.Expression,
       walks?: t.Expression,
@@ -381,10 +393,9 @@ export function forEachSection(fn: (section: Section) => void) {
 // tag it cannot resolve receives), the closures and loop keys it reads that its
 // owners may not write.
 export function getDynamicTagContentClosures(section: Section) {
-  const { derives } = section;
   if (
     section.branchExpr?.tagNameType === TagNameType.DynamicTag ||
-    (derives && some(derives.binding, bindingLandsRetained, derives.properties))
+    section.landsRetained
   ) {
     return bindingUtil.filter(
       getClosuresFromAbove(section, section, new Set()),
@@ -537,7 +548,7 @@ export function isKnownChild(section: Section) {
 
 // Whether resumed text leading the section may follow text the server wrote with
 // no mark; `undefined` at a template's root edge, which its caller decides.
-export const [getSectionTextBefore] = createAnalysisMemo(
+export const getSectionTextBefore = createOutputMemo(
   computeSectionTextBefore,
   // A cycle reaches the section again at its own start, adding no text before it.
   false,

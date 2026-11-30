@@ -97,7 +97,7 @@ import {
   setSectionDebugVar,
 } from "../../util/signals";
 import { ensureSlot } from "../../util/slots";
-import { createOutputState } from "../../util/state";
+import { createOutputMap } from "../../util/state";
 import * as structure from "../../util/structure";
 import { controllableElements, getTagFacts } from "../../util/tag-facts";
 import analyzeTagNameType, { TagNameType } from "../../util/tag-name-type";
@@ -115,7 +115,7 @@ import * as writer from "../../util/writer";
 const kNodeOp = Symbol("native tag structure node");
 const kNativeAttrs = Symbol("native tag attrs");
 
-const htmlSelectArgs = new WeakMap<
+const htmlSelectArgs = createOutputMap<
   t.MarkoTag,
   {
     helper: "_attr_select_value" | "_attrs_select_value";
@@ -1782,11 +1782,8 @@ function buildPrecomputedClass(
 
 // Class markup declared once per output for each distinct value, shared by every
 // element writing it: a precomputed table, or markup computed as the module loads.
-const [getModuleClassMarkups] = createOutputState(
-  () => new Map<string, t.Identifier>(),
-);
+const moduleClassMarkups = createOutputMap<string, t.Identifier>();
 function ensureModuleClassMarkup(key: string, build: () => t.Expression) {
-  const moduleClassMarkups = getModuleClassMarkups();
   let id = moduleClassMarkups.get(key);
   if (!id) {
     moduleClassMarkups.set(key, (id = generateUidIdentifier("class")));

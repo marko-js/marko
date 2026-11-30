@@ -136,11 +136,7 @@ export function translateLoadTag(path, tagName, relativePath) {
   } else {
     const { linkAssets } = markoOpts;
     const childFile = loadFileForTag(path);
-    linkAssets.onAsset(
-      "load",
-      childFile.opts.filename,
-      childFile.metadata.marko.id,
-    );
+    linkAssets.onAsset("load", childFile.filename, childFile.metadata.marko.id);
     loadArgs = [
       t.stringLiteral(childFile.metadata.marko.id),
       t.arrowFunctionExpression([], t.identifier(tagName)),

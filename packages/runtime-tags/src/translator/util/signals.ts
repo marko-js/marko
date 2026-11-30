@@ -94,7 +94,12 @@ import {
 import { replaceMethodNode, simplifyFunction } from "./simplify-fn";
 import { findSectionSlot, findSlot, type PlaceSlot, SlotKind } from "./slots";
 import { sourcesUtil } from "./sources";
-import { createOutputState, createOutputSectionState } from "./state";
+import {
+  createOutputArray,
+  createOutputMap,
+  createOutputSectionArray,
+  createOutputSectionRecord,
+} from "./state";
 import { toOnlyExpressionOrBlock } from "./to-only-or-block";
 import { toMemberExpression, toObjectProperty } from "./to-property-name";
 import {
@@ -143,13 +148,14 @@ export interface Signal {
   inline: { value: t.Expression | undefined } | undefined;
   export: boolean;
   extraArgs: t.Expression[] | undefined;
+  extraArgsTranslated: boolean;
   prependStatements: t.Statement[] | undefined;
   buildAssignment:
     | ((valueSection: Section, value: t.Expression) => t.Expression | undefined)
     | undefined;
 }
 
-export const [getSignals] = createOutputSectionState<Map<unknown, Signal>>(
+export const getSignals = createOutputSectionRecord<Map<unknown, Signal>>(
   () => new Map(),
 );
 // Registered content's closures its owners' scope flushes may lack, by section:
@@ -190,7 +196,7 @@ export function getContentClosureValues(bodySection: Section) {
   return { scope, levels: levels.reverse() };
 }
 
-const [getScopeProperties] = createOutputSectionState<
+const getScopeProperties = createOutputSectionRecord<
   Map<string, { expression: t.Expression; reason: Reason }>
 >(() => new Map());
 export function writeSlot(
@@ -208,7 +214,7 @@ export function writeSlot(
   }
 }
 
-const [getSectionDebugVars] = createOutputSectionState<
+const getSectionDebugVars = createOutputSectionRecord<
   Map<string, [name: string, loc?: string]>
 >(() => new Map());
 // Names a runtime-serialized internal slot (eg a controllable's handler) in
@@ -227,36 +233,36 @@ export function setSectionDebugVar(
   }
 }
 
-const [getSectionWriteScopeBuilder, setSectionWriteScopeBuilder] =
-  createOutputSectionState<
-    undefined | ((expr: t.Expression) => t.Expression)
-  >();
+// Each wraps the section's scope write in the order added.
+const writeScopeBuilders =
+  createOutputSectionArray<(writeCall: t.Expression) => t.Expression>();
 export function addWriteScopeBuilder(
   section: Section,
   builder: (writeCall: t.Expression) => t.Expression,
 ) {
-  const prev = getSectionWriteScopeBuilder(section);
-  setSectionWriteScopeBuilder(
-    section,
-    prev ? (expr) => builder(prev(expr)) : builder,
-  );
+  writeScopeBuilders.push(section, builder);
 }
 
-const htmlDynamicClosureInstancesIdentifier = new WeakMap<
+function buildScopeWrite(
+  writeCall: t.Expression,
+  build: (writeCall: t.Expression) => t.Expression,
+) {
+  return build(writeCall);
+}
+
+const htmlDynamicClosureInstancesIdentifier = createOutputMap<
   Signal,
   t.Identifier
 >();
 
-export const [getHTMLSectionStatements] = createOutputSectionState<
-  t.Statement[]
->(() => []);
+export const htmlSectionStatements = createOutputSectionArray<t.Statement>();
 
 // What a section's html renderer returns: its `<return>` value.
-const [getSectionReturnValueIdentifier, setReturnValueIdentifier] =
-  createOutputSectionState<t.Identifier | undefined>();
-export { setReturnValueIdentifier };
+export const getReturnValueIdentifier = createOutputSectionRecord(() =>
+  generateUidIdentifier("return"),
+);
 
-const [getBindingGetterIdMap] = createOutputSectionState<
+const getBindingGetterIdMap = createOutputSectionRecord<
   Map<Binding, t.Identifier>
 >(() => new Map());
 
@@ -343,6 +349,7 @@ export function getSignal(
         forceStore: false,
         inline: undefined,
         extraArgs: undefined,
+        extraArgsTranslated: false,
         prependStatements: undefined,
         buildAssignment: undefined,
       }),
@@ -908,12 +915,11 @@ function getSignalEffectIdentifier(signal: Signal) {
   return t.identifier(`${signal.identifier.name}__script`);
 }
 
-const hasTranslatedExtraArgs = new WeakSet<{ extraArgs?: t.Expression[] }>();
 const emptyExtraArgs: never[] = [];
-function getTranslatedExtraArgs(signal: { extraArgs?: t.Expression[] }) {
+function getTranslatedExtraArgs(signal: Signal) {
   if (signal.extraArgs) {
-    if (!hasTranslatedExtraArgs.has(signal)) {
-      hasTranslatedExtraArgs.add(signal);
+    if (!signal.extraArgsTranslated) {
+      signal.extraArgsTranslated = true;
       traverseReplace(signal, "extraArgs", replaceRenderNode);
     }
 
@@ -1266,7 +1272,6 @@ function pushInstancesAccessor(section: Section, accessors: t.Expression[]) {
 }
 
 export function writeRegisteredFns() {
-  const registeredFns = getRegisteredFns();
   const statements: t.Statement[] = [];
   for (const { node, extra } of registeredFns) {
     const { name, referencesScope } = extra;
@@ -1401,7 +1406,8 @@ export function writeHTMLResumeStatements(
             )),
           );
 
-          getHTMLSectionStatements(closure.section).push(
+          htmlSectionStatements.push(
+            closure.section,
             t.variableDeclaration("const", [
               t.variableDeclarator(
                 identifier,
@@ -1467,7 +1473,6 @@ export function writeHTMLResumeStatements(
   }
 
   const debug = !isOptimize();
-  const writeScopeBuilder = getSectionWriteScopeBuilder(section);
   const pendingProperties = getScopeProperties(section);
   const scopeProperties: t.ObjectProperty[] = [];
   const ifWritten = (reason: Reason, expr: t.Expression) => {
@@ -1563,10 +1568,16 @@ export function writeHTMLResumeStatements(
       }
     }
 
-    const writeCall = writeScopeBuilder
-      ? writeScopeBuilder(callRuntime("_scope", ...writeScopeArgs))
-      : callRuntime("_scope", ...writeScopeArgs);
-    const write = getExprIfWritten(section, sectionReason, writeCall);
+    const write = getExprIfWritten(
+      section,
+      sectionReason,
+      writeScopeBuilders
+        .get(section)
+        .reduce<t.Expression>(
+          buildScopeWrite,
+          callRuntime("_scope", ...writeScopeArgs),
+        ),
+    );
     if (write) body.push(t.expressionStatement(write));
   }
 
@@ -1604,7 +1615,7 @@ export function writeHTMLResumeStatements(
     }
   }
 
-  const additionalStatements = getHTMLSectionStatements(section);
+  const additionalStatements = htmlSectionStatements.get(section);
   if (body.length || additionalStatements.length) {
     body.unshift(
       t.variableDeclaration("const", [
@@ -1616,9 +1627,8 @@ export function writeHTMLResumeStatements(
 
   forEach(section.bindings, pushAssertHoist, body);
 
-  const returnIdentifier = getSectionReturnValueIdentifier(section);
-  if (returnIdentifier !== undefined) {
-    body.push(t.returnStatement(returnIdentifier));
+  if (section.returnValueExpr) {
+    body.push(t.returnStatement(getReturnValueIdentifier(section)));
   }
 }
 
@@ -1855,9 +1865,10 @@ function getBuildAssignment(extra: AssignedBindingExtra) {
   return getSignal(assignment.section, assignment).buildAssignment;
 }
 
-const [getRegisteredFns] = createOutputState<
-  { node: t.Function; extra: RegisteredFnExtra }[]
->(() => []);
+const registeredFns = createOutputArray<{
+  node: t.Function;
+  extra: RegisteredFnExtra;
+}>();
 export function replaceRegisteredFunctionNode(node: t.Node) {
   switch (node.type) {
     case "ClassMethod":
@@ -1910,7 +1921,7 @@ function registerFnExpression(node: t.Function) {
       );
     }
 
-    getRegisteredFns().push({ node, extra });
+    registeredFns.push({ node, extra });
     if (referencedLocals) {
       // The argument mirrors the locals scope `_resume_locals` serializes.
       const properties: t.ObjectExpression["properties"] = [];

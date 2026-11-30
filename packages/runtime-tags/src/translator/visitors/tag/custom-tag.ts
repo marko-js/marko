@@ -39,7 +39,7 @@ import {
   StructureKind,
 } from "../../util/sections";
 import { getSignal } from "../../util/signals";
-import { createOutputState } from "../../util/state";
+import { createOutputRecord } from "../../util/state";
 import * as structure from "../../util/structure";
 import { getTagRelativePath, tagNotFoundError } from "../../util/tag-name-type";
 import type { TemplateVisitor } from "../../util/visitors";
@@ -47,12 +47,12 @@ import * as writer from "../../util/writer";
 import {
   applyLoadTrigger,
   ensureHtmlLoadWrapped,
-  getLoadTriggers,
+  loadTriggers,
 } from "../import-declaration";
 
 // Caches the attr signal and setup declarations for a load import so they are
 // shared by all tags in a template using that import.
-const [getLoadIdentifiers] = createOutputState(() => ({
+const getLoadIdentifiers = createOutputRecord(() => ({
   signals: new Map<string, t.Identifier>(),
   setups: new Map<string, t.Identifier>(),
 }));
@@ -181,10 +181,10 @@ function translateDOM(tag: t.NodePath<t.MarkoTag>) {
   const tagName = getTagNameHint(node);
 
   if (loadConfig) {
-    const childFileName = childFile.opts.filename;
+    const childFileName = childFile.filename;
     const { signals, setups } = getLoadIdentifiers();
     // The import declared it, as it is above every use.
-    const triggerIdent = getLoadTriggers().get(loadConfig);
+    const triggerIdent = loadTriggers.get(loadConfig);
 
     knownTagTranslateDOM(
       tag,

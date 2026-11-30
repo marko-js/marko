@@ -7,15 +7,15 @@ import { analyzeAttributeTags, getAttrTagPaths } from "./nested-attribute-tags";
 import { concat, type OneMany, type Opt } from "./optional";
 import { type KnownExprs } from "./reasons";
 import { getSection, getSectionForBody, type Section } from "./sections";
-import { createAnalysisSectionState } from "./state";
+import { createAnalysisMap } from "./state";
 
-const [getTagContentDerives] = createAnalysisSectionState(
-  () =>
-    new Map<
-      t.NodePath<t.MarkoTag>,
-      { binding: OneMany<Binding>; exprs: KnownExprs | undefined }
-    >(),
-);
+const contentDerivesBySection = createAnalysisMap<
+  Section,
+  Map<
+    t.NodePath<t.MarkoTag>,
+    { binding: OneMany<Binding>; exprs: KnownExprs | undefined }
+  >
+>();
 
 export function setTagContentDerives(
   tag: t.NodePath<t.MarkoTag>,
@@ -23,13 +23,18 @@ export function setTagContentDerives(
   exprs?: KnownExprs,
 ) {
   if (binding) {
-    getTagContentDerives(getSection(tag)).set(tag, { binding, exprs });
+    contentDerivesBySection
+      .ensure(getSection(tag), () => new Map())
+      .set(tag, { binding, exprs });
   }
 }
 
 export function finalizeContentDerives(section: Section) {
-  for (const [tag, { binding, exprs }] of getTagContentDerives(section)) {
-    setContentDerives(tag, tag.node.extra!, binding, exprs);
+  const contentDerives = contentDerivesBySection.get(section);
+  if (contentDerives) {
+    for (const [tag, { binding, exprs }] of contentDerives) {
+      setContentDerives(tag, tag.node.extra!, binding, exprs);
+    }
   }
 }
 

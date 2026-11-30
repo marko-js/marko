@@ -20,10 +20,10 @@ import runtimeInfo from "../util/runtime-info";
 import { scopeIdentifier } from "../util/scope-read";
 import { ensureSection, getSection } from "../util/sections";
 import { addHTMLEffectCall, addStatement } from "../util/signals";
-import { createOutputSectionState } from "../util/state";
+import { createOutputSectionCounter } from "../util/state";
 import { propsToExpression, translateAttrs } from "../util/translate-attrs";
 
-const [getIndex, setIndex] = createOutputSectionState(() => 0);
+const lifecycleCounter = createOutputSectionCounter();
 
 export default {
   analyze(tag) {
@@ -66,8 +66,7 @@ export default {
 
       if (isOutputDOM()) {
         const translatedAttrs = translateAttrs(tag);
-        const index = getIndex(section);
-        setIndex(section, index + 1);
+        const index = lifecycleCounter.next(section);
         translatedAttrs.statements.push(
           t.expressionStatement(
             callRuntime(

@@ -9,7 +9,6 @@ import {
   propertiesUtil,
   type ReferencedBindings,
 } from "./bindings";
-import { getCallSiteSources } from "./known-tag";
 import {
   concat,
   forEach,
@@ -97,7 +96,7 @@ export function mapBodyParams(
     seen ??= new Set();
     if (!seen.has(param)) {
       seen.add(param);
-      mapped = mergeSources(mapped, getCallSiteSources(param));
+      mapped = mergeSources(mapped, param.callSiteSources);
     }
     return false;
   });

@@ -1,19 +1,17 @@
 import path from "path";
 
 import type { types as t } from "@marko/compiler";
+import type { TemplateFile } from "@marko/compiler/babel-utils";
 import { codeFrameColumns } from "@marko/compiler/internal/babel";
 import * as markoModules from "@marko/compiler/modules";
 
 export function buildAggregateError(
-  file: t.BabelFile,
+  file: t.BabelFile | TemplateFile,
   rootMsg: string,
   ...features: [string, t.Node][]
 ) {
   const err = new SyntaxError();
-  const fileName = path.relative(
-    markoModules.cwd,
-    file.opts.filename as string,
-  );
+  const fileName = path.relative(markoModules.cwd, file.filename);
   const finalMsg = `${rootMsg}:\n\n${features
     .map(
       ([msg, node]) =>
@@ -39,7 +37,7 @@ export function buildAggregateError(
   return err;
 }
 
-function getFrame(file: t.BabelFile, { loc }: t.Node) {
+function getFrame(file: t.BabelFile | TemplateFile, { loc }: t.Node) {
   return loc
     ? codeFrameColumns(
         file.code,

@@ -11,13 +11,13 @@ import {
   propertiesUtil,
 } from "./bindings";
 import {
-  createAnalysisMemo,
+  createOutputMemo,
   createPassMemo,
   createPathKeys,
   resetPassMemos,
 } from "./cyclic-memo";
 import { addKnownTagReasons, type KnownTagExtra } from "./known-tag";
-import { addFunctionReasons, getReferencesByFn } from "./module-registrations";
+import { addFunctionReasons, referencesByFn } from "./module-registrations";
 import {
   at,
   concat,
@@ -91,6 +91,15 @@ export function solveReasons(
     reasonsVersion = getReasonsVersion();
     forEachSectionReverse(solveSectionReasons);
   } while (reasonsVersion !== getReasonsVersion());
+  forEachSection(settleRenderer);
+}
+
+// What translate reads of who reads the section's renderer.
+function settleRenderer(section: Section) {
+  const { derives } = section;
+  section.rendererReason = getRendererReason(section);
+  section.landsRetained =
+    !!derives && some(derives.binding, landsRetainedAt, derives.properties);
 }
 
 // A scope is written when any slot in it is; its guards test the groups of
@@ -288,7 +297,7 @@ function addCallOwnerReason(call: KnownTagExtra, owner: Section) {
 // included.
 function addRegisteredFnReasons() {
   addFunctionReasons();
-  for (const fn of getReferencesByFn().keys()) {
+  for (const fn of referencesByFn.keys()) {
     const reason = fn.reason;
     if (reason) {
       const addReadReason = (binding: Binding) => {
@@ -342,12 +351,7 @@ export function getReasonForExpr(extra: t.NodeExtra): undefined | Reason {
   return extra.isEffect ? ALWAYS : exprReaders(extra).reason;
 }
 
-// Whether a binding's value lands in a retained read as more than a dynamic
-// tag's name, where client code may read it as is.
-export function bindingLandsRetained(
-  binding: Binding,
-  properties: Opt<string>,
-) {
+function landsRetainedAt(binding: Binding, properties: Opt<string>) {
   return !!(
     bindingReaders(getWalkKey(binding, properties)).lands & LANDS_RETAINED_INPUT
   );
@@ -382,7 +386,7 @@ const UNSEEN_SITES: ContentSites = { unseen: true };
 
 // The content sites of a value passed at a binding and path, shared by every
 // content section passed there.
-const [getSitesAt] = createAnalysisMemo(
+const getSitesAt = createOutputMemo(
   ([binding, properties]: [Binding, Opt<string> | true]): ContentSites => {
     let sites: Opt<t.MarkoTagExtra>;
     let deepSites: Opt<t.MarkoTagExtra>;

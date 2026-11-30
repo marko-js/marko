@@ -25,6 +25,7 @@ import isStatic from "./is-static";
 import {
   concat,
   forEach,
+  type OneMany,
   type Opt,
   type SortedOpt,
   push,
@@ -40,7 +41,7 @@ import {
   setReadsOwner,
 } from "./sections";
 import { ALWAYS } from "./sources";
-import { createAnalysisState } from "./state";
+import { createAnalysisArray, createAnalysisMap } from "./state";
 import { getMemberExpressionPropString } from "./to-property-name";
 
 export interface ReferencedFunctionExtra
@@ -542,7 +543,7 @@ function trackAssignment(
       idExtra.section = section;
       idExtra.exprRoot = getExprRoot(fnRoot || assignment).node.extra ??= {};
       idExtra.fnRoot = fnExtra;
-      getAssignments().push(idExtra);
+      assignments.push(idExtra);
 
       if (fnExtra) {
         fnExtra.section = section;
@@ -950,8 +951,7 @@ function mergeInto(
   nodes: (t.Node | undefined)[],
 ) {
   const targetExtra = extra as ReferencedExtra;
-  const readsByExpression = getReadsByExpression();
-  let reads = readsByExpression.get(targetExtra);
+  let reads = readsByExpression.get(targetExtra) ?? undefined;
   let { isEffect, retained } = targetExtra;
 
   for (const node of nodes) {
@@ -982,7 +982,7 @@ function mergeInto(
     }
   }
 
-  readsByExpression.set(targetExtra, reads);
+  readsByExpression.set(targetExtra, reads ?? null);
   targetExtra.isEffect = isEffect;
   targetExtra.retained = retained;
   targetExtra.spreadFrom = getSpreadOnlyBindings(reads);
@@ -1036,22 +1036,20 @@ export function setDerivedFrom(
   }
 }
 
-export const [getAssignments] = createAnalysisState<AssignedBindingExtra[]>(
-  () => [],
-);
+export const assignments = createAnalysisArray<AssignedBindingExtra>();
 
-export const [getReadsByExpression] = createAnalysisState(
-  () => new Map<ReferencedExtra, Opt<Read>>(),
-);
+// An expression merged with no reads is kept as `null`, which resolves as none.
+export const readsByExpression = createAnalysisMap<
+  ReferencedExtra,
+  OneMany<Read> | null
+>();
 
-export const [getReferenceFinalizers] = createAnalysisState<(() => void)[]>(
-  () => [],
-);
+export const referenceFinalizers = createAnalysisArray<() => void>();
 
 // Runs once reads, assignments, pruning and sources settle, before sections
 // link their closures and reasons propagate: a finalizer may add either.
 export function onFinalizeReferences(finalize: () => void) {
-  getReferenceFinalizers().push(finalize);
+  referenceFinalizers.push(finalize);
 }
 
 export function addRead(
@@ -1064,7 +1062,6 @@ export function addRead(
 ) {
   // Every read records the expression it sits in, before any merge.
   extra.exprRoot = exprRoot;
-  const readsByExpression = getReadsByExpression();
   const read: Read = {
     binding,
     holder: binding,
@@ -1083,7 +1080,7 @@ export function addRead(
   exprExtra.section = section;
   readsByExpression.set(
     exprExtra,
-    push(readsByExpression.get(exprExtra), read),
+    push(readsByExpression.get(exprExtra) ?? undefined, read),
   );
   return read;
 }
@@ -1130,10 +1127,9 @@ function untrackExpr(exprExtra: ReferencedExtra) {
     throw new Error("Cannot drop a merged reference");
   }
 
-  const readsByExpr = getReadsByExpression();
-  const reads = readsByExpr.get(exprExtra);
+  const reads = readsByExpression.get(exprExtra);
   if (reads) {
-    readsByExpr.delete(exprExtra);
+    readsByExpression.delete(exprExtra);
     forEach(reads, untrackRead, exprExtra);
   }
 }

@@ -1,10 +1,12 @@
 import { basename, dirname, join, relative, resolve, sep } from "path";
 
 import { type Config, types as t, type MarkoMeta } from "@marko/compiler";
-import type { TagDefinition } from "@marko/compiler/babel-utils";
+import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
 import markoModules from "@marko/compiler/modules";
 
+import { buildNodeError } from "../util/build-code-frame";
 import {
+  type CachedFile,
   type CompileFile,
   type FileOpts,
   type TagNode,
@@ -12,6 +14,7 @@ import {
 import { Hash } from "../util/quick-hash";
 import { resolveImport } from "../util/resolve";
 import { diagnosticWarn } from "./diagnostics";
+import { getFile } from "./get-file";
 import { resolveRelativePath } from "./imports";
 import { getTagDefForTagName } from "./taglib";
 
@@ -282,22 +285,25 @@ export function loadFileForTag(tag: TagPath) {
   }
 }
 
-export function loadFileForImport(file: t.BabelFile, request: string) {
-  const relativeRequest = resolveTagImport(file.path, request);
+export function loadFileForImport(
+  file: t.BabelFile | TemplateFile,
+  request: string,
+) {
+  const relativeRequest = resolveImportFrom(file, file.ast.program, request);
   if (relativeRequest) {
     let filename;
     if (relativeRequest[0] === ".") {
-      filename = resolve(file.opts.filename, "..", relativeRequest);
+      filename = resolve(file.filename, "..", relativeRequest);
     } else {
       // A package's template, through the file system the compile reads.
       filename = resolveImport(
-        file.markoOpts.fileSystem,
-        dirname(file.opts.filename),
+        getFile().markoOpts.fileSystem,
+        dirname(file.filename),
         relativeRequest,
       );
       if (!filename) {
         throw new Error(
-          `Cannot find module '${relativeRequest}' from '${file.opts.filename}'`,
+          `Cannot find module '${relativeRequest}' from '${file.filename}'`,
         );
       }
     }
@@ -305,32 +311,34 @@ export function loadFileForImport(file: t.BabelFile, request: string) {
   }
 }
 
+// `file` only says which template imports: what it loads compiles with the options
+// of the file being compiled, and a loaded template loading itself is itself.
 function resolveMarkoFile(
-  markoFile: t.BabelFile,
+  file: t.BabelFile | TemplateFile,
   filename: string,
-): CompileFile | undefined {
-  const file = markoFile as CompileFile;
-  if (filename === file.opts.filename) {
-    if (file.___compileStage === "analyze") {
-      return file;
-    }
-
-    return file.___getMarkoFile(file.code, file.opts, file.markoOpts);
+): CachedFile | undefined {
+  const { opts, markoOpts, ___getMarkoFile } = getFile() as CompileFile;
+  if (filename === file.filename) {
+    return "analyzing" in file
+      ? (file as CachedFile)
+      : ___getMarkoFile(file.code, opts, markoOpts);
   }
 
   // Analysis keeps references into each template it read, so later loads,
   // translate's included, get that same template rather than a newer cache entry.
-  const loadedFile = file.___loadedFiles.get(filename);
+  const { ___analyzedFiles, ___loadedFiles = ___analyzedFiles } =
+    file as CompileFile;
+  const loadedFile = ___loadedFiles.get(filename);
   if (loadedFile) return loadedFile;
 
   try {
-    const childFile = file.___getMarkoFile(
-      file.markoOpts.fileSystem.readFileSync(filename).toString("utf-8"),
-      createNewFileOpts(file.opts, filename),
-      file.markoOpts,
+    const childFile = ___getMarkoFile(
+      markoOpts.fileSystem.readFileSync(filename).toString("utf-8"),
+      createNewFileOpts(opts, filename),
+      markoOpts,
     );
 
-    file.___loadedFiles.set(filename, childFile);
+    ___loadedFiles.set(filename, childFile);
     // A `Set` while compiling; the compile result lists it.
     ((file.metadata.marko as { analyzedTags?: Set<string> }).analyzedTags ||=
       new Set()).add(filename);
@@ -412,9 +420,14 @@ export function getTemplateId(
 }
 
 export function resolveTagImport(path: t.NodePath, request: string) {
-  const {
-    hub: { file },
-  } = path;
+  return resolveImportFrom(path.hub.file, path.node, request);
+}
+
+function resolveImportFrom(
+  file: t.BabelFile | TemplateFile,
+  node: t.Node,
+  request: string,
+) {
   if (request[0] === "<") {
     const tagName = request.slice(1, -1);
     const tagDef = getTagDefForTagName(file, tagName);
@@ -423,7 +436,9 @@ export function resolveTagImport(path: t.NodePath, request: string) {
       tagEntry && resolveRelativePath(file, tagEntry, tagDef);
 
     if (!relativePath) {
-      throw path.buildCodeFrameError(
+      throw buildNodeError(
+        file,
+        node,
         `Unable to find entry point for custom tag <${tagName}>.`,
       );
     }

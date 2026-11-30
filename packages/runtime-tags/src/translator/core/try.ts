@@ -18,7 +18,7 @@ import { absentArg, callRuntime, importRuntimeFeature } from "../util/runtime";
 import runtimeInfo from "../util/runtime-info";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import {
-  getBranchRendererArgs,
+  branchRendererArgs,
   ensureSection,
   ensureBodySection,
   getScopeIdIdentifier,
@@ -203,7 +203,7 @@ export default {
               ]),
             );
           }
-          const [template, walks, setup] = getBranchRendererArgs(bodySection);
+          const [template, walks, setup] = branchRendererArgs.get(bodySection);
           return callRuntime(
             "_try",
             getScopeAccessorLiteral(nodeBinding, true),

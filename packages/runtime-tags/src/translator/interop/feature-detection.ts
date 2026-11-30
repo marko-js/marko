@@ -1,10 +1,12 @@
 import type { types as t } from "@marko/compiler";
 import {
   getFile,
+  getProgram,
   getTagDefForTagName,
   getTaglibLookup,
   hasMacro,
   isTransparentTag,
+  type TemplateFile,
 } from "@marko/compiler/babel-utils";
 
 import runtimeInfo from "../util/runtime-info";
@@ -19,29 +21,29 @@ type Feature = {
   type: FeatureType;
 };
 type FeatureState = {
-  file: t.BabelFile;
+  file: t.BabelFile | TemplateFile;
   feature?: Feature;
 };
 
-export function isTagsAPI(file = getFile()) {
-  const program = file.path;
-  const programExtra = (program.node.extra ??= {});
+export function isTagsAPI(file: t.BabelFile | TemplateFile = getFile()) {
+  const { program } = file.ast;
+  const programExtra = (program.extra ??= {});
   let { featureType } = programExtra;
 
   if (!featureType) {
     const lookup = getTaglibLookup(file);
-    const tagsDir = getTagsDir(lookup, file.opts.filename);
+    const tagsDir = getTagsDir(lookup, file.filename);
     const state: FeatureState = { file };
     if (tagsDir && !lookup.manualTagsDirs?.has(tagsDir)) {
       addFeature(
         state,
         FeatureType.Tags,
         "Template file within a tags directory",
-        program.node,
+        program,
       );
     }
 
-    scanBody(state, program.node.body, undefined);
+    scanBody(state, program.body, undefined);
     featureType =
       file.metadata.marko.api =
       programExtra.featureType =
@@ -172,11 +174,17 @@ function scanTag(
 
 // What `getTagDef` gives (and caches on the node), from the node and its
 // fully resolved name, since the scan builds no NodePath.
-function getNodeTagDef(file: t.BabelFile, tag: t.MarkoTag, fullName: string) {
+function getNodeTagDef(
+  file: t.BabelFile | TemplateFile,
+  tag: t.MarkoTag,
+  fullName: string,
+) {
   if (tag.tagDef === undefined) {
     const { name } = tag;
     tag.tagDef =
-      name.type !== "StringLiteral" || hasMacro(file.path, name.value)
+      name.type !== "StringLiteral" ||
+      // Only the file being compiled is scanned: one it loads knows its API.
+      hasMacro(getProgram(), name.value)
         ? null
         : getTagDefForTagName(file, fullName) || null;
   }
