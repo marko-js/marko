@@ -64,7 +64,7 @@ function onlyComparesKey(
         const resolved = read.extra.read;
         if (!resolved) return;
         if (resolvesTo(resolved, canonical)) {
-          const keyRead = read.comparedTo?.extra?.read;
+          const keyRead = read.comparedTo?.read;
           if (resolved.getter || !readsKey(keyRead, keyBinding)) {
             other = true;
           } else {
