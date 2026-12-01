@@ -71,17 +71,28 @@ var template_default = _template("a", (input) => {
 	}, $scope0_id) });
 	const $childScope3 = _peek_scope_id();
 	list_default({ item: $item4 });
-	_script($scope0_id, "a8");
+	_set_scope_reason(2);
+	let $item5;
+	forOf(items, (row) => $item5 = attrTags($item5, { content: _content("a8", () => {
+		const $scope6_reason = _scope_reason();
+		const $scope6_id = _scope_id();
+		_html(`<p>${_text_mark($scope6_id, "a", typeof row.idChange, _write_guard($scope6_reason, 0))}</p>`);
+		_write_if($scope6_reason, 0) && _scope($scope6_id, {});
+	}, $scope0_id) }));
+	const $childScope4 = _peek_scope_id();
+	list_default({ item: $item5 });
+	_script($scope0_id, "a9");
 	_scope($scope0_id, {
-		j: items,
-		l: $wi__input_show && r1.b,
-		m: $wi__input_show && r2,
-		o: $wi__input_show && firstExtra,
+		k: items,
+		m: $wi__input_show && r1.b,
+		n: $wi__input_show && r2,
+		p: $wi__input_show && firstExtra,
 		b: _existing_scope($childScope),
-		p: $wi__input_o && $b2__closures,
-		q: $wi__input_o && $r__closures,
+		q: $wi__input_o && $b2__closures,
+		r: $wi__input_o && $r__closures,
 		d: $wi__input_show && _existing_scope($childScope2),
-		r: $firstExtra__closures,
-		e: $wi__input_show && _existing_scope($childScope3)
+		s: $firstExtra__closures,
+		e: $wi__input_show && _existing_scope($childScope3),
+		f: _existing_scope($childScope4)
 	});
 }, 1);

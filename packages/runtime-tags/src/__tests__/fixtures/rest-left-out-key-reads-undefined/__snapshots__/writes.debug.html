@@ -1,0 +1,38 @@
+<p>1<!--M_$1 #text/0-->
+  <!>undefined<!--M_$1 #text/1-->
+    <!>{"b":2}<!--M_$1 #text/2-->
+</p>
+<p>1<!--M_$2 #text/0-->
+  <!>undefined<!--M_$2 #text/1-->
+    <!>undefined<!--M_$2 #text/2-->
+</p>
+<p>undefined<!--M_$3 #text/0-->
+  <!>{"b":2}<!--M_$3 #text/1-->
+</p>
+<p>2<!--M_$4 #text/0-->
+  <!>undefined<!--M_$4 #text/1-->
+</p><!--M_|3 #text/2 4-->
+<p>2<!--M_$5 #text/0-->
+  <!>undefined<!--M_$5 #text/1-->
+</p><button class=update>Update</button><!--M_$1 #button/6--><button
+  class=toggle>Toggle</button><!--M_$1 #button/7-->
+<script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+      "BranchScopes:#text/5": _(5),
+      obj_a: 1,
+      obj_b: 2,
+      show: !0,
+      "#childScope/3": _(2),
+      "ClosureScopes:show/19": new Set([_(3)]),
+      "#childScope/4": _(3)
+    }, 1, {
+      b: 2,
+      _: _(1)
+    }, 1, {
+      _: _(1)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/rest-left-out-key-reads-undefined/template.marko_0 1"
+  ];
+  M._.w()
+</script>

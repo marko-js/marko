@@ -1,0 +1,20 @@
+static function rows() {
+  return [
+    {
+      active: true,
+      id: "i",
+      isActive() {
+        return String(this.active);
+      },
+    },
+  ];
+}
+static function count() {
+  return this.length;
+}
+
+<for|{ active, ...rest }| of=rows()>
+  <p>${rest.id} ${String(rest.hasOwnProperty("active"))} ${rest.isActive()}</p>
+</for>
+<const/[first, ...others]=[count, count]/>
+<p>${first.name} ${others[0]()}</p>

@@ -1,0 +1,10 @@
+<const/{ value, ...rest }=input/>
+<const/{ valueChange: picked }=rest/>
+<p>${typeof rest.valueChange} ${typeof picked}</p>
+<p>${Object.keys(rest).join()} ${rest.label}</p>
+<const/{ label, ...unpicked }=input/>
+<p>${label} ${Object.keys(unpicked).join()}</p>
+<const/{ label: copied, ...inner }=rest/>
+<p>${copied} ${Object.keys(inner).join()}</p>
+<const/{ value: other }=input/>
+<const/reset() { other = "" }/>

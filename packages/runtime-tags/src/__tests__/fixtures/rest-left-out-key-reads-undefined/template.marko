@@ -1,0 +1,22 @@
+<let/obj={ a: 1, b: 2 }/>
+<let/show=true/>
+<const/{ a, ...rest }=obj/>
+<const/{ a: again, ...others }=rest/>
+<p>${a} ${String(again)} ${JSON.stringify(others)}</p>
+<pick a=obj.a b=obj.b/>
+<define/Show|{ a, ...r1 }|>
+  <const/{ a: picked, ...q1 }=r1/>
+  <p>${String(picked)} ${JSON.stringify(q1)}</p>
+  <if=show>
+    <const/{ b, ...q2 }=r1/>
+    <p>${b} ${String(q2.a)}</p>
+  </if>
+</define>
+<Show a=obj.a b=obj.b/>
+<const/on=true/>
+<if=on>
+  <const/{ b: b2, ...q3 }=rest/>
+  <p>${b2} ${String(q3.a)}</p>
+</if>
+<button.update onClick() { obj = { a: obj.a + 2, b: obj.b + 2 } }>Update</button>
+<button.toggle onClick() { show = !show }>Toggle</button>

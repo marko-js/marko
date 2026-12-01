@@ -380,7 +380,8 @@ export const propertiesUtil = new Sorted(function compareProperties(
   return a < b ? -1 : a > b ? 1 : 0;
 });
 
-// Whether the binding, or any alias of it (transitively), passes `test`.
+// Whether the binding, or any alias or property alias of it (transitively),
+// passes `test`.
 export function someAlias(
   binding: Binding,
   test: (binding: Binding) => boolean,
@@ -388,6 +389,11 @@ export function someAlias(
   if (test(binding)) return true;
   if (binding.aliases) {
     for (const alias of binding.aliases) {
+      if (someAlias(alias, test)) return true;
+    }
+  }
+  if (binding.propertyAliases) {
+    for (const alias of binding.propertyAliases.values()) {
       if (someAlias(alias, test)) return true;
     }
   }
@@ -441,6 +447,17 @@ export function isRest(binding: Binding): binding is Alias {
     binding.aliasOf !== undefined &&
     (binding.excludeProperties !== undefined ||
       binding.restOffset !== undefined)
+  );
+}
+
+// A key its pattern picks, or one's change handler, which assignments may leave
+// out once settled; nothing assigns an attribute tag `<for>`'s loop params.
+export function mayLeaveOut({ excludeProperties, type }: Binding, key: string) {
+  return (
+    propertiesUtil.has(excludeProperties, key) ||
+    (type !== BindingType.local &&
+      key.endsWith("Change") &&
+      propertiesUtil.has(excludeProperties, key.slice(0, -"Change".length)))
   );
 }
 

@@ -1501,6 +1501,23 @@ function writeAttrsToSignals(
       );
     }
   }
+
+  // No attribute holds a key the rest leaves out, which is always `undefined`.
+  const { rest } = paramsTree;
+  if (rest?.properties) {
+    for (const name in rest.properties) {
+      if (propertiesUtil.has(rest.binding.excludeProperties, name)) {
+        writeToSignal(
+          info,
+          info.getBindingIdentifier(
+            rest.properties[name].binding,
+            `${hint}_${name}`,
+          ),
+          undefined,
+        );
+      }
+    }
+  }
 }
 
 // Calls a child signal with the child scope (and the value it takes) when

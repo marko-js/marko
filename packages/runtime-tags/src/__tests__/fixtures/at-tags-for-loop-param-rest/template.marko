@@ -31,3 +31,12 @@
     </@item>
   </if>
 </list>
+
+<list>
+  <for|row| of=items>
+    <@item>
+      <const/{ id, ...rest }=row/>
+      <p>${typeof rest.idChange}</p>
+    </@item>
+  </for>
+</list>

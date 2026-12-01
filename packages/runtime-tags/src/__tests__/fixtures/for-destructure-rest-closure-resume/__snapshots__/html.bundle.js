@@ -4,19 +4,19 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let show = true;
 	_html(`<button id=toggle>toggle</button>${_el_mark($scope0_id, "a")}`);
-	_for_of(input.items, ({ id, ...rest }) => {
+	_for_of(input.items, ({ id, extra: $temp_extra }) => {
 		const $scope1_id = _scope_id();
 		_if(() => {
 			{
 				const $scope3_id = _scope_id();
-				_html(`<span>${_text_mark($scope3_id, "a", id, $wg__input_items)}:${_text_mark($scope3_id, "b", rest.extra, $wg__input_items * 2)}</span>`);
+				_html(`<span>${_text_mark($scope3_id, "a", id, $wg__input_items)}:${_text_mark($scope3_id, "b", $temp_extra, $wg__input_items * 2)}</span>`);
 				_scope($scope3_id, {});
 				return 0;
 			}
 		}, $scope1_id, "a", 1, 1, 0, 0, 1);
 		_scope($scope1_id, {
 			d: id,
-			e: rest.extra,
+			e: $temp_extra,
 			_: _scope_with_id($scope0_id)
 		});
 	}, 0, $scope0_id, "b", 1, $wg__input_items);

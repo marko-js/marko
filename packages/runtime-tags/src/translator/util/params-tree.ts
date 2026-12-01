@@ -1,6 +1,11 @@
 import { getProgram } from "@marko/compiler/babel-utils";
 
-import { type Binding, isTemplateParam, propertiesUtil } from "./bindings";
+import {
+  type Binding,
+  isTemplateParam,
+  propertiesUtil,
+  someAlias,
+} from "./bindings";
 import { generateUid } from "./generate-uid";
 import { forEach, type SortedOpt } from "./optional";
 
@@ -37,7 +42,7 @@ export function exposeParamsTree(
     let aliasCount = 0;
     if (binding.aliases) {
       for (const alias of binding.aliases) {
-        if (!bodyAnalyzed || isPossiblyRead(alias)) {
+        if (!bodyAnalyzed || someAlias(alias, isRead)) {
           restAlias = alias;
           if (++aliasCount > 1) break;
         }
@@ -106,19 +111,8 @@ function isDirectContentBinding(binding: Binding) {
 
 // Pruning keeps an alias of an analyzed body only if something reads it or an
 // alias of it; a reference to an alias reads what it aliases.
-function isPossiblyRead(alias: Binding): boolean {
-  if (alias.reads) return true;
-  if (alias.aliases) {
-    for (const nested of alias.aliases) {
-      if (isPossiblyRead(nested)) return true;
-    }
-  }
-  if (alias.propertyAliases) {
-    for (const prop of alias.propertyAliases.values()) {
-      if (isPossiblyRead(prop)) return true;
-    }
-  }
-  return false;
+function isRead(binding: Binding) {
+  return !!binding.reads;
 }
 
 function hasSupersetExcludeProperties(
