@@ -20,9 +20,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope3_id = _scope_id();
 		_html("loading");
 	}, void 0, "__tests__/template.marko_3*content");
-	_html(`</body>${_el_mark($scope0_id, "#body/0")}`), _trailers("</html>");
+	_trailers("</body></html>");
 	_scope($scope0_id, {
 		dark,
-		"ClosureScopes:dark/3": $dark__closures
+		"ClosureScopes:dark/3": $dark__closures,
+		"#body/0": _document_body
 	}, "__tests__/template.marko", 0, { dark: "2:6" });
 }, 1);

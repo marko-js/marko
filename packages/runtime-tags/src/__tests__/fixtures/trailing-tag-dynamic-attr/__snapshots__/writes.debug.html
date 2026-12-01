@@ -1,14 +1,16 @@
 <html>
 
-<body><button>Toggle</button><!--M_$1 #button/1--></body><!--M_$1 #body/0-->
-<script>
-  WALKER_RUNTIME("M")("_");
-  M._.r = [_ => [1, {
-      toggle: !1
-    }],
-    "packages/runtime-tags/src/__tests__/fixtures/trailing-tag-dynamic-attr/template.marko_0 1"
-  ];
-  M._.w()
-</script>
+<body><button>Toggle</button><!--M_$1 #button/1-->
+  <script>
+    WALKER_RUNTIME("M")("_");
+    M._.r = [_ => [1, {
+        toggle: !1,
+        "#body/0": document.body
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/trailing-tag-dynamic-attr/template.marko_0 1"
+    ];
+    M._.w()
+  </script>
+</body>
 
 </html>

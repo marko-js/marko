@@ -3,7 +3,10 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	let n = 0;
-	_html(`<html${_attr("lang", input.lang)}><head><title>t</title>${_flush_head()}</head><body><button>${_text_mark($scope0_id, "c", n)}</button>${_el_mark($scope0_id, "b")}`), _trailers(`</body></html>${_el_mark($scope0_id, "a", _write_guard($scope0_reason, 0))}`);
+	_html(`<html${_attr("lang", input.lang)}><head><title>t</title>${_flush_head()}</head><body><button>${_text_mark($scope0_id, "c", n)}</button>${_el_mark($scope0_id, "b")}`), _trailers("</body></html>");
 	_script($scope0_id, "a0");
-	_scope($scope0_id, { g: n });
+	_scope($scope0_id, {
+		g: n,
+		a: _write_if($scope0_reason, 0) && _document_element
+	});
 }, 1);

@@ -79,12 +79,9 @@ export function flushInto(
 export function markNode(
   path: t.NodePath<t.MarkoTag | t.MarkoPlaceholder>,
   nodeBinding: Binding,
-  deferred?: boolean,
 ) {
   if (isOutputHTML() && isMarkerWritten(nodeBinding)) {
-    // Deferred markers ride the stream trailer alongside a deferred end tag
-    // (html/body), keeping the marker adjacent to the element it resumes.
-    writeTo(path, deferred)`${callRuntime(
+    writeTo(path)`${callRuntime(
       "_el_mark",
       getScopeIdIdentifier(nodeBinding.section),
       getScopeAccessorLiteral(nodeBinding),

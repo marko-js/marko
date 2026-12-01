@@ -158,6 +158,10 @@ DOM association has two encodings:
   when cloning new client branches.
 - SSR **resume comments** (`html/writer.ts`, `dom/resume.ts`) attach existing
   nodes/ranges to scopes and reconstruct owners, branches, keys, and await state.
+  `<html>` and `<body>` take none: their end tags stay in the stream trailer,
+  after the last walk, and their scope flush writes them as
+  `document.documentElement` and `document.body` (`_document_element`,
+  `_document_body`).
 
 Unread static DOM needs neither accessor nor marker. Single-node/only-child
 proofs reuse existing nodes/parents; `<!>` separates otherwise ambiguous dynamic
