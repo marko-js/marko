@@ -4,19 +4,19 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let show = true;
 	_html(`<button id=toggle>toggle</button>${_el_mark($scope0_id, "#button/0")}`);
-	_for_of(input.items, ({ id, ...rest }) => {
+	_for_of(input.items, ({ id, extra: $temp_extra }) => {
 		const $scope1_id = _scope_id();
 		_if(() => {
 			if (show) {
 				const $scope3_id = _scope_id();
-				_html(`<span>${_text_mark($scope3_id, "#text/0", id, $wg__input_items)}:${_text_mark($scope3_id, "#text/1", rest.extra, $wg__input_items * 2)}</span>`);
+				_html(`<span>${_text_mark($scope3_id, "#text/0", id, $wg__input_items)}:${_text_mark($scope3_id, "#text/1", $temp_extra, $wg__input_items * 2)}</span>`);
 				_scope($scope3_id, {}, "__tests__/template.marko", "4:4");
 				return 0;
 			}
 		}, $scope1_id, "#text/0", 1, 1, 0, 0, 1);
 		_scope($scope1_id, {
 			id,
-			$temp_extra: rest.extra,
+			$temp_extra,
 			_: _scope_with_id($scope0_id)
 		}, "__tests__/template.marko", "3:2", {
 			id: "3:8",

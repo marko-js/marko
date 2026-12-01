@@ -103,7 +103,7 @@ import {
 import { toOnlyExpressionOrBlock } from "./to-only-or-block";
 import { toMemberExpression, toObjectProperty } from "./to-property-name";
 import {
-  destructureAssignedChangeHandlers,
+  addImplicitPatternKeys,
   getRestPattern,
   withRestFallback,
 } from "./translate-var";
@@ -1368,7 +1368,7 @@ export function writeHTMLResumeStatements(
     for (const param of (bodyPath as t.NodePath<t.MarkoTagBody>).get(
       "params",
     )) {
-      destructureAssignedChangeHandlers(param);
+      addImplicitPatternKeys(param);
     }
   }
 

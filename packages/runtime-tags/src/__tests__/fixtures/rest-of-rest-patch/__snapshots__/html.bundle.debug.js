@@ -2,7 +2,7 @@
 var echo_default = _template("__tests__/tags/echo/index.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const { skip, ...r } = input;
+	const { skip } = input;
 	_html(`<em>${_text_mark($scope0_id, "#text/0", skip, _write_guard($scope0_reason, 1))}${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 2) * 2)}</em>`);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/tags/echo/index.marko", 0);
 });

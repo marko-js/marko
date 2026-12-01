@@ -52,8 +52,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope4_reason = _scope_reason();
 			const $scope4_id = _scope_id();
 			_html(`<p${_attrs(r2, "#p/0", $scope4_id, "p")}>${_text_mark($scope4_id, "#text/1", r1.b, _write_guard($scope0_reason, 1))}</p>${_el_mark($scope4_id, "#p/0")}`);
-			_script($scope4_id, "__tests__/template.marko_4_r2#0:12");
-			_subscribe($wi__input_o && $r__closures, _subscribe($wi__input_o && $b2__closures, _scope($scope4_id, { _: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id) }, "__tests__/template.marko", "19:6", { "EventAttributes:#p/0": ["...r2", "21:13"] }), "__tests__/template.marko_4_b#0:11/subscribe"), "__tests__/template.marko_4_r2#0:12/subscribe");
+			_script($scope4_id, "__tests__/template.marko_4_r2#0:13");
+			_subscribe($wi__input_o && $r__closures, _subscribe($wi__input_o && $b2__closures, _scope($scope4_id, { _: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id) }, "__tests__/template.marko", "19:6", { "EventAttributes:#p/0": ["...r2", "21:13"] }), "__tests__/template.marko_4_b#0:12/subscribe"), "__tests__/template.marko_4_r2#0:13/subscribe");
 		}, $scope0_id) });
 	}
 	const $childScope2 = _peek_scope_id();
@@ -68,13 +68,23 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			forOf([0], (items) => {
 				const $scope5_id = _scope_id();
 				_html(`<i>${_text_mark($scope5_id, "#text/0", firstExtra)}</i>`);
-				_subscribe($firstExtra__closures, _scope($scope5_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "30:8"), "__tests__/template.marko_5_firstExtra#0:14/subscribe");
+				_subscribe($firstExtra__closures, _scope($scope5_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "30:8"), "__tests__/template.marko_5_firstExtra#0:15/subscribe");
 			});
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "28:6");
 		}, $scope0_id) });
 	}
 	const $childScope3 = _peek_scope_id();
 	list_default({ item: $item4 });
+	_set_scope_reason(2);
+	let $item5;
+	forOf(items, (row) => $item5 = attrTags($item5, { content: _content("__tests__/template.marko_6*content", () => {
+		const $scope6_reason = _scope_reason();
+		const $scope6_id = _scope_id();
+		_html(`<p>${_text_mark($scope6_id, "#text/0", typeof row.idChange, _write_guard($scope6_reason, 0))}</p>`);
+		_write_if($scope6_reason, 0) && _scope($scope6_id, {}, "__tests__/template.marko", "37:6");
+	}, $scope0_id) }));
+	const $childScope4 = _peek_scope_id();
+	list_default({ item: $item5 });
 	_script($scope0_id, "__tests__/template.marko_0");
 	_scope($scope0_id, {
 		items,
@@ -82,11 +92,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		r2: $wi__input_show && r2,
 		firstExtra: $wi__input_show && firstExtra,
 		"#childScope/1": _existing_scope($childScope),
-		"ClosureScopes:b/15": $wi__input_o && $b2__closures,
-		"ClosureScopes:r2/16": $wi__input_o && $r__closures,
+		"ClosureScopes:b/16": $wi__input_o && $b2__closures,
+		"ClosureScopes:r2/17": $wi__input_o && $r__closures,
 		"#childScope/3": $wi__input_show && _existing_scope($childScope2),
-		"ClosureScopes:firstExtra/17": $firstExtra__closures,
-		"#childScope/4": $wi__input_show && _existing_scope($childScope3)
+		"ClosureScopes:firstExtra/18": $firstExtra__closures,
+		"#childScope/4": $wi__input_show && _existing_scope($childScope3),
+		"#childScope/5": _existing_scope($childScope4)
 	}, "__tests__/template.marko", 0, {
 		items: "1:6",
 		b: "20:16",

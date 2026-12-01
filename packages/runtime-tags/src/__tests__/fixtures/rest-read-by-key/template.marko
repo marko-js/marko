@@ -1,0 +1,45 @@
+static class Row {
+  constructor(n) {
+    this.a = n;
+  }
+  get label() {
+    return "label" + this.a;
+  }
+}
+
+<let/n=1/>
+<for|{ a, ...rest }| of=[new Row(n)]>
+  <p>${a} ${rest.label}</p>
+  <if=n>
+    <const/$temp_label="shadow"/>
+    <p>${rest.label} ${$temp_label}</p>
+  </if>
+</for>
+<const/rows=[
+  { a: n, c: n, e: n, nested: { d: n, f: n, deep: { h: n, i: n } } },
+]/>
+<for|{ a, ...r1 }| of=rows>
+  <const/{ c: picked, ...q1 }=r1/>
+  <p>${a} ${picked} ${q1.e}</p>
+</for>
+<for|{ a, ...r1 }| of=rows>
+  <const/{ nested: { d, ...r2 } }=r1/>
+  <p>${a} ${JSON.stringify(r2)}</p>
+</for>
+<for|{ a, ...r1 }| of=rows>
+  <const/{ nested: { deep: { h, ...r3 } } }=r1/>
+  <p>${a} ${JSON.stringify(r3)}</p>
+</for>
+<for|{ a, ...r1 }| of=rows>
+  <p>${r1.nested.f}</p>
+</for>
+<for|{ a, ...r1 }| of=rows>
+  <if=n>
+    <const/{ nested: { d, ...r2 } }=r1/>
+    <p>${JSON.stringify(r2)}</p>
+  </if>
+</for>
+<for|{ a, ...r1 }| of=rows>
+  <p>unread</p>
+</for>
+<button onClick() { n++ }>Update</button>

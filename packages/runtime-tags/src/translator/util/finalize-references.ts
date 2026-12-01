@@ -95,7 +95,6 @@ export function finalizeReferences() {
   settleAssignments();
   pruneBindings();
   removeDroppedAssignments();
-  excludeAssignedChangeHandlers();
   resolveReads(intersectionsBySection);
   forEachSection(finalizeContentDerives);
   resolveBindings();
@@ -108,12 +107,23 @@ export function finalizeReferences() {
   return intersectionsBySection;
 }
 
-// Only emitted assignments count, so pruning can ask each binding directly.
+// Only emitted assignments count, so pruning can ask each binding directly. Any
+// assignment leaves its change handler out of each rest beside its property.
 function settleAssignments() {
   for (const idExtra of assignments) {
+    const binding = idExtra.assignment;
     if (inEmittedExpr(idExtra)) {
-      const binding = idExtra.assignment;
       binding.assignments = push(binding.assignments, idExtra);
+    }
+    if (binding.property !== undefined && binding.aliasOf!.aliases) {
+      for (const alias of binding.aliasOf!.aliases) {
+        if (propertiesUtil.has(alias.excludeProperties, binding.property)) {
+          alias.excludeProperties = propertiesUtil.add(
+            alias.excludeProperties,
+            binding.property + "Change",
+          );
+        }
+      }
     }
   }
 }
@@ -134,32 +144,6 @@ function removeDroppedAssignments() {
     if (!inEmittedExpr(idExtra)) {
       const binding = idExtra.assignment;
       binding.assignments = filter(binding.assignments, inEmittedExpr);
-    }
-  }
-}
-
-// Translate pulls an assigned property's change handler out of its pattern, so
-// the rest of that same pattern no longer holds it.
-function excludeAssignedChangeHandlers() {
-  const excluded = new Set<Binding>();
-  for (const { assignment: binding } of assignments) {
-    if (
-      binding.assignments &&
-      binding.aliasOf &&
-      binding.property !== undefined &&
-      !excluded.has(binding)
-    ) {
-      excluded.add(binding);
-      if (binding.aliasOf.aliases) {
-        for (const alias of binding.aliasOf.aliases) {
-          if (propertiesUtil.has(alias.excludeProperties, binding.property)) {
-            alias.excludeProperties = propertiesUtil.add(
-              alias.excludeProperties,
-              binding.property + "Change",
-            );
-          }
-        }
-      }
     }
   }
 }

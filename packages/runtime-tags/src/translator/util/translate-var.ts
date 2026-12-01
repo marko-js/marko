@@ -1,18 +1,32 @@
 import { types as t } from "@marko/compiler";
 
-import { type Alias, type Binding, getDeclaredAlias, isRest } from "./bindings";
+import {
+  type Alias,
+  type Binding,
+  getDeclaredAlias,
+  isRest,
+  propertiesUtil,
+} from "./bindings";
 import {
   forEachIdentifier,
   forEachIdentifierPath,
 } from "./for-each-identifier";
 import { generateUidIdentifier } from "./generate-uid";
-import { getDeclaredBindingExpression } from "./get-declared-binding-expression";
+import {
+  getDeclaredBindingExpression,
+  getRestKeyName,
+  isRestReadByKey,
+} from "./get-declared-binding-expression";
 import { isOptimize } from "./marko-config";
-import { toArray } from "./optional";
+import { some, type SortedOpt, toArray } from "./optional";
 import { insertStatementBefore } from "./replace-with-statements";
 import { importRuntime } from "./runtime";
 import { getSection, type Section } from "./sections";
-import { toMemberExpression, toPropertyName } from "./to-property-name";
+import {
+  getLiteralName,
+  toMemberExpression,
+  toPropertyName,
+} from "./to-property-name";
 import { getWriteReason, isEverWritten } from "./write-guard";
 
 export default function translateVar(
@@ -56,7 +70,7 @@ export default function translateVar(
     );
   }
 
-  destructureAssignedChangeHandlers(tag.get("var"));
+  addImplicitPatternKeys(tag.get("var"));
 
   const declaration = t.variableDeclaration(kind, [
     t.variableDeclarator(tagVar, initialValue),
@@ -68,9 +82,9 @@ export default function translateVar(
   }
 }
 
-// Assigning a destructured name calls its change handler, which the pattern
-// destructures beside it unless the template names the handler.
-export function destructureAssignedChangeHandlers(pattern: t.NodePath<any>) {
+// The keys a pattern takes beyond those written: an assigned name's handler, one
+// its rest leaves out, and those read through a rest the server does not build.
+export function addImplicitPatternKeys(pattern: t.NodePath<any>) {
   forEachIdentifierPath(pattern, (id) => {
     const binding = id.node.extra?.binding;
     if (
@@ -89,6 +103,51 @@ export function destructureAssignedChangeHandlers(pattern: t.NodePath<any>) {
             t.identifier(changeBinding.name),
           ),
         );
+      }
+    } else if (binding && isRest(binding) && isRestReadByKey(binding)) {
+      // No copy is built for it: its pattern takes each key read through it.
+      const pattern = getDestructurePattern(id)!;
+      const value = binding.aliasOf;
+      id.parentPath.remove();
+      if (getDeclaredAlias(value) === binding && value.propertyAliases) {
+        for (const [key, alias] of value.propertyAliases) {
+          if (!propertiesUtil.has(binding.excludeProperties, key)) {
+            pattern.pushContainer(
+              "properties",
+              t.objectProperty(
+                toPropertyName(key),
+                t.identifier(getRestKeyName(alias)),
+              ),
+            );
+          }
+        }
+      }
+    } else if (
+      binding &&
+      isRest(binding) &&
+      some(
+        binding.excludeProperties,
+        isLeftOutHandler,
+        binding.excludeProperties,
+      )
+    ) {
+      // Its rest also leaves out the change handler of an assigned key it names.
+      const pattern = getDestructurePattern(id)!;
+      const keys = new Set<string>();
+      for (const { node } of pattern.get("properties")) {
+        if (node.type === "ObjectProperty") keys.add(getLiteralName(node.key)!);
+      }
+      for (const key of keys) {
+        const changeName = key + "Change";
+        if (
+          !keys.has(changeName) &&
+          propertiesUtil.has(binding.excludeProperties, changeName)
+        ) {
+          pattern.unshiftContainer(
+            "properties",
+            toExcludedProperty(changeName),
+          );
+        }
       }
     }
   });
@@ -189,12 +248,9 @@ function translateRest(
   const from = getDeclaredAlias(source) || source;
   let target: t.NodePath = tag;
   let inPlace = true;
-  if (
-    rest.section !== getSection(tag) &&
-    isEverWritten(rest.section, getWriteReason(rest))
-  ) {
-    // Its own section serializes it, so declares it whether or not this tag
-    // renders.
+  if (rest.section !== getSection(tag) && isWrittenThrough(rest)) {
+    // Its own section serializes it, or a key read from it, so declares it
+    // whether or not this tag renders.
     target = getSectionTarget(tag, rest.section);
     inPlace = false;
   }
@@ -208,6 +264,16 @@ function translateRest(
       ),
     ]),
   );
+}
+
+function isWrittenThrough(binding: Binding): boolean {
+  if (isEverWritten(binding.section, getWriteReason(binding))) return true;
+  if (binding.propertyAliases) {
+    for (const alias of binding.propertyAliases.values()) {
+      if (isWrittenThrough(alias)) return true;
+    }
+  }
+  return false;
 }
 
 // The pattern taking `rest` out of `from`'s value. One alone in a function
@@ -279,6 +345,14 @@ function toShorthandExcludedProperty(name: string) {
   if (!t.isValidIdentifier(name)) return toExcludedProperty(name);
   const id = t.identifier(name);
   return t.objectProperty(id, id, false, true);
+}
+
+// A change handler a rest leaves out beside its key, as an assignment makes it.
+function isLeftOutHandler(key: string, excludeProperties: SortedOpt<string>) {
+  return (
+    key.endsWith("Change") &&
+    propertiesUtil.has(excludeProperties, key.slice(0, -"Change".length))
+  );
 }
 
 function getDestructurePattern(id: t.NodePath<t.Identifier>) {

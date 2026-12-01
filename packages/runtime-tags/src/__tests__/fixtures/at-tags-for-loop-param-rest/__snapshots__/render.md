@@ -25,6 +25,12 @@
 <i>
   x
 </i>
+<p>
+  undefined
+</p>
+<p>
+  undefined
+</p>
 ```
 
 # Update
@@ -57,6 +63,12 @@ document.querySelector("#rename").click();
 <i>
   x!
 </i>
+<p>
+  undefined
+</p>
+<p>
+  undefined
+</p>
 ```
 ## Change
 ```

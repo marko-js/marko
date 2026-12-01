@@ -12,6 +12,7 @@ import {
   ensurePropertyAlias,
   isRest,
   isIndexProperty,
+  mayLeaveOut,
   isOwnBinding,
   propertiesUtil,
   getNearestDeclared,
@@ -263,7 +264,24 @@ export function trackVarReferences(
     if (target) {
       const { excludeProperties, restOffset } = target;
       if (isRest(target)) {
+        const rest = target;
         target = target.aliasOf;
+        // A pattern picking a key the rest may leave out reads the rest, except of
+        // an attribute tag `<for>` param, whose content cannot declare that rest.
+        if (
+          tagVar.type === "ObjectPattern" &&
+          rest.type !== BindingType.local
+        ) {
+          for (const prop of tagVar.properties) {
+            if (
+              prop.type === "ObjectProperty" &&
+              mayLeaveOut(rest, getPatternKey(tag.scope, prop))
+            ) {
+              target = rest;
+              break;
+            }
+          }
+        }
       }
       // An alias is read as what it aliases, so declares only a pattern holding
       // a rest.
@@ -670,30 +688,20 @@ function createBindingsAndTrackReferences(
       for (const prop of lVal.properties) {
         if (prop.type === "RestElement") {
           assertRestNotAssigned(scope, prop.argument);
+          // A rest of a rest is what neither leaves out of their value.
           createBindingsAndTrackReferences(
             prop.argument,
             type,
             scope,
             section,
-            patternBinding,
+            isRest(patternBinding) ? patternBinding.aliasOf : patternBinding,
             undefined,
             excludeProperties,
             undefined,
             declaresPattern,
           );
         } else {
-          let key: string;
-
-          if (!prop.computed && prop.key.type === "Identifier") {
-            key = prop.key.name;
-          } else if (prop.key.type === "StringLiteral") {
-            key = prop.key.value;
-          } else {
-            throw scope.path.hub.buildError(
-              prop.key,
-              "Only identifier and string literal keys are supported when destructuring.",
-            );
-          }
+          const key = getPatternKey(scope, prop);
 
           if (hasRest) {
             excludeProperties = propertiesUtil.add(excludeProperties, key);
@@ -783,6 +791,15 @@ function createBindingsAndTrackReferences(
   }
 }
 
+function getPatternKey(scope: t.Scope, prop: t.ObjectProperty) {
+  if (!prop.computed && prop.key.type === "Identifier") return prop.key.name;
+  if (prop.key.type === "StringLiteral") return prop.key.value;
+  throw scope.path.hub.buildError(
+    prop.key,
+    "Only identifier and string literal keys are supported when destructuring.",
+  );
+}
+
 // What a pattern destructures: the value or property it reads, else a new binding.
 function ensurePatternBinding(
   lVal: t.ObjectPattern | t.ArrayPattern,
@@ -861,6 +878,12 @@ function trackReference(
     }
     if (prop === undefined) break;
 
+    // A call passes the object it reads the function from as `this`, so a
+    // rest's method reads the rest, not the value it is taken from.
+    if (isInvokedFunction(root.parentPath) && !isEventOrChangeHandler(prop)) {
+      break;
+    }
+
     if (isRest(reference)) {
       if (reference.restOffset !== undefined) {
         // A shifted array rest only mirrors the source at offset indices;
@@ -869,13 +892,9 @@ function trackReference(
           prop = `${+prop + reference.restOffset}`;
           reference = reference.aliasOf;
         }
-      } else if (!propertiesUtil.has(reference.excludeProperties, prop)) {
+      } else if (!mayLeaveOut(reference, prop)) {
         reference = reference.aliasOf;
       }
-    }
-
-    if (isInvokedFunction(root.parentPath) && !isEventOrChangeHandler(prop)) {
-      break;
     }
 
     root = root.parentPath as
