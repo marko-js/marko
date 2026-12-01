@@ -1,5 +1,3 @@
-import path from "path";
-
 import { types as t } from "@marko/compiler";
 import {
   getFile,
@@ -26,6 +24,7 @@ import {
   isRegisteredFnExtra,
   type RegisteredFnExtra,
 } from "./references";
+import { relativePath, sibling } from "./relative-path";
 import { callRuntime, getRuntimePath, importRuntime } from "./runtime";
 import { getReasonForExpr, landsRetained } from "./solve-reasons";
 import { ALWAYS, mergeSources } from "./sources";
@@ -512,22 +511,13 @@ function resolveRegisterModule(
   { filename, exportName, registryId }: RegisteredExport,
 ) {
   const importer = file.opts.filename;
+  const template = relativePath(importer, filename);
   return getMarkoOpts().resolveVirtualDependency!(importer, {
-    virtualPath: `${relativePath(importer, filename)}.register-${exportName}.js`,
+    // Beside the template it registers, so that it imports it as a sibling.
+    virtualPath: `${template}.register-${exportName}.js`,
     code:
-      `import { ${exportName} as value } from "./${path.basename(filename)}";\n` +
+      `import { ${exportName} as value } from "${sibling(template)}";\n` +
       `import { _resumed } from "${getRuntimePath("dom")}";\n` +
       `_resumed${isValidPropertyIdentifier(registryId) ? `.${registryId}` : `[${JSON.stringify(registryId)}]`} = value;\n`,
   })!;
-}
-
-// The module is placed beside the template it registers, so that it can import
-// it as a sibling. `resolveRelativePath` would name a template in another
-// package by that package, which resolves somewhere else entirely.
-function relativePath(from: string, to: string) {
-  const relative = path
-    .relative(path.dirname(from), to)
-    .split(path.sep)
-    .join("/");
-  return relative.startsWith(".") ? relative : `./${relative}`;
 }

@@ -412,6 +412,54 @@ describe("compiler/compile", () => {
     });
   });
 
+  describe("lazy loads", () => {
+    it("places a lazily loaded package tag's modules beside it", () => {
+      const project = fs.realpathSync(
+        fs.mkdtempSync(path.join(os.tmpdir(), "marko-lazy-")),
+      );
+      const write = (file, src) => {
+        fs.mkdirSync(path.dirname(path.join(project, file)), {
+          recursive: true,
+        });
+        fs.writeFileSync(path.join(project, file), src);
+      };
+      try {
+        write("node_modules/ui-lib/package.json", '{"name":"ui-lib"}');
+        write(
+          "node_modules/ui-lib/badge.marko",
+          '<p>${input.value}</p>\n<script>console.log("loaded")</script>\n',
+        );
+        const page = path.join(project, "src/page.marko");
+        const named = [];
+        compileSync(
+          'import Badge from "ui-lib/badge.marko" with { load: "idle" }\n<let/show=true>\n<button onClick() { show = !show }/>\n<if=show>\n  <Badge value=1/>\n</if>\n',
+          page,
+          {
+            translator,
+            output: "dom",
+            cache: new Map(),
+            linkAssets: { runtime: "asset-runtime", onAsset() {} },
+            resolveVirtualDependency(_from, { virtualPath }) {
+              named.push(virtualPath);
+              return virtualPath;
+            },
+          },
+        );
+        // Relative to the page, not by the package's name, which would resolve
+        // to no such file.
+        assert.ok(named.length > 0);
+        for (const virtualPath of named) {
+          assert.ok(
+            virtualPath.startsWith("../node_modules/ui-lib/badge.marko."),
+            virtualPath,
+          );
+        }
+      } finally {
+        fs.rmSync(project, { recursive: true, force: true });
+      }
+    });
+  });
+
   describe("template id", () => {
     it("keeps paths with unusual characters distinct", () => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), "marko-id-"));
