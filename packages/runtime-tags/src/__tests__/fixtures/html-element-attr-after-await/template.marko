@@ -1,0 +1,12 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/theme="light"/>
+<html class=theme>
+  <head>
+    <title>t</title>
+  </head>
+  <body>
+    <await|label|=resolveAfter("dark", 1)>
+      <button onClick() { theme = label }>${theme}</button>
+    </await>
+  </body>
+</html>

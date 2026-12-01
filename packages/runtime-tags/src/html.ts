@@ -51,7 +51,11 @@ export {
   _try,
 } from "./html/control-flow";
 export { _content, _content_resume, _dynamic_tag } from "./html/dynamic-tag";
-export { register as _resume } from "./html/serializer";
+export {
+  _document_body,
+  _document_element,
+  register as _resume,
+} from "./html/serializer";
 export { forIn, forOf, forTo, forUntil } from "./common/for";
 export { _template } from "./html/template";
 export {

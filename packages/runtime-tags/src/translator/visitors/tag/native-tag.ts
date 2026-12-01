@@ -95,8 +95,9 @@ import {
   addHTMLEffectCall,
   addStatement,
   setSectionDebugVar,
+  writeSlot,
 } from "../../util/signals";
-import { ensureSlot } from "../../util/slots";
+import { ensureSlot, findSlot } from "../../util/slots";
 import { createOutputMap } from "../../util/state";
 import * as structure from "../../util/structure";
 import { controllableElements, getTagFacts } from "../../util/tag-facts";
@@ -822,12 +823,15 @@ export default {
         const skipEndTag = isEndTagWrittenByBranch(nodeBinding);
         const markerReason =
           !skipEndTag && nodeBinding && getWriteReason(nodeBinding);
-        const write = writer.writeTo(
-          tag,
-          // `</html>` defers even when marked (its `#html/0` marker resolves to
-          // the root); `</body>` can't — its marker resolves positionally.
-          tagName === "html" || (!markerReason && tagName === "body"),
-        );
+        // The client reads these from its document, so the scope holds them and
+        // their end tags go to the trailer, after the last walk.
+        const documentNode =
+          tagName === "html"
+            ? "_document_element"
+            : tagName === "body"
+              ? "_document_body"
+              : undefined;
+        const write = writer.writeTo(tag, !!documentNode);
 
         const { content, spreadContent } = tagExtra[kNativeAttrs]!;
         // Its body was replaced with a content attribute write.
@@ -889,7 +893,11 @@ export default {
         }
 
         if (markerReason) {
-          writer.markNode(tag, nodeBinding, tagName === "html");
+          if (documentNode) {
+            writeSlot(findSlot(nodeBinding), importRuntime(documentNode));
+          } else {
+            writer.markNode(tag, nodeBinding);
+          }
         }
 
         replaceWithStatements(tag, statements);

@@ -20,9 +20,10 @@ var template_default = _template("a", (input) => {
 		_scope_id();
 		_html("loading");
 	}, void 0, "a2");
-	_html(`</body>${_el_mark($scope0_id, "a")}`), _trailers("</html>");
+	_trailers("</body></html>");
 	_scope($scope0_id, {
 		c: dark,
-		d: $dark__closures
+		d: $dark__closures,
+		a: _document_body
 	});
 }, 1);

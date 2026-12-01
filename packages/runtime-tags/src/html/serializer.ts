@@ -302,8 +302,14 @@ const KNOWN_FUNCTIONS = /* @__PURE__ */ (() =>
     [WeakMap, "WeakMap"],
     [WeakSet, "WeakSet"],
   ]))();
+// The page's `<html>` and `<body>` elements, which the client reads from its
+// document.
+export const _document_element = {};
+export const _document_body = {};
 const KNOWN_OBJECTS = /* @__PURE__ */ (() =>
   new Map<object, string>([
+    [_document_element, "document.documentElement"],
+    [_document_body, "document.body"],
     [Atomics, "Atomics"],
     [console, "console"],
     [globalThis, "globalThis"],
