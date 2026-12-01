@@ -1,5 +1,19 @@
 # @marko/runtime-tags
 
+## 6.5.4
+
+### Patch Changes
+
+- [#4790](https://github.com/marko-js/marko/pull/4790) [`3cf8b54`](https://github.com/marko-js/marko/commit/3cf8b543343d26d18f5466fd6c1d7647c783d1a6) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - A rest leaves out the change handler of a property picked beside it whenever the template assigns that property, through any name and even where the assignment is never used. `rest.valueChange` is then `undefined` and spreading the rest leaves it out, on the server and in the browser alike; before, the two could disagree and the result depended on whether the assignment was used.
+
+- [#4790](https://github.com/marko-js/marko/pull/4790) [`3cf8b54`](https://github.com/marko-js/marko/commit/3cf8b543343d26d18f5466fd6c1d7647c783d1a6) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - On the server, a rest read only through keys it keeps is no longer copied; its pattern takes those keys, as the browser already reads them. A member such a rest would not have copied (inherited, or not enumerable) now renders on the server as it does in the browser.
+
+- [#4792](https://github.com/marko-js/marko/pull/4792) [`1ee08e4`](https://github.com/marko-js/marko/commit/1ee08e4652df87c13d50f7b12f87537de1b701e3) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Fix client code that reads or writes the `<html>` element (a dynamic attribute, a spread, an event handler or a tag variable) after a server render resumes. The element's resume comment followed `</html>`, after the page's last script, so the client never found the element; the resume data now tells the client to read it from `document.documentElement`. A `<body>` that client code reads now resumes the same way (`document.body`), so its `</body>` stays at the end of the document after the page's last script, as it already did for a `<body>` the client never reads.
+
+- [#4790](https://github.com/marko-js/marko/pull/4790) [`3cf8b54`](https://github.com/marko-js/marko/commit/3cf8b543343d26d18f5466fd6c1d7647c783d1a6) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Calling a method of a rest (`rest.hasOwnProperty("id")`, `rest.format()`, `others[0]()`) calls it on the rest, as JavaScript does: the server render no longer throws a `ReferenceError`, and the client no longer calls it on the value the rest is taken from.
+
+- [#4790](https://github.com/marko-js/marko/pull/4790) [`3cf8b54`](https://github.com/marko-js/marko/commit/3cf8b543343d26d18f5466fd6c1d7647c783d1a6) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - A key a rest leaves out reads as `undefined` wherever it is read from the rest: picked by a tag variable (`<const/{ a: again }=rest/>`), read through a `<define>` body's rest param, or read from a rest taken inside an `<if>`. The browser read the key from the value the rest was taken from, or rendered nothing, and the server could throw.
+
 ## 6.5.3
 
 ### Patch Changes
