@@ -26,6 +26,7 @@ import {
   isRegisteredFnExtra,
   type RegisteredFnExtra,
 } from "./references";
+import { relativePath } from "./relative-path";
 import { callRuntime, getRuntimePath, importRuntime } from "./runtime";
 import { getReasonForExpr, landsRetained } from "./solve-reasons";
 import { ALWAYS, mergeSources } from "./sources";
@@ -513,21 +514,11 @@ function resolveRegisterModule(
 ) {
   const importer = file.opts.filename;
   return getMarkoOpts().resolveVirtualDependency!(importer, {
+    // Beside the template it registers, so that it imports it as a sibling.
     virtualPath: `${relativePath(importer, filename)}.register-${exportName}.js`,
     code:
       `import { ${exportName} as value } from "./${path.basename(filename)}";\n` +
       `import { _resumed } from "${getRuntimePath("dom")}";\n` +
       `_resumed${isValidPropertyIdentifier(registryId) ? `.${registryId}` : `[${JSON.stringify(registryId)}]`} = value;\n`,
   })!;
-}
-
-// The module is placed beside the template it registers, so that it can import
-// it as a sibling. `resolveRelativePath` would name a template in another
-// package by that package, which resolves somewhere else entirely.
-function relativePath(from: string, to: string) {
-  const relative = path
-    .relative(path.dirname(from), to)
-    .split(path.sep)
-    .join("/");
-  return relative.startsWith(".") ? relative : `./${relative}`;
 }
