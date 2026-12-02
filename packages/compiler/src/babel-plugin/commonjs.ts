@@ -177,6 +177,8 @@ export function toCommonJS(file: CompileFile) {
 
   // The program without its module syntax; what it imported and exported, recorded.
   const statements: t.Statement[] = [];
+  // Babel marks a module an ES module's only when it has an export declaration.
+  let hasExports = false;
   for (let i = 0; i < body.length; i++) {
     const node = body[i];
     switch (node.type) {
@@ -208,11 +210,13 @@ export function toCommonJS(file: CompileFile) {
         break;
       }
       case "ExportAllDeclaration": {
+        hasExports = true;
         const s = getSource(sources, sourceList, node.source.value);
         s.reexportAll = s.needsNamed = true;
         break;
       }
       case "ExportNamedDeclaration":
+        hasExports = true;
         if (node.declaration) {
           forEachDeclaredId(node.declaration, pushLocal, locals);
           inheritComments(node.declaration, node);
@@ -238,7 +242,8 @@ export function toCommonJS(file: CompileFile) {
         }
         break;
       case "ExportDefaultDeclaration": {
-        // Every template has one, assigned where it is declared.
+        // Every template but a hydrate entry has one, assigned where it is declared.
+        hasExports = true;
         const { declaration } = node;
         if (
           declaration.type === "FunctionDeclaration" ||
@@ -296,9 +301,9 @@ export function toCommonJS(file: CompileFile) {
 
   // A function's export comes first, as it is hoisted; any other's follows its declaration,
   // and an import's its require.
-  const headers: t.Statement[] = [
-    exportAssignment("__esModule", t.booleanLiteral(true)),
-  ];
+  const headers: t.Statement[] = hasExports
+    ? [exportAssignment("__esModule", t.booleanLiteral(true))]
+    : [];
   const after = new Map<Declaration, t.Statement[]>();
   // Each exported local binding's export names.
   const exportNames = new Map<string, string[]>();
