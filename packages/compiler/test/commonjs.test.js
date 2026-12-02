@@ -65,6 +65,14 @@ describe("compiler/commonjs", () => {
     assert.equal(exports.__esModule, true);
   });
 
+  it("leaves a module with no exports, as a hydrate entry, unmarked, as Babel did", () => {
+    const config = {
+      output: "hydrate",
+      resolveVirtualDependency: (_, { virtualPath }) => virtualPath,
+    };
+    assert.deepEqual(run("<div/>", {}, { config }), {});
+  });
+
   it("reads each import through its module, so it stays live", () => {
     const live = { __esModule: true, value: 1 };
     const exports = run(
