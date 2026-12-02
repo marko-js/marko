@@ -542,7 +542,7 @@ export const _show = /*@__PURE__*/ withBranches(
       const startNode = range[AccessorProp.StartNode];
       if (
         range[AccessorProp.Id] &&
-        (startNode as Partial<Element>).tagName === "T"
+        (startNode as Partial<Element>).localName === "t"
       ) {
         if (display) {
           startNode.replaceWith(
@@ -716,7 +716,7 @@ export let _dynamic_tag = /*@__PURE__*/ withBranches(
             nodeAccessor,
             (inputIsArgs ? args[0] : args) || {},
             controllableSpreadHelpers[
-              (childScope[nodeAccessor] as Element).tagName
+              (childScope[nodeAccessor] as Element).localName
             ],
           );
 

@@ -153,13 +153,17 @@ function isIgnoredTag(
   | HTMLStyleElement
   | HTMLScriptElement {
   if (!isElement(node)) return false;
-  switch (node.tagName) {
-    case "T":
-    case "LINK":
-    case "TITLE":
-    case "STYLE":
+  if (node.localName === "t") return true;
+  // Only the HTML ones: an svg `<style>` or `<title>` is content to snapshot.
+  switch (
+    node.namespaceURI === "http://www.w3.org/1999/xhtml" &&
+    node.localName
+  ) {
+    case "link":
+    case "title":
+    case "style":
       return true;
-    case "SCRIPT":
+    case "script":
       switch ((node as HTMLScriptElement).type) {
         case "":
         case "module":

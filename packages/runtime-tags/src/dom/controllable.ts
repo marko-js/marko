@@ -44,7 +44,7 @@ export const controllableScripts: {
 /** The render pass equivalent, for a tag whose name is only known at run time;
  * a statically named tag passes its helper to `_attrs` instead. */
 export const controllableSpreadHelpers: {
-  [tagName: string]: ControllableSpreadHelper;
+  [localName: string]: ControllableSpreadHelper;
 } = {};
 
 export type ControllableSpreadHelper = (

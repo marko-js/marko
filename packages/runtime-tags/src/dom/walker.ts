@@ -130,7 +130,7 @@ export function getDebugKey(index: number, node: Node | string) {
   } else if (node.nodeType === NodeType.Comment) {
     return `#comment/${index}`;
   } else if (node.nodeType === NodeType.Element) {
-    return `#${(node as Element).tagName.toLowerCase()}/${index}`;
+    return `#${(node as Element).localName.toLowerCase()}/${index}`;
   }
 
   return index;

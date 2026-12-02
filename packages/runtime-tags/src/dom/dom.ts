@@ -240,7 +240,7 @@ function hasAttrAlias(
 ) {
   return (
     attr === "checked" &&
-    element.tagName === "INPUT" &&
+    element.localName === "input" &&
     "checkedValue" in nextAttrs
   );
 }
@@ -333,7 +333,7 @@ function attrsInternal(
           (events ||= scope[AccessorPrefix.EventAttributes + nodeAccessor] =
             {})[getEventType(name)] = value;
         } else if (
-          !(skip?.test(name) || (name === "content" && el.tagName !== "META"))
+          !(skip?.test(name) || (name === "content" && el.localName !== "meta"))
         ) {
           _attr(el, name, value);
         }

@@ -1,4 +1,4 @@
-// size: 25722 (min) 9631 (brotli)
+// size: 25730 (min) 9630 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -107,7 +107,7 @@ let _show = /*@__PURE__*/ withBranches((nodeAccessor, startNodeAccessor) => {
           ? scope[startNodeAccessor]
           : referenceNode.previousSibling));
     let startNode = range.S;
-    range.L && startNode.tagName === "T"
+    range.L && startNode.localName === "t"
       ? display && startNode.replaceWith((range.S = new Text()), ...startNode.childNodes)
       : display
         ? startNode.parentNode !== parentNode &&
@@ -177,7 +177,7 @@ let _dynamic_tag = /*@__PURE__*/ withBranches(
             childScope,
             "a",
             (inputIsArgs ? args[0] : args) || {},
-            controllableSpreadHelpers[childScope.a.tagName],
+            controllableSpreadHelpers[childScope.a.localName],
           ),
             (childScope.Ia || childScope.Ea) && queueEffect(childScope, dynamicTagScript));
         else if ((normalizedRenderer.g?.(childScope), normalizedRenderer.d)) {
@@ -1259,7 +1259,7 @@ function _attrs_content(scope, nodeAccessor, nextAttrs, controllable) {
     _attr_content(scope, nodeAccessor, nextAttrs?.content));
 }
 function hasAttrAlias(element, attr, nextAttrs) {
-  return attr === "checked" && element.tagName === "INPUT" && "checkedValue" in nextAttrs;
+  return attr === "checked" && element.localName === "input" && "checkedValue" in nextAttrs;
 }
 function _attrs_partial(scope, nodeAccessor, nextAttrs, skip, controllable) {
   let el = scope[nodeAccessor],
@@ -1302,7 +1302,7 @@ function attrsInternal(scope, nodeAccessor, nextAttrs, controllable) {
         isEventHandler(name)
           ? ((events ||= scope["I" + nodeAccessor] = {})[getEventType(name)] = value)
           : skip?.test(name) ||
-            (name === "content" && el.tagName !== "META") ||
+            (name === "content" && el.localName !== "meta") ||
             _attr(el, name, value);
     }
   }

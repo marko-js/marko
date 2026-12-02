@@ -10,8 +10,8 @@ import "./controllable-input.feat";
 import "./controllable-open.feat";
 import "./controllable-select.feat";
 
-controllableSpreadHelpers.INPUT = _controllable_input;
-controllableSpreadHelpers.TEXTAREA = _controllable_textarea;
-controllableSpreadHelpers.SELECT = _controllable_select;
-controllableSpreadHelpers.DETAILS = controllableSpreadHelpers.DIALOG =
+controllableSpreadHelpers.input = _controllable_input;
+controllableSpreadHelpers.textarea = _controllable_textarea;
+controllableSpreadHelpers.select = _controllable_select;
+controllableSpreadHelpers.details = controllableSpreadHelpers.dialog =
   _controllable_open;
