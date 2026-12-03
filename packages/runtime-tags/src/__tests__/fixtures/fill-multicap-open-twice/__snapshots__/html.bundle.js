@@ -1,0 +1,17 @@
+// template.marko
+var template_default = _template("a", (input) => {
+	_scope_reason();
+	const $scope0_id = _scope_id();
+	const fmt = _resume_scoped(() => input.a + ":" + input.b, "a0", $scope0_id);
+	let open = false;
+	_html("<main>");
+	_if(() => {}, $scope0_id, "a", 1, 1, 0, 0, 1);
+	_html(`<button>+</button>${_el_mark($scope0_id, "b")}</main>`);
+	_script($scope0_id, "a1");
+	_scope($scope0_id, {
+		e: input.a,
+		f: input.b,
+		h: fmt,
+		i: open
+	});
+}, 1);

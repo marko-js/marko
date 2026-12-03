@@ -1,0 +1,28 @@
+// tags/outer.marko
+var outer_default = _template("__tests__/tags/outer.marko", (input) => {
+	const $scope0_reason = _scope_reason();
+	const $scope0_id = _scope_id();
+	let f = input.fmt;
+	const obj = { f };
+	const obj2 = { obj };
+	_html(`<p>${_text_mark($scope0_id, "#text/0", obj2.obj.f(input.label), _write_guard($scope0_reason, 0))}</p>`);
+	_write_if($scope0_reason, 0) && _scope($scope0_id, { obj2_obj: obj2.obj }, "__tests__/tags/outer.marko", 0, { obj2_obj: ["obj2.obj", "3:8"] });
+});
+
+// template.marko
+function $fn(v) {
+	return "f-" + v;
+}
+_resume("__tests__/template.marko_0/fn", $fn);
+var template_default = _template("__tests__/template.marko", (input) => {
+	const $scope0_reason = _scope_reason();
+	const $scope0_id = _scope_id();
+	const fn = $fn;
+	_set_scope_reason(_write_guard($scope0_reason, 0) << 1);
+	const $childScope = _peek_scope_id();
+	outer_default({
+		fmt: fn,
+		label: input.label
+	});
+	_write_if($scope0_reason, 0) && _scope($scope0_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", 0);
+}, 1);
