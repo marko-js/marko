@@ -2,17 +2,17 @@
   "dom": {
     "template.marko.page.mjs": {
       "total": {
-        "min": 11621,
-        "brotli": 5045
+        "min": 11650,
+        "brotli": 5046
       },
       "files": {
-        "tags/toasts.marko": 790,
-        "template.marko": 1774
+        "tags/toasts.marko": 818,
+        "template.marko": 1798
       }
     }
   },
   "html": {
     "min": 1538,
-    "brotli": 823
+    "brotli": 830
   }
 }

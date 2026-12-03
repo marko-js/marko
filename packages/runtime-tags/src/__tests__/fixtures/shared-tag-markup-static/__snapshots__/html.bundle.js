@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	sprites_default({});
 	sprites_default({});
-	_if(() => {}, $scope0_id, "c", 1, 1, 0, 0, 1);
+	_if(() => {}, $scope0_id, "c");
 	_html(`<button>show</button>${_el_mark($scope0_id, "d")}`);
 	_script($scope0_id, "a0");
 	_scope($scope0_id, {});

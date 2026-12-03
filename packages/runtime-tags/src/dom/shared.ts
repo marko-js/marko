@@ -110,7 +110,10 @@ function bindCallers(shared: Scope, tagVar: Signal<unknown>) {
     shared[AccessorProp.ReturnValue] = value;
     callers[ClosureScopesProp.Changed] = 1;
     for (const scope of callers) {
-      if (scope[AccessorProp.Gen]) tagVar(scope, value);
+      // A caller that resumed stays in the set once its branch is destroyed.
+      if (scope[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] !== 0) {
+        tagVar(scope, value);
+      }
     }
   });
 }

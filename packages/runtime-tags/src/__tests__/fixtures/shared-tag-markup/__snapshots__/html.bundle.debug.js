@@ -45,7 +45,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			}, "__tests__/template.marko", "3:4", { toast: "4:13" });
 			return 0;
 		}
-	}, $scope0_id, "#text/0", 1, 1, 0, 0, 1);
+	}, $scope0_id, "#text/0");
 	const $childScope2 = _peek_scope_id();
 	let toast = toasts_default({});
 	_var($scope0_id, "#scopeOffset/2", $childScope2, "__tests__/template.marko_0_toast#6/var");

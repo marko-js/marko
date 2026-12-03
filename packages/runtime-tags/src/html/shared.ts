@@ -63,10 +63,13 @@ export function _shared<T>(
           scopeId + " " + accessor + " " + branchId,
         ) + "</t>",
       );
-      // Its markup moves to the start of `<body>` once the walk has read it.
-      $chunk.writeScript(
-        SHARED_RUNTIME_CODE + '("' + state.commentPrefix + '")',
-      );
+      // Its markup moves to the start of `<body>` once the walk has read it;
+      // one call moves all that a chunk wrote.
+      if (state.sharedMove !== $chunk) {
+        (state.sharedMove = $chunk).writeScript(
+          SHARED_RUNTIME_CODE + '("' + state.commentPrefix + '")',
+        );
+      }
       $chunk.writeEffect(branchId, SHARED_DETACH_REGISTER_ID);
     }
     // A caller the browser creates later finds a scope that resumed.

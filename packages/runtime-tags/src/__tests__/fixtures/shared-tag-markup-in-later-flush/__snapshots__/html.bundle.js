@@ -58,7 +58,7 @@ var template_default = _template("a", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "a");
-	_if(() => {}, $scope0_id, "b", 1, 1, 0, 0, 1);
+	_if(() => {}, $scope0_id, "b");
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "c")}<button class=other>other</button>${_el_mark($scope0_id, "d")}</main>`);
 	_script($scope0_id, "a5");
 	_scope($scope0_id, { e: show });

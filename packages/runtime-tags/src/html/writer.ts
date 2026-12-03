@@ -693,6 +693,8 @@ export class State implements Channel {
   public readyIds: Set<string> | null = null;
   // Each `<shared>` scope rendered so far, by its tag's id and `key=`.
   public shared: Map<string, ScopeInternals> | null = null;
+  // The chunk whose script already moves the `<shared>` markup it wrote.
+  public sharedMove: Chunk | null = null;
   // Per ready stream, the resume payloads each stream has run once its written
   // batches run: its own count, and each one it waits for.
   public readyPositions: Record<string, Record<string, number>> | null = null;

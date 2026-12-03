@@ -1,6 +1,6 @@
 // tags/toasts.marko
-const $template$1 = "";
-const $walks$1 = "";
+const $template$1 = "<!><!>";
+const $walks$1 = "c";
 const $for_content__$params = ($scope, text) => _text($scope["#text/0"], text);
 const $shared_content__for = /*@__PURE__*/ _for_of_unkeyed("#output/0", "<p> </p>", "D ", 0, $for_content__$params);
 const $shared_content__list = /*@__PURE__*/ _let("list/1", ($scope) => {
@@ -15,7 +15,7 @@ const $_return = ($scope) => function(text) {
 	$shared_content__list($scope, [...$scope.list, text]);
 };
 _resumed["__tests__/tags/toasts.marko_1/_return"] = $_return;
-var toasts_default = /*@__PURE__*/ _template("__tests__/tags/toasts.marko", "", "", /*@__PURE__*/ _return_setup($setup$1));
+var toasts_default = /*@__PURE__*/ _template("__tests__/tags/toasts.marko", $template$1, "c", /*@__PURE__*/ _return_setup($setup$1));
 
 // template.marko
 const $template = "<main><!><!><button class=toggle>toggle</button><button class=other>other</button></main>";
@@ -39,7 +39,7 @@ const $await_content__setup = ($scope) => {
 	$await_content__setup__script($scope);
 };
 const $placeholder_content = _content_resume("__tests__/template.marko_3*content", "loading...");
-const $await_content = /*@__PURE__*/ _await_content("#text/0", /*@__PURE__*/ ((_w0) => `${_w0}<button class=a>a</button>`)(""), /*@__PURE__*/ ((_w0) => `0${_w0}& b`)(""), $await_content__setup);
+const $await_content = /*@__PURE__*/ _await_content("#text/0", /*@__PURE__*/ ((_w0) => `<!>${_w0}<button class=a>a</button>`)($template$1), /*@__PURE__*/ ((_w0) => `b0${_w0}& b`)("c"), $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0");
 const $try_content__setup = ($scope) => {
 	$await_content($scope);
@@ -49,7 +49,7 @@ const $if_content__try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_c
 const $if_content__setup = $if_content__try;
 const $if = /*@__PURE__*/ _if("#text/0", "<!><!><!>", "b%", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/4", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $if2 = /*@__PURE__*/ _if("#text/1", /*@__PURE__*/ ((_w0) => `${_w0}<button class=b>b</button>`)(""), /*@__PURE__*/ ((_w0) => `0${_w0}& b`)(""), $if_content2__setup);
+const $if2 = /*@__PURE__*/ _if("#text/1", /*@__PURE__*/ ((_w0) => `<!>${_w0}<button class=b>b</button>`)($template$1), /*@__PURE__*/ ((_w0) => `b0${_w0}& b`)("c"), $if_content2__setup);
 const $other = /*@__PURE__*/ _let("other/5", ($scope) => $if2($scope, $scope.other ? 0 : 1));
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_on($scope["#button/2"], "click", function() {

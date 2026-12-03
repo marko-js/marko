@@ -45,7 +45,7 @@ var template_default = _template("a", (input) => {
 			});
 			return 0;
 		}
-	}, $scope0_id, "a", 1, 1, 0, 0, 1);
+	}, $scope0_id, "a");
 	const $childScope2 = _peek_scope_id();
 	let toast = toasts_default({});
 	_var($scope0_id, "c", $childScope2, "a2");

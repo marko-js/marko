@@ -109,7 +109,9 @@ export default {
         kind: "shared",
         tag: tagExtra,
       });
-      trackParamsReferences(tagBody, BindingType.param);
+      // Its parameter is the tag's attributes, as the first caller wrote them.
+      const paramsBinding = trackParamsReferences(tagBody, BindingType.derived);
+      if (paramsBinding) setDerivedFrom(paramsBinding, tagExtra);
       addSetupExpr(section, node);
       // A caller whose attributes can change keeps the scope it found.
       addReasonExprs(ensureSlot(nodeBinding), tagExtra);

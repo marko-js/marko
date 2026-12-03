@@ -1,4 +1,5 @@
 // tags/toasts.marko
+const $template = "<!><!>";
 const $for_content__$params = ($scope, text) => _text($scope.a, text);
 const $shared_content__for = /*@__PURE__*/ _for_of_unkeyed(0, "<p> </p>", "D ", 0, $for_content__$params);
 const $shared_content__list = /*@__PURE__*/ _let(1, ($scope) => {
@@ -34,7 +35,7 @@ const $await_content__setup = ($scope) => {
 	$await_content__setup__script($scope);
 };
 const $placeholder_content = _content("a2", "loading...");
-const $await_content = /*@__PURE__*/ _await_content(0, /*@__PURE__*/ ((_w0) => `${_w0}<button class=a>a</button>`)(""), /*@__PURE__*/ ((_w0) => `0${_w0}& b`)(""), $await_content__setup);
+const $await_content = /*@__PURE__*/ _await_content(0, /*@__PURE__*/ ((_w0) => `<!>${_w0}<button class=a>a</button>`)($template), /*@__PURE__*/ ((_w0) => `b0${_w0}& b`)("c"), $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise(0);
 const $try_content__setup = ($scope) => {
 	$await_content($scope);
@@ -42,7 +43,7 @@ const $try_content__setup = ($scope) => {
 };
 const $if = /*@__PURE__*/ _if(0, "<!><!><!>", "b%", /* @__PURE__ */ _try(0, "<!><!><!>", "b%", $try_content__setup, $placeholder_content));
 const $show = /*@__PURE__*/ _let(4, ($scope) => $if($scope, $scope.e ? 0 : 1));
-const $if2 = /*@__PURE__*/ _if(1, /*@__PURE__*/ ((_w0) => `${_w0}<button class=b>b</button>`)(""), /*@__PURE__*/ ((_w0) => `0${_w0}& b`)(""), $if_content2__setup);
+const $if2 = /*@__PURE__*/ _if(1, /*@__PURE__*/ ((_w0) => `<!>${_w0}<button class=b>b</button>`)($template), /*@__PURE__*/ ((_w0) => `b0${_w0}& b`)("c"), $if_content2__setup);
 const $other = /*@__PURE__*/ _let(5, ($scope) => $if2($scope, $scope.f ? 0 : 1));
 const $setup__script = _script("a5", ($scope) => {
 	_on($scope.c, "click", function() {

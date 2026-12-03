@@ -1,4 +1,4 @@
-// size: 26352 (min) 9860 (brotli)
+// size: 26359 (min) 9857 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2222,6 +2222,6 @@ function bindCallers(shared, tagVar) {
   return (shared.T ||= (value) => {
     let callers = (shared.SC ||= /* @__PURE__ */ new Set());
     ((shared.RV = value), (callers._ = 1));
-    for (let scope of callers) scope.H && tagVar(scope, value);
+    for (let scope of callers) scope.F?.H !== 0 && tagVar(scope, value);
   });
 }

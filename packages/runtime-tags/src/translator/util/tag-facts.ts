@@ -55,7 +55,8 @@ const coreTagFacts: Record<CoreTagName, TagFacts> = {
   return: noContentFacts,
   script: noContentFacts,
   server: noContentFacts,
-  shared: noContentFacts,
+  // Its markup is written where its first call renders, until it moves.
+  shared: { content: getSharedContentType },
   static: noContentFacts,
   if: { content: ContentType.Dynamic, controlFlow: true },
   "else-if": { content: null, controlFlow: true },
@@ -80,6 +81,25 @@ const coreTagFacts: Record<CoreTagName, TagFacts> = {
     textBody: true,
   },
 };
+// Markup in a `<shared>` body: anything but tags that render nothing.
+function getSharedContentType(tag: t.MarkoTag) {
+  for (const child of tag.body.body) {
+    if (
+      child.type !== "MarkoComment" &&
+      child.type !== "MarkoScriptlet" &&
+      !(
+        child.type === "MarkoTag" &&
+        child.name.type === "StringLiteral" &&
+        (coreTagFacts as Record<string, TagFacts | undefined>)[child.name.value]
+          ?.content === null
+      )
+    ) {
+      return ContentType.Dynamic;
+    }
+  }
+  return null;
+}
+
 const dynamicContentFacts: TagFacts = { content: ContentType.Dynamic };
 const nativeTagFacts: TagFacts = { content: ContentType.Tag, inlineBody: true };
 const textOnlyNativeTagFacts: TagFacts = {

@@ -1,0 +1,20 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/show=true>
+<let/rows=[1, 2]>
+<main>
+  <try>
+    <@placeholder>loading...</@placeholder>
+    <await=resolveAfter(0, 1)>
+      <if=show>
+        <button class="a" onClick() { toast("a") }>a</button>
+        <toasts/toast/>
+      </if>
+      <for|row| of=rows>
+        <button class=`row-${row}` onClick() { toast(`row ${row}`) }>${row}</button>
+        <toasts/toast/>
+      </for>
+    </await>
+  </try>
+  <button class="toggle" onClick() { show = !show }>toggle</button>
+  <button class="remove" onClick() { rows = rows.slice(1) }>remove</button>
+</main>

@@ -73,7 +73,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			}, "__tests__/template.marko", "14:4", { toast: "15:13" });
 			return 0;
 		}
-	}, $scope0_id, "#text/1", 1, 1, 0, 0, 1);
+	}, $scope0_id, "#text/1");
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "#button/2")}<button class=other>other</button>${_el_mark($scope0_id, "#button/3")}</main>`);
 	_script($scope0_id, "__tests__/template.marko_0");
 	_scope($scope0_id, { show }, "__tests__/template.marko", 0, { show: "2:6" });

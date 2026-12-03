@@ -3,14 +3,15 @@
 /**
  * Renders its content once per render: every caller, from any instance of the
  * template, shares its state and gets its `<return>` as the tag variable. Its
- * content reads its attributes as a tag parameter, once, when first rendered.
+ * content reads its attributes as a tag parameter, once, when first rendered,
+ * and its markup renders at the start of `<body>`.
  *
  * [Marko docs](https://markojs.com/docs/reference/core-tag#shared)
  */
-export interface Input<Params, Return> {
+export type Input<Attrs, Return> = Attrs & {
   /** Partitions the shared content: each key gets its own. */
   key?: string | number;
-  content: Marko.Body<[Params & { key?: string | number }], Return>;
-}
+  content: Marko.Body<[Attrs], Return>;
+};
 
 <return=(undefined as Return)/>

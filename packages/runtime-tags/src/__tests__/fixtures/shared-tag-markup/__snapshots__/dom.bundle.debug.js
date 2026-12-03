@@ -1,6 +1,6 @@
 // tags/toasts.marko
-const $template$1 = "";
-const $walks$1 = "";
+const $template$1 = "<!><!>";
+const $walks$1 = "c";
 const $for_content__$params = ($scope, text) => _text($scope["#text/0"], text);
 const $shared_content__for = /*@__PURE__*/ _for_of_unkeyed("#output/0", "<p> </p>", "D ", 0, $for_content__$params);
 const $shared_content__list = /*@__PURE__*/ _let("list/1", ($scope) => {
@@ -15,11 +15,11 @@ const $_return = ($scope) => function(text) {
 	$shared_content__list($scope, [...$scope.list, text]);
 };
 _resumed["__tests__/tags/toasts.marko_1/_return"] = $_return;
-var toasts_default = /*@__PURE__*/ _template("__tests__/tags/toasts.marko", "", "", /*@__PURE__*/ _return_setup($setup$1));
+var toasts_default = /*@__PURE__*/ _template("__tests__/tags/toasts.marko", $template$1, "c", /*@__PURE__*/ _return_setup($setup$1));
 
 // template.marko
-const $template = /*@__PURE__*/ ((_w0) => `<main><!>${_w0}<button class=b>b</button><button class=toggle>toggle</button></main>`)("");
-const $walks = /*@__PURE__*/ ((_w0) => `D%0${_w0}&b b l`)("");
+const $template = /*@__PURE__*/ ((_w0) => `<main><!>${_w0}<button class=b>b</button><button class=toggle>toggle</button></main>`)($template$1);
+const $walks = /*@__PURE__*/ ((_w0) => `D%b0${_w0}& b l`)("c");
 const $if_content__toast = _var_resume("__tests__/template.marko_1_toast#3/var", /*@__PURE__*/ _const("toast"));
 const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/2"], "click", function() {
 	$scope.toast("a");
@@ -29,7 +29,7 @@ const $if_content__setup = ($scope) => {
 	_var($scope, "#childScope/0", $if_content__toast);
 	$if_content__setup__script($scope);
 };
-const $if = /*@__PURE__*/ _if("#text/0", /*@__PURE__*/ ((_w0) => `${_w0}<button class=a>a</button>`)(""), /*@__PURE__*/ ((_w0) => `0${_w0}& b`)(""), $if_content__setup);
+const $if = /*@__PURE__*/ _if("#text/0", /*@__PURE__*/ ((_w0) => `<!>${_w0}<button class=a>a</button>`)($template$1), /*@__PURE__*/ ((_w0) => `b0${_w0}& b`)("c"), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/5", ($scope) => $if($scope, $scope.show ? 0 : 1));
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_on($scope["#button/3"], "click", function() {
