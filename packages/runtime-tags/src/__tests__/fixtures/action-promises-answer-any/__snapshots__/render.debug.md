@@ -23,6 +23,32 @@ await new Promise(document.defaultView.requestAnimationFrame);
 ```
 ```html
 <p>
+  typed
+</p>
+<button>
+  b
+</button>
+<button>
+  c
+</button>
+<button>
+  type
+</button>
+```
+## Change
+```
+UPDATE: p::text "a" => "typed"
+```
+
+# Update
+```js
+[...document.querySelectorAll("button")]
+  .find((button) => button.textContent === text) 
+  .click();
+await new Promise(document.defaultView.requestAnimationFrame);
+```
+```html
+<p>
   b
 </p>
 <button>
@@ -37,7 +63,7 @@ await new Promise(document.defaultView.requestAnimationFrame);
 ```
 ## Change
 ```
-UPDATE: p::text "a" => "b"
+UPDATE: p::text "typed" => "b"
 ```
 
 # Update

@@ -9,6 +9,12 @@
 >
   plain
 </a>
+<a
+  class="go"
+  href="/y"
+>
+  go
+</a>
 <button>
   type
 </button>
@@ -28,6 +34,12 @@ await new Promise(document.defaultView.requestAnimationFrame);
   href="/x"
 >
   plain
+</a>
+<a
+  class="go"
+  href="/y"
+>
+  go
 </a>
 <button>
   type
@@ -52,6 +64,12 @@ document.querySelector("button").click();
 >
   plain
 </a>
+<a
+  class="go"
+  href="/y"
+>
+  go
+</a>
 <button>
   type
 </button>
@@ -62,3 +80,5 @@ UPDATE: p::text "clicked" => "typed"
 ```
 
 # Update `{"q":"b"}`
+
+# Update assertKept

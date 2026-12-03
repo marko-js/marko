@@ -21,6 +21,7 @@ function settle(index: number, how: "resolve" | "reject") {
 export const config: TestConfig = {
   steps: [
     {},
+    click("type"),
     click("b"),
     click("c"),
     settle(0, "resolve"),
