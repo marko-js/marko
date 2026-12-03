@@ -110,6 +110,11 @@ let waitFlush:
       done: FlushDone,
     ) => void)
   | undefined;
+// Installed with `<action>` and `<draft>` (`patches/action`): a patch claims the
+// acts its navigation's dispatch started, which end with it, answered at its end.
+let claimActs: ((signal: AbortSignal) => (answered: 1) => void) | undefined;
+export const installClaimActs = (claim: NonNullable<typeof claimActs>) =>
+  (claimActs = claim);
 
 // A pending `<await>` body holding the submitted form holds its reset until a
 // flush patches that body (`patchScope`), as a document's stream brings it then.
@@ -230,6 +235,8 @@ export function patch(
   // The response's token, which its change marks hold: live while it holds its
   // stop, which it drops as it stops, so a mark keeps nothing of it alive.
   const patchResponse: PatchResponse = [stop];
+  // The acts its navigation's dispatch started, which end with it.
+  const endActs = claimActs?.(signal);
   responseCtx._ = _resumed;
   render[RenderDataProp.PatchResponse]?.[PatchResponseProp.Stop]?.();
   render[RenderDataProp.PatchResponse] = patchResponse;
@@ -319,6 +326,13 @@ export function patch(
       onEnd: () => void,
       onFail: () => void,
     ) => {
+      if (endActs) {
+        const end = onEnd;
+        onEnd = (_?: never) => {
+          endActs(1);
+          end();
+        };
+      }
       let ended: unknown;
       let waiting = 0;
       // The body opens with its server's build: anything else (another build's

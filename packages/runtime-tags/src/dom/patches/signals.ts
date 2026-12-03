@@ -11,7 +11,6 @@ import {
   ReservedId,
   type Scope,
 } from "../../common/types";
-import { _draft } from "../action";
 import { queueRender, runId } from "../queue";
 import { _resumed, _var_resume } from "../resume";
 import {
@@ -28,6 +27,7 @@ import {
   type Signal,
   type SignalFn,
 } from "../signals";
+import { _draft } from "./action";
 import { readChanged, patchFills, setupPatchers } from "./apply";
 
 // A declaration doubles as its fill; `fillFn` (renders minus what the

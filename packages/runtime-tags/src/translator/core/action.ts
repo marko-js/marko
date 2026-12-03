@@ -113,6 +113,11 @@ export default {
       const tagExtra = node.extra!;
       const section = getSection(tag);
       const binding = node.var!.extra!.binding!;
+      // Nothing reads it, so nothing makes its callable.
+      if (binding.pruned) {
+        replaceWithStatements(tag);
+        return;
+      }
       const registerId = getResumeRegistryId(section, binding, "action");
 
       if (isOutputDOM()) {

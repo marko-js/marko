@@ -1,0 +1,6 @@
+<if=input.show>
+  <draft/msg=input.msg/>
+  <action/send() { msg = "" }/>
+  <a href="/next" onClick=send>${send.pending ? "sending" : "send"}</a>
+  <p>${msg}</p>
+</if>

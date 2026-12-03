@@ -13,13 +13,16 @@ import { isScheduled, schedule, wrapFlush } from "./schedule";
 import { _const, _let, type Signal, type SignalFn } from "./signals";
 
 /** An act: its open waits, whether one got an answer, the leaves of what it
- * holds (each told whether it got one), and its event until classified. */
+ * holds (each told whether it got one), its event until classified, and for a
+ * dispatch's (`openDispatchAct`) the changes its handlers made, which a claim joins. */
 type Act = {
   n: number;
   a: unknown;
-  l: ((answered: unknown) => void)[];
+  l: Leave[];
   e?: Event;
+  r?: ((leaves: Leave[]) => unknown)[];
 };
+type Leave = (answered: unknown) => void;
 /** A draft's hold: its latest source, the acts holding it, what the draft showed
  * before the first of them and whether that was a change, and whether one got an answer. */
 type Hold = { s: unknown; n: number; b: unknown; o: unknown; a: unknown };
@@ -31,6 +34,12 @@ let act: Act | undefined;
 let dispatched: Act[] = [];
 // Acts whose dispatch navigates this document: a back/forward cache restore ends them.
 let held: Act[] | undefined;
+// The changes a link click's or submit's handlers make, which its navigation's
+// claim makes its act's (patches only, `openDispatchAct`).
+let dispatchJoins: ((leaves: Leave[]) => unknown)[] | undefined;
+// The live patch's signal and the acts it claimed (`claimActs`).
+let claimer: AbortSignal | undefined;
+let claimed: Act[] = [];
 let flushWrapped: undefined | 1;
 
 /** An `<action>`'s variable: each call is an act, and `.pending` is whether any of
@@ -69,7 +78,7 @@ export function _action(
     call.pending = !!open.n;
     return call;
   };
-  flushWrapped ||= (wrapFlush(flushOrDefer), 1);
+  wrapFlushForActs();
   if (registerId) _resumed[registerId] = create;
   return (scope: Scope) => store(scope, create(scope));
 }
@@ -107,9 +116,9 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
               o: !!hold,
               a: 0,
             });
-      if (act) {
+      const join = (leaves: Leave[]) => {
         joined.n++;
-        act.l.push((answered) => {
+        leaves.push((answered) => {
           if (
             scope[holdAccessor] === joined &&
             ((joined.a ||= answered), !--joined.n)
@@ -122,6 +131,14 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
             }
           }
         });
+      };
+      if (act) {
+        join(act.l);
+      } else if (dispatchJoins) {
+        // Outside any act until the dispatch's navigation claims it, if still the latest.
+        dispatchJoins.push(
+          (leaves) => scope[holdAccessor] === joined && join(leaves),
+        );
       }
       assign(scope, value);
     }
@@ -168,6 +185,46 @@ function runReset(changes: (() => void)[]) {
   runAct(mine, () => {
     for (const change of changes) change();
   });
+}
+
+// A link click's or submit's handlers make their changes in an act its navigation
+// claims; unclaimed, they stay outside any act (patches only, installed by `<draft>`).
+export function openDispatchAct(ev: Event) {
+  if (
+    ev.type === "submit" ||
+    (ev.type === "click" && (ev.target as Element).closest?.("a[href]"))
+  ) {
+    const mine: Act = { n: 2, a: 0, l: [], e: ev, r: (dispatchJoins = []) };
+    dispatched.push(mine);
+    schedule();
+    return (_?: never) => {
+      dispatchJoins = undefined;
+      end(mine, 0);
+    };
+  }
+}
+
+// A patch claims the acts no classification has ended, a replaced patch's too: they
+// end with it, answered at its end, unanswered if it stops with none after it.
+export function claimActs(signal: AbortSignal) {
+  const endClaimed = (answered: unknown) => {
+    if (claimer === signal) {
+      claimer = undefined;
+      for (const mine of claimed.splice(0)) end(mine, answered);
+    }
+  };
+  for (const mine of dispatched.splice(0).concat(held?.splice(0) || [])) {
+    for (const join of mine.r || []) join(mine.l);
+    claimed.push(mine);
+  }
+  claimer = signal;
+  signal.addEventListener("abort", (_) => endClaimed(0));
+  return endClaimed;
+}
+
+// Acts classify in the flush their dispatch moved to the frame.
+export function wrapFlushForActs() {
+  flushWrapped ||= (wrapFlush(flushOrDefer), 1);
 }
 
 function end(mine: Act, answered: unknown) {

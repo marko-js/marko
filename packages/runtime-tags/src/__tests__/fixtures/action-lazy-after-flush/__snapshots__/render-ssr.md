@@ -1,0 +1,69 @@
+# Render
+```html
+<button
+  class="open"
+>
+  open
+</button>
+<button
+  class="bump"
+>
+  0
+</button>
+```
+
+# Update
+```js
+document.querySelector("button.open").click();
+```
+```html
+<button
+  class="open"
+>
+  open
+</button>
+<button
+  class="bump"
+>
+  0
+</button>
+<button
+  class="go"
+>
+  idle
+</button>
+```
+## Change
+```
+INSERT: .go
+```
+
+# Update
+```js
+document.querySelector("button.bump").click();
+await Promise.resolve();
+document.querySelector("button.go").click();
+await new Promise(document.defaultView.requestAnimationFrame);
+await new Promise(setImmediate);
+```
+```html
+<button
+  class="open"
+>
+  open
+</button>
+<button
+  class="bump"
+>
+  1
+</button>
+<button
+  class="go"
+>
+  idle
+</button>
+```
+## Change
+```
+UPDATE: .bump::text "0" => "1"
+```

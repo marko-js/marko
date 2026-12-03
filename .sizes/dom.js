@@ -1,4 +1,4 @@
-// size: 27652 (min) 10403 (brotli)
+// size: 27679 (min) 10425 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -2256,7 +2256,7 @@ function _action(store, id, readFn, pending, registerId) {
       return ((call.pending = !!open.n), call);
     };
   return (
-    (flushWrapped ||= (wrapFlush(flushOrDefer), 1)),
+    wrapFlushForActs(),
     registerId && (_resumed[registerId] = create),
     (scope) => store(scope, create(scope))
   );
@@ -2284,17 +2284,18 @@ function _draft(id, fn) {
                   b: shown,
                   o: !!hold,
                   a: 0,
-                });
-        (act &&
-          (joined.n++,
-          act.l.push((answered) => {
-            scope[holdAccessor] === joined &&
-              ((joined.a ||= answered), !--joined.n) &&
-              (joined.a || !joined.o
-                ? ((scope[holdAccessor] = 0), assign(scope, joined.s))
-                : assign(scope, joined.b));
-          })),
-          assign(scope, value));
+                }),
+          join = (leaves) => {
+            (joined.n++,
+              leaves.push((answered) => {
+                scope[holdAccessor] === joined &&
+                  ((joined.a ||= answered), !--joined.n) &&
+                  (joined.a || !joined.o
+                    ? ((scope[holdAccessor] = 0), assign(scope, joined.s))
+                    : assign(scope, joined.b));
+              }));
+          };
+        (act && join(act.l), assign(scope, value));
       }
       return value;
     }
@@ -2332,6 +2333,9 @@ function runReset(changes) {
       for (let change of changes) change();
     },
   );
+}
+function wrapFlushForActs() {
+  flushWrapped ||= (wrapFlush(flushOrDefer), 1);
 }
 function end(mine, answered) {
   if (((mine.a ||= answered), !--mine.n)) for (let leave of mine.l) leave(mine.a);
