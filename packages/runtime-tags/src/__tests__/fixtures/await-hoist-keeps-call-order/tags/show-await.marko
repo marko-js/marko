@@ -1,0 +1,11 @@
+static function mark(calls, value) {
+  calls.push(value);
+  return value;
+}
+
+<await|x|=input.promise>
+  <const/calls=[]/>
+  <const/{ a = mark(calls, x.name) }={ a: 1 }/>
+  <p>${mark(calls, "a")}:${mark(calls, x.name)}:${a}</p>
+  <pre>${calls.join()}</pre>
+</await>

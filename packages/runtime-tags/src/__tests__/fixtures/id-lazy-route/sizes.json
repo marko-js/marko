@@ -1,0 +1,24 @@
+{
+  "dom": {
+    "route-cl.marko.load.mjs": {
+      "min": 77,
+      "brotli": 73
+    },
+    "template.marko.page.mjs": {
+      "min": 69,
+      "brotli": 68
+    },
+    "route-cl.mjs": {
+      "min": 1430,
+      "brotli": 774
+    },
+    "shared": {
+      "min": 2222,
+      "brotli": 1163
+    }
+  },
+  "html": {
+    "min": 584,
+    "brotli": 355
+  }
+}

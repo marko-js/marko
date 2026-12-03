@@ -1,0 +1,47 @@
+# Render `{"items":[{"key":"a","on":true},{"key":"b","on":false}]}`
+```html
+<label
+  for="sM_1"
+>
+  a
+</label>
+<input
+  id="sM_1"
+/>
+<span>
+  b
+</span>
+<p>
+  <label
+    for="sM_2"
+  >
+    a
+  </label>
+  <input
+    id="sM_2"
+  />
+</p>
+<div>
+  <label
+    for="sM_3"
+  >
+    b
+  </label>
+  <input
+    id="sM_3"
+  />
+</div>
+<span>
+  a
+</span>
+<label
+  for="sM_4"
+>
+  b
+</label>
+<input
+  id="sM_4"
+/>
+```
+
+# Update checkIds
