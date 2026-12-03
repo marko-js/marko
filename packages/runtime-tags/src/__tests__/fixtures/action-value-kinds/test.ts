@@ -5,9 +5,8 @@ function click(selector: string) {
     document.querySelector<HTMLElement>(selector)!.click();
 }
 
-// An action calls whatever function its value is when called: a `<const>`, one
-// from a parent section, one state picks, a parent's passed to a child, and in
-// a branch the client creates.
+// An action calls the function its value is as it's called: a `<const>`, a parent
+// section's, state's pick, a parent's passed to a child, one in a created branch.
 export const config: TestConfig = {
   steps: [
     {},

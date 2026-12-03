@@ -124,11 +124,11 @@ export function isThrows(value: any): value is Throws {
 // A function input is built as the step runs, so a promise it creates
 // (`resolveAfter`) starts pending at that render rather than at setup.
 // `betweenFlushes` returning `"abandon"` aborts the response there, and
-// `"supersede"` stops sending it, leaving it to the next `patch()`. `from`
-// clicks or submits, and the navigation starts in that dispatch.
+// `"supersede"` stops sending it, leaving it to the next `patch()`.
 export type Navigate = {
   navigateInput: Record<string, unknown> | (() => Record<string, unknown>);
   betweenFlushes?: (document: Document) => unknown;
+  /** Clicks or submits: the navigation starts in that dispatch, as a router's. */
   from?: (document: Document) => unknown;
 };
 export function navigate(

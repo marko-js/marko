@@ -1,0 +1,36 @@
+<a href=/remove/a>a <!--M_%2 #text/2--></a><!--M_$2 #a/0--><a href=/remove/b>b
+  <!--M_%3 #text/2--></a><!--M_$3 #a/0--><a href=/remove/c>c
+  <!--M_%4 #text/2--></a><!--M_$4 #a/0--><!--M_|1 #text/0 4 3 2-->
+<script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+      items: ["a", "b", "c"]
+    }, {
+      "#LoopKey": "a",
+      $removeFn: _(2,
+        "packages/runtime-tags/src/__tests__/fixtures/draft-change-removes-its-row/template.marko_1/removeFn2"
+        ),
+      remove: _(2,
+        "packages/runtime-tags/src/__tests__/fixtures/draft-change-removes-its-row/template.marko_1_remove#6/action"
+        )
+    }, {
+      "#LoopKey": "b",
+      $removeFn: _(3,
+        "packages/runtime-tags/src/__tests__/fixtures/draft-change-removes-its-row/template.marko_1/removeFn2"
+        ),
+      remove: _(3,
+        "packages/runtime-tags/src/__tests__/fixtures/draft-change-removes-its-row/template.marko_1_remove#6/action"
+        )
+    }, {
+      "#LoopKey": "c",
+      $removeFn: _(4,
+        "packages/runtime-tags/src/__tests__/fixtures/draft-change-removes-its-row/template.marko_1/removeFn2"
+        ),
+      remove: _(4,
+        "packages/runtime-tags/src/__tests__/fixtures/draft-change-removes-its-row/template.marko_1_remove#6/action"
+        )
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/draft-change-removes-its-row/template.marko_1_remove#6 2 3 4"
+  ];
+  M._.w()
+</script>

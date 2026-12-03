@@ -6,7 +6,7 @@ function click(document: Document) {
 }
 
 // A navigation stopped with none after it ends the act it claimed with no
-// answer, which undoes its guess.
+// answer, which undoes its change.
 export const config: TestConfig = {
   patches: true,
   steps: () => [

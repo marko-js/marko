@@ -12,7 +12,7 @@ function restore(document: Document) {
   );
 }
 
-// A draft holds one guess, the latest, until every act that wrote it ends.
+// A draft holds one change, the latest, until every act that made it ends.
 export const config: TestConfig = {
   steps: [
     {},

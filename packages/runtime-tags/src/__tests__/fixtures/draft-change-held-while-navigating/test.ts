@@ -16,7 +16,7 @@ function restore(document: Document) {
   );
 }
 
-// The guess reads back at once and shows while its act's navigation is under
+// The change reads back at once and shows while its act's navigation is under
 // way, over a source that changes beneath it; the act's end shows the source.
 export const config: TestConfig = {
   steps: [{}, navigate, changeSource, restore],

@@ -33,9 +33,8 @@ const keepsTyped = named(async function assertKeepsTyped(document: Document) {
   assert.equal(document.querySelector("input")!.value, "appl");
 });
 
-// Product search under patches: the submit's navigation claims the search act.
-// Text typed while its page streams is the latest change, so it stays, over
-// the results for what was submitted.
+// Product search under patches: the submit's navigation claims the search act, and
+// text typed while its page streams is the latest change, so it stays.
 export const config: TestConfig = {
   patches: true,
   // A client render has no navigation to claim the act.

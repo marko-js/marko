@@ -2,7 +2,7 @@ import assert from "node:assert";
 
 import type { TestConfig } from "../../main.test";
 
-// The link is read before its act's guess renders: it asks for the next page.
+// The link is read before its act's change renders: it asks for the next page.
 async function next(document: Document) {
   const link = document.querySelector("a")!;
   let followed: string | undefined;

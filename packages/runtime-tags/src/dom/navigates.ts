@@ -1,9 +1,5 @@
-/**
- * Whether a dispatched event navigates this document natively: a submit, or a
- * primary click without modifier keys on `a[href]`, that nothing prevented,
- * aimed at this browsing context, to an http(s) URL that is no fragment of this
- * page, and neither a download nor a `dialog` form.
- */
+// Whether a submit, or a plain primary click on `a[href]`, nothing prevented navigates
+// this document natively: to an http(s) URL no fragment of it, no download, no `dialog`.
 export function navigates(ev: Event) {
   const { button, metaKey, ctrlKey, shiftKey, altKey, submitter } =
     ev as MouseEvent & SubmitEvent;

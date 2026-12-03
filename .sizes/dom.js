@@ -1,4 +1,4 @@
-// size: 27695 (min) 10422 (brotli)
+// size: 27614 (min) 10411 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -2202,12 +2202,6 @@ let dispatched = [];
 let held;
 let flushWrapped;
 let navigating;
-/**
- * Whether a dispatched event navigates this document natively: a submit, or a
- * primary click without modifier keys on `a[href]`, that nothing prevented,
- * aimed at this browsing context, to an http(s) URL that is no fragment of this
- * page, and neither a download nor a `dialog` form.
- */
 function navigates(ev) {
   let { button, metaKey, ctrlKey, shiftKey, altKey, submitter } = ev,
     form = ev.type == "submit" && ev.target,
@@ -2229,33 +2223,40 @@ function navigates(ev) {
       new URL(href, location.href).href.split("#")[0] != location.href.split("#")[0])
   );
 }
-/** An `<action>`'s variable: each call is an act, and `.pending` is whether any of
- * its scope's acts is open. `pending` is the `.pending` signal, or `1` where the
- * variable escapes, which then gets a new callable on each change. */
 function _action(store, id, readFn, pending, registerId) {
-  let key = id,
-    create = (scope, open = { n: 0 }) => {
-      let flip = (_) => {
-          pending === 1
-            ? store(scope, create(scope, open))
-            : ((call.pending = !!open.n),
-              pending && (schedule(), queueRender(scope, pending(), key, call.pending)));
-        },
-        call = (...args) => (
-          open.n++ || flip(),
-          runAct(
-            {
-              n: 1,
-              a: 0,
-              l: [(_) => --open.n || flip()],
-            },
-            (_) => {
-              if (readFn) return readFn(scope)(...args);
-            },
-          )
-        );
-      return ((call.pending = !!open.n), call);
-    };
+  let create = (scope, open = { n: 0 }) => {
+    let flip = (_) => {
+        pending === 1
+          ? store(scope, create(scope, open))
+          : ((call.pending = !!open.n),
+            pending && (schedule(), queueRender(scope, pending(), id, call.pending)));
+      },
+      call = (...args) => {
+        let prev = act,
+          ev = window.event,
+          mine = (act = {
+            n: 1,
+            a: 0,
+            l: [(_) => --open.n || flip()],
+          });
+        open.n++ || flip();
+        try {
+          let result = readFn ? readFn(scope)(...args) : void 0;
+          return result instanceof Promise
+            ? (mine.n++,
+              result.then(
+                (value) => (end(mine, 1), value),
+                (error) => {
+                  throw (end(mine, 0), error);
+                },
+              ))
+            : result;
+        } finally {
+          ((act = prev), ev?.cancelable && (mine.n++, (mine.e = ev), dispatch(mine)), end(mine, 0));
+        }
+      };
+    return ((call.pending = !!open.n), call);
+  };
   return (
     wrapFlushForActs(),
     (navigating = navigates),
@@ -2263,8 +2264,6 @@ function _action(store, id, readFn, pending, registerId) {
     (scope) => store(scope, create(scope))
   );
 }
-/** A `<draft>`'s variable: it shows its source as a `<const>` does until assigned.
- * An act holds what it assigns until it ends; an assignment outside any keeps. */
 function _draft(id, fn) {
   let valueAccessor = decodeAccessor(id),
     holdAccessor = decodeAccessor(id + 1),
@@ -2303,25 +2302,6 @@ function _draft(id, fn) {
     }
   );
 }
-function runAct(mine, run) {
-  let prev = act,
-    ev = window.event;
-  act = mine;
-  try {
-    let result = run();
-    return result instanceof Promise
-      ? (mine.n++,
-        result.then(
-          (value) => (end(mine, 1), value),
-          (error) => {
-            throw (end(mine, 0), error);
-          },
-        ))
-      : result;
-  } finally {
-    ((act = prev), ev?.cancelable && (mine.n++, (mine.e = ev), dispatch(mine)), end(mine, 0));
-  }
-}
 function runReset(changes) {
   let prev = act,
     mine = (act = {
@@ -2333,7 +2313,11 @@ function runReset(changes) {
   ((act = prev), end(mine, 1));
 }
 function wrapFlushForActs() {
-  flushWrapped ||= (wrapFlush(flushOrDefer), 1);
+  flushWrapped ||=
+    (wrapFlush((flush, flushInFrame) => (_) => {
+      dispatched.length ? requestAnimationFrame(flushInFrame) : flush();
+    }),
+    1);
 }
 function dispatch(mine) {
   (dispatched.push(mine) < 2 && requestAnimationFrame(classify), schedule());
@@ -2341,22 +2325,15 @@ function dispatch(mine) {
 function end(mine, answered) {
   if (((mine.a ||= answered), !--mine.n)) for (let leave of mine.l) leave(mine.a);
 }
-function flushOrDefer(flush, flushInFrame) {
-  return (_) => {
-    dispatched.length ? requestAnimationFrame(flushInFrame) : flush();
-  };
-}
 function classify() {
   let acts = dispatched;
   dispatched = [];
   for (let mine of acts)
-    navigating?.(mine.e) ? (held ||= listenForRestore()).push(mine) : end(mine, 0);
-}
-function listenForRestore() {
-  return (
-    addEventListener("pageshow", (ev) => {
-      if (ev.persisted) for (let mine of held.splice(0)) end(mine, 1);
-    }),
-    []
-  );
+    navigating?.(mine.e)
+      ? (held ||=
+          (addEventListener("pageshow", (ev) => {
+            if (ev.persisted) for (let mine of held.splice(0)) end(mine, 1);
+          }),
+          [])).push(mine)
+      : end(mine, 0);
 }

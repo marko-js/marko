@@ -5,9 +5,8 @@ function click(selector: string) {
     document.querySelector<HTMLElement>(selector)!.click();
 }
 
-// Under patches, an action calls whatever function its value is when called: a `<const>`, one
-// from a parent section, one state picks, a parent's passed to a child, and in
-// a branch the client creates.
+// Under patches, an action calls the function its value is as it's called, a
+// patch's created branch's included.
 export const config: TestConfig = {
   patches: true,
   steps: [

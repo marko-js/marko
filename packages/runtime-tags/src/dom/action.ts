@@ -12,9 +12,8 @@ import { _resumed } from "./resume";
 import { schedule, wrapFlush } from "./schedule";
 import { _const, _let, type Signal, type SignalFn } from "./signals";
 
-/** An act: its open waits, whether one got an answer, the leaves of what it
- * holds (each told whether it got one), its event until classified, and for a
- * dispatch's (`openDispatchAct`) the changes its handlers made, which a claim joins. */
+// An act: its open waits, whether one got an answer, the leaves of what it holds,
+// its event until classified, and a dispatch act's changes, which a claim joins.
 type Act = {
   n: number;
   a: unknown;
@@ -23,8 +22,8 @@ type Act = {
   r?: ((leaves: Leave[]) => unknown)[];
 };
 type Leave = (answered: unknown) => void;
-/** A draft's hold: its latest source, the acts holding it, what the draft showed
- * before the first of them and whether that was a change, and whether one got an answer. */
+// A draft's hold: its latest source, the acts holding it, what it showed before them
+// and whether that was a change, and whether one got an answer.
 type Hold = { s: unknown; n: number; b: unknown; o: unknown; a: unknown };
 type Action = ((...args: unknown[]) => unknown) & { pending: boolean };
 
@@ -45,9 +44,8 @@ let flushWrapped: undefined | 1;
 // (a patch build's `<draft>`) is the navigation's to claim, or nothing's.
 let navigating: undefined | typeof navigates;
 
-/** An `<action>`'s variable: each call is an act, and `.pending` is whether any of
- * its scope's acts is open. `pending` is the `.pending` signal, or `1` where the
- * variable escapes, which then gets a new callable on each change. */
+// An `<action>`'s variable: each call is an act. `pending` is the `.pending` signal,
+// or `1` where the variable escapes and so gets a new callable on each change.
 export function _action(
   store: Signal<Action>,
   id: EncodedAccessor,
@@ -55,9 +53,6 @@ export function _action(
   pending?: 1 | ((_?: never) => Signal<boolean>),
   registerId?: string,
 ) {
-  const key = MARKO_DEBUG
-    ? +(id as string).slice((id as string).lastIndexOf("/") + 1)
-    : (id as number);
   const create = (scope: Scope, open = { n: 0 }) => {
     const flip = (_?: unknown) => {
       if (pending === 1) {
@@ -66,17 +61,51 @@ export function _action(
         call.pending = !!open.n;
         if (pending) {
           schedule();
-          queueRender(scope, pending(), key, call.pending);
+          queueRender(
+            scope,
+            pending(),
+            MARKO_DEBUG
+              ? +(id as string).slice((id as string).lastIndexOf("/") + 1)
+              : (id as number),
+            call.pending,
+          );
         }
       }
     };
     const call = ((...args: unknown[]) => {
-      const mine: Act = { n: 1, a: 0, l: [(_) => --open.n || flip()] };
-      open.n++ || flip();
-      // An action with no function (`<action/busy/>`) only reports its acts.
-      return runAct(mine, (_?: never) => {
-        if (readFn) return readFn(scope)(...args);
+      const prev = act;
+      const ev = window.event;
+      const mine: Act = (act = {
+        n: 1,
+        a: 0,
+        l: [(_) => --open.n || flip()],
       });
+      open.n++ || flip();
+      try {
+        // An action with no function (`<action/busy/>`) only reports its acts.
+        const result = readFn ? readFn(scope)(...args) : undefined;
+        if (result instanceof Promise) {
+          mine.n++;
+          // The caller gets its settling once the act has ended with it.
+          return result.then(
+            (value) => (end(mine, 1), value),
+            (error) => {
+              end(mine, 0);
+              throw error;
+            },
+          );
+        }
+        return result;
+      } finally {
+        act = prev;
+        // A cancelable dispatch holds it open until it is classified.
+        if (ev?.cancelable) {
+          mine.n++;
+          mine.e = ev;
+          dispatch(mine);
+        }
+        end(mine, 0);
+      }
     }) as Action;
     call.pending = !!open.n;
     return call;
@@ -89,8 +118,8 @@ export function _action(
 
 export { _action as _action_resume };
 
-/** A `<draft>`'s variable: it shows its source as a `<const>` does until assigned.
- * An act holds what it assigns until it ends; an assignment outside any keeps. */
+// A `<draft>`'s variable: it shows its source as a `<const>` does until assigned; an
+// act holds what it assigns until it ends, and an assignment outside any keeps.
 export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
   const valueAccessor = MARKO_DEBUG
     ? (id as string).slice(0, (id as string).lastIndexOf("/"))
@@ -150,37 +179,6 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
   };
 }
 
-// Runs `run` as `mine`'s synchronous part; a promise it returns, and a cancelable
-// dispatch it runs in, each hold it open until they end.
-function runAct<T>(mine: Act, run: () => T): T {
-  const prev = act;
-  const ev = window.event;
-  act = mine;
-  try {
-    const result = run();
-    if (result instanceof Promise) {
-      mine.n++;
-      // The caller gets its settling once the act has ended with it.
-      return result.then(
-        (value) => (end(mine, 1), value),
-        (error) => {
-          end(mine, 0);
-          throw error;
-        },
-      ) as T;
-    }
-    return result;
-  } finally {
-    act = prev;
-    if (ev?.cancelable) {
-      mine.n++;
-      mine.e = ev;
-      dispatch(mine);
-    }
-    end(mine, 0);
-  }
-}
-
 // A reset hands each field's default to its handler in an act that ends answered,
 // so the drafts it reaches follow their sources again.
 function runReset(changes: (() => void)[]) {
@@ -227,7 +225,17 @@ export function claimActs(signal: AbortSignal) {
 
 // A dispatch with acts moves its flush to the frame.
 export function wrapFlushForActs() {
-  flushWrapped ||= (wrapFlush(flushOrDefer), 1);
+  // A flush in a dispatch with acts waits for the frame, after the browser read the
+  // form or link, where the acts were classified first.
+  flushWrapped ||=
+    (wrapFlush((flush, flushInFrame) => (_?: never) => {
+      if (dispatched.length) {
+        requestAnimationFrame(flushInFrame);
+      } else {
+        flush();
+      }
+    }),
+    1);
 }
 
 // An act in a cancelable dispatch is classified in the next frame, before the
@@ -242,34 +250,19 @@ function end(mine: Act, answered: unknown) {
   if (!--mine.n) for (const leave of mine.l) leave(mine.a);
 }
 
-// A flush in a dispatch with acts waits for the frame, after the browser read the
-// form or link, where the acts were classified first.
-function flushOrDefer(flush: () => void, flushInFrame: () => void) {
-  return (_?: never) => {
-    if (dispatched.length) {
-      requestAnimationFrame(flushInFrame);
-    } else {
-      flush();
-    }
-  };
-}
-
 function classify() {
   const acts = dispatched;
   dispatched = [];
   for (const mine of acts) {
     if (navigating?.(mine.e!)) {
-      (held ||= listenForRestore()).push(mine);
+      // A page restored from the back/forward cache answered the acts it left on.
+      (held ||=
+        (addEventListener("pageshow", (ev) => {
+          if (ev.persisted) for (const mine of held!.splice(0)) end(mine, 1);
+        }),
+        [])).push(mine);
     } else {
       end(mine, 0);
     }
   }
-}
-
-// A page restored from the back/forward cache answered the acts it left on.
-function listenForRestore(): Act[] {
-  addEventListener("pageshow", (ev) => {
-    if (ev.persisted) for (const mine of held!.splice(0)) end(mine, 1);
-  });
-  return [];
 }

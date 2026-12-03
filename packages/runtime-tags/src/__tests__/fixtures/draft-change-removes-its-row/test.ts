@@ -12,7 +12,7 @@ function restore(document: Document) {
   );
 }
 
-// The guess removes the row holding its action; the act ends after that row
+// The change removes the row holding its action; the act ends after that row
 // is gone, and its source brings a fresh row back.
 export const config: TestConfig = {
   steps: [{}, remove, restore],

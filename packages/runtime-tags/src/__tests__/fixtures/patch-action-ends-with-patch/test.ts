@@ -19,7 +19,7 @@ const showsEcho = named(async function assertAnswered(document: Document) {
   assert.equal(document.querySelector("a")!.textContent, "send");
 });
 
-// The navigation a link's act starts claims it: its guess shows until the page
+// The navigation a link's act starts claims it: its change shows until the page
 // arrives, which answers it, so the draft shows its new source.
 export const config: TestConfig = {
   patches: true,
