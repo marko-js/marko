@@ -1,0 +1,12 @@
+<action/go/>
+<p>${go.pending ? "pending" : "idle"}</p>
+<button onClick=go>button</button>
+<a href="/next" onClick=go>modified</a>
+<a href="/next" onKeyDown=go>keydown</a>
+<a href="/next" target="_blank" onClick=go>blank</a>
+<a href="/next" download onClick=go>download</a>
+<a href="mailto:a@example.com" onClick=go>mailto</a>
+<a href="#top" onClick=go>fragment</a>
+<a href="/next" onClick(ev) { ev.preventDefault(); go(); }>prevented</a>
+<form method="dialog" onSubmit=go><button>dialog</button></form>
+<a href="https://example.com/next" onClick=go>navigates</a>

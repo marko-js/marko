@@ -1,0 +1,5 @@
+<draft/items=["a", "b", "c"]/>
+<for|item| of=items by=(item) => item>
+  <action/remove() { items = items.filter((it) => it !== item) }/>
+  <a href=`/remove/${item}` onClick=remove>${item} ${remove.pending ? "removing" : ""}</a>
+</for>

@@ -115,11 +115,30 @@ _Avoid_: first value, init (for a `<let>`'s value)
 
 **Draft**:
 A `<draft>`'s tag variable: it shows its source, its `value=`, as a `<const>`
-does, until it is assigned, and then the assignment, as a `<let>` keeps it
-(`_draft`). The client keeps that state in the slot a controlled `<let>` keeps
-its change handler in; the server keeps none. A patch fills its source in live
-scopes, as it does a controlled `<let>`'s value.
+does, until it is assigned (`_draft`). An act holds what it assigns until the
+act ends; an assignment outside any act keeps, as a `<let>`'s does. The client
+keeps its hold in the slot a controlled `<let>` keeps its change handler in; the
+server keeps none. A patch fills its source in live scopes, as it does a
+controlled `<let>`'s value. A draft nothing assigns is a `<const>`.
 _Avoid_: optimistic value, overlay
+
+**Act**:
+One call of an `<action>` (`dom/action.ts`), or a form reset's handlers. It
+stays open while what it waits on is: its synchronous run, the promise it
+returns, and a cancelable dispatch it runs in until that is classified
+(`navigates`), held while the dispatch navigates this document. It ends
+answered once its promise fulfills or a page arrives (a back/forward cache
+restore); else with no answer. An action's `.pending` is whether one of its acts
+is open. A flush in a dispatch with an act waits for the frame.
+_Avoid_: transaction, transition, mutation
+
+**Hold**:
+What keeps a draft off its source: one record per draft, with its latest
+source, the acts holding it and what the draft showed before the first of them.
+A change outside any act starts a hold with none (unlinking the acts holding the
+last); an act's change joins the hold. Once every act holding it ends, the draft
+shows its source if one got an answer, else what it showed before them.
+_Avoid_: guess, overlay
 
 **Value kind**:
 What a value may be, as far as the template shows: a non-empty string, a falsy

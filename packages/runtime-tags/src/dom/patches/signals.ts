@@ -11,12 +11,12 @@ import {
   ReservedId,
   type Scope,
 } from "../../common/types";
+import { _draft } from "../action";
 import { queueRender, runId } from "../queue";
 import { _resumed, _var_resume } from "../resume";
 import {
   _closure_get as _base_closure_get,
   _const,
-  _draft,
   _for_selector as _base_for_selector,
   _for_closure as _base_for_closure,
   _if_closure as _base_if_closure,

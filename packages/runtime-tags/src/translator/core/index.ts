@@ -1,4 +1,5 @@
 import runtimeInfo from "../util/runtime-info";
+import ActionTag from "./action";
 import AttrsTag from "./attrs";
 import AwaitTag from "./await";
 import ClassTag from "./class";
@@ -29,6 +30,7 @@ import TryTag from "./try";
 
 export default {
   taglibId: runtimeInfo.taglibId,
+  "<action>": ActionTag,
   "<attrs>": AttrsTag,
   "<await>": AwaitTag,
   "<class>": ClassTag,

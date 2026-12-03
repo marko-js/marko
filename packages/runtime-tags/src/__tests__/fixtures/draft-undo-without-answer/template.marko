@@ -1,0 +1,9 @@
+<let/n=1/>
+<draft/msg=`source ${n}`/>
+<action/send() { msg = "" }/>
+<form onSubmit(ev) { ev.preventDefault(); send() }>
+  <input value:=msg/>
+  <button>send</button>
+</form>
+<p>${msg}</p>
+<button.source onClick() { n++ }>source</button>

@@ -619,7 +619,7 @@ function resolveBindingSources(binding: Binding) {
     binding.sources = aliasRoot.sources;
   } else if (
     binding.type === BindingType.let &&
-    (binding.assignments || isPatch())
+    (binding.assignments || binding.assignedByTag || isPatch())
   ) {
     // A patch build keeps every `<let>` as client state, assigned or not.
     binding.sources = createSources(binding, undefined);

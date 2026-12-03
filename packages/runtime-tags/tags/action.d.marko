@@ -1,0 +1,14 @@
+/* File for types only, not actual implementation */
+
+/**
+ * Wraps its `value=` function through its tag variable so each call is an act:
+ * the `<draft>` changes it makes hold until the act ends, and `.pending` is
+ * `true` while one is open.
+ *
+ * [Marko docs](https://markojs.com/docs/reference/core-tag#action)
+ */
+export interface Input<F extends (...args: any[]) => unknown = () => void> {
+  value?: F;
+}
+
+return=(input.value as F & { readonly pending: boolean })

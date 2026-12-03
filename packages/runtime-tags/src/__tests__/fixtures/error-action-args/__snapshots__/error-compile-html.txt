@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-action-args/template.marko:1:9
+    > 1 | <action(y)/go=() => {}/>
+        |         ^ Tag does not support arguments.
+      2 |

@@ -1,0 +1,7 @@
+<let/n=1/>
+<draft/d=`source ${n}`/>
+<action/go() { d = "guess" }/>
+<p>${d}</p>
+<a href="/next" onClick=go>go</a>
+<button onClick() { d = "typed" }>type</button>
+<button onClick() { n++ }>source</button>

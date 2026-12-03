@@ -20,6 +20,7 @@ let inputType = "";
 // Set while a navigation resets the form it submitted (`resetSubmitted`): each
 // controlled field takes what it shows as its default, so the reset leaves it.
 let keepControlled: void | 1;
+let runFormReset: undefined | ((changes: (() => void)[]) => void);
 
 export function _attr_input_checked_default(
   scope: Scope,
@@ -592,7 +593,11 @@ function handleFormReset(ev: Event) {
     handlers.forEach((change) => change());
   } else {
     requestAnimationFrame(
-      (_) => ev.defaultPrevented || handlers.forEach((change) => change()),
+      (_) =>
+        ev.defaultPrevented ||
+        (runFormReset
+          ? runFormReset(handlers)
+          : handlers.forEach((change) => change())),
     );
   }
 }
@@ -604,6 +609,12 @@ export function resetSubmitted(form: HTMLFormElement) {
   // The form's own reset (a control named `reset` shadows it), whose event fires
   // within the call, before the fields reset (Chromium, Firefox); it returns unset.
   keepControlled = HTMLFormElement.prototype.reset.call(form);
+}
+
+// Installed by `<draft>`, which runs a reset's handlers so each draft they reach
+// follows its source again.
+export function installFormReset(run: typeof runFormReset) {
+  runFormReset = run;
 }
 
 function hasValueChanged(el: HTMLInputElement) {

@@ -1,0 +1,5 @@
+<let/count=0/>
+<action/go/>
+<a href="/next" onClick() { count++; go(); }>${count} ${go.pending ? "pending" : "idle"}</a>
+<input onInput() { count++; go(); }/>
+<button onClick() { count++ }>${count}</button>

@@ -9,9 +9,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_script($scope1_id, "__tests__/template.marko_1");
 		_scope($scope1_id, {
 			row_name: _write_if($scope0_reason, 2) && row?.name,
+			name,
 			_: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id)
 		}, "__tests__/template.marko", "1:2", {
 			row_name: ["row.name", "1:6"],
+			name: "2:10",
 			"ControlledHandler:#input/0": ["valueChange"]
 		});
 	}, "id", $scope0_id, "#text/0", _write_guard($scope0_reason, 0), _write_guard($scope0_reason, 1), 0, 0, 1);

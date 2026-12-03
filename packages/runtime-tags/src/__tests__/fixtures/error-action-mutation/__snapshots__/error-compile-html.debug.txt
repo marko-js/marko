@@ -1,0 +1,6 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-action-mutation/template.marko:2:21
+      1 | <action/act() {}>
+    > 2 | <button onClick() { act = () => {} }>x</button>
+        |                     ^^^^^^^^^^^^^^ act is readonly and cannot be mutated.
+      3 |

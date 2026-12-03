@@ -69,6 +69,7 @@ const patchPureDOMFunctions = new Set<string>([
   "_el",
   "_let_change",
   "_draft",
+  "_action",
   "_const",
   "_load_signal",
   "_load_setup",

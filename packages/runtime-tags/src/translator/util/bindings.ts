@@ -44,6 +44,9 @@ export interface Binding {
   closureId: number | undefined;
   /** The identifier of each emitted assignment to it (set in finalize). */
   assignments: Opt<AssignedBindingExtra>;
+  /** Its tag assigns it as the page runs (an `<action>`'s variable as its
+   * `.pending` changes), though no template code does. */
+  assignedByTag: boolean;
   sources: undefined | Sources;
   /** For a `<let>`: its initial value reads no state but `<let>`s created with its
    * scope, at theirs. */
@@ -182,6 +185,7 @@ export function createBinding(
     closureSections: undefined,
     closureId: undefined,
     assignments: undefined,
+    assignedByTag: false,
     excludeProperties,
     assignedProperties: undefined,
     sources: undefined,

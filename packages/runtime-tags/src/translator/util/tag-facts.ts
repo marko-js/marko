@@ -39,6 +39,7 @@ type CoreTagName = {
 
 // Every core tag, so a new one decides what it renders.
 const coreTagFacts: Record<CoreTagName, TagFacts> = {
+  action: noContentFacts,
   attrs: noContentFacts,
   class: noContentFacts,
   client: noContentFacts,

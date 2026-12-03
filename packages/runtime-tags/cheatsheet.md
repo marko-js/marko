@@ -92,6 +92,21 @@ import { getUser } from "../data.js";
 
 Don't fetch while rendering: start data loads early, pass the promise through the template, and `<await>` it where the data is rendered. Fetching inside each component that renders the data serializes the requests (waterfalls). Under @marko/run, load in the route handler (`return next({ user: getUser() })`, no await) and render with `<await|user|=$global.data.user>`.
 
+## Optimistic updates (`<draft>`, `<action>`)
+
+```marko
+<draft/msg=$global.flash?.msg ?? "">
+<action/send() { msg = "" }>
+<form method="POST" onSubmit=send>
+  <input name="msg" value:=msg>
+  <button disabled=send.pending>Send</button>
+</form>
+```
+
+- `<draft/x=source>` shows `source` like a `<const>` until assigned. A change made outside an action keeps, like a `<let>`'s; a form reset returns it to `source`.
+- Each `<action>` call is an act; `act.pending` is true while one is open. A change an act makes to a draft holds until the act ends: then the draft shows `source` if the act got an answer (its submit or link's page arrived, its promise fulfilled), else what it showed before. A later change outside any action wins over the act's.
+- Put the action on the form's `onSubmit` (or a link's `onClick`), not a button's `onClick`: its render waits for the frame, after the browser read the form, so `disabled=act.pending` keeps the submitter.
+
 ## Components
 
 - File `src/tags/product-card.marko` is auto-discovered as `<product-card>` from any template (no import needed). Attributes arrive as `input` (`${input.title}`), typed by the template's `export interface Input` (see TypeScript).

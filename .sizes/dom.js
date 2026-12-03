@@ -1,4 +1,4 @@
-// size: 25896 (min) 9669 (brotli)
+// size: 27652 (min) 10403 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -49,6 +49,7 @@ let nextScopeId = 1e6;
 let collectingScopes;
 let isScheduled;
 let channel;
+let wrapped;
 let _return = (scope, value) => (scope.T ? scope.T(value) : (scope.RV = value));
 let _var_change = (scope, value) => scope.U?.(value);
 let tagIdsByGlobal = /* @__PURE__ */ new WeakMap();
@@ -85,6 +86,7 @@ let _html = /*@__PURE__*/ withDynamicHtml(function (scope, value, accessor) {
 });
 let R = /[\p{L}\p{N}]/gu;
 let inputType = "";
+let runFormReset;
 let controllableScripts = {};
 let controllableSpreadHelpers = {};
 let _if = /*@__PURE__*/ withBranches((nodeAccessor, ...branchesArgs) => {
@@ -582,13 +584,19 @@ function detachBranch(branch) {
     insertChildNodes(fragment, null, branch.S, branch.K));
 }
 function schedule() {
-  isScheduled || ((isScheduled = 2), queueMicrotask(flush));
+  isScheduled || ((isScheduled = 2), queueMicrotask(wrapped || flush));
+}
+function wrapFlush(wrap) {
+  ((wrapped = wrap(flush, flushInFrame)), channel && (channel.port1.onmessage = wrapped));
 }
 function flush() {
   (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
 }
+function flushInFrame() {
+  ((isScheduled = 1), triggerMacroTask(), run());
+}
 function triggerMacroTask() {
-  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = flush)),
+  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = wrapped || flush)),
     channel.port2.postMessage(0));
 }
 function _let(id, fn) {
@@ -615,18 +623,6 @@ function _let_change(id, fn) {
       : scope[valueChangeAccessor]
         ? scope[valueChangeAccessor](value)
         : base(scope, value),
-    value
-  );
-}
-function _draft(id, fn) {
-  let valueAccessor = id,
-    assignedAccessor = decodeAccessor(id + 1),
-    follow = _const(valueAccessor, fn),
-    assign = _let(id, fn);
-  return (scope, value) => (
-    rendering
-      ? scope[assignedAccessor] || follow(scope, value)
-      : ((scope[assignedAccessor] = 1), assign(scope, value)),
     value
   );
 }
@@ -1664,7 +1660,14 @@ function handleChange(ev) {
 function handleFormReset(ev) {
   let handlers = [];
   for (let el of ev.target.elements || []) el._ && el.c(el) && handlers.push(el._);
-  requestAnimationFrame((_) => ev.defaultPrevented || handlers.forEach((change) => change()));
+  requestAnimationFrame(
+    (_) =>
+      ev.defaultPrevented ||
+      (runFormReset ? runFormReset(handlers) : handlers.forEach((change) => change())),
+  );
+}
+function installFormReset(run) {
+  runFormReset = run;
 }
 function hasValueChanged(el) {
   return el.value !== el.defaultValue;
@@ -2192,4 +2195,167 @@ function _load_media_trigger(query) {
 }
 function getSelectorOrResolve(selector, resolve) {
   return document.querySelector(selector) || resolve();
+}
+// packages/runtime-tags/dist/dom.mjs
+let act;
+let dispatched = [];
+let held;
+let flushWrapped;
+/**
+ * Whether a dispatched event navigates this document natively: a submit, or a
+ * primary click without modifier keys on `a[href]`, that nothing prevented,
+ * aimed at this browsing context, to an http(s) URL that is no fragment of this
+ * page, and neither a download nor a `dialog` form.
+ */
+function navigates(ev) {
+  let { button, metaKey, ctrlKey, shiftKey, altKey, submitter } = ev,
+    form = ev.type == "submit" && ev.target,
+    source =
+      form ||
+      (ev.type == "click" &&
+        !(button || metaKey || ctrlKey || shiftKey || altKey) &&
+        ev.target.closest?.("a[href]"));
+  if (!source || ev.defaultPrevented || source.hasAttribute("download")) return !1;
+  let attr = (name) => submitter?.getAttribute("form" + name) ?? source.getAttribute(name),
+    href = attr(form ? "action" : "href") || "",
+    target = attr("target");
+  return (
+    (!target || target == "_self") &&
+    /^\s*(https?:|(?![a-z][\w+.-]*:))/i.test(href) &&
+    !/^dialog$/i.test(attr("method")) &&
+    (form ||
+      !href.includes("#") ||
+      new URL(href, location.href).href.split("#")[0] != location.href.split("#")[0])
+  );
+}
+/** An `<action>`'s variable: each call is an act, and `.pending` is whether any of
+ * its scope's acts is open. `pending` is the `.pending` signal, or `1` where the
+ * variable escapes, which then gets a new callable on each change. */
+function _action(store, id, readFn, pending, registerId) {
+  let key = id,
+    create = (scope, open = { n: 0 }) => {
+      let flip = (_) => {
+          pending === 1
+            ? store(scope, create(scope, open))
+            : ((call.pending = !!open.n),
+              pending && (schedule(), queueRender(scope, pending(), key, call.pending)));
+        },
+        call = (...args) => (
+          open.n++ || flip(),
+          runAct(
+            {
+              n: 1,
+              a: 0,
+              l: [(_) => --open.n || flip()],
+            },
+            (_) => {
+              if (readFn) return readFn(scope)(...args);
+            },
+          )
+        );
+      return ((call.pending = !!open.n), call);
+    };
+  return (
+    (flushWrapped ||= (wrapFlush(flushOrDefer), 1)),
+    registerId && (_resumed[registerId] = create),
+    (scope) => store(scope, create(scope))
+  );
+}
+/** A `<draft>`'s variable: it shows its source as a `<const>` does until assigned.
+ * An act holds what it assigns until it ends; an assignment outside any keeps. */
+function _draft(id, fn) {
+  let valueAccessor = decodeAccessor(id),
+    holdAccessor = decodeAccessor(id + 1),
+    follow = _const(id, fn),
+    assign = _let(id, fn);
+  return (
+    installFormReset(runReset),
+    (scope, value) => {
+      let hold = scope[holdAccessor];
+      if (rendering) hold ? (hold.s = value) : follow(scope, value);
+      else {
+        let shown = scope[valueAccessor],
+          joined =
+            hold && (act ? hold.n : !hold.n)
+              ? hold
+              : (scope[holdAccessor] = {
+                  s: hold ? hold.s : shown,
+                  n: 0,
+                  b: shown,
+                  o: !!hold,
+                  a: 0,
+                });
+        (act &&
+          (joined.n++,
+          act.l.push((answered) => {
+            scope[holdAccessor] === joined &&
+              ((joined.a ||= answered), !--joined.n) &&
+              (joined.a || !joined.o
+                ? ((scope[holdAccessor] = 0), assign(scope, joined.s))
+                : assign(scope, joined.b));
+          })),
+          assign(scope, value));
+      }
+      return value;
+    }
+  );
+}
+function runAct(mine, run) {
+  let prev = act,
+    ev = window.event;
+  act = mine;
+  try {
+    let result = run();
+    return result instanceof Promise
+      ? (mine.n++,
+        result.then(
+          (value) => (end(mine, 1), value),
+          (error) => {
+            throw (end(mine, 0), error);
+          },
+        ))
+      : result;
+  } finally {
+    ((act = prev),
+      ev?.cancelable && (mine.n++, (mine.e = ev), dispatched.push(mine), schedule()),
+      end(mine, 0));
+  }
+}
+function runReset(changes) {
+  runAct(
+    {
+      n: 1,
+      a: 1,
+      l: [],
+    },
+    () => {
+      for (let change of changes) change();
+    },
+  );
+}
+function end(mine, answered) {
+  if (((mine.a ||= answered), !--mine.n)) for (let leave of mine.l) leave(mine.a);
+}
+function flushOrDefer(flush, flushInFrame) {
+  return (_) => {
+    isScheduled > 1 && dispatched.length
+      ? requestAnimationFrame((_) => {
+          (classify(), flushInFrame());
+        })
+      : (classify(), flush());
+  };
+}
+function classify() {
+  let acts = dispatched;
+  dispatched = [];
+  for (let mine of acts)
+    navigates(mine.e) ? (held ||= listenForRestore()).push(mine) : end(mine, 0);
+}
+function listenForRestore() {
+  return (
+    addEventListener("pageshow", (ev) => {
+      if (ev.persisted) for (let mine of held.splice(0)) end(mine, 1);
+    }),
+    []
+  );
 }

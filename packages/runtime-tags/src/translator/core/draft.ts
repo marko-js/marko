@@ -17,9 +17,11 @@ import {
 import { BindingType, reserveId } from "../util/bindings";
 import { isOutputDOM, isPatch } from "../util/marko-config";
 import { getLetChanges } from "../util/patch/writers";
+import { addReason } from "../util/reasons";
 import {
   getAssignment,
   mergeReferences,
+  onFinalizeReferences,
   setDerivedFrom,
   trackVarReferences,
 } from "../util/references";
@@ -29,6 +31,7 @@ import { getScopeExpression } from "../util/scope-read";
 import { ensureSection, getSection } from "../util/sections";
 import { addValue, initValue, signalHasWork } from "../util/signals";
 import { ensureSlot, SlotKind } from "../util/slots";
+import { ALWAYS } from "../util/sources";
 import translateVar from "../util/translate-var";
 import ConstTag from "./const";
 
@@ -65,6 +68,10 @@ export default {
     if (isPatch()) getProgram().node.extra.isInteractive = true;
     ensureSlot(binding, SlotKind.ChangeHandler);
     reserveId(binding, ReservedId.ChangeHandler);
+    // An assignment after resume holds what the draft showed, so the server writes it.
+    onFinalizeReferences(() => {
+      if (binding.assignments) addReason(ensureSlot(binding), ALWAYS);
+    });
   },
   translate: {
     exit(tag) {

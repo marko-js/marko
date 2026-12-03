@@ -9,6 +9,7 @@ var template_default = _template("a", (input) => {
 		_script($scope1_id, "a1");
 		_scope($scope1_id, {
 			d: _write_if($scope0_reason, 2) && row?.name,
+			f: name,
 			_: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id)
 		});
 	}, "id", $scope0_id, "a", _write_guard($scope0_reason, 0), _write_guard($scope0_reason, 1), 0, 0, 1);

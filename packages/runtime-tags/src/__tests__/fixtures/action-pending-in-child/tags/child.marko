@@ -1,0 +1,4 @@
+export interface Input {
+  go: (() => void) & { pending: boolean };
+}
+<a href="/next" onClick=input.go>${input.go.pending ? "going" : "idle"}</a>

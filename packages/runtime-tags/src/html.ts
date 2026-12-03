@@ -60,6 +60,7 @@ export {
 export { forIn, forOf, forTo, forUntil } from "./common/for";
 export { _template } from "./html/template";
 export {
+  _action,
   _attr_content,
   _el,
   _el_mark,
