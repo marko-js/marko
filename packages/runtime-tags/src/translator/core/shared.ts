@@ -304,6 +304,14 @@ export function assertSharedBodies() {
         );
     }
 
+    if (hasAwait(bodySection)) {
+      throw tag
+        .get("name")
+        .buildCodeFrameError(
+          `The ${coreTagLink(tag)} content does not support the [\`<await>\` tag](https://markojs.com/docs/reference/core-tag#await): it renders once, in one piece, for every caller. Await the value outside the tag and pass the result as an attribute.`,
+        );
+    }
+
     // Markup resumes as a branch its template detaches, so both reach the client.
     if (bodySection.content) {
       addReason(ensureSectionSlot(bodySection, SlotKind.Scope), ALWAYS);
@@ -322,6 +330,10 @@ function findOuterRead(section: Section, body: Section): Binding | undefined {
     outer = findOuterRead(section.children[i], body);
   }
   return outer;
+}
+
+function hasAwait(section: Section): boolean {
+  return section.branch?.kind === "await" || section.children.some(hasAwait);
 }
 
 function buildInput(tag: t.MarkoTag) {

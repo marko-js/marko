@@ -246,6 +246,12 @@ A specialized scope for one live application of a client renderer to a DOM
 range. It owns the range and joins a branch tree for ordering and cleanup.
 _Avoid_: fragment, component instance, renderer
 
+**Shared scope**:
+The branch a `<shared>` tag's content renders into, once per render. It is kept
+with the render's `$global` by the tag's id and `key=` and owned by no caller: a
+caller is a scope whose `<shared>` tag found it, and its `<return>` reaches each.
+_Avoid_: store, singleton, context
+
 **Controllable**:
 A native element whose value, checked, or open state Marko synchronizes with
 bound state (`dom/controllable.ts`). Controllable is the capability; the

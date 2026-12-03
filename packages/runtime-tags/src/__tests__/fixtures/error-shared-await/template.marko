@@ -1,0 +1,10 @@
+<shared/count>
+  <let/count=0>
+  <aside>
+    <await|label|=Promise.resolve("ready")>
+      <button onClick() { count++ }>${label} ${count}</button>
+    </await>
+  </aside>
+  <return=count>
+</shared>
+<span>${count}</span>
