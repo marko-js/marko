@@ -9,7 +9,6 @@ import {
   importDefault,
   importNamed,
   loadFileForTag,
-  resolveRelativePath,
 } from "@marko/compiler/babel-utils";
 
 import { BindingType, createBinding } from "../../util/bindings";
@@ -27,6 +26,7 @@ import {
 } from "../../util/known-tag";
 import { getMarkoOpts, isOutputHTML } from "../../util/marko-config";
 import { dropNodes } from "../../util/references";
+import { relativePath } from "../../util/relative-path";
 import { replaceWithStatements } from "../../util/replace-with-statements";
 import {
   callRuntime,
@@ -295,7 +295,7 @@ function buildLoadSetupVirtualModule(
 ) {
   const parts = `${childExports.template}, ${childExports.walks}, ${childExports.setup}`;
   return getMarkoOpts().resolveVirtualDependency!(file.opts.filename, {
-    virtualPath: `${resolveRelativePath(file, childFileName)}.setup.js`,
+    virtualPath: `${relativePath(file.opts.filename, childFileName)}.setup.js`,
     code: `import { ${parts} } from "./${path.basename(childFileName)}"\nexport const _ = [${parts}]`,
   })!;
 }
@@ -307,7 +307,7 @@ function buildLoadSignalVirtualModule(
   childBinding: string,
 ) {
   return getMarkoOpts().resolveVirtualDependency!(file.opts.filename, {
-    virtualPath: `${resolveRelativePath(file, childFileName)}.${childBinding}.js`,
+    virtualPath: `${relativePath(file.opts.filename, childFileName)}.${childBinding}.js`,
     code: `export { ${childExport} as _ } from "./${path.basename(childFileName)}"`,
   });
 }
