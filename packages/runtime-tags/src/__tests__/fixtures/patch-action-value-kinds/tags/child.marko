@@ -1,0 +1,5 @@
+export interface Input {
+  onDo: (x: string) => void;
+}
+<action/fromParent=input.onDo/>
+<button.child onClick() { fromParent("d") }>child</button>

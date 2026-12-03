@@ -1,0 +1,21 @@
+<let/log=[] as string[]/>
+<let/which=true/>
+<const/handlerA=(x: string) => { log = [...log, `a ${x}`] }/>
+<const/handlerB=(x: string) => { log = [...log, `b ${x}`] }/>
+<action/fromConst=handlerA/>
+<action/picked=which ? handlerA : handlerB/>
+<if=true>
+  <action/fromParentSection=handlerB/>
+  <button.section onClick() { fromParentSection("s") }>section</button>
+</if>
+<let/show=false/>
+<if=show>
+  <action/created=handlerA/>
+  <button.created onClick() { created("n") }>created</button>
+</if>
+<button.show onClick() { show = true }>show</button>
+<child onDo=handlerA/>
+<p>${log.join(", ")}</p>
+<button.const onClick() { fromConst("c") }>const</button>
+<button.picked onClick() { picked("p") }>picked</button>
+<button.flip onClick() { which = !which }>flip</button>
