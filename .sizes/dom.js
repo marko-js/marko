@@ -1,4 +1,4 @@
-// size: 25791 (min) 9664 (brotli)
+// size: 26194 (min) 9803 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2177,4 +2177,39 @@ function _load_media_trigger(query) {
 }
 function getSelectorOrResolve(selector, resolve) {
   return document.querySelector(selector) || resolve();
+}
+function _shared(nodeAccessor, id, getTagVar, template, walks, setup, params) {
+  let renderer = _content("", template, walks, setup)(),
+    scopeOffsetAccessor = decodeAccessor(nodeAccessor + 1);
+  return (
+    (nodeAccessor = decodeAccessor(nodeAccessor)),
+    (scope, getInput) => {
+      if (!scope[nodeAccessor]) {
+        let $global = scope.$,
+          input = getInput?.(),
+          sharedKey = "P" + (input?.key === void 0 ? id : id + " " + input.key),
+          shared = $global[sharedKey];
+        (shared ||
+          (($global[sharedKey] = shared = createBranch($global, renderer, void 0, document.body)),
+          getTagVar && bindCallers(shared, getTagVar()),
+          setupBranch(renderer, shared),
+          params && params(shared, input)),
+          (scope[nodeAccessor] = shared),
+          getTagVar &&
+            (bindCallers(shared, getTagVar()),
+            (scope[scopeOffsetAccessor] = skipScope()),
+            subscribeToScopeSet(shared, "SC", scope),
+            getTagVar()(scope, shared.RV)));
+      }
+    }
+  );
+}
+function _shared_var_resume(id, tagVar) {
+  return ((_resumed[id] = (shared) => bindCallers(shared, tagVar)), tagVar);
+}
+function bindCallers(shared, tagVar) {
+  return (shared.T ||= (value) => {
+    shared.RV = value;
+    for (let scope of (shared.SC ||= /* @__PURE__ */ new Set())) scope.H && tagVar(scope, value);
+  });
 }

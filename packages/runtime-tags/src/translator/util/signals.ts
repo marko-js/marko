@@ -137,7 +137,8 @@ export interface Signal {
   referencedBindings: ReferencedBindings;
   section: Section;
   build: undefined | (() => t.Expression | undefined);
-  register?: boolean;
+  /** The helper that registers it as a tag variable. */
+  register?: "_var_resume" | "_shared_var_resume" | false;
   // Other emitted statements reference this signal's identifier directly (eg
   // the `_var` setup call), so even an empty signal keeps its declaration.
   referenced?: boolean;
@@ -1184,7 +1185,7 @@ export function writeSignals(section: Section) {
 
       if (signal.register) {
         value = callRuntime(
-          "_var_resume",
+          signal.register,
           t.stringLiteral(
             getResumeRegistryId(section, signal.referencedBindings, "var"),
           ),

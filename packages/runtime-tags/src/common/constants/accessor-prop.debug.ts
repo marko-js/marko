@@ -25,6 +25,7 @@ export const PlaceholderBranch = "#PlaceholderBranch";
 export const PlaceholderContent = "#PlaceholderContent";
 export const Renderer = "#Renderer";
 export const ReturnValue = "#ReturnValue";
+export const SharedCallers = "#SharedCallers";
 export const StartNode = "#StartNode";
 export const Subscriptions = "#Subscriptions";
 export const TagVariable = "#TagVariable";

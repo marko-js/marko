@@ -1,0 +1,11 @@
+<shared/add>
+  <let/items=[] as string[]>
+  <script>
+    console.log(items.join(","));
+  </script>
+  <return(item: string) {
+    items = [...items, item];
+  }>
+</shared>
+
+<return=add>

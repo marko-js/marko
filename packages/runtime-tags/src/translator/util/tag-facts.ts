@@ -55,6 +55,7 @@ const coreTagFacts: Record<CoreTagName, TagFacts> = {
   return: noContentFacts,
   script: noContentFacts,
   server: noContentFacts,
+  shared: noContentFacts,
   static: noContentFacts,
   if: { content: ContentType.Dynamic, controlFlow: true },
   "else-if": { content: null, controlFlow: true },

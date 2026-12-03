@@ -18,17 +18,20 @@ function $setup($scope) {
 }
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);
 
+// tags/common.marko
+const $template = "<span class=shared>Shared</span>";
+const $walks = "b";
+const $setup = ($_) => {};
+var common_default = /*@__PURE__*/ _template("__tests__/tags/common.marko", $template, "b");
+
 // tags/lazy-wrap.marko
 const $template = /*@__PURE__*/ ((_w0) => `<div class=lazy>${_w0}</div>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `D/${_w0}&l`)("b");
 const $setup = ($_) => {};
 var lazy_wrap_default = /*@__PURE__*/ _template("__tests__/tags/lazy-wrap.marko", $template, $walks);
 
-// tags/shared.marko
-const $template = "<span class=shared>Shared</span>";
-const $walks = "b";
-const $setup = ($_) => {};
-var shared_default = /*@__PURE__*/ _template("__tests__/tags/shared.marko", $template, "b");
+// tags/v:common.marko.css
+var v_common_marko_default = "\n  .shared { color: green }\n";
 
 // tags/v:lazy-wrap.marko.setup.js
 const _ = [
@@ -36,6 +39,3 @@ const _ = [
 	$walks,
 	$setup
 ];
-
-// tags/v:shared.marko.css
-var v_shared_marko_default = "\n  .shared { color: green }\n";

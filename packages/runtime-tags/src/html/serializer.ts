@@ -2195,6 +2195,7 @@ const accessorPrefixDescriptions: Record<string, string> = {
   KeyedScopes: "the keyed scopes",
   Lifecycle: "the lifecycle handlers",
   Promise: "the pending promise",
+  SharedScopes: "the shared scope",
   TagVariableChange: "the tag variable change handler",
   TryBranch: "the try branch",
 };

@@ -438,7 +438,7 @@ export function _var(
   }
 }
 
-function writeScopePassive(scopeId: number, partialScope: PartialScope) {
+export function writeScopePassive(scopeId: number, partialScope: PartialScope) {
   const target = $chunk.channel;
   const scope = _scope_with_id(scopeId);
   Object.assign(scope, partialScope);
@@ -691,6 +691,8 @@ export class State implements Channel {
   public flushScopes = false;
   public writeScopes: Record<number, PartialScope> = {};
   public readyIds: Set<string> | null = null;
+  // Each `<shared>` scope rendered so far, by its tag's id and `key=`.
+  public shared: Map<string, ScopeInternals> | null = null;
   // Per ready stream, the resume payloads each stream has run once its written
   // batches run: its own count, and each one it waits for.
   public readyPositions: Record<string, Record<string, number>> | null = null;
@@ -777,9 +779,9 @@ export class State implements Channel {
     }
   }
 
-  // Custom and dynamic tags hide from analysis whether a try's body resumes, so
-  // its render decides: an async or resumable body keeps its marks.
-  keepsTryMarks(chunk: Chunk, resumeWrites: number) {
+  // Custom and dynamic tags hide from analysis whether a body resumes, so its
+  // render decides: one that went async or wrote resume data does.
+  bodyResumes(chunk: Chunk, resumeWrites: number) {
     return chunk !== $chunk || chunk.boundary.resumeWrites !== resumeWrites;
   }
 

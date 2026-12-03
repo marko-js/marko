@@ -58,6 +58,12 @@ export {
   register as _resume,
 } from "./html/serializer";
 export { forIn, forOf, forTo, forUntil } from "./common/for";
+export {
+  _shared,
+  _shared_return,
+  _shared_scope,
+  _shared_var,
+} from "./html/shared";
 export { _template } from "./html/template";
 export {
   _attr_content,

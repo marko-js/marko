@@ -450,7 +450,7 @@ export function knownTagTranslateDOM(
     const varBinding = node.var.extra!.binding!;
     const signal = initValue(varBinding);
     // The `_var` setup call below references the signal.
-    signal.register = isChildScopeResumed(tagSection, extra);
+    signal.register = isChildScopeResumed(tagSection, extra) && "_var_resume";
     signal.referenced = true;
     signal.buildAssignment = (valueSection, value) =>
       buildVarChange(

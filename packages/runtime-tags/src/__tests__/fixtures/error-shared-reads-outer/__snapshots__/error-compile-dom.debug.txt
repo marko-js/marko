@@ -1,0 +1,8 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-shared-reads-outer/template.marko:2:2
+      1 | <let/step=1>
+    > 2 | <shared/count>
+        |  ^^^^^^ The [`<shared>` tag](https://markojs.com/docs/reference/core-tag#shared) content reads `step` from outside the tag. Its content is rendered once and shared by every caller, so it can only read its [tag parameters](https://markojs.com/docs/reference/language#tag-parameters): pass the value as an attribute and read it from them.
+      3 |   <let/count=0>
+      4 |   <return=count valueChange(next) { count = next + step }>
+      5 | </shared>

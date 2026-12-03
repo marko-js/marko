@@ -1,0 +1,7 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-shared-markup/template.marko:1:2
+    > 1 | <shared/count>
+        |  ^^^^^^ The [`<shared>` tag](https://markojs.com/docs/reference/core-tag#shared) does not render markup yet: its content can only hold state, effects and a `<return>`.
+      2 |   <let/count=0>
+      3 |   <output>${count}</output>
+      4 |   <return=count>

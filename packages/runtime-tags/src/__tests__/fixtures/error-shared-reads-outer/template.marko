@@ -1,0 +1,6 @@
+<let/step=1>
+<shared/count>
+  <let/count=0>
+  <return=count valueChange(next) { count = next + step }>
+</shared>
+<button onClick() { count++ }>${count}</button>

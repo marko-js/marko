@@ -588,7 +588,7 @@ export function _try(
     renderers,
   );
 
-  const keepsMarks = state.keepsTryMarks(chunk, resumeWrites);
+  const keepsMarks = state.bodyResumes(chunk, resumeWrites);
   applyBranchStart(chunk, beforeBranch, keepsMarks);
   if (!keepsMarks) return;
 

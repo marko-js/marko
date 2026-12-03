@@ -21,6 +21,7 @@ import LogTag from "./log";
 import ReturnTag from "./return";
 import ScriptTag from "./script";
 import ServerTag from "./server";
+import SharedTag from "./shared";
 import ShowTag from "./show";
 import StaticTag from "./static";
 import StyleTag from "./style";
@@ -52,6 +53,7 @@ export default {
   "<return>": ReturnTag,
   "<script>": ScriptTag,
   "<server>": ServerTag,
+  "<shared>": SharedTag,
   "<show>": ShowTag,
   "<static>": StaticTag,
   "<style>": StyleTag,

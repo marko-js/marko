@@ -1,8 +1,8 @@
-// tags/v:shared.marko.css
-var v_shared_marko_default = "\n  .shared { color: green }\n";
+// tags/v:common.marko.css
+var v_common_marko_default = "\n  .shared { color: green }\n";
 
-// tags/shared.marko
-var shared_default = _template("__tests__/tags/shared.marko", (input) => {
+// tags/common.marko
+var common_default = _template("__tests__/tags/common.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html("<span class=shared>Shared</span>");
@@ -13,7 +13,7 @@ var lazy_wrap_default = _template("__tests__/tags/lazy-wrap.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html("<div class=lazy>");
-	shared_default({});
+	common_default({});
 	_html("</div>");
 });
 
@@ -24,6 +24,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	_html(`<!DOCTYPE html><html><head><title>Revisit</title>${_flush_head()}</head><body>`);
 	$LazyWrap_withLoadAssets({});
-	shared_default({});
+	common_default({});
 	_trailers("</body></html>");
 }, 1);

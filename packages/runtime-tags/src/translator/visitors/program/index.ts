@@ -5,6 +5,7 @@ import {
   resolveRelativePath,
 } from "@marko/compiler/babel-utils";
 
+import { assertSharedBodies } from "../../core/shared";
 import { analyzeErrors } from "../../util/analyze-errors";
 import { addAssetImport } from "../../util/asset-imports";
 import { type Binding, BindingType } from "../../util/bindings";
@@ -106,6 +107,7 @@ export default {
         settleContent(program);
         analyzeRecursiveTags();
         const intersectionsBySection = finalizeReferences();
+        assertSharedBodies();
         solveReasons(intersectionsBySection);
         finalizeRegistrations();
         allocateIds(intersectionsBySection);

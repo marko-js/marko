@@ -1,0 +1,7 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-shared-multiple-params/template.marko:1:2
+    > 1 | <shared/count|a, b| start=1>
+        |  ^^^^^^ The [`<shared>` tag](https://markojs.com/docs/reference/core-tag#shared) only supports a single parameter, which receives its attributes.
+      2 |   <let/count=a.start>
+      3 |   <return=count>
+      4 | </shared>

@@ -1,0 +1,10 @@
+<shared/count>
+  <let/count=0>
+  <script>
+    console.log("mounted");
+    $signal.onabort = () => console.log("aborted");
+  </script>
+  <return=count valueChange(next) { count = next }>
+</shared>
+
+<button class="inc" onClick() { count++ }>${count}</button>

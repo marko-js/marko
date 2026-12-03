@@ -88,6 +88,7 @@ export {
   _load_visible_trigger,
 } from "./dom/load";
 export { run } from "./dom/queue";
+export { _shared, _shared_var_resume } from "./dom/shared";
 export {
   _content,
   // The form a template emits for content only its own registration keeps:

@@ -1,0 +1,7 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-shared-args/template.marko:1:15
+    > 1 | <shared/count("a")>
+        |               ^^^ Tag does not support arguments.
+      2 |   <let/count=0>
+      3 |   <return=count>
+      4 | </shared>

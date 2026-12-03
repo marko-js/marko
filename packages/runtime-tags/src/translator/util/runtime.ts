@@ -39,6 +39,7 @@ const pureDOMFunctions = new Set<string>([
   "_if_closure",
   "_show",
   "_try",
+  "_shared",
   "_dynamic_tag",
   "_dynamic_tag_content",
   "_content",

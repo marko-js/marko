@@ -13,6 +13,7 @@ export const IdFallback = "J";
 export const KeyedScopes = "O";
 export const Lifecycle = "K";
 export const Promise = "L";
+export const SharedScopes = "P";
 export const TagVariableChange = "M";
 export const TryBranch = "Q";
 
