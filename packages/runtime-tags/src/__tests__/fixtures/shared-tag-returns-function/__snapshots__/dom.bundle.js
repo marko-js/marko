@@ -4,7 +4,7 @@ const $shared_content__items = /*@__PURE__*/ _let(0, ($scope) => {
 	_return($scope, $_return($scope));
 	$shared_content__items__script($scope);
 });
-const $add$1 = _shared_var_resume("b3", /*@__PURE__*/ _const(2, ($scope) => _return($scope, $scope.c)));
+const $add$1 = _shared_var_resume("b3", /*@__PURE__*/ _const(2, ($scope) => _return($scope, $scope.c)), 0);
 const $_return = ($scope) => function(item) {
 	$shared_content__items($scope, [...$scope.a, item]);
 };

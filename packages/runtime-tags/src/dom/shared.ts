@@ -1,16 +1,23 @@
 import { decodeAccessor } from "../common/helpers";
+import { SHARED_VAR_REGISTER_ID } from "../common/meta";
 import {
   AccessorPrefix,
   AccessorProp,
   type BranchScope,
+  ClosureScopesProp,
   type EncodedAccessor,
   ReservedId,
   type Scope,
 } from "../common/types";
+import { queueAsyncRender } from "./queue";
 import { _content, createBranch, setupBranch, type SetupFn } from "./renderer";
 import { _resumed } from "./resume";
 import { skipScope } from "./scope";
-import { type Signal, subscribeToScopeSet } from "./signals";
+import {
+  type ClosureScopes,
+  type Signal,
+  subscribeToScopeSet,
+} from "./signals";
 import { getDebugKey } from "./walker";
 
 // The scope a `<shared>` tag's callers share, kept with the render's `$global`:
@@ -67,21 +74,36 @@ export function _shared(
   };
 }
 
-// Registers a `<shared>` tag variable whose scope resumes with callers.
+// Registers a `<shared>` tag variable for the scopes and callers that resume.
 export function _shared_var_resume<T extends Signal<unknown>>(
   id: string,
   tagVar: T,
+  nodeAccessor: EncodedAccessor,
 ): T {
-  _resumed[id] = (shared: Scope) => bindCallers(shared, tagVar);
+  if (!MARKO_DEBUG) nodeAccessor = decodeAccessor(nodeAccessor as number);
+  _resumed[SHARED_VAR_REGISTER_ID + id] = (shared: Scope) =>
+    bindCallers(shared, tagVar);
+  // A caller that resumes after its scope's first joins then, and renders what
+  // changed since the server did.
+  _resumed[id] = (scope: Scope) => {
+    const shared = scope[nodeAccessor];
+    bindCallers(shared, tagVar);
+    subscribeToScopeSet(shared, AccessorProp.SharedCallers, scope);
+    if (shared[AccessorProp.SharedCallers][ClosureScopesProp.Changed]) {
+      queueAsyncRender(scope, tagVar, shared[AccessorProp.ReturnValue]);
+    }
+  };
   return tagVar;
 }
 
 // The scope's `<return>` reaches every caller, and is kept for later ones.
 function bindCallers(shared: Scope, tagVar: Signal<unknown>) {
   return (shared[AccessorProp.TagVariable] ||= (value: unknown) => {
+    const callers = (shared[AccessorProp.SharedCallers] ||=
+      new Set()) as ClosureScopes;
     shared[AccessorProp.ReturnValue] = value;
-    for (const scope of (shared[AccessorProp.SharedCallers] ||=
-      new Set()) as Set<Scope>) {
+    callers[ClosureScopesProp.Changed] = 1;
+    for (const scope of callers) {
       if (scope[AccessorProp.Gen]) tagVar(scope, value);
     }
   });

@@ -1,6 +1,6 @@
 // tags/counter.marko
 const $shared_content__count = /*@__PURE__*/ _let(0, ($scope) => _return($scope, $scope.a));
-const $count = _shared_var_resume("b2", /*@__PURE__*/ _const(4, ($scope) => _text($scope.b, $scope.e)));
+const $count = _shared_var_resume("b2", /*@__PURE__*/ _const(4, ($scope) => _text($scope.b, $scope.e)), 2);
 const $setup__script = _script("b3", ($scope) => _on($scope.a, "click", function() {
 	_var_change($scope.c, +$scope.e + 1);
 }));

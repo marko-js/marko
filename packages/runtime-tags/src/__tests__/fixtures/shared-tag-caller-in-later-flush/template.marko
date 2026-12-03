@@ -1,0 +1,8 @@
+import { resolveAfter } from "../../utils/resolve";
+<counter/>
+<try>
+  <@placeholder>loading...</@placeholder>
+  <await=resolveAfter(0, 1)>
+    <counter/>
+  </await>
+</try>

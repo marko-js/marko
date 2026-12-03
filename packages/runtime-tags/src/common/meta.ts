@@ -14,3 +14,7 @@ export const DYNAMIC_TAG_VAR_REGISTER_ID = MARKO_DEBUG ? "_dynamicTagVar" : "-";
 export const PLACEHOLDER_DISMISS_REGISTER_ID = MARKO_DEBUG
   ? "_placeholderDismiss"
   : "_f";
+
+// A prefix for an id per `<shared>` tag variable, which its scope resumes its
+// callers by; `+` starts no template id and no other runtime id.
+export const SHARED_VAR_REGISTER_ID = MARKO_DEBUG ? "_sharedVar" : "+";

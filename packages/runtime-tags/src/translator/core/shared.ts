@@ -215,7 +215,13 @@ export default {
           const varBinding = node.var.extra!.binding!;
           const tagVarSignal = initValue(varBinding);
           tagVar = tagVarSignal.identifier;
-          tagVarSignal.register = "_shared_var_resume";
+          tagVarSignal.register = (registryId, value) =>
+            callRuntime(
+              "_shared_var_resume",
+              registryId,
+              value,
+              getScopeAccessorLiteral(nodeBinding, true),
+            );
           tagVarSignal.referenced = true;
           tagVarSignal.buildAssignment = (valueSection, value) =>
             buildVarChange(

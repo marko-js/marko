@@ -13,7 +13,7 @@ const $shared_content__setup = ($scope) => {
 	$shared_content__setup__script($scope);
 };
 const $shared = /*@__PURE__*/ _shared(2, "b2", ($_) => $count, 0, 0, $shared_content__setup);
-const $count = _shared_var_resume("b3", /*@__PURE__*/ _const(4, ($scope) => _text($scope.b, $scope.e)));
+const $count = _shared_var_resume("b3", /*@__PURE__*/ _const(4, ($scope) => _text($scope.b, $scope.e)), 2);
 const $setup__script$1 = _script("b4", ($scope) => _on($scope.a, "click", function() {
 	_var_change($scope.c, +$scope.e + 1);
 }));

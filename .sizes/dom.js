@@ -1,4 +1,4 @@
-// size: 26194 (min) 9803 (brotli)
+// size: 26282 (min) 9842 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2204,12 +2204,23 @@ function _shared(nodeAccessor, id, getTagVar, template, walks, setup, params) {
     }
   );
 }
-function _shared_var_resume(id, tagVar) {
-  return ((_resumed[id] = (shared) => bindCallers(shared, tagVar)), tagVar);
+function _shared_var_resume(id, tagVar, nodeAccessor) {
+  return (
+    (nodeAccessor = decodeAccessor(nodeAccessor)),
+    (_resumed["+" + id] = (shared) => bindCallers(shared, tagVar)),
+    (_resumed[id] = (scope) => {
+      let shared = scope[nodeAccessor];
+      (bindCallers(shared, tagVar),
+        subscribeToScopeSet(shared, "SC", scope),
+        shared.SC._ && queueAsyncRender(scope, tagVar, shared.RV));
+    }),
+    tagVar
+  );
 }
 function bindCallers(shared, tagVar) {
   return (shared.T ||= (value) => {
-    shared.RV = value;
-    for (let scope of (shared.SC ||= /* @__PURE__ */ new Set())) scope.H && tagVar(scope, value);
+    let callers = (shared.SC ||= /* @__PURE__ */ new Set());
+    ((shared.RV = value), (callers._ = 1));
+    for (let scope of callers) scope.H && tagVar(scope, value);
   });
 }

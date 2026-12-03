@@ -5,7 +5,7 @@ const $shared_content__value = /*@__PURE__*/ _let("value/3", ($scope) => _return
 const $shared_content__setup = ($scope) => _return_change($scope, $valueChange($scope));
 const $shared_content__$params = ($scope, $temp) => $shared_content__value($scope, `${$temp.key}:`);
 const $shared = /*@__PURE__*/ _shared("#shared/2", "__tests__/tags/cell.marko_0_#shared#2/shared", ($_) => $value, 0, 0, $shared_content__setup, $shared_content__$params);
-const $value = _shared_var_resume("__tests__/tags/cell.marko_0_value#7/var", /*@__PURE__*/ _const("value", ($scope) => _text($scope["#text/1"], $scope.value)));
+const $value = _shared_var_resume("__tests__/tags/cell.marko_0_value#7/var", /*@__PURE__*/ _const("value", ($scope) => _text($scope["#text/1"], $scope.value)), "#shared/2");
 const $input_name = ($scope, input_name) => {
 	_attr_class($scope["#button/0"], input_name);
 	$shared($scope, ($_) => ({ key: input_name }));

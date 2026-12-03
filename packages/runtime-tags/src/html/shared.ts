@@ -1,3 +1,4 @@
+import { SHARED_VAR_REGISTER_ID } from "../common/meta";
 import { type Accessor, AccessorPrefix, AccessorProp } from "../common/types";
 import {
   $chunk,
@@ -61,12 +62,17 @@ export function _shared_var(
   const sharedId = getScopeId(shared)!;
   if (!shared[AccessorProp.SharedCallers]) {
     writeScopePassive(sharedId, {
-      [AccessorProp.TagVariable]: _resume_scoped({}, registryId, sharedId),
+      [AccessorProp.TagVariable]: _resume_scoped(
+        {},
+        SHARED_VAR_REGISTER_ID + registryId,
+        sharedId,
+      ),
       [AccessorProp.SharedCallers]: new Set(),
     });
   }
   _subscribe(
     shared[AccessorProp.SharedCallers] as Set<ScopeInternals>,
     writeScopePassive(scopeId, { [scopeOffsetAccessor]: _scope_id() }),
+    registryId,
   );
 }

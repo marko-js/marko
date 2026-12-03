@@ -3,7 +3,7 @@ const $shared_content__value = /*@__PURE__*/ _let(3, ($scope) => _return($scope,
 const $shared_content__setup = ($scope) => _return_change($scope, $valueChange($scope));
 const $shared_content__$params = ($scope, $temp) => $shared_content__value($scope, `${$temp.key}:`);
 const $shared = /*@__PURE__*/ _shared(2, "b1", ($_) => $value, 0, 0, $shared_content__setup, $shared_content__$params);
-const $value = _shared_var_resume("b2", /*@__PURE__*/ _const(7, ($scope) => _text($scope.b, $scope.h)));
+const $value = _shared_var_resume("b2", /*@__PURE__*/ _const(7, ($scope) => _text($scope.b, $scope.h)), 2);
 const $input_name = ($scope, input_name) => {
 	_attr_class($scope.a, input_name);
 	$shared($scope, ($_) => ({ key: input_name }));

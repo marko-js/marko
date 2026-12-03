@@ -7,7 +7,7 @@ const $shared_content__setup = ($scope) => {
 	$shared_content__count($scope, 0);
 };
 const $shared = /*@__PURE__*/ _shared("#shared/2", "__tests__/tags/counter.marko_0_#shared#2/shared", ($_) => $count, 0, 0, $shared_content__setup);
-const $count = _shared_var_resume("__tests__/tags/counter.marko_0_count#4/var", /*@__PURE__*/ _const("count", ($scope) => _text($scope["#text/1"], $scope.count)));
+const $count = _shared_var_resume("__tests__/tags/counter.marko_0_count#4/var", /*@__PURE__*/ _const("count", ($scope) => _text($scope["#text/1"], $scope.count)), "#shared/2");
 const $setup__script$1 = _script("__tests__/tags/counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
 	_var_change($scope["#shared/2"], +$scope.count + 1, "count");
 }));
