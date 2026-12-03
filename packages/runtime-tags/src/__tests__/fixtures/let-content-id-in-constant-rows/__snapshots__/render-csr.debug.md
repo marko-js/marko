@@ -1,0 +1,107 @@
+# Render `{"label":"a"}`
+```html
+<p>
+  a
+</p>
+<button>
+  clear
+</button>
+<input
+  id="cM_0"
+  name="r"
+  type="radio"
+/>
+<label
+  for="cM_0"
+>
+  1
+</label>
+<input
+  id="cM_1"
+  name="r"
+  type="radio"
+/>
+<label
+  for="cM_1"
+>
+  2
+</label>
+<input
+  id="cM_2"
+  name="r"
+  type="radio"
+/>
+<label
+  for="cM_2"
+>
+  1
+</label>
+<input
+  id="cM_3"
+  name="r"
+  type="radio"
+/>
+<label
+  for="cM_3"
+>
+  2
+</label>
+```
+
+# Update check
+
+# Update `{"label":"b"}`
+```html
+<p>
+  b
+</p>
+<button>
+  clear
+</button>
+<input
+  id="cM_0"
+  name="r"
+  type="radio"
+/>
+<label
+  for="cM_0"
+>
+  1
+</label>
+<input
+  id="cM_1"
+  name="r"
+  type="radio"
+/>
+<label
+  for="cM_1"
+>
+  2
+</label>
+<input
+  id="cM_2"
+  name="r"
+  type="radio"
+/>
+<label
+  for="cM_2"
+>
+  1
+</label>
+<input
+  id="cM_3"
+  name="r"
+  type="radio"
+/>
+<label
+  for="cM_3"
+>
+  2
+</label>
+```
+## Change
+```
+UPDATE: p::text "a" => "b"
+```
+
+# Update check
