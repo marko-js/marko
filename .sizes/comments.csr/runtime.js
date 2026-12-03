@@ -1,4 +1,4 @@
-// size: 5725 (min) 2554 (brotli)
+// size: 5719 (min) 2548 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let decodeAccessor = (num) => (num + (num < 26 ? 10 : num < 962 ? 334 : 11998)).toString(36);
 let branchesEnabled;
@@ -239,17 +239,13 @@ function insertBranchBefore(branch, parentNode, nextSibling) {
   parentNode.insertBefore(branch.S.parentNode || branch.S, nextSibling);
 }
 function schedule() {
-  isScheduled || ((isScheduled = 1), queueMicrotask(flushAndWaitFrame));
+  isScheduled || ((isScheduled = 2), queueMicrotask(flush));
 }
-function flushAndWaitFrame() {
-  (requestAnimationFrame(triggerMacroTask), run());
+function flush() {
+  (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
 }
 function triggerMacroTask() {
-  (channel ||
-    ((channel = new MessageChannel()),
-    (channel.port1.onmessage = (_) => {
-      ((isScheduled = 0), run());
-    })),
+  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = flush)),
     channel.port2.postMessage(0));
 }
 function _let(id, fn) {

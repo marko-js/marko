@@ -15,8 +15,8 @@
       }
     },
     "counter.mjs": {
-      "min": 1050,
-      "brotli": 562
+      "min": 1044,
+      "brotli": 564
     },
     "shared": {
       "min": 2152,

@@ -1,6 +1,7 @@
 import { run } from "./queue";
 let runTask: undefined | (() => void);
-let isScheduled: undefined | 0 | 1;
+// 2 while the microtask flush is queued, then 1 until the trailing flush runs.
+let isScheduled: undefined | 0 | 1 | 2;
 let channel: MessageChannel | undefined;
 
 export function schedule() {
@@ -14,18 +15,22 @@ export function schedule() {
       }
     }
 
-    isScheduled = 1;
-    queueMicrotask(flushAndWaitFrame);
+    isScheduled = 2;
+    queueMicrotask(flush);
   }
 }
 
-// Won't fix: rAF gating means hidden documents (background tab, display:none
-// iframe) batch renders/effects until visible; hidden-time work shouldn't use render state.
-function flushAndWaitFrame() {
-  requestAnimationFrame(triggerMacroTask);
+// Runs queued work in a microtask, then again in the task the channel posts
+// after the next frame, which ends the schedule.
+function flush() {
+  // Won't fix: rAF gating means hidden documents (background tab, display:none
+  // iframe) batch renders/effects until visible; hidden-time work shouldn't use render state.
+  if (--isScheduled!) requestAnimationFrame(triggerMacroTask);
 
   if (MARKO_DEBUG) {
-    runTask!();
+    const run = runTask!;
+    if (!isScheduled) runTask = undefined;
+    run();
   } else {
     run();
   }
@@ -36,16 +41,7 @@ function flushAndWaitFrame() {
 function triggerMacroTask() {
   if (!channel) {
     channel = new MessageChannel();
-    channel.port1.onmessage = (_) => {
-      isScheduled = 0;
-      if (MARKO_DEBUG) {
-        const run = runTask!;
-        runTask = undefined;
-        run();
-      } else {
-        run();
-      }
-    };
+    channel.port1.onmessage = flush;
   }
   channel.port2.postMessage(0);
 }

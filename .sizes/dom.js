@@ -1,4 +1,4 @@
-// size: 25722 (min) 9631 (brotli)
+// size: 25716 (min) 9630 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -560,17 +560,13 @@ function detachBranch(branch) {
     insertChildNodes(fragment, null, branch.S, branch.K));
 }
 function schedule() {
-  isScheduled || ((isScheduled = 1), queueMicrotask(flushAndWaitFrame));
+  isScheduled || ((isScheduled = 2), queueMicrotask(flush));
 }
-function flushAndWaitFrame() {
-  (requestAnimationFrame(triggerMacroTask), run());
+function flush() {
+  (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
 }
 function triggerMacroTask() {
-  (channel ||
-    ((channel = new MessageChannel()),
-    (channel.port1.onmessage = (_) => {
-      ((isScheduled = 0), run());
-    })),
+  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = flush)),
     channel.port2.postMessage(0));
 }
 function _let(id, fn) {

@@ -1,4 +1,4 @@
-// size: 2281 (min) 1162 (brotli)
+// size: 2275 (min) 1169 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let decodeAccessor = (num) => (num + (num < 26 ? 10 : num < 962 ? 334 : 11998)).toString(36);
 let rendering;
@@ -92,17 +92,13 @@ function handleDelegated(ev) {
       (target = ev.bubbles && !ev.cancelBubble && target.parentNode));
 }
 function schedule() {
-  isScheduled || ((isScheduled = 1), queueMicrotask(flushAndWaitFrame));
+  isScheduled || ((isScheduled = 2), queueMicrotask(flush));
 }
-function flushAndWaitFrame() {
-  (requestAnimationFrame(triggerMacroTask), run());
+function flush() {
+  (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
 }
 function triggerMacroTask() {
-  (channel ||
-    ((channel = new MessageChannel()),
-    (channel.port1.onmessage = (_) => {
-      ((isScheduled = 0), run());
-    })),
+  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = flush)),
     channel.port2.postMessage(0));
 }
 function _let(id, fn) {
