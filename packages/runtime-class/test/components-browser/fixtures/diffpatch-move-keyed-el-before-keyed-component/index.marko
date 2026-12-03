@@ -1,0 +1,16 @@
+class {
+  onCreate() {
+    this.state = { order: ["a", "x", "b"] };
+  }
+}
+
+<div.root key="root">
+  <for|item| of=state.order>
+    <if(item === "x")>
+      <span key="x">x</span>
+    </if>
+    <else>
+      <child key=item label=item/>
+    </else>
+  </for>
+</div>
