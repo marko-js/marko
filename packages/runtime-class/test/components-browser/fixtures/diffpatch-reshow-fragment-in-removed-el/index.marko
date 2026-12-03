@@ -1,0 +1,21 @@
+class {
+  onCreate() {
+    this.state = { showGrid: true, showExtra: true };
+  }
+}
+
+<macro name="extra">
+  <button.extra>extra</button>
+</macro>
+
+<div.root key="root">
+  <if(state.showGrid)>
+    <div.grid>
+      <if(state.showExtra)>
+        <extra/>
+      </if>
+      <child label="a"/>
+      <child label="b"/>
+    </div>
+  </if>
+</div>

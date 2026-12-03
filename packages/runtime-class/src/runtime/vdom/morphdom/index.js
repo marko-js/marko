@@ -722,7 +722,13 @@ function morphdom(fromNode, toNode, host, componentsContext) {
 
       var componentToDestroy = componentByDOMNode.get(node);
       if (componentToDestroy) {
-        componentToDestroy.destroy();
+        if (
+          !globalComponentsContext.___renderedComponentsById[
+            componentToDestroy.id
+          ]
+        ) {
+          componentToDestroy.destroy();
+        }
       } else if (node.parentNode) {
         destroyNodeRecursive(
           node,
