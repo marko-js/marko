@@ -43,7 +43,6 @@ import {
   getResumeRegistryId,
   getSignal,
   initValue,
-  signalHasWork,
 } from "../util/signals";
 import { ensureSlot } from "../util/slots";
 import { ALWAYS } from "../util/sources";
@@ -93,7 +92,6 @@ export default {
       valueAttr?.value,
     ]);
     setDerivedFrom(binding, tagExtra);
-    tagExtra.initialValue = true;
     const { referencePaths } = tag.scope.getBinding(
       (tag.node.var as t.Identifier).name,
     )!;
@@ -142,7 +140,7 @@ export default {
               ),
             tagExtra[kEscapes]
               ? t.numericLiteral(1)
-              : pendingSignal && signalHasWork(pendingSignal)
+              : pendingSignal
                 ? t.arrowFunctionExpression(
                     [getUnusedParamIdentifier()],
                     pendingSignal.identifier,
