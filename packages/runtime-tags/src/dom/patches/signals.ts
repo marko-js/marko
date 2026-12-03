@@ -16,6 +16,7 @@ import { _resumed, _var_resume } from "../resume";
 import {
   _closure_get as _base_closure_get,
   _const,
+  _draft,
   _for_selector as _base_for_selector,
   _for_closure as _base_for_closure,
   _if_closure as _base_if_closure,
@@ -102,9 +103,14 @@ export function _fill_let_change<T>(
     fillFn ?? fn ?? 0,
   );
 }
+// A draft's fill is its source, which its signal takes as a render: a change keeps what shows.
+export function _fill_draft(key: string, id: EncodedAccessor, fn?: SignalFn) {
+  return (patchFills[key] = _draft<unknown>(id, fn));
+}
 // Registers a `<let>`'s fill only a patch's key reaches, keeping it and its
 // value signal.
 export {
+  _fill_draft as _fill_draft_resume,
   _fill_let as _fill_let_resume,
   _fill_let_change as _fill_let_change_resume,
 };

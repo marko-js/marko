@@ -758,7 +758,8 @@ function toGlobalKey(read: Binding) {
   return read;
 }
 
-export function initValue(binding: Binding, isLet = false) {
+// `store` declares a value the client assigns: a `<let>`'s or a `<draft>`'s.
+export function initValue(binding: Binding, store?: "_let" | "_draft") {
   const section = binding.section;
   const signal = getSignal(section, binding);
   // Lazy reads read the value from its scope slot.
@@ -772,8 +773,8 @@ export function initValue(binding: Binding, isLet = false) {
     const fills = isPatch() && getPatchFill(binding).fill;
     signal.storesValue ||= !!fills;
     const fn = buildSignalFn(signal);
-    const letHelper = signal.extraArgs ? "_let_change" : "_let";
-    const helper = isLet ? letHelper : "_const";
+    const letHelper = signal.extraArgs ? "_let_change" : store || "_let";
+    const helper = store ? letHelper : "_const";
     // A filled `<let>`'s own declaration doubles as its fill registration
     // (even one only passing its value on); renders the flush writes itself stay out.
     if (fills) {
@@ -796,7 +797,7 @@ export function initValue(binding: Binding, isLet = false) {
 
     return callRuntime(
       helper,
-      getScopeAccessorLiteral(binding, true, isLet),
+      getScopeAccessorLiteral(binding, true, !!store),
       fn,
     );
   };

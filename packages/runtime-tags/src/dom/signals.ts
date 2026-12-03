@@ -105,6 +105,29 @@ export function _let_change<T>(id: EncodedAccessor, fn?: SignalFn) {
   };
 }
 
+// A `<draft>` follows its value as a `<const>` does until it is assigned, then
+// keeps the assignment as a `<let>` does; the mark sits where a handler would.
+export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
+  const valueAccessor = MARKO_DEBUG
+    ? (id as string).slice(0, (id as string).lastIndexOf("/"))
+    : id;
+  const assignedAccessor = MARKO_DEBUG
+    ? AccessorPrefix.TagVariableChange + valueAccessor
+    : decodeAccessor((id as number) + ReservedId.ChangeHandler);
+  const follow = _const<T>(valueAccessor, fn);
+  const assign = _let<T>(id, fn);
+
+  return (scope: Scope, value: T) => {
+    if (!rendering) {
+      scope[assignedAccessor] = 1;
+      assign(scope, value);
+    } else if (!scope[assignedAccessor]) {
+      follow(scope, value);
+    }
+    return value;
+  };
+}
+
 export function _const<T>(
   valueAccessor: EncodedAccessor,
   fn?: SignalFn,

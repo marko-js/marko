@@ -850,7 +850,7 @@ function isAssignment(ref: t.NodePath) {
   return ref.type !== "MarkoTag";
 }
 
-function getAssignment(scope: t.Scope, name: string) {
+export function getAssignment(scope: t.Scope, name: string) {
   return scope.getBinding(name)!.constantViolations.find(isAssignment);
 }
 

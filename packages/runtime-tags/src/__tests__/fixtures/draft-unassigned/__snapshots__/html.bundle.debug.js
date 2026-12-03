@@ -1,0 +1,8 @@
+// template.marko
+var template_default = _template("__tests__/template.marko", (input) => {
+	const $scope0_reason = _scope_reason();
+	const $scope0_id = _scope_id();
+	const d = input.x;
+	_html(`<p>${_text_mark($scope0_id, "#text/0", d, _write_guard($scope0_reason, 0))}</p>`);
+	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/template.marko", 0);
+}, 1);

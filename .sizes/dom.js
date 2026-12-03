@@ -1,4 +1,4 @@
-// size: 25794 (min) 9650 (brotli)
+// size: 25896 (min) 9669 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -615,6 +615,18 @@ function _let_change(id, fn) {
       : scope[valueChangeAccessor]
         ? scope[valueChangeAccessor](value)
         : base(scope, value),
+    value
+  );
+}
+function _draft(id, fn) {
+  let valueAccessor = id,
+    assignedAccessor = decodeAccessor(id + 1),
+    follow = _const(valueAccessor, fn),
+    assign = _let(id, fn);
+  return (scope, value) => (
+    rendering
+      ? scope[assignedAccessor] || follow(scope, value)
+      : ((scope[assignedAccessor] = 1), assign(scope, value)),
     value
   );
 }

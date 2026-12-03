@@ -1,0 +1,13 @@
+/* File for types only, not actual implementation */
+
+/**
+ * Follows its `value=` through its tag variable, as a `<const>` does, until the
+ * variable is assigned; then it keeps the assignment, as a `<let>` does.
+ *
+ * [Marko docs](https://markojs.com/docs/reference/core-tag#draft)
+ */
+export interface Input<T> {
+  value: T;
+}
+
+return=(input.value as T) valueChange=((_: T) => {})

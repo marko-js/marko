@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-draft-spread-attr/template.marko:1:18
+    > 1 | <draft/d=input.x ...input.rest/>
+        |                  ^^^^^^^^^^^^^ The [`<draft>` tag](https://markojs.com/docs/reference/core-tag#draft) does not support [`...spread` attributes](https://markojs.com/docs/reference/language#spread-attributes).
+      2 |

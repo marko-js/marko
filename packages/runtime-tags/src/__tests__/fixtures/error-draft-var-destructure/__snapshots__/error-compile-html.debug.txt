@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-draft-var-destructure/template.marko:1:8
+    > 1 | <draft/{ a }=input.x/>
+        |        ^^^^^ The [`<draft>` tag](https://markojs.com/docs/reference/core-tag#draft) variable cannot be destructured.
+      2 |

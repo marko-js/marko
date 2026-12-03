@@ -113,6 +113,14 @@ theirs, and no patch fills it or state that reads; otherwise client code
 computes it.
 _Avoid_: first value, init (for a `<let>`'s value)
 
+**Draft**:
+A `<draft>`'s tag variable: it shows its source, its `value=`, as a `<const>`
+does, until it is assigned, and then the assignment, as a `<let>` keeps it
+(`_draft`). The client keeps that state in the slot a controlled `<let>` keeps
+its change handler in; the server keeps none. A patch fills its source in live
+scopes, as it does a controlled `<let>`'s value.
+_Avoid_: optimistic value, overlay
+
 **Value kind**:
 What a value may be, as far as the template shows: a non-empty string, a falsy
 primitive, nullish, another primitive, a function or object written in the

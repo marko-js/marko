@@ -45,6 +45,7 @@ const coreTagFacts: Record<CoreTagName, TagFacts> = {
   const: noContentFacts,
   debug: noContentFacts,
   define: noContentFacts,
+  draft: noContentFacts,
   effect: noContentFacts,
   export: noContentFacts,
   id: noContentFacts,

@@ -6,6 +6,7 @@ import ClientTag from "./client";
 import ConstTag from "./const";
 import DebugTag from "./debug";
 import DefineTag from "./define";
+import DraftTag from "./draft";
 import EffectTag from "./effect";
 import ExportTag from "./export";
 import ForTag from "./for";
@@ -35,6 +36,7 @@ export default {
   "<const>": ConstTag,
   "<debug>": DebugTag,
   "<define>": DefineTag,
+  "<draft>": DraftTag,
   "<effect>": EffectTag,
   "<else-if>": IfTag,
   "<else>": IfTag,

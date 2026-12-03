@@ -23,6 +23,8 @@ export {
 export { _load_lazy } from "./patches/load";
 export {
   _bind_resume,
+  _fill_draft,
+  _fill_draft_resume,
   _fill_let,
   _fill_let_change,
   _fill_let_change_resume,

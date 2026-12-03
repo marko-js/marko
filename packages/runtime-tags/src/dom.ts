@@ -115,6 +115,7 @@ export {
   _closure_get,
   _const,
   _debug_el_read,
+  _draft,
   _for_closure,
   _for_selector,
   _debug_global_read,

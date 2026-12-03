@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-draft-value-change/template.marko:1:18
+    > 1 | <draft/d=input.x valueChange(v) {}/>
+        |                  ^^^^^^^^^^^^^^^^^ The [`<draft>` tag](https://markojs.com/docs/reference/core-tag#draft) only supports the [`value=` attribute](https://markojs.com/docs/reference/language#shorthand-value).
+      2 |
