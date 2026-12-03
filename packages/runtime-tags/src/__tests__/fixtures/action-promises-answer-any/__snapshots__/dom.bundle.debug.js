@@ -1,0 +1,37 @@
+// template.marko
+const $template = "<p> </p><button>b</button><button>c</button><button>type</button>";
+const $walks = "D l b b b";
+const $d = /*@__PURE__*/ _draft("d/5", ($scope) => _text($scope["#text/0"], $scope.d));
+const $saved = /*@__PURE__*/ _let("saved/4", ($scope) => $d($scope, $scope.saved));
+const $save = _action_resume(/*@__PURE__*/ _let("save/8", ($scope) => {}), "save/8", ($scope) => $scope.$saveFn, 0, "__tests__/template.marko_0_save#8/action");
+const $saveFn3 = /*@__PURE__*/ _const("$saveFn", ($scope) => $save($scope, $scope.$saveFn));
+const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+	_on($scope["#button/1"], "click", function() {
+		$scope.save("b").catch(() => {});
+	});
+	_on($scope["#button/2"], "click", function() {
+		$scope.save("c").catch(() => {});
+	});
+	_on($scope["#button/3"], "click", function() {
+		$d($scope, "typed");
+	});
+});
+function $setup($scope) {
+	$saved($scope, "a");
+	$saveFn3($scope, $saveFn2($scope));
+	$setup__script($scope);
+}
+const $saveFn2 = ($scope) => function(next) {
+	$d($scope, next);
+	return new Promise((resolve, reject) => {
+		(globalThis.settles ||= []).push({
+			resolve() {
+				$saved($scope, next);
+				resolve();
+			},
+			reject
+		});
+	});
+};
+_resumed["__tests__/template.marko_0/saveFn2"] = $saveFn2;
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

@@ -127,8 +127,6 @@ export default {
         const pending =
           !tagExtra[kEscapes] && binding.propertyAliases?.get("pending");
         const pendingSignal = pending && getSignal(pending.section, pending);
-        if (pendingSignal) pendingSignal.referenced = true;
-        if (fn) getSignal(fn.canonical.section, fn.canonical).forceStore = true;
         addValue(section, tagExtra, signal, node.attributes[0]?.value);
         // A value the server writes, anywhere an escaping variable may go, resumes by its registration.
         const resumes = !!(tagExtra[kEscapes] || getWriteReason(binding));

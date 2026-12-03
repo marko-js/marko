@@ -66,6 +66,8 @@ UPDATE: .next::text "2" => "5"
 # Update
 ```js
 document.querySelector("a.top").click();
+await Promise.resolve();
+assert.equal(document.querySelector("a.next").textContent, "5");
 await new Promise(document.defaultView.requestAnimationFrame);
 ```
 ```html
@@ -92,10 +94,7 @@ UPDATE: .next::text "5" => "100"
 
 # Update `{"page":7}`
 
-# Update
-```js
-document.querySelector("button").click();
-```
+# Update `{"page":8}`
 ```html
 <a
   class="next"
@@ -118,4 +117,4 @@ document.querySelector("button").click();
 UPDATE: .next::text "100" => "50"
 ```
 
-# Update `{"page":8}`
+# Update assertKept

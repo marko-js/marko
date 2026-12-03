@@ -1,4 +1,4 @@
-// size: 27677 (min) 10413 (brotli)
+// size: 27682 (min) 10419 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -2201,6 +2201,7 @@ let act;
 let dispatched = [];
 let held;
 let flushWrapped;
+let navigating;
 /**
  * Whether a dispatched event navigates this document natively: a submit, or a
  * primary click without modifier keys on `a[href]`, that nothing prevented,
@@ -2257,6 +2258,7 @@ function _action(store, id, readFn, pending, registerId) {
     };
   return (
     wrapFlushForActs(),
+    (navigating = navigates),
     registerId && (_resumed[registerId] = create),
     (scope) => store(scope, create(scope))
   );
@@ -2276,7 +2278,7 @@ function _draft(id, fn) {
       else {
         let shown = scope[valueAccessor],
           joined =
-            hold && (act ? hold.n : !hold.n)
+            act && hold && hold.n
               ? hold
               : (scope[holdAccessor] = {
                   s: hold ? hold.s : shown,
@@ -2350,7 +2352,7 @@ function classify() {
   let acts = dispatched;
   dispatched = [];
   for (let mine of acts)
-    navigates(mine.e) ? (held ||= listenForRestore()).push(mine) : end(mine, 0);
+    navigating?.(mine.e) ? (held ||= listenForRestore()).push(mine) : end(mine, 0);
 }
 function listenForRestore() {
   return (

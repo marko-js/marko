@@ -41,6 +41,9 @@ let dispatchJoins: ((leaves: Leave[]) => unknown)[] | undefined;
 let claimer: AbortSignal | undefined;
 let claimed: Act[] = [];
 let flushWrapped: undefined | 1;
+// Set by `<action>`, whose act a native navigation holds: a dispatch act alone
+// (a patch build's `<draft>`) is the navigation's to claim, or nothing's.
+let navigating: undefined | typeof navigates;
 
 /** An `<action>`'s variable: each call is an act, and `.pending` is whether any of
  * its scope's acts is open. `pending` is the `.pending` signal, or `1` where the
@@ -79,6 +82,7 @@ export function _action(
     return call;
   };
   wrapFlushForActs();
+  navigating = navigates;
   if (registerId) _resumed[registerId] = create;
   return (scope: Scope) => store(scope, create(scope));
 }
@@ -104,10 +108,10 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
       else follow(scope, value);
     } else {
       const shown = scope[valueAccessor];
-      // An act joins a hold acts keep; else the change starts a hold of its own,
-      // unlinking the acts holding the last, unless one outside any act keeps it.
+      // An act joins a hold acts keep; any other change starts a hold of its own,
+      // unlinking the acts holding the last.
       const joined: Hold =
-        hold && (act ? hold.n : !hold.n)
+        act && hold && hold.n
           ? hold
           : (scope[holdAccessor] = {
               s: hold ? hold.s : shown,
@@ -253,7 +257,7 @@ function classify() {
   const acts = dispatched;
   dispatched = [];
   for (const mine of acts) {
-    if (navigates(mine.e!)) {
+    if (navigating?.(mine.e!)) {
       (held ||= listenForRestore()).push(mine);
     } else {
       end(mine, 0);
