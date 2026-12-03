@@ -3,7 +3,7 @@ const $template = "<output></output>";
 const $walks = " b";
 const $setup = ($_) => {};
 const $pick__script = _script("__tests__/template.marko_0_pick#8", ($scope) => {
-	_el_read($scope["#output/0"]).textContent = $scope.pick();
+	_debug_el_read($scope["#output/0"]).textContent = $scope.pick();
 	console.log("run", $scope.pick());
 });
 const $pick = /*@__PURE__*/ _const("pick", $pick__script);

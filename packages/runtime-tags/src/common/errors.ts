@@ -226,7 +226,7 @@ export function _signal_read_error() {
   }
 }
 
-export function _assert_hoist(value: unknown) {
+export function _debug_assert_hoist(value: unknown) {
   if (value !== undefined && typeof value !== "function") {
     throw new Error(
       `Hoisted values must be functions, received type "${typeof value}".`,

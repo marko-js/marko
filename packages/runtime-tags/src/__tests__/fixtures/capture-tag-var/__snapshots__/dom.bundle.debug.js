@@ -4,14 +4,14 @@ const $walks$2 = "";
 const $setup$2 = ($_) => {};
 const $input_value = /*@__PURE__*/ _const("input_value", ($scope) => _return($scope, $scope.input_value + "!"));
 const $input$2 = ($scope, input) => $input_value($scope, input.value);
-var pick_default = /*@__PURE__*/ _template("__tests__/tags/pick.marko", "", "", 0, /*@__PURE__*/ _return_setup($input$2));
+var pick_default = /*@__PURE__*/ _template("__tests__/tags/pick.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input$2));
 
 // tags/label.marko
 const $template$1 = "<output></output>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
 const $get__script = _script("__tests__/tags/label.marko_0_get#3", ($scope) => {
-	_el_read($scope["#output/0"]).textContent = $scope.get();
+	_debug_el_read($scope["#output/0"]).textContent = $scope.get();
 	console.log("run", $scope.get());
 });
 const $get$1 = /*@__PURE__*/ _const("get", $get__script);

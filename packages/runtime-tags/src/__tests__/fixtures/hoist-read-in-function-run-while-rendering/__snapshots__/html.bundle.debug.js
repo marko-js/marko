@@ -18,5 +18,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		got: "3:8",
 		a: "6:8"
 	});
-	_assert_hoist(a);
+	_debug_assert_hoist(a);
 }, 1);

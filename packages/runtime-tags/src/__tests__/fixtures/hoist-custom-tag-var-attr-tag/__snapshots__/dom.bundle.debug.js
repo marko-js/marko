@@ -4,9 +4,9 @@ const $walks$2 = " b";
 function $setup$2($scope) {
 	_return($scope, $_return($scope));
 }
-const $_return = ($scope) => () => (html) => _el_read($scope["#div/0"]).innerHTML = html;
+const $_return = ($scope) => () => (html) => _debug_el_read($scope["#div/0"]).innerHTML = html;
 _resumed["__tests__/tags/child.marko_0/_return"] = $_return;
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$2, " b", /*@__PURE__*/ _return_setup($setup$2));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$2, " b", /*@__PURE__*/ _debug_return_setup($setup$2));
 
 // tags/thing.marko
 const $template$1 = "<!><!><!>";
@@ -22,7 +22,7 @@ var thing_default = /*@__PURE__*/ _template("__tests__/tags/thing.marko", $templ
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
 const $setHtml_getter = /*@__PURE__*/ _hoist("setHtml", "ClosureScopes:1");
-const $what_content__setHtml = /*@__PURE__*/ _const("setHtml", ($scope) => _assert_hoist($scope.setHtml));
+const $what_content__setHtml = /*@__PURE__*/ _const("setHtml", ($scope) => _debug_assert_hoist($scope.setHtml));
 const $what_content__setup = ($scope) => {
 	$setup$2($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $what_content__setHtml);

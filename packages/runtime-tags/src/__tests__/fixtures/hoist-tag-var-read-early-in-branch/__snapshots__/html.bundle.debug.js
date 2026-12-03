@@ -22,5 +22,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		read: "5:8"
 	});
 	$wg__input_x || _resume_branch($scope0_id);
-	_assert_hoist(read);
+	_debug_assert_hoist(read);
 }, 1);

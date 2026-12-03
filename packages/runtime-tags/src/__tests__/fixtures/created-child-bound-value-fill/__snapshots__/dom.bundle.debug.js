@@ -6,7 +6,7 @@ const $input_value = /*@__PURE__*/ _const("input_value", $input_value__OR__input
 const $input_valueChange = /*@__PURE__*/ _const("input_valueChange", $input_value__OR__input_valueChange);
 const $setup__script = _script("__tests__/tags/text-area.marko_0", ($scope) => {
 	_attr_textarea_value_script($scope, "#textarea/0");
-	_el_read($scope["#textarea/0"]);
+	_debug_el_read($scope["#textarea/0"]);
 });
 const $setup$1 = $setup__script;
 const $input$1 = ($scope, input) => {

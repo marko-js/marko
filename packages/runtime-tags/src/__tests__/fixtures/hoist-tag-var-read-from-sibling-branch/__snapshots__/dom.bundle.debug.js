@@ -10,7 +10,7 @@ const $getLabel_getter = _hoist_resume("__tests__/template.marko_0_getLabel#2:0/
 	"ConditionalRenderer:#text/0",
 	0
 ]);
-const $if_content__getLabel = /*@__PURE__*/ _const("getLabel", ($scope) => _assert_hoist($scope.getLabel));
+const $if_content__getLabel = /*@__PURE__*/ _const("getLabel", ($scope) => _debug_assert_hoist($scope.getLabel));
 const $if_content__setup = ($scope) => $if_content__getLabel($scope, $getLabel);
 const $else_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/2", $inputdyn_content);
 const $else_content__input_dyn__OR__count = /*@__PURE__*/ _or(4, ($scope) => $else_content__dynamicTag($scope, $scope._.input_dyn, ($_) => ({ count: $scope.count })));

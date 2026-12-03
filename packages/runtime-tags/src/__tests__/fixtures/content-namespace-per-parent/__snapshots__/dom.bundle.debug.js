@@ -19,7 +19,7 @@ const $if_content__setup = ($scope) => $input_content($scope["#childScope/0"], $
 const $if = /*@__PURE__*/ _if("#div/1", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $if_content__setup);
 const $show__script = _script("__tests__/template.marko_0_show#2", ($scope) => {
 	$scope.show;
-	for (const node of _el_read($scope["#div/1"]).querySelectorAll("a")) {
+	for (const node of _debug_el_read($scope["#div/1"]).querySelectorAll("a")) {
 		node.setAttribute("ns", node.namespaceURI);
 	}
 });

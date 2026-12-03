@@ -6,13 +6,13 @@ const $input_v$1 = /*@__PURE__*/ _const("input_v", ($scope) => _return($scope, $
 const $input$2 = ($scope, input) => $input_v$1($scope, input.v);
 const $_return = ($scope) => () => $scope.input_v;
 _resumed["__tests__/tags/make.marko_0/_return"] = $_return;
-var make_default = /*@__PURE__*/ _template("__tests__/tags/make.marko", "", "", 0, /*@__PURE__*/ _return_setup($input$2));
+var make_default = /*@__PURE__*/ _template("__tests__/tags/make.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input$2));
 
 // tags/reader.marko
 const $template$2 = "<p></p>";
 const $walks$2 = " b";
 const $setup$2 = ($_) => {};
-const $input__script = _script("__tests__/tags/reader.marko_0_input#2", ($scope) => _el_read($scope["#p/0"]).textContent = $scope.input.fn());
+const $input__script = _script("__tests__/tags/reader.marko_0_input#2", ($scope) => _debug_el_read($scope["#p/0"]).textContent = $scope.input.fn());
 const $input$1 = /*@__PURE__*/ _const("input", $input__script);
 var reader_default = /*@__PURE__*/ _template("__tests__/tags/reader.marko", $template$2, " b", 0, $input$1);
 

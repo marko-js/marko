@@ -25,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					hoist3: "11:12"
 				}), "__tests__/template.marko_2_input_value#0:3/subscribe", 0);
 				_write_guard($scope0_reason, 0) && _resume_branch($scope2_id);
-				_assert_hoist(hoist3);
+				_debug_assert_hoist(hoist3);
 				return 0;
 			}
 		}, $scope1_id, "#text/0", 1, 0);
@@ -43,5 +43,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		later: "2:8",
 		hoist1: "3:8"
 	});
-	_assert_hoist(hoist1);
+	_debug_assert_hoist(hoist1);
 }, 1);

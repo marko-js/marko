@@ -11,7 +11,7 @@ const $if_content3__setup = ($scope) => {
 	$if_content3__setup__script($scope);
 };
 const $if_content__getLabel_getter = /*@__PURE__*/ _hoist("getLabel", "BranchScopes:#text/0");
-const $if_content2__getLabel = /*@__PURE__*/ _const("getLabel", ($scope) => _assert_hoist($scope.getLabel));
+const $if_content2__getLabel = /*@__PURE__*/ _const("getLabel", ($scope) => _debug_assert_hoist($scope.getLabel));
 const $if_content2__setup = ($scope) => $if_content2__getLabel($scope, $getLabel);
 const $if_content__if = /*@__PURE__*/ _if("#text/0", 0, 0, $if_content2__setup);
 const $if_content__if2 = /*@__PURE__*/ _if("#text/1", "<button> </button>", " D ", $if_content3__setup);

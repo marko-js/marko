@@ -8,7 +8,7 @@ const $_return = ($scope) => function() {
 	return "f:" + $scope.input_label;
 };
 _resumed["__tests__/tags/card.marko_0/_return"] = $_return;
-var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", "", "", 0, /*@__PURE__*/ _return_setup($input$1));
+var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input$1));
 
 // template.marko
 const $template = "<!><!><!>";

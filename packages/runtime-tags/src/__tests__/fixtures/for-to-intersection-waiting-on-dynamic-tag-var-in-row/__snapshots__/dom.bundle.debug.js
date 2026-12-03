@@ -4,7 +4,7 @@ const $walks$2 = "";
 const $setup$2 = ($_) => {};
 const $input_v$1 = /*@__PURE__*/ _const("input_v", ($scope) => _return($scope, $scope.input_v));
 const $input$1 = ($scope, input) => $input_v$1($scope, input.v);
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", 0, /*@__PURE__*/ _return_setup($input$1));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input$1));
 
 // tags/other.marko
 const $template$1 = "";
@@ -12,7 +12,7 @@ const $walks$1 = "";
 const $setup$1 = ($_) => {};
 const $input_v = /*@__PURE__*/ _const("input_v", ($scope) => _return($scope, !$scope.input_v));
 const $input = ($scope, input) => $input_v($scope, input.v);
-var other_default = /*@__PURE__*/ _template("__tests__/tags/other.marko", "", "", 0, /*@__PURE__*/ _return_setup($input));
+var other_default = /*@__PURE__*/ _template("__tests__/tags/other.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input));
 
 // template.marko
 const $template = "<!><!><!>";

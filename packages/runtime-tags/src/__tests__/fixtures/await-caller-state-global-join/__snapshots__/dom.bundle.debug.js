@@ -1,7 +1,7 @@
 // tags/show-await.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $await_content__$params = ($scope, x) => _text($scope["#text/0"], _global_read($scope.$global, "brand") + ":" + x);
+const $await_content__$params = ($scope, x) => _text($scope["#text/0"], _debug_global_read($scope.$global, "brand") + ":" + x);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<p> </p>", "D ");
 const $await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $setup$1 = $await_content;

@@ -4,7 +4,7 @@ const $walks$2 = "b";
 const $setup$2 = ($_) => {};
 const $input_id$2 = /*@__PURE__*/ _const("input_id", ($scope) => _return($scope, `one ${$scope.input_id}`));
 const $input$2 = ($scope, input) => $input_id$2($scope, input.id);
-var one_default = /*@__PURE__*/ _template("__tests__/tags/one.marko", $template$2, "b", 0, /*@__PURE__*/ _return_setup($input$2));
+var one_default = /*@__PURE__*/ _template("__tests__/tags/one.marko", $template$2, "b", 0, /*@__PURE__*/ _debug_return_setup($input$2));
 
 // tags/two.marko
 const $template$1 = "<b>two</b>";
@@ -12,7 +12,7 @@ const $walks$1 = "b";
 const $setup$1 = ($_) => {};
 const $input_id$1 = /*@__PURE__*/ _const("input_id", ($scope) => _return($scope, `two ${$scope.input_id}`));
 const $input$1 = ($scope, input) => $input_id$1($scope, input.id);
-var two_default = /*@__PURE__*/ _template("__tests__/tags/two.marko", $template$1, "b", 0, /*@__PURE__*/ _return_setup($input$1));
+var two_default = /*@__PURE__*/ _template("__tests__/tags/two.marko", $template$1, "b", 0, /*@__PURE__*/ _debug_return_setup($input$1));
 
 // template.marko
 const $template = "<!><!><span> </span><!><!>";

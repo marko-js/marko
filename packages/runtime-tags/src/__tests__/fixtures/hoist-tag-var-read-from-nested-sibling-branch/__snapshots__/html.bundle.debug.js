@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					const $scope2_id = _scope_id();
 					const getLabel = $getLabel;
 					_scope($scope2_id, { getLabel }, "__tests__/template.marko", "2:4", { getLabel: "3:12" });
-					_assert_hoist(getLabel);
+					_debug_assert_hoist(getLabel);
 					return 0;
 				}
 			}, $scope1_id, "#text/0", 1, $wg__input_a);

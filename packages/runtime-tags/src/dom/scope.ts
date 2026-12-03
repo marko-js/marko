@@ -29,7 +29,7 @@ export function syncGen(scope: Scope) {
   scope[AccessorProp.Gen] = runId;
 }
 
-export function _assert_init(scope: Scope, accessor: string) {
+export function _debug_assert_init(scope: Scope, accessor: string) {
   if (scope[AccessorProp.Gen] === runId || !(accessor in scope)) {
     try {
       // @ts-expect-error create a browser uninitialized variable error, and then update the message.

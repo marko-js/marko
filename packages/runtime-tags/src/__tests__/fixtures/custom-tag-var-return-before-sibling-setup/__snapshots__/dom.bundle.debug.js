@@ -7,7 +7,7 @@ const $walks$2 = "";
 function $setup$2($scope) {
 	_return($scope, "blue");
 }
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", /*@__PURE__*/ _return_setup($setup$2));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$2));
 
 // tags/v:swatch.marko.css
 var v_swatch_marko_default = "\n  .swatch { color: var(--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bcustom-19tag-19var-19return-19before-19sibling-19setup-1btags-1bswatch-1amarko_0); }\n";

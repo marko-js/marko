@@ -9,7 +9,7 @@ const $o_label = /*@__PURE__*/ _const("o_label", ($scope) => {
 });
 const $input_opts = $o;
 const $input$1 = ($scope, input) => $input_opts($scope, input.opts);
-var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $template$1, "D l", 0, /*@__PURE__*/ _return_setup($input$1));
+var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $template$1, "D l", 0, /*@__PURE__*/ _debug_return_setup($input$1));
 
 // template.marko
 const $template = "<!><!><!>";

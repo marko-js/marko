@@ -2,7 +2,7 @@
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $if_content2__hoist3_getter = _hoist_resume("__tests__/template.marko_2_hoist3#2/hoist", "hoist3");
-const $if_content2__hoist = /*@__PURE__*/ _const("hoist3", ($scope) => _assert_hoist($scope.hoist3));
+const $if_content2__hoist = /*@__PURE__*/ _const("hoist3", ($scope) => _debug_assert_hoist($scope.hoist3));
 const $if_content2__input_value = /*@__PURE__*/ _closure_get("input_value/7", ($scope) => $if_content2__hoist($scope, $hoist2($scope)), ($scope) => $scope._._, "__tests__/template.marko_2_input_value#0:3/subscribe");
 const $if_content2__x__OR__later__OR__z__script = _script("__tests__/template.marko_2_x#0:4_later#0:5_z#0", ($scope) => {
 	$scope._._.x();
@@ -30,7 +30,7 @@ function $setup($scope) {
 	$later2($scope, $later($scope));
 	$if($scope, 1 ? 0 : 1);
 }
-const $hoist3 = /*@__PURE__*/ _const("hoist1", ($scope) => _assert_hoist($scope.hoist1));
+const $hoist3 = /*@__PURE__*/ _const("hoist1", ($scope) => _debug_assert_hoist($scope.hoist1));
 const $input_value__closure = /*@__PURE__*/ _closure($if_content2__input_value);
 const $input_value = /*@__PURE__*/ _const("input_value", ($scope) => {
 	$hoist3($scope, $hoist($scope));

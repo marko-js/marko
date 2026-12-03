@@ -10,7 +10,7 @@ const $setText = ($scope) => function(arg) {
 	if (arg) {
 		throw new Error(`Expected no argument to be passed, but received "${typeof arg}".`);
 	}
-	_el_read($scope["#div/0"]).textContent = typeof arg;
+	_debug_el_read($scope["#div/0"]).textContent = typeof arg;
 };
 _resumed["__tests__/template.marko_0/setText"] = $setText;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, " b", $setup);

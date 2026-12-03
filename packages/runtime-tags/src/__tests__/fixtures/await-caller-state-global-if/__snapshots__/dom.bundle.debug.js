@@ -4,7 +4,7 @@ const $walks$1 = "b%c";
 const $await_content__if = /*@__PURE__*/ _if("#text/1", "<b>on</b>");
 const $await_content__x = ($scope, x) => {
 	_text($scope["#text/0"], x);
-	$await_content__if($scope, x && _global_read($scope.$global, "flag") ? 0 : 1);
+	$await_content__if($scope, x && _debug_global_read($scope.$global, "flag") ? 0 : 1);
 };
 const $await_content__$params = $await_content__x;
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<p> </p><!><!>", "D l%");

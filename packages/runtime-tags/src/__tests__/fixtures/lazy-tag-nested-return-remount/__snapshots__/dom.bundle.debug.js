@@ -13,7 +13,7 @@ const $focus$1 = ($scope) => () => {
 	$focused($scope, +$scope.focused + 1);
 };
 _resumed["__tests__/tags/inner.marko_0/focus"] = $focus$1;
-var inner_default = /*@__PURE__*/ _template("__tests__/tags/inner.marko", $template$1, $walks$1, /*@__PURE__*/ _return_setup($setup$1));
+var inner_default = /*@__PURE__*/ _template("__tests__/tags/inner.marko", $template$1, $walks$1, /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // child.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<span> </span><button class=focus>focus</button>`)($template$1);

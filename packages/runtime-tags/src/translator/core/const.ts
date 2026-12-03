@@ -102,7 +102,7 @@ export default {
   types: runtimeInfo.name + "/tags/const.d.marko",
 } as Tag;
 
-// A hoisted value must be a function, which `_assert_hoist` reports at run time.
+// A hoisted value must be a function, which `_debug_assert_hoist` reports at run time.
 // A tag name reading one that is certainly none is reported here instead.
 function assertNoHoistedTagName(tag: t.NodePath<t.MarkoTag>) {
   if (t.isIdentifier(tag.node.var)) {

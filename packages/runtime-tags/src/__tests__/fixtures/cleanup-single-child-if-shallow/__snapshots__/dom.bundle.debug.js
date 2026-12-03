@@ -28,7 +28,7 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 const $write = ($scope) => function(state) {
-	_el_read($scope._["#div/1"]).innerHTML = state;
+	_debug_el_read($scope._["#div/1"]).innerHTML = state;
 };
 _resumed["__tests__/template.marko_1/write"] = $write;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

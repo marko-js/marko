@@ -10,5 +10,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<p>${_text_mark($scope0_id, "#text/0", input.title, $wg__input_title)}</p>`);
 	_script($scope0_id, "__tests__/template.marko_0", $wg__input_title);
 	_scope($scope0_id, { label }, "__tests__/template.marko", 0, { label: "5:8" });
-	_assert_hoist(label);
+	_debug_assert_hoist(label);
 }, 1);

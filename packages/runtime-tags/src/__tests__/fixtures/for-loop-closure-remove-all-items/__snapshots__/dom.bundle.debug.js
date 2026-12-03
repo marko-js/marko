@@ -2,7 +2,7 @@
 const $template = "<div><!><div></div></div>";
 const $walks = "D%b l";
 const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
-	_el_read($scope._["#div/1"]).textContent = $scope._.items.join(", ");
+	_debug_el_read($scope._["#div/1"]).textContent = $scope._.items.join(", ");
 	$items($scope._, []);
 }));
 const $for_content__setup = $for_content__setup__script;

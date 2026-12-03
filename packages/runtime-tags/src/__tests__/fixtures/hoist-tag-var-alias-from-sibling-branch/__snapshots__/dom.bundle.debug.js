@@ -11,7 +11,7 @@ const $if_content3__setup = ($scope) => {
 	$if_content3__setup__script($scope);
 };
 const $getX_getter = _hoist_resume("__tests__/template.marko_0_getX#2:0/hoist", "getX", "BranchScopes:#text/0");
-const $if_content2__getX = /*@__PURE__*/ _const("getX", ($scope) => _assert_hoist($scope.getX));
+const $if_content2__getX = /*@__PURE__*/ _const("getX", ($scope) => _debug_assert_hoist($scope.getX));
 const $if_content2__setup = ($scope) => $if_content2__getX($scope, $getX);
 const $if_content__if = /*@__PURE__*/ _if("#text/0", "<button> </button>", " D ", $if_content3__setup);
 const $if_content__input_b = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $if_content__if($scope, $scope._.input_b ? 0 : 1));

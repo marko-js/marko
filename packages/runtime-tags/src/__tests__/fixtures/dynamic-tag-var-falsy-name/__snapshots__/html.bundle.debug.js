@@ -29,7 +29,7 @@ var child_default = _template("__tests__/tags/child/index.marko", (input) => {
 			$btn,
 			_: $wi__input_a11yText && _scope_with_id($scope0_id)
 		}, "__tests__/tags/child/index.marko", "1:2", { $btn: "2:36" })), "__tests__/tags/child/index.marko_1_input_a11yText#0:3/subscribe");
-		_assert_hoist($btn);
+		_debug_assert_hoist($btn);
 	}, $scope0_id) });
 	const $return = { btn: $btn_getter };
 	_scope($scope0_id, {

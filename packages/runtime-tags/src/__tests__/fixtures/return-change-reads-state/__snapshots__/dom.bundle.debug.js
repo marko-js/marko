@@ -13,7 +13,7 @@ const $valueChange = ($scope) => function(v) {
 	$x($scope, $scope.x === v ? $scope.x : v);
 };
 _resumed["__tests__/tags/child.marko_0/valueChange"] = $valueChange;
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, "D l", 0, /*@__PURE__*/ _return_setup($input$1));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, "D l", 0, /*@__PURE__*/ _debug_return_setup($input$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<p> </p><button>+</button>`)($template$1);

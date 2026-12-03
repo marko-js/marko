@@ -4,7 +4,7 @@ const $Show_content__template = "<output></output>";
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<button>toggle</button>`)($Show_content__template);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}& b`)($Show_content__walks);
 const $Show_content__get__script = _script("__tests__/template.marko_1_get#3", ($scope) => {
-	_el_read($scope["#output/0"]).textContent = $scope.get();
+	_debug_el_read($scope["#output/0"]).textContent = $scope.get();
 	console.log("run", $scope.get());
 });
 const $Show_content__get = /*@__PURE__*/ _const("get", $Show_content__get__script);

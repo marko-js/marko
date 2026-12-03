@@ -2,9 +2,9 @@
 const $template = "<button>Toggle</button><pre></pre><!><!>";
 const $walks = " b b%c";
 const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => {
-	_el_read($scope._["#pre/1"]).innerHTML += "\nmounted";
+	_debug_el_read($scope._["#pre/1"]).innerHTML += "\nmounted";
 	onAbort($scope, 0, () => {
-		_el_read($scope._["#pre/1"]).innerHTML += "\ndestroyed";
+		_debug_el_read($scope._["#pre/1"]).innerHTML += "\ndestroyed";
 	});
 });
 const $if_content__setup = ($scope) => {

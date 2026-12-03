@@ -14,14 +14,14 @@ function $setup$1($scope) {
 }
 const $_return = ($scope) => () => ({
 	setHtml(value) {
-		_el_read($scope["#div/0"]).innerHTML = value;
+		_debug_el_read($scope["#div/0"]).innerHTML = value;
 	},
 	addClass(value) {
-		_el_read($scope["#div/0"]).classList.add(value);
+		_debug_el_read($scope["#div/0"]).classList.add(value);
 	}
 });
 _resumed["__tests__/tags/source.marko_0/_return"] = $_return;
-var source_default = /*@__PURE__*/ _template("__tests__/tags/source.marko", $template$1, " b", /*@__PURE__*/ _return_setup($setup$1));
+var source_default = /*@__PURE__*/ _template("__tests__/tags/source.marko", $template$1, " b", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1) => `${_w0}${_w1}`)("", $template$1);
@@ -34,7 +34,7 @@ function $setup($scope) {
 	_var($scope, "#childScope/1", $api);
 	$setup__script($scope);
 }
-const $api = /*@__PURE__*/ _const("api", ($scope) => _assert_hoist($scope.api));
+const $api = /*@__PURE__*/ _const("api", ($scope) => _debug_assert_hoist($scope.api));
 const $action = ($scope) => function() {
 	$api_getter($scope)().addClass("child");
 };

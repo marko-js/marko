@@ -15,7 +15,7 @@ const $getLabel_getter = /*@__PURE__*/ _hoist("getLabel", [
 	"ConditionalRenderer:#text/0",
 	0
 ]);
-const $if_content__getLabel = /*@__PURE__*/ _const("getLabel", ($scope) => _assert_hoist($scope.getLabel));
+const $if_content__getLabel = /*@__PURE__*/ _const("getLabel", ($scope) => _debug_assert_hoist($scope.getLabel));
 const $if_content__setup = ($scope) => $if_content__getLabel($scope, $getLabel);
 const $if = /*@__PURE__*/ _if("#text/0", 0, 0, $if_content__setup, "<button> </button>", " D ", $else_content__setup);
 const $input_a = ($scope, input_a) => $if($scope, input_a ? 0 : 1);

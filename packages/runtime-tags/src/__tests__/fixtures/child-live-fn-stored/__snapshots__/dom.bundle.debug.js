@@ -4,9 +4,9 @@ const $walks$1 = " b b";
 const $setup$1 = ($_) => {};
 const $input_fn__script = _script("__tests__/tags/reader.marko_0_input_fn#4", ($scope) => {
 	{
-		const el = _el_read($scope["#pre/1"]);
+		const el = _debug_el_read($scope["#pre/1"]);
 		el.textContent += el.fn === $scope.input_fn ? "same;" : "new;";
-		el.fn = _el_read($scope["#button/0"]).onclick = $scope.input_fn;
+		el.fn = _debug_el_read($scope["#button/0"]).onclick = $scope.input_fn;
 	}
 });
 const $input_fn = /*@__PURE__*/ _const("input_fn", $input_fn__script);

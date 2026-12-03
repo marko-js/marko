@@ -7,7 +7,7 @@ function $setup$1($scope) {
 	$count($scope, 0);
 	$setup__script$1($scope);
 }
-var counter_default = /*@__PURE__*/ _template("__tests__/tags/counter.marko", "", "", /*@__PURE__*/ _return_setup($setup$1));
+var counter_default = /*@__PURE__*/ _template("__tests__/tags/counter.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><button></button><!><!>`)("");

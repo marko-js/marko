@@ -14,5 +14,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const x = 1;
 	_script($scope0_id, "__tests__/template.marko_0", 0);
 	_scope($scope0_id, { x }, "__tests__/template.marko", 0, { x: "5:8" });
-	_assert_hoist(x);
+	_debug_assert_hoist(x);
 }, 1);

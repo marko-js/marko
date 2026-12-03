@@ -5,7 +5,7 @@ const $await_content2__$params = ($scope, y) => _text($scope["#text/0"], y);
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<p> </p>", "D ");
 const $await_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
 const $await_content__setup = $await_content2;
-const $await_content__$params = ($scope, x) => $await_content__await_promise($scope, Promise.resolve(x + ":" + _global_read($scope.$global, "flag")));
+const $await_content__$params = ($scope, x) => $await_content__await_promise($scope, Promise.resolve(x + ":" + _debug_global_read($scope.$global, "flag")));
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<!><!><!>", "b%", $await_content__setup);
 const $await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $setup$1 = $await_content;

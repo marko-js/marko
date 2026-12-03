@@ -17,12 +17,12 @@ const $input_v = /*@__PURE__*/ _const("input_v", ($scope) => _return($scope, $_r
 const $input$1 = ($scope, input) => $input_v($scope, input.v);
 const $_return = ($scope) => () => $scope.input_v;
 _resumed["__tests__/tags/make.marko_0/_return"] = $_return;
-var make_default = /*@__PURE__*/ _template("__tests__/tags/make.marko", "", "", 0, /*@__PURE__*/ _return_setup($input$1));
+var make_default = /*@__PURE__*/ _template("__tests__/tags/make.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input$1));
 
 // tags/reader.marko
 const $template = "<p></p>";
 const $walks = " b";
 const $setup = ($_) => {};
-const $input__script = _script("__tests__/tags/reader.marko_0_input#2", ($scope) => _el_read($scope["#p/0"]).textContent = $scope.input.fn());
+const $input__script = _script("__tests__/tags/reader.marko_0_input#2", ($scope) => _debug_el_read($scope["#p/0"]).textContent = $scope.input.fn());
 const $input = /*@__PURE__*/ _const("input", $input__script);
 var reader_default = /*@__PURE__*/ _template("__tests__/tags/reader.marko", $template, " b", 0, $input);

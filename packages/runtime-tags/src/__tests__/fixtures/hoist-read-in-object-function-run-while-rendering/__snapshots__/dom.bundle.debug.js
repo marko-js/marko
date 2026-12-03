@@ -2,7 +2,7 @@
 const $template = "<button></button><div> </div>";
 const $walks = " bD l";
 const $a_getter = _hoist_resume("__tests__/template.marko_0_a#5/hoist", "a");
-const $a2 = /*@__PURE__*/ _const("a", ($scope) => _assert_hoist($scope.a));
+const $a2 = /*@__PURE__*/ _const("a", ($scope) => _debug_assert_hoist($scope.a));
 const $n = /*@__PURE__*/ _let("n/2", ($scope) => {
 	_text($scope["#text/1"], $scope.n);
 	$a2($scope, $a($scope));

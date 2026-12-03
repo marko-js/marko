@@ -44,7 +44,7 @@ export function getReadReplacement(
     // A debug build checks each `$global` key a signal reads, since a signal
     // re-runs against the resumed globals, which hold only serialized keys.
     const globalRead = callDebugRuntime(
-      "_global_read",
+      "_debug_global_read",
       node.object,
       t.stringLiteral(node.property.name),
     );
@@ -130,7 +130,7 @@ function getDOMReadBase(
     // Alias getters are never declared on section.bindings, so debug throws
     // where the optimized build reads `undefined`.
     return binding.aliasOf
-      ? callDebugRuntime("_hoist_read_error") || t.buildUndefinedNode()
+      ? callDebugRuntime("_debug_hoist_read_error") || t.buildUndefinedNode()
       : t.callExpression(getBindingGetterIdentifier(binding, getter.hoisted), [
           getScopeExpression(section, getter.hoisted),
         ]);
@@ -149,7 +149,7 @@ function getDOMReadBase(
     (read.inOwnBody &&
       isChildReturnVar(binding) &&
       callDebugRuntime(
-        "_assert_init",
+        "_debug_assert_init",
         getScopeExpression(section, binding.section),
         getScopeAccessorLiteral(binding),
       )) ||

@@ -3,7 +3,7 @@ const $template = "<!><!><!><!>";
 const $walks = "b%b%c";
 const $await_content3__$params = ($scope, c) => _text($scope["#text/0"], c);
 const $await_content2__$params = ($scope, b) => _text($scope["#text/0"], b);
-const $await_content__setup__script = _script("__tests__/template.marko_3", ($scope) => console.log("connected " + _el_read($scope["#span/0"]).isConnected));
+const $await_content__setup__script = _script("__tests__/template.marko_3", ($scope) => console.log("connected " + _debug_el_read($scope["#span/0"]).isConnected));
 const $await_content__setup = $await_content__setup__script;
 const $await_content__$params = ($scope, a) => _text($scope["#text/1"], a);
 const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "loading");

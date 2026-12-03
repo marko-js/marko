@@ -2,12 +2,12 @@
 const $template$1 = "<!--Body Text-->";
 const $walks$1 = " b";
 const $tagName = /*@__PURE__*/ _let("tagName/1", ($scope) => _return($scope, $scope.tagName));
-const $setup__script = _script("__tests__/tags/parent-el.marko_0", ($scope) => $tagName($scope, _el_read($scope["#comment/0"]).parentElement.tagName));
+const $setup__script = _script("__tests__/tags/parent-el.marko_0", ($scope) => $tagName($scope, _debug_el_read($scope["#comment/0"]).parentElement.tagName));
 function $setup$1($scope) {
 	$tagName($scope);
 	$setup__script($scope);
 }
-var parent_el_default = /*@__PURE__*/ _template("__tests__/tags/parent-el.marko", $template$1, " b", /*@__PURE__*/ _return_setup($setup$1));
+var parent_el_default = /*@__PURE__*/ _template("__tests__/tags/parent-el.marko", $template$1, " b", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<div>${_w0} </div><span>${_w1} </span>`)($template$1, $template$1);

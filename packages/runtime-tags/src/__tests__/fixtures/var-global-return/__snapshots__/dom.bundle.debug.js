@@ -5,7 +5,7 @@ const $g = /*@__PURE__*/ _const("g", ($scope) => _return($scope, $scope.g));
 function $setup$1($scope) {
 	$g($scope, $scope.$global.locale + "!");
 }
-var tagger_default = /*@__PURE__*/ _template("__tests__/tags/tagger/index.marko", $template$1, "b", /*@__PURE__*/ _return_setup($setup$1));
+var tagger_default = /*@__PURE__*/ _template("__tests__/tags/tagger/index.marko", $template$1, "b", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<main>${_w0}<p> </p></main>`)($template$1);

@@ -24,5 +24,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	thing_default({ value: $setHtml_getter });
 	let setHtml = child_default({});
 	_scope($scope0_id, { setHtml }, "__tests__/template.marko", 0, { setHtml: "2:8" });
-	_assert_hoist(setHtml);
+	_debug_assert_hoist(setHtml);
 }, 1);

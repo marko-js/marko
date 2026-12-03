@@ -11,7 +11,7 @@ const $valueChange = ($scope) => function(next) {
 	$value($scope, next);
 };
 _resumed["__tests__/tags/plain-let.marko_0/valueChange"] = $valueChange;
-var plain_let_default = /*@__PURE__*/ _template("__tests__/tags/plain-let.marko", "", "", /*@__PURE__*/ _return_setup($setup$2), $input$2);
+var plain_let_default = /*@__PURE__*/ _template("__tests__/tags/plain-let.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$2), $input$2);
 
 // tags/row-list.marko
 const $template$1 = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><button>+</button>`)("");

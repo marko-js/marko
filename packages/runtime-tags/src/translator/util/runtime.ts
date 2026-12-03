@@ -12,13 +12,19 @@ import {
 import runtimeInfo from "./runtime-info";
 import { createOutputSet } from "./state";
 
-export type DOMRuntimeHelpers = keyof typeof import("../../dom");
-export type HTMLRuntimeHelpers = keyof typeof import("../../html");
-// What only a debug runtime exports, emitted by `callDebugRuntime`; the html
-// runtime still exports `_hoist_read_error`, which `callRuntime` emits there.
-export type DebugRuntimeHelpers =
-  | Exclude<keyof typeof import("../../debug/dom"), DOMRuntimeHelpers>
-  | Exclude<keyof typeof import("../../debug/html"), HTMLRuntimeHelpers>;
+type DOMExports = typeof import("../../dom");
+type HTMLExports = typeof import("../../html");
+export type DOMRuntimeHelpers = Exclude<keyof DOMExports, DebugRuntimeHelpers>;
+export type HTMLRuntimeHelpers = Exclude<
+  keyof HTMLExports,
+  DebugRuntimeHelpers
+>;
+// What only debug output calls, which the optimized runtime leaves unexported, emitted by
+// `callDebugRuntime`.
+export type DebugRuntimeHelpers = Extract<
+  keyof DOMExports | keyof HTMLExports,
+  `_debug_${string}`
+>;
 export type RuntimeHelpers = DOMRuntimeHelpers | HTMLRuntimeHelpers;
 type RuntimeArgs = Array<
   Parameters<typeof t.callExpression>[1][number] | Falsy
@@ -38,7 +44,7 @@ const pureDOMFunctions = new Set<string>([
   "_content",
   "_content_closures",
   "_template",
-  "_return_setup",
+  "_debug_return_setup",
   "_closure",
   "_closure_get",
   "_or",
