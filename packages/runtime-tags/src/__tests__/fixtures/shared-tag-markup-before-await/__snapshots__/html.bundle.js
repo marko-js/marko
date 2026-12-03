@@ -16,7 +16,7 @@ var toasts_default = _template("b", (input) => {
 		}, "b0", $scope1_id);
 		_scope($scope1_id, { b: list });
 		return $return;
-	}, 0, $scope0_id, "a");
+	}, $scope0_id, "a");
 	let toast = _shared_return($shared);
 	_shared_var($scope0_id, "b", $shared, "b2");
 	_shared_scope($scope0_id, "a", $shared);

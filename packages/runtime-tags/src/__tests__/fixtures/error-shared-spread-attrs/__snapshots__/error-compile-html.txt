@@ -1,0 +1,7 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-shared-spread-attrs/template.marko:1:15
+    > 1 | <shared/count ...input>
+        |               ^^^^^^^^ The [`<shared>` tag](https://markojs.com/docs/reference/core-tag#shared) does not support attributes: its content renders once for every caller, so no one caller can pass it a value.
+      2 |   <let/count=0>
+      3 |   <return=count>
+      4 | </shared>

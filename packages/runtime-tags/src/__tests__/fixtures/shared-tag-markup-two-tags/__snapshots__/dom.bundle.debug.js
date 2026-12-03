@@ -1,0 +1,40 @@
+// tags/sprites.marko
+const $template$2 = "<!><svg class=icon><use href=#dot></use></svg>";
+const $walks$2 = "c";
+const $shared$1 = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/sprites.marko_0_#shared#0/shared", 0, "<svg hidden><symbol id=dot viewBox=\"0 0 2 2\"><circle cx=1 cy=1 r=1></circle></symbol></svg>");
+const $setup$2 = $shared$1;
+var sprites_default = /*@__PURE__*/ _template("__tests__/tags/sprites.marko", $template$2, "c", $setup$2);
+
+// tags/toasts.marko
+const $template$1 = "<!><!>";
+const $walks$1 = "c";
+const $for_content__$params = ($scope, text) => _text($scope["#text/0"], text);
+const $shared_content__for = /*@__PURE__*/ _for_of_unkeyed("#output/0", "<p> </p>", "D ", 0, $for_content__$params);
+const $shared_content__list = /*@__PURE__*/ _let("list/1", ($scope) => {
+	_return($scope, $_return($scope));
+	$shared_content__for($scope, [$scope.list]);
+});
+const $shared_content__setup = ($scope) => $shared_content__list($scope, []);
+const $shared = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/toasts.marko_0_#shared#0/shared", ($_) => $toast$1, "<output class=toasts></output>", " ", $shared_content__setup);
+const $toast$1 = _shared_var_resume("__tests__/tags/toasts.marko_0_toast#2/var", /*@__PURE__*/ _const("toast", ($scope) => _return($scope, $scope.toast)), "#shared/0");
+const $setup$1 = $shared;
+const $_return = ($scope) => function(text) {
+	$shared_content__list($scope, [...$scope.list, text]);
+};
+_resumed["__tests__/tags/toasts.marko_1/_return"] = $_return;
+var toasts_default = /*@__PURE__*/ _template("__tests__/tags/toasts.marko", $template$1, "c", /*@__PURE__*/ _return_setup($setup$1));
+
+// template.marko
+const $template = /*@__PURE__*/ ((_w0, _w1) => `<main>${_w0}${_w1}<button>save</button></main>`)($template$2, $template$1);
+const $walks = /*@__PURE__*/ ((_w0, _w1) => `D/${_w0}&0${_w1}& l`)("c", "c");
+const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+	$scope.toast("saved");
+}));
+function $setup($scope) {
+	$setup$2($scope["#childScope/0"]);
+	$setup$1($scope["#childScope/1"]);
+	_var($scope, "#childScope/1", $toast);
+	$setup__script($scope);
+}
+const $toast = _var_resume("__tests__/template.marko_0_toast#4/var", /*@__PURE__*/ _const("toast"));
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

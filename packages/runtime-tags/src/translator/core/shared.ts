@@ -21,12 +21,10 @@ import {
 } from "../util/generate-uid";
 import { getAccessorPrefix } from "../util/get-accessor-enums";
 import { forEach } from "../util/optional";
-import { addAlwaysReason, addReason, addReasonExprs } from "../util/reasons";
+import { addAlwaysReason, addReason } from "../util/reasons";
 import {
   isTagVarUsed,
-  mergeTagReferences,
   setDerivedFrom,
-  trackParamsReferences,
   trackVarReferences,
 } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
@@ -49,7 +47,7 @@ import {
   type ControlFlowTagExtra,
   type Section,
 } from "../util/sections";
-import { addSetupExpr } from "../util/setup-work";
+import { addSetupWork } from "../util/setup-work";
 import {
   addValue,
   getResumeRegistryId,
@@ -58,16 +56,10 @@ import {
   trimEmptyArgs,
   writeHTMLResumeStatements,
 } from "../util/signals";
-import {
-  ensureSectionSlot,
-  ensureSlot,
-  findSlot,
-  SlotKind,
-} from "../util/slots";
+import { ensureSectionSlot, findSlot, SlotKind } from "../util/slots";
 import { ALWAYS } from "../util/sources";
 import { createAnalysisArray } from "../util/state";
 import { toOnlyExpressionOrBlock } from "../util/to-only-or-block";
-import { toObjectProperty } from "../util/to-property-name";
 import translateVar, {
   buildVarChange,
   isTagVarAssigned,
@@ -86,40 +78,40 @@ export default {
       assertNoAttributeTags(tag);
       assertHasBody(tag);
       const { node } = tag;
-      const { params } = node.body;
-      if (params.length > 1 || params[0]?.type === "RestElement") {
+      // Nothing can reach its content: it renders once, for every caller alike.
+      if (node.attributes.length) {
         throw tag
-          .get("name")
+          .get("attributes")[0]
           .buildCodeFrameError(
-            `The ${coreTagLink(tag)} only supports a single parameter, which receives its attributes.`,
+            `The ${coreTagLink(tag)} does not support attributes: its content renders once for every caller, so no one caller can pass it a value.`,
           );
+      }
+      if (node.body.params.length) {
+        throw tag.hub.buildError(
+          node.body.params[0],
+          `The ${coreTagLink(tag)} takes no [tag parameters](https://markojs.com/docs/reference/language#tag-parameters): nothing passes its content arguments.`,
+        );
       }
 
       const section = ensureSection(tag);
-      const tagBody = tag.get("body");
-      const bodySection = ensureBodySection(tagBody)!;
-      const tagExtra = mergeTagReferences(section, node) as ControlFlowTagExtra;
+      const bodySection = ensureBodySection(tag.get("body"))!;
+      const tagExtra = (node.extra ??= {}) as ControlFlowTagExtra;
       const nodeBinding = (tagExtra.nodeBinding = createBinding(
         "#shared",
         BindingType.dom,
         section,
       ));
-      bodySection.suppliedParams = 1;
-      initBranchSection(bodySection, tagExtra, {
+      initBranchSection(bodySection, undefined, {
         kind: "shared",
         tag: tagExtra,
       });
-      // Its parameter is the tag's attributes, as the first caller wrote them.
-      const paramsBinding = trackParamsReferences(tagBody, BindingType.derived);
-      if (paramsBinding) setDerivedFrom(paramsBinding, tagExtra);
-      addSetupExpr(section, node);
-      // A caller whose attributes can change keeps the scope it found.
-      addReasonExprs(ensureSlot(nodeBinding), tagExtra);
+      // Each caller finds or creates the scope in setup.
+      addSetupWork(section);
 
       const varBinding = trackVarReferences(tag, BindingType.derived);
       if (varBinding) {
         section.hasReturnedVar = true;
-        // Its parameters are read once, so no call site expression reaches it.
+        // Its content takes no parameters, so no call site expression reaches it.
         varBinding.returnedBy = {
           scope: nodeBinding,
           section: bodySection,
@@ -157,7 +149,6 @@ export default {
         const section = getSection(tag);
         const bodySection = getSectionForBody(tag.get("body"))!;
         const sharedIdentifier = generateUidIdentifier("shared");
-        const input = buildInput(node);
         writeHTMLResumeStatements(tag);
         const statements: t.Statement[] = [
           t.variableDeclaration("const", [
@@ -169,17 +160,16 @@ export default {
                   getResumeRegistryId(section, nodeBinding, "shared"),
                 ),
                 t.arrowFunctionExpression(
-                  node.body.params,
+                  [],
                   toOnlyExpressionOrBlock(node.body.body),
                 ),
                 // A body with markup resumes as a branch at this tag.
                 ...(bodySection.content
                   ? [
-                      input || t.numericLiteral(0),
                       getScopeIdIdentifier(section),
                       getScopeAccessorLiteral(nodeBinding),
                     ]
-                  : [input]),
+                  : []),
               ),
             ),
           ]),
@@ -234,7 +224,6 @@ export default {
         const section = getSection(tag);
         const bodySection = getSectionForBody(tag.get("body"))!;
         const signal = getSignal(section, nodeBinding, "shared");
-        const input = buildInput(node);
         let tagVar: t.Identifier | undefined;
         if (node.var && isTagVarResumed(tag)) {
           const varBinding = node.var.extra!.binding!;
@@ -278,13 +267,7 @@ export default {
             ...trimEmptyArgs(branchRendererArgs.get(bodySection)),
           );
 
-        addValue(
-          section,
-          node.extra,
-          signal,
-          input &&
-            t.arrowFunctionExpression([getUnusedParamIdentifier()], input),
-        );
+        addValue(section, node.extra, signal);
         replaceWithStatements(tag);
       },
     },
@@ -292,8 +275,8 @@ export default {
   types: runtimeInfo.name + "/tags/shared.d.marko",
 } as Tag;
 
-// A body reads only its parameters: its scope outlives every caller, so a read
-// of one would tie it to whichever happened to create it.
+// A body reads nothing of its template: its scope outlives every caller, so a
+// read of one would tie it to whichever happened to create it.
 export function assertSharedBodies() {
   for (const tag of sharedTags) {
     const bodySection = getSectionForBody(tag.get("body"))!;
@@ -302,7 +285,7 @@ export function assertSharedBodies() {
       throw tag
         .get("name")
         .buildCodeFrameError(
-          `The ${coreTagLink(tag)} content reads \`${getDebugNames(outer)}\` from outside the tag. Its content is rendered once and shared by every caller, so it can only read its [tag parameters](https://markojs.com/docs/reference/language#tag-parameters): pass the value as an attribute and read it from them.`,
+          `The ${coreTagLink(tag)} content reads \`${getDebugNames(outer)}\` from outside the tag. Its content renders once and is shared by every caller, so it can read only \`$global\` and module scope.`,
         );
     }
 
@@ -310,7 +293,7 @@ export function assertSharedBodies() {
       throw tag
         .get("name")
         .buildCodeFrameError(
-          `The ${coreTagLink(tag)} content does not support the [\`<await>\` tag](https://markojs.com/docs/reference/core-tag#await): it renders once, in one piece, for every caller. Await the value outside the tag and pass the result as an attribute.`,
+          `The ${coreTagLink(tag)} content does not support the [\`<await>\` tag](https://markojs.com/docs/reference/core-tag#await): it renders once, in one piece, for every caller.`,
         );
     }
 
@@ -336,18 +319,6 @@ function findOuterRead(section: Section, body: Section): Binding | undefined {
 
 function hasAwait(section: Section): boolean {
   return section.branch?.kind === "await" || section.children.some(hasAwait);
-}
-
-function buildInput(tag: t.MarkoTag) {
-  if (tag.attributes.length) {
-    return t.objectExpression(
-      tag.attributes.map((attr) =>
-        attr.type === "MarkoSpreadAttribute"
-          ? t.spreadElement(attr.value)
-          : toObjectProperty(attr.name, attr.value),
-      ),
-    );
-  }
 }
 
 function isTagVarResumed(tag: t.NodePath<t.MarkoTag>) {

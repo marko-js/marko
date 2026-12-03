@@ -16,7 +16,7 @@ var toasts_default = _template("__tests__/tags/toasts.marko", (input) => {
 		}, "__tests__/tags/toasts.marko_1/_return", $scope1_id);
 		_scope($scope1_id, { list }, "__tests__/tags/toasts.marko", "1:2", { list: "2:8" });
 		return $return;
-	}, 0, $scope0_id, "#shared/0");
+	}, $scope0_id, "#shared/0");
 	let toast = _shared_return($shared);
 	_shared_var($scope0_id, "#scopeOffset/1", $shared, "__tests__/tags/toasts.marko_0_toast#2/var");
 	_shared_scope($scope0_id, "#shared/0", $shared);

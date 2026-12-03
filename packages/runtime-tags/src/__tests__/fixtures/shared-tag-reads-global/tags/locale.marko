@@ -1,0 +1,8 @@
+static const fallback = "en";
+
+<shared/locale>
+  <let/locale=($global.locale as string) || fallback>
+  <return=locale valueChange(next) { locale = next }>
+</shared>
+
+<button onClick() { locale = "fr" }>${locale}</button>

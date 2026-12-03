@@ -28,22 +28,19 @@ import {
 // The scope a `<shared>` tag's callers share: the first call in a render
 // renders the body, and every later one finds its scope. A body with markup
 // passes the calling scope and node, which its branch resumes at.
-export function _shared<T>(
+export function _shared(
   id: string,
-  content: (input: T) => unknown,
-  input?: T & { key?: unknown },
+  content: () => unknown,
   scopeId?: number,
   accessor?: Accessor,
 ) {
   const state = getState();
-  const key = input?.key;
-  const sharedKey = key === undefined ? id : id + " " + key;
-  let shared = (state.shared ||= new Map()).get(sharedKey);
+  let shared = (state.shared ||= new Map()).get(id);
   if (!shared) {
     const chunk = $chunk;
     const { resumeWrites } = chunk.boundary;
     const branchId = _peek_scope_id();
-    state.shared.set(sharedKey, (shared = _scope_with_id(branchId)));
+    state.shared.set(id, (shared = _scope_with_id(branchId)));
     if (accessor !== undefined) {
       chunk.writeHTML(
         "<t hidden " +
@@ -54,7 +51,7 @@ export function _shared<T>(
     }
     // Its scopes resume under it, never under the caller that rendered it.
     writeScopePassive(branchId, {
-      [AccessorProp.ReturnValue]: withBranchId(branchId, content, input as T),
+      [AccessorProp.ReturnValue]: withBranchId(branchId, content),
     });
     if (accessor !== undefined) {
       $chunk.writeHTML(
@@ -74,7 +71,7 @@ export function _shared<T>(
     }
     // A caller the browser creates later finds a scope that resumed.
     if (state.bodyResumes(chunk, resumeWrites)) {
-      _scope(0, { [AccessorPrefix.SharedScopes + sharedKey]: shared });
+      _scope(0, { [AccessorPrefix.SharedScopes + id]: shared });
     }
   }
   return shared;

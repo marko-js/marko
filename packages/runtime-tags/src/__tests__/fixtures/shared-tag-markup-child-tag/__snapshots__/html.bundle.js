@@ -18,7 +18,7 @@ var panel_default = _template("c", (input) => {
 		counter_default({});
 		_html("</aside>");
 		_scope($scope1_id, {});
-	}, 0, $scope0_id, "a");
+	}, $scope0_id, "a");
 });
 
 // template.marko

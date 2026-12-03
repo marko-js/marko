@@ -18,7 +18,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 		counter_default({});
 		_html("</aside>");
 		_scope($scope1_id, {}, "__tests__/tags/panel.marko", "1:2");
-	}, 0, $scope0_id, "#shared/0");
+	}, $scope0_id, "#shared/0");
 });
 
 // template.marko

@@ -691,7 +691,7 @@ export class State implements Channel {
   public flushScopes = false;
   public writeScopes: Record<number, PartialScope> = {};
   public readyIds: Set<string> | null = null;
-  // Each `<shared>` scope rendered so far, by its tag's id and `key=`.
+  // Each `<shared>` scope rendered so far, by its tag's id.
   public shared: Map<string, ScopeInternals> | null = null;
   // The chunk whose script already moves the `<shared>` markup it wrote.
   public sharedMove: Chunk | null = null;

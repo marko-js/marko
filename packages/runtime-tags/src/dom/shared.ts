@@ -29,7 +29,6 @@ export function _shared(
   template?: string | 0,
   walks?: string | 0,
   setup?: SetupFn | 0,
-  params?: Signal<unknown> | 0,
 ) {
   const renderer = _content("", template, walks, setup)();
   const scopeOffsetAccessor = MARKO_DEBUG
@@ -42,39 +41,33 @@ export function _shared(
     : decodeAccessor((nodeAccessor as number) + ReservedId.ScopeOffset);
   if (!MARKO_DEBUG) nodeAccessor = decodeAccessor(nodeAccessor as number);
   const sharedAccessor = AccessorPrefix.BranchScopes + nodeAccessor;
+  const sharedKey = AccessorPrefix.SharedScopes + id;
 
-  return (scope: Scope, getInput?: () => { key?: unknown }) => {
-    // Its attributes are read once, as the scope is created.
-    if (!scope[sharedAccessor]) {
-      const $global = scope[AccessorProp.Global];
-      const input = getInput?.();
-      const sharedKey =
-        AccessorPrefix.SharedScopes +
-        (input?.key === undefined ? id : id + " " + input.key);
-      let shared = $global[sharedKey] as BranchScope | undefined;
-      if (!shared) {
-        $global[sharedKey] = shared = createBranch(
-          $global,
-          renderer,
-          undefined,
-          document.body,
-        );
-        if (getTagVar) bindCallers(shared, getTagVar());
-        setupBranch(renderer, shared);
-        if (params) params(shared, input);
-        // Its markup renders once, at the start of `<body>`.
-        if (template) {
-          insertBranchBefore(shared, document.body, document.body.firstChild);
-        }
+  // Runs once per caller, in its setup.
+  return (scope: Scope) => {
+    const $global = scope[AccessorProp.Global];
+    let shared = $global[sharedKey] as BranchScope | undefined;
+    if (!shared) {
+      $global[sharedKey] = shared = createBranch(
+        $global,
+        renderer,
+        undefined,
+        document.body,
+      );
+      if (getTagVar) bindCallers(shared, getTagVar());
+      setupBranch(renderer, shared);
+      // Its markup renders once, at the start of `<body>`.
+      if (template) {
+        insertBranchBefore(shared, document.body, document.body.firstChild);
       }
-      scope[sharedAccessor] = shared;
-      if (getTagVar) {
-        bindCallers(shared, getTagVar());
-        // Its renders wait for the shared scope's, as for a child's.
-        scope[scopeOffsetAccessor] = skipScope();
-        subscribeToScopeSet(shared, AccessorProp.SharedCallers, scope);
-        getTagVar()(scope, shared[AccessorProp.ReturnValue]);
-      }
+    }
+    scope[sharedAccessor] = shared;
+    if (getTagVar) {
+      bindCallers(shared, getTagVar());
+      // Its renders wait for the shared scope's, as for a child's.
+      scope[scopeOffsetAccessor] = skipScope();
+      subscribeToScopeSet(shared, AccessorProp.SharedCallers, scope);
+      getTagVar()(scope, shared[AccessorProp.ReturnValue]);
     }
   };
 }

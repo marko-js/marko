@@ -1,0 +1,7 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-shared-params/template.marko:1:15
+    > 1 | <shared/count|{ start }|>
+        |               ^^^^^^^^^ The [`<shared>` tag](https://markojs.com/docs/reference/core-tag#shared) takes no [tag parameters](https://markojs.com/docs/reference/language#tag-parameters): nothing passes its content arguments.
+      2 |   <let/count=start>
+      3 |   <return=count>
+      4 | </shared>

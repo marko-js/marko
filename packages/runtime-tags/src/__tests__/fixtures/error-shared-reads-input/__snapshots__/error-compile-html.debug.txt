@@ -1,7 +1,7 @@
 
     at packages/runtime-tags/src/__tests__/fixtures/error-shared-reads-input/template.marko:1:2
     > 1 | <shared/count>
-        |  ^^^^^^ The [`<shared>` tag](https://markojs.com/docs/reference/core-tag#shared) content reads `input.label` from outside the tag. Its content is rendered once and shared by every caller, so it can only read its [tag parameters](https://markojs.com/docs/reference/language#tag-parameters): pass the value as an attribute and read it from them.
+        |  ^^^^^^ The [`<shared>` tag](https://markojs.com/docs/reference/core-tag#shared) content reads `input.label` from outside the tag. Its content renders once and is shared by every caller, so it can read only `$global` and module scope.
       2 |   <let/count=0>
       3 |   <if=count>
       4 |     <const/label=input.label>

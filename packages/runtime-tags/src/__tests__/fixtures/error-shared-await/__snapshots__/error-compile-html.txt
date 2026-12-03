@@ -1,7 +1,7 @@
 
     at packages/runtime-tags/src/__tests__/fixtures/error-shared-await/template.marko:1:2
     > 1 | <shared/count>
-        |  ^^^^^^ The [`<shared>` tag](https://markojs.com/docs/reference/core-tag#shared) content does not support the [`<await>` tag](https://markojs.com/docs/reference/core-tag#await): it renders once, in one piece, for every caller. Await the value outside the tag and pass the result as an attribute.
+        |  ^^^^^^ The [`<shared>` tag](https://markojs.com/docs/reference/core-tag#shared) content does not support the [`<await>` tag](https://markojs.com/docs/reference/core-tag#await): it renders once, in one piece, for every caller.
       2 |   <let/count=0>
       3 |   <aside>
       4 |     <await|label|=Promise.resolve("ready")>

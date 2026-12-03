@@ -9,5 +9,5 @@
 ```
 ## Console
 ```
-LOG "tracking a"
+LOG "tracking"
 ```

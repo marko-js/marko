@@ -1,7 +1,0 @@
-<shared/count|{ key }| key=input.name>
-  <let/count=0>
-  <output class=key>${key}: ${count}</output>
-  <return=count valueChange(next) { count = next }>
-</shared>
-
-<button class=`inc-${input.name}` onClick() { count++ }>${input.name}</button>

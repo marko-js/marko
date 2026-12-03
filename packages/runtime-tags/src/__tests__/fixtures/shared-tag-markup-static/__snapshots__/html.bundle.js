@@ -6,7 +6,7 @@ var sprites_default = _template("b", (input) => {
 		const $scope1_id = _scope_id();
 		_html("<svg hidden><symbol id=dot viewBox=\"0 0 2 2\"><circle cx=1 cy=1 r=1></circle></symbol></svg>");
 		_scope($scope1_id, {});
-	}, 0, $scope0_id, "a");
+	}, $scope0_id, "a");
 	_html("<svg class=icon><use href=#dot></use></svg>");
 });
 

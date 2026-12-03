@@ -1,4 +1,4 @@
-// size: 26359 (min) 9857 (brotli)
+// size: 26295 (min) 9815 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2178,30 +2178,26 @@ function _load_media_trigger(query) {
 function getSelectorOrResolve(selector, resolve) {
   return document.querySelector(selector) || resolve();
 }
-function _shared(nodeAccessor, id, getTagVar, template, walks, setup, params) {
+function _shared(nodeAccessor, id, getTagVar, template, walks, setup) {
   let renderer = _content("", template, walks, setup)(),
     scopeOffsetAccessor = decodeAccessor(nodeAccessor + 1);
   nodeAccessor = decodeAccessor(nodeAccessor);
-  let sharedAccessor = "A" + nodeAccessor;
-  return (scope, getInput) => {
-    if (!scope[sharedAccessor]) {
-      let $global = scope.$,
-        input = getInput?.(),
-        sharedKey = "P" + (input?.key === void 0 ? id : id + " " + input.key),
-        shared = $global[sharedKey];
-      (shared ||
-        (($global[sharedKey] = shared = createBranch($global, renderer, void 0, document.body)),
-        getTagVar && bindCallers(shared, getTagVar()),
-        setupBranch(renderer, shared),
-        params && params(shared, input),
-        template && insertBranchBefore(shared, document.body, document.body.firstChild)),
-        (scope[sharedAccessor] = shared),
-        getTagVar &&
-          (bindCallers(shared, getTagVar()),
-          (scope[scopeOffsetAccessor] = skipScope()),
-          subscribeToScopeSet(shared, "SC", scope),
-          getTagVar()(scope, shared.RV)));
-    }
+  let sharedAccessor = "A" + nodeAccessor,
+    sharedKey = "P" + id;
+  return (scope) => {
+    let $global = scope.$,
+      shared = $global[sharedKey];
+    (shared ||
+      (($global[sharedKey] = shared = createBranch($global, renderer, void 0, document.body)),
+      getTagVar && bindCallers(shared, getTagVar()),
+      setupBranch(renderer, shared),
+      template && insertBranchBefore(shared, document.body, document.body.firstChild)),
+      (scope[sharedAccessor] = shared),
+      getTagVar &&
+        (bindCallers(shared, getTagVar()),
+        (scope[scopeOffsetAccessor] = skipScope()),
+        subscribeToScopeSet(shared, "SC", scope),
+        getTagVar()(scope, shared.RV)));
   };
 }
 function _shared_var_resume(id, tagVar, nodeAccessor) {

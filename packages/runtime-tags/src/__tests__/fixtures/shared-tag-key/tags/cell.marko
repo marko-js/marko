@@ -1,6 +1,0 @@
-<shared/value|{ key }| key=input.name>
-  <let/value=`${key}:`>
-  <return=value valueChange(next) { value = next }>
-</shared>
-
-<button class=input.name onClick() { value += "!" }>${value}</button>

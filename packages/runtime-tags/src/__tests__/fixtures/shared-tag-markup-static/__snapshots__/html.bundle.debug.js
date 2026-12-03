@@ -6,7 +6,7 @@ var sprites_default = _template("__tests__/tags/sprites.marko", (input) => {
 		const $scope1_id = _scope_id();
 		_html("<svg hidden><symbol id=dot viewBox=\"0 0 2 2\"><circle cx=1 cy=1 r=1></circle></symbol></svg>");
 		_scope($scope1_id, {}, "__tests__/tags/sprites.marko", "1:2");
-	}, 0, $scope0_id, "#shared/0");
+	}, $scope0_id, "#shared/0");
 	_html("<svg class=icon><use href=#dot></use></svg>");
 });
 
