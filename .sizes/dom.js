@@ -1,4 +1,4 @@
-// size: 27679 (min) 10425 (brotli)
+// size: 27677 (min) 10413 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -586,17 +586,17 @@ function detachBranch(branch) {
 function schedule() {
   isScheduled || ((isScheduled = 2), queueMicrotask(wrapped || flush));
 }
-function wrapFlush(wrap) {
-  ((wrapped = wrap(flush, flushInFrame)), channel && (channel.port1.onmessage = wrapped));
-}
 function flush() {
   (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
+}
+function wrapFlush(wrap) {
+  wrapped = wrap(flush, flushInFrame);
 }
 function flushInFrame() {
   ((isScheduled = 1), triggerMacroTask(), run());
 }
 function triggerMacroTask() {
-  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = wrapped || flush)),
+  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = flush)),
     channel.port2.postMessage(0));
 }
 function _let(id, fn) {
@@ -2317,9 +2317,7 @@ function runAct(mine, run) {
         ))
       : result;
   } finally {
-    ((act = prev),
-      ev?.cancelable && (mine.n++, (mine.e = ev), dispatched.push(mine), schedule()),
-      end(mine, 0));
+    ((act = prev), ev?.cancelable && (mine.n++, (mine.e = ev), dispatch(mine)), end(mine, 0));
   }
 }
 function runReset(changes) {
@@ -2337,16 +2335,15 @@ function runReset(changes) {
 function wrapFlushForActs() {
   flushWrapped ||= (wrapFlush(flushOrDefer), 1);
 }
+function dispatch(mine) {
+  (dispatched.push(mine) < 2 && requestAnimationFrame(classify), schedule());
+}
 function end(mine, answered) {
   if (((mine.a ||= answered), !--mine.n)) for (let leave of mine.l) leave(mine.a);
 }
 function flushOrDefer(flush, flushInFrame) {
   return (_) => {
-    isScheduled > 1 && dispatched.length
-      ? requestAnimationFrame((_) => {
-          (classify(), flushInFrame());
-        })
-      : (classify(), flush());
+    dispatched.length ? requestAnimationFrame(flushInFrame) : flush();
   };
 }
 function classify() {

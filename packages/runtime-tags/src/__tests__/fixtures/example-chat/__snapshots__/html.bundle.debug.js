@@ -1,0 +1,32 @@
+// template.marko
+var template_default = _template("__tests__/template.marko", (input) => {
+	const $scope0_reason = _scope_reason(), $wg__input_flash_issues_msg = _write_guard($scope0_reason, 0);
+	const $scope0_id = _scope_id();
+	let msg = input.flash?.values?.msg ?? "";
+	const $sendFn = _resume_scoped(function() {
+		msg = "";
+	}, "__tests__/template.marko_0/sendFn2", $scope0_id);
+	let send = _action($scope0_id, "__tests__/template.marko_0_send#14/action");
+	_html(`<form method=POST action=/chat><input${_attr_input_value($scope0_id, "#input/1", msg, _resume_scoped((_new_msg) => msg = _new_msg, "__tests__/template.marko_0/valueChange", $scope0_id))} name=msg>${_el_mark($scope0_id, "#input/1")}<button${_attr("disabled", send.pending)}>Send</button>${_el_mark($scope0_id, "#button/2")}`);
+	_if(() => {
+		if (input.flash?.issues?.msg) {
+			const $scope1_id = _scope_id();
+			_html(`<p>${_text_mark($scope1_id, "#text/0", input.flash.issues.msg, $wg__input_flash_issues_msg)}</p>`);
+			_write_if($scope0_reason, 0) && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:4");
+			return 0;
+		}
+	}, $scope0_id, "#text/3", $wg__input_flash_issues_msg, $wg__input_flash_issues_msg, 0, 0, 1);
+	_html(`</form>${_el_mark($scope0_id, "#form/0")}`);
+	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko_0_send#14");
+	_scope($scope0_id, {
+		msg,
+		$sendFn,
+		send
+	}, "__tests__/template.marko", 0, {
+		msg: "1:8",
+		$sendFn: 0,
+		send: "2:9",
+		"ControlledHandler:#input/1": ["valueChange"]
+	});
+}, 1);

@@ -9,7 +9,7 @@ import { installFormReset } from "./controllable";
 import { navigates } from "./navigates";
 import { queueRender, rendering } from "./queue";
 import { _resumed } from "./resume";
-import { isScheduled, schedule, wrapFlush } from "./schedule";
+import { schedule, wrapFlush } from "./schedule";
 import { _const, _let, type Signal, type SignalFn } from "./signals";
 
 /** An act: its open waits, whether one got an answer, the leaves of what it
@@ -171,8 +171,7 @@ function runAct<T>(mine: Act, run: () => T): T {
     if (ev?.cancelable) {
       mine.n++;
       mine.e = ev;
-      dispatched.push(mine);
-      schedule();
+      dispatch(mine);
     }
     end(mine, 0);
   }
@@ -195,8 +194,7 @@ export function openDispatchAct(ev: Event) {
     (ev.type === "click" && (ev.target as Element).closest?.("a[href]"))
   ) {
     const mine: Act = { n: 2, a: 0, l: [], e: ev, r: (dispatchJoins = []) };
-    dispatched.push(mine);
-    schedule();
+    dispatch(mine);
     return (_?: never) => {
       dispatchJoins = undefined;
       end(mine, 0);
@@ -222,9 +220,16 @@ export function claimActs(signal: AbortSignal) {
   return endClaimed;
 }
 
-// Acts classify in the flush their dispatch moved to the frame.
+// A dispatch with acts moves its flush to the frame.
 export function wrapFlushForActs() {
   flushWrapped ||= (wrapFlush(flushOrDefer), 1);
+}
+
+// An act in a cancelable dispatch is classified in the next frame, before the
+// flush the dispatch moved there renders.
+function dispatch(mine: Act) {
+  if (dispatched.push(mine) < 2) requestAnimationFrame(classify);
+  schedule();
 }
 
 function end(mine: Act, answered: unknown) {
@@ -233,16 +238,12 @@ function end(mine: Act, answered: unknown) {
 }
 
 // A flush in a dispatch with acts waits for the frame, after the browser read the
-// form or link; there, as in a trailing flush, the acts are classified first.
+// form or link, where the acts were classified first.
 function flushOrDefer(flush: () => void, flushInFrame: () => void) {
-  return (_?: unknown) => {
-    if (isScheduled! > 1 && dispatched.length) {
-      requestAnimationFrame((_) => {
-        classify();
-        flushInFrame();
-      });
+  return (_?: never) => {
+    if (dispatched.length) {
+      requestAnimationFrame(flushInFrame);
     } else {
-      classify();
       flush();
     }
   };

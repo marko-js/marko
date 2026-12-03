@@ -7,9 +7,14 @@ function click(document: Document) {
   document.querySelector("a")!.click();
 }
 
-// The patch ends once its body has, a task after its last flush applied.
 const showsEcho = named(async function assertAnswered(document: Document) {
-  await new Promise(setImmediate);
+  // The patch ends once its body has, some tasks after its last flush applied.
+  for (
+    let i = 100;
+    i-- && document.querySelector("a")!.textContent !== "send";
+  ) {
+    await new Promise(setImmediate);
+  }
   assert.equal(document.querySelector("p")!.textContent, "echo");
   assert.equal(document.querySelector("a")!.textContent, "send");
 });

@@ -12,6 +12,9 @@
 >
   top
 </a>
+<button>
+  fifty
+</button>
 ```
 
 # Update `{"page":5}`
@@ -28,6 +31,9 @@
 >
   top
 </a>
+<button>
+  fifty
+</button>
 ```
 ## Change
 ```
@@ -48,6 +54,9 @@ UPDATE: .next::text "1" => "2"
 >
   top
 </a>
+<button>
+  fifty
+</button>
 ```
 ## Change
 ```
@@ -72,6 +81,9 @@ await new Promise(document.defaultView.requestAnimationFrame);
 >
   top
 </a>
+<button>
+  fifty
+</button>
 ```
 ## Change
 ```
@@ -79,3 +91,31 @@ UPDATE: .next::text "5" => "100"
 ```
 
 # Update `{"page":7}`
+
+# Update
+```js
+document.querySelector("button").click();
+```
+```html
+<a
+  class="next"
+  href="/next"
+>
+  50
+</a>
+<a
+  class="top"
+  href="#top"
+>
+  top
+</a>
+<button>
+  fifty
+</button>
+```
+## Change
+```
+UPDATE: .next::text "100" => "50"
+```
+
+# Update `{"page":8}`
