@@ -23,7 +23,7 @@ const $input = ($scope, input) => {
 	$input_depth($scope, input.depth);
 	$input_label($scope, input.label);
 };
-var countdown_default = /*@__PURE__*/ _template("__tests__/tags/countdown.marko", $template$1, "b%c", 0, /*@__PURE__*/ _return_setup($input));
+var countdown_default = /*@__PURE__*/ _template("__tests__/tags/countdown.marko", $template$1, "b%c", 0, /*@__PURE__*/ _debug_return_setup($input));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<!>${_w0}${_w1}<button> </button>`)($template$1, $template$1);

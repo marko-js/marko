@@ -27,7 +27,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		Unknown: "7:8",
 		Fn: "8:8"
 	});
-	_assert_hoist(Param);
-	_assert_hoist(Unknown);
-	_assert_hoist(Fn);
+	_debug_assert_hoist(Param);
+	_debug_assert_hoist(Unknown);
+	_debug_assert_hoist(Fn);
 }, 1);

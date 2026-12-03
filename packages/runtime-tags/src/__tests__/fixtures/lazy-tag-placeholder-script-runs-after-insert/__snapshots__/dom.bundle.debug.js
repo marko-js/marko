@@ -2,7 +2,7 @@
 const $template = "<span class=child> </span>";
 const $walks = " D l";
 const $input_value = ($scope, input_value) => _text($scope["#text/1"], input_value);
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => console.log("try-lazy child connected:", _el_read($scope["#span/0"]).isConnected));
+const $setup__script = _script("__tests__/child.marko_0", ($scope) => console.log("try-lazy child connected:", _debug_el_read($scope["#span/0"]).isConnected));
 const $setup = $setup__script;
 const $input = ($scope, input) => $input_value($scope, input.value);
 var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, $walks, $setup, $input);

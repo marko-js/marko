@@ -17,7 +17,7 @@ const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
 const $item_content__n__OR__x = /*@__PURE__*/ _or(2, ($scope) => _return($scope, $scope.n * $scope.x));
 const $item_content__x = /*@__PURE__*/ _let("x/1", $item_content__n__OR__x);
 const $item_content__setup = ($scope) => $item_content__x($scope, 10);
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", 0, 0, /*@__PURE__*/ _return_setup($item_content__setup)), { n: $item_content__n__OR__x });
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", 0, 0, /*@__PURE__*/ _debug_return_setup($item_content__setup)), { n: $item_content__n__OR__x });
 const $count = /*@__PURE__*/ _let("count/2", ($scope) => {
 	let $item;
 	forUntil($scope.count, 0, 1, (n) => $item = attrTags($item, { content: $item_content($scope, { n }) }));

@@ -8,7 +8,7 @@ const $_return = ($scope) => () => {
 	document.getElementById("out").textContent = "v:" + $scope.input_title;
 };
 _resumed["__tests__/tags/make.marko_0/_return"] = $_return;
-var make_default = /*@__PURE__*/ _template("__tests__/tags/make.marko", "", "", 0, /*@__PURE__*/ _return_setup($input$2));
+var make_default = /*@__PURE__*/ _template("__tests__/tags/make.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input$2));
 
 // tags/reader.marko
 const $template$1 = "<button class=call>call</button><pre></pre>";
@@ -16,9 +16,9 @@ const $walks$1 = " b b";
 const $setup$1 = ($_) => {};
 const $input_fn__script = _script("__tests__/tags/reader.marko_0_input_fn#4", ($scope) => {
 	{
-		const el = _el_read($scope["#pre/1"]);
+		const el = _debug_el_read($scope["#pre/1"]);
 		el.textContent += el.fn === $scope.input_fn ? "same;" : "new;";
-		el.fn = _el_read($scope["#button/0"]).onclick = $scope.input_fn;
+		el.fn = _debug_el_read($scope["#button/0"]).onclick = $scope.input_fn;
 	}
 });
 const $input_fn = /*@__PURE__*/ _const("input_fn", $input_fn__script);

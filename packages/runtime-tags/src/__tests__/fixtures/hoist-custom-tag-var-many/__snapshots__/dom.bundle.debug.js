@@ -4,15 +4,15 @@ const $walks$1 = " b";
 function $setup$1($scope) {
 	_return($scope, $_return($scope));
 }
-const $_return = ($scope) => () => (html) => _el_read($scope["#div/0"]).innerHTML = html;
+const $_return = ($scope) => () => (html) => _debug_el_read($scope["#div/0"]).innerHTML = html;
 _resumed["__tests__/tags/child.marko_0/_return"] = $_return;
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, " b", /*@__PURE__*/ _return_setup($setup$1));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, " b", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = "<!><!><hr><!><hr><!><!>";
 const $walks = "b%c%c%c";
 const $setHtml3_getter = /*@__PURE__*/ _hoist("setHtml3", "BranchScopes:#ul/0", "BranchScopes:#text/2");
-const $for_content4__setHtml = /*@__PURE__*/ _const("setHtml3", ($scope) => _assert_hoist($scope.setHtml3));
+const $for_content4__setHtml = /*@__PURE__*/ _const("setHtml3", ($scope) => _debug_assert_hoist($scope.setHtml3));
 const $for_content4__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $for_content4__setHtml);
@@ -20,13 +20,13 @@ const $for_content4__setup = ($scope) => {
 const $for_content3__for = /*@__PURE__*/ _for_to_unkeyed("#ul/0", $template$1, /*@__PURE__*/ ((_w0) => `0${_w0}&`)(" b"), $for_content4__setup);
 const $for_content3__setup = ($scope) => $for_content3__for($scope, [3]);
 const $setHtml2_getter = /*@__PURE__*/ _hoist("setHtml2", "BranchScopes:#text/1");
-const $for_content2__setHtml = /*@__PURE__*/ _const("setHtml2", ($scope) => _assert_hoist($scope.setHtml2));
+const $for_content2__setHtml = /*@__PURE__*/ _const("setHtml2", ($scope) => _debug_assert_hoist($scope.setHtml2));
 const $for_content2__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $for_content2__setHtml);
 };
 const $setHtml_getter = /*@__PURE__*/ _hoist("setHtml", "BranchScopes:#text/0");
-const $for_content__setHtml = /*@__PURE__*/ _const("setHtml", ($scope) => _assert_hoist($scope.setHtml));
+const $for_content__setHtml = /*@__PURE__*/ _const("setHtml", ($scope) => _debug_assert_hoist($scope.setHtml));
 const $for_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $for_content__setHtml);

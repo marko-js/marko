@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			"#TagVariableChange": $Counter_content__setCount_getter || void 0
 		}, "__tests__/template.marko", "1:2", { setCount: "4:10" });
 		_resume_branch($scope1_id);
-		_assert_hoist(setCount);
+		_debug_assert_hoist(setCount);
 		return $return;
 	}, $scope0_id) };
 	const $childScope = _peek_scope_id();

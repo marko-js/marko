@@ -32,7 +32,7 @@ const $btn_getter = _hoist_resume("__tests__/tags/child/index.marko_0_$btn#1:2/h
 const $wrapper_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputa11yTextbutton_content, ($_) => $wrapper_content__$btn);
 const $wrapper_content__input_a11yText = /*@__PURE__*/ _closure_get("input_a11yText/4", ($scope) => $wrapper_content__dynamicTag($scope, $scope._.input_a11yText && "button", ($_) => ({ "aria-label": $scope._.input_a11yText })), 0, "__tests__/tags/child/index.marko_1_input_a11yText#0:3/subscribe");
 const $wrapper_content__setup = $wrapper_content__input_a11yText;
-const $wrapper_content__$btn = _var_resume("__tests__/tags/child/index.marko_1_$btn#2/var", /*@__PURE__*/ _const("$btn", ($scope) => _assert_hoist($scope.$btn)));
+const $wrapper_content__$btn = _var_resume("__tests__/tags/child/index.marko_1_$btn#2/var", /*@__PURE__*/ _const("$btn", ($scope) => _debug_assert_hoist($scope.$btn)));
 const $wrapper_content = /*@__PURE__*/ _content("__tests__/tags/child/index.marko_1*content", "<!><!><!>", "b1", $wrapper_content__setup, 0, "ClosureScopes:1");
 function $setup($scope) {
 	$input_content_direct($scope["#childScope/0"], $wrapper_content($scope));
@@ -41,4 +41,4 @@ function $setup($scope) {
 const $input = ($scope, input) => $input_a11yText($scope, input.a11yText);
 const $input_a11yText__closure = /*@__PURE__*/ _closure($wrapper_content__input_a11yText);
 const $input_a11yText = /*@__PURE__*/ _const("input_a11yText", $input_a11yText__closure);
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child/index.marko", $template, $walks, /*@__PURE__*/ _return_setup($setup), $input);
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child/index.marko", $template, $walks, /*@__PURE__*/ _debug_return_setup($setup), $input);

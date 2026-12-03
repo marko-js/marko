@@ -17,22 +17,22 @@ const $walks$1 = " b";
 function $setup$1($scope) {
 	_return($scope, $_return($scope));
 }
-const $_return = ($scope) => () => (html) => _el_read($scope["#div/0"]).innerHTML = html;
+const $_return = ($scope) => () => (html) => _debug_el_read($scope["#div/0"]).innerHTML = html;
 _resumed["__tests__/tags/child.marko_0/_return"] = $_return;
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, " b", /*@__PURE__*/ _return_setup($setup$1));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, " b", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><!><!>`)($template$2);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&%b%c`)($walks$2);
 const $setHtml3_getter = /*@__PURE__*/ _hoist("setHtml3", "ClosureScopes:4");
-const $inputshowsectionnull_content__setHtml = /*@__PURE__*/ _const("setHtml3", ($scope) => _assert_hoist($scope.setHtml3));
+const $inputshowsectionnull_content__setHtml = /*@__PURE__*/ _const("setHtml3", ($scope) => _debug_assert_hoist($scope.setHtml3));
 const $inputshowsectionnull_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $inputshowsectionnull_content__setHtml);
 };
 const $inputshowsectionnull_content = /*@__PURE__*/ _content("__tests__/template.marko_4*content", $template$1, /*@__PURE__*/ ((_w0) => `0${_w0}&`)(" b"), $inputshowsectionnull_content__setup, 0, "ClosureScopes:4");
 const $setHtml2_getter = /*@__PURE__*/ _hoist("setHtml2", "ClosureScopes:3", "ClosureScopes:2");
-const $thing_content2__setHtml = /*@__PURE__*/ _const("setHtml2", ($scope) => _assert_hoist($scope.setHtml2));
+const $thing_content2__setHtml = /*@__PURE__*/ _const("setHtml2", ($scope) => _debug_assert_hoist($scope.setHtml2));
 const $thing_content2__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $thing_content2__setHtml);
@@ -41,7 +41,7 @@ const $thing_content2 = /*@__PURE__*/ _content("__tests__/template.marko_3*conte
 const $inputshowThingnull_content__setup = ($scope) => $input_content($scope["#childScope/0"], $thing_content2($scope));
 const $inputshowThingnull_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$2), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($walks$2), $inputshowThingnull_content__setup, 0, "ClosureScopes:2");
 const $setHtml_getter = /*@__PURE__*/ _hoist("setHtml", "ClosureScopes:1");
-const $thing_content__setHtml = /*@__PURE__*/ _const("setHtml", ($scope) => _assert_hoist($scope.setHtml));
+const $thing_content__setHtml = /*@__PURE__*/ _const("setHtml", ($scope) => _debug_assert_hoist($scope.setHtml));
 const $thing_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $thing_content__setHtml);

@@ -12,7 +12,7 @@ const $_return = ($scope) => function(next) {
 	$last($scope, next);
 };
 _resumed["__tests__/tags/store.marko_0/_return"] = $_return;
-var store_default = /*@__PURE__*/ _template("__tests__/tags/store.marko", "", "", /*@__PURE__*/ _return_setup($setup$1));
+var store_default = /*@__PURE__*/ _template("__tests__/tags/store.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = "<!><!><!>";

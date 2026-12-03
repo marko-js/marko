@@ -10,5 +10,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id), 0, _write_guard($scope0_reason, 0));
 	const Tag = "span";
 	_scope($scope0_id, { Tag }, "__tests__/template.marko", 0, { Tag: "2:8" });
-	_assert_hoist(Tag);
+	_debug_assert_hoist(Tag);
 }, 1);

@@ -3,7 +3,7 @@ const $template = "<button> </button>";
 const $walks = "0& D l";
 const $Counter_content__setCount_getter = _hoist_resume("__tests__/template.marko_1_setCount#1/hoist", "setCount");
 const $Counter_content__count = /*@__PURE__*/ _let("count/0", ($scope) => _return($scope, $scope.count));
-const $Counter_content__setCount = /*@__PURE__*/ _const("setCount", ($scope) => _assert_hoist($scope.setCount));
+const $Counter_content__setCount = /*@__PURE__*/ _const("setCount", ($scope) => _debug_assert_hoist($scope.setCount));
 const $Counter_content__setup = ($scope) => {
 	_return_change($scope, $Counter_content__setCount_getter($scope));
 	$Counter_content__count($scope, 0);

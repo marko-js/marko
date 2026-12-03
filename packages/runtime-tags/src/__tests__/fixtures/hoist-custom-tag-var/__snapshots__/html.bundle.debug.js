@@ -29,7 +29,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					const $scope2_id = _scope_id();
 					let setHtml = child_default({});
 					_scope($scope2_id, { setHtml }, "__tests__/template.marko", "2:4", { setHtml: "3:12" });
-					_assert_hoist(setHtml);
+					_debug_assert_hoist(setHtml);
 					return 0;
 				}
 			}, $scope1_id, "#text/0", 1, $wg__input_show, 0, 0, 1);
@@ -43,7 +43,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope3_id = _scope_id();
 			let setHtml2 = child_default({});
 			_scope($scope3_id, { setHtml2 }, "__tests__/template.marko", "13:2", { setHtml2: "14:10" });
-			_assert_hoist(setHtml2);
+			_debug_assert_hoist(setHtml2);
 			return 0;
 		}
 	}, $scope0_id, "#text/2", 1, 0, 0, 0, 1);
@@ -52,7 +52,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope4_id = _scope_id();
 			let setHtml3 = child_default({});
 			_scope($scope4_id, { setHtml3 }, "__tests__/template.marko", "22:2", { setHtml3: "23:10" });
-			_assert_hoist(setHtml3);
+			_debug_assert_hoist(setHtml3);
 			return 0;
 		}
 	}, $scope0_id, "#text/3", 1, 0, 0, 0, 1);
@@ -66,7 +66,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope6_id = _scope_id();
 			let setHtml4 = child_default({});
 			_scope($scope6_id, { setHtml4 }, "__tests__/template.marko", "33:2", { setHtml4: "34:10" });
-			_assert_hoist(setHtml4);
+			_debug_assert_hoist(setHtml4);
 			return 0;
 		}
 	}, $scope0_id, "#text/5", 1, 0, 0, 0, 1);

@@ -2,7 +2,7 @@
 const $template$1 = "<p> </p>";
 const $walks$1 = "D l";
 const $setup$1 = ($_) => {};
-const $input_value = ($scope, input_value) => _text($scope["#text/0"], input_value + _global_read($scope.$global, "flag"));
+const $input_value = ($scope, input_value) => _text($scope["#text/0"], input_value + _debug_global_read($scope.$global, "flag"));
 const $input$1 = ($scope, input) => $input_value($scope, input.value);
 var gm_badge_default = /*@__PURE__*/ _template("__tests__/tags/gm-badge/index.marko", $template$1, "D l", 0, $input$1);
 

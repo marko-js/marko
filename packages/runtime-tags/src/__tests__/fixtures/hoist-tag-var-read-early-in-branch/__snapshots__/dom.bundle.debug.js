@@ -18,7 +18,7 @@ function $setup($scope) {
 }
 const $read2 = /*@__PURE__*/ _const("read", ($scope) => {
 	_text($scope["#text/1"], $scope.read());
-	_assert_hoist($scope.read);
+	_debug_assert_hoist($scope.read);
 });
 const $input_x = /*@__PURE__*/ _const("input_x", ($scope) => $read2($scope, $read($scope)));
 const $input = ($scope, input) => $input_x($scope, input.x);

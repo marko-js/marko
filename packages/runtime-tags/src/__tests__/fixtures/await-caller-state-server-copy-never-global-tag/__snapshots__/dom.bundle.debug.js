@@ -11,7 +11,7 @@ const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const tags = [brand_default];
 const $await_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
-const $await_content__x = ($scope, x) => $await_content__dynamicTag($scope, x && _global_read($scope.$global, "flag") ? tags[0] : null, ($_) => ({ label: x }));
+const $await_content__x = ($scope, x) => $await_content__dynamicTag($scope, x && _debug_global_read($scope.$global, "flag") ? tags[0] : null, ($_) => ({ label: x }));
 const $await_content__$params = $await_content__x;
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<!><!><!>", "b%");
 const $await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);

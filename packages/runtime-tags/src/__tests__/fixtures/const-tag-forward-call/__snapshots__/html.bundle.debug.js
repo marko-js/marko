@@ -57,8 +57,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		callDefaulted: "8:8",
 		defaulted: "9:8"
 	});
-	_assert_hoist(second);
-	_assert_hoist(third);
-	_assert_hoist(nullary);
-	_assert_hoist(defaulted);
+	_debug_assert_hoist(second);
+	_debug_assert_hoist(third);
+	_debug_assert_hoist(nullary);
+	_debug_assert_hoist(defaulted);
 }, 1);

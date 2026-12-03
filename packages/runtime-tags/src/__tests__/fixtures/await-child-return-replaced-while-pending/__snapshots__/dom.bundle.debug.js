@@ -9,7 +9,7 @@ function $setup$1($scope) {
 	$n($scope, 0);
 	$setup__script($scope);
 }
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, " b", /*@__PURE__*/ _return_setup($setup$1));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, " b", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<!><!>`)($template$1);

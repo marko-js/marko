@@ -17,7 +17,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 						read,
 						_: _scope_with_id($scope1_id)
 					}, "__tests__/template.marko", "3:6", { read: "6:14" }), "__tests__/template.marko_2_input_label#0:5/subscribe");
-					_assert_hoist(read);
+					_debug_assert_hoist(read);
 					return 0;
 				}
 			}, $scope1_id, "#div/0", 1, $wg__input_inner, $wg__input_inner, "</div>", 1);

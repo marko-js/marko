@@ -13,9 +13,9 @@ const $walks$1 = " b";
 function $setup$1($scope) {
 	_return($scope, $_return($scope));
 }
-const $_return = ($scope) => () => (html) => _el_read($scope["#div/0"]).innerHTML = html;
+const $_return = ($scope) => () => (html) => _debug_el_read($scope["#div/0"]).innerHTML = html;
 _resumed["__tests__/tags/child.marko_0/_return"] = $_return;
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, " b", /*@__PURE__*/ _return_setup($setup$1));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, " b", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1) => `${_w0}${_w1}`)("", $template$1);
@@ -26,5 +26,5 @@ function $setup($scope) {
 	$setup$1($scope["#childScope/1"]);
 	_var($scope, "#childScope/1", $setHtml);
 }
-const $setHtml = /*@__PURE__*/ _const("setHtml", ($scope) => _assert_hoist($scope.setHtml));
+const $setHtml = /*@__PURE__*/ _const("setHtml", ($scope) => _debug_assert_hoist($scope.setHtml));
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

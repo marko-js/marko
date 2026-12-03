@@ -1,5 +1,6 @@
 export { attrTag, attrTags } from "./common/attr-tag";
 export {
+  _debug_assert_hoist,
   _el_read_error,
   _hoist_read_error,
   _signal_read_error,

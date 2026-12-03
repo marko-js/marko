@@ -16,7 +16,7 @@ const $template = "<output></output>";
 const $walks = " b";
 const $setup = ($_) => {};
 const $input_item__script = _script("__tests__/tags/child.marko_0_input_item#3", ($scope) => {
-	_el_read($scope["#output/0"]).textContent = JSON.stringify($scope.input_item);
+	_debug_el_read($scope["#output/0"]).textContent = JSON.stringify($scope.input_item);
 	console.log("run", JSON.stringify($scope.input_item));
 });
 const $input_item = /*@__PURE__*/ _const("input_item", $input_item__script);

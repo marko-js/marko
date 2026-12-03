@@ -1,7 +1,7 @@
 import { AccessorProp, RendererProp } from "../common/types";
 import { installDynamicTagVar } from "./control-flow";
 import { createBranchRenders, installBranchRenders } from "./queue";
-import { _el_read } from "./signals";
+import { _debug_el_read } from "./signals";
 
 // Module evaluation is the enablement: the compiler injects this side-effect
 // import once per program with a read dynamic tag variable.
@@ -12,7 +12,7 @@ installDynamicTagVar((scope, branch, scopeKey, renderer) => {
   if (typeof renderer === "string") {
     branch[AccessorProp.TagVariable]!((_?: never) =>
       MARKO_DEBUG
-        ? _el_read(branch[AccessorProp.StartNode])
+        ? _debug_el_read(branch[AccessorProp.StartNode])
         : branch[AccessorProp.StartNode],
     );
   } else if (MARKO_DEBUG) {

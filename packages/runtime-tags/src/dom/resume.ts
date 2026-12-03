@@ -21,7 +21,7 @@ import {
 import { runEffects } from "./queue";
 import { setParentBranch } from "./renderer";
 import { destroyScope } from "./scope";
-import { _el_read, type Signal } from "./signals";
+import { _debug_el_read, type Signal } from "./signals";
 import { getDebugKey } from "./walker";
 
 type ResumeFn = (ctx: SerializeContext) => 0 | (Scope | number)[];
@@ -584,7 +584,7 @@ export function _var_resume<T extends Signal<unknown>>(
 
 export function _el(accessor: EncodedAccessor) {
   if (MARKO_DEBUG) {
-    return (scope: Scope) => (_?: never) => _el_read(scope[accessor]);
+    return (scope: Scope) => (_?: never) => _debug_el_read(scope[accessor]);
   } else {
     accessor = decodeAccessor(accessor as number);
     return (scope: Scope) => (_?: never) => scope[accessor];
@@ -603,6 +603,6 @@ export function _dynamic_tag_var_resume(accessor: EncodedAccessor) {
     (scope: Scope) => (_?: never) => {
       const node = scope[accessor] as ChildNode;
       const el = node.nodeType > NodeType.Element ? node.previousSibling : node;
-      return MARKO_DEBUG ? _el_read(el) : el;
+      return MARKO_DEBUG ? _debug_el_read(el) : el;
     };
 }

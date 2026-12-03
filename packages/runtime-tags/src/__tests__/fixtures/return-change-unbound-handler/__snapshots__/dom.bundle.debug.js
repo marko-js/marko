@@ -20,7 +20,7 @@ const $input$1 = ($scope, input) => {
 	$input_onA($scope, input.onA);
 	$input_onB($scope, input.onB);
 };
-var counter_box_default = /*@__PURE__*/ _template("__tests__/tags/counter-box/index.marko", $template$1, $walks$1, /*@__PURE__*/ _return_setup($setup$1), $input$1);
+var counter_box_default = /*@__PURE__*/ _template("__tests__/tags/counter-box/index.marko", $template$1, $walks$1, /*@__PURE__*/ _debug_return_setup($setup$1), $input$1);
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<p> </p>`)($template$1);

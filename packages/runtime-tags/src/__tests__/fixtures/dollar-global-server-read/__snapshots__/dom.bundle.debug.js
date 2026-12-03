@@ -9,6 +9,6 @@ function $setup($scope) {
 	$n($scope, 0);
 	$setup__script($scope);
 }
-const $input_name = ($scope, input_name) => _text($scope["#text/2"], input_name + _global_read($scope.$global, "suffix"));
+const $input_name = ($scope, input_name) => _text($scope["#text/2"], input_name + _debug_global_read($scope.$global, "suffix"));
 const $input = ($scope, input) => $input_name($scope, input.name);
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

@@ -5,7 +5,7 @@ const $n = /*@__PURE__*/ _let("n/0", ($scope) => _return($scope, { n: $scope.n }
 function $setup($scope) {
 	$n($scope, 1);
 }
-var some_default = /*@__PURE__*/ _template("__tests__/tags/some.marko", "", "", /*@__PURE__*/ _return_setup($setup));
+var some_default = /*@__PURE__*/ _template("__tests__/tags/some.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup));
 
 // template.marko
 const $template = "<!><!><p> </p>";

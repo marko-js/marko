@@ -13,7 +13,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 const $template = "<p></p>";
 const $walks = " b";
 const $setup = ($_) => {};
-const $get2__script = _script("__tests__/tags/make.marko_0_get#4", ($scope) => _el_read($scope["#p/0"]).textContent = $scope.get());
+const $get2__script = _script("__tests__/tags/make.marko_0_get#4", ($scope) => _debug_el_read($scope["#p/0"]).textContent = $scope.get());
 const $get2 = /*@__PURE__*/ _const("get", ($scope) => {
 	_return($scope, $scope.get);
 	$get2__script($scope);
@@ -22,4 +22,4 @@ const $input_v = /*@__PURE__*/ _const("input_v", ($scope) => $get2($scope, $get(
 const $input = ($scope, input) => $input_v($scope, input.v);
 const $get = ($scope) => () => $scope.input_v;
 _resumed["__tests__/tags/make.marko_0/get"] = $get;
-var make_default = /*@__PURE__*/ _template("__tests__/tags/make.marko", $template, " b", 0, /*@__PURE__*/ _return_setup($input));
+var make_default = /*@__PURE__*/ _template("__tests__/tags/make.marko", $template, " b", 0, /*@__PURE__*/ _debug_return_setup($input));

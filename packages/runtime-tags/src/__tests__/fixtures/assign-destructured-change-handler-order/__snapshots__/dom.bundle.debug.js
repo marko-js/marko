@@ -21,7 +21,7 @@ const $_return = ($scope) => function(next) {
 };
 _resumed["__tests__/tags/child.marko_0/_return2"] = $_return2;
 _resumed["__tests__/tags/child.marko_0/_return"] = $_return;
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", /*@__PURE__*/ _return_setup($setup$1));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $First_content__walks = " D%c%l";

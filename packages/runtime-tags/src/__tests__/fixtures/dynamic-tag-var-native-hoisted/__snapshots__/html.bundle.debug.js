@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				$el,
 				_: _write_if($scope0_reason, 1) && _scope_with_id($scope0_id)
 			}, "__tests__/template.marko", "3:2", { $el: "4:18" });
-			_assert_hoist($el);
+			_debug_assert_hoist($el);
 			return 0;
 		}
 	}, $scope0_id, "#text/0", 1, $wg__input_show);
@@ -38,7 +38,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			"#LoopKey": "8:6",
 			$item: "9:22"
 		});
-		_assert_hoist($item);
+		_debug_assert_hoist($item);
 	}, 0, $scope0_id, "#text/1", 1, 0);
 	_script($scope0_id, "__tests__/template.marko_0", $wg__input_show);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, { input_type: input.type }, "__tests__/template.marko", 0, { input_type: ["input.type"] });

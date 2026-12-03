@@ -27,5 +27,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	child_default({ y: $x_getter });
 	let x = source_default({});
 	_scope($scope0_id, { x }, "__tests__/template.marko", 0, { x: "2:9" });
-	_assert_hoist(x);
+	_debug_assert_hoist(x);
 }, 1);

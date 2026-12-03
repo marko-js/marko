@@ -6,7 +6,7 @@ const $opts__script = _script("__tests__/template.marko_0_opts#4", ($scope) => {
 	{
 		if ($scope.opts) {
 			$scope.opts.seen = true;
-			_el_read($scope["#pre/0"]).textContent = JSON.stringify($scope.opts);
+			_debug_el_read($scope["#pre/0"]).textContent = JSON.stringify($scope.opts);
 		}
 	}
 });

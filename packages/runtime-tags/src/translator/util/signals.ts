@@ -755,7 +755,10 @@ export function buildSignalFn(signal: Signal): t.Expression {
 
     const assertHoist =
       binding.hoists &&
-      callDebugRuntime("_assert_hoist", createScopeReadExpression(binding));
+      callDebugRuntime(
+        "_debug_assert_hoist",
+        createScopeReadExpression(binding),
+      );
     if (assertHoist) signal.render.push(t.expressionStatement(assertHoist));
   }
 
@@ -1640,7 +1643,7 @@ function pushAssertHoist(binding: Binding, body: t.Statement[]) {
   const assertHoist =
     binding.hoists &&
     binding.type !== BindingType.dom &&
-    callDebugRuntime("_assert_hoist", t.identifier(binding.name));
+    callDebugRuntime("_debug_assert_hoist", t.identifier(binding.name));
   if (assertHoist) body.push(t.expressionStatement(assertHoist));
 }
 
@@ -1672,7 +1675,7 @@ function replaceBindingReadNode(node: t.Node, signal?: Signal) {
 
         if (binding.type === BindingType.dom && !getter) {
           const replacement = createScopeReadExpression(binding, extra.section);
-          return callDebugRuntime("_el_read", replacement) || replacement;
+          return callDebugRuntime("_debug_el_read", replacement) || replacement;
         } else if (getter?.hoisted) {
           node.callee = t.callExpression(
             getBindingGetterIdentifier(binding, getter.hoisted),

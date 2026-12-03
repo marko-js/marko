@@ -6,7 +6,7 @@ const $getLabel_getter = /*@__PURE__*/ _hoist("getLabel", [
 	"ConditionalRenderer:#text/1",
 	1
 ]);
-const $else_content__getLabel = /*@__PURE__*/ _const("getLabel", ($scope) => _assert_hoist($scope.getLabel));
+const $else_content__getLabel = /*@__PURE__*/ _const("getLabel", ($scope) => _debug_assert_hoist($scope.getLabel));
 const $else_content__setup = ($scope) => $else_content__getLabel($scope, $getLabel);
 const $if = /*@__PURE__*/ _if("#text/1", "<span>a</span>", 0, 0, 0, 0, $else_content__setup);
 const $a = /*@__PURE__*/ _let("a/4", ($scope) => $if($scope, $scope.a ? 0 : 1));

@@ -29,7 +29,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope1_id = _scope_id();
 		let setHtml = child_default({});
 		_subscribe($thing_content__subscribers, _scope($scope1_id, { setHtml }, "__tests__/template.marko", "3:2", { setHtml: "4:10" }));
-		_assert_hoist(setHtml);
+		_debug_assert_hoist(setHtml);
 	}, $scope0_id) });
 	_dynamic_tag($scope0_id, "#text/1", input.show ? thing_default : null, {}, _content("__tests__/template.marko_2*content", () => {
 		const $scope2_id = _scope_id();
@@ -40,7 +40,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope3_id = _scope_id();
 			let setHtml2 = child_default({});
 			_subscribe($thing_content2__subscribers, _scope($scope3_id, { setHtml2 }, "__tests__/template.marko", "16:4", { setHtml2: "17:12" }));
-			_assert_hoist(setHtml2);
+			_debug_assert_hoist(setHtml2);
 		}, $scope2_id) });
 		_subscribe($inputshowThingnull_content__subscribers, _scope($scope2_id, { "ClosureScopes:3": $thing_content2__subscribers }, "__tests__/template.marko", "15:4"));
 	}, $scope0_id), 0, $wg__input_show);
@@ -49,7 +49,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		let setHtml3 = child_default({});
 		_subscribe($inputshowsectionnull_content__subscribers, _scope($scope4_id, { setHtml3 }, "__tests__/template.marko", "26:4", { setHtml3: "27:10" }));
-		_assert_hoist(setHtml3);
+		_debug_assert_hoist(setHtml3);
 	}, $scope0_id), 0, $wg__input_show);
 	_script($scope0_id, "__tests__/template.marko_0", $wg__input_show);
 	_scope($scope0_id, {

@@ -12,7 +12,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope2_id = _scope_id();
 			const getX = $getX;
 			_scope($scope2_id, { getX }, "__tests__/template.marko", "1:2", { getX: "2:10" });
-			_assert_hoist(getX);
+			_debug_assert_hoist(getX);
 			return 0;
 		}
 	}, $scope0_id, "#text/0", 1, $wg__input_a);

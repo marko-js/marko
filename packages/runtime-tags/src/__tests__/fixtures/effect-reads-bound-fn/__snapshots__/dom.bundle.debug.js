@@ -3,7 +3,7 @@ const $template = "<output></output>";
 const $walks = " b";
 const $setup = ($_) => {};
 const $getTitle2__script = _script("__tests__/template.marko_0_getTitle#4", ($scope) => {
-	_el_read($scope["#output/0"]).textContent = $scope.getTitle();
+	_debug_el_read($scope["#output/0"]).textContent = $scope.getTitle();
 	console.log("run", $scope.getTitle());
 });
 const $getTitle2 = /*@__PURE__*/ _const("getTitle", $getTitle2__script);

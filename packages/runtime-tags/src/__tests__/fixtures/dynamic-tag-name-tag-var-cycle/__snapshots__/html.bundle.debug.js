@@ -10,5 +10,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let b = _dynamic_tag($scope0_id, "#text/2", a, {}, 0, 0, 1, 1);
 	_var($scope0_id, "#scopeOffset/3", $a_scope, "__tests__/template.marko_0_b#5/var");
 	_scope($scope0_id, { b }, "__tests__/template.marko", 0, { b: "2:7" });
-	_assert_hoist(b);
+	_debug_assert_hoist(b);
 }, 1);

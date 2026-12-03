@@ -7,7 +7,7 @@ const $input_x = /*@__PURE__*/ _const("input_x", ($scope) => {
 	_text($scope["#text/0"], $scope.input_x);
 });
 const $input$2 = ($scope, input) => $input_x($scope, input.x);
-var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $template$2, "D l", 0, /*@__PURE__*/ _return_setup($input$2));
+var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $template$2, "D l", 0, /*@__PURE__*/ _debug_return_setup($input$2));
 
 // tags/wrap.marko
 const $template$1 = "<!><!><!>";

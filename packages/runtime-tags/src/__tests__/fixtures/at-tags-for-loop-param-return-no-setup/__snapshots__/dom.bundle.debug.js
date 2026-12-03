@@ -14,7 +14,7 @@ var list_default = /*@__PURE__*/ _template("__tests__/tags/list.marko", $templat
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<button>more</button>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", 0, 0, /*@__PURE__*/ _return_setup(($_) => {})), { n: ($scope) => _return($scope, $scope.n * 10) });
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", 0, 0, /*@__PURE__*/ _debug_return_setup(($_) => {})), { n: ($scope) => _return($scope, $scope.n * 10) });
 const $count = /*@__PURE__*/ _let("count/2", ($scope) => {
 	let $item;
 	forUntil($scope.count, 0, 1, (n) => $item = attrTags($item, { content: $item_content($scope, { n }) }));

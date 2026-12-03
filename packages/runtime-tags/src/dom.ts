@@ -1,4 +1,8 @@
 export { attrTag, attrTags } from "./common/attr-tag";
+export {
+  _debug_assert_hoist,
+  _hoist_read_error as _debug_hoist_read_error,
+} from "./common/errors";
 export { forIn, forOf, forTo, forUntil } from "./common/for";
 export { _call } from "./common/helpers";
 export { $signal, $signalReset, onAbort } from "./dom/abort-signal";
@@ -91,6 +95,7 @@ export {
   _content as _content_resume,
   _content_closures,
   _content_closures_resume,
+  _debug_return_setup,
 } from "./dom/renderer";
 export {
   _dynamic_tag_var_resume,
@@ -103,12 +108,15 @@ export {
   ready,
   readyFailed,
 } from "./dom/resume";
+export { _debug_assert_init } from "./dom/scope";
 export {
   _closure,
   _closure_get,
   _const,
+  _debug_el_read,
   _for_closure,
   _for_selector,
+  _debug_global_read,
   _hoist,
   _hoist_resume,
   _id,

@@ -3,7 +3,7 @@ const $template$1 = "<div><!> <!></div>";
 const $walks$1 = " D%c%l";
 const $input_q = ($scope, input_q) => _text($scope["#text/1"], input_q);
 const $input_on = ($scope, input_on) => _text($scope["#text/2"], input_on);
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => _el_read($scope["#div/0"]));
+const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => _debug_el_read($scope["#div/0"]));
 const $setup$1 = $setup__script;
 const $input = ($scope, input) => {
 	$input_q($scope, input.q);

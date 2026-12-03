@@ -8,8 +8,8 @@ const $Fn_getter = _hoist_resume("__tests__/template.marko_0_Fn#10/hoist", "Fn")
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $dynamicTag2 = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $dynamicTag3 = /*@__PURE__*/ _dynamic_tag("#text/2");
-const $Unknown = /*@__PURE__*/ _const("Unknown", ($scope) => _assert_hoist($scope.Unknown));
-const $Fn2 = /*@__PURE__*/ _const("Fn", ($scope) => _assert_hoist($scope.Fn));
+const $Unknown = /*@__PURE__*/ _const("Unknown", ($scope) => _debug_assert_hoist($scope.Unknown));
+const $Fn2 = /*@__PURE__*/ _const("Fn", ($scope) => _debug_assert_hoist($scope.Fn));
 function $setup($scope) {
 	$dynamicTag($scope, $Param_getter($scope));
 	$dynamicTag2($scope, $Unknown_getter($scope));
@@ -17,7 +17,7 @@ function $setup($scope) {
 	$Unknown($scope, getTag());
 	$Fn2($scope, $Fn);
 }
-const $Param = /*@__PURE__*/ _const("Param", ($scope) => _assert_hoist($scope.Param));
+const $Param = /*@__PURE__*/ _const("Param", ($scope) => _debug_assert_hoist($scope.Param));
 const $input_show__OR__input_renderer = /*@__PURE__*/ _or(7, ($scope) => $Param($scope, $scope.input_show && $scope.input_renderer));
 const $input_show = /*@__PURE__*/ _const("input_show", $input_show__OR__input_renderer);
 const $input_renderer = /*@__PURE__*/ _const("input_renderer", $input_show__OR__input_renderer);

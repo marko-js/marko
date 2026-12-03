@@ -10,7 +10,7 @@ const $dynamicTag3 = /*@__PURE__*/ _dynamic_tag("#text/5", $Parent_content);
 const $Parent__OR__Child__script = _script("__tests__/template.marko_0_Parent#11_Child#12", ($scope) => {
 	$scope.Parent;
 	$scope.Child;
-	for (const node of _el_read($scope["#div/0"]).querySelectorAll("a")) {
+	for (const node of _debug_el_read($scope["#div/0"]).querySelectorAll("a")) {
 		if (node.getAttribute("ns") !== node.namespaceURI) {
 			node.setAttribute("ns", node.namespaceURI);
 		}

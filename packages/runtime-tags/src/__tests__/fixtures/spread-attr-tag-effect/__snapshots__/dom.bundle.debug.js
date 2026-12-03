@@ -2,7 +2,7 @@
 const $template$2 = "<div></div>";
 const $walks$2 = " b";
 const $setup$2 = ($_) => {};
-const $input_option__script = _script("__tests__/tags/child.marko_0_input_option#3", ($scope) => _el_read($scope["#div/0"]).innerHTML = Object.keys($scope.input_option).join(","));
+const $input_option__script = _script("__tests__/tags/child.marko_0_input_option#3", ($scope) => _debug_el_read($scope["#div/0"]).innerHTML = Object.keys($scope.input_option).join(","));
 const $input_option$1 = /*@__PURE__*/ _const("input_option", $input_option__script);
 const $input$1 = ($scope, input) => $input_option$1($scope, input.option);
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$2, " b", 0, $input$1);

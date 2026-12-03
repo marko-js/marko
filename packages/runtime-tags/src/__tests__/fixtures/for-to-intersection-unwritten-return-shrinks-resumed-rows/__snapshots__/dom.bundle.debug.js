@@ -4,7 +4,7 @@ const $walks$1 = "";
 const $setup$1 = ($_) => {};
 const $input_v = /*@__PURE__*/ _const("input_v", ($scope) => _return($scope, $scope.input_v));
 const $input$1 = ($scope, input) => $input_v($scope, input.v);
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", 0, /*@__PURE__*/ _return_setup($input$1));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><button>go</button>`)("");

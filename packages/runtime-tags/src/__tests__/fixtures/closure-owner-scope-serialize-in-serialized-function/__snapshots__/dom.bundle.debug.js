@@ -12,7 +12,7 @@ function $setup($scope) {
 	$if($scope, 1 ? 0 : 1);
 }
 const $run = ($scope) => function() {
-	_el_read($scope["#div/0"]).innerHTML = $scope._.text();
+	_debug_el_read($scope["#div/0"]).innerHTML = $scope._.text();
 };
 function $text() {
 	return "HI";

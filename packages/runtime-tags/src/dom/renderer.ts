@@ -89,7 +89,7 @@ export function setupBranch(renderer: Renderer, branch: BranchScope) {
 }
 
 // Marks content with a `<return>` for a debug build's dynamic tag variable check.
-export function _return_setup<
+export function _debug_return_setup<
   T extends ((...args: any[]) => unknown) & ReturnMark,
 >(setup: T) {
   setup[RendererProp.Returns] = 1;

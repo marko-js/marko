@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				$el,
 				_: _write_if($scope0_reason, 1) && _scope_with_id($scope0_id)
 			}, "__tests__/template.marko", "3:2", { $el: "4:18" });
-			_assert_hoist($el);
+			_debug_assert_hoist($el);
 			return 0;
 		} else {
 			const $scope2_id = _scope_id();

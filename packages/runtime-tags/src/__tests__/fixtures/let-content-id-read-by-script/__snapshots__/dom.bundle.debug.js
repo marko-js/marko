@@ -20,7 +20,7 @@ const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
 const $card_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/2"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko_2_input_label#0:4/subscribe");
-const $card_content__uid__script = _script("__tests__/template.marko_2_uid#3", ($scope) => _el_read($scope["#input/0"]).setAttribute("data-self", $scope.uid));
+const $card_content__uid__script = _script("__tests__/template.marko_2_uid#3", ($scope) => _debug_el_read($scope["#input/0"]).setAttribute("data-self", $scope.uid));
 const $card_content__uid = /*@__PURE__*/ _const("uid", ($scope) => {
 	_attr($scope["#input/0"], "id", $scope.uid);
 	_attr($scope["#label/1"], "for", $scope.uid);

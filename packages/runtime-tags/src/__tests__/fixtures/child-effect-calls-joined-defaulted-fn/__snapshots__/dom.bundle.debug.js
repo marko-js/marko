@@ -3,7 +3,7 @@ const $template$1 = "<output></output>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
 const $h2__script = _script("__tests__/tags/label-view.marko_0_h#8", ($scope) => {
-	_el_read($scope["#output/0"]).textContent = $scope.h();
+	_debug_el_read($scope["#output/0"]).textContent = $scope.h();
 	console.log("run", $scope.h());
 });
 const $h2 = /*@__PURE__*/ _const("h", $h2__script);

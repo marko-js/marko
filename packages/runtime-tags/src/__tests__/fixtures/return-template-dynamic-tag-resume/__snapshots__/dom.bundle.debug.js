@@ -15,7 +15,7 @@ const $walks$1 = "";
 function $setup$1($scope) {
 	_return($scope, child_default);
 }
-var picker_default = /*@__PURE__*/ _template("__tests__/tags/picker.marko", "", "", /*@__PURE__*/ _return_setup($setup$1));
+var picker_default = /*@__PURE__*/ _template("__tests__/tags/picker.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><button>inc</button>`)("");

@@ -72,7 +72,7 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 const $write = ($scope) => function(msg) {
-	_el_read($scope["#pre/3"]).innerHTML += "\n" + msg;
+	_debug_el_read($scope["#pre/3"]).innerHTML += "\n" + msg;
 };
 _resumed["__tests__/template.marko_0/write"] = $write;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

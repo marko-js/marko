@@ -11,5 +11,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const y = $y;
 	_html(`<div>${_escape(x)}${_escape(y())}</div>${_escape(typeof $y_getter)}`);
 	_scope($scope0_id, { y }, "__tests__/template.marko", 0, { y: "3:10" });
-	_assert_hoist(y);
+	_debug_assert_hoist(y);
 }, 1);

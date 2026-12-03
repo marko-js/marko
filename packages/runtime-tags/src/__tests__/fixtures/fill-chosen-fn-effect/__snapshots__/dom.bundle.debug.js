@@ -30,8 +30,8 @@ function $setup($scope) {
 }
 const $input_upper = /*@__PURE__*/ _const("input_upper", $input_upper__OR__fa__OR__fb);
 const $input = ($scope, input) => $input_upper($scope, input.upper);
-const $fa = ($scope) => () => "a:" + _el_read($scope["#div/0"]).id;
-const $fb = ($scope) => () => "b:" + _el_read($scope["#div/0"]).id;
+const $fa = ($scope) => () => "a:" + _debug_el_read($scope["#div/0"]).id;
+const $fb = ($scope) => () => "b:" + _debug_el_read($scope["#div/0"]).id;
 _resumed["__tests__/template.marko_0/fa"] = $fa;
 _resumed["__tests__/template.marko_0/fb"] = $fb;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

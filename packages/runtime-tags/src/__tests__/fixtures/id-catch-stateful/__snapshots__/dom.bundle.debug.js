@@ -16,7 +16,7 @@ function $setup$1($scope) {
 }
 const $input_name = ($scope, input_name) => _text($scope["#text/1"], input_name);
 const $input = ($scope, input) => $input_name($scope, input.name);
-var field_default = /*@__PURE__*/ _template("__tests__/tags/field.marko", $template$1, $walks$1, /*@__PURE__*/ _return_setup($setup$1), $input);
+var field_default = /*@__PURE__*/ _template("__tests__/tags/field.marko", $template$1, $walks$1, /*@__PURE__*/ _debug_return_setup($setup$1), $input);
 
 // template.marko
 const $template = "<!><!><button>toggle</button>";

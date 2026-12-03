@@ -4,9 +4,9 @@ const $walks$2 = " b";
 function $setup$2($scope) {
 	_return($scope, $_return($scope));
 }
-const $_return = ($scope) => () => (html) => _el_read($scope["#div/0"]).innerHTML = html;
+const $_return = ($scope) => () => (html) => _debug_el_read($scope["#div/0"]).innerHTML = html;
 _resumed["__tests__/tags/child.marko_0/_return"] = $_return;
-var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$2, " b", /*@__PURE__*/ _return_setup($setup$2));
+var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$2, " b", /*@__PURE__*/ _debug_return_setup($setup$2));
 
 // tags/thing.marko
 const $template$1 = "";
@@ -24,15 +24,15 @@ const $if_content5__setup__script = _script("__tests__/template.marko_5", ($scop
 const $if_content5__setup = $if_content5__setup__script;
 const $setHtml3_getter = /*@__PURE__*/ _hoist("setHtml3", "BranchScopes:#text/3");
 const $if_content4__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", 0, ($_) => $if_content4__setHtml);
-const $if_content4__setHtml = _var_resume("__tests__/template.marko_4_setHtml3#2/var", /*@__PURE__*/ _const("setHtml3", ($scope) => _assert_hoist($scope.setHtml3)));
+const $if_content4__setHtml = _var_resume("__tests__/template.marko_4_setHtml3#2/var", /*@__PURE__*/ _const("setHtml3", ($scope) => _debug_assert_hoist($scope.setHtml3)));
 const $if_content4__setup = ($scope) => $if_content4__dynamicTag($scope, 1 && child_default);
 const $setHtml2_getter = /*@__PURE__*/ _hoist("setHtml2", "BranchScopes:#text/2");
 const $if_content3__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", 0, ($_) => $if_content3__setHtml);
-const $if_content3__setHtml = _var_resume("__tests__/template.marko_3_setHtml2#2/var", /*@__PURE__*/ _const("setHtml2", ($scope) => _assert_hoist($scope.setHtml2)));
+const $if_content3__setHtml = _var_resume("__tests__/template.marko_3_setHtml2#2/var", /*@__PURE__*/ _const("setHtml2", ($scope) => _debug_assert_hoist($scope.setHtml2)));
 const $if_content3__setup = ($scope) => $if_content3__dynamicTag($scope, 1 && child_default);
 const $setHtml_getter = _hoist_resume("__tests__/template.marko_0_setHtml#2:2/hoist", "setHtml", "BranchScopes:#text/0", "BranchScopes:#text/0");
 const $if_content2__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", 0, ($_) => $if_content2__setHtml);
-const $if_content2__setHtml = _var_resume("__tests__/template.marko_2_setHtml#2/var", /*@__PURE__*/ _const("setHtml", ($scope) => _assert_hoist($scope.setHtml)));
+const $if_content2__setHtml = _var_resume("__tests__/template.marko_2_setHtml#2/var", /*@__PURE__*/ _const("setHtml", ($scope) => _debug_assert_hoist($scope.setHtml)));
 const $if_content2__setup = ($scope) => $if_content2__dynamicTag($scope, 1 && child_default);
 const $if_content__if = /*@__PURE__*/ _if("#text/0", "<!><!><!>", "b1", $if_content2__setup);
 const $if_content__input_show = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__if($scope, $scope._.input_show ? 0 : 1));

@@ -255,10 +255,11 @@ function markReturn(
   return section.returnValueExpr
     ? setup || !params
       ? [
-          callDebugRuntime("_return_setup", setup || emptySetup()) || setup,
+          callDebugRuntime("_debug_return_setup", setup || emptySetup()) ||
+            setup,
           params,
         ]
-      : [setup, callDebugRuntime("_return_setup", params) || params]
+      : [setup, callDebugRuntime("_debug_return_setup", params) || params]
     : [setup, params];
 }
 

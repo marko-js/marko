@@ -3,7 +3,7 @@ const $template$1 = "<output></output>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
 const $get__script = _script("__tests__/tags/label.marko_0_get#3", ($scope) => {
-	_el_read($scope["#output/0"]).textContent = $scope.get();
+	_debug_el_read($scope["#output/0"]).textContent = $scope.get();
 	console.log("run", $scope.get());
 });
 const $get = /*@__PURE__*/ _const("get", $get__script);

@@ -1,7 +1,7 @@
 // tags/show-await.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $await_content__m__OR__n__OR__s__OR__c__script = _script("__tests__/tags/show-await.marko_1_m#5_n#6_s#8_c#9", ($scope) => _el_read($scope["#span/1"]).textContent = [
+const $await_content__m__OR__n__OR__s__OR__c__script = _script("__tests__/tags/show-await.marko_1_m#5_n#6_s#8_c#9", ($scope) => _debug_el_read($scope["#span/1"]).textContent = [
 	$scope.m,
 	$scope.n,
 	$scope.s,
