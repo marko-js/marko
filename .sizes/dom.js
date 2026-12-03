@@ -1,4 +1,4 @@
-// size: 27682 (min) 10419 (brotli)
+// size: 27695 (min) 10422 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -2323,16 +2323,14 @@ function runAct(mine, run) {
   }
 }
 function runReset(changes) {
-  runAct(
-    {
+  let prev = act,
+    mine = (act = {
       n: 1,
-      a: 1,
+      a: 0,
       l: [],
-    },
-    () => {
-      for (let change of changes) change();
-    },
-  );
+    });
+  for (let change of changes) change();
+  ((act = prev), end(mine, 1));
 }
 function wrapFlushForActs() {
   flushWrapped ||= (wrapFlush(flushOrDefer), 1);

@@ -184,10 +184,11 @@ function runAct<T>(mine: Act, run: () => T): T {
 // A reset hands each field's default to its handler in an act that ends answered,
 // so the drafts it reaches follow their sources again.
 function runReset(changes: (() => void)[]) {
-  const mine: Act = { n: 1, a: 1, l: [] };
-  runAct(mine, () => {
-    for (const change of changes) change();
-  });
+  const prev = act;
+  const mine: Act = (act = { n: 1, a: 0, l: [] });
+  for (const change of changes) change();
+  act = prev;
+  end(mine, 1);
 }
 
 // A link click's or submit's handlers make their changes in an act its navigation
