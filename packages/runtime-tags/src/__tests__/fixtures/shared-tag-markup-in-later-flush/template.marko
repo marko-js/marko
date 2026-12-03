@@ -1,0 +1,20 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/show=true>
+<let/other=false>
+<main>
+  <if=show>
+    <try>
+      <@placeholder>loading...</@placeholder>
+      <await=resolveAfter(0, 1)>
+        <toasts/toast/>
+        <button class="a" onClick() { toast("a") }>a</button>
+      </await>
+    </try>
+  </if>
+  <if=other>
+    <toasts/toast/>
+    <button class="b" onClick() { toast("b") }>b</button>
+  </if>
+  <button class="toggle" onClick() { show = !show }>toggle</button>
+  <button class="other" onClick() { other = true }>other</button>
+</main>

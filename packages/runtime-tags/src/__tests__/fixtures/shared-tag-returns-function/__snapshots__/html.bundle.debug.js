@@ -15,8 +15,9 @@ var journal_default = _template("__tests__/tags/journal.marko", (input) => {
 	});
 	let add = _shared_return($shared);
 	_shared_var($scope0_id, "#scopeOffset/1", $shared, "__tests__/tags/journal.marko_0_add#2/var");
+	_shared_scope($scope0_id, "#shared/0", $shared);
 	const $return2 = add;
-	_scope($scope0_id, { "#shared/0": _shared_scope($shared) }, "__tests__/tags/journal.marko", 0);
+	_scope($scope0_id, {}, "__tests__/tags/journal.marko", 0);
 	return $return2;
 });
 

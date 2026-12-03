@@ -14,12 +14,10 @@ var cell_default = _template("__tests__/tags/cell.marko", (input) => {
 	}, { key: input.name });
 	let value = _shared_return($shared);
 	_shared_var($scope0_id, "#scopeOffset/3", $shared, "__tests__/tags/cell.marko_0_value#7/var");
+	_shared_scope($scope0_id, "#shared/2", $shared);
 	_html(`<button${_attr_class(input.name)}>${_text_mark($scope0_id, "#text/1", value)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_script($scope0_id, "__tests__/tags/cell.marko_0");
-	_scope($scope0_id, {
-		value,
-		"#shared/2": _shared_scope($shared)
-	}, "__tests__/tags/cell.marko", 0, { value: "1:9" });
+	_scope($scope0_id, { value }, "__tests__/tags/cell.marko", 0, { value: "1:9" });
 });
 
 // template.marko

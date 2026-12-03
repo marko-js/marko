@@ -11,7 +11,7 @@ const $input_name = ($scope, input_name) => {
 	$shared($scope, ($_) => ({ key: input_name }));
 };
 const $setup__script$1 = _script("__tests__/tags/cell.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
-	_var_change($scope["#shared/2"], $scope.value + "!", "value");
+	_var_change($scope["BranchScopes:#shared/2"], $scope.value + "!", "value");
 }));
 const $setup$1 = $setup__script$1;
 const $input = ($scope, input) => $input_name($scope, input.name);

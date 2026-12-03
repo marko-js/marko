@@ -115,6 +115,7 @@ export const domRuntimeFeatures = [
   "dynamic-tag-var",
   "lazy",
   "placeholder",
+  "shared",
 ] as const;
 export type DOMRuntimeFeature = (typeof domRuntimeFeatures)[number];
 const importedFeatures = createOutputSet<DOMRuntimeFeature>();

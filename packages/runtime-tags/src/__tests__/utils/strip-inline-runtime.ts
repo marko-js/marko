@@ -14,7 +14,8 @@ function makeStripper(
       .replace(escapedWalker, "WALKER_RUNTIME")
       .replace(escapedReorder, "REORDER_RUNTIME")
       .replace(runtimes.WALKER_RUNTIME_CODE, "WALKER_RUNTIME")
-      .replace(runtimes.REORDER_RUNTIME_CODE, "REORDER_RUNTIME");
+      .replace(runtimes.REORDER_RUNTIME_CODE, "REORDER_RUNTIME")
+      .replaceAll(runtimes.SHARED_RUNTIME_CODE, "SHARED_RUNTIME");
 }
 
 function escapeHTML(str: string): string {

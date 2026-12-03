@@ -19,8 +19,9 @@ import {
   generateUidIdentifier,
   getUnusedParamIdentifier,
 } from "../util/generate-uid";
+import { getAccessorPrefix } from "../util/get-accessor-enums";
 import { forEach } from "../util/optional";
-import { addAlwaysReason, addReasonExprs } from "../util/reasons";
+import { addAlwaysReason, addReason, addReasonExprs } from "../util/reasons";
 import {
   isTagVarUsed,
   mergeTagReferences,
@@ -29,13 +30,14 @@ import {
   trackVarReferences,
 } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import { callRuntime } from "../util/runtime";
+import { callRuntime, importRuntimeFeature } from "../util/runtime";
 import runtimeInfo from "../util/runtime-info";
 import {
+  getPrefixedScopeAccessor,
   getScopeAccessorLiteral,
   getScopeOffsetAccessorLiteral,
 } from "../util/scope-accessor";
-import { createScopeReadExpression } from "../util/scope-read";
+import { getScopeExpression } from "../util/scope-read";
 import {
   branchRendererArgs,
   ensureBodySection,
@@ -55,9 +57,14 @@ import {
   initValue,
   trimEmptyArgs,
   writeHTMLResumeStatements,
-  writeSlot,
 } from "../util/signals";
-import { ensureSlot, findSlot } from "../util/slots";
+import {
+  ensureSectionSlot,
+  ensureSlot,
+  findSlot,
+  SlotKind,
+} from "../util/slots";
+import { ALWAYS } from "../util/sources";
 import { createAnalysisArray } from "../util/state";
 import { toOnlyExpressionOrBlock } from "../util/to-only-or-block";
 import { toObjectProperty } from "../util/to-property-name";
@@ -66,6 +73,7 @@ import translateVar, {
   isTagVarAssigned,
 } from "../util/translate-var";
 import { translateByTarget } from "../util/visitors";
+import { getExprIfWritten } from "../util/write-guard";
 import * as writer from "../util/writer";
 
 // Checked once every body's reads are resolved.
@@ -145,6 +153,7 @@ export default {
         const { node } = tag;
         const nodeBinding = node.extra!.nodeBinding!;
         const section = getSection(tag);
+        const bodySection = getSectionForBody(tag.get("body"))!;
         const sharedIdentifier = generateUidIdentifier("shared");
         const input = buildInput(node);
         writeHTMLResumeStatements(tag);
@@ -161,7 +170,14 @@ export default {
                   node.body.params,
                   toOnlyExpressionOrBlock(node.body.body),
                 ),
-                input,
+                // A body with markup resumes as a branch at this tag.
+                ...(bodySection.content
+                  ? [
+                      input || t.numericLiteral(0),
+                      getScopeIdIdentifier(section),
+                      getScopeAccessorLiteral(nodeBinding),
+                    ]
+                  : [input]),
               ),
             ),
           ]),
@@ -195,10 +211,17 @@ export default {
           }
         }
 
-        writeSlot(
-          findSlot(nodeBinding),
-          callRuntime("_shared_scope", sharedIdentifier),
+        const link = getExprIfWritten(
+          section,
+          findSlot(nodeBinding)?.reason,
+          callRuntime(
+            "_shared_scope",
+            getScopeIdIdentifier(section),
+            getScopeAccessorLiteral(nodeBinding),
+            sharedIdentifier,
+          ),
         );
+        if (link) statements.push(t.expressionStatement(link));
         replaceWithStatements(tag, statements);
       },
     },
@@ -225,12 +248,22 @@ export default {
           tagVarSignal.referenced = true;
           tagVarSignal.buildAssignment = (valueSection, value) =>
             buildVarChange(
-              createScopeReadExpression(nodeBinding, valueSection),
+              t.memberExpression(
+                getScopeExpression(section, valueSection),
+                t.stringLiteral(
+                  getPrefixedScopeAccessor(
+                    nodeBinding,
+                    getAccessorPrefix().BranchScopes,
+                  ),
+                ),
+                true,
+              ),
               value,
               varBinding,
             );
         }
 
+        if (bodySection.content) importRuntimeFeature("shared");
         signal.build = () =>
           callRuntime(
             "_shared",
@@ -271,12 +304,9 @@ export function assertSharedBodies() {
         );
     }
 
+    // Markup resumes as a branch its template detaches, so both reach the client.
     if (bodySection.content) {
-      throw tag
-        .get("name")
-        .buildCodeFrameError(
-          `The ${coreTagLink(tag)} does not render markup yet: its content can only hold state, effects and a \`<return>\`.`,
-        );
+      addReason(ensureSectionSlot(bodySection, SlotKind.Scope), ALWAYS);
     }
   }
 }

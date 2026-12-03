@@ -1,0 +1,83 @@
+# Render
+```html
+<svg
+  hidden=""
+>
+  <symbol
+    id="dot"
+    viewBox="0 0 2 2"
+  >
+    <circle
+      cx="1"
+      cy="1"
+      r="1"
+    />
+  </symbol>
+</svg>
+<svg
+  class="icon"
+>
+  <use
+    href="#dot"
+  />
+</svg>
+<svg
+  class="icon"
+>
+  <use
+    href="#dot"
+  />
+</svg>
+<button>
+  show
+</button>
+```
+
+# Update
+```js
+document.querySelector("button").click();
+```
+```html
+<svg
+  hidden=""
+>
+  <symbol
+    id="dot"
+    viewBox="0 0 2 2"
+  >
+    <circle
+      cx="1"
+      cy="1"
+      r="1"
+    />
+  </symbol>
+</svg>
+<svg
+  class="icon"
+>
+  <use
+    href="#dot"
+  />
+</svg>
+<svg
+  class="icon"
+>
+  <use
+    href="#dot"
+  />
+</svg>
+<svg
+  class="icon"
+>
+  <use
+    href="#dot"
+  />
+</svg>
+<button>
+  show
+</button>
+```
+## Change
+```
+INSERT: svg:nth-of-type(4)
+```

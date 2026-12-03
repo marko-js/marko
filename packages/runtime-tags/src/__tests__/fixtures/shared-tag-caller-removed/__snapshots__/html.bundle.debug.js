@@ -15,12 +15,10 @@ var counter_default = _template("__tests__/tags/counter.marko", (input) => {
 	});
 	let count = _shared_return($shared);
 	_shared_var($scope0_id, "#scopeOffset/3", $shared, "__tests__/tags/counter.marko_0_count#4/var");
+	_shared_scope($scope0_id, "#shared/2", $shared);
 	_html(`<button class=inc>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_script($scope0_id, "__tests__/tags/counter.marko_0");
-	_scope($scope0_id, {
-		count,
-		"#shared/2": _shared_scope($shared)
-	}, "__tests__/tags/counter.marko", 0, { count: "1:9" });
+	_scope($scope0_id, { count }, "__tests__/tags/counter.marko", 0, { count: "1:9" });
 });
 
 // template.marko

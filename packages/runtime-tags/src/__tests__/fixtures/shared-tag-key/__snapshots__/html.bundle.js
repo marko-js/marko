@@ -14,12 +14,10 @@ var cell_default = _template("b", (input) => {
 	}, { key: input.name });
 	let value = _shared_return($shared);
 	_shared_var($scope0_id, "d", $shared, "b2");
+	_shared_scope($scope0_id, "c", $shared);
 	_html(`<button${_attr_class(input.name)}>${_text_mark($scope0_id, "b", value)}</button>${_el_mark($scope0_id, "a")}`);
 	_script($scope0_id, "b3");
-	_scope($scope0_id, {
-		h: value,
-		c: _shared_scope($shared)
-	});
+	_scope($scope0_id, { h: value });
 });
 
 // template.marko

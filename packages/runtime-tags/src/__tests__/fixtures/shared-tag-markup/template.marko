@@ -1,0 +1,10 @@
+<let/show=true>
+<main>
+  <if=show>
+    <toasts/toast/>
+    <button class="a" onClick() { toast("a") }>a</button>
+  </if>
+  <toasts/toast/>
+  <button class="b" onClick() { toast("b") }>b</button>
+  <button class="toggle" onClick() { show = !show }>toggle</button>
+</main>

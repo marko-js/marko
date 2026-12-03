@@ -18,3 +18,7 @@ export const PLACEHOLDER_DISMISS_REGISTER_ID = MARKO_DEBUG
 // A prefix for an id per `<shared>` tag variable, which its scope resumes its
 // callers by; `+` starts no template id and no other runtime id.
 export const SHARED_VAR_REGISTER_ID = MARKO_DEBUG ? "_sharedVar" : "+";
+
+// The effect the writer puts on a `<shared>` scope with markup, which frees it
+// from the branch around its first caller.
+export const SHARED_DETACH_REGISTER_ID = MARKO_DEBUG ? "_sharedDetach" : "_s";

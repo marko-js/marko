@@ -12,7 +12,7 @@ import {
 import { queueAsyncRender } from "./queue";
 import { _content, createBranch, setupBranch, type SetupFn } from "./renderer";
 import { _resumed } from "./resume";
-import { skipScope } from "./scope";
+import { insertBranchBefore, skipScope } from "./scope";
 import {
   type ClosureScopes,
   type Signal,
@@ -41,10 +41,11 @@ export function _shared(
       )
     : decodeAccessor((nodeAccessor as number) + ReservedId.ScopeOffset);
   if (!MARKO_DEBUG) nodeAccessor = decodeAccessor(nodeAccessor as number);
+  const sharedAccessor = AccessorPrefix.BranchScopes + nodeAccessor;
 
   return (scope: Scope, getInput?: () => { key?: unknown }) => {
     // Its attributes are read once, as the scope is created.
-    if (!scope[nodeAccessor]) {
+    if (!scope[sharedAccessor]) {
       const $global = scope[AccessorProp.Global];
       const input = getInput?.();
       const sharedKey =
@@ -61,8 +62,12 @@ export function _shared(
         if (getTagVar) bindCallers(shared, getTagVar());
         setupBranch(renderer, shared);
         if (params) params(shared, input);
+        // Its markup renders once, at the start of `<body>`.
+        if (template) {
+          insertBranchBefore(shared, document.body, document.body.firstChild);
+        }
       }
-      scope[nodeAccessor] = shared;
+      scope[sharedAccessor] = shared;
       if (getTagVar) {
         bindCallers(shared, getTagVar());
         // Its renders wait for the shared scope's, as for a child's.
@@ -81,12 +86,13 @@ export function _shared_var_resume<T extends Signal<unknown>>(
   nodeAccessor: EncodedAccessor,
 ): T {
   if (!MARKO_DEBUG) nodeAccessor = decodeAccessor(nodeAccessor as number);
+  const sharedAccessor = AccessorPrefix.BranchScopes + nodeAccessor;
   _resumed[SHARED_VAR_REGISTER_ID + id] = (shared: Scope) =>
     bindCallers(shared, tagVar);
   // A caller that resumes after its scope's first joins then, and renders what
   // changed since the server did.
   _resumed[id] = (scope: Scope) => {
-    const shared = scope[nodeAccessor];
+    const shared = scope[sharedAccessor];
     bindCallers(shared, tagVar);
     subscribeToScopeSet(shared, AccessorProp.SharedCallers, scope);
     if (shared[AccessorProp.SharedCallers][ClosureScopesProp.Changed]) {

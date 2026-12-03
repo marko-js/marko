@@ -9,7 +9,7 @@ const $input_name = ($scope, input_name) => {
 	$shared($scope, ($_) => ({ key: input_name }));
 };
 const $setup__script$1 = _script("b3", ($scope) => _on($scope.a, "click", function() {
-	_var_change($scope.c, $scope.h + "!");
+	_var_change($scope["Ac"], $scope.h + "!");
 }));
 const $valueChange = ($scope) => function(next) {
 	$shared_content__value($scope, next);

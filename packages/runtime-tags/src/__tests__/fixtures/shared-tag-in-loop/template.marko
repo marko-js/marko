@@ -1,0 +1,8 @@
+<let/rows=[1, 2, 3]>
+<for|row| of=rows>
+  <div class=`row-${row}`>
+    <counter/>
+  </div>
+</for>
+<button class="remove" onClick() { rows = rows.slice(1) }>remove</button>
+<button class="add" onClick() { rows = [...rows, rows.length + 10] }>add</button>

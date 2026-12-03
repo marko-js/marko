@@ -1,5 +1,14 @@
-import { SHARED_VAR_REGISTER_ID } from "../common/meta";
-import { type Accessor, AccessorPrefix, AccessorProp } from "../common/types";
+import {
+  SHARED_DETACH_REGISTER_ID,
+  SHARED_VAR_REGISTER_ID,
+} from "../common/meta";
+import {
+  type Accessor,
+  AccessorPrefix,
+  AccessorProp,
+  ResumeSymbol,
+} from "../common/types";
+import { SHARED_RUNTIME_CODE } from "./inlined-runtimes.debug";
 import {
   $chunk,
   _existing_scope,
@@ -17,11 +26,14 @@ import {
 } from "./writer";
 
 // The scope a `<shared>` tag's callers share: the first call in a render
-// renders the body, and every later one finds its scope.
+// renders the body, and every later one finds its scope. A body with markup
+// passes the calling scope and node, which its branch resumes at.
 export function _shared<T>(
   id: string,
   content: (input: T) => unknown,
   input?: T & { key?: unknown },
+  scopeId?: number,
+  accessor?: Accessor,
 ) {
   const state = getState();
   const key = input?.key;
@@ -30,12 +42,33 @@ export function _shared<T>(
   if (!shared) {
     const chunk = $chunk;
     const { resumeWrites } = chunk.boundary;
-    const scopeId = _peek_scope_id();
-    state.shared.set(sharedKey, (shared = _scope_with_id(scopeId)));
+    const branchId = _peek_scope_id();
+    state.shared.set(sharedKey, (shared = _scope_with_id(branchId)));
+    if (accessor !== undefined) {
+      chunk.writeHTML(
+        "<t hidden " +
+          state.commentPrefix +
+          "s>" +
+          state.mark(ResumeSymbol.BranchStart, ""),
+      );
+    }
     // Its scopes resume under it, never under the caller that rendered it.
-    writeScopePassive(scopeId, {
-      [AccessorProp.ReturnValue]: withBranchId(scopeId, content, input as T),
+    writeScopePassive(branchId, {
+      [AccessorProp.ReturnValue]: withBranchId(branchId, content, input as T),
     });
+    if (accessor !== undefined) {
+      $chunk.writeHTML(
+        state.mark(
+          ResumeSymbol.BranchEnd,
+          scopeId + " " + accessor + " " + branchId,
+        ) + "</t>",
+      );
+      // Its markup moves to the start of `<body>` once the walk has read it.
+      $chunk.writeScript(
+        SHARED_RUNTIME_CODE + '("' + state.commentPrefix + '")',
+      );
+      $chunk.writeEffect(branchId, SHARED_DETACH_REGISTER_ID);
+    }
     // A caller the browser creates later finds a scope that resumed.
     if (state.bodyResumes(chunk, resumeWrites)) {
       _scope(0, { [AccessorPrefix.SharedScopes + sharedKey]: shared });
@@ -48,8 +81,17 @@ export function _shared_return(shared: ScopeInternals) {
   return shared[AccessorProp.ReturnValue];
 }
 
-export function _shared_scope(shared: ScopeInternals) {
-  return _existing_scope(getScopeId(shared)!);
+// A caller's link to the scope, where a branch's is.
+export function _shared_scope(
+  scopeId: number,
+  accessor: Accessor,
+  shared: ScopeInternals,
+) {
+  _scope(scopeId, {
+    [AccessorPrefix.BranchScopes + accessor]: _existing_scope(
+      getScopeId(shared)!,
+    ),
+  });
 }
 
 // Each caller joins the scope's callers, which its `<return>` notifies.

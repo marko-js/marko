@@ -15,12 +15,10 @@ var counter_default = _template("b", (input) => {
 	});
 	let count = _shared_return($shared);
 	_shared_var($scope0_id, "d", $shared, "b3");
+	_shared_scope($scope0_id, "c", $shared);
 	_html(`<button class=inc>${_text_mark($scope0_id, "b", count)}</button>${_el_mark($scope0_id, "a")}`);
 	_script($scope0_id, "b4");
-	_scope($scope0_id, {
-		e: count,
-		c: _shared_scope($shared)
-	});
+	_scope($scope0_id, { e: count });
 });
 
 // template.marko

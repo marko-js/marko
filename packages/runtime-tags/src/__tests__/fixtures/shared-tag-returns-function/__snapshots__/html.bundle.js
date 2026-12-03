@@ -15,8 +15,9 @@ var journal_default = _template("b", (input) => {
 	});
 	let add = _shared_return($shared);
 	_shared_var($scope0_id, "b", $shared, "b3");
+	_shared_scope($scope0_id, "a", $shared);
 	const $return2 = add;
-	_scope($scope0_id, { a: _shared_scope($shared) });
+	_scope($scope0_id, {});
 	return $return2;
 });
 
