@@ -1,4 +1,4 @@
-// size: 25716 (min) 9630 (brotli)
+// size: 25771 (min) 9642 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -421,6 +421,10 @@ function run() {
 }
 function queueAsyncRender(scope, signal, value) {
   (pendingRenders.length || queueMicrotask(run), queueRender(scope, signal, -1, value));
+}
+function queueLateRender(scope, signal, value) {
+  (pendingRenders.length || queueMicrotask(run),
+    queueRender(scope, signal, -1, value, scope.L + 1e9));
 }
 function prepareEffects(fn) {
   let prevRenders = pendingRenders,
@@ -1766,14 +1770,14 @@ function _await_promise(nodeAccessor, params) {
             let referenceNode = scope[nodeAccessor];
             ((scope[promiseAccessor] = 0),
               scope[branchAccessor]
-                ? queueAsyncRender(scope, (_) => {
+                ? queueLateRender(scope, (_) => {
                     if (!scope[promiseAccessor]) {
                       awaitBranch = resolveAwait(scope, referenceNode, data);
                       let pendingRenders = awaitBranch.W;
                       ((awaitBranch.W = 0),
                         pendingRenders?.forEach(queuePendingRender),
                         (scope[tryAccessor] = 0),
-                        queueCompleteAwaitCounter(tryBranch, awaitCounter));
+                        queueLateRender(tryBranch, completeAwaitCounter, awaitCounter));
                     }
                   })
                 : ((scope[tryAccessor] = 0), awaitPromise(scope, data), awaitCounter.c(), run()));
@@ -1781,13 +1785,17 @@ function _await_promise(nodeAccessor, params) {
         },
         (error) => {
           thisPromise === scope[promiseAccessor] &&
-            ((scope[promiseAccessor] = scope[tryAccessor] = 0),
-            queueAsyncRender(scope, renderCatch, error),
-            tryBranch !== awaitBranch && !awaitCounter.m
-              ? findTryWithCatch(scope)
-                ? queueCompleteAwaitCounter(tryBranch, awaitCounter)
-                : awaitCounter.c()
-              : (awaitCounter.i = 0));
+            ((scope[promiseAccessor] = 0),
+            queueLateRender(scope, (_) => {
+              scope[promiseAccessor] ||
+                ((scope[tryAccessor] = 0),
+                tryBranch !== awaitBranch && !awaitCounter.m
+                  ? findTryWithCatch(scope)
+                    ? queueLateRender(tryBranch, completeAwaitCounter, awaitCounter)
+                    : awaitCounter.c()
+                  : (awaitCounter.i = 0),
+                renderCatch(scope, error));
+            }));
         },
       ));
     };
@@ -1834,9 +1842,6 @@ function countAwait(awaitCounter, scope, render) {
     requestAnimationFrame(
       (_) => awaitCounter.i && runEffects(prepareEffects((_) => queueRender(scope, render, -1))),
     );
-}
-function queueCompleteAwaitCounter(tryBranch, awaitCounter) {
-  queueRender(tryBranch, completeAwaitCounter, -1, awaitCounter, tryBranch.L + 1e9);
 }
 function completeAwaitCounter(_scope, awaitCounter) {
   if ((awaitCounter.c(), awaitCounter.m)) {

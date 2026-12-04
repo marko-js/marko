@@ -26,7 +26,6 @@ document.querySelector("button.open").click();
 INSERT: em
 UPDATE: em::text@0 "" => "a"
 UPDATE: em::text@2 "" => "1"
-UPDATE: em::text@2 "0" => "1"
 ```
 
 # Update `{"label":"b"}`

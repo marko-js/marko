@@ -1,0 +1,6 @@
+<let/n=0/>
+<button onClick() { n++ }>inc</button>
+<await|x|=Promise.resolve(n)>
+  <p>${x}</p>
+  <script>console.log("await", x)</script>
+</await>

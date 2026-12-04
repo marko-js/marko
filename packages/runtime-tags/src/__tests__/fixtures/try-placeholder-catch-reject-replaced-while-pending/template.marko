@@ -1,0 +1,10 @@
+<let/n=0/>
+<button onClick() { n++ }>inc</button>
+<try>
+  <@placeholder>loading</@placeholder>
+  <await|x|=n ? Promise.resolve(n) : Promise.reject(new Error("fail"))>
+    <p>${x}</p>
+    <script>console.log("await", x)</script>
+  </await>
+  <@catch|err|>caught ${err.message}</@catch>
+</try>

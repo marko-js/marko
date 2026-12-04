@@ -33,6 +33,7 @@ import {
   prepareEffects,
   queueAsyncRender,
   queueEffect,
+  queueLateRender,
   queuePendingRender,
   queueRender,
   run,
@@ -187,9 +188,9 @@ export function _await_promise(
             awaitCounter!.c();
             run();
           } else {
-            queueAsyncRender(scope, (_) => {
-              // A value that went pending meanwhile supersedes this one and
-              // settles through the count it holds.
+            // Queued late, so a value any render of this flush makes pending
+            // supersedes this one and settles through the count it holds.
+            queueLateRender(scope, (_) => {
               if (!scope[promiseAccessor]) {
                 awaitBranch = resolveAwait(scope, referenceNode, data);
 
@@ -200,9 +201,9 @@ export function _await_promise(
                 pendingRenders?.forEach(queuePendingRender);
 
                 scope[tryAccessor] = 0;
-                // Complete after every other render of this flush, so an `<await>` the
-                // resolved content starts is counted before `@placeholder` ends.
-                queueCompleteAwaitCounter(tryBranch, awaitCounter!);
+                // Complete after the renders the resolved content queues, so an `<await>`
+                // it starts is counted before `@placeholder` ends.
+                queueLateRender(tryBranch, completeAwaitCounter, awaitCounter!);
               }
             });
           }
@@ -210,21 +211,32 @@ export function _await_promise(
       },
       (error) => {
         if (thisPromise === scope[promiseAccessor]) {
-          scope[promiseAccessor] = scope[tryAccessor] = 0;
-          queueAsyncRender(scope, renderCatch, error);
-          // Complete after the catch renders to dismiss an ancestor `@placeholder`
-          // (renderCatch unwinds only its own try); zero a placeholder-less or resumed one.
-          if (tryBranch !== awaitBranch && !awaitCounter!.m) {
-            if (findTryWithCatch(scope)) {
-              queueCompleteAwaitCounter(tryBranch, awaitCounter!);
-            } else {
-              // Won't fix: with no `@catch`, renderCatch rethrows and the flush drops its
-              // renders, another await's queued completion among them, as any uncaught error does.
-              awaitCounter!.c();
+          scope[promiseAccessor] = 0;
+          // Queued late too, so a value any render of this flush makes pending
+          // supersedes this error.
+          queueLateRender(scope, (_) => {
+            if (!scope[promiseAccessor]) {
+              scope[tryAccessor] = 0;
+              // Complete after the catch renders to dismiss an ancestor `@placeholder`
+              // (renderCatch unwinds only its own try); zero a placeholder-less or resumed one.
+              if (tryBranch !== awaitBranch && !awaitCounter!.m) {
+                if (findTryWithCatch(scope)) {
+                  queueLateRender(
+                    tryBranch,
+                    completeAwaitCounter,
+                    awaitCounter!,
+                  );
+                } else {
+                  // Won't fix: with no `@catch`, renderCatch rethrows and the flush drops its
+                  // renders, another await's queued completion among them, as any uncaught error does.
+                  awaitCounter!.c();
+                }
+              } else {
+                awaitCounter!.i = 0;
+              }
+              renderCatch(scope, error);
             }
-          } else {
-            awaitCounter!.i = 0;
-          }
+          });
         }
       },
     ));
@@ -304,20 +316,6 @@ function countAwait(
         ),
     );
   }
-}
-
-// Keyed past every scope id, so it runs after every other render of the flush.
-function queueCompleteAwaitCounter(
-  tryBranch: BranchScope,
-  awaitCounter: AwaitCounter,
-) {
-  queueRender(
-    tryBranch,
-    completeAwaitCounter,
-    -1,
-    awaitCounter,
-    tryBranch[AccessorProp.Id] + 1e9,
-  );
 }
 
 function completeAwaitCounter(_scope: Scope, awaitCounter: AwaitCounter) {

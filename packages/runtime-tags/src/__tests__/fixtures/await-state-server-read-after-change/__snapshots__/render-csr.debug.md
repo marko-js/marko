@@ -26,7 +26,6 @@ document.querySelector("button.open").click();
 INSERT: p
 UPDATE: p::text@0 "" => "a"
 UPDATE: p::text@2 "" => "1"
-UPDATE: p::text@2 "0" => "1"
 ```
 
 # Update `{"label":"b"}`
