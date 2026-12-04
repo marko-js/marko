@@ -1,0 +1,8 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/self-reference-attr-tag-condition-error/template.marko:2:7
+      1 | <echo/e>
+    > 2 |   <if=e>
+        |       ^ `e` is the [tag variable](https://markojs.com/docs/reference/language#tag-variables) this tag declares, so its own name, arguments and attributes cannot read it.
+      3 |     <@item/>
+      4 |   </if>
+      5 | </echo>

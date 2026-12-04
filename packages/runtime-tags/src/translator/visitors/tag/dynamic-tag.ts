@@ -190,6 +190,7 @@ export default {
         tagSection.hasReturnedVar = true;
         trackVarReferences(tag, BindingType.derived)!.returnedBy = {
           scope: nodeBinding,
+          exprs: { value: tagExtra },
         };
         reserveId(nodeBinding, ReservedId.ScopeOffset);
       }

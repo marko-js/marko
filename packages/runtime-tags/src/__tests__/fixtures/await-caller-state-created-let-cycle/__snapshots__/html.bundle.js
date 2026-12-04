@@ -14,7 +14,7 @@ var show_await_default = _template("b", (input) => {
 		_script($scope1_id, "b1");
 		_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {
 			g: a,
-			i: a?.v
+			h: a?.v
 		}), "b2");
 	});
 	$wi__input_label && _scope($scope0_id, { f: $input_label__closures });

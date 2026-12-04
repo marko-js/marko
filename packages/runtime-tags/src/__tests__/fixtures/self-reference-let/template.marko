@@ -1,0 +1,4 @@
+<let/b=input.x/>
+<let/a={ v: b, self: () => a, get me() { return a; } }/>
+<p>${b}</p>
+<button onClick() { console.log(a.v, a.self() === a, a.me === a) }>log</button>

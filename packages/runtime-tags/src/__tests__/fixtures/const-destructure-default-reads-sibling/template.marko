@@ -1,0 +1,5 @@
+<let/value={ a: 1 }/>
+<const/{ a, b = a }=value/>
+<p>${a} ${b}</p>
+<button.both onClick() { value = { a: 2, b: 3 }; }>both</button>
+<button.a onClick() { value = { a: 4 }; }>a</button>

@@ -34,6 +34,7 @@ import {
   push,
   reduce,
   searchSorted,
+  includes,
   some,
 } from "./optional";
 import {
@@ -557,7 +558,6 @@ function resolveIntersectionSource(
     const rootIntersection = getRootIntersection(member);
     if (
       rootIntersection &&
-      rootIntersection !== intersection &&
       !getIntersectionSource(rootIntersection, section, resolved)
     ) {
       return undefined;
@@ -869,13 +869,25 @@ function isLazyRead(
   read: Read,
   binding: Binding,
   isChangeHandlerRead: boolean,
+  expr: ReferencedExtra,
 ) {
   return (
-    read.deferred &&
-    !isChangeHandlerRead &&
     binding.type !== BindingType.constant &&
-    !!read.extra.exprRoot.invokeOnly
+    ((read.deferred &&
+      !isChangeHandlerRead &&
+      !!read.extra.exprRoot.invokeOnly) ||
+      (!!read.fnRoot && isComputedBy(binding, expr)))
   );
+}
+
+// Whether `expr` computes the binding: its own value, or the input of the call
+// returning it. A function there runs only once the binding is set.
+function isComputedBy(binding: Binding, expr: ReferencedExtra) {
+  const root = getAliasRoot(binding);
+  const exprs = root.returnedBy?.exprs;
+  return exprs
+    ? expr.callSiteExprs === exprs || expr === exprs.value
+    : includes(expr.derives, root);
 }
 
 function resolveReferencedBindings(
@@ -928,7 +940,7 @@ function resolveReferencedBindings(
         // A read outside a getter is from this section or an enclosing one; a
         // constant one already resolved to its outermost constant.
         const closure = binding.section !== expr.section && binding.canonical;
-        if (isLazyRead(read, binding, isChangeHandlerRead)) {
+        if (isLazyRead(read, binding, isChangeHandlerRead, expr)) {
           // A lazy read subscribes to nothing.
           lazyBindings = bindingUtil.add(lazyBindings, binding);
         } else if (binding.type === BindingType.constant) {

@@ -1,0 +1,28 @@
+<button class=add>add</button><!--M_$1 a--><button
+  class=row>a<!--M_$2 b--></button><!--M_$2 a--><button
+  class=row>b<!--M_$3 b--></button><!--M_$3 a--><!--M_|1 b 3 2-->
+<script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+    f: [{
+      id: 1,
+      v: "a"
+    }, {
+      id: 2,
+      v: "b"
+    }]
+  }, {
+    f: {
+      v: "a",
+      self: _(2, "a0")
+    },
+    M: 1
+  }, {
+    f: {
+      v: "b",
+      self: _(3, "a0")
+    },
+    M: 2
+  }], "a1 2 3 a2 1"];
+  M._.w()
+</script>

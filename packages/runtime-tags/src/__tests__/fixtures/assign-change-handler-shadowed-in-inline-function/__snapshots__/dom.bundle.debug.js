@@ -35,8 +35,8 @@ const $if_content2__run = ($scope, run) => $input($scope["#childScope/2"], {
 	class: "last",
 	run
 });
-const $if_content2__valueChange = /*@__PURE__*/ _const("valueChange", ($scope, valueChange) => {
-	_text($scope["#text/4"], typeof valueChange);
+const $if_content2__valueChange = /*@__PURE__*/ _const("valueChange", ($scope) => {
+	_text($scope["#text/4"], typeof $scope.valueChange);
 	$if_content2__run($scope, [2].map((valueChange) => () => {
 		$scope.valueChange("last" + valueChange);
 	})[0]);
@@ -56,8 +56,8 @@ const $if_content__run = ($scope, run) => $input($scope["#childScope/2"], {
 	class: "first",
 	run
 });
-const $if_content__valueChange = /*@__PURE__*/ _const("valueChange", ($scope, valueChange) => {
-	_text($scope["#text/4"], typeof valueChange);
+const $if_content__valueChange = /*@__PURE__*/ _const("valueChange", ($scope) => {
+	_text($scope["#text/4"], typeof $scope.valueChange);
 	$if_content__run($scope, [1].map((valueChange) => () => {
 		$scope.valueChange("first" + valueChange);
 	})[0]);

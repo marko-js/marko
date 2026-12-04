@@ -386,6 +386,11 @@ export function some<T, C>(
   return data !== undefined && !!cb(data, context);
 }
 
+// Whether an unsorted list holds `item`; a `Sorted` instance's `has` searches its own lists.
+export function includes<T>(data: Opt<T>, item: T): boolean {
+  return Array.isArray(data) ? data.includes(item) : data === item;
+}
+
 export function every<T>(data: Opt<T>, cb: (item: T) => boolean): boolean;
 export function every<T, C>(
   data: Opt<T>,

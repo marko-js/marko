@@ -78,8 +78,8 @@ export interface Binding {
   /** For an array rest, the source index it starts at: `rest[0]` of
    * `[a, ...rest]` is the source's `[1]`. */
   restOffset: number | undefined;
-  /** For a tag variable a `<return>` writes, the call's scope binding and, for
-   * a known tag, its body and the expressions it passes. */
+  /** For a tag variable a `<return>` writes, the call's scope binding, the
+   * expressions it passes, and for a known tag its body. */
   returnedBy:
     | { scope: Binding; section?: Section; exprs?: KnownExprs }
     | undefined;

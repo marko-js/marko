@@ -23,7 +23,7 @@ document.querySelector(selector).click();
   run
 </button>
 <span>
-  v undefined
+  v function
 </span>
 <button
   class="last"
@@ -31,7 +31,7 @@ document.querySelector(selector).click();
   run
 </button>
 <span>
-  v undefined
+  v function
 </span>
 ```
 ## Change
@@ -56,7 +56,7 @@ document.querySelector(selector).click();
   run
 </button>
 <span>
-  first1 undefined
+  first1 function
 </span>
 <button
   class="last"
@@ -64,7 +64,7 @@ document.querySelector(selector).click();
   run
 </button>
 <span>
-  v undefined
+  v function
 </span>
 ```
 ## Change
@@ -88,7 +88,7 @@ document.querySelector(selector).click();
   run
 </button>
 <span>
-  first1 undefined
+  first1 function
 </span>
 <button
   class="last"
@@ -96,7 +96,7 @@ document.querySelector(selector).click();
   run
 </button>
 <span>
-  last2 undefined
+  last2 function
 </span>
 ```
 ## Change

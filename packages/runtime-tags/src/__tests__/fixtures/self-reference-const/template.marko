@@ -1,0 +1,8 @@
+<let/b=input.x/>
+<const/a={ v: b, self: () => a }/>
+<const/c={ n: 1, self: () => c }/>
+<const/{ v, self }={ v: b, self: () => self }/>
+<p>${b}</p>
+<button onClick() {
+  console.log(a.v, a.self() === a, c.self() === c, v, self() === self);
+}>log</button>

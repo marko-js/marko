@@ -1,0 +1,8 @@
+<let/b=input.x/>
+<let/show=true/>
+<button.toggle onClick() { show = !show; }>toggle</button>
+<if=show>
+  <let/a={ v: b, self: () => a }/>
+  <p>${b}</p>
+  <button.log onClick() { console.log(a.v, a.self() === a) }>log</button>
+</if>

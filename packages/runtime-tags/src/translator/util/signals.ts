@@ -487,7 +487,7 @@ export function initValue(binding: Binding, isLet = false) {
   const section = binding.section;
   const signal = getSignal(section, binding);
   // Lazy reads read the value from its scope slot.
-  signal.forceStore ||= binding.hasLazyReads;
+  if (binding.hasLazyReads) signal.storesValue = signal.forceStore = true;
   signal.build = () => {
     if (isPureMemberForwarder(binding)) {
       return undefined;

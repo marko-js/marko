@@ -1,0 +1,5 @@
+<let/x=input.x/>
+<let/a=x valueChange(next) { console.log("change", next, a); }/>
+<p>${a}</p>
+<button.set onClick() { a += "!"; }>set</button>
+<button.x onClick() { x = "b"; }>x</button>

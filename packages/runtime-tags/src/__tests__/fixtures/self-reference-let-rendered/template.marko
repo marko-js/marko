@@ -1,0 +1,5 @@
+<let/b=input.x/>
+<let/a={ v: b, self: () => a }/>
+<p>${b} ${a.v}</p>
+<button.b onClick() { b += "!"; }>b</button>
+<button.log onClick() { console.log(a.v, a.self() === a) }>log</button>
