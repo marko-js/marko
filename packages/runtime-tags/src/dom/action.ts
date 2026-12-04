@@ -14,15 +14,13 @@ import { schedule, wrapFlush } from "./schedule";
 import { _const, _let, type Signal, type SignalFn } from "./signals";
 
 // An act: its open waits, whether one got an answer, the leaves of what it holds,
-// whether it shows its pending state, its event until classified, and a dispatch
-// act's changes, which a claim joins.
+// whether it shows its pending state, and its event until classified.
 type Act = {
   n: number;
   a: unknown;
   l: Leave[];
   p?: 1;
   e?: Event;
-  r?: ((mine: Act) => unknown)[];
 };
 type Leave = (answered: unknown) => void;
 // A draft's hold: its latest source, the act holding it, what the draft showed before
@@ -40,9 +38,10 @@ let show: undefined | ((mine: Act) => void);
 let dispatched: Act[] = [];
 // Acts whose dispatch navigates this document: a back/forward cache restore ends them.
 let held: Act[] | undefined;
-// The changes a link click's or submit's handlers make, which its navigation's
-// claim makes its act's (patches only, `openDispatchAct`).
+// The changes a link click's or submit's handlers make, and the last action they
+// started, whose act the changes join (patches only, `openDispatchAct`).
 let dispatchJoins: ((mine: Act) => unknown)[] | undefined;
+let dispatchAction: Act | undefined;
 // The live patch's signal and the acts it claimed (`claimActs`).
 let claimer: AbortSignal | undefined;
 let claimed: Act[] = [];
@@ -88,6 +87,7 @@ export function _action(
         l: [(_) => --open.n || flip()],
       });
       open.n++ || flip();
+      if (dispatchJoins) dispatchAction = mine;
       // A `.pending` the template renders shows it; one passed on may not.
       if (pending !== 1 && pending) show!(mine);
       try {
@@ -179,7 +179,7 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
       if (act) {
         join(act);
       } else if (dispatchJoins) {
-        // Outside any act until the dispatch's navigation claims it, if still the latest.
+        // Outside any act until its handlers end, then their act's if still the latest.
         dispatchJoins.push(
           (mine) => scope[holdAccessor] === joined && join(mine),
         );
@@ -200,17 +200,21 @@ function runReset(changes: (() => void)[]) {
   end(mine, 1);
 }
 
-// A link click's or submit's handlers make their changes in an act its navigation
-// claims; unclaimed, they stay outside any act (patches only, installed by `<draft>`).
+// A link click's or submit's handlers make their changes in the last action they
+// started, else in an act of their own, which the navigation that follows claims;
+// with none (a handler prevented it), it ends with no answer (patches only).
 export function openDispatchAct(ev: Event) {
   if (
     ev.type === "submit" ||
     (ev.type === "click" && (ev.target as Element).closest?.("a[href]"))
   ) {
-    const mine: Act = { n: 2, a: 0, l: [], e: ev, r: (dispatchJoins = []) };
+    const mine: Act = { n: 2, a: 0, l: [], e: ev };
+    const joins: ((mine: Act) => unknown)[] = (dispatchJoins = []);
+    dispatchAction = undefined;
     dispatch(mine);
     return (_?: never) => {
       dispatchJoins = undefined;
+      for (const join of joins) join(dispatchAction || mine);
       end(mine, 0);
     };
   }
@@ -225,10 +229,7 @@ export function claimActs(signal: AbortSignal) {
       for (const mine of claimed.splice(0)) end(mine, answered);
     }
   };
-  for (const mine of dispatched.splice(0).concat(held?.splice(0) || [])) {
-    for (const join of mine.r || []) join(mine);
-    claimed.push(mine);
-  }
+  claimed = claimed.concat(dispatched.splice(0), held?.splice(0) || []);
   claimer = signal;
   signal.addEventListener("abort", (_) => endClaimed(0));
   return endClaimed;

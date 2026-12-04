@@ -26,8 +26,8 @@ async function top(document: Document) {
 }
 
 // A plain handler on a link a navigation starts from changes the draft in that
-// navigation's act, so the page it brings shows; on a link no navigation
-// follows, or a button, the change is outside any act and keeps.
+// navigation's act, so the page it brings shows; on a link no navigation follows
+// the act ends with no answer, and on a button the change is outside any act and keeps.
 export const config: TestConfig = {
   patches: true,
   // A client render has no navigation to claim the act, nor patch runtime to open one.

@@ -836,20 +836,20 @@ function testFixtures(interop?: true) {
                         server.setPatchBuild!(config.patch_build);
                       }
                       // A link click or submit starts it inside its dispatch, after the
-                      // page's handlers, as a router's listener does.
+                      // page's handlers, as a router's listener on the window does.
                       response = from
                         ? await new Promise<ReturnType<typeof streamPatch>>(
                             (resolve) => {
-                              const { document } = browser.window;
+                              const { window } = browser;
                               const route = (ev: Event) => {
-                                document.removeEventListener("click", route);
-                                document.removeEventListener("submit", route);
+                                window.removeEventListener("click", route);
+                                window.removeEventListener("submit", route);
                                 ev.preventDefault();
                                 resolve(startPatch());
                               };
-                              document.addEventListener("click", route);
-                              document.addEventListener("submit", route);
-                              void from(document);
+                              window.addEventListener("click", route);
+                              window.addEventListener("submit", route);
+                              void from(window.document);
                             },
                           )
                         : startPatch();

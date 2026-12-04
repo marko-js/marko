@@ -1,0 +1,7 @@
+<draft/page=input.page/>
+<a.stay href="/next" onClick(ev) {
+  ev.preventDefault();
+  page = page + 1;
+}>stay</a>
+<a.go href="/next" onClick() { page = page + 1 }>go</a>
+<p>${page}</p>

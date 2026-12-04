@@ -70,12 +70,14 @@ await Promise.resolve();
 assert.equal(document.querySelector("a.next").textContent, "5");
 await new Promise(document.defaultView.requestAnimationFrame);
 ```
+
+# Update `{"page":7}`
 ```html
 <a
   class="next"
   href="/next"
 >
-  100
+  7
 </a>
 <a
   class="top"
@@ -89,10 +91,8 @@ await new Promise(document.defaultView.requestAnimationFrame);
 ```
 ## Change
 ```
-UPDATE: .next::text "5" => "100"
+UPDATE: .next::text "5" => "7"
 ```
-
-# Update `{"page":7}`
 
 # Update `{"page":8}`
 ```html
@@ -114,7 +114,7 @@ UPDATE: .next::text "5" => "100"
 ```
 ## Change
 ```
-UPDATE: .next::text "100" => "50"
+UPDATE: .next::text "7" => "50"
 ```
 
 # Update assertKept

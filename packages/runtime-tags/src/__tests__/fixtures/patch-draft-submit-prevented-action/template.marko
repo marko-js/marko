@@ -1,0 +1,18 @@
+<draft/msg=input.msg/>
+<action/send() {
+  return new Promise<void>((resolve) => {
+    (globalThis as any).settle = resolve;
+  });
+}/>
+<form method="POST" action="/send" onSubmit(ev) {
+  ev.preventDefault();
+  msg = "";
+  send();
+}>
+  <input name="msg" value:=msg/>
+</form>
+<p>${msg}</p>
+<a href="/x" onClick(ev) {
+  ev.preventDefault();
+  msg = "linked";
+}>link</a>
