@@ -25,7 +25,7 @@ const $try = /*@__PURE__*/ _try("#text/4", "<!><!><!>", "b%", $try_content__setu
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_attr_input_value_script($scope, "#input/1");
 	_on($scope["#input/1"], "change", function() {
-		_el_read($scope["#form/0"]).requestSubmit();
+		_debug_el_read($scope["#form/0"]).requestSubmit();
 	});
 });
 function $setup($scope) {
