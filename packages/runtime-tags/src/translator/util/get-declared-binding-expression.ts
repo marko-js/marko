@@ -73,26 +73,23 @@ export function getDeclaredBindingExpression(
     return t.identifier(canonicalBinding.name);
   }
 
-  if (property !== undefined) {
-    const alias = getDeclaredAlias(aliased);
-    if (alias && !propertiesUtil.has(alias.excludeProperties, property)) {
-      if (isRest(alias) && isRestReadByKey(alias)) {
-        return t.identifier(getRestKeyName(canonicalBinding));
-      }
-      return toMemberExpression(
-        t.identifier(alias.name),
-        alias.restOffset ? `${+property - alias.restOffset}` : property,
-        !inPlace && alias.nullable,
-      );
+  // No rest, and canonical: it names `aliased` by a property (`isDirectAlias`).
+  const alias = getDeclaredAlias(aliased);
+  if (alias && !propertiesUtil.has(alias.excludeProperties, property!)) {
+    if (isRest(alias) && isRestReadByKey(alias)) {
+      return t.identifier(getRestKeyName(canonicalBinding));
     }
     return toMemberExpression(
-      getDeclaredBindingExpression(aliased, inPlace),
-      property,
-      !inPlace && aliased.nullable,
+      t.identifier(alias.name),
+      alias.restOffset ? `${+property! - alias.restOffset}` : property!,
+      !inPlace && alias.nullable,
     );
   }
-
-  return getDeclaredBindingExpression(aliased, inPlace);
+  return toMemberExpression(
+    getDeclaredBindingExpression(aliased, inPlace),
+    property!,
+    !inPlace && aliased.nullable,
+  );
 }
 
 function isDeclared(binding: Binding) {
