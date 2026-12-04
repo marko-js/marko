@@ -153,6 +153,17 @@ export function queueAsyncRender<T, U extends Scope = Scope>(
   queueRender(scope, signal, -1, value);
 }
 
+// `queueAsyncRender` keyed past every scope id, so it runs after every render
+// a scope id keys.
+export function queueLateRender<T, U extends Scope = Scope>(
+  scope: U,
+  signal: Signal<T, U>,
+  value?: T,
+) {
+  if (!pendingRenders.length) queueMicrotask(run);
+  queueRender(scope, signal, -1, value, scope[AccessorProp.Id] + 1e9);
+}
+
 export function prepareEffects(fn: () => void): unknown[] {
   const prevRenders = pendingRenders;
   const prevEffects = pendingEffects;

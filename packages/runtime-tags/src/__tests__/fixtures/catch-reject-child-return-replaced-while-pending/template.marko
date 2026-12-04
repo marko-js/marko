@@ -1,0 +1,8 @@
+<try>
+  <child/v/>
+  <await|x|=v>
+    <p>${x}</p>
+    <script>console.log("await", x)</script>
+  </await>
+  <@catch|err|>caught ${err.message}</@catch>
+</try>
