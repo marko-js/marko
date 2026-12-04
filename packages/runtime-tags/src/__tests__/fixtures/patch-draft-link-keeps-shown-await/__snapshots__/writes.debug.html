@@ -1,11 +1,13 @@
 <a href=?page=2>Next</a><!--M_$1 #a/0-->
-<p>Page <!>1<!--M_$1 #text/1--></p><!--M_[--><!--M_[-->
+<p>Page <!>1<!--M_$1 #text/1--></p>
+<p class=status>ready<!--M_$1 #text/2--></p><!--M_[--><!--M_[-->
 <ul>page 1 books<!--M_$4 #text/0--></ul>
-<!--M_]3 #text/0 4--><!--M_]1 #text/2 3-->
+<!--M_]3 #text/0 4--><!--M_]1 #text/3 3-->
 <script>
   WALKER_RUNTIME("M")("_").patchBuild = "b";
   M._.r = [_ => [1, {
-      page: 1
+      page: 1,
+      status: "ready"
     }, 1, {
       _: _(1),
       "#PlaceholderContent": _._[

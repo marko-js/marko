@@ -12,6 +12,7 @@ function next(document: Document) {
 const holds = named(async function assertHeld(document: Document) {
   await new Promise(document.defaultView!.requestAnimationFrame);
   assert.equal(document.querySelector("p")!.textContent, "Page 2");
+  assert.equal(document.querySelector("p.status")!.textContent, "loading");
   assert.equal(document.querySelector("ul")!.textContent, "page 1 books");
 });
 
@@ -23,9 +24,13 @@ export const config: TestConfig = {
   // A client render has no navigation to claim the act.
   skip_csr: true,
   steps: () => [
-    { page: 1, books: Promise.resolve("page 1 books") },
+    { page: 1, status: "ready", books: Promise.resolve("page 1 books") },
     navigate(
-      () => ({ page: 2, books: resolveAfter("page 2 books", 2) }),
+      () => ({
+        page: 2,
+        status: "ready",
+        books: resolveAfter("page 2 books", 2),
+      }),
       holds,
       next,
     ),

@@ -69,3 +69,33 @@ await new Promise(setImmediate);
 ```
 UPDATE: .bump::text "0" => "1"
 ```
+
+# Update
+```js
+document.querySelector("button.bump").click();
+await new Promise(document.defaultView.requestAnimationFrame);
+document.querySelector("button.go").click();
+await new Promise(document.defaultView.requestAnimationFrame);
+await new Promise(setImmediate);
+```
+```html
+<button
+  class="open"
+>
+  open
+</button>
+<button
+  class="bump"
+>
+  2
+</button>
+<button
+  class="go"
+>
+  idle
+</button>
+```
+## Change
+```
+UPDATE: .bump::text "1" => "2"
+```

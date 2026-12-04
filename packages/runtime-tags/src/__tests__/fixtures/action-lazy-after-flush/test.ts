@@ -15,7 +15,17 @@ async function bumpThenGo(document: Document) {
   await new Promise(setImmediate);
 }
 
+// The same, the dispatch landing after the frame that posted the trailing flush,
+// whose task then runs through the act wrapper.
+async function bumpFrameThenGo(document: Document) {
+  document.querySelector<HTMLElement>("button.bump")!.click();
+  await new Promise(document.defaultView!.requestAnimationFrame);
+  document.querySelector<HTMLElement>("button.go")!.click();
+  await new Promise(document.defaultView!.requestAnimationFrame);
+  await new Promise(setImmediate);
+}
+
 export const config: TestConfig = {
   equivalent: false,
-  steps: [{}, open, wait, bumpThenGo],
+  steps: [{}, open, wait, bumpThenGo, bumpFrameThenGo],
 };

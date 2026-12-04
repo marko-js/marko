@@ -1,4 +1,4 @@
-# Render `{"page":1,"books":{}}`
+# Render `{"page":1,"status":"ready","books":{}}`
 ```html
 <a
   href="?page=2"
@@ -8,12 +8,17 @@
 <p>
   Page 1
 </p>
+<p
+  class="status"
+>
+  ready
+</p>
 <ul>
   page 1 books
 </ul>
 ```
 
-# Update `{"page":2,"books":{"value":"page 2 books"}}`
+# Update `{"page":2,"status":"ready","books":{"value":"page 2 books"}}`
 ```html
 <a
   href="?page=3"
@@ -23,6 +28,11 @@
 <p>
   Page 2
 </p>
+<p
+  class="status"
+>
+  loading
+</p>
 <ul>
   page 1 books
 </ul>
@@ -30,12 +40,13 @@
 ## Change
 ```
 UPDATE: a[href] "?page=2" => "?page=3"
-UPDATE: p::text@5 "1" => "2"
+UPDATE: p:nth-of-type(1)::text@5 "1" => "2"
+UPDATE: .status::text "ready" => "loading"
 ```
 
 # Update assertHeld
 
-# Update `{"page":2,"books":{"value":"page 2 books"}}`
+# Update `{"page":2,"status":"ready","books":{"value":"page 2 books"}}`
 ```html
 <a
   href="?page=3"
@@ -44,6 +55,11 @@ UPDATE: p::text@5 "1" => "2"
 </a>
 <p>
   Page 2
+</p>
+<p
+  class="status"
+>
+  loading
 </p>
 <ul>
   page 2 books
