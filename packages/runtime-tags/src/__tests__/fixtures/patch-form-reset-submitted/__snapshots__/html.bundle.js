@@ -44,20 +44,21 @@ var choice_fields_default = _template("b", (input) => {
 // template.marko
 const $setup = [
 	[],
-	["a4"],
+	["a5"],
 	["b>", $setup$2],
 	["c>", $setup$1]
 ];
-_shells({ a: [$setup, `;${((_w0, _w1) => `D b/${_w0}&/${_w1}& b b b b lbD%c%c%c%l`)(" b", $walks)};${((_w0, _w1) => `<form method=POST action=/save><input name=plain>${_w0}${_w1}<input name=text><input type=checkbox name=agree><input type=radio name=size><input type=radio name=size><select name=color><option value=red>red</option><option value=blue>blue</option></select><button>save</button><button type=reset>reset</button></form><a href=/other>other</a><p><!> <!> <!> <!></p>`)($template$1, $template)}`] });
+_shells({ a: [$setup, `;${((_w0, _w1) => `D b/${_w0}&/${_w1}& b b b b b lbD%c%c%c%c%l`)(" b", $walks)};${((_w0, _w1) => `<form method=POST action=/save><input name=plain>${_w0}${_w1}<input name=text><input type=checkbox name=agree><input type=radio name=size><input type=radio name=size><select name=color><option value=red>red</option><option value=blue>blue</option></select><input name=note><button>save</button><button type=reset>reset</button></form><a href=/other>other</a><p><!> <!> <!> <!> <!></p>`)($template$1, $template)}`] });
 var template_default = _template("a", (input) => {
-	const $scope0_reason = _scope_reason(), $uf__input_wrapped = _updates_from($scope0_reason, 5), $uf__input_agree = _updates_from($scope0_reason, 1), $uf__input_size = _updates_from($scope0_reason, 2), $uf__input_color = _updates_from($scope0_reason, 3), $cg__input_size = _client_guard($scope0_reason, 2), $cg__input_text = _client_guard($scope0_reason, 0), $cg__input_agree = _client_guard($scope0_reason, 1), $cg__input_color = _client_guard($scope0_reason, 3);
+	const $scope0_reason = _scope_reason(), $uf__input_wrapped = _updates_from($scope0_reason, 6), $uf__input_agree = _updates_from($scope0_reason, 1), $uf__input_size = _updates_from($scope0_reason, 2), $uf__input_color = _updates_from($scope0_reason, 3), $cg__input_size = _client_guard($scope0_reason, 2), $cg__input_text = _client_guard($scope0_reason, 0), $cg__input_agree = _client_guard($scope0_reason, 1), $cg__input_color = _client_guard($scope0_reason, 3);
 	const $scope0_id = _scope_id();
 	let text = input.text;
 	let agree = input.agree;
 	let size = input.size;
 	const $checkedValueChange = _resume_scoped((_new_size) => size = _new_size, "a0", $scope0_id);
 	let color = input.color;
-	_html(`<form method=POST action=/save><input${_attr_input_value($scope0_id, "a", input.plain, 0, 1, $scope0_reason, 4)} name=plain>${_el_mark($scope0_id, "a", _write_guard($scope0_reason, 4))}`);
+	let note = input.note;
+	_html(`<form method=POST action=/save><input${_attr_input_value($scope0_id, "a", input.plain, 0, 1, $scope0_reason, 5)} name=plain>${_el_mark($scope0_id, "a", _write_guard($scope0_reason, 5))}`);
 	_set_scope_reason($uf__input_wrapped << 1 | $uf__input_wrapped << 5);
 	const $childScope = _peek_scope_id($scope0_id, "b", 0);
 	text_field_default({
@@ -77,12 +78,14 @@ var template_default = _template("a", (input) => {
 	_attr_select_value($scope0_id, "h", color, _resume_scoped((_new_color) => color = _new_color, "a3", $scope0_id), () => {
 		_html(`<select name=color><option${_attr_option_value("red")}>red</option><option${_attr_option_value("blue")}>blue</option></select>`);
 	}, 3, $cg__input_color << 1, 0);
-	_html(`${_el_mark($scope0_id, "h")}<button>save</button><button type=reset>reset</button></form><a href=/other>other</a><p>${_text_mark($scope0_id, "i", text, 1, $cg__input_text << 1, 0)} ${_text_mark($scope0_id, "j", agree, 2, $cg__input_agree << 1, 0)} ${_text_mark($scope0_id, "k", size, 2, $cg__input_size << 1, 0)} ${_text_mark($scope0_id, "l", color, 2, $cg__input_color << 1, 0)}</p>`);
-	_script($scope0_id, "a4");
-	_patch_write($scope0_id, "wx", $checkedValueChange, 1);
-	$cg__input_size && _patch_render($scope0_id, "a5");
+	_html(`${_el_mark($scope0_id, "h")}<input${_attr_input_value($scope0_id, "i", note, _resume_scoped((_new_note) => note = _new_note, "a4", $scope0_id))} name=note>${_el_mark($scope0_id, "i")}<button>save</button><button type=reset>reset</button></form><a href=/other>other</a><p>${_text_mark($scope0_id, "j", text, 1, $cg__input_text << 1, 0)} ${_text_mark($scope0_id, "k", agree, 2, $cg__input_agree << 1, 0)} ${_text_mark($scope0_id, "l", size, 2, $cg__input_size << 1, 0)} ${_text_mark($scope0_id, "m", color, 2, $cg__input_color << 1, 0)} ${_text_mark($scope0_id, "n", note, 2)}</p>`);
+	_script($scope0_id, "a5");
+	_patch_write($scope0_id, "wa0", $checkedValueChange, 1);
+	$cg__input_size && _patch_render($scope0_id, "a6");
+	_patch_let($scope0_id, "a7", note, 1, $scope0_reason, 4);
 	_scope($scope0_id, {
-		x: $checkedValueChange,
+		a0: $checkedValueChange,
+		a3: note,
 		b: _existing_scope($childScope),
 		c: _existing_scope($childScope2)
 	});

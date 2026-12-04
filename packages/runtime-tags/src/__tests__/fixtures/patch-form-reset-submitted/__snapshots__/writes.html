@@ -1,33 +1,29 @@
 <form method=POST action=/save><input value=p1 name=plain><!--M_$1 a--><input
-    value=w1 name=wrapped><!--M_$2 a--><input type=checkbox
-    name=wagree><!--M_$3 a--><input value=s checked type=radio
-    name=wsize><!--M_$3 b--><input value=m type=radio
-    name=wsize><!--M_$3 c--><select name=wcolor>
+    value=t1 name=text><!--M_$1 b--><input type=checkbox
+    name=agree><!--M_$1 c--><input value=s checked type=radio
+    name=size><!--M_$1 d--><input value=m type=radio
+    name=size><!--M_$1 e--><select name=color>
     <option value=red selected>red</option>
     <option value=blue>blue</option>
-  </select><!--M_$3 d--><input value=t1 name=text><!--M_$1 d--><input
-    type=checkbox name=agree><!--M_$1 e--><input value=s checked type=radio
-    name=size><!--M_$1 f--><input value=m type=radio
-    name=size><!--M_$1 g--><select name=color>
-    <option value=red selected>red</option>
-    <option value=blue>blue</option>
-  </select><!--M_$1 h--><button>save</button><button type=reset>reset</button>
-</form><a href=/other>other</a>
-<p>t1<!--M_$1 i--> <!--M_%1 j-->
-  <!>s<!--M_$1 k-->
-    <!>red<!--M_$1 l-->
+  </select><!--M_$1 f--><input value=n1
+    name=note><!--M_$1 g--><button>save</button><button
+    type=reset>reset</button></form><a href=/other>other</a>
+<p>t1<!--M_$1 h--> <!--M_%1 i-->
+  <!>s<!--M_$1 j-->
+    <!>red<!--M_$1 k-->
+      <!>n1<!--M_$1 l-->
 </p>
 <script>
   WALKER_RUNTIME("M")("_").n = "b";
   M._.r = [_ => [1, {
-    Ed: _(1, "a1"),
-    Ee: _(1, "a2"),
-    Ef: _.a = _(1, "a0"),
-    Eg: _.a,
-    Eh: _(1, "a3"),
+    Eb: _(1, "a1"),
+    Ec: _(1, "a2"),
+    Ed: _.a = _(1, "a0"),
+    Ee: _.a,
+    Ef: _(1, "a3"),
+    Eg: _(1, "a4"),
     x: _.a,
-    b: _(2),
-    c: _(3)
-  }], "c0 2 b0 3 a4 1"];
+    a0: "n1"
+  }], "a5 1"];
   M._.w()
 </script>

@@ -2,6 +2,7 @@
 <let/agree=input.agree/>
 <let/size=input.size/>
 <let/color=input.color/>
+<draft/note=input.note/>
 <form method="POST" action="/save">
   <input name="plain" value=input.plain/>
   <text-field name="wrapped" value=input.wrapped/>
@@ -14,8 +15,9 @@
     <option value="red">red</option>
     <option value="blue">blue</option>
   </select>
+  <input name="note" value:=note/>
   <button>save</button>
   <button type="reset">reset</button>
 </form>
 <a href="/other">other</a>
-<p>${text} ${agree} ${size} ${color}</p>
+<p>${text} ${agree} ${size} ${color} ${note}</p>

@@ -47,27 +47,27 @@ const $input$1 = ($scope, input) => {
 var choice_fields_default = /*@__PURE__*/ _template("__tests__/tags/choice-fields.marko", $template$1, $walks$1, $setup$1, $input$1);
 
 // template.marko
-const $template = /*@__PURE__*/ ((_w0, _w1) => `<form method=POST action=/save><input name=plain>${_w0}${_w1}<input name=text><input type=checkbox name=agree><input type=radio name=size><input type=radio name=size><select name=color><option value=red>red</option><option value=blue>blue</option></select><button>save</button><button type=reset>reset</button></form><a href=/other>other</a><p><!> <!> <!> <!></p>`)($template$2, $template$1);
-const $walks = /*@__PURE__*/ ((_w0, _w1) => `D b/${_w0}&/${_w1}& b b b b lbD%c%c%c%l`)(" b", $walks$1);
-const $text = _let("text/20", ($scope) => {
+const $template = /*@__PURE__*/ ((_w0, _w1) => `<form method=POST action=/save><input name=plain>${_w0}${_w1}<input name=text><input type=checkbox name=agree><input type=radio name=size><input type=radio name=size><select name=color><option value=red>red</option><option value=blue>blue</option></select><input name=note><button>save</button><button type=reset>reset</button></form><a href=/other>other</a><p><!> <!> <!> <!> <!></p>`)($template$2, $template$1);
+const $walks = /*@__PURE__*/ ((_w0, _w1) => `D b/${_w0}&/${_w1}& b b b b b lbD%c%c%c%c%l`)(" b", $walks$1);
+const $text = _let("text/23", ($scope) => {
 	_attr_input_value($scope, "#input/3", $scope.text, $valueChange($scope));
-	_text($scope["#text/8"], $scope.text);
+	_text($scope["#text/9"], $scope.text);
 });
 const $input_text = $text;
-const $agree = _let("agree/21", ($scope) => {
+const $agree = _let("agree/24", ($scope) => {
 	_attr_input_checked($scope, "#input/4", $scope.agree, $checkedChange($scope));
-	_text($scope["#text/9"], $scope.agree);
+	_text($scope["#text/10"], $scope.agree);
 });
 const $input_agree = ($scope, input_agree) => {
 	$input_agree$1($scope["#childScope/2"], input_agree);
 	$agree($scope, input_agree);
 };
-const $size__OR__$checkedValueChange = /*@__PURE__*/ _or(24, ($scope) => {
+const $size__OR__$checkedValueChange = /*@__PURE__*/ _or(27, ($scope) => {
 	_attr_input_checkedValue($scope, "#input/5", $scope.size, $scope.$checkedValueChange, "s");
 	_attr_input_checkedValue($scope, "#input/6", $scope.size, $scope.$checkedValueChange, "m");
-}, "__tests__/template.marko_0_size#22_$checkedValueChange#23/setup");
-const $size = _let("size/22", ($scope) => {
-	_text($scope["#text/10"], $scope.size);
+}, "__tests__/template.marko_0_size#25_$checkedValueChange#26/setup");
+const $size = _let("size/25", ($scope) => {
+	_text($scope["#text/11"], $scope.size);
 	$size__OR__$checkedValueChange($scope);
 });
 const $input_size = ($scope, input_size) => {
@@ -81,6 +81,7 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_attr_input_checkedValue_script($scope, "#input/5");
 	_attr_input_checkedValue_script($scope, "#input/6");
 	_attr_select_value_script($scope, "#select/7");
+	_attr_input_value_script($scope, "#input/8");
 });
 function $setup($scope) {
 	$setup$2($scope["#childScope/1"]);
@@ -93,14 +94,19 @@ function $setup($scope) {
 	$checkedValueChange3($scope, $checkedValueChange2($scope));
 	$setup__script($scope);
 }
-const $color = _let("color/25", ($scope) => {
+const $color = _let("color/28", ($scope) => {
 	_attr_select_value($scope, "#select/7", $scope.color, $valueChange2($scope));
-	_text($scope["#text/11"], $scope.color);
+	_text($scope["#text/12"], $scope.color);
 });
 const $input_color = ($scope, input_color) => {
 	$input_color$1($scope["#childScope/2"], input_color);
 	$color($scope, input_color);
 };
+const $note = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_note#29/fill", "note/29", ($scope) => {
+	_attr_input_value($scope, "#input/8", $scope.note, $valueChange3($scope));
+	_text($scope["#text/13"], $scope.note);
+});
+const $input_note = $note;
 const $input_plain = /*@__PURE__*/ _const("input_plain", ($scope) => _attr_input_value_default($scope, "#input/0", $scope.input_plain));
 const $input_wrapped = ($scope, input_wrapped) => $input_value($scope["#childScope/1"], input_wrapped);
 const $input = ($scope, input) => {
@@ -108,6 +114,7 @@ const $input = ($scope, input) => {
 	$input_agree($scope, input.agree);
 	$input_size($scope, input.size);
 	$input_color($scope, input.color);
+	$input_note($scope, input.note);
 	$input_plain($scope, input.plain);
 	$input_wrapped($scope, input.wrapped);
 };
@@ -115,8 +122,10 @@ const $valueChange = ($scope) => (_new_text) => $text($scope, _new_text);
 const $checkedChange = ($scope) => (_new_agree) => $agree($scope, _new_agree);
 const $checkedValueChange2 = ($scope) => (_new_size) => $size($scope, _new_size);
 const $valueChange2 = ($scope) => (_new_color) => $color($scope, _new_color);
+const $valueChange3 = ($scope) => (_new_note) => $note($scope, _new_note);
 _resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
 _resumed["__tests__/template.marko_0/checkedChange"] = $checkedChange;
 _resumed["__tests__/template.marko_0/checkedValueChange2"] = $checkedValueChange2;
 _resumed["__tests__/template.marko_0/valueChange2"] = $valueChange2;
+_resumed["__tests__/template.marko_0/valueChange3"] = $valueChange3;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

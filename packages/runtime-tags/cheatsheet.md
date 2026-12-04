@@ -106,6 +106,7 @@ Don't fetch while rendering: start data loads early, pass the promise through th
 - `<draft/x=source>` shows `source` like a `<const>` until assigned. A change made outside an action keeps, like a `<let>`'s; a form reset returns it to `source`.
 - Each `<action>` call is an act; `act.pending` is true while one is open. A change an act makes to a draft holds until the act ends: then the draft shows `source` if the act got an answer (its submit or link's page arrived, its promise fulfilled), else what it showed before. A draft belongs to the last act that changed it, and a later change outside any action wins over the act's.
 - An open act that shows it is pending (it changed a draft, or the template renders `act.pending`) keeps each `<await>` content already shown, in place of its `@placeholder`, until the new value arrives; content the update creates still shows its placeholder.
+- Under patches, a submitted form resets after the flush that brings its content: uncontrolled fields show the new page's values, and fields bound with `:=` (a `<let>` or `<draft>`) keep what they show. A form needs no draft just to clear on send. A prevented submit or link click doesn't navigate, so nothing resets.
 - Put the action on the form's `onSubmit` (or a link's `onClick`), not a button's `onClick`: its render waits for the frame, after the browser read the form, so `disabled=act.pending` keeps the submitter.
 
 ## Components

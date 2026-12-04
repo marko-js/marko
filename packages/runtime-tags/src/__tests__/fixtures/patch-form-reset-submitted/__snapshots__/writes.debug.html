@@ -1,45 +1,42 @@
 <form method=POST action=/save><input value=p1
-    name=plain><!--M_$1 #input/0--><input value=w1
-    name=wrapped><!--M_$2 #input/0--><input type=checkbox
-    name=wagree><!--M_$3 #input/0--><input value=s checked type=radio
-    name=wsize><!--M_$3 #input/1--><input value=m type=radio
-    name=wsize><!--M_$3 #input/2--><select name=wcolor>
+    name=plain><!--M_$1 #input/0--><input value=t1
+    name=text><!--M_$1 #input/1--><input type=checkbox
+    name=agree><!--M_$1 #input/2--><input value=s checked type=radio
+    name=size><!--M_$1 #input/3--><input value=m type=radio
+    name=size><!--M_$1 #input/4--><select name=color>
     <option value=red selected>red</option>
     <option value=blue>blue</option>
-  </select><!--M_$3 #select/3--><input value=t1
-    name=text><!--M_$1 #input/3--><input type=checkbox
-    name=agree><!--M_$1 #input/4--><input value=s checked type=radio
-    name=size><!--M_$1 #input/5--><input value=m type=radio
-    name=size><!--M_$1 #input/6--><select name=color>
-    <option value=red selected>red</option>
-    <option value=blue>blue</option>
-  </select><!--M_$1 #select/7--><button>save</button><button
+  </select><!--M_$1 #select/5--><input value=n1
+    name=note><!--M_$1 #input/6--><button>save</button><button
     type=reset>reset</button></form><a href=/other>other</a>
-<p>t1<!--M_$1 #text/8--> <!--M_%1 #text/9-->
-  <!>s<!--M_$1 #text/10-->
-    <!>red<!--M_$1 #text/11-->
+<p>t1<!--M_$1 #text/7--> <!--M_%1 #text/8-->
+  <!>s<!--M_$1 #text/9-->
+    <!>red<!--M_$1 #text/10-->
+      <!>n1<!--M_$1 #text/11-->
 </p>
 <script>
   WALKER_RUNTIME("M")("_").patchBuild = "b";
   M._.r = [_ => [1, {
-      "ControlledHandler:#input/3": _(1,
+      "ControlledHandler:#input/1": _(1,
         "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0/valueChange"
         ),
-      "ControlledHandler:#input/4": _(1,
+      "ControlledHandler:#input/2": _(1,
         "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0/checkedChange"
         ),
-      "ControlledHandler:#input/5": _.a = _(1,
+      "ControlledHandler:#input/3": _.a = _(1,
         "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0/checkedValueChange2"
         ),
-      "ControlledHandler:#input/6": _.a,
-      "ControlledHandler:#select/7": _(1,
+      "ControlledHandler:#input/4": _.a,
+      "ControlledHandler:#select/5": _(1,
         "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0/valueChange2"
         ),
+      "ControlledHandler:#input/6": _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0/valueChange3"
+        ),
       $checkedValueChange: _.a,
-      "#childScope/1": _(2),
-      "#childScope/2": _(3)
+      note: "n1"
     }],
-    "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/tags/text-field.marko_0 2 packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/tags/choice-fields.marko_0 3 packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0 1"
+    "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0 1"
   ];
   M._.w()
 </script>

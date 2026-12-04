@@ -10,38 +10,45 @@ const $setup__script$1 = _script("b0", ($scope) => {
 });
 
 // template.marko
-const $text = _let(20, ($scope) => {
-	_attr_input_value($scope, "d", $scope.u, $valueChange($scope));
-	_text($scope.i, $scope.u);
+const $text = _let(23, ($scope) => {
+	_attr_input_value($scope, "d", $scope.x, $valueChange($scope));
+	_text($scope.j, $scope.x);
 });
-const $agree = _let(21, ($scope) => {
-	_attr_input_checked($scope, "e", $scope.v, $checkedChange($scope));
-	_text($scope.j, $scope.v);
+const $agree = _let(24, ($scope) => {
+	_attr_input_checked($scope, "e", $scope.y, $checkedChange($scope));
+	_text($scope.k, $scope.y);
 });
-const $size__OR__$checkedValueChange = /*@__PURE__*/ _or(24, ($scope) => {
-	_attr_input_checkedValue($scope, "f", $scope.w, $scope.x, "s");
-	_attr_input_checkedValue($scope, "g", $scope.w, $scope.x, "m");
-}, "a5");
-const $size = _let(22, ($scope) => {
-	_text($scope.k, $scope.w);
+const $size__OR__$checkedValueChange = /*@__PURE__*/ _or(27, ($scope) => {
+	_attr_input_checkedValue($scope, "f", $scope.z, $scope.a0, "s");
+	_attr_input_checkedValue($scope, "g", $scope.z, $scope.a0, "m");
+}, "a6");
+const $size = _let(25, ($scope) => {
+	_text($scope.l, $scope.z);
 	$size__OR__$checkedValueChange($scope);
 });
-const $setup__script = _script("a4", ($scope) => {
+const $setup__script = _script("a5", ($scope) => {
 	_attr_input_value_script($scope, "d");
 	_attr_input_checked_script($scope, "e");
 	_attr_input_checkedValue_script($scope, "f");
 	_attr_input_checkedValue_script($scope, "g");
 	_attr_select_value_script($scope, "h");
+	_attr_input_value_script($scope, "i");
 });
-const $color = _let(25, ($scope) => {
-	_attr_select_value($scope, "h", $scope.z, $valueChange2($scope));
-	_text($scope.l, $scope.z);
+const $color = _let(28, ($scope) => {
+	_attr_select_value($scope, "h", $scope.a2, $valueChange2($scope));
+	_text($scope.m, $scope.a2);
+});
+const $note = /*@__PURE__*/ _fill_draft("a7", 29, ($scope) => {
+	_attr_input_value($scope, "i", $scope.a3, $valueChange3($scope));
+	_text($scope.n, $scope.a3);
 });
 const $valueChange = ($scope) => (_new_text) => $text($scope, _new_text);
 const $checkedChange = ($scope) => (_new_agree) => $agree($scope, _new_agree);
 const $checkedValueChange2 = ($scope) => (_new_size) => $size($scope, _new_size);
 const $valueChange2 = ($scope) => (_new_color) => $color($scope, _new_color);
+const $valueChange3 = ($scope) => (_new_note) => $note($scope, _new_note);
 _resumed.a1 = $valueChange;
 _resumed.a2 = $checkedChange;
 _resumed.a0 = $checkedValueChange2;
 _resumed.a3 = $valueChange2;
+_resumed.a4 = $valueChange3;
