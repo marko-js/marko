@@ -6,6 +6,12 @@
     (globalThis as any).settle = resolve;
   }));
 }/>
+<action/passed() {
+  return (value = new Promise<string>((resolve) => {
+    (globalThis as any).settle = resolve;
+  }));
+}/>
+<const/actions={ passed }/>
 <action/load() {
   label = "loading";
   more = true;
@@ -14,8 +20,9 @@
   }));
 }/>
 <p>${label}</p>
-<button onClick=quiet>quiet</button>
 <button onClick=load>load</button>
+<button onClick=quiet>quiet</button>
+<button onClick=actions.passed>passed</button>
 <try>
   <await|v|=value><b>${v}</b></await>
   <@placeholder><i>placeholder</i></@placeholder>

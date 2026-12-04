@@ -18,8 +18,17 @@ function settle(value: string) {
   };
 }
 
-// A `@placeholder` still shows for an act that shows no pending state (no draft, no
-// rendered `.pending`), and for an `<await>` whose body the act's update creates.
+// A `@placeholder` still shows for an `<await>` whose body the act's update
+// creates, and, once that act ended, for acts that show no pending state: no
+// draft and no rendered `.pending`, or a `.pending` passed on.
 export const config: TestConfig = {
-  steps: [{}, click("quiet"), settle("second"), click("load"), settle("third")],
+  steps: [
+    {},
+    click("load"),
+    settle("second"),
+    click("quiet"),
+    settle("third"),
+    click("passed"),
+    settle("fourth"),
+  ],
 };
