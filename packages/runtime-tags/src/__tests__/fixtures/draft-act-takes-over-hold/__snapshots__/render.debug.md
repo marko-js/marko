@@ -55,7 +55,6 @@ click(document, "button");
 ## Change
 ```
 UPDATE: p::text "navigating" => "source"
-UPDATE: p::text "staying" => "source"
 ```
 
 # Update

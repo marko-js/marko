@@ -31,7 +31,7 @@ type Action = ((...args: unknown[]) => unknown) & { pending: boolean };
 // The act running synchronously: a draft assigned now joins it.
 let act: Act | undefined;
 // The open acts that show their pending state: by a draft they held, or by their
-// action's rendered `.pending`; counted where something can be pending (`installActs`).
+// action's rendered `.pending`; counted where something can show it (`installShowing`).
 let showing = 0;
 let show: undefined | ((mine: Act) => void);
 // Acts in a cancelable dispatch, classified in the frame their flush waits for.
@@ -119,7 +119,8 @@ export function _action(
     call.pending = !!open.n;
     return call;
   };
-  installActs();
+  wrapFlushForActs();
+  installShowing();
   navigating = navigates;
   if (registerId) _resumed[registerId] = create;
   return (scope: Scope) => store(scope, create(scope));
@@ -202,7 +203,7 @@ function runReset(changes: (() => void)[]) {
 
 // A link click's or submit's handlers make their changes in the last action they
 // started, else in an act of their own, which the navigation that follows claims;
-// with none (a handler prevented it), it ends with no answer (patches only).
+// with none (a handler prevented it), it ends with no answer (a router's `routeActs`).
 export function openDispatchAct(ev: Event) {
   if (
     ev.type === "submit" ||
@@ -235,9 +236,8 @@ export function claimActs(signal: AbortSignal) {
   return endClaimed;
 }
 
-// What acts take from the runtime: a dispatch with acts moves its flush to the frame,
-// and an open act showing its pending state keeps the `<await>` bodies shown.
-export function installActs() {
+// A dispatch with acts moves its flush to the frame.
+export function wrapFlushForActs() {
   // A flush in a dispatch with acts waits for the frame, after the browser read the
   // form or link, where the acts were classified first.
   flushWrapped ||=
@@ -248,9 +248,14 @@ export function installActs() {
         flush();
       }
     }),
-    installActShowsPending(isShowing),
-    (show = showAct),
     1);
+}
+
+// Installed by what can show an act pending (`<action>`, a patch build's `<draft>`):
+// an open act showing its pending state keeps the `<await>` bodies shown.
+export function installShowing() {
+  installActShowsPending(isShowing);
+  show = showAct;
 }
 
 function isShowing() {

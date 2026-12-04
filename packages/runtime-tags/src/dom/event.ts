@@ -30,8 +30,8 @@ export const delegate = (type: string, handler: EventListener) =>
   ((handler as any)[1 + type] ||=
     (document.addEventListener(type, handler, true), 1));
 
-// Installed by `<draft>` under patches (`patches/action`): an act around the page's
-// handlers of a link click or submit, which the navigation it starts claims.
+// Installed by a router (`routeActs`): an act around the page's handlers of a link
+// click or submit, which the navigation it starts claims.
 let openDispatch: ((ev: Event) => undefined | (() => void)) | undefined;
 export const installDispatchActs = (open: NonNullable<typeof openDispatch>) =>
   (openDispatch = open);

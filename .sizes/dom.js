@@ -1,4 +1,4 @@
-// size: 27805 (min) 10527 (brotli)
+// size: 27852 (min) 10515 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -591,13 +591,13 @@ function flush() {
   (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
 }
 function wrapFlush(wrap) {
-  wrapped = wrap(flush, flushInFrame);
+  ((wrapped = wrap(flush, flushInFrame)), channel && (channel.port1.onmessage = wrapped));
 }
 function flushInFrame() {
   ((isScheduled = 1), triggerMacroTask(), run());
 }
 function triggerMacroTask() {
-  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = flush)),
+  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = wrapped || flush)),
     channel.port2.postMessage(0));
 }
 function _let(id, fn) {
@@ -2267,7 +2267,8 @@ function _action(store, id, readFn, pending, registerId) {
     return ((call.pending = !!open.n), call);
   };
   return (
-    installActs(),
+    wrapFlushForActs(),
+    installShowing(),
     (navigating = navigates),
     registerId && (_resumed[registerId] = create),
     (scope) => store(scope, create(scope))
@@ -2322,14 +2323,15 @@ function runReset(changes) {
   for (let change of changes) change();
   ((act = prev), end(mine, 1));
 }
-function installActs() {
+function wrapFlushForActs() {
   flushWrapped ||=
     (wrapFlush((flush, flushInFrame) => (_) => {
       dispatched.length ? requestAnimationFrame(flushInFrame) : flush();
     }),
-    installActShowsPending(isShowing),
-    (show = showAct),
     1);
+}
+function installShowing() {
+  (installActShowsPending(isShowing), (show = showAct));
 }
 function isShowing() {
   return showing;

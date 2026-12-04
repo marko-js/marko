@@ -23,7 +23,6 @@ const $mounted = /*@__PURE__*/ _fill_let("a3", 5, ($scope) => $if($scope, $scope
 const $setup__script = _script("a2", ($scope) => $mounted($scope, true));
 
 // components/child.marko
-var child_exports = /* @__PURE__ */ __exportAll({});
 const $template = "<button><!>:<!></button>";
 const $walks = " D%c%l";
 const $count = /*@__PURE__*/ _fill_let("b1", 6, ($scope) => _text($scope.c, $scope.g));

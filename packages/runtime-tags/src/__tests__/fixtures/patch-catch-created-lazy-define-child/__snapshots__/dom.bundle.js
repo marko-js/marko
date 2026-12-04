@@ -16,7 +16,6 @@ const $Lazy_content__setup = ($scope) => {
 };
 
 // child.marko
-var child_exports = /* @__PURE__ */ __exportAll({});
 const $template = "<button><!>:<!></button>";
 const $walks = " D%c%l";
 const $count = /*@__PURE__*/ _fill_let("a1", 6, ($scope) => _text($scope.c, $scope.g));

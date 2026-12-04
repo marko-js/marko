@@ -5,13 +5,13 @@
       "brotli": 84
     },
     "template.marko.page.mjs": {
-      "min": 996,
-      "brotli": 554
+      "min": 1634,
+      "brotli": 842
     },
     "route-pg.mjs": {
       "total": {
-        "min": 3131,
-        "brotli": 1504
+        "min": 3136,
+        "brotli": 1495
       },
       "files": {
         "tags/file-store.marko": 289,
@@ -21,8 +21,8 @@
       }
     },
     "shared": {
-      "min": 13149,
-      "brotli": 5858
+      "min": 13363,
+      "brotli": 5950
     }
   },
   "html": {

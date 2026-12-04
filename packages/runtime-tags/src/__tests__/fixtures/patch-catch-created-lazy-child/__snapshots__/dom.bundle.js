@@ -10,7 +10,6 @@ const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
 const $catch_content = _content$1("b2", "<b> </b><!><!>", "D l%/&", $catch_content__setup, $catch_content__$params);
 
 // child.marko
-var child_exports = /* @__PURE__ */ __exportAll({});
 const $template = "<button><!>:<!></button>";
 const $walks = " D%c%l";
 const $count = /*@__PURE__*/ _fill_let("a1", 6, ($scope) => _text($scope.c, $scope.g));
