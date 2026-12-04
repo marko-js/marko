@@ -132,6 +132,9 @@ patch, fill, structural param, shell).
   a fresh `<form>` the patch rendered in its place needs none. The page knows
   the form from `window.event`: a router calls `patch()` inside the submit's
   dispatch.
+- **Routed acts.** A router calls `routeActs()` once as it installs: a routed link
+  click's or submit's handlers run in an act its `patch()` claims, whose render
+  waits for the frame (`dom/action.ts`).
 - **Transport.** `patch($global, signal)` gives a navigation's request headers
   and the apply for its response, which the signal stops. `x-marko-patch` is
   `<build>;<held-shell token>`: the server's build (the integration names it
