@@ -19,12 +19,12 @@ type Act = {
   a: unknown;
   l: Leave[];
   e?: Event;
-  r?: ((leaves: Leave[]) => unknown)[];
+  r?: ((mine: Act) => unknown)[];
 };
 type Leave = (answered: unknown) => void;
-// A draft's hold: its latest source, the acts holding it, what it showed before them
-// and whether that was a change, and whether one got an answer.
-type Hold = { s: unknown; n: number; b: unknown; o: unknown; a: unknown };
+// A draft's hold: its latest source, the act holding it, what the draft showed before
+// the acts that held it and whether that was a change, and whether one got an answer.
+type Hold = { s: unknown; t: Act | 0; b: unknown; o: unknown; a: unknown };
 type Action = ((...args: unknown[]) => unknown) & { pending: boolean };
 
 // The act running synchronously: a draft assigned now joins it.
@@ -35,7 +35,7 @@ let dispatched: Act[] = [];
 let held: Act[] | undefined;
 // The changes a link click's or submit's handlers make, which its navigation's
 // claim makes its act's (patches only, `openDispatchAct`).
-let dispatchJoins: ((leaves: Leave[]) => unknown)[] | undefined;
+let dispatchJoins: ((mine: Act) => unknown)[] | undefined;
 // The live patch's signal and the acts it claimed (`claimActs`).
 let claimer: AbortSignal | undefined;
 let claimed: Act[] = [];
@@ -137,24 +137,25 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
       else follow(scope, value);
     } else {
       const shown = scope[valueAccessor];
-      // An act joins a hold acts keep; any other change starts a hold of its own,
-      // unlinking the acts holding the last.
+      // An act takes over a hold an open act keeps; any other change starts a hold
+      // of its own, unlinking the act holding the last.
       const joined: Hold =
-        act && hold && hold.n
+        act && hold && hold.t && hold.t.n
           ? hold
           : (scope[holdAccessor] = {
               s: hold ? hold.s : shown,
-              n: 0,
+              t: 0,
               b: shown,
               o: !!hold,
               a: 0,
-            });
-      const join = (leaves: Leave[]) => {
-        joined.n++;
-        leaves.push((answered) => {
+            } satisfies Hold);
+      const join = (mine: Act) => {
+        joined.t = mine;
+        mine.l.push((answered) => {
+          // Any act that held it may answer it; only the last to change it ends it.
           if (
             scope[holdAccessor] === joined &&
-            ((joined.a ||= answered), !--joined.n)
+            ((joined.a ||= answered), joined.t === mine)
           ) {
             if (joined.a || !joined.o) {
               scope[holdAccessor] = 0;
@@ -166,11 +167,11 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
         });
       };
       if (act) {
-        join(act.l);
+        join(act);
       } else if (dispatchJoins) {
         // Outside any act until the dispatch's navigation claims it, if still the latest.
         dispatchJoins.push(
-          (leaves) => scope[holdAccessor] === joined && join(leaves),
+          (mine) => scope[holdAccessor] === joined && join(mine),
         );
       }
       assign(scope, value);
@@ -215,7 +216,7 @@ export function claimActs(signal: AbortSignal) {
     }
   };
   for (const mine of dispatched.splice(0).concat(held?.splice(0) || [])) {
-    for (const join of mine.r || []) join(mine.l);
+    for (const join of mine.r || []) join(mine);
     claimed.push(mine);
   }
   claimer = signal;

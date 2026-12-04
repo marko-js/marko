@@ -16,8 +16,9 @@ function settle(index: number, how: "resolve" | "reject") {
   };
 }
 
-// Two acts hold one change: the first's answer shows the source though the last
-// gets none. Alone, an act with no answer undoes to the change made before it.
+// The last act to change a draft ends its hold, and an earlier act's answer counts:
+// the source shows though the last gets none. Alone, an act with no answer undoes
+// to the change made before it.
 export const config: TestConfig = {
   steps: [
     {},

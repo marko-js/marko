@@ -41,31 +41,6 @@ click(document, "button");
 ```
 ```html
 <p>
-  staying
-</p>
-<a
-  href="/next"
->
-  navigate
-</a>
-<button>
-  stay
-</button>
-```
-## Change
-```
-UPDATE: p::text "navigating" => "staying"
-```
-
-# Update
-```js
-const window = document.defaultView;
-window.dispatchEvent(
-  new window.PageTransitionEvent("pageshow", { persisted: true }),
-);
-```
-```html
-<p>
   source
 </p>
 <a
@@ -79,5 +54,14 @@ window.dispatchEvent(
 ```
 ## Change
 ```
+UPDATE: p::text "navigating" => "source"
 UPDATE: p::text "staying" => "source"
+```
+
+# Update
+```js
+const window = document.defaultView;
+window.dispatchEvent(
+  new window.PageTransitionEvent("pageshow", { persisted: true }),
+);
 ```

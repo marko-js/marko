@@ -1,4 +1,4 @@
-// size: 27614 (min) 10411 (brotli)
+// size: 27622 (min) 10410 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -2277,26 +2277,26 @@ function _draft(id, fn) {
       else {
         let shown = scope[valueAccessor],
           joined =
-            act && hold && hold.n
+            act && hold && hold.t && hold.t.n
               ? hold
               : (scope[holdAccessor] = {
                   s: hold ? hold.s : shown,
-                  n: 0,
+                  t: 0,
                   b: shown,
                   o: !!hold,
                   a: 0,
                 }),
-          join = (leaves) => {
-            (joined.n++,
-              leaves.push((answered) => {
+          join = (mine) => {
+            ((joined.t = mine),
+              mine.l.push((answered) => {
                 scope[holdAccessor] === joined &&
-                  ((joined.a ||= answered), !--joined.n) &&
+                  ((joined.a ||= answered), joined.t === mine) &&
                   (joined.a || !joined.o
                     ? ((scope[holdAccessor] = 0), assign(scope, joined.s))
                     : assign(scope, joined.b));
               }));
           };
-        (act && join(act.l), assign(scope, value));
+        (act && join(act), assign(scope, value));
       }
       return value;
     }

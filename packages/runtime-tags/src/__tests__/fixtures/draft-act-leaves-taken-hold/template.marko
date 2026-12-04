@@ -1,0 +1,14 @@
+<let/saved="a"/>
+<draft/d=saved/>
+<action/save(next: string) {
+  d = next;
+  return new Promise<void>((resolve) => {
+    ((globalThis as any).settles ||= {})[next] = () => {
+      saved = next;
+      resolve();
+    };
+  });
+}/>
+<p>${d}</p>
+<button onClick() { save("b") }>b</button>
+<button onClick() { save("c") }>c</button>

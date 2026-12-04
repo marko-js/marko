@@ -12,7 +12,8 @@ function restore(document: Document) {
   );
 }
 
-// A draft holds one change, the latest, until every act that made it ends.
+// A draft belongs to the last act that changed it: that act's end, with no answer,
+// returns it to its source while the earlier act still waits.
 export const config: TestConfig = {
   steps: [
     {},
