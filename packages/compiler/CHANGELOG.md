@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.44.1
+
+### Patch Changes
+
+- [#4796](https://github.com/marko-js/marko/pull/4796) [`956bb61`](https://github.com/marko-js/marko/commit/956bb61c7f468fbe33f6ead8ec04fe65683b60c0) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - With `modules: "cjs"`, write `exports.__esModule = true` only when the template has an export, as Babel did, so a hydrate entry no longer writes to `exports`.
+
 ## 5.44.0
 
 ### Minor Changes

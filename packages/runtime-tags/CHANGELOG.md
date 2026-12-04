@@ -1,5 +1,21 @@
 # @marko/runtime-tags
 
+## 6.5.5
+
+### Patch Changes
+
+- [#4804](https://github.com/marko-js/marko/pull/4804) [`46e1580`](https://github.com/marko-js/marko/commit/46e1580f93e28b8a0efc5df41348ba3efce907a4) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Name the runtime helpers only debug output calls `_debug_…`, so the debug runtime builds from the same entries as the optimized one.
+
+- [#4800](https://github.com/marko-js/marko/pull/4800) [`f546c97`](https://github.com/marko-js/marko/commit/f546c974b4ef04e71b115e913b4110585f4cf4b3) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Trim the client runtime: the scheduler runs its microtask flush and its trailing flush through one function.
+
+- [#4805](https://github.com/marko-js/marko/pull/4805) [`8e442fb`](https://github.com/marko-js/marko/commit/8e442fb2dd9a34707b72a48612d9932c78ec766a) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - A value that a function reads from its scope slot later, such as a change handler an assignment calls, now renders its current value where its own signal renders it, rather than `undefined`.
+
+- [#4803](https://github.com/marko-js/marko/pull/4803) [`eea62fd`](https://github.com/marko-js/marko/commit/eea62fd375326d44bcbd3071e5c0c896d7eca876) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Render an `<await>` body once when its promise is replaced while pending: a superseded promise that settles before the flush replacing it no longer renders the body with its value, runs the body's effects twice, or renders `@catch` in place of the value that replaced it.
+
+- [#4805](https://github.com/marko-js/marko/pull/4805) [`8e442fb`](https://github.com/marko-js/marko/commit/8e442fb2dd9a34707b72a48612d9932c78ec766a) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Fix a tag variable read by a function in its own tag's input, such as `<let/a={ v: b, self: () => a }/>`. The value no longer depends on itself, so the client no longer throws `Cannot access … before initialization` or leaves the value unset. Reading the variable outside a function in its own tag's name, arguments, spread attributes or attribute tags is now a compile error, as it already was in an attribute.
+- Updated dependencies [[`956bb61`](https://github.com/marko-js/marko/commit/956bb61c7f468fbe33f6ead8ec04fe65683b60c0)]:
+  - @marko/compiler@5.44.1
+
 ## 6.5.4
 
 ### Patch Changes

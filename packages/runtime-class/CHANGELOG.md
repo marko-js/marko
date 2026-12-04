@@ -1,5 +1,14 @@
 # Change Log
 
+## 5.43.4
+
+### Patch Changes
+
+- [#4798](https://github.com/marko-js/marko/pull/4798) [`69094cd`](https://github.com/marko-js/marko/commit/69094cdfb9cf0cb639ddf25fcfdf65a8abff25bc) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Fix Marko 5 components being destroyed while still rendered: drop a keyed fragment's key when the element containing it is removed, and keep a component that a morph detaches and then reuses.
+- Updated dependencies [[`46e1580`](https://github.com/marko-js/marko/commit/46e1580f93e28b8a0efc5df41348ba3efce907a4), [`956bb61`](https://github.com/marko-js/marko/commit/956bb61c7f468fbe33f6ead8ec04fe65683b60c0), [`f546c97`](https://github.com/marko-js/marko/commit/f546c974b4ef04e71b115e913b4110585f4cf4b3), [`8e442fb`](https://github.com/marko-js/marko/commit/8e442fb2dd9a34707b72a48612d9932c78ec766a), [`eea62fd`](https://github.com/marko-js/marko/commit/eea62fd375326d44bcbd3071e5c0c896d7eca876), [`8e442fb`](https://github.com/marko-js/marko/commit/8e442fb2dd9a34707b72a48612d9932c78ec766a)]:
+  - @marko/runtime-tags@6.5.5
+  - @marko/compiler@5.44.1
+
 ## 5.43.3
 
 ### Patch Changes
