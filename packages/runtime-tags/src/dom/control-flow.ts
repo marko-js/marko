@@ -59,8 +59,8 @@ import {
 import { type Signal, subscribeToScopeSet } from "./signals";
 import { getDebugKey } from "./walker";
 
-// Installed by `<action>`: whether an act showing its pending state is open, which
-// keeps each `<await>` body already shown, with no `@placeholder`, while it pends.
+// Installed with acts (`installActs`): whether an act showing its pending state is
+// open, which keeps each `<await>` body already shown, with no `@placeholder`, while it pends.
 let actShowsPending: undefined | (() => unknown);
 export function installActShowsPending(shows: () => unknown) {
   actShowsPending = shows;
