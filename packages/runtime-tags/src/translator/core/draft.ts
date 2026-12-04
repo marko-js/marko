@@ -79,13 +79,16 @@ export default {
       if (!node.extra?.[kAssigned]) {
         return ConstTag.translate.exit(tag);
       }
-      const { value } = node.attributes[0] as t.MarkoAttribute;
       const section = getSection(tag);
-      const binding = node.var!.extra!.binding!;
 
       if (isOutputDOM()) {
-        const signal = initValue(binding, "_draft");
-        addValue(section, node.extra, signal, value);
+        const signal = initValue(node.var!.extra!.binding!, "_draft");
+        addValue(
+          section,
+          node.extra,
+          signal,
+          (node.attributes[0] as t.MarkoAttribute).value,
+        );
         signal.buildAssignment = (valueSection, assignedValue) => {
           if (signalHasWork(signal)) {
             return t.callExpression(signal.identifier, [
@@ -95,10 +98,17 @@ export default {
           }
         };
       } else {
-        translateVar(tag, value, "let");
+        translateVar(
+          tag,
+          (node.attributes[0] as t.MarkoAttribute).value,
+          "let",
+        );
         // A patch fills it in place, as it does a controlled `<let>` whose handler is set.
         if (isPatch()) {
-          getLetChanges(section).set(binding, t.numericLiteral(1));
+          getLetChanges(section).set(
+            node.var!.extra!.binding!,
+            t.numericLiteral(1),
+          );
         }
       }
 

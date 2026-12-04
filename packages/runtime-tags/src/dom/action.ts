@@ -92,7 +92,6 @@ export function _action(
     };
     const call = ((...args: unknown[]) => {
       const prev = act;
-      const ev = window.event;
       const mine: Act = (act = {
         n: 1,
         a: 0,
@@ -128,9 +127,9 @@ export function _action(
       } finally {
         act = prev;
         // A cancelable dispatch holds it open until it is classified.
-        if (ev?.cancelable) {
+        if (window.event?.cancelable) {
           mine.n++;
-          mine.e = ev;
+          mine.e = window.event;
           dispatch(mine);
         }
         end(mine, 0);
@@ -168,7 +167,6 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
       if (hold) hold.s = value;
       else follow(scope, value);
     } else {
-      const shown = scope[valueAccessor];
       // An `async` action's change after an `await` is its act's.
       const owner = act || asyncAct?.();
       // An act takes over a hold an act keeps; any other change starts a hold of its
@@ -177,9 +175,9 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
         owner && hold && hold.t
           ? hold
           : (scope[holdAccessor] = {
-              s: hold ? hold.s : shown,
+              s: hold ? hold.s : scope[valueAccessor],
               t: 0,
-              b: shown,
+              b: scope[valueAccessor],
               o: !!hold,
               a: 0,
             } satisfies Hold);

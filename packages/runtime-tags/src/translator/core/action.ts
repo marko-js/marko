@@ -92,16 +92,18 @@ export default {
       valueAttr?.value,
     ]);
     setDerivedFrom(binding, tagExtra);
-    const { referencePaths } = tag.scope.getBinding(
-      (tag.node.var as t.Identifier).name,
-    )!;
-    if (referencePaths.some(isEscapingRead)) tagExtra[kEscapes] = true;
+    if (
+      tag.scope
+        .getBinding((tag.node.var as t.Identifier).name)!
+        .referencePaths.some(isEscapingRead)
+    ) {
+      tagExtra[kEscapes] = true;
+    }
     if (valueAttr) {
-      const fn = (valueAttr.value as t.Identifier).extra!.binding!;
-      tagExtra[kFn] = fn;
+      tagExtra[kFn] = (valueAttr.value as t.Identifier).extra!.binding!;
       // A call after resume reads the function, so the server writes it.
       onFinalizeReferences(() => {
-        if (!binding.pruned) addReason(ensureSlot(fn), ALWAYS);
+        if (!binding.pruned) addReason(ensureSlot(tagExtra[kFn]!), ALWAYS);
       });
     }
   },
@@ -119,7 +121,6 @@ export default {
       const registerId = getResumeRegistryId(section, binding, "action");
 
       if (isOutputDOM()) {
-        const fn = tagExtra[kFn];
         const signal = initValue(binding, "_let");
         const store = signal.build!;
         const pending =
@@ -133,10 +134,10 @@ export default {
             resumes ? "_action_resume" : "_action",
             store(),
             getScopeAccessorLiteral(binding, true, true),
-            fn &&
+            tagExtra[kFn] &&
               t.arrowFunctionExpression(
                 [scopeIdentifier],
-                createScopeReadExpression(fn.canonical, section),
+                createScopeReadExpression(tagExtra[kFn].canonical, section),
               ),
             tagExtra[kEscapes]
               ? t.numericLiteral(1)
@@ -172,21 +173,21 @@ export default {
 // A read the variable leaves as it is (a call, `.pending`, a native element's
 // handler) keeps it one callable; anything else may hold it, so it is replaced.
 function isEscapingRead(ref: t.NodePath) {
-  const { node, parent, parentPath } = ref;
+  const { parent } = ref;
   switch (parent.type) {
     case "CallExpression":
     case "OptionalCallExpression":
-      return parent.callee !== node;
+      return parent.callee !== ref.node;
     case "MemberExpression":
     case "OptionalMemberExpression":
       return (
-        parent.object !== node ||
+        parent.object !== ref.node ||
         getMemberExpressionPropString(parent) !== "pending"
       );
     case "MarkoAttribute":
       return !(
         isEventHandler(parent.name) &&
-        isNativeTag(parentPath!.parentPath as t.NodePath<t.MarkoTag>)
+        isNativeTag(ref.parentPath!.parentPath as t.NodePath<t.MarkoTag>)
       );
     default:
       return true;
