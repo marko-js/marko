@@ -1,3 +1,5 @@
+import assert from "node:assert";
+
 import type { TestConfig } from "../../main.test";
 import { wait } from "../../utils/resolve";
 
@@ -28,7 +30,11 @@ async function bumpThenGo(document: Document) {
 async function bumpFrameThenGo(document: Document) {
   document.querySelector<HTMLElement>("button.bump")!.click();
   await new Promise(document.defaultView!.requestAnimationFrame);
-  document.querySelector<HTMLElement>("button.go")!.click();
+  const go = document.querySelector<HTMLElement>("button.go")!;
+  go.click();
+  // The trailing flush's task ran: it left the act's render to the frame.
+  await new Promise(setImmediate);
+  assert.equal(go.textContent, "idle");
   await new Promise(document.defaultView!.requestAnimationFrame);
   await new Promise(setImmediate);
 }

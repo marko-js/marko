@@ -99,7 +99,11 @@ UPDATE: .go::text "pending" => "idle"
 ```js
 document.querySelector("button.bump").click();
 await new Promise(document.defaultView.requestAnimationFrame);
-document.querySelector("button.go").click();
+const go = document.querySelector("button.go");
+go.click();
+// The trailing flush's task ran: it left the act's render to the frame.
+await new Promise(setImmediate);
+assert.equal(go.textContent, "idle");
 await new Promise(document.defaultView.requestAnimationFrame);
 await new Promise(setImmediate);
 ```
