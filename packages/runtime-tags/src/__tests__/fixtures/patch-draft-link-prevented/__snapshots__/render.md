@@ -23,6 +23,28 @@ document.querySelector("a.stay").click();
 await new Promise(document.defaultView.requestAnimationFrame);
 await new Promise(setImmediate);
 ```
+```html
+<a
+  class="stay"
+  href="/next"
+>
+  stay
+</a>
+<a
+  class="go"
+  href="/next"
+>
+  go
+</a>
+<p>
+  1
+</p>
+```
+## Change
+```
+UPDATE: p::text "1" => "1"
+UPDATE: p::text "2" => "1"
+```
 
 # Update assertShown
 

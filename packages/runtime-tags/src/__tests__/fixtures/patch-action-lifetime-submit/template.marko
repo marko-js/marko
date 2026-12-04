@@ -1,0 +1,12 @@
+<let/receipt=null as null | Promise<string>/>
+<action/send() {
+  receipt = new Promise<string>((resolve) => {
+    (globalThis as any).settleReceipt = resolve;
+  });
+}/>
+<form method="POST" action="/send" onSubmit=send>
+  <button>${send.pending ? "sending" : "send"}</button>
+</form>
+<if=receipt>
+  <await|r|=receipt><i>${r}</i></await>
+</if>

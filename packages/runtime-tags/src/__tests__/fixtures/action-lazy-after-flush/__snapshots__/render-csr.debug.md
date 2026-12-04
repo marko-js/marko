@@ -91,6 +91,8 @@ await new Promise(setImmediate);
 ## Change
 ```
 UPDATE: .bump::text "1" => "2"
+UPDATE: .go::text "idle" => "idle"
+UPDATE: .go::text "pending" => "idle"
 ```
 
 # Update
@@ -121,4 +123,6 @@ await new Promise(setImmediate);
 ## Change
 ```
 UPDATE: .bump::text "2" => "3"
+UPDATE: .go::text "idle" => "idle"
+UPDATE: .go::text "pending" => "idle"
 ```

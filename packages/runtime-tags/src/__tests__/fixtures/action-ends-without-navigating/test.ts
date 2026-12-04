@@ -1,7 +1,7 @@
 import type { TestConfig } from "../../main.test";
 
-// Each act's click starts no navigation of this document, so the act ends in
-// the frame before its flush renders: `pending` never shows, until the last.
+// Each act's click starts no navigation of this document, so the act ends with its
+// update's render: `pending` renders and returns to `idle` within that frame, until the last.
 async function click(
   document: Document,
   text: string,

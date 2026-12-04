@@ -70,6 +70,28 @@ await Promise.resolve();
 assert.equal(document.querySelector("a.next").textContent, "5");
 await new Promise(document.defaultView.requestAnimationFrame);
 ```
+```html
+<a
+  class="next"
+  href="/next"
+>
+  5
+</a>
+<a
+  class="top"
+  href="#top"
+>
+  top
+</a>
+<button>
+  fifty
+</button>
+```
+## Change
+```
+UPDATE: .next::text "100" => "5"
+UPDATE: .next::text "5" => "5"
+```
 
 # Update `{"page":7}`
 ```html

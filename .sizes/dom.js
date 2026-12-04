@@ -1,4 +1,4 @@
-// size: 27852 (min) 10515 (brotli)
+// size: 28355 (min) 10708 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -44,6 +44,8 @@ let abortsEnabled;
 let subscriptionsEnabled;
 let delegate = (type, handler) =>
   (handler[1 + type] ||= (document.addEventListener(type, handler, !0), 1));
+let openDispatch;
+let installDispatchActs = (open) => (openDispatch = open);
 let parsers = {};
 let nextScopeId = 1e6;
 let collectingScopes;
@@ -89,7 +91,7 @@ let inputType = "";
 let runFormReset;
 let controllableScripts = {};
 let controllableSpreadHelpers = {};
-let actShowsPending;
+let actAwaits$1;
 let _if = /*@__PURE__*/ withBranches((nodeAccessor, ...branchesArgs) => {
   nodeAccessor = decodeAccessor(nodeAccessor);
   let branchAccessor = "D" + nodeAccessor,
@@ -524,10 +526,12 @@ function _on(element, type, handler) {
   (delegate(type, handleDelegated), (element[1 + type] = handler || null));
 }
 function handleDelegated(ev) {
-  let target = !rendering && ev.target;
+  let target = !rendering && ev.target,
+    close = openDispatch?.(ev);
   for (; target;)
     (target[1 + ev.type]?.(ev, target),
       (target = ev.bubbles && !ev.cancelBubble && target.parentNode));
+  close?.();
 }
 function parseHTML(html, ns) {
   let parser = (parsers[ns] ||= document.createElementNS(ns, "template"));
@@ -1732,8 +1736,8 @@ function _controllable_open(scope, nodeAccessor, nextAttrs) {
       /^open(?:Change)?$/
     );
 }
-function installActShowsPending(shows) {
-  actShowsPending = shows;
+function installActAwaits(awaits) {
+  actAwaits$1 = awaits;
 }
 function _await_promise(nodeAccessor, params) {
   nodeAccessor = decodeAccessor(nodeAccessor);
@@ -1756,7 +1760,12 @@ function _await_promise(nodeAccessor, params) {
     awaitPromise = (scope, promise) => {
       isPromise(scope[promiseAccessor]) || (scope[promiseAccessor] = 0);
       let awaitBranch = scope[branchAccessor],
-        keepsBody = actShowsPending && awaitBranch && !awaitBranch.V && actShowsPending(),
+        keepsBody =
+          actAwaits$1 &&
+          isPromise(promise) &&
+          actAwaits$1(promise) &&
+          awaitBranch &&
+          !awaitBranch.V,
         tryBranch =
           scope[tryAccessor] ||
           (isPromise(promise) && !keepsBody && findTryWithPlaceholder(scope)) ||
@@ -2205,10 +2214,15 @@ function getSelectorOrResolve(selector, resolve) {
 }
 // packages/runtime-tags/dist/dom.mjs
 let act;
-let showing = 0;
-let show;
+let runActs = [];
+let runActsId;
+let asyncActs = [];
+let asyncAct;
+let afterRun;
+let renderEnded;
 let dispatched = [];
 let held;
+let handledRun;
 let flushWrapped;
 let navigating;
 function navigates(ev) {
@@ -2248,18 +2262,22 @@ function _action(store, id, readFn, pending, registerId) {
             a: 0,
             l: [(_) => --open.n || flip()],
           });
-        (open.n++ || flip(), pending !== 1 && pending && show(mine));
+        (open.n++ || flip(), pending !== 1 && pending && (mine.p = 1), renders(mine));
         try {
           let result = readFn ? readFn(scope)(...args) : void 0;
-          return result instanceof Promise
-            ? (mine.n++,
-              result.then(
-                (value) => (end(mine, 1), value),
-                (error) => {
-                  throw (end(mine, 0), error);
-                },
-              ))
-            : result;
+          if (result instanceof Promise) {
+            (mine.n++, asyncActs.push(mine));
+            let settled = (answered) => {
+              (asyncActs.splice(asyncActs.indexOf(mine), 1), end(mine, answered));
+            };
+            return result.then(
+              (value) => (settled(1), value),
+              (error) => {
+                throw (settled(0), error);
+              },
+            );
+          }
+          return result;
         } finally {
           ((act = prev), ev?.cancelable && (mine.n++, (mine.e = ev), dispatch(mine)), end(mine, 0));
         }
@@ -2268,7 +2286,9 @@ function _action(store, id, readFn, pending, registerId) {
   };
   return (
     wrapFlushForActs(),
-    installShowing(),
+    installRenders(),
+    installDispatchActs(markHandled),
+    (asyncAct = newestAsyncAct),
     (navigating = navigates),
     registerId && (_resumed[registerId] = create),
     (scope) => store(scope, create(scope))
@@ -2286,8 +2306,9 @@ function _draft(id, fn) {
       if (rendering) hold ? (hold.s = value) : follow(scope, value);
       else {
         let shown = scope[valueAccessor],
+          owner = act || asyncAct?.(),
           joined =
-            act && hold && hold.t
+            owner && hold && hold.t
               ? hold
               : (scope[holdAccessor] = {
                   s: hold ? hold.s : shown,
@@ -2298,7 +2319,7 @@ function _draft(id, fn) {
                 }),
           join = (mine) => {
             ((joined.t = mine),
-              show?.(mine),
+              (mine.p = 1),
               mine.l.push((answered) => {
                 scope[holdAccessor] === joined &&
                   ((joined.a ||= answered), joined.t === mine) &&
@@ -2307,7 +2328,7 @@ function _draft(id, fn) {
                     : assign(scope, joined.b));
               }));
           };
-        (act && join(act), assign(scope, value));
+        (owner && join(owner), assign(scope, value));
       }
       return value;
     }
@@ -2326,21 +2347,47 @@ function runReset(changes) {
 function wrapFlushForActs() {
   flushWrapped ||=
     (wrapFlush((flush, flushInFrame) => (_) => {
-      dispatched.length ? requestAnimationFrame(flushInFrame) : flush();
+      if (asyncAct && handledRun !== runId) for (let mine of asyncActs) renders(mine);
+      dispatched.length
+        ? requestAnimationFrame(afterRun ? (_) => (flushInFrame(), afterRun()) : flushInFrame)
+        : (flush(), afterRun?.());
     }),
     1);
 }
-function installShowing() {
-  (installActShowsPending(isShowing), (show = showAct));
+function installRenders() {
+  (installActAwaits(actAwaits), (afterRun = runEnded));
 }
-function isShowing() {
-  return showing;
+function renders(mine) {
+  (runActsId !== runId && ((runActs = []), (runActsId = runId)),
+    runActs.includes(mine) ||
+      (runActs.push(mine), mine.n++, pendingEffects.push(endRender, mine), schedule()));
 }
-function showAct(mine) {
-  mine.p || ((mine.p = 1), showing++, mine.l.push(unshow));
+function endRender(mine) {
+  (end(mine, 0), (renderEnded ||= +!mine.n));
 }
-function unshow() {
-  showing--;
+function runEnded() {
+  renderEnded && ((renderEnded = 0), run());
+}
+function actAwaits(promise) {
+  if (runActsId === runId) {
+    if (promise instanceof Promise)
+      for (let mine of runActs)
+        (mine.n++,
+          promise.then(
+            (_) => (renders(mine), end(mine, 1)),
+            (_) => (renders(mine), end(mine, 0)),
+          ));
+    return runActs.some(isShowing);
+  }
+}
+function isShowing(mine) {
+  return mine.p;
+}
+function newestAsyncAct() {
+  return window.event ? void 0 : asyncActs.at(-1);
+}
+function markHandled(_) {
+  handledRun = runId;
 }
 function dispatch(mine) {
   (dispatched.push(mine) < 2 && requestAnimationFrame(classify), schedule());

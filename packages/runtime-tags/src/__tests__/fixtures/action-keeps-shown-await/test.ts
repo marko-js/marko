@@ -18,9 +18,9 @@ function settle(name: string, value: string) {
   };
 }
 
-// An act a draft shows as pending keeps every `<await>` body already shown while
-// its value pends, with or without a `@placeholder`; a change outside the act that
-// unlinks the draft leaves the act showing, so another await it makes pend is kept too.
+// An act a draft shows as pending keeps every `<await>` body its own update made
+// pending, with or without a `@placeholder`. An `<await>` another button's handler
+// makes pending meanwhile is not the act's update: it shows the placeholder.
 export const config: TestConfig = {
   steps: [
     {},

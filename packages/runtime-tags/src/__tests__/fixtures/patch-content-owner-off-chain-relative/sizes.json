@@ -1,8 +1,8 @@
 {
   "dom": {
     "template.marko.page.mjs": {
-      "min": 15138,
-      "brotli": 6504
+      "min": 15157,
+      "brotli": 6506
     }
   },
   "html": {

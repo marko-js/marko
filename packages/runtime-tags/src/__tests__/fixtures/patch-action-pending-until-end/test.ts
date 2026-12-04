@@ -16,7 +16,7 @@ const idle = named(async function assertIdle(document: Document) {
   // The patch ends once its body has, some tasks after its last flush applied.
   const link = document.querySelector("a")!;
   for (let i = 100; i-- && link.textContent !== "idle";) {
-    await new Promise(setImmediate);
+    await new Promise(document.defaultView!.requestAnimationFrame);
   }
   assert.equal(link.textContent, "idle");
 });

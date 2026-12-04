@@ -59,5 +59,30 @@ document.querySelector("form").requestSubmit();
 await new Promise(document.defaultView.requestAnimationFrame);
 await new Promise(setImmediate);
 ```
+```html
+<form
+  action="/send"
+  method="POST"
+>
+  <input
+    default-value="src"
+    name="msg"
+    value="msg typed"
+  />
+  <input
+    default-value="p1"
+    name="plain"
+    value="plain typed"
+  />
+</form>
+<p>
+  msg typed
+</p>
+```
+## Change
+```
+UPDATE: p::text "" => "msg typed"
+UPDATE: p::text "msg typed" => "msg typed"
+```
 
 # Update assertUndone

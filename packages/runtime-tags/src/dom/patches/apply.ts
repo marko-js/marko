@@ -115,6 +115,12 @@ let waitFlush:
 let claimActs: ((signal: AbortSignal) => (answered: 1) => void) | undefined;
 export const installClaimActs = (claim: NonNullable<typeof claimActs>) =>
   (claimActs = claim);
+// Installed by the tags whose acts' update renders (`patches/action`): a flush renders
+// the update of the acts its patch claimed.
+let renderClaimed: undefined | (() => void);
+export const installClaimRenders = (
+  render: NonNullable<typeof renderClaimed>,
+) => (renderClaimed = render);
 
 // A pending `<await>` body holding the submitted form holds its reset until a
 // flush patches that body (`patchScope`), as a document's stream brings it then.
@@ -267,6 +273,8 @@ export function patch(
     const settle = (applied: unknown) =>
       waits && (applied ? --waits || done(1) : done((waits = 0)));
     flushWait = (_?: never) => (waits++, settle);
+    // A flush renders the update of the acts the patch claimed.
+    renderClaimed?.();
     settle(
       runFlush(render, (_?: never) => {
         render.r = [

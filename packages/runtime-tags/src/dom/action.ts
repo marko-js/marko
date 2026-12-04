@@ -5,10 +5,11 @@ import {
   ReservedId,
   type Scope,
 } from "../common/types";
-import { installActShowsPending } from "./control-flow";
+import { installActAwaits } from "./control-flow";
 import { installFormReset } from "./controllable";
+import { installDispatchActs } from "./event";
 import { navigates } from "./navigates";
-import { queueRender, rendering } from "./queue";
+import { pendingEffects, queueRender, rendering, run, runId } from "./queue";
 import { _resumed } from "./resume";
 import { schedule, wrapFlush } from "./schedule";
 import { _const, _let, type Signal, type SignalFn } from "./signals";
@@ -30,18 +31,32 @@ type Action = ((...args: unknown[]) => unknown) & { pending: boolean };
 
 // The act running synchronously: a draft assigned now joins it.
 let act: Act | undefined;
-// The open acts that show their pending state: by a draft they held, or by their
-// action's rendered `.pending`; counted where something can show it (`installShowing`).
-let showing = 0;
-let show: undefined | ((mine: Act) => void);
+// The acts whose update renders in the run `runId` named (`renders`), and that id.
+let runActs: Act[] = [];
+let runActsId: number | undefined;
+// Acts whose returned promise is pending: a change no event handler makes meanwhile
+// is their function's, after an `await` (`newestAsyncAct`, `handledRun`).
+let asyncActs: Act[] = [];
+let asyncAct: undefined | ((_?: never) => Act | undefined);
+// Installed by the tags that can show an act pending (`installRenders`): an act's
+// update's render, which matters only where an act can be shown.
+let track: undefined | ((mine: Act) => void);
+let afterRun: undefined | ((_?: never) => void);
+// An act ended as its update's run finished: what its end changed renders before paint.
+let renderEnded: undefined | 0 | 1;
 // Acts in a cancelable dispatch, classified in the frame their flush waits for.
 let dispatched: Act[] = [];
 // Acts whose dispatch navigates this document: a back/forward cache restore ends them.
 let held: Act[] | undefined;
 // The changes a link click's or submit's handlers make, and the last action they
-// started, whose act the changes join (patches only, `openDispatchAct`).
+// started, whose act the changes join (a router's `routeActs`, `openDispatchAct`).
 let dispatchJoins: ((mine: Act) => unknown)[] | undefined;
 let dispatchAction: Act | undefined;
+// Set once a router installs `openDispatchAct`, which marks the handled run itself.
+let routed: undefined | 1;
+// The run a page's event handlers last queued work for: a pending `async` action's
+// continuation renders in a run no handler fed.
+let handledRun: number | undefined;
 // The live patch's signal and the acts it claimed (`claimActs`).
 let claimer: AbortSignal | undefined;
 let claimed: Act[] = [];
@@ -89,17 +104,25 @@ export function _action(
       open.n++ || flip();
       if (dispatchJoins) dispatchAction = mine;
       // A `.pending` the template renders shows it; one passed on may not.
-      if (pending !== 1 && pending) show!(mine);
+      if (pending !== 1 && pending) mine.p = 1;
+      renders(mine);
       try {
         // An action with no function (`<action/busy/>`) only reports its acts.
         const result = readFn ? readFn(scope)(...args) : undefined;
         if (result instanceof Promise) {
+          // An `async` function's act lasts until its promise settles, and what it
+          // changes after an `await` meanwhile is the act's.
           mine.n++;
+          asyncActs.push(mine);
+          const settled = (answered: unknown) => {
+            asyncActs.splice(asyncActs.indexOf(mine), 1);
+            end(mine, answered);
+          };
           // The caller gets its settling once the act has ended with it.
           return result.then(
-            (value) => (end(mine, 1), value),
+            (value) => (settled(1), value),
             (error) => {
-              end(mine, 0);
+              settled(0);
               throw error;
             },
           );
@@ -120,7 +143,9 @@ export function _action(
     return call;
   };
   wrapFlushForActs();
-  installShowing();
+  installRenders();
+  routed || installDispatchActs(markHandled);
+  asyncAct = newestAsyncAct;
   navigating = navigates;
   if (registerId) _resumed[registerId] = create;
   return (scope: Scope) => store(scope, create(scope));
@@ -147,10 +172,12 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
       else follow(scope, value);
     } else {
       const shown = scope[valueAccessor];
+      // An `async` action's change after an `await` is its act's.
+      const owner = act || asyncAct?.();
       // An act takes over a hold an act keeps; any other change starts a hold of its
       // own, unlinking the act holding the last.
       const joined: Hold =
-        act && hold && hold.t
+        owner && hold && hold.t
           ? hold
           : (scope[holdAccessor] = {
               s: hold ? hold.s : shown,
@@ -161,7 +188,7 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
             } satisfies Hold);
       const join = (mine: Act) => {
         joined.t = mine;
-        show?.(mine);
+        mine.p = 1;
         mine.l.push((answered) => {
           // Any act that held it may answer it; only the last to change it ends it.
           if (
@@ -177,8 +204,8 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
           }
         });
       };
-      if (act) {
-        join(act);
+      if (owner) {
+        join(owner);
       } else if (dispatchJoins) {
         // Outside any act until its handlers end, then their act's if still the latest.
         dispatchJoins.push(
@@ -205,6 +232,7 @@ function runReset(changes: (() => void)[]) {
 // started, else in an act of their own, which the navigation that follows claims;
 // with none (a handler prevented it), it ends with no answer (a router's `routeActs`).
 export function openDispatchAct(ev: Event) {
+  markHandled();
   if (
     ev.type === "submit" ||
     (ev.type === "click" && (ev.target as Element).closest?.("a[href]"))
@@ -212,6 +240,7 @@ export function openDispatchAct(ev: Event) {
     const mine: Act = { n: 2, a: 0, l: [], e: ev };
     const joins: ((mine: Act) => unknown)[] = (dispatchJoins = []);
     dispatchAction = undefined;
+    track?.(mine);
     dispatch(mine);
     return (_?: never) => {
       dispatchJoins = undefined;
@@ -236,42 +265,104 @@ export function claimActs(signal: AbortSignal) {
   return endClaimed;
 }
 
+// A flush of the live patch renders its claimed acts' update.
+export function renderClaimed() {
+  for (const mine of claimed) renders(mine);
+}
+
 // A dispatch with acts moves its flush to the frame.
 export function wrapFlushForActs() {
   // A flush in a dispatch with acts waits for the frame, after the browser read the
   // form or link, where the acts were classified first.
   flushWrapped ||=
     (wrapFlush((flush, flushInFrame) => (_?: never) => {
+      // A run no event handler fed renders what a pending `async` action changed.
+      if (asyncAct && handledRun !== runId) {
+        for (const mine of asyncActs) renders(mine);
+      }
       if (dispatched.length) {
-        requestAnimationFrame(flushInFrame);
+        requestAnimationFrame(
+          afterRun ? (_) => (flushInFrame(), afterRun!()) : flushInFrame,
+        );
       } else {
         flush();
+        afterRun?.();
       }
     }),
     1);
 }
 
-// Installed by what can show an act pending (`<action>`, a patch build's `<draft>`):
-// an open act showing its pending state keeps the `<await>` bodies shown.
-export function installShowing() {
-  installActShowsPending(isShowing);
-  show = showAct;
+// Installed by `<action>` and a patch build's `<draft>`: an act's update's render and
+// the `<await>`s it starts are the act's.
+export function installRenders() {
+  installActAwaits(actAwaits);
+  track = renders;
+  afterRun = runEnded;
 }
 
-function isShowing() {
-  return showing;
-}
-
-function showAct(mine: Act) {
-  if (!mine.p) {
-    mine.p = 1;
-    showing++;
-    mine.l.push(unshow);
+// An act renders its update in the run `runId` names, and stays open until that run's
+// renders are done: an `<await>` that run makes pending is the act's (`actAwaits`).
+function renders(mine: Act) {
+  if (runActsId !== runId) {
+    runActs = [];
+    runActsId = runId;
+  }
+  if (!runActs.includes(mine)) {
+    runActs.push(mine);
+    mine.n++;
+    pendingEffects.push(endRender, mine);
+    schedule();
   }
 }
 
-function unshow() {
-  showing--;
+function endRender(mine: Act) {
+  end(mine, 0);
+  renderEnded ||= mine.n ? 0 : 1;
+}
+
+function runEnded() {
+  if (renderEnded) {
+    renderEnded = 0;
+    run();
+  }
+}
+
+// A pending value an act's update rendered keeps the act open until it settles,
+// and its settling's render is the act's too; whether one shows the act pending.
+function actAwaits(promise: PromiseLike<unknown>) {
+  if (runActsId === runId) {
+    // A patch's pending value ends with the patch that claims the act.
+    if (promise instanceof Promise) {
+      for (const mine of runActs) {
+        mine.n++;
+        promise.then(
+          (_) => (renders(mine), end(mine, 1)),
+          (_) => (renders(mine), end(mine, 0)),
+        );
+      }
+    }
+    return runActs.some(isShowing);
+  }
+}
+
+function isShowing(mine: Act) {
+  return mine.p;
+}
+
+// An assignment no event handler makes while an `async` action is pending is its function's.
+function newestAsyncAct() {
+  return window.event ? undefined : asyncActs.at(-1);
+}
+
+// The page's handlers of an event run: they feed this run.
+function markHandled(_?: unknown): undefined {
+  handledRun = runId;
+}
+
+// A router's install: a routed link click's or submit's handlers run in an act.
+export function routeDispatchActs() {
+  routed = 1;
+  installDispatchActs(openDispatchAct);
 }
 
 // An act in a cancelable dispatch is classified in the next frame, before the

@@ -113,3 +113,27 @@ document.querySelector("a").click();
 await new Promise(document.defaultView.requestAnimationFrame);
 await new Promise(setImmediate);
 ```
+```html
+<form
+  action="/send"
+  method="POST"
+>
+  <input
+    name="msg"
+    value="src"
+  />
+</form>
+<p>
+  src
+</p>
+<a
+  href="/x"
+>
+  link
+</a>
+```
+## Change
+```
+UPDATE: p::text "linked" => "src"
+UPDATE: p::text "src" => "src"
+```

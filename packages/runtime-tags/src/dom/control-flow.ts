@@ -59,11 +59,11 @@ import {
 import { type Signal, subscribeToScopeSet } from "./signals";
 import { getDebugKey } from "./walker";
 
-// Installed by what can show an act pending (`installShowing`): whether such an act is
-// open, which keeps each `<await>` body already shown, with no `@placeholder`, while it pends.
-let actShowsPending: undefined | (() => unknown);
-export function installActShowsPending(shows: () => unknown) {
-  actShowsPending = shows;
+// Installed by acts (`actAwaits`): a value an act's update makes pending keeps the act
+// open until it settles, and one that shows it pending keeps the `<await>` body shown.
+let actAwaits: undefined | ((promise: PromiseLike<unknown>) => unknown);
+export function installActAwaits(awaits: NonNullable<typeof actAwaits>) {
+  actAwaits = awaits;
 }
 
 export function _await_promise(
@@ -101,10 +101,11 @@ export function _await_promise(
     if (!isPromise(scope[promiseAccessor])) scope[promiseAccessor] = 0;
     let awaitBranch = scope[branchAccessor] as BranchScope;
     const keepsBody =
-      actShowsPending &&
+      actAwaits &&
+      isPromise(promise) &&
+      actAwaits(promise) &&
       awaitBranch &&
-      !awaitBranch[AccessorProp.DetachedAwait] &&
-      actShowsPending();
+      !awaitBranch[AccessorProp.DetachedAwait];
     // A pending value holds a placeholder, so it needs no branch to start, and
     // a value after one settles through the count that one holds; a body kept
     // shown counts on itself.

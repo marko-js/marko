@@ -77,12 +77,9 @@ await new Promise(document.defaultView.requestAnimationFrame);
 <button>
   type
 </button>
-<b>
-  first
-</b>
-<s>
-  first
-</s>
+<i>
+  placeholder
+</i>
 <div>
   <em>
     first
@@ -91,7 +88,10 @@ await new Promise(document.defaultView.requestAnimationFrame);
 ```
 ## Change
 ```
+REMOVE: b
+REMOVE: s
 UPDATE: p::text "loading" => "typed"
+INSERT: i
 ```
 
 # Update
@@ -123,7 +123,8 @@ await new Promise(setImmediate);
 ```
 ## Change
 ```
-UPDATE: s::text "first" => "other"
+REMOVE: i
+INSERT: b, s
 ```
 
 # Update

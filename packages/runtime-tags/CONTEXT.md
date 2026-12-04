@@ -125,15 +125,19 @@ _Avoid_: optimistic value, overlay
 **Act**:
 One call of an `<action>` (`dom/action.ts`), a form reset's handlers, or under
 patches a link click's or submit's handlers, whose changes join the last action
-they started instead, if any. It stays open while what it waits on is: its
-synchronous run, the promise it returns, and a cancelable dispatch it runs in
-until that is classified (`navigates`), held while the dispatch navigates this
-document. It ends answered once its promise fulfills or a page arrives (a
-back/forward cache restore); else with no answer. An action's `.pending` is
-whether one of its acts is open. A flush in a dispatch with an act waits for the
-frame. An act shows its pending state once a draft joins it, or from its start
-where its action's `.pending` renders; while one is open, an `<await>` whose
-body shows keeps it, with no `@placeholder`, until a new value settles.
+they started instead, if any. It stays open while any of these is: its
+synchronous run; the promise it returns, whose changes after an `await` (made by
+no event handler) are the act's; a cancelable dispatch it runs in until that is
+classified (`navigates`), held while the dispatch navigates this document or a
+patch claims it; and its update's render, the run that renders what it changed
+and every `<await>` that run makes pending, until each settles and renders,
+nested ones included. It ends answered once its promise or such an `<await>`
+fulfills, or a page arrives (its patch's end, a back/forward cache restore);
+else with no answer. An action's `.pending` is whether one of its acts is open.
+A flush in a dispatch with an act waits for the frame. An act shows its pending
+state once a draft joins it, or from its start where its action's `.pending`
+renders; an `<await>` its own update makes pending then keeps the body it shows,
+with no `@placeholder`, until the value settles.
 _Avoid_: transaction, transition, mutation
 
 **Hold**:

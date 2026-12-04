@@ -2,20 +2,20 @@ import {
   _action as action,
   _draft as draft,
   claimActs,
-  installShowing,
-  openDispatchAct,
+  installRenders,
+  renderClaimed,
+  routeDispatchActs,
   wrapFlushForActs,
 } from "../action";
-import { installDispatchActs } from "../event";
 import type { SignalFn } from "../signals";
-import { installClaimActs } from "./apply";
+import { installClaimActs, installClaimRenders } from "./apply";
 
 /** A router calls it once as it installs: a link click's or submit's handlers then
  * run in an act the `patch()` their navigation starts claims, and render in the frame.
  * @experimental The patch protocol may change in a minor release. */
 export function routeActs() {
   installClaimActs(claimActs);
-  installDispatchActs(openDispatchAct);
+  routeDispatchActs();
   wrapFlushForActs();
 }
 
@@ -23,11 +23,13 @@ export function routeActs() {
 // action's acts, and a draft a routed handler changes shows that act pending.
 export function _action(...args: Parameters<typeof action>) {
   installClaimActs(claimActs);
+  installClaimRenders(renderClaimed);
   return action(...args);
 }
 
 export function _draft<T>(id: Parameters<typeof draft>[0], fn?: SignalFn) {
-  installShowing();
+  installRenders();
+  installClaimRenders(renderClaimed);
   return draft<T>(id, fn);
 }
 

@@ -1,0 +1,17 @@
+<let/value=null as null | Promise<{ name: string; inner: Promise<string> }>/>
+<action/load() {
+  const inner = new Promise<string>((resolve) => {
+    (globalThis as any).settleInner = resolve;
+  });
+  value = new Promise((resolve) => {
+    (globalThis as any).settleOuter = () => resolve({ name: "outer", inner });
+  });
+}/>
+<p>${load.pending ? "pending" : "idle"}</p>
+<button onClick=load>load</button>
+<if=value>
+  <await|v|=value>
+    <b>${v.name}</b>
+    <await|w|=v.inner><em>${w}</em></await>
+  </await>
+</if>
