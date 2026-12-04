@@ -1,4 +1,4 @@
-// size: 28355 (min) 10708 (brotli)
+// size: 28350 (min) 10721 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -2359,8 +2359,7 @@ function installRenders() {
 }
 function renders(mine) {
   (runActsId !== runId && ((runActs = []), (runActsId = runId)),
-    runActs.includes(mine) ||
-      (runActs.push(mine), mine.n++, pendingEffects.push(endRender, mine), schedule()));
+    runActs.includes(mine) || (runActs.push(mine), mine.n++, pendingEffects.push(endRender, mine)));
 }
 function endRender(mine) {
   (end(mine, 0), (renderEnded ||= +!mine.n));
