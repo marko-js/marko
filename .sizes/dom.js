@@ -1,4 +1,4 @@
-// size: 27812 (min) 10508 (brotli)
+// size: 27805 (min) 10527 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -2286,7 +2286,7 @@ function _draft(id, fn) {
       else {
         let shown = scope[valueAccessor],
           joined =
-            act && hold && hold.t && hold.t.n
+            act && hold && hold.t
               ? hold
               : (scope[holdAccessor] = {
                   s: hold ? hold.s : shown,

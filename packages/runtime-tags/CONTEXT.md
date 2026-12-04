@@ -141,7 +141,7 @@ What keeps a draft off its source: one record per draft, with its latest
 source, the act holding it (the last to change it), what the draft showed before
 the acts that held it and whether one got an answer. A change outside any act
 starts a hold with none (unlinking the act holding the last); an act's change
-takes over a hold an open act keeps. Once its act ends, the draft shows its
+takes over a hold an act keeps. Once its act ends, the draft shows its
 source if one got an answer, else what it showed before them.
 _Avoid_: guess, overlay
 

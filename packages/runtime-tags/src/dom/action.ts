@@ -146,10 +146,10 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
       else follow(scope, value);
     } else {
       const shown = scope[valueAccessor];
-      // An act takes over a hold an open act keeps; any other change starts a hold
-      // of its own, unlinking the act holding the last.
+      // An act takes over a hold an act keeps; any other change starts a hold of its
+      // own, unlinking the act holding the last.
       const joined: Hold =
-        act && hold && hold.t && hold.t.n
+        act && hold && hold.t
           ? hold
           : (scope[holdAccessor] = {
               s: hold ? hold.s : shown,
