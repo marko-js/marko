@@ -575,13 +575,9 @@ function handleFormReset(ev: Event) {
     }
   }
 
-  requestAnimationFrame((_) => {
-    if (!ev.defaultPrevented) {
-      for (const change of handlers) {
-        change();
-      }
-    }
-  });
+  requestAnimationFrame(
+    (_) => ev.defaultPrevented || handlers.forEach((change) => change()),
+  );
 }
 
 function hasValueChanged(el: HTMLInputElement) {
