@@ -1,0 +1,15 @@
+<let/value="first"/>
+<draft/label="idle"/>
+<action/load() {
+  label = "loading";
+  return (value = new Promise<string>((_, reject) => {
+    (globalThis as any).fail = reject;
+  })).catch(() => {});
+}/>
+<p>${label}</p>
+<button onClick=load>load</button>
+<try>
+  <await|v|=value><b>${v}</b></await>
+  <@placeholder><i>placeholder</i></@placeholder>
+  <@catch|err|><s>${(err as Error).message}</s></@catch>
+</try>

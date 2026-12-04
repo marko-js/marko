@@ -1,0 +1,12 @@
+<action/send/>
+<form method="POST" action="/chat" onSubmit=send>
+  <input name="msg" value=input.flash?.values?.msg/>
+  <button disabled=send.pending>Send</button>
+  <if=input.flash?.issues?.msg>
+    <p>${input.flash.issues.msg}</p>
+  </if>
+</form>
+<try>
+  <await|thread|=input.thread><ul>${thread}</ul></await>
+  <@placeholder><i>loading</i></@placeholder>
+</try>

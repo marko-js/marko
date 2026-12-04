@@ -1,4 +1,4 @@
-# Render `{"plain":"p1","text":"t1","agree":false,"size":"s","color":"red","note":"n1"}`
+# Render `{"plain":"p1","wrapped":"w1","text":"t1","agree":false,"size":"s","color":"red","note":"n1"}`
 ```html
 <form
   action="/save"
@@ -7,6 +7,10 @@
   <input
     name="plain"
     value="p1"
+  />
+  <input
+    name="wrapped"
+    value="w1"
   />
   <input
     name="text"
@@ -67,7 +71,7 @@
 
 # Update
 ```js
-for (const name of ["plain", "text", "note"]) {
+for (const name of ["plain", "wrapped", "text", "note"]) {
   const el = field(document, name);
   el.value = name + " typed";
   fire(el, "input");
@@ -87,6 +91,11 @@ fire(select, "input");
     default-value="p1"
     name="plain"
     value="plain typed"
+  />
+  <input
+    default-value="w1"
+    name="wrapped"
+    value="wrapped typed"
   />
   <input
     default-value="t1"
@@ -158,7 +167,7 @@ UPDATE: p::text@18 "red" => "blue"
 UPDATE: p::text@23 "n1" => "note typed"
 ```
 
-# Update `{"plain":"p2","text":"t1","agree":false,"size":"s","color":"red","note":"n2"}`
+# Update `{"plain":"p2","wrapped":"w2","text":"t1","agree":false,"size":"s","color":"red","note":"n2"}`
 ```html
 <form
   action="/save"
@@ -168,6 +177,11 @@ UPDATE: p::text@23 "n1" => "note typed"
     default-value="p2"
     name="plain"
     value="plain typed"
+  />
+  <input
+    default-value="w2"
+    name="wrapped"
+    value="wrapped typed"
   />
   <input
     default-value="t1"
@@ -233,6 +247,7 @@ UPDATE: p::text@23 "n1" => "note typed"
 ## Change
 ```
 UPDATE: form > input:nth-of-type(1)[value] "p1" => "p2"
+UPDATE: form > input:nth-of-type(2)[value] "w1" => "w2"
 ```
 
 # Update
@@ -244,6 +259,10 @@ UPDATE: form > input:nth-of-type(1)[value] "p1" => "p2"
   <input
     name="plain"
     value="p2"
+  />
+  <input
+    name="wrapped"
+    value="w2"
   />
   <input
     name="text"
@@ -304,13 +323,13 @@ UPDATE: form > input:nth-of-type(1)[value] "p1" => "p2"
 ```
 ## Change
 ```
-UPDATE: form > input:nth-of-type(2)[value] "t1" => "text typed"
-UPDATE: form > input:nth-of-type(3)[checked] null => ""
-UPDATE: form > input:nth-of-type(4)[checked] "" => null
-UPDATE: form > input:nth-of-type(5)[checked] null => ""
+UPDATE: form > input:nth-of-type(3)[value] "t1" => "text typed"
+UPDATE: form > input:nth-of-type(4)[checked] null => ""
+UPDATE: form > input:nth-of-type(5)[checked] "" => null
+UPDATE: form > input:nth-of-type(6)[checked] null => ""
 UPDATE: form > select > option:nth-of-type(1)[selected] "" => null
 UPDATE: form > select > option:nth-of-type(2)[selected] null => ""
-UPDATE: form > input:nth-of-type(6)[value] "n1" => "note typed"
+UPDATE: form > input:nth-of-type(7)[value] "n1" => "note typed"
 ```
 
 # Update assertShown
@@ -322,7 +341,7 @@ el.value = "plain again";
 fire(el, "input");
 ```
 
-# Update `{"plain":"p3","text":"t1","agree":false,"size":"s","color":"red","note":"n3"}`
+# Update `{"plain":"p3","wrapped":"w3","text":"t1","agree":false,"size":"s","color":"red","note":"n3"}`
 ```html
 <form
   action="/save"
@@ -332,6 +351,11 @@ fire(el, "input");
     default-value="p3"
     name="plain"
     value="plain again"
+  />
+  <input
+    default-value="w3"
+    name="wrapped"
+    value="w2"
   />
   <input
     name="text"
@@ -393,6 +417,7 @@ fire(el, "input");
 ## Change
 ```
 UPDATE: form > input:nth-of-type(1)[value] "p2" => "p3"
+UPDATE: form > input:nth-of-type(2)[value] "w2" => "w3"
 ```
 
 # Update assertShown
@@ -414,6 +439,11 @@ for (const name of ["text", "note"]) {
     default-value="p3"
     name="plain"
     value="plain again"
+  />
+  <input
+    default-value="w3"
+    name="wrapped"
+    value="w2"
   />
   <input
     default-value="text typed"
@@ -494,6 +524,10 @@ document.querySelector("[type=reset]").click();
   <input
     name="plain"
     value="p3"
+  />
+  <input
+    name="wrapped"
+    value="w3"
   />
   <input
     name="text"
