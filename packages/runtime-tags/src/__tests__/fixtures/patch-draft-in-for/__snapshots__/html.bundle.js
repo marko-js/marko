@@ -12,7 +12,7 @@ var template_default = _template("a", (input) => {
 		let name = `${input.prefix}${row.name}`;
 		_html(`<input${_attr_input_value($scope1_id, "a", name, _resume_scoped((_new_name) => name = _new_name, "a0", $scope1_id))}>${_el_mark($scope1_id, "a")}`);
 		_script($scope1_id, "a1");
-		_patch_render($scope1_id, "a2", ((_filled_guard($scope0_reason, 2) ? " >e" : "") + ($fg__input_rows ? " d" : "")).slice(1), $scope0_reason, 0);
+		_patch_render($scope1_id, "a2", ((_filled_guard($scope0_reason, 2) ? " ^e" : "") + ($fg__input_rows ? " d" : "")).slice(1), $scope0_reason, 0);
 		_patch_let($scope1_id, "a3", name, 1, $scope0_reason, 0);
 		_scope($scope1_id, {
 			d: _write_if($scope0_reason, 2) && _unfilled_if($scope0_reason, 0) && row?.name,

@@ -15,7 +15,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		let name = `${input.prefix}${row.name}`;
 		_html(`<input${_attr_input_value($scope1_id, "#input/0", name, _resume_scoped((_new_name) => name = _new_name, "__tests__/template.marko_1/valueChange", $scope1_id))}>${_el_mark($scope1_id, "#input/0")}`);
 		_script($scope1_id, "__tests__/template.marko_1");
-		_patch_render($scope1_id, "__tests__/template.marko_1_input_prefix#0:4_row_name#3/setup", ((_filled_guard($scope0_reason, 2) ? " >input_prefix" : "") + ($fg__input_rows ? " row_name" : "")).slice(1), $scope0_reason, 0);
+		_patch_render($scope1_id, "__tests__/template.marko_1_input_prefix#0:4_row_name#3/setup", ((_filled_guard($scope0_reason, 2) ? " ^input_prefix" : "") + ($fg__input_rows ? " row_name" : "")).slice(1), $scope0_reason, 0);
 		_patch_let($scope1_id, "__tests__/template.marko_1_name#5/fill", name, 1, $scope0_reason, 0);
 		_scope($scope1_id, {
 			row_name: _write_if($scope0_reason, 2) && _unfilled_if($scope0_reason, 0) && row?.name,

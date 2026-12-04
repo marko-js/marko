@@ -36,6 +36,7 @@
 ```
 ## Change
 ```
+UPDATE: form > input[value] "" => "app"
 UPDATE: .pending[class] null => "pending"
 UPDATE: .pending::text@13 "" => "app"
 ```
@@ -55,6 +56,7 @@ input.dispatchEvent(
   action="/search"
 >
   <input
+    default-value="app"
     name="q"
     value="appl"
   />
@@ -73,36 +75,13 @@ input.dispatchEvent(
 UPDATE: ul::text "all" => "app results"
 ```
 
-# Update
-```html
-<form
-  action="/search"
->
-  <input
-    name="q"
-    value="appl"
-  />
-</form>
-<p
-  class="pending"
->
-  Results for: app
-</p>
-<ul>
-  app results
-</ul>
-```
-## Change
-```
-UPDATE: form > input[value] "" => "appl"
-```
-
 # Update assertKeepsTyped
 ```html
 <form
   action="/search"
 >
   <input
+    default-value="app"
     name="q"
     value="appl"
   />

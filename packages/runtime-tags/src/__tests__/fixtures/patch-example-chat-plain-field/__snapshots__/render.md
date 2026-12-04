@@ -98,7 +98,6 @@ input.dispatchEvent(
 >
   <input
     name="msg"
-    value="hello there"
   />
   <button
     disabled=""
@@ -157,7 +156,6 @@ input.dispatchEvent(
 >
   <input
     name="msg"
-    value="unsent"
   />
   <button
     disabled=""
@@ -184,7 +182,6 @@ UPDATE: form > button[disabled] null => ""
 >
   <input
     name="msg"
-    value="unsent"
   />
   <button>
     Send

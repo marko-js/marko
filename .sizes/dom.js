@@ -1,4 +1,4 @@
-// size: 28267 (min) 10672 (brotli)
+// size: 28262 (min) 10668 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -2224,15 +2224,15 @@ let handledRun;
 let flushWrapped;
 let navigating;
 function navigates(ev) {
-  let { button, metaKey, ctrlKey, shiftKey, altKey, submitter } = ev,
+  let mouse = ev,
     form = ev.type == "submit" && ev.target,
     source =
       form ||
       (ev.type == "click" &&
-        !(button || metaKey || ctrlKey || shiftKey || altKey) &&
+        !(mouse.button || mouse.metaKey || mouse.ctrlKey || mouse.shiftKey || mouse.altKey) &&
         ev.target.closest?.("a[href]"));
   if (!source || ev.defaultPrevented || source.hasAttribute("download")) return !1;
-  let attr = (name) => submitter?.getAttribute("form" + name) ?? source.getAttribute(name),
+  let attr = (name) => mouse.submitter?.getAttribute("form" + name) ?? source.getAttribute(name),
     href = attr(form ? "action" : "href") || "",
     target = attr("target");
   return (
@@ -2254,7 +2254,6 @@ function _action(store, id, readFn, pending, registerId) {
       },
       call = (...args) => {
         let prev = act,
-          ev = window.event,
           mine = (act = {
             n: 1,
             a: 0,
@@ -2277,7 +2276,9 @@ function _action(store, id, readFn, pending, registerId) {
           }
           return result;
         } finally {
-          ((act = prev), ev?.cancelable && (mine.n++, (mine.e = ev), dispatch(mine)), end(mine, 0));
+          ((act = prev),
+            window.event?.cancelable && (mine.n++, (mine.e = window.event), dispatch(mine)),
+            end(mine, 0));
         }
       };
     return ((call.pending = !!open.n), call);
@@ -2303,15 +2304,14 @@ function _draft(id, fn) {
       let hold = scope[holdAccessor];
       if (rendering) hold ? (hold.s = value) : follow(scope, value);
       else {
-        let shown = scope[valueAccessor],
-          owner = act || asyncAct?.(),
+        let owner = act || asyncAct?.(),
           joined =
             owner && hold && hold.t
               ? hold
               : (scope[holdAccessor] = {
-                  s: hold ? hold.s : shown,
+                  s: hold ? hold.s : scope[valueAccessor],
                   t: 0,
-                  b: shown,
+                  b: scope[valueAccessor],
                   o: !!hold,
                   a: 0,
                 }),
