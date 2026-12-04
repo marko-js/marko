@@ -5,6 +5,14 @@ function open(document: Document) {
   document.querySelector<HTMLElement>("button.open")!.click();
 }
 
+// A render whose trailing flush runs, so the scheduler has made its channel
+// before the action's module loads.
+async function bump(document: Document) {
+  document.querySelector<HTMLElement>("button.bump")!.click();
+  await new Promise(document.defaultView!.requestAnimationFrame);
+  await new Promise(setImmediate);
+}
+
 // An act whose dispatch comes while a flush waits for its trailing task ends
 // there, though its action's module loaded after the scheduler made its channel.
 async function bumpThenGo(document: Document) {
@@ -27,5 +35,5 @@ async function bumpFrameThenGo(document: Document) {
 
 export const config: TestConfig = {
   equivalent: false,
-  steps: [{}, open, wait, bumpThenGo, bumpFrameThenGo],
+  steps: [{}, bump, open, wait, bumpThenGo, bumpFrameThenGo],
 };

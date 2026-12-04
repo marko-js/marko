@@ -14,6 +14,29 @@
 
 # Update
 ```js
+document.querySelector("button.bump").click();
+await new Promise(document.defaultView.requestAnimationFrame);
+await new Promise(setImmediate);
+```
+```html
+<button
+  class="open"
+>
+  open
+</button>
+<button
+  class="bump"
+>
+  1
+</button>
+```
+## Change
+```
+UPDATE: .bump::text "0" => "1"
+```
+
+# Update
+```js
 document.querySelector("button.open").click();
 ```
 ```html
@@ -25,7 +48,7 @@ document.querySelector("button.open").click();
 <button
   class="bump"
 >
-  0
+  1
 </button>
 <button
   class="go"
@@ -55,7 +78,7 @@ await new Promise(setImmediate);
 <button
   class="bump"
 >
-  1
+  2
 </button>
 <button
   class="go"
@@ -65,7 +88,7 @@ await new Promise(setImmediate);
 ```
 ## Change
 ```
-UPDATE: .bump::text "0" => "1"
+UPDATE: .bump::text "1" => "2"
 ```
 
 # Update
@@ -85,7 +108,7 @@ await new Promise(setImmediate);
 <button
   class="bump"
 >
-  2
+  3
 </button>
 <button
   class="go"
@@ -95,5 +118,5 @@ await new Promise(setImmediate);
 ```
 ## Change
 ```
-UPDATE: .bump::text "1" => "2"
+UPDATE: .bump::text "2" => "3"
 ```
