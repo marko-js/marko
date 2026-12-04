@@ -9,17 +9,13 @@ const $await_content__setup = ($scope) => {
 	$await_content__input_label($scope);
 	$await_content__setup__script($scope);
 };
-const $await_content__a = /*@__PURE__*/ _let("a/6", ($scope) => {
-	$await_content__a_v($scope, $scope.a?.v);
-	$await_content__b__OR__a($scope);
-});
-const $await_content__b__OR__a = /*@__PURE__*/ _or(7, ($scope) => $await_content__a($scope, {
-	v: $scope.b,
-	self: $a($scope)
-}));
+const $await_content__a = /*@__PURE__*/ _let("a/6", ($scope) => $await_content__a_v($scope, $scope.a?.v));
 const $await_content__b = /*@__PURE__*/ _let("b/5", ($scope) => {
 	_text($scope["#text/0"], $scope.b);
-	$await_content__b__OR__a($scope);
+	$await_content__a($scope, {
+		v: $scope.b,
+		self: $a($scope)
+	});
 });
 const $await_content__a_v = /*@__PURE__*/ _const("a_v");
 const $await_content__$params = ($scope, x) => $await_content__b($scope, x);

@@ -1,5 +1,5 @@
 import { types as t } from "@marko/compiler";
-import { getProgram } from "@marko/compiler/babel-utils";
+import { getProgram, isAttributeTag } from "@marko/compiler/babel-utils";
 
 import {
   addAssignedProperty,
@@ -19,6 +19,7 @@ import {
 } from "./bindings";
 import { forEachIdentifierPath } from "./for-each-identifier";
 import { generateUid } from "./generate-uid";
+import { getAttributeTagParent } from "./get-parent-tag";
 import { getExprRoot, getFnParent, getFnRoot, getMarkoRoot } from "./get-root";
 import { isEventOrChangeHandler } from "./is-event-or-change-handler";
 import isInvokedFunction from "./is-invoked-function";
@@ -441,13 +442,22 @@ function trackReferencesForBinding(babelBinding: t.Binding, binding: Binding) {
         ref.scope.getBinding(root.name) !==
           babelBinding.scope.getBinding(root.name);
     }
-    const isOwnAttribute =
-      markoRoot?.type === "MarkoAttribute" &&
-      markoRoot.parentPath === babelBinding.path;
+    // A tag's name, arguments and attributes evaluate before it sets its variable,
+    // as do its attribute tags' and those of the control flow holding them.
+    const inputOf =
+      markoRoot?.type === "MarkoAttribute" ||
+      markoRoot?.type === "MarkoSpreadAttribute"
+        ? markoRoot.parentPath
+        : markoRoot;
+    const isOwnInput =
+      !!inputOf?.isMarkoTag() &&
+      (isAttributeTag(inputOf) || inputOf.node.body.attributeTags
+        ? getAttributeTagParent(inputOf)
+        : inputOf) === babelBinding.path;
 
-    if (isOwnAttribute && !getFnRoot(ref)) {
+    if (isOwnInput && !getFnRoot(ref)) {
       throw ref.buildCodeFrameError(
-        `\`${ref.node.name}\` is the [tag variable](https://markojs.com/docs/reference/language#tag-variables) this tag declares, so its own attributes cannot read it.`,
+        `\`${ref.node.name}\` is the [tag variable](https://markojs.com/docs/reference/language#tag-variables) this tag declares, so its own name, arguments and attributes cannot read it.`,
       );
     } else if (isReferenceHoisted(babelBinding.path, ref)) {
       // A hoisted tag variable is its getter wherever it is referenced; calling

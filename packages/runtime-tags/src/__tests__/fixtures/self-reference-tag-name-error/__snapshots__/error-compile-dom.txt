@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/self-reference-tag-name-error/template.marko:1:17
+    > 1 | <${input.tag || x}/x/>
+        |                 ^ `x` is the [tag variable](https://markojs.com/docs/reference/language#tag-variables) this tag declares, so its own name, arguments and attributes cannot read it.
+      2 |

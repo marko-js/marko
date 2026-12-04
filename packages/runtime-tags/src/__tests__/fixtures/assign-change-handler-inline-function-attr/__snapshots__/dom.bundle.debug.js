@@ -31,14 +31,14 @@ const $if_content2__$pattern = _var_resume("__tests__/template.marko_2_$pattern2
 	$if_content2__valueChange($scope, $pattern2.valueChange);
 	$if_content2__value($scope, $pattern2.value);
 });
-const $if_content2__valueChange = /*@__PURE__*/ _const("valueChange", ($scope, valueChange) => {
+const $if_content2__valueChange = /*@__PURE__*/ _const("valueChange", ($scope) => {
 	$input($scope["#childScope/2"], {
 		class: "last",
 		run: [2].map((n) => () => {
 			$scope.valueChange("last" + n);
 		})[0]
 	});
-	_text($scope["#text/4"], typeof valueChange);
+	_text($scope["#text/4"], typeof $scope.valueChange);
 });
 const $if_content2__value = ($scope, value) => _text($scope["#text/3"], value);
 const $if_content2__setup = ($scope) => {
@@ -51,14 +51,14 @@ const $if_content__$pattern = _var_resume("__tests__/template.marko_1_$pattern#5
 	$if_content__valueChange($scope, $pattern.valueChange);
 });
 const $if_content__value = ($scope, value) => _text($scope["#text/3"], value);
-const $if_content__valueChange = /*@__PURE__*/ _const("valueChange", ($scope, valueChange) => {
+const $if_content__valueChange = /*@__PURE__*/ _const("valueChange", ($scope) => {
 	$input($scope["#childScope/2"], {
 		class: "first",
 		run: [1].map((n) => () => {
 			$scope.valueChange("first" + n);
 		})[0]
 	});
-	_text($scope["#text/4"], typeof valueChange);
+	_text($scope["#text/4"], typeof $scope.valueChange);
 });
 const $if_content__setup = ($scope) => {
 	$setup$2($scope["#childScope/0"]);

@@ -1,0 +1,6 @@
+<let/items=input.items/>
+<button.add onClick() { items = [...items, { id: 3, v: "c" }]; }>add</button>
+<for|item| of=items by="id">
+  <let/a={ v: item.v, self: () => a }/>
+  <button.row onClick() { console.log(a.v, a.self() === a) }>${item.v}</button>
+</for>

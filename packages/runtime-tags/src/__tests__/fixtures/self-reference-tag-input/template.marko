@@ -1,0 +1,30 @@
+import Echo from "./tags/echo.marko";
+<define/Foo|input|>
+  <return=input/>
+</define>
+<let/b=input.x/>
+<echo/attr v=b self=() => attr/>
+<echo/spread ...{ v: b, self: () => spread }/>
+<echo/tag v=b>
+  <@item self=() => tag/>
+</echo>
+<echo/held v=b>
+  <if=input.show>
+    <@item self=() => held/>
+  </if>
+</echo>
+<echo/arg({ v: b, self: () => arg })/>
+<Foo/def v=b self=() => def/>
+<${input.show ? Echo : null}/dyn v=b self=() => dyn/>
+<p>${b}</p>
+<button onClick() {
+  console.log(
+    attr.self() === attr,
+    spread.self() === spread,
+    tag.item.self() === tag,
+    held.item.self() === held,
+    arg.self() === arg,
+    def.self() === def,
+    dyn.self() === dyn,
+  );
+}>log</button>

@@ -24,14 +24,14 @@ const $if_content2__$pattern = _var_resume("a1", ($scope, $pattern2) => {
 	$if_content2__valueChange($scope, $pattern2.valueChange);
 	$if_content2__value($scope, $pattern2.value);
 });
-const $if_content2__valueChange = /*@__PURE__*/ _const(6, ($scope, valueChange) => {
+const $if_content2__valueChange = /*@__PURE__*/ _const(6, ($scope) => {
 	$input($scope.c, {
 		class: "last",
 		run: [2].map((n) => () => {
 			$scope.g("last" + n);
 		})[0]
 	});
-	_text($scope.e, typeof valueChange);
+	_text($scope.e, typeof $scope.g);
 });
 const $if_content2__value = ($scope, value) => _text($scope.d, value);
 const $if_content2__setup = ($scope) => {
@@ -44,14 +44,14 @@ const $if_content__$pattern = _var_resume("a0", ($scope, $pattern) => {
 	$if_content__valueChange($scope, $pattern.valueChange);
 });
 const $if_content__value = ($scope, value) => _text($scope.d, value);
-const $if_content__valueChange = /*@__PURE__*/ _const(7, ($scope, valueChange) => {
+const $if_content__valueChange = /*@__PURE__*/ _const(7, ($scope) => {
 	$input($scope.c, {
 		class: "first",
 		run: [1].map((n) => () => {
 			$scope.h("first" + n);
 		})[0]
 	});
-	_text($scope.e, typeof valueChange);
+	_text($scope.e, typeof $scope.h);
 });
 const $if_content__setup = ($scope) => {
 	$setup$1($scope.a);

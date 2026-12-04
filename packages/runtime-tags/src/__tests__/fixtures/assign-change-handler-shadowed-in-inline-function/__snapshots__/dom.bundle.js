@@ -28,8 +28,8 @@ const $if_content2__run = ($scope, run) => $input($scope.c, {
 	class: "last",
 	run
 });
-const $if_content2__valueChange = /*@__PURE__*/ _const(6, ($scope, valueChange) => {
-	_text($scope.e, typeof valueChange);
+const $if_content2__valueChange = /*@__PURE__*/ _const(6, ($scope) => {
+	_text($scope.e, typeof $scope.g);
 	$if_content2__run($scope, [2].map((valueChange) => () => {
 		$scope.g("last" + valueChange);
 	})[0]);
@@ -49,8 +49,8 @@ const $if_content__run = ($scope, run) => $input($scope.c, {
 	class: "first",
 	run
 });
-const $if_content__valueChange = /*@__PURE__*/ _const(7, ($scope, valueChange) => {
-	_text($scope.e, typeof valueChange);
+const $if_content__valueChange = /*@__PURE__*/ _const(7, ($scope) => {
+	_text($scope.e, typeof $scope.h);
 	$if_content__run($scope, [1].map((valueChange) => () => {
 		$scope.h("first" + valueChange);
 	})[0]);

@@ -1,0 +1,4 @@
+<counter/count start=1 step() { count += 1; }/>
+<pair/{ value } start=10 step() { value = value + 1; }/>
+<pair/{ value: other } start=20 step() { other++; }/>
+<p>${count} ${value} ${other}</p>

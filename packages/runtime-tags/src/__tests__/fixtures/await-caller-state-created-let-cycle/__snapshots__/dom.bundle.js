@@ -1,20 +1,16 @@
 // tags/show-await.marko
 const $await_content__setup__script = _script("b1", ($scope) => _on($scope.c, "click", function() {
-	console.log($scope.i);
+	console.log($scope.h);
 }));
-const $await_content__a = /*@__PURE__*/ _let(6, ($scope) => {
-	$await_content__a_v($scope, $scope.g?.v);
-	$await_content__b__OR__a($scope);
-});
-const $await_content__b__OR__a = /*@__PURE__*/ _or(7, ($scope) => $await_content__a($scope, {
-	v: $scope.f,
-	self: $a($scope)
-}));
+const $await_content__a = /*@__PURE__*/ _let(6, ($scope) => $await_content__a_v($scope, $scope.g?.v));
 const $await_content__b = /*@__PURE__*/ _let(5, ($scope) => {
 	_text($scope.a, $scope.f);
-	$await_content__b__OR__a($scope);
+	$await_content__a($scope, {
+		v: $scope.f,
+		self: $a($scope)
+	});
 });
-const $await_content__a_v = /*@__PURE__*/ _const(8);
+const $await_content__a_v = /*@__PURE__*/ _const(7);
 const $await_content__$params = ($scope, x) => $await_content__b($scope, x);
 const $await_promise = /*@__PURE__*/ _await_promise(0, $await_content__$params);
 const $input_promise = $await_promise;
