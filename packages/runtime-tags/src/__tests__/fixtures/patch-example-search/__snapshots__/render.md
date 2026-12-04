@@ -30,16 +30,14 @@
 >
   Results for: app
 </p>
-<i>
-  loading
-</i>
+<ul>
+  all
+</ul>
 ```
 ## Change
 ```
-REMOVE: ul
 UPDATE: .pending[class] null => "pending"
 UPDATE: .pending::text@13 "" => "app"
-INSERT: i
 ```
 
 # Update
@@ -72,8 +70,7 @@ input.dispatchEvent(
 ```
 ## Change
 ```
-REMOVE: i
-INSERT: ul
+UPDATE: ul::text "all" => "app results"
 ```
 
 # Update assertKeepsTyped

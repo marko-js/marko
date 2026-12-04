@@ -129,7 +129,10 @@ returns, and a cancelable dispatch it runs in until that is classified
 (`navigates`), held while the dispatch navigates this document. It ends
 answered once its promise fulfills or a page arrives (a back/forward cache
 restore); else with no answer. An action's `.pending` is whether one of its acts
-is open. A flush in a dispatch with an act waits for the frame.
+is open. A flush in a dispatch with an act waits for the frame. An act shows its
+pending state once a draft joins it, or from its start where its action's
+`.pending` renders; while one is open, an `<await>` whose body shows keeps it, with
+no `@placeholder`, until a new value settles.
 _Avoid_: transaction, transition, mutation
 
 **Hold**:

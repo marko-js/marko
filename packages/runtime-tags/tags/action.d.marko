@@ -3,7 +3,9 @@
 /**
  * Wraps its `value=` function through its tag variable so each call is an act:
  * the `<draft>` changes it makes hold until the act ends, and `.pending` is
- * `true` while one is open.
+ * `true` while one is open. While an act that changed a draft, or whose
+ * `.pending` renders, is open, `<await>` content already shown stays in place
+ * of its `@placeholder`.
  *
  * [Marko docs](https://markojs.com/docs/reference/core-tag#action)
  */

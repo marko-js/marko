@@ -21,16 +21,14 @@
   sending
 </a>
 <p />
-<i>
-  loading
-</i>
+<b>
+  a
+</b>
 ```
 ## Change
 ```
-REMOVE: b
 UPDATE: a::text "send" => "sending"
 UPDATE: p::text "hello" => ""
-INSERT: i
 ```
 
 # Update abandon
@@ -45,9 +43,9 @@ INSERT: i
 <p>
   hello
 </p>
-<i>
-  loading
-</i>
+<b>
+  a
+</b>
 ```
 ## Change
 ```

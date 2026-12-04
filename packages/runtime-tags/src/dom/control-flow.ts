@@ -59,6 +59,13 @@ import {
 import { type Signal, subscribeToScopeSet } from "./signals";
 import { getDebugKey } from "./walker";
 
+// Installed by `<action>`: whether an act showing its pending state is open, which
+// keeps each `<await>` body already shown, with no `@placeholder`, while it pends.
+let actShowsPending: undefined | (() => unknown);
+export function installActShowsPending(shows: () => unknown) {
+  actShowsPending = shows;
+}
+
 export function _await_promise(
   nodeAccessor: EncodedAccessor,
   params?: Signal<unknown>,
@@ -93,11 +100,17 @@ export function _await_promise(
     // A newer value supersedes one deferred until the branch exists.
     if (!isPromise(scope[promiseAccessor])) scope[promiseAccessor] = 0;
     let awaitBranch = scope[branchAccessor] as BranchScope;
+    const keepsBody =
+      actShowsPending &&
+      awaitBranch &&
+      !awaitBranch[AccessorProp.DetachedAwait] &&
+      actShowsPending();
     // A pending value holds a placeholder, so it needs no branch to start, and
-    // a value after one settles through the count that one holds.
+    // a value after one settles through the count that one holds; a body kept
+    // shown counts on itself.
     const tryBranch: BranchScope | undefined =
       scope[tryAccessor] ||
-      (isPromise(promise) && findTryWithPlaceholder(scope)) ||
+      (isPromise(promise) && !keepsBody && findTryWithPlaceholder(scope)) ||
       awaitBranch;
     if (!tryBranch) {
       // Resume adopts the streamed branch as its `@placeholder` completes, which
@@ -162,15 +175,19 @@ export function _await_promise(
             }
           });
         }
-        countAwait(awaitCounter, scope, (_) => {
-          if (!awaitBranch[AccessorProp.DetachedAwait]) {
-            awaitBranch[AccessorProp.StartNode].parentNode!.insertBefore(
-              scope[nodeAccessor] as Node,
-              awaitBranch[AccessorProp.StartNode],
-            );
-            detachBranch(tryBranch);
-          }
-        });
+        if (keepsBody) {
+          awaitCounter.i++;
+        } else {
+          countAwait(awaitCounter, scope, (_) => {
+            if (!awaitBranch[AccessorProp.DetachedAwait]) {
+              awaitBranch[AccessorProp.StartNode].parentNode!.insertBefore(
+                scope[nodeAccessor] as Node,
+                awaitBranch[AccessorProp.StartNode],
+              );
+              detachBranch(tryBranch);
+            }
+          });
+        }
       }
     }
 

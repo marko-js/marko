@@ -5,6 +5,7 @@ import {
   ReservedId,
   type Scope,
 } from "../common/types";
+import { installActShowsPending } from "./control-flow";
 import { installFormReset } from "./controllable";
 import { navigates } from "./navigates";
 import { queueRender, rendering } from "./queue";
@@ -13,11 +14,13 @@ import { schedule, wrapFlush } from "./schedule";
 import { _const, _let, type Signal, type SignalFn } from "./signals";
 
 // An act: its open waits, whether one got an answer, the leaves of what it holds,
-// its event until classified, and a dispatch act's changes, which a claim joins.
+// whether it shows its pending state, its event until classified, and a dispatch
+// act's changes, which a claim joins.
 type Act = {
   n: number;
   a: unknown;
   l: Leave[];
+  p?: 1;
   e?: Event;
   r?: ((mine: Act) => unknown)[];
 };
@@ -29,6 +32,10 @@ type Action = ((...args: unknown[]) => unknown) & { pending: boolean };
 
 // The act running synchronously: a draft assigned now joins it.
 let act: Act | undefined;
+// The open acts that show their pending state: by a draft they held, or by their
+// action's rendered `.pending`; counted where something can be pending (`installActs`).
+let showing = 0;
+let show: undefined | ((mine: Act) => void);
 // Acts in a cancelable dispatch, classified in the frame their flush waits for.
 let dispatched: Act[] = [];
 // Acts whose dispatch navigates this document: a back/forward cache restore ends them.
@@ -81,6 +88,8 @@ export function _action(
         l: [(_) => --open.n || flip()],
       });
       open.n++ || flip();
+      // A `.pending` the template renders shows it; one passed on may not.
+      if (pending !== 1 && pending) show!(mine);
       try {
         // An action with no function (`<action/busy/>`) only reports its acts.
         const result = readFn ? readFn(scope)(...args) : undefined;
@@ -110,7 +119,7 @@ export function _action(
     call.pending = !!open.n;
     return call;
   };
-  wrapFlushForActs();
+  installActs();
   navigating = navigates;
   if (registerId) _resumed[registerId] = create;
   return (scope: Scope) => store(scope, create(scope));
@@ -151,6 +160,7 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
             } satisfies Hold);
       const join = (mine: Act) => {
         joined.t = mine;
+        show?.(mine);
         mine.l.push((answered) => {
           // Any act that held it may answer it; only the last to change it ends it.
           if (
@@ -224,8 +234,9 @@ export function claimActs(signal: AbortSignal) {
   return endClaimed;
 }
 
-// A dispatch with acts moves its flush to the frame.
-export function wrapFlushForActs() {
+// What acts take from the runtime: a dispatch with acts moves its flush to the frame,
+// and an open act showing its pending state keeps the `<await>` bodies shown.
+export function installActs() {
   // A flush in a dispatch with acts waits for the frame, after the browser read the
   // form or link, where the acts were classified first.
   flushWrapped ||=
@@ -236,7 +247,25 @@ export function wrapFlushForActs() {
         flush();
       }
     }),
+    installActShowsPending(isShowing),
+    (show = showAct),
     1);
+}
+
+function isShowing() {
+  return showing;
+}
+
+function showAct(mine: Act) {
+  if (!mine.p) {
+    mine.p = 1;
+    showing++;
+    mine.l.push(unshow);
+  }
+}
+
+function unshow() {
+  showing--;
 }
 
 // An act in a cancelable dispatch is classified in the next frame, before the

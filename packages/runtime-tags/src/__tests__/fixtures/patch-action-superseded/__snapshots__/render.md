@@ -21,16 +21,14 @@
   sending
 </a>
 <p />
-<i>
-  loading
-</i>
+<b>
+  a
+</b>
 ```
 ## Change
 ```
-REMOVE: b
 UPDATE: a::text "send" => "sending"
 UPDATE: p::text "hello" => ""
-INSERT: i
 ```
 
 # Update supersede
@@ -51,8 +49,7 @@ INSERT: i
 ```
 ## Change
 ```
-REMOVE: i
-INSERT: b
+UPDATE: b::text "a" => "c"
 ```
 
 # Update

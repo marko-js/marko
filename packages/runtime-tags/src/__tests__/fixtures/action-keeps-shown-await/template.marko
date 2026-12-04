@@ -1,0 +1,25 @@
+<let/value="first"/>
+<let/other="first"/>
+<draft/label="idle"/>
+<action/load() {
+  label = "loading";
+  return (value = new Promise<string>((resolve) => {
+    (globalThis as any).settle = resolve;
+  }));
+}/>
+<p>${label}</p>
+<button onClick=load>load</button>
+<button onClick() {
+  label = "typed";
+  other = new Promise<string>((resolve) => {
+    (globalThis as any).settleOther = resolve;
+  });
+}>type</button>
+<try>
+  <await|v|=value><b>${v}</b></await>
+  <await|v|=other><s>${v}</s></await>
+  <@placeholder><i>placeholder</i></@placeholder>
+</try>
+<div>
+  <await|v|=value><em>${v}</em></await>
+</div>

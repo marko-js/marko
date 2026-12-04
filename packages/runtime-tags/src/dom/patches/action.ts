@@ -2,8 +2,8 @@ import {
   _action as action,
   _draft as draft,
   claimActs,
+  installActs,
   openDispatchAct,
-  wrapFlushForActs,
 } from "../action";
 import { installDispatchActs } from "../event";
 import type { SignalFn } from "../signals";
@@ -19,7 +19,7 @@ export function _action(...args: Parameters<typeof action>) {
 export function _draft<T>(id: Parameters<typeof draft>[0], fn?: SignalFn) {
   installClaimActs(claimActs);
   installDispatchActs(openDispatchAct);
-  wrapFlushForActs();
+  installActs();
   return draft<T>(id, fn);
 }
 

@@ -17,15 +17,13 @@
 >
   going
 </a>
-<i>
-  loading
-</i>
+<b>
+  a
+</b>
 ```
 ## Change
 ```
-REMOVE: b
 UPDATE: a::text "idle" => "going"
-INSERT: i
 ```
 
 # Update
@@ -47,8 +45,7 @@ assert.equal(document.querySelector("a").textContent, "going");
 ```
 ## Change
 ```
-REMOVE: i
-INSERT: b
+UPDATE: b::text "a" => "b"
 ```
 
 # Update assertIdle

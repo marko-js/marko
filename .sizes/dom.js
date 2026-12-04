@@ -1,4 +1,4 @@
-// size: 27622 (min) 10410 (brotli)
+// size: 27812 (min) 10508 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -89,6 +89,7 @@ let inputType = "";
 let runFormReset;
 let controllableScripts = {};
 let controllableSpreadHelpers = {};
+let actShowsPending;
 let _if = /*@__PURE__*/ withBranches((nodeAccessor, ...branchesArgs) => {
   nodeAccessor = decodeAccessor(nodeAccessor);
   let branchAccessor = "D" + nodeAccessor,
@@ -1731,6 +1732,9 @@ function _controllable_open(scope, nodeAccessor, nextAttrs) {
       /^open(?:Change)?$/
     );
 }
+function installActShowsPending(shows) {
+  actShowsPending = shows;
+}
 function _await_promise(nodeAccessor, params) {
   nodeAccessor = decodeAccessor(nodeAccessor);
   let promiseAccessor = "L" + nodeAccessor,
@@ -1752,9 +1756,10 @@ function _await_promise(nodeAccessor, params) {
     awaitPromise = (scope, promise) => {
       isPromise(scope[promiseAccessor]) || (scope[promiseAccessor] = 0);
       let awaitBranch = scope[branchAccessor],
+        keepsBody = actShowsPending && awaitBranch && !awaitBranch.V && actShowsPending(),
         tryBranch =
           scope[tryAccessor] ||
-          (isPromise(promise) && findTryWithPlaceholder(scope)) ||
+          (isPromise(promise) && !keepsBody && findTryWithPlaceholder(scope)) ||
           awaitBranch;
       if (!tryBranch) {
         let deferred = (scope[promiseAccessor] = (_) =>
@@ -1792,11 +1797,13 @@ function _await_promise(nodeAccessor, params) {
                   }
                 }
               })),
-            countAwait(awaitCounter, scope, (_) => {
-              awaitBranch.V ||
-                (awaitBranch.S.parentNode.insertBefore(scope[nodeAccessor], awaitBranch.S),
-                detachBranch(tryBranch));
-            }))
+            keepsBody
+              ? awaitCounter.i++
+              : countAwait(awaitCounter, scope, (_) => {
+                  awaitBranch.V ||
+                    (awaitBranch.S.parentNode.insertBefore(scope[nodeAccessor], awaitBranch.S),
+                    detachBranch(tryBranch));
+                }))
           : (awaitCounter = startAwait(scope, tryBranch)));
       let thisPromise = (scope[promiseAccessor] = promise.then(
         (data) => {
@@ -2198,6 +2205,8 @@ function getSelectorOrResolve(selector, resolve) {
 }
 // packages/runtime-tags/dist/dom.mjs
 let act;
+let showing = 0;
+let show;
 let dispatched = [];
 let held;
 let flushWrapped;
@@ -2239,7 +2248,7 @@ function _action(store, id, readFn, pending, registerId) {
             a: 0,
             l: [(_) => --open.n || flip()],
           });
-        open.n++ || flip();
+        (open.n++ || flip(), pending !== 1 && pending && show(mine));
         try {
           let result = readFn ? readFn(scope)(...args) : void 0;
           return result instanceof Promise
@@ -2258,7 +2267,7 @@ function _action(store, id, readFn, pending, registerId) {
     return ((call.pending = !!open.n), call);
   };
   return (
-    wrapFlushForActs(),
+    installActs(),
     (navigating = navigates),
     registerId && (_resumed[registerId] = create),
     (scope) => store(scope, create(scope))
@@ -2288,6 +2297,7 @@ function _draft(id, fn) {
                 }),
           join = (mine) => {
             ((joined.t = mine),
+              show?.(mine),
               mine.l.push((answered) => {
                 scope[holdAccessor] === joined &&
                   ((joined.a ||= answered), joined.t === mine) &&
@@ -2312,12 +2322,23 @@ function runReset(changes) {
   for (let change of changes) change();
   ((act = prev), end(mine, 1));
 }
-function wrapFlushForActs() {
+function installActs() {
   flushWrapped ||=
     (wrapFlush((flush, flushInFrame) => (_) => {
       dispatched.length ? requestAnimationFrame(flushInFrame) : flush();
     }),
+    installActShowsPending(isShowing),
+    (show = showAct),
     1);
+}
+function isShowing() {
+  return showing;
+}
+function showAct(mine) {
+  mine.p || ((mine.p = 1), showing++, mine.l.push(unshow));
+}
+function unshow() {
+  showing--;
 }
 function dispatch(mine) {
   (dispatched.push(mine) < 2 && requestAnimationFrame(classify), schedule());
