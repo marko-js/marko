@@ -223,8 +223,7 @@ export function run() { _run(); Object.values(___componentLookup).forEach((c) =>
               ? code +
                   `\nimport { run as _run } from "@marko/runtime-tags/dom"\n${
                     compileOpts.patches
-                      ? // The router's install, which every page with patches runs.
-                        `import { patch as _patch, routeActs } from "@marko/runtime-tags/dom/patch"\nrouteActs();\nglobalThis.patch=_patch;\n`
+                      ? `import { patch as _patch, routeActs as _routeActs } from "@marko/runtime-tags/dom/patch"\nglobalThis.patch=_patch;\nglobalThis.routeActs=_routeActs;\n`
                       : ""
                   }${
                     interop

@@ -639,9 +639,11 @@ function testFixtures(interop?: true) {
               }
 
               await browser.runAsyncScripts(() => tracker.logRender(input));
-              const { patch, run } =
+              const { patch, routeActs, run } =
                 browser.ctx as typeof import("@marko/runtime-tags/dom") &
                   typeof import("@marko/runtime-tags/dom/patch");
+              // The router installs from an effect, once the page has rendered.
+              if (usesPatches) routeActs();
               // The live page's `$global`, which names its render.
               const pageGlobal = {
                 renderId: config.embedded ? "embedded" : DEFAULT_RENDER_ID,
