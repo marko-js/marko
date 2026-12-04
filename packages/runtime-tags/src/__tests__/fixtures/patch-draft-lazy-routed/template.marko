@@ -1,0 +1,6 @@
+import Child from "./child.marko" with { load: "render" }
+<let/open=false/>
+<button onClick() { open = true }>open</button>
+<if=open>
+  <Child status=input.status/>
+</if>
