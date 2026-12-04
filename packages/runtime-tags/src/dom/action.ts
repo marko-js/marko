@@ -311,7 +311,6 @@ function renders(mine: Act) {
     runActs.push(mine);
     mine.n++;
     pendingEffects.push(endRender, mine);
-    schedule();
   }
 }
 

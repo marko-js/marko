@@ -1,3 +1,5 @@
+import assert from "node:assert";
+
 import type { TestConfig } from "../../main.test";
 
 // Each act's click starts no navigation of this document, so the act ends with its
@@ -15,6 +17,10 @@ async function click(
       new window.MouseEvent(type, { bubbles: true, cancelable: true, ...init }),
     );
   await new Promise(window.requestAnimationFrame);
+  // Its end rendered in the frame's own task, before the trailing flush.
+  if (text !== "navigates") {
+    assert.equal(document.querySelector("p")!.textContent, "idle");
+  }
 }
 
 export const config: TestConfig = {
