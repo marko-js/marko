@@ -3,7 +3,7 @@ let runTask: undefined | (() => void);
 // 2 while the microtask flush is queued, then 1 until the trailing flush runs.
 let isScheduled: undefined | 0 | 1 | 2;
 let channel: MessageChannel | undefined;
-// Both flushes once acts wrap them (`wrapFlush`).
+// The microtask flush once acts wrap it (`wrapFlush`).
 let wrapped: undefined | (() => void);
 
 export function schedule() {
@@ -38,13 +38,12 @@ function flush() {
   }
 }
 
-// A wrapper runs a flush with `flush`, or moves it to a frame that calls
-// `flushInFrame`, whose trailing flush then waits for that frame's paint.
+// A wrapper runs the microtask flush with `flush`, or moves it to a frame that
+// calls `flushInFrame`, whose trailing flush then waits for that frame's paint.
 export function wrapFlush(
   wrap: (flush: () => void, flushInFrame: () => void) => () => void,
 ) {
   wrapped = wrap(flush, flushInFrame);
-  if (channel) channel.port1.onmessage = wrapped;
 }
 
 function flushInFrame() {
@@ -62,7 +61,7 @@ function flushInFrame() {
 function triggerMacroTask() {
   if (!channel) {
     channel = new MessageChannel();
-    channel.port1.onmessage = wrapped || flush;
+    channel.port1.onmessage = flush;
   }
   channel.port2.postMessage(0);
 }

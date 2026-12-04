@@ -5,16 +5,16 @@
       "brotli": 80
     },
     "template.marko.page.mjs": {
-      "min": 6492,
-      "brotli": 3002
+      "min": 5816,
+      "brotli": 2729
     },
     "lazy.mjs": {
       "min": 252,
       "brotli": 166
     },
     "shared": {
-      "min": 10449,
-      "brotli": 4739
+      "min": 10266,
+      "brotli": 4664
     }
   },
   "html": {

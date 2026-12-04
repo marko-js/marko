@@ -1,5 +1,3 @@
-import assert from "node:assert";
-
 import type { TestConfig } from "../../main.test";
 import { wait } from "../../utils/resolve";
 
@@ -25,21 +23,7 @@ async function bumpThenGo(document: Document) {
   await new Promise(setImmediate);
 }
 
-// The same, the dispatch landing after the frame that posted the trailing flush,
-// whose task then runs through the act wrapper.
-async function bumpFrameThenGo(document: Document) {
-  document.querySelector<HTMLElement>("button.bump")!.click();
-  await new Promise(document.defaultView!.requestAnimationFrame);
-  const go = document.querySelector<HTMLElement>("button.go")!;
-  go.click();
-  // The trailing flush's task ran: it left the act's render to the frame.
-  await new Promise(setImmediate);
-  assert.equal(go.textContent, "idle");
-  await new Promise(document.defaultView!.requestAnimationFrame);
-  await new Promise(setImmediate);
-}
-
 export const config: TestConfig = {
   equivalent: false,
-  steps: [{}, bump, open, wait, bumpThenGo, bumpFrameThenGo],
+  steps: [{}, bump, open, wait, bumpThenGo],
 };

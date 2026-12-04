@@ -41,9 +41,6 @@ let asyncAct: undefined | ((_?: never) => Act | undefined);
 // Installed by the tags that can show an act pending (`installRenders`): an act's
 // update's render, which matters only where an act can be shown.
 let track: undefined | ((mine: Act) => void);
-let afterRun: undefined | ((_?: never) => void);
-// An act ended as its update's run finished: what its end changed renders before paint.
-let renderEnded: undefined | 0 | 1;
 // Acts in a cancelable dispatch, classified in the frame their flush waits for.
 let dispatched: Act[] = [];
 // Acts whose dispatch navigates this document: a back/forward cache restore ends them.
@@ -281,12 +278,9 @@ export function wrapFlushForActs() {
         for (const mine of asyncActs) renders(mine);
       }
       if (dispatched.length) {
-        requestAnimationFrame(
-          afterRun ? (_) => (flushInFrame(), afterRun!()) : flushInFrame,
-        );
+        requestAnimationFrame(flushInFrame);
       } else {
         flush();
-        afterRun?.();
       }
     }),
     1);
@@ -297,7 +291,6 @@ export function wrapFlushForActs() {
 export function installRenders() {
   installActAwaits(actAwaits);
   track = renders;
-  afterRun = runEnded;
 }
 
 // An act renders its update in the run `runId` names, and stays open until that run's
@@ -314,16 +307,10 @@ function renders(mine: Act) {
   }
 }
 
+// Its end's changes render in a microtask, before paint, as a late render's do.
 function endRender(mine: Act) {
   end(mine, 0);
-  renderEnded ||= mine.n ? 0 : 1;
-}
-
-function runEnded() {
-  if (renderEnded) {
-    renderEnded = 0;
-    run();
-  }
+  if (!mine.n) queueMicrotask(run);
 }
 
 // A pending value an act's update rendered keeps the act open until it settles,

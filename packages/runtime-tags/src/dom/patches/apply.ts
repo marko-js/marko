@@ -115,6 +115,24 @@ let waitFlush:
 let claimActs: ((signal: AbortSignal) => (answered: 1) => void) | undefined;
 export const installClaimActs = (claim: NonNullable<typeof claimActs>) =>
   (claimActs = claim);
+// A router's `routeActs()`, and what the tags' modules install through it (`patches/action`):
+// a page with no tag that observes an act carries none of their runtime.
+let routed: undefined | 1;
+let routeTagActs: undefined | (() => void);
+
+/** A router calls it once as it installs: where `<draft>` or `<action>` can observe
+ * it, a link click's or submit's handlers then run in an act the `patch()` their
+ * navigation starts claims, and render in the frame.
+ * @experimental The patch protocol may change in a minor release. */
+export function routeActs() {
+  routed = 1;
+  routeTagActs?.();
+}
+
+export function installRouteActs(install: () => void) {
+  routeTagActs = install;
+  if (routed) install();
+}
 // Installed by the tags whose acts' update renders (`patches/action`): a flush renders
 // the update of the acts its patch claimed.
 let renderClaimed: undefined | (() => void);

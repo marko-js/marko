@@ -1,6 +1,6 @@
 export * from "../dom";
-export { _action, _action_resume, _draft, routeActs } from "./patches/action";
-export { patch } from "./patches/apply";
+export { _action, _action_resume, _draft } from "./patches/action";
+export { patch, routeActs } from "./patches/apply";
 // Main's helpers, as a patch build runs them: each also takes what a flush names.
 export { _load_signal, ready } from "./patches/load";
 export {

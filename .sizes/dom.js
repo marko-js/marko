@@ -1,4 +1,4 @@
-// size: 28350 (min) 10721 (brotli)
+// size: 28267 (min) 10672 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -595,13 +595,13 @@ function flush() {
   (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
 }
 function wrapFlush(wrap) {
-  ((wrapped = wrap(flush, flushInFrame)), channel && (channel.port1.onmessage = wrapped));
+  wrapped = wrap(flush, flushInFrame);
 }
 function flushInFrame() {
   ((isScheduled = 1), triggerMacroTask(), run());
 }
 function triggerMacroTask() {
-  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = wrapped || flush)),
+  (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = flush)),
     channel.port2.postMessage(0));
 }
 function _let(id, fn) {
@@ -2218,8 +2218,6 @@ let runActs = [];
 let runActsId;
 let asyncActs = [];
 let asyncAct;
-let afterRun;
-let renderEnded;
 let dispatched = [];
 let held;
 let handledRun;
@@ -2348,24 +2346,19 @@ function wrapFlushForActs() {
   flushWrapped ||=
     (wrapFlush((flush, flushInFrame) => (_) => {
       if (asyncAct && handledRun !== runId) for (let mine of asyncActs) renders(mine);
-      dispatched.length
-        ? requestAnimationFrame(afterRun ? (_) => (flushInFrame(), afterRun()) : flushInFrame)
-        : (flush(), afterRun?.());
+      dispatched.length ? requestAnimationFrame(flushInFrame) : flush();
     }),
     1);
 }
 function installRenders() {
-  (installActAwaits(actAwaits), (afterRun = runEnded));
+  installActAwaits(actAwaits);
 }
 function renders(mine) {
   (runActsId !== runId && ((runActs = []), (runActsId = runId)),
     runActs.includes(mine) || (runActs.push(mine), mine.n++, pendingEffects.push(endRender, mine)));
 }
 function endRender(mine) {
-  (end(mine, 0), (renderEnded ||= +!mine.n));
-}
-function runEnded() {
-  renderEnded && ((renderEnded = 0), run());
+  (end(mine, 0), mine.n || queueMicrotask(run));
 }
 function actAwaits(promise) {
   if (runActsId === runId) {

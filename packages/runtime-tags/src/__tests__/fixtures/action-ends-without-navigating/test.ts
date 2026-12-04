@@ -17,7 +17,8 @@ async function click(
       new window.MouseEvent(type, { bubbles: true, cancelable: true, ...init }),
     );
   await new Promise(window.requestAnimationFrame);
-  // Its end rendered in the frame's own task, before the trailing flush.
+  // Its end rendered in a microtask of the frame's task, before the trailing flush.
+  await Promise.resolve();
   if (text !== "navigates") {
     assert.equal(document.querySelector("p")!.textContent, "idle");
   }
