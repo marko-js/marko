@@ -1,0 +1,7 @@
+<draft/page=input.page/>
+<a href=`?page=${page + 1}` onClick() { page = page + 1 }>Next</a>
+<p>Page ${page}</p>
+<try>
+  <await|books|=input.books><ul>${books}</ul></await>
+  <@placeholder><i>skeleton</i></@placeholder>
+</try>
