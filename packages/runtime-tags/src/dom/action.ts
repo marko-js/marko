@@ -62,8 +62,8 @@ let flushWrapped: undefined | 1;
 // (a patch build's `<draft>`) is the navigation's to claim, or nothing's.
 let navigating: undefined | typeof navigates;
 
-// An `<action>`'s variable, its callable and whether one of its acts is open: each
-// call is an act. `pending` is set where the template reads that state, which then shows it.
+// An `<action>`'s variable: its callable, whose each call is an act, and whether one is
+// open. `pending` is set where the template reads that, and then each act shows it.
 export function _action(
   store: Signal<[Call, boolean]>,
   readFn?: (scope: Scope) => Function,

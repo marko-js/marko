@@ -1,12 +1,13 @@
 /* File for types only, not actual implementation */
 
 /**
- * Wraps its `value=` function through its tag variable so each call is an act:
- * the `<draft>` changes it makes hold until the act ends, and `.pending` is
- * `true` while one is open: through its navigation, its function and the
- * promise it returns, and the render of its update with the `<await>`s it starts.
- * An act that changed a draft, or whose `.pending` renders, keeps the `<await>`
- * content its update made pending on screen in place of its `@placeholder`.
+ * Wraps its `value=` function so each call is an act: the `<draft>` changes it
+ * makes hold until the act ends. Its tag variable is `[fn, pending]`, the wrapped
+ * function and whether one of its acts is open: through its navigation, its
+ * function and the promise it returns, and the render of its update with the
+ * `<await>`s it starts. An act that changed a draft, or whose `pending` the
+ * template reads, keeps the `<await>` content its update made pending on screen
+ * in place of its `@placeholder`.
  *
  * [Marko docs](https://markojs.com/docs/reference/core-tag#action)
  */
@@ -14,4 +15,4 @@ export interface Input<F extends (...args: any[]) => unknown = () => void> {
   value?: F;
 }
 
-return=(input.value as F & { readonly pending: boolean })
+return=([input.value as F, false as boolean] as const)

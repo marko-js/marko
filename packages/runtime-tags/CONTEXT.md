@@ -133,11 +133,12 @@ patch claims it; and its update's render, the run that renders what it changed
 and every `<await>` that run makes pending, until each settles and renders,
 nested ones included. It ends answered once its promise or such an `<await>`
 fulfills, or a page arrives (its patch's end, a back/forward cache restore);
-else with no answer. An action's `.pending` is whether one of its acts is open.
-A flush in a dispatch with an act waits for the frame. An act shows its pending
-state once a draft joins it, or from its start where its action's `.pending`
-renders; an `<await>` its own update makes pending then keeps the body it shows,
-with no `@placeholder`, until the value settles.
+else with no answer. An action's variable is `[fn, pending]`: `pending` is
+whether one of its acts is open. A flush in a dispatch with an act waits for the
+frame. An act shows its pending state once a draft joins it, or from its start
+where the template reads its action's `pending`; an `<await>` its own update
+makes pending then keeps the body it shows, with no `@placeholder`, until the
+value settles.
 _Avoid_: transaction, transition, mutation
 
 **Hold**:

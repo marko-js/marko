@@ -56,7 +56,7 @@ export default {
     const [attr] = node.attributes;
     // Checked as written, before its defaults move out.
     assertHasVar(tag, "For example: `<action/[save, pending](ev) { … }>`.");
-    const [call] = assertTupleVar(tag);
+    const call = assertTupleVar(tag);
     // The function becomes a `<const>` of its own, which the callable reads when called.
     if (attr?.type === "MarkoAttribute" && attr.name === "value") {
       const fn = generateUidIdentifier(call.name + "Fn");
@@ -70,12 +70,9 @@ export default {
     assertNoArgs(tag);
     assertNoParams(tag);
     assertNoBodyContent(tag);
-    const [call, pending] = (tag.node.var as t.ArrayPattern).elements as [
-      t.Identifier,
-      t.Identifier?,
-    ];
-    assertNoTagVarMutation(tag, call);
-    if (pending) assertNoTagVarMutation(tag, pending);
+    const { elements } = tag.node.var as t.ArrayPattern;
+    for (const name of elements) assertNoTagVarMutation(tag, name!);
+    const call = elements[0] as t.Identifier;
 
     // Client state only the runtime writes: one callable per scope, made as it is
     // created, beside whether one of its acts is open.
@@ -85,9 +82,7 @@ export default {
       valueAttr?.value,
     ]);
     setDerivedFrom(binding, tagExtra);
-    if (
-      tag.scope.getBinding(call.name)!.referencePaths.some(isEscapingRead)
-    ) {
+    if (tag.scope.getBinding(call.name)!.referencePaths.some(isEscapingRead)) {
       tagExtra[kEscapes] = true;
     }
     if (valueAttr) {
@@ -169,7 +164,7 @@ function assertTupleVar(tag: t.NodePath<t.MarkoTag>) {
         `The ${coreTagLink(tag)} variable must be an array of one or two names: its function, then whether it is pending. For example: \`<action/[save, pending]>\`.`,
       );
   }
-  return tagVar.elements as [t.Identifier, t.Identifier?];
+  return tagVar.elements[0] as t.Identifier;
 }
 
 // A read that leaves the callable as it is (a call, a native element's handler)
