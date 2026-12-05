@@ -1,6 +1,6 @@
 <let/saved="a"/>
 <draft/d=saved/>
-<action/save(next: string) {
+<action/[save](next: string) {
   d = next;
   return new Promise<void>((resolve, reject) => {
     ((globalThis as any).settles ||= []).push({

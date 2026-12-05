@@ -1,6 +1,6 @@
 <let/value="first" as string | Promise<string>/>
 <draft/label="idle"/>
-<action/save=(async () => {
+<action/[save, pending]=(async () => {
   label = "saving";
   await new Promise<void>((resolve) => {
     (globalThis as any).resume = resolve;
@@ -10,7 +10,7 @@
     (globalThis as any).settle = resolve;
   });
 })/>
-<p>${label} ${save.pending ? "pending" : "idle"}</p>
+<p>${label} ${pending ? "pending" : "idle"}</p>
 <button onClick() { save() }>save</button>
 <try>
   <await|v|=value><b>${v}</b></await>

@@ -6,12 +6,13 @@ var template_default = _template("a", (input) => {
 	const $goFn = _resume_scoped(function() {
 		calls++;
 	}, "a0", $scope0_id);
-	let go = _action($scope0_id, "a1");
+	let [go, pending] = _action($scope0_id, "a1");
 	_html(`<a href=/next>${_text_mark($scope0_id, "b", calls)}</a>${_el_mark($scope0_id, "a")}`);
 	_script($scope0_id, "a2");
 	_scope($scope0_id, {
 		c: calls,
 		d: $goFn,
-		e: go
+		f: go,
+		g: pending
 	});
 }, 1);

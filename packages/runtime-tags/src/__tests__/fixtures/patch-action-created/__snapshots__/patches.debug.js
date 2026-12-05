@@ -1,14 +1,13 @@
 // PATCH
-`packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1*shell !; D lD ;<a href=/next> </a><p> </p>`
+`packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1*shell !packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_send#7; D lD ;<a href=/next> </a><p> </p>`
 {
   "PatchBranch:#text/0": [{
     "PatchSetup:": {
-      "PatchBind:$sendFn": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1/sendFn2"
+      "PatchText:#text/1": "send",
+      "PatchBind:$sendFn": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1/sendFn2",
+      "PatchBind:send": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_$pattern#6/action"
     },
-    "PatchLet:packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_msg#3/fill": "hello",
-    "PatchSetupValues:": {
-      "PatchBindFill:packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_send#6/fill": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_send#6/action"
-    }
+    "PatchLet:packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_msg#3/fill": "hello"
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1*shell"]
 }
 ;BAE
@@ -17,11 +16,10 @@
 {
   "PatchBranch:#text/0": [{
     "PatchSetup:": {
-      "PatchBind:$sendFn": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1/sendFn2"
+      "PatchText:#text/1": "send",
+      "PatchBind:$sendFn": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1/sendFn2",
+      "PatchBind:send": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_$pattern#6/action"
     },
-    "PatchLet:packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_msg#3/fill": "echo",
-    "PatchSetupValues:": {
-      "PatchBindFill:packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_send#6/fill": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_send#6/action"
-    }
+    "PatchLet:packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_msg#3/fill": "echo"
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1*shell"]
 }

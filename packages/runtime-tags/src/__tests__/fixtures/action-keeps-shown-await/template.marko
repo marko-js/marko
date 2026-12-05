@@ -1,7 +1,7 @@
 <let/value="first"/>
 <let/other="first"/>
 <draft/label="idle"/>
-<action/load() {
+<action/[load]() {
   label = "loading";
   return (value = new Promise<string>((resolve) => {
     (globalThis as any).settle = resolve;

@@ -1,5 +1,5 @@
-<action/go/>
-<p>${go.pending ? "pending" : "idle"}</p>
+<action/[go, pending]/>
+<p>${pending ? "pending" : "idle"}</p>
 <button onClick=go>button</button>
 <a href="/next" onClick=go>modified</a>
 <a href="/next" onKeyDown=go>keydown</a>

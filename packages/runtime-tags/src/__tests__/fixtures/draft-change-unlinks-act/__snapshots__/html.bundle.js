@@ -7,7 +7,7 @@ var template_default = _template("a", (input) => {
 	const $goFn = _resume_scoped(function() {
 		d = "guess";
 	}, "a0", $scope0_id);
-	let go = _action($scope0_id, "a1");
+	let [go] = _action($scope0_id, "a1");
 	_html(`<p>${_text_mark($scope0_id, "a", d)}</p><a href=/next>go</a>${_el_mark($scope0_id, "b")}<button>type</button>${_el_mark($scope0_id, "c")}<button>source</button>${_el_mark($scope0_id, "d")}`);
 	_script($scope0_id, "a2");
 	_script($scope0_id, "a3");
@@ -15,6 +15,6 @@ var template_default = _template("a", (input) => {
 		e: n,
 		f: d,
 		h: $goFn,
-		i: go
+		j: go
 	});
 }, 1);

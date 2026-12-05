@@ -4,7 +4,7 @@ const $setup = [[[
 	"a9",
 	"",
 	"a3"
-]], ["a4"]];
+]], ["a4", "a5"]];
 _shells({
 	a7: "a7;D ;<ul> </ul>",
 	a8: "a8;D ;<ul> </ul>",
@@ -16,8 +16,8 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_results__closures = /* @__PURE__ */ new Set();
 	let q = input.q ?? "";
-	let search = _action($scope0_id, "a1");
-	_html(`<form action=/search><input${_attr_input_value($scope0_id, "b", q, _resume_scoped((_new_q) => q = _new_q, "a0", $scope0_id))} name=q>${_el_mark($scope0_id, "b")}</form>${_el_mark($scope0_id, "a")}<p${search.pending ? " class=pending" : ""}>Results for: ${_text_mark($scope0_id, "d", input.q, _write_guard($scope0_reason, 0) * 2, $scope0_reason, 0)}</p>${_el_mark($scope0_id, "c")}`);
+	let [search, pending] = _action($scope0_id, "a1");
+	_html(`<form action=/search><input${_attr_input_value($scope0_id, "b", q, _resume_scoped((_new_q) => q = _new_q, "a0", $scope0_id))} name=q>${_el_mark($scope0_id, "b")}</form>${_el_mark($scope0_id, "a")}<p${pending ? " class=pending" : ""}>Results for: ${_text_mark($scope0_id, "d", input.q, _write_guard($scope0_reason, 0) * 2, $scope0_reason, 0)}</p>${_el_mark($scope0_id, "c")}`);
 	_try($scope0_id, "e", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
@@ -39,7 +39,7 @@ var template_default = _template("a", (input) => {
 	_patch_let($scope0_id, "a6", q, 1, $scope0_reason, 0);
 	_scope($scope0_id, {
 		j: q,
-		l: search,
-		n: $wi__input_results && _unfilled_if($scope0_reason, 1) && $input_results__closures
+		m: search,
+		o: $wi__input_results && _unfilled_if($scope0_reason, 1) && $input_results__closures
 	});
 }, 1);

@@ -16,13 +16,14 @@ const $status = /*@__PURE__*/ _fill_draft("b1", 8, ($scope) => _text($scope.c, $
 // child.marko
 const $template = "<button class=go> </button>";
 const $walks = " D l";
-const $go__script = _script("a1", ($scope) => _on($scope.a, "click", $scope.c));
-const $go = _action(_fill_let("a2", 2, ($scope) => {
-	$go_pending($scope, $scope.c?.pending);
-	$go__script($scope);
-}), 2, 0, ($_) => $go_pending, "a0");
-const $go_pending = /*@__PURE__*/ _const(3, ($scope) => _text($scope.b, $scope.d ? "pending" : "idle"));
-const $setup = $go;
+const $pattern2 = _action(_let(2, ($scope) => {
+	$go($scope, $scope.c[0]);
+	$pending($scope, $scope.c[1]);
+}), 0, 1, "a0");
+const $go__script = _script("a1", ($scope) => _on($scope.a, "click", $scope.d));
+const $go = /*@__PURE__*/ _const(3, $go__script);
+const $pending = /*@__PURE__*/ _const(4, ($scope) => _text($scope.b, $scope.e ? "pending" : "idle"));
+const $setup = $pattern2;
 
 // v:child.marko.setup.js
 const _ = [

@@ -1,8 +1,8 @@
 <draft/msg=input.flash?.values?.msg ?? ""/>
-<action/send() { msg = "" }/>
+<action/[send, pending]() { msg = "" }/>
 <form method="POST" action="/chat" onSubmit=send>
   <input name="msg" value:=msg/>
-  <button disabled=send.pending>Send</button>
+  <button disabled=pending>Send</button>
   <if=input.flash?.issues?.msg>
     <p>${input.flash.issues.msg}</p>
   </if>

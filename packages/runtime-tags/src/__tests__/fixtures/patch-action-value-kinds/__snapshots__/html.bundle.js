@@ -3,18 +3,17 @@ const $template = "<button class=child>child</button>";
 const $setup$1 = [[], ["b1"]];
 _shells({ b: "b !b1; ;<button class=child>child</button>" });
 var child_default = _template("b", (input) => {
-	const $scope0_reason = _scope_reason();
+	const $scope0_reason = _scope_reason(), $fg__input_onDo = _filled_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $fromParentFn = input.onDo;
-	let fromParent = _action($scope0_id, "b0");
+	let [fromParent] = _action($scope0_id, "b0");
 	_html(`<button class=child>child</button>${_el_mark($scope0_id, "a")}`);
 	_script($scope0_id, "b1");
-	_patch_write($scope0_id, "we", $fromParentFn, 1);
-	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "b2", fromParent);
+	$fg__input_onDo && _patch_write($scope0_id, "wg", fromParent, 1);
 	_scope($scope0_id, {
 		e: $fromParentFn,
-		f: fromParent
-	});
+		g: fromParent
+	}) || $fg__input_onDo && _patch_write($scope0_id, "xe", $fromParentFn, !_server_guard($scope0_reason, 0));
 });
 
 // template.marko
@@ -38,17 +37,17 @@ var template_default = _template("a", (input) => {
 	const handlerB = _resume_scoped((x) => {
 		log = [...log, `b ${x}`];
 	}, "a1", $scope0_id);
-	let fromConst = _action($scope0_id, "a2");
+	let [fromConst] = _action($scope0_id, "a2");
 	const $pickedFn = handlerA;
-	let picked = _action($scope0_id, "a3");
+	let [picked] = _action($scope0_id, "a3");
 	_if(() => {
 		{
 			const $scope2_id = _scope_id();
-			let fromParentSection = _action($scope2_id, "a4");
+			let [fromParentSection] = _action($scope2_id, "a4");
 			_html(`<button class=section>section</button>${_el_mark($scope2_id, "a")}`);
 			_script($scope2_id, "a5");
 			_scope($scope2_id, {
-				b: fromParentSection,
+				c: fromParentSection,
 				_: _scope_with_id($scope0_id)
 			});
 			return 0;
@@ -67,9 +66,9 @@ var template_default = _template("a", (input) => {
 		j: which,
 		k: handlerA,
 		l: handlerB,
-		n: fromConst,
-		o: $pickedFn,
-		p: picked,
+		o: fromConst,
+		p: $pickedFn,
+		r: picked,
 		d: _existing_scope($childScope)
 	});
 }, 1);

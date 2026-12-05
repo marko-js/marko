@@ -13,7 +13,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			globalThis.settle = resolve;
 		});
 	}, "__tests__/template.marko_0/loadFn2", $scope0_id);
-	let load = _action($scope0_id, "__tests__/template.marko_0_load#10/action");
+	let [load] = _action($scope0_id, "__tests__/template.marko_0_$pattern#10/action");
 	_html(`<p>${_text_mark($scope0_id, "#text/0", label)}</p><button>load</button>${_el_mark($scope0_id, "#button/1")}<button>type</button>${_el_mark($scope0_id, "#button/2")}`);
 	_try($scope0_id, "#text/3", () => {
 		_scope_reason();
@@ -43,16 +43,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	});
 	_html("</div>");
 	_script($scope0_id, "__tests__/template.marko_0");
-	_script($scope0_id, "__tests__/template.marko_0_load#10");
+	_script($scope0_id, "__tests__/template.marko_0_load#11");
 	_scope($scope0_id, {
 		label,
 		$loadFn,
 		load,
-		"ClosureScopes:value/11": $value__closures,
-		"ClosureScopes:other/12": $other__closures
+		"ClosureScopes:value/12": $value__closures,
+		"ClosureScopes:other/13": $other__closures
 	}, "__tests__/template.marko", 0, {
 		label: "3:8",
 		$loadFn: 0,
-		load: "4:9"
+		load: "4:10"
 	});
 }, 1);

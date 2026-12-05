@@ -1,5 +1,5 @@
 
     at packages/runtime-tags/src/__tests__/fixtures/error-action-params/template.marko:1:9
-    > 1 | <action|y|/go() {}/>
+    > 1 | <action|y|/[go]() {}/>
         |         ^ Tag does not support parameters.
       2 |

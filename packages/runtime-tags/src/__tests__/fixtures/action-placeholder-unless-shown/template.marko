@@ -1,18 +1,18 @@
 <let/value="first"/>
 <let/more=false/>
 <draft/label="idle"/>
-<action/quiet() {
+<action/[quiet]() {
   return (value = new Promise<string>((resolve) => {
     (globalThis as any).settle = resolve;
   }));
 }/>
-<action/passed() {
+<action/[passed]() {
   return (value = new Promise<string>((resolve) => {
     (globalThis as any).settle = resolve;
   }));
 }/>
 <const/actions={ passed }/>
-<action/load() {
+<action/[load]() {
   label = "loading";
   more = true;
   return (value = new Promise<string>((resolve) => {

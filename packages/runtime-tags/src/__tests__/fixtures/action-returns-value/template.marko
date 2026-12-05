@@ -1,4 +1,4 @@
 <let/result=0/>
-<action/double=(x: number) => x * 2/>
-<action/busy/>
+<action/[double]=(x: number) => x * 2/>
+<action/[busy]/>
 <button onClick() { result = double(4) + (busy() ?? 1) }>${result}</button>

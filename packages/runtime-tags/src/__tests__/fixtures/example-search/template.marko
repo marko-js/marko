@@ -1,9 +1,9 @@
 <draft/q=input.q ?? ""/>
-<action/search/>
+<action/[search, pending]/>
 <form/$form action="/search" onSubmit=search>
   <input name="q" value:=q onChange() { $form().requestSubmit() }/>
 </form>
-<p class={ pending: search.pending }>Results for: ${input.q}</p>
+<p class={ pending }>Results for: ${input.q}</p>
 <try>
   <await|r|=input.results><ul>${r}</ul></await>
   <@placeholder><i>loading</i></@placeholder>

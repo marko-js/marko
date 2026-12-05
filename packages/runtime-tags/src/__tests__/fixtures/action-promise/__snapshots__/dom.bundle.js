@@ -1,16 +1,20 @@
 // template.marko
 const $d = /*@__PURE__*/ _draft(5, ($scope) => _text($scope.a, $scope.f));
 const $saved = /*@__PURE__*/ _let(4, ($scope) => $d($scope, $scope.e));
-const $save = _action(/*@__PURE__*/ _let(8, ($scope) => $save_pending($scope, $scope.i?.pending)), 8, ($scope) => $scope.h, ($_) => $save_pending, "a1");
+const $pattern2 = _action(/*@__PURE__*/ _let(8, ($scope) => {
+	$save($scope, $scope.i[0]);
+	$pending($scope, $scope.i[1]);
+}), ($scope) => $scope.h, 1, "a1");
 const $setup__script = _script("a2", ($scope) => {
 	_on($scope.c, "click", function() {
-		$scope.i("b").catch(() => {});
+		$scope.j("b").catch(() => {});
 	});
 	_on($scope.d, "click", function() {
-		$scope.i("c").catch(() => {});
+		$scope.j("c").catch(() => {});
 	});
 });
-const $save_pending = /*@__PURE__*/ _const(9, ($scope) => _text($scope.b, $scope.j ? "pending" : "idle"));
+const $save = /*@__PURE__*/ _const(9);
+const $pending = /*@__PURE__*/ _const(10, ($scope) => _text($scope.b, $scope.k ? "pending" : "idle"));
 const $saveFn2 = ($scope) => function(next) {
 	$d($scope, next);
 	return new Promise((resolve, reject) => {

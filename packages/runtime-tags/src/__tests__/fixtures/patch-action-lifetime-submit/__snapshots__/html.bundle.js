@@ -1,5 +1,5 @@
 // template.marko
-_shells({ a: "a; E m%;<form method=POST action=/send><button> </button></form><!><!>" });
+_shells({ a: "a !a2; E m%;<form method=POST action=/send><button> </button></form><!><!>" });
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
@@ -9,8 +9,8 @@ var template_default = _template("a", (input) => {
 			globalThis.settleReceipt = resolve;
 		});
 	}, "a0", $scope0_id);
-	let send = _action($scope0_id, "a1");
-	_html(`<form method=POST action=/send><button>${_text_mark($scope0_id, "b", send.pending ? "sending" : "send")}</button></form>${_el_mark($scope0_id, "a")}`);
+	let [send, pending] = _action($scope0_id, "a1");
+	_html(`<form method=POST action=/send><button>${_text_mark($scope0_id, "b", pending ? "sending" : "send")}</button></form>${_el_mark($scope0_id, "a")}`);
 	_if(() => {
 		if (receipt) {
 			const $scope1_id = _scope_id();
@@ -26,6 +26,6 @@ var template_default = _template("a", (input) => {
 	_script($scope0_id, "a2");
 	_scope($scope0_id, {
 		e: $sendFn,
-		f: send
+		g: send
 	});
 }, 1);

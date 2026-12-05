@@ -1,16 +1,16 @@
 // child.marko
 const $template$1 = "<button class=go> </button>";
 const $walks$1 = " D l";
-const $setup$1 = [[]];
-_shells({ "__tests__/child.marko": "__tests__/child.marko !; D ;<button class=go> </button>" });
+const $setup$1 = [[], ["__tests__/child.marko_0_go#3"]];
+_shells({ "__tests__/child.marko": "__tests__/child.marko !__tests__/child.marko_0_go#3; D ;<button class=go> </button>" });
 var child_default = _template("__tests__/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	let go = _action($scope0_id, "__tests__/child.marko_0_go#2/action");
-	_html(`<button class=go>${_text_mark($scope0_id, "#text/1", go.pending ? "pending" : "idle")}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0_go#2");
-	_patch_let($scope0_id, "__tests__/child.marko_0_go#2/fill", go);
-	_scope($scope0_id, { go }, "__tests__/child.marko", 0, { go: "1:9" });
+	let [go, pending] = _action($scope0_id, "__tests__/child.marko_0_$pattern#2/action");
+	_html(`<button class=go>${_text_mark($scope0_id, "#text/1", pending ? "pending" : "idle", 1, 0, 0)}</button>${_el_mark($scope0_id, "#button/0")}`);
+	_script($scope0_id, "__tests__/child.marko_0_go#3");
+	_patch_write($scope0_id, "PatchWrite:go", go, 1);
+	_scope($scope0_id, { go }, "__tests__/child.marko", 0, { go: "1:10" });
 });
 
 // template.marko

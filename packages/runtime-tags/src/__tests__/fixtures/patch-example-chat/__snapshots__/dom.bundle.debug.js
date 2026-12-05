@@ -5,18 +5,19 @@ const $if_content__input_flash_issues_msg = /*@__PURE__*/ _if_closure("#text/3",
 const $if_content__setup = $if_content__input_flash_issues_msg;
 const $msg = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_msg#11/fill", "msg/11", ($scope) => _attr_input_value($scope, "#input/1", $scope.msg, $valueChange($scope)));
 const $input_flash_values_msg = ($scope, input_flash_values_msg) => $msg($scope, input_flash_values_msg ?? "");
-const $send__script = _script("__tests__/template.marko_0_send#14", ($scope) => _on($scope["#form/0"], "submit", $scope.send));
-const $send = _action_resume(_let("send/14", ($scope) => {
-	$send_pending($scope, $scope.send?.pending);
-	$send__script($scope);
-}), "send/14", ($scope) => $scope.$sendFn, ($_) => $send_pending, "__tests__/template.marko_0_send#14/action");
-const $sendFn3 = /*@__PURE__*/ _const("$sendFn", ($scope) => $send($scope, $scope.$sendFn));
+const $pattern2 = _action_resume(_let("$pattern/14", ($scope) => {
+	$send($scope, $scope.$pattern[0]);
+	$pending($scope, $scope.$pattern[1]);
+}), ($scope) => $scope.$sendFn, 1, "__tests__/template.marko_0_$pattern#14/action");
+const $sendFn3 = /*@__PURE__*/ _const("$sendFn", ($scope) => $pattern2($scope, $scope.$sendFn));
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => _attr_input_value_script($scope, "#input/1"));
 function $setup($scope) {
 	$sendFn3($scope, $sendFn2($scope));
 	$setup__script($scope);
 }
-const $send_pending = /*@__PURE__*/ _const("send_pending", ($scope) => _attr($scope["#button/2"], "disabled", $scope.send_pending));
+const $send__script = _script("__tests__/template.marko_0_send#15", ($scope) => _on($scope["#form/0"], "submit", $scope.send));
+const $send = /*@__PURE__*/ _const("send", $send__script);
+const $pending = /*@__PURE__*/ _const("pending", ($scope) => _attr($scope["#button/2"], "disabled", $scope.pending));
 const $if = /*@__PURE__*/ _if("#text/3", "<p> </p>", "D ", $if_content__setup);
 const $input_flash_issues_msg = /*@__PURE__*/ _const("input_flash_issues_msg", ($scope) => {
 	$if($scope, $scope.input_flash_issues_msg ? 0 : 1);

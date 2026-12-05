@@ -1,0 +1,6 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-action-var-hole/template.marko:1:9
+    > 1 | <action/[, pending]() {}/>
+        |         ^^^^^^^^^^^ The [`<action>` tag](https://markojs.com/docs/reference/core-tag#action) variable must be an array of one or two names: its function, then whether it is pending. For example: `<action/[save, pending]>`.
+      2 | <p>${pending}</p>
+      3 |

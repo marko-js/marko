@@ -1,5 +1,5 @@
 <draft/msg=input.msg/>
-<action/send() {
+<action/[send]() {
   return new Promise<void>((resolve) => {
     (globalThis as any).settle = resolve;
   });

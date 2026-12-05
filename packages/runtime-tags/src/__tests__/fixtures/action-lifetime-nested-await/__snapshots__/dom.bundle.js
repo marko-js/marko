@@ -19,12 +19,13 @@ const $value = /*@__PURE__*/ _let(3, ($scope) => {
 	$if($scope, $scope.d ? 0 : 1);
 	$if_content__value($scope);
 });
-const $load__script = _script("a2", ($scope) => _on($scope.b, "click", $scope.f));
-const $load = _action(/*@__PURE__*/ _let(5, ($scope) => {
-	$load_pending($scope, $scope.f?.pending);
-	$load__script($scope);
-}), 5, ($scope) => $scope.e, ($_) => $load_pending, "a1");
-const $load_pending = /*@__PURE__*/ _const(6, ($scope) => _text($scope.a, $scope.g ? "pending" : "idle"));
+const $pattern2 = _action(/*@__PURE__*/ _let(5, ($scope) => {
+	$load($scope, $scope.f[0]);
+	$pending($scope, $scope.f[1]);
+}), ($scope) => $scope.e, 1, "a1");
+const $load__script = _script("a2", ($scope) => _on($scope.b, "click", $scope.g));
+const $load = /*@__PURE__*/ _const(6, $load__script);
+const $pending = /*@__PURE__*/ _const(7, ($scope) => _text($scope.a, $scope.h ? "pending" : "idle"));
 const $loadFn2 = ($scope) => function() {
 	const inner = new Promise((resolve) => {
 		globalThis.settleInner = resolve;

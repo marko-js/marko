@@ -1,8 +1,8 @@
 // template.marko
 const $template = "<form method=POST action=/send><button> </button></form><!><!>";
 const $walks = " E m%c";
-const $setup = [[]];
-_shells({ "__tests__/template.marko": "__tests__/template.marko; E m%;<form method=POST action=/send><button> </button></form><!><!>" });
+const $setup = [[], ["__tests__/template.marko_0_send#6"]];
+_shells({ "__tests__/template.marko": "__tests__/template.marko !__tests__/template.marko_0_send#6; E m%;<form method=POST action=/send><button> </button></form><!><!>" });
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
@@ -12,8 +12,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			globalThis.settleReceipt = resolve;
 		});
 	}, "__tests__/template.marko_0/sendFn2", $scope0_id);
-	let send = _action($scope0_id, "__tests__/template.marko_0_send#5/action");
-	_html(`<form method=POST action=/send><button>${_text_mark($scope0_id, "#text/1", send.pending ? "sending" : "send")}</button></form>${_el_mark($scope0_id, "#form/0")}`);
+	let [send, pending] = _action($scope0_id, "__tests__/template.marko_0_$pattern#5/action");
+	_html(`<form method=POST action=/send><button>${_text_mark($scope0_id, "#text/1", pending ? "sending" : "send")}</button></form>${_el_mark($scope0_id, "#form/0")}`);
 	_if(() => {
 		if (receipt) {
 			const $scope1_id = _scope_id();
@@ -26,12 +26,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/2");
-	_script($scope0_id, "__tests__/template.marko_0_send#5");
+	_script($scope0_id, "__tests__/template.marko_0_send#6");
 	_scope($scope0_id, {
 		$sendFn,
 		send
 	}, "__tests__/template.marko", 0, {
 		$sendFn: 0,
-		send: "2:9"
+		send: "2:10"
 	});
 }, 1);

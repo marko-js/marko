@@ -6,7 +6,7 @@ const $setup = [[[
 	"__tests__/template.marko_2*content",
 	"",
 	"__tests__/template.marko_3*content"
-]]];
+]], ["__tests__/template.marko_0_send#14"]];
 _shells({
 	"__tests__/template.marko_4*content": "__tests__/template.marko_4*content;D ;<ul> </ul>",
 	"__tests__/template.marko_2_#text#0/await": "__tests__/template.marko_2_#text#0/await;D ;<ul> </ul>",
@@ -18,8 +18,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_flash_issues_msg = _write_guard($scope0_reason, 1), $wi__input_thread = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
 	const $input_thread__closures = new Set();
-	let send = _action($scope0_id, "__tests__/template.marko_0_send#13/action");
-	_html(`<form method=POST action=/chat><input${_attr_input_value($scope0_id, "#input/1", input.flash?.values?.msg, 0, 1, $scope0_reason, 0)} name=msg>${_el_mark($scope0_id, "#input/1", _write_guard($scope0_reason, 0))}<button${_attr("disabled", send.pending)}>Send</button>${_el_mark($scope0_id, "#button/2")}`);
+	let [send, pending] = _action($scope0_id, "__tests__/template.marko_0_$pattern#13/action");
+	_html(`<form method=POST action=/chat><input${_attr_input_value($scope0_id, "#input/1", input.flash?.values?.msg, 0, 1, $scope0_reason, 0)} name=msg>${_el_mark($scope0_id, "#input/1", _write_guard($scope0_reason, 0))}<button${_attr("disabled", pending)}>Send</button>${_el_mark($scope0_id, "#button/2")}`);
 	_if(() => {
 		if (input.flash?.issues?.msg) {
 			const $scope1_id = _scope_id();
@@ -46,9 +46,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope3_id = _scope_id();
 		_html("<i>loading</i>");
 	}, void 0, "__tests__/template.marko_3*content");
-	_script($scope0_id, "__tests__/template.marko_0_send#13");
+	_script($scope0_id, "__tests__/template.marko_0_send#14");
 	_scope($scope0_id, {
 		send,
-		"ClosureScopes:input_thread/16": $wi__input_thread && _unfilled_if($scope0_reason, 2) && $input_thread__closures
-	}, "__tests__/template.marko", 0, { send: "1:9" });
+		"ClosureScopes:input_thread/17": $wi__input_thread && _unfilled_if($scope0_reason, 2) && $input_thread__closures
+	}, "__tests__/template.marko", 0, { send: "1:10" });
 }, 1);

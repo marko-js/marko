@@ -6,7 +6,7 @@ const $setup = [[[
 	"__tests__/template.marko_1*content",
 	"",
 	"__tests__/template.marko_2*content"
-]]];
+]], ["__tests__/template.marko_0_send#12"]];
 _shells({
 	"__tests__/template.marko_3*content": "__tests__/template.marko_3*content;D ;<b> </b>",
 	"__tests__/template.marko_1_#text#0/await": "__tests__/template.marko_1_#text#0/await;D ;<b> </b>",
@@ -21,8 +21,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $sendFn = _resume_scoped(function() {
 		msg = "";
 	}, "__tests__/template.marko_0/sendFn2", $scope0_id);
-	let send = _action($scope0_id, "__tests__/template.marko_0_send#11/action");
-	_html(`<a href=/next>${_text_mark($scope0_id, "#text/1", send.pending ? "sending" : "send")}</a>${_el_mark($scope0_id, "#a/0")}<p>${_text_mark($scope0_id, "#text/2", msg)}</p>`);
+	let [send, pending] = _action($scope0_id, "__tests__/template.marko_0_$pattern#11/action");
+	_html(`<a href=/next>${_text_mark($scope0_id, "#text/1", pending ? "sending" : "send")}</a>${_el_mark($scope0_id, "#a/0")}<p>${_text_mark($scope0_id, "#text/2", msg)}</p>`);
 	_try($scope0_id, "#text/3", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
@@ -39,16 +39,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope2_id = _scope_id();
 		_html("<i>loading</i>");
 	}, void 0, "__tests__/template.marko_2*content");
-	_script($scope0_id, "__tests__/template.marko_0_send#11");
+	_script($scope0_id, "__tests__/template.marko_0_send#12");
 	_patch_let($scope0_id, "__tests__/template.marko_0_msg#8/fill", msg, 1, $scope0_reason, 0);
 	_scope($scope0_id, {
 		msg,
 		$sendFn,
 		send,
-		"ClosureScopes:input_wait/13": $wi__input_wait && _unfilled_if($scope0_reason, 1) && $input_wait__closures
+		"ClosureScopes:input_wait/14": $wi__input_wait && _unfilled_if($scope0_reason, 1) && $input_wait__closures
 	}, "__tests__/template.marko", 0, {
 		msg: "1:8",
 		$sendFn: 0,
-		send: "2:9"
+		send: "2:10"
 	});
 }, 1);

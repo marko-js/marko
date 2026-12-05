@@ -5,7 +5,10 @@ const $count = /*@__PURE__*/ _let("count/6", ($scope) => {
 	_text($scope["#text/1"], $scope.count);
 	_text($scope["#text/5"], $scope.count);
 });
-const $go = _action_resume(/*@__PURE__*/ _let("go/7", ($scope) => $go_pending($scope, $scope.go?.pending)), "go/7", 0, ($_) => $go_pending, "__tests__/template.marko_0_go#7/action");
+const $pattern2 = _action_resume(/*@__PURE__*/ _let("$pattern/7", ($scope) => {
+	$go($scope, $scope.$pattern[0]);
+	$pending($scope, $scope.$pattern[1]);
+}), 0, 1, "__tests__/template.marko_0_$pattern#7/action");
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_on($scope["#a/0"], "click", function() {
 		$count($scope, +$scope.count + 1);
@@ -21,8 +24,9 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 });
 function $setup($scope) {
 	$count($scope, 0);
-	$go($scope);
+	$pattern2($scope);
 	$setup__script($scope);
 }
-const $go_pending = /*@__PURE__*/ _const("go_pending", ($scope) => _text($scope["#text/2"], $scope.go_pending ? "pending" : "idle"));
+const $go = /*@__PURE__*/ _const("go");
+const $pending = /*@__PURE__*/ _const("pending", ($scope) => _text($scope["#text/2"], $scope.pending ? "pending" : "idle"));
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

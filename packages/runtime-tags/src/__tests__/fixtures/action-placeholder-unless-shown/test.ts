@@ -20,7 +20,7 @@ function settle(value: string) {
 
 // A `@placeholder` still shows for an `<await>` whose body the act's update
 // creates, and, once that act ended, for acts that show no pending state: no
-// draft and no rendered `.pending`, or a `.pending` passed on.
+// draft and no `pending` read, also where the action is passed on.
 export const config: TestConfig = {
   steps: [
     {},

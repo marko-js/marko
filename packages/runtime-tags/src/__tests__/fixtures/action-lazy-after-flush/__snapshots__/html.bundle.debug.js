@@ -2,10 +2,10 @@
 var child_default = _template("__tests__/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	let go = _action($scope0_id, "__tests__/child.marko_0_go#2/action");
-	_html(`<button class=go>${_text_mark($scope0_id, "#text/1", go.pending ? "pending" : "idle")}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0_go#2");
-	_scope($scope0_id, { go }, "__tests__/child.marko", 0, { go: "1:9" });
+	let [go, pending] = _action($scope0_id, "__tests__/child.marko_0_$pattern#2/action");
+	_html(`<button class=go>${_text_mark($scope0_id, "#text/1", pending ? "pending" : "idle")}</button>${_el_mark($scope0_id, "#button/0")}`);
+	_script($scope0_id, "__tests__/child.marko_0_go#3");
+	_scope($scope0_id, { go }, "__tests__/child.marko", 0, { go: "1:10" });
 });
 
 // template.marko

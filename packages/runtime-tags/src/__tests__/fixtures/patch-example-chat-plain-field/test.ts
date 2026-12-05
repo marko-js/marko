@@ -31,7 +31,7 @@ function shows(value: string) {
 
 // The chat composer as a plain field under patches: each send resets the form
 // to the default its page wrote, the echo or nothing, after the first flush (the
-// composer is in the main stream), while the rendered `send.pending` keeps the
+// composer is in the main stream), while the rendered `pending` keeps the
 // thread on screen. A send abandoned after that flush has reset it already: its
 // content had arrived, though the thread's never does.
 export const config: TestConfig = {

@@ -9,8 +9,8 @@ var template_default = _template("a", (input) => {
 			globalThis.settle = resolve;
 		});
 	}, "a0", $scope0_id);
-	let load = _action($scope0_id, "a1");
-	_html(`<p>${_text_mark($scope0_id, "a", load.pending ? "pending" : "idle")}</p><button>load</button>${_el_mark($scope0_id, "b")}`);
+	let [load, pending] = _action($scope0_id, "a1");
+	_html(`<p>${_text_mark($scope0_id, "a", pending ? "pending" : "idle")}</p><button>load</button>${_el_mark($scope0_id, "b")}`);
 	_try($scope0_id, "c", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
@@ -29,7 +29,7 @@ var template_default = _template("a", (input) => {
 	_script($scope0_id, "a4");
 	_scope($scope0_id, {
 		e: $loadFn,
-		f: load,
-		h: $value__closures
+		g: load,
+		i: $value__closures
 	});
 }, 1);

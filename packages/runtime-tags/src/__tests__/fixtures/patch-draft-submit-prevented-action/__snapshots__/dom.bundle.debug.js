@@ -6,8 +6,8 @@ const $msg = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_msg#7/fill", 
 	_text($scope["#text/2"], $scope.msg);
 });
 const $input_msg = $msg;
-const $send = _action_resume(_let("send/10", ($scope) => {}), "send/10", ($scope) => $scope.$sendFn, 0, "__tests__/template.marko_0_send#10/action");
-const $sendFn3 = /*@__PURE__*/ _const("$sendFn", ($scope) => $send($scope, $scope.$sendFn));
+const $pattern2 = _action_resume(_let("$pattern/10", ($scope) => $send($scope, $scope.$pattern[0])), ($scope) => $scope.$sendFn, 0, "__tests__/template.marko_0_$pattern#10/action");
+const $sendFn3 = /*@__PURE__*/ _const("$sendFn", ($scope) => $pattern2($scope, $scope.$sendFn));
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_on($scope["#form/0"], "submit", function(ev) {
 		ev.preventDefault();
@@ -24,6 +24,7 @@ function $setup($scope) {
 	$sendFn3($scope, $sendFn2);
 	$setup__script($scope);
 }
+const $send = /*@__PURE__*/ _const("send");
 const $input = ($scope, input) => $input_msg($scope, input.msg);
 const $valueChange = ($scope) => (_new_msg) => $msg($scope, _new_msg);
 function $sendFn2() {

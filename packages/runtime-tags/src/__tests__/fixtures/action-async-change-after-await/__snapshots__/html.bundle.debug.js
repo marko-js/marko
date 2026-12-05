@@ -15,8 +15,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			globalThis.settle = resolve;
 		});
 	}, "__tests__/template.marko_0/saveFn2", $scope0_id);
-	let save = _action($scope0_id, "__tests__/template.marko_0_save#8/action");
-	_html(`<p>${_text_mark($scope0_id, "#text/0", label)} ${_text_mark($scope0_id, "#text/1", save.pending ? "pending" : "idle", 2)}</p><button>save</button>${_el_mark($scope0_id, "#button/2")}`);
+	let [save, pending] = _action($scope0_id, "__tests__/template.marko_0_$pattern#8/action");
+	_html(`<p>${_text_mark($scope0_id, "#text/0", label)} ${_text_mark($scope0_id, "#text/1", pending ? "pending" : "idle", 2)}</p><button>save</button>${_el_mark($scope0_id, "#button/2")}`);
 	_try($scope0_id, "#text/3", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
@@ -37,10 +37,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		label,
 		$saveFn,
 		save,
-		"ClosureScopes:value/10": $value__closures
+		"ClosureScopes:value/11": $value__closures
 	}, "__tests__/template.marko", 0, {
 		label: "2:8",
 		$saveFn: 0,
-		save: "3:9"
+		save: "3:10"
 	});
 }, 1);

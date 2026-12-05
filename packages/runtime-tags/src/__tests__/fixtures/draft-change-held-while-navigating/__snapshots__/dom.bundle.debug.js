@@ -1,9 +1,8 @@
 // template.marko
 const $template = "<a href=/next><!> <!></a><button>source</button>";
 const $walks = " D%c%l b";
-const $act__script = _script("__tests__/template.marko_0_act#9", ($scope) => _on($scope["#a/0"], "click", $scope.act));
-const $act = _action_resume(/*@__PURE__*/ _let("act/9", $act__script), "act/9", ($scope) => $scope.$actFn, 0, "__tests__/template.marko_0_act#9/action");
-const $actFn3 = /*@__PURE__*/ _const("$actFn", ($scope) => $act($scope, $scope.$actFn));
+const $pattern2 = _action_resume(/*@__PURE__*/ _let("$pattern/9", ($scope) => $act($scope, $scope.$pattern[0])), ($scope) => $scope.$actFn, 0, "__tests__/template.marko_0_$pattern#9/action");
+const $actFn3 = /*@__PURE__*/ _const("$actFn", ($scope) => $pattern2($scope, $scope.$actFn));
 const $d = /*@__PURE__*/ _draft("d/5", ($scope) => {
 	_text($scope["#text/1"], $scope.d);
 	$actFn3($scope, $actFn2($scope));
@@ -18,6 +17,8 @@ function $setup($scope) {
 	$seen($scope, 0);
 	$setup__script($scope);
 }
+const $act__script = _script("__tests__/template.marko_0_act#10", ($scope) => _on($scope["#a/0"], "click", $scope.act));
+const $act = /*@__PURE__*/ _const("act", $act__script);
 const $actFn2 = ($scope) => function() {
 	$d($scope, 5);
 	$d($scope, 6);

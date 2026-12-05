@@ -21,17 +21,18 @@ const $value = /*@__PURE__*/ _let("value/3", ($scope) => {
 	$if($scope, $scope.value ? 0 : 1);
 	$if_content__value($scope);
 });
-const $load__script = _script("__tests__/template.marko_0_load#5", ($scope) => _on($scope["#button/1"], "click", $scope.load));
-const $load = _action_resume(/*@__PURE__*/ _let("load/5", ($scope) => {
-	$load_pending($scope, $scope.load?.pending);
-	$load__script($scope);
-}), "load/5", ($scope) => $scope.$loadFn, ($_) => $load_pending, "__tests__/template.marko_0_load#5/action");
-const $loadFn3 = /*@__PURE__*/ _const("$loadFn", ($scope) => $load($scope, $scope.$loadFn));
+const $pattern2 = _action_resume(/*@__PURE__*/ _let("$pattern/5", ($scope) => {
+	$load($scope, $scope.$pattern[0]);
+	$pending($scope, $scope.$pattern[1]);
+}), ($scope) => $scope.$loadFn, 1, "__tests__/template.marko_0_$pattern#5/action");
+const $loadFn3 = /*@__PURE__*/ _const("$loadFn", ($scope) => $pattern2($scope, $scope.$loadFn));
 function $setup($scope) {
 	$value($scope, null);
 	$loadFn3($scope, $loadFn2($scope));
 }
-const $load_pending = /*@__PURE__*/ _const("load_pending", ($scope) => _text($scope["#text/0"], $scope.load_pending ? "pending" : "idle"));
+const $load__script = _script("__tests__/template.marko_0_load#6", ($scope) => _on($scope["#button/1"], "click", $scope.load));
+const $load = /*@__PURE__*/ _const("load", $load__script);
+const $pending = /*@__PURE__*/ _const("pending", ($scope) => _text($scope["#text/0"], $scope.pending ? "pending" : "idle"));
 const $loadFn2 = ($scope) => function() {
 	const inner = new Promise((resolve) => {
 		globalThis.settleInner = resolve;

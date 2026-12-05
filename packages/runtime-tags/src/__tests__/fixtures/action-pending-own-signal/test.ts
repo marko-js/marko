@@ -5,8 +5,8 @@ async function click(document: Document) {
   await new Promise(document.defaultView!.requestAnimationFrame);
 }
 
-// An action only called, bound and read for `.pending` stays one callable: its
-// `.pending` renders alone, and the effect calling it does not run again.
+// An action's function and its `pending` are separate values: `pending` renders
+// alone, and the effect reading only the function does not run again.
 export const config: TestConfig = {
   steps: [{ auto: false }, click],
 };

@@ -12,7 +12,7 @@ async function settle(document: Document) {
   await new Promise(setImmediate);
 }
 
-// An action whose `.pending` the template renders shows its act as pending, as a
+// An action whose `pending` the template reads shows its act as pending, as a
 // draft would: the `<await>` body already shown stays while its value pends.
 export const config: TestConfig = {
   steps: [{}, load, settle],

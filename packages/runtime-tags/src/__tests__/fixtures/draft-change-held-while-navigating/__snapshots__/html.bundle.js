@@ -10,7 +10,7 @@ var template_default = _template("a", (input) => {
 		d = 6;
 		seen = d;
 	}, "a0", $scope0_id);
-	let act = _action($scope0_id, "a1");
+	let [act] = _action($scope0_id, "a1");
 	_html(`<a href=/next>${_text_mark($scope0_id, "b", d)} ${_text_mark($scope0_id, "c", seen, 2)}</a>${_el_mark($scope0_id, "a")}<button>source</button>${_el_mark($scope0_id, "d")}`);
 	_script($scope0_id, "a2");
 	_script($scope0_id, "a3");
@@ -18,6 +18,6 @@ var template_default = _template("a", (input) => {
 		e: n,
 		f: d,
 		i: $actFn,
-		j: act
+		k: act
 	});
 }, 1);

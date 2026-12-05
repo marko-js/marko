@@ -7,10 +7,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $goFn = _resume_scoped(function() {
 		d = "guess";
 	}, "__tests__/template.marko_0/goFn2", $scope0_id);
-	let go = _action($scope0_id, "__tests__/template.marko_0_go#8/action");
+	let [go] = _action($scope0_id, "__tests__/template.marko_0_$pattern#8/action");
 	_html(`<p>${_text_mark($scope0_id, "#text/0", d)}</p><a href=/next>go</a>${_el_mark($scope0_id, "#a/1")}<button>type</button>${_el_mark($scope0_id, "#button/2")}<button>source</button>${_el_mark($scope0_id, "#button/3")}`);
 	_script($scope0_id, "__tests__/template.marko_0");
-	_script($scope0_id, "__tests__/template.marko_0_go#8");
+	_script($scope0_id, "__tests__/template.marko_0_go#9");
 	_scope($scope0_id, {
 		n,
 		d,
@@ -20,6 +20,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		n: "1:6",
 		d: "2:8",
 		$goFn: 0,
-		go: "3:9"
+		go: "3:10"
 	});
 }, 1);

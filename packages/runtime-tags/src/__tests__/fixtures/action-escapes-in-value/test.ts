@@ -5,8 +5,8 @@ async function click(document: Document) {
   await new Promise(document.defaultView!.requestAnimationFrame);
 }
 
-// An action stored in another value is a new callable as `.pending` changes, so
-// what reads it through that value updates.
+// An action's function and `pending` stored in another value: what reads them
+// through it updates, and the function resumes by its registration.
 export const config: TestConfig = {
   steps: [{}, click],
 };

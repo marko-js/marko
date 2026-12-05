@@ -1,6 +1,6 @@
 <let/n=1/>
 <draft/msg=`source ${n}`/>
-<action/send() { msg = "" }/>
+<action/[send]() { msg = "" }/>
 <form onSubmit(ev) { ev.preventDefault(); send() }>
   <input value:=msg/>
   <button>send</button>

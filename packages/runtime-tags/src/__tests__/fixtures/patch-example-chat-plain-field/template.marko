@@ -1,7 +1,7 @@
-<action/send/>
+<action/[send, pending]/>
 <form method="POST" action="/chat" onSubmit=send>
   <input name="msg" value=input.flash?.values?.msg/>
-  <button disabled=send.pending>Send</button>
+  <button disabled=pending>Send</button>
   <if=input.flash?.issues?.msg>
     <p>${input.flash.issues.msg}</p>
   </if>

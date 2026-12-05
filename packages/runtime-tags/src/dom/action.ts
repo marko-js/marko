@@ -9,7 +9,7 @@ import { installActAwaits } from "./control-flow";
 import { installFormReset } from "./controllable";
 import { installDispatchActs } from "./event";
 import { navigates } from "./navigates";
-import { pendingEffects, queueRender, rendering, run, runId } from "./queue";
+import { pendingEffects, rendering, run, runId } from "./queue";
 import { _resumed } from "./resume";
 import { schedule, wrapFlush } from "./schedule";
 import { _const, _let, type Signal, type SignalFn } from "./signals";
@@ -27,7 +27,7 @@ type Leave = (answered: unknown) => void;
 // A draft's hold: its latest source, the act holding it, what the draft showed before
 // the acts that held it and whether that was a change, and whether one got an answer.
 type Hold = { s: unknown; t: Act | 0; b: unknown; o: unknown; a: unknown };
-type Action = ((...args: unknown[]) => unknown) & { pending: boolean };
+type Call = (...args: unknown[]) => unknown;
 
 // The act running synchronously: a draft assigned now joins it.
 let act: Act | undefined;
@@ -62,48 +62,27 @@ let flushWrapped: undefined | 1;
 // (a patch build's `<draft>`) is the navigation's to claim, or nothing's.
 let navigating: undefined | typeof navigates;
 
-// An `<action>`'s variable: each call is an act. `pending` is the `.pending` signal,
-// or `1` where the variable escapes and so gets a new callable on each change.
+// An `<action>`'s variable, its callable and whether one of its acts is open: each
+// call is an act. `pending` is set where the template reads that state, which then shows it.
 export function _action(
-  store: Signal<Action>,
-  id: EncodedAccessor,
+  store: Signal<[Call, boolean]>,
   readFn?: (scope: Scope) => Function,
-  pending?: 1 | ((_?: never) => Signal<boolean>),
+  pending?: 1,
   registerId?: string,
 ) {
-  const create = (scope: Scope, open = { n: 0 }) => {
-    const flip = (_?: unknown) => {
-      if (pending === 1) {
-        store(scope, create(scope, open));
-      } else {
-        call.pending = !!open.n;
-        if (pending) {
-          schedule();
-          queueRender(
-            scope,
-            pending(),
-            MARKO_DEBUG
-              ? +(id as string).slice((id as string).lastIndexOf("/") + 1)
-              : (id as number),
-            call.pending,
-          );
-        }
-      }
-    };
-    const call = ((...args: unknown[]) => {
+  const create = (scope: Scope) => {
+    let open = 0;
+    const call: Call = (...args) => {
       const prev = act;
-      const mine: Act = (act = {
-        n: 1,
-        a: 0,
-        l: [(_) => --open.n || flip()],
-      });
-      open.n++ || flip();
+      const mine: Act = (act = { n: 1, a: 0, l: [], p: pending });
+      if (pending) {
+        mine.l.push((_) => --open || store(scope, [call, false]));
+        open++ || store(scope, [call, true]);
+      }
       if (dispatchJoins) dispatchAction = mine;
-      // A `.pending` the template renders shows it; one passed on may not.
-      if (pending !== 1 && pending) mine.p = 1;
       renders(mine);
       try {
-        // An action with no function (`<action/busy/>`) only reports its acts.
+        // An action with no function (`<action/[busy]/>`) only reports its acts.
         const result = readFn ? readFn(scope)(...args) : undefined;
         if (result instanceof Promise) {
           // An `async` function's act lasts until its promise settles, and what it
@@ -134,8 +113,7 @@ export function _action(
         }
         end(mine, 0);
       }
-    }) as Action;
-    call.pending = !!open.n;
+    };
     return call;
   };
   wrapFlushForActs();
@@ -144,7 +122,7 @@ export function _action(
   asyncAct = newestAsyncAct;
   navigating = navigates;
   if (registerId) _resumed[registerId] = create;
-  return (scope: Scope) => store(scope, create(scope));
+  return (scope: Scope) => store(scope, [create(scope), false]);
 }
 
 export { _action as _action_resume };

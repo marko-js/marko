@@ -1,5 +1,5 @@
-<action/go/>
-<a href="/next" onClick=go>${go.pending ? "going" : "idle"}</a>
+<action/[go, pending]/>
+<a href="/next" onClick=go>${pending ? "going" : "idle"}</a>
 <try>
   <await|x|=input.wait><b>${x}</b></await>
   <@placeholder><i>loading</i></@placeholder>

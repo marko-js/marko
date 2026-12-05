@@ -3,8 +3,8 @@ const $template = "<p> </p><button>b</button><button>c</button><button>type</but
 const $walks = "D l b b b";
 const $d = /*@__PURE__*/ _draft("d/5", ($scope) => _text($scope["#text/0"], $scope.d));
 const $saved = /*@__PURE__*/ _let("saved/4", ($scope) => $d($scope, $scope.saved));
-const $save = _action_resume(/*@__PURE__*/ _let("save/8", ($scope) => {}), "save/8", ($scope) => $scope.$saveFn, 0, "__tests__/template.marko_0_save#8/action");
-const $saveFn3 = /*@__PURE__*/ _const("$saveFn", ($scope) => $save($scope, $scope.$saveFn));
+const $pattern2 = _action_resume(/*@__PURE__*/ _let("$pattern/8", ($scope) => $save($scope, $scope.$pattern[0])), ($scope) => $scope.$saveFn, 0, "__tests__/template.marko_0_$pattern#8/action");
+const $saveFn3 = /*@__PURE__*/ _const("$saveFn", ($scope) => $pattern2($scope, $scope.$saveFn));
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$scope.save("b").catch(() => {});
@@ -21,6 +21,7 @@ function $setup($scope) {
 	$saveFn3($scope, $saveFn2($scope));
 	$setup__script($scope);
 }
+const $save = /*@__PURE__*/ _const("save");
 const $saveFn2 = ($scope) => function(next) {
 	$d($scope, next);
 	return new Promise((resolve, reject) => {

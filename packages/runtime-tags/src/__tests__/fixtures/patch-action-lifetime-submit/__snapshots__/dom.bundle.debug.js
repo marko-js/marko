@@ -14,17 +14,18 @@ const $receipt = _let("receipt/3", ($scope) => {
 	$if($scope, $scope.receipt ? 0 : 1);
 	$if_content__receipt($scope);
 });
-const $send__script = _script("__tests__/template.marko_0_send#5", ($scope) => _on($scope["#form/0"], "submit", $scope.send));
-const $send = _action_resume(_let("send/5", ($scope) => {
-	$send_pending($scope, $scope.send?.pending);
-	$send__script($scope);
-}), "send/5", ($scope) => $scope.$sendFn, ($_) => $send_pending, "__tests__/template.marko_0_send#5/action");
-const $sendFn3 = /*@__PURE__*/ _const("$sendFn", ($scope) => $send($scope, $scope.$sendFn));
+const $pattern2 = _action_resume(_let("$pattern/5", ($scope) => {
+	$send($scope, $scope.$pattern[0]);
+	$pending($scope, $scope.$pattern[1]);
+}), ($scope) => $scope.$sendFn, 1, "__tests__/template.marko_0_$pattern#5/action");
+const $sendFn3 = /*@__PURE__*/ _const("$sendFn", ($scope) => $pattern2($scope, $scope.$sendFn));
 function $setup($scope) {
 	$receipt($scope, null);
 	$sendFn3($scope, $sendFn2($scope));
 }
-const $send_pending = /*@__PURE__*/ _const("send_pending", ($scope) => _text($scope["#text/1"], $scope.send_pending ? "sending" : "send"));
+const $send__script = _script("__tests__/template.marko_0_send#6", ($scope) => _on($scope["#form/0"], "submit", $scope.send));
+const $send = /*@__PURE__*/ _const("send", $send__script);
+const $pending = /*@__PURE__*/ _const("pending", ($scope) => _text($scope["#text/1"], $scope.pending ? "sending" : "send"));
 const $sendFn2 = ($scope) => function() {
 	$receipt($scope, new Promise((resolve) => {
 		globalThis.settleReceipt = resolve;

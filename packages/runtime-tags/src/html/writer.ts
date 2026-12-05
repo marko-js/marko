@@ -290,12 +290,10 @@ export function _resume_locals<T extends WeakKey>(
   );
 }
 
-// An `<action>`'s variable, which the server never calls: the client builds its
-// callable from the registration wherever it resumes.
+// An `<action>`'s variable, whose callable the server never calls: the client builds
+// it from the registration wherever it resumes, and no act is open on the server.
 export function _action(scopeId: number, id: string) {
-  const call = () => {};
-  call.pending = false;
-  return _resume_scoped(call, id, scopeId);
+  return [_resume_scoped(() => {}, id, scopeId), false] as const;
 }
 
 export function _el(scopeId: number, id: string) {

@@ -5,8 +5,8 @@ async function click(document: Document) {
   await new Promise(document.defaultView!.requestAnimationFrame);
 }
 
-// A handler reads `.pending` off the callable as it runs, so a second click
-// while the first navigation holds its act calls nothing.
+// A handler reads `pending` as it runs, so a second click while the first
+// navigation holds its act calls nothing.
 export const config: TestConfig = {
   steps: [{}, click, click],
 };

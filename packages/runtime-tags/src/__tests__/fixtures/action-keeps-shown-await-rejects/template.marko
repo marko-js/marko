@@ -1,6 +1,6 @@
 <let/value="first"/>
 <draft/label="idle"/>
-<action/load() {
+<action/[load]() {
   label = "loading";
   return (value = new Promise<string>((_, reject) => {
     (globalThis as any).fail = reject;

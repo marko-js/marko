@@ -1,13 +1,13 @@
 // child.marko
-_shells({ a: "a !; D ;<button class=go> </button>" });
+_shells({ a: "a !a1; D ;<button class=go> </button>" });
 var child_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	let go = _action($scope0_id, "a0");
-	_html(`<button class=go>${_text_mark($scope0_id, "b", go.pending ? "pending" : "idle")}</button>${_el_mark($scope0_id, "a")}`);
+	let [go, pending] = _action($scope0_id, "a0");
+	_html(`<button class=go>${_text_mark($scope0_id, "b", pending ? "pending" : "idle", 1, 0, 0)}</button>${_el_mark($scope0_id, "a")}`);
 	_script($scope0_id, "a1");
-	_patch_let($scope0_id, "a2", go);
-	_scope($scope0_id, { c: go });
+	_patch_write($scope0_id, "wd", go, 1);
+	_scope($scope0_id, { d: go });
 });
 
 // template.marko

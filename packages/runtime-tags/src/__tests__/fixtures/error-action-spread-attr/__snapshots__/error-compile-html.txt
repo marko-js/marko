@@ -1,5 +1,5 @@
 
-    at packages/runtime-tags/src/__tests__/fixtures/error-action-spread-attr/template.marko:1:12
-    > 1 | <action/go ...input.rest/>
-        |            ^^^^^^^^^^^^^ The [`<action>` tag](https://markojs.com/docs/reference/core-tag#action) does not support [`...spread` attributes](https://markojs.com/docs/reference/language#spread-attributes).
+    at packages/runtime-tags/src/__tests__/fixtures/error-action-spread-attr/template.marko:1:14
+    > 1 | <action/[go] ...input.rest/>
+        |              ^^^^^^^^^^^^^ The [`<action>` tag](https://markojs.com/docs/reference/core-tag#action) does not support [`...spread` attributes](https://markojs.com/docs/reference/language#spread-attributes).
       2 |

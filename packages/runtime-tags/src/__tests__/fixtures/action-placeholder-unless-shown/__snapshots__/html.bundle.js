@@ -11,13 +11,14 @@ var template_default = _template("a", (input) => {
 			globalThis.settle = resolve;
 		});
 	}, "a0", $scope0_id);
-	let quiet = _action($scope0_id, "a3");
+	let [quiet] = _action($scope0_id, "a3");
 	const $passedFn = _resume_scoped(function() {
 		return value = new Promise((resolve) => {
 			globalThis.settle = resolve;
 		});
 	}, "a1", $scope0_id);
-	const actions = { passed: _action($scope0_id, "a4") };
+	let [passed] = _action($scope0_id, "a4");
+	const actions = { passed };
 	const $loadFn = _resume_scoped(function() {
 		label = "loading";
 		more = true;
@@ -25,7 +26,7 @@ var template_default = _template("a", (input) => {
 			globalThis.settle = resolve;
 		});
 	}, "a2", $scope0_id);
-	let load = _action($scope0_id, "a5");
+	let [load] = _action($scope0_id, "a5");
 	_html(`<p>${_text_mark($scope0_id, "a", label)}</p><button>load</button>${_el_mark($scope0_id, "b")}<button>quiet</button>${_el_mark($scope0_id, "c")}<button>passed</button>${_el_mark($scope0_id, "d")}`);
 	_try($scope0_id, "e", () => {
 		_scope_reason();
@@ -55,7 +56,7 @@ var template_default = _template("a", (input) => {
 				});
 				_subscribe($value__closures, _scope($scope3_id, {
 					_: _scope_with_id($scope2_id),
-					Cs: 1
+					Cv: 1
 				}), "a8", 0);
 				_resume_branch($scope3_id);
 			}, () => {
@@ -74,11 +75,11 @@ var template_default = _template("a", (input) => {
 		g: value,
 		i: label,
 		k: $quietFn,
-		l: quiet,
-		m: $passedFn,
-		p: actions.passed,
-		q: $loadFn,
-		r: load,
-		s: $value__closures
+		m: quiet,
+		n: $passedFn,
+		r: actions.passed,
+		s: $loadFn,
+		u: load,
+		v: $value__closures
 	});
 }, 1);

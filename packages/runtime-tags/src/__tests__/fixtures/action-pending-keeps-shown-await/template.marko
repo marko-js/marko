@@ -1,10 +1,10 @@
 <let/value="first"/>
-<action/load() {
+<action/[load, pending]() {
   return (value = new Promise<string>((resolve) => {
     (globalThis as any).settle = resolve;
   }));
 }/>
-<p>${load.pending ? "pending" : "idle"}</p>
+<p>${pending ? "pending" : "idle"}</p>
 <button onClick=load>load</button>
 <try>
   <await|v|=value><b>${v}</b></await>

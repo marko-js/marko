@@ -1,15 +1,14 @@
 // PATCH
-`a6 !; D lD ;<a href=/next> </a><p> </p>`
+`a5 !a2; D lD ;<a href=/next> </a><p> </p>`
 {
   ba: [{
     s: {
-      df: "a0"
+      tb: "send",
+      df: "a0",
+      dh: "a1"
     },
-    va4: "hello",
-    o: {
-      ua5: "a1"
-    }
-  }, "a6"]
+    va4: "hello"
+  }, "a5"]
 }
 ;BAE
 
@@ -17,11 +16,10 @@
 {
   ba: [{
     s: {
-      df: "a0"
+      tb: "send",
+      df: "a0",
+      dh: "a1"
     },
-    va4: "echo",
-    o: {
-      ua5: "a1"
-    }
-  }, "a6"]
+    va4: "echo"
+  }, "a5"]
 }

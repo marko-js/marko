@@ -16,12 +16,12 @@ var template_default = _template("a", (input) => {
 			};
 		});
 	}, "a0", $scope0_id);
-	let save = _action($scope0_id, "a1");
-	_html(`<p>${_text_mark($scope0_id, "a", d)} ${_text_mark($scope0_id, "b", save.pending ? "pending" : "idle", 2)}</p><button>b</button>${_el_mark($scope0_id, "c")}<button>c</button>${_el_mark($scope0_id, "d")}`);
+	let [save, pending] = _action($scope0_id, "a1");
+	_html(`<p>${_text_mark($scope0_id, "a", d)} ${_text_mark($scope0_id, "b", pending ? "pending" : "idle", 2)}</p><button>b</button>${_el_mark($scope0_id, "c")}<button>c</button>${_el_mark($scope0_id, "d")}`);
 	_script($scope0_id, "a2");
 	_scope($scope0_id, {
 		f: d,
 		h: $saveFn,
-		i: save
+		j: save
 	});
 }, 1);

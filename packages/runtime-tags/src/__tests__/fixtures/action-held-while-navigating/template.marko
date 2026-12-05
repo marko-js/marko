@@ -1,6 +1,6 @@
-<action/go/>
-<action/save/>
-<a href="/next" onClick=go>${go.pending ? "going" : "idle"}</a>
+<action/[go, goPending]/>
+<action/[save, savePending]/>
+<a href="/next" onClick=go>${goPending ? "going" : "idle"}</a>
 <form method="POST" action="/save" onSubmit=save>
-  <button>${save.pending ? "saving" : "save"}</button>
+  <button>${savePending ? "saving" : "save"}</button>
 </form>

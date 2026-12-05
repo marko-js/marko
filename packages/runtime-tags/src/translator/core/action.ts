@@ -9,17 +9,14 @@ import {
 import { isEventHandler } from "../../common/helpers";
 import {
   assertHasVar,
-  assertIdentifierVar,
   assertNoBodyContent,
   assertNoSpreadAttrs,
   assertNoTagVarMutation,
   assertOnlyValueAttr,
+  coreTagLink,
 } from "../util/assert";
 import { type Binding, BindingType } from "../util/bindings";
-import {
-  generateUidIdentifier,
-  getUnusedParamIdentifier,
-} from "../util/generate-uid";
+import { generateUidIdentifier } from "../util/generate-uid";
 import { isOutputDOM } from "../util/marko-config";
 import { addReason } from "../util/reasons";
 import {
@@ -31,28 +28,21 @@ import {
 import { replaceWithStatements } from "../util/replace-with-statements";
 import { callRuntime } from "../util/runtime";
 import runtimeInfo from "../util/runtime-info";
-import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import { createScopeReadExpression, scopeIdentifier } from "../util/scope-read";
 import {
   ensureSection,
   getScopeIdIdentifier,
   getSection,
 } from "../util/sections";
-import {
-  addValue,
-  getResumeRegistryId,
-  getSignal,
-  initValue,
-} from "../util/signals";
+import { addValue, getResumeRegistryId, initValue } from "../util/signals";
 import { ensureSlot } from "../util/slots";
 import { ALWAYS } from "../util/sources";
-import { getMemberExpressionPropString } from "../util/to-property-name";
 import translateVar from "../util/translate-var";
 import { getWriteReason } from "../util/write-guard";
 import { toConstTag } from "../visitors/program/pre-analyze";
 
 const kFn = Symbol("<action> function");
-const kEscapes = Symbol("<action> variable escapes");
+const kEscapes = Symbol("<action> function escapes");
 declare module "@marko/compiler/dist/types" {
   export interface MarkoTagExtra {
     [kFn]?: Binding;
@@ -61,16 +51,15 @@ declare module "@marko/compiler/dist/types" {
 }
 
 export default {
-  // The function becomes a `<const>` of its own, which the callable reads when called.
   transform(tag: t.NodePath<t.MarkoTag>) {
     const { node } = tag;
     const [attr] = node.attributes;
-    if (
-      attr?.type === "MarkoAttribute" &&
-      attr.name === "value" &&
-      node.var?.type === "Identifier"
-    ) {
-      const fn = generateUidIdentifier(node.var.name + "Fn");
+    // Checked as written, before its defaults move out.
+    assertHasVar(tag, "For example: `<action/[save, pending](ev) { … }>`.");
+    const [call] = assertTupleVar(tag);
+    // The function becomes a `<const>` of its own, which the callable reads when called.
+    if (attr?.type === "MarkoAttribute" && attr.name === "value") {
+      const fn = generateUidIdentifier(call.name + "Fn");
       tag.insertBefore(toConstTag(fn, attr.value));
       attr.value = t.identifier(fn.name);
     }
@@ -81,11 +70,15 @@ export default {
     assertNoArgs(tag);
     assertNoParams(tag);
     assertNoBodyContent(tag);
-    assertHasVar(tag, "For example: `<action/save(ev) { … }>`.");
-    assertIdentifierVar(tag);
-    assertNoTagVarMutation(tag);
+    const [call, pending] = (tag.node.var as t.ArrayPattern).elements as [
+      t.Identifier,
+      t.Identifier?,
+    ];
+    assertNoTagVarMutation(tag, call);
+    if (pending) assertNoTagVarMutation(tag, pending);
 
-    // Client state only the runtime writes: one callable per scope, made as it is created.
+    // Client state only the runtime writes: one callable per scope, made as it is
+    // created, beside whether one of its acts is open.
     const binding = trackVarReferences(tag, BindingType.let)!;
     binding.assignedByTag = true;
     const tagExtra = mergeReferences(ensureSection(tag), tag.node, [
@@ -93,17 +86,16 @@ export default {
     ]);
     setDerivedFrom(binding, tagExtra);
     if (
-      tag.scope
-        .getBinding((tag.node.var as t.Identifier).name)!
-        .referencePaths.some(isEscapingRead)
+      tag.scope.getBinding(call.name)!.referencePaths.some(isEscapingRead)
     ) {
       tagExtra[kEscapes] = true;
     }
     if (valueAttr) {
+      const callBinding = call.extra!.binding!;
       tagExtra[kFn] = (valueAttr.value as t.Identifier).extra!.binding!;
       // A call after resume reads the function, so the server writes it.
       onFinalizeReferences(() => {
-        if (!binding.pruned) addReason(ensureSlot(tagExtra[kFn]!), ALWAYS);
+        if (!callBinding.pruned) addReason(ensureSlot(tagExtra[kFn]!), ALWAYS);
       });
     }
   },
@@ -121,32 +113,24 @@ export default {
       const registerId = getResumeRegistryId(section, binding, "action");
 
       if (isOutputDOM()) {
+        const [call, pending] = (node.var as t.ArrayPattern).elements;
         const signal = initValue(binding, "_let");
         const store = signal.build!;
-        const pending =
-          !tagExtra[kEscapes] && binding.propertyAliases?.get("pending");
-        const pendingSignal = pending && getSignal(pending.section, pending);
         addValue(section, tagExtra, signal, node.attributes[0]?.value);
-        // A value the server writes, anywhere an escaping variable may go, resumes by its registration.
-        const resumes = !!(tagExtra[kEscapes] || getWriteReason(binding));
+        // A callable the server writes, anywhere an escaping one may go, resumes by its registration.
+        const resumes = !!(
+          tagExtra[kEscapes] || getWriteReason(call!.extra!.binding!)
+        );
         signal.build = () =>
           callRuntime(
             resumes ? "_action_resume" : "_action",
             store(),
-            getScopeAccessorLiteral(binding, true, true),
             tagExtra[kFn] &&
               t.arrowFunctionExpression(
                 [scopeIdentifier],
                 createScopeReadExpression(tagExtra[kFn].canonical, section),
               ),
-            tagExtra[kEscapes]
-              ? t.numericLiteral(1)
-              : pendingSignal
-                ? t.arrowFunctionExpression(
-                    [getUnusedParamIdentifier()],
-                    pendingSignal.identifier,
-                  )
-                : undefined,
+            pending && !pending.extra!.binding!.pruned && t.numericLiteral(1),
             resumes && t.stringLiteral(registerId),
           );
       } else {
@@ -170,20 +154,32 @@ export default {
   types: runtimeInfo.name + "/tags/action.d.marko",
 } as Tag;
 
-// A read the variable leaves as it is (a call, `.pending`, a native element's
-// handler) keeps it one callable; anything else may hold it, so it is replaced.
+// The variable is `[fn]` or `[fn, pending]`, each a name, so the syntax stays open to change.
+function assertTupleVar(tag: t.NodePath<t.MarkoTag>) {
+  const tagVar = tag.node.var!;
+  if (
+    tagVar.type !== "ArrayPattern" ||
+    !tagVar.elements.length ||
+    tagVar.elements.length > 2 ||
+    !tagVar.elements.every((el) => el?.type === "Identifier")
+  ) {
+    throw tag
+      .get("var")
+      .buildCodeFrameError(
+        `The ${coreTagLink(tag)} variable must be an array of one or two names: its function, then whether it is pending. For example: \`<action/[save, pending]>\`.`,
+      );
+  }
+  return tagVar.elements as [t.Identifier, t.Identifier?];
+}
+
+// A read that leaves the callable as it is (a call, a native element's handler)
+// never holds it; anything else may, so the server may write it there.
 function isEscapingRead(ref: t.NodePath) {
   const { parent } = ref;
   switch (parent.type) {
     case "CallExpression":
     case "OptionalCallExpression":
       return parent.callee !== ref.node;
-    case "MemberExpression":
-    case "OptionalMemberExpression":
-      return (
-        parent.object !== ref.node ||
-        getMemberExpressionPropString(parent) !== "pending"
-      );
     case "MarkoAttribute":
       return !(
         isEventHandler(parent.name) &&

@@ -12,12 +12,13 @@ const $receipt = _let(3, ($scope) => {
 	$if($scope, $scope.d ? 0 : 1);
 	$if_content__receipt($scope);
 });
-const $send__script = _script("a2", ($scope) => _on($scope.a, "submit", $scope.f));
-const $send = _action(_let(5, ($scope) => {
-	$send_pending($scope, $scope.f?.pending);
-	$send__script($scope);
-}), 5, ($scope) => $scope.e, ($_) => $send_pending, "a1");
-const $send_pending = /*@__PURE__*/ _const(6, ($scope) => _text($scope.b, $scope.g ? "sending" : "send"));
+const $pattern2 = _action(_let(5, ($scope) => {
+	$send($scope, $scope.f[0]);
+	$pending($scope, $scope.f[1]);
+}), ($scope) => $scope.e, 1, "a1");
+const $send__script = _script("a2", ($scope) => _on($scope.a, "submit", $scope.g));
+const $send = /*@__PURE__*/ _const(6, $send__script);
+const $pending = /*@__PURE__*/ _const(7, ($scope) => _text($scope.b, $scope.h ? "sending" : "send"));
 const $sendFn2 = ($scope) => function() {
 	$receipt($scope, new Promise((resolve) => {
 		globalThis.settleReceipt = resolve;

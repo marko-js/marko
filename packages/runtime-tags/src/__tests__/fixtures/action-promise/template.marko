@@ -1,6 +1,6 @@
 <let/saved="a"/>
 <draft/d=saved/>
-<action/save(next: string) {
+<action/[save, pending](next: string) {
   d = next;
   return new Promise<void>((resolve, reject) => {
     (globalThis as any).settle = {
@@ -12,6 +12,6 @@
     };
   });
 }/>
-<p>${d} ${save.pending ? "pending" : "idle"}</p>
+<p>${d} ${pending ? "pending" : "idle"}</p>
 <button onClick() { save("b").catch(() => {}) }>b</button>
 <button onClick() { save("c").catch(() => {}) }>c</button>

@@ -4,7 +4,7 @@ const $setup = [[[
 	"a8",
 	"",
 	"a3"
-]]];
+]], ["a4"]];
 _shells({
 	a6: "a6;D ;<b> </b>",
 	a7: "a7;D ;<b> </b>",
@@ -19,8 +19,8 @@ var template_default = _template("a", (input) => {
 	const $sendFn = _resume_scoped(function() {
 		msg = "";
 	}, "a0", $scope0_id);
-	let send = _action($scope0_id, "a1");
-	_html(`<a href=/next>${_text_mark($scope0_id, "b", send.pending ? "sending" : "send")}</a>${_el_mark($scope0_id, "a")}<p>${_text_mark($scope0_id, "c", msg)}</p>`);
+	let [send, pending] = _action($scope0_id, "a1");
+	_html(`<a href=/next>${_text_mark($scope0_id, "b", pending ? "sending" : "send")}</a>${_el_mark($scope0_id, "a")}<p>${_text_mark($scope0_id, "c", msg)}</p>`);
 	_try($scope0_id, "d", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
@@ -42,7 +42,7 @@ var template_default = _template("a", (input) => {
 	_scope($scope0_id, {
 		i: msg,
 		k: $sendFn,
-		l: send,
-		n: $wi__input_wait && _unfilled_if($scope0_reason, 1) && $input_wait__closures
+		m: send,
+		o: $wi__input_wait && _unfilled_if($scope0_reason, 1) && $input_wait__closures
 	});
 }, 1);

@@ -15,8 +15,8 @@ var template_default = _template("a", (input) => {
 			globalThis.settle = resolve;
 		});
 	}, "a0", $scope0_id);
-	let save = _action($scope0_id, "a1");
-	_html(`<p>${_text_mark($scope0_id, "a", label)} ${_text_mark($scope0_id, "b", save.pending ? "pending" : "idle", 2)}</p><button>save</button>${_el_mark($scope0_id, "c")}`);
+	let [save, pending] = _action($scope0_id, "a1");
+	_html(`<p>${_text_mark($scope0_id, "a", label)} ${_text_mark($scope0_id, "b", pending ? "pending" : "idle", 2)}</p><button>save</button>${_el_mark($scope0_id, "c")}`);
 	_try($scope0_id, "d", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
@@ -36,7 +36,7 @@ var template_default = _template("a", (input) => {
 	_scope($scope0_id, {
 		f: label,
 		h: $saveFn,
-		i: save,
-		k: $value__closures
+		j: save,
+		l: $value__closures
 	});
 }, 1);

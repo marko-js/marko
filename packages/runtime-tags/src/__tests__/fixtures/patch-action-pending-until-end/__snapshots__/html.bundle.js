@@ -4,7 +4,7 @@ const $setup = [[[
 	"a6",
 	"",
 	"a2"
-]]];
+]], ["a3"]];
 _shells({
 	a4: "a4;D ;<b> </b>",
 	a5: "a5;D ;<b> </b>",
@@ -15,8 +15,8 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_wait = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_wait__closures = /* @__PURE__ */ new Set();
-	let go = _action($scope0_id, "a0");
-	_html(`<a href=/next>${_text_mark($scope0_id, "b", go.pending ? "going" : "idle")}</a>${_el_mark($scope0_id, "a")}`);
+	let [go, pending] = _action($scope0_id, "a0");
+	_html(`<a href=/next>${_text_mark($scope0_id, "b", pending ? "going" : "idle")}</a>${_el_mark($scope0_id, "a")}`);
 	_try($scope0_id, "c", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
@@ -35,7 +35,7 @@ var template_default = _template("a", (input) => {
 	}, void 0, "a2");
 	_script($scope0_id, "a3");
 	_scope($scope0_id, {
-		g: go,
-		i: $wi__input_wait && _unfilled_if($scope0_reason, 0) && $input_wait__closures
+		h: go,
+		j: $wi__input_wait && _unfilled_if($scope0_reason, 0) && $input_wait__closures
 	});
 }, 1);

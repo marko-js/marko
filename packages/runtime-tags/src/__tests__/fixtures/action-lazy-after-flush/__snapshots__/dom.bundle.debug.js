@@ -1,13 +1,14 @@
 // child.marko
 const $template = "<button class=go> </button>";
 const $walks = " D l";
-const $go__script = _script("__tests__/child.marko_0_go#2", ($scope) => _on($scope["#button/0"], "click", $scope.go));
-const $go = _action_resume(/*@__PURE__*/ _let("go/2", ($scope) => {
-	$go_pending($scope, $scope.go?.pending);
-	$go__script($scope);
-}), "go/2", 0, ($_) => $go_pending, "__tests__/child.marko_0_go#2/action");
-const $go_pending = /*@__PURE__*/ _const("go_pending", ($scope) => _text($scope["#text/1"], $scope.go_pending ? "pending" : "idle"));
-const $setup = $go;
+const $pattern2 = _action_resume(/*@__PURE__*/ _let("$pattern/2", ($scope) => {
+	$go($scope, $scope.$pattern[0]);
+	$pending($scope, $scope.$pattern[1]);
+}), 0, 1, "__tests__/child.marko_0_$pattern#2/action");
+const $go__script = _script("__tests__/child.marko_0_go#3", ($scope) => _on($scope["#button/0"], "click", $scope.go));
+const $go = /*@__PURE__*/ _const("go", $go__script);
+const $pending = /*@__PURE__*/ _const("pending", ($scope) => _text($scope["#text/1"], $scope.pending ? "pending" : "idle"));
+const $setup = $pattern2;
 var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, $walks, $setup);
 
 // template.marko

@@ -1,3 +1,3 @@
-<action/go/>
-<const/all={ go }/>
-<a href="/next" onClick() { all.go() }>${all.go.pending ? "going" : "idle"}</a>
+<action/[go, pending]/>
+<const/all={ go, pending }/>
+<a href="/next" onClick() { all.go() }>${all.pending ? "going" : "idle"}</a>

@@ -8,8 +8,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let result = 0;
 	const $doubleFn = $doubleFn2;
-	let double = _action($scope0_id, "__tests__/template.marko_0_double#4/action");
-	let busy = _action($scope0_id, "__tests__/template.marko_0_busy#5/action");
+	let [double] = _action($scope0_id, "__tests__/template.marko_0_$pattern#4/action");
+	let [busy] = _action($scope0_id, "__tests__/template.marko_0_$pattern2#6/action");
 	_html(`<button>${_text_mark($scope0_id, "#text/1", result)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_script($scope0_id, "__tests__/template.marko_0");
 	_scope($scope0_id, {
@@ -18,7 +18,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		busy
 	}, "__tests__/template.marko", 0, {
 		$doubleFn: 0,
-		double: "2:9",
-		busy: "3:9"
+		double: "2:10",
+		busy: "3:10"
 	});
 }, 1);

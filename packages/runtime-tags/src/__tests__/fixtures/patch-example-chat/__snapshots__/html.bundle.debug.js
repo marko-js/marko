@@ -1,9 +1,9 @@
 // template.marko
 const $template = "<form method=POST action=/chat><input name=msg><button>Send</button><!></form>";
 const $walks = " D b b%l";
-const $setup = [[], ["__tests__/template.marko_0"]];
+const $setup = [[], ["__tests__/template.marko_0", "__tests__/template.marko_0_send#15"]];
 _shells({
-	"__tests__/template.marko": "__tests__/template.marko !__tests__/template.marko_0; D b b%;<form method=POST action=/chat><input name=msg><button>Send</button><!></form>",
+	"__tests__/template.marko": "__tests__/template.marko !__tests__/template.marko_0 __tests__/template.marko_0_send#15; D b b%;<form method=POST action=/chat><input name=msg><button>Send</button><!></form>",
 	"__tests__/template.marko_1*shell": "__tests__/template.marko_1*shell;D ;<p> </p>"
 });
 var template_default = _template("__tests__/template.marko", (input) => {
@@ -13,8 +13,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $sendFn = _resume_scoped(function() {
 		msg = "";
 	}, "__tests__/template.marko_0/sendFn2", $scope0_id);
-	let send = _action($scope0_id, "__tests__/template.marko_0_send#14/action");
-	_html(`<form method=POST action=/chat><input${_attr_input_value($scope0_id, "#input/1", msg, _resume_scoped((_new_msg) => msg = _new_msg, "__tests__/template.marko_0/valueChange", $scope0_id))} name=msg>${_el_mark($scope0_id, "#input/1")}<button${_attr("disabled", send.pending)}>Send</button>${_el_mark($scope0_id, "#button/2")}`);
+	let [send, pending] = _action($scope0_id, "__tests__/template.marko_0_$pattern#14/action");
+	_html(`<form method=POST action=/chat><input${_attr_input_value($scope0_id, "#input/1", msg, _resume_scoped((_new_msg) => msg = _new_msg, "__tests__/template.marko_0/valueChange", $scope0_id))} name=msg>${_el_mark($scope0_id, "#input/1")}<button${_attr("disabled", pending)}>Send</button>${_el_mark($scope0_id, "#button/2")}`);
 	_if(() => {
 		if (input.flash?.issues?.msg) {
 			const $scope1_id = _scope_id();
@@ -26,7 +26,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id, "#text/3", 1, $wg__input_flash_issues_msg, 1, 0, 0, ["__tests__/template.marko_1*shell"], $scope0_reason, 1);
 	_html(`</form>${_el_mark($scope0_id, "#form/0")}`);
 	_script($scope0_id, "__tests__/template.marko_0");
-	_script($scope0_id, "__tests__/template.marko_0_send#14");
+	_script($scope0_id, "__tests__/template.marko_0_send#15");
 	_patch_let($scope0_id, "__tests__/template.marko_0_msg#11/fill", msg, 1, $scope0_reason, 0);
 	_scope($scope0_id, {
 		msg,
@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, "__tests__/template.marko", 0, {
 		msg: "1:8",
 		$sendFn: 0,
-		send: "2:9",
+		send: "2:10",
 		"ControlledHandler:#input/1": ["valueChange"]
 	});
 }, 1);

@@ -1,5 +1,5 @@
-<action/go/>
-<a href="/next" onClick=go>${go.pending ? "going" : "idle"}</a>
+<action/[go, pending]/>
+<a href="/next" onClick=go>${pending ? "going" : "idle"}</a>
 <script>
   console.log("effect");
   if (input.auto) go();

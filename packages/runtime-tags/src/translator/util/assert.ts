@@ -107,8 +107,10 @@ export function assertIdentifierVar(tag: t.NodePath<t.MarkoTag>) {
   }
 }
 
-export function assertNoTagVarMutation(tag: t.NodePath<t.MarkoTag>) {
-  const tagVar = tag.node.var!;
+export function assertNoTagVarMutation(
+  tag: t.NodePath<t.MarkoTag>,
+  tagVar: t.LVal = tag.node.var!,
+) {
   if (tagVar.type !== "Identifier") return;
   for (const assignment of tag.scope.getBinding(tagVar.name)!
     .constantViolations) {

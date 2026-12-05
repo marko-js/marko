@@ -11,13 +11,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			globalThis.settle = resolve;
 		});
 	}, "__tests__/template.marko_0/quietFn2", $scope0_id);
-	let quiet = _action($scope0_id, "__tests__/template.marko_0_quiet#11/action");
+	let [quiet] = _action($scope0_id, "__tests__/template.marko_0_$pattern#11/action");
 	const $passedFn = _resume_scoped(function() {
 		return value = new Promise((resolve) => {
 			globalThis.settle = resolve;
 		});
 	}, "__tests__/template.marko_0/passedFn2", $scope0_id);
-	let passed = _action($scope0_id, "__tests__/template.marko_0_passed#13/action");
+	let [passed] = _action($scope0_id, "__tests__/template.marko_0_$pattern2#14/action");
 	const actions = { passed };
 	const $loadFn = _resume_scoped(function() {
 		label = "loading";
@@ -26,7 +26,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			globalThis.settle = resolve;
 		});
 	}, "__tests__/template.marko_0/loadFn2", $scope0_id);
-	let load = _action($scope0_id, "__tests__/template.marko_0_load#17/action");
+	let [load] = _action($scope0_id, "__tests__/template.marko_0_$pattern3#19/action");
 	_html(`<p>${_text_mark($scope0_id, "#text/0", label)}</p><button>load</button>${_el_mark($scope0_id, "#button/1")}<button>quiet</button>${_el_mark($scope0_id, "#button/2")}<button>passed</button>${_el_mark($scope0_id, "#button/3")}`);
 	_try($scope0_id, "#text/4", () => {
 		_scope_reason();
@@ -56,7 +56,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				});
 				_subscribe($value__closures, _scope($scope3_id, {
 					_: _scope_with_id($scope2_id),
-					"ClosureSignalIndex:value/18": 1
+					"ClosureSignalIndex:value/21": 1
 				}, "__tests__/template.marko", "31:4"), "__tests__/template.marko_3_value#0:6/subscribe", 0);
 				_resume_branch($scope3_id);
 			}, () => {
@@ -68,9 +68,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/5");
-	_script($scope0_id, "__tests__/template.marko_0_actions_passed#15");
-	_script($scope0_id, "__tests__/template.marko_0_quiet#11");
-	_script($scope0_id, "__tests__/template.marko_0_load#17");
+	_script($scope0_id, "__tests__/template.marko_0_actions_passed#17");
+	_script($scope0_id, "__tests__/template.marko_0_quiet#12");
+	_script($scope0_id, "__tests__/template.marko_0_load#20");
 	_scope($scope0_id, {
 		value,
 		label,
@@ -80,15 +80,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		actions_passed: actions.passed,
 		$loadFn,
 		load,
-		"ClosureScopes:value/18": $value__closures
+		"ClosureScopes:value/21": $value__closures
 	}, "__tests__/template.marko", 0, {
 		value: "1:6",
 		label: "3:8",
 		$quietFn: 0,
-		quiet: "4:9",
+		quiet: "4:10",
 		$passedFn: 0,
 		actions_passed: ["actions.passed", "14:8"],
 		$loadFn: 0,
-		load: "15:9"
+		load: "15:10"
 	});
 }, 1);

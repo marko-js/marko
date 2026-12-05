@@ -4,7 +4,7 @@ const $setup = [[[
 	"a13",
 	"",
 	"a4"
-], ["Pe", "a8"]], ["a5"]];
+], ["Pe", "a8"]], ["a5", "a6"]];
 _shells({
 	a8: "a8;D ;<em> </em>",
 	a9: "a9;D ;<s> </s>",
@@ -34,7 +34,7 @@ var template_default = _template("a", (input) => {
 			globalThis.settle = resolve;
 		});
 	}, "a0", $scope0_id);
-	let load = _action($scope0_id, "a1");
+	let [load] = _action($scope0_id, "a1");
 	_html(`<p>${_text_mark($scope0_id, "a", label)}</p><button>load</button>${_el_mark($scope0_id, "b")}<button>type</button>${_el_mark($scope0_id, "c")}`);
 	_try($scope0_id, "d", () => {
 		_scope_reason();
@@ -69,8 +69,8 @@ var template_default = _template("a", (input) => {
 	_scope($scope0_id, {
 		h: label,
 		j: $loadFn,
-		k: load,
-		l: $value__closures,
-		m: $other__closures
+		l: load,
+		m: $value__closures,
+		n: $other__closures
 	});
 }, 1);

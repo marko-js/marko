@@ -11,7 +11,7 @@ var template_default = _template("a", (input) => {
 			globalThis.fail = reject;
 		})).catch(() => {});
 	}, "a0", $scope0_id);
-	let load = _action($scope0_id, "a1");
+	let [load] = _action($scope0_id, "a1");
 	_html(`<p>${_text_mark($scope0_id, "a", label)}</p><button>load</button>${_el_mark($scope0_id, "b")}`);
 	_try($scope0_id, "c", () => {
 		_scope_reason();
@@ -37,7 +37,7 @@ var template_default = _template("a", (input) => {
 	_scope($scope0_id, {
 		e: label,
 		g: $loadFn,
-		h: load,
-		i: $value__closures
+		i: load,
+		j: $value__closures
 	});
 }, 1);

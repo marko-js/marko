@@ -1,4 +1,4 @@
 <draft/page=input.page/>
-<action/next() { page = page + 1 }/>
+<action/[next, pending]() { page = page + 1 }/>
 <a href=`?page=${page + 1}` onClick=next>Next</a>
-<p class={ pending: next.pending }>Page ${page}</p>
+<p class={ pending }>Page ${page}</p>

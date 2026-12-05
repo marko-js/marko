@@ -4,7 +4,7 @@ const $setup = [[[
 	"a5",
 	"",
 	"a7"
-]]];
+]], ["a8"]];
 _shells({
 	a3: "a3;D ;<ul> </ul>",
 	a4: "a4;D ;<ul> </ul>",
@@ -16,8 +16,8 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_flash_issues_msg = _write_guard($scope0_reason, 1), $wi__input_thread = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
 	const $input_thread__closures = /* @__PURE__ */ new Set();
-	let send = _action($scope0_id, "a0");
-	_html(`<form method=POST action=/chat><input${_attr_input_value($scope0_id, "b", input.flash?.values?.msg, 0, 1, $scope0_reason, 0)} name=msg>${_el_mark($scope0_id, "b", _write_guard($scope0_reason, 0))}<button${_attr("disabled", send.pending)}>Send</button>${_el_mark($scope0_id, "c")}`);
+	let [send, pending] = _action($scope0_id, "a0");
+	_html(`<form method=POST action=/chat><input${_attr_input_value($scope0_id, "b", input.flash?.values?.msg, 0, 1, $scope0_reason, 0)} name=msg>${_el_mark($scope0_id, "b", _write_guard($scope0_reason, 0))}<button${_attr("disabled", pending)}>Send</button>${_el_mark($scope0_id, "c")}`);
 	_if(() => {
 		if (input.flash?.issues?.msg) {
 			const $scope1_id = _scope_id();
@@ -46,7 +46,7 @@ var template_default = _template("a", (input) => {
 	}, void 0, "a7");
 	_script($scope0_id, "a8");
 	_scope($scope0_id, {
-		n: send,
-		q: $wi__input_thread && _unfilled_if($scope0_reason, 2) && $input_thread__closures
+		o: send,
+		r: $wi__input_thread && _unfilled_if($scope0_reason, 2) && $input_thread__closures
 	});
 }, 1);
