@@ -1,4 +1,4 @@
-// size: 28262 (min) 10668 (brotli)
+// size: 28165 (min) 10650 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];
 let rest = Symbol();
@@ -2244,22 +2244,18 @@ function navigates(ev) {
       new URL(href, location.href).href.split("#")[0] != location.href.split("#")[0])
   );
 }
-function _action(store, id, readFn, pending, registerId) {
-  let create = (scope, open = { n: 0 }) => {
-    let flip = (_) => {
-        pending === 1
-          ? store(scope, create(scope, open))
-          : ((call.pending = !!open.n),
-            pending && (schedule(), queueRender(scope, pending(), id, call.pending)));
-      },
+function _action(store, readFn, pending, registerId) {
+  let create = (scope) => {
+    let open = 0,
       call = (...args) => {
         let prev = act,
           mine = (act = {
             n: 1,
             a: 0,
-            l: [(_) => --open.n || flip()],
+            l: [(_) => --open || store(scope, [call, !1])],
+            p: pending,
           });
-        (open.n++ || flip(), pending !== 1 && pending && (mine.p = 1), renders(mine));
+        (open++ || store(scope, [call, !0]), renders(mine));
         try {
           let result = readFn ? readFn(scope)(...args) : void 0;
           if (result instanceof Promise) {
@@ -2281,7 +2277,7 @@ function _action(store, id, readFn, pending, registerId) {
             end(mine, 0));
         }
       };
-    return ((call.pending = !!open.n), call);
+    return call;
   };
   return (
     wrapFlushForActs(),
@@ -2290,7 +2286,7 @@ function _action(store, id, readFn, pending, registerId) {
     (asyncAct = newestAsyncAct),
     (navigating = navigates),
     registerId && (_resumed[registerId] = create),
-    (scope) => store(scope, create(scope))
+    (scope) => store(scope, [create(scope), !1])
   );
 }
 function _draft(id, fn) {
