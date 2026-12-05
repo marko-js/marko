@@ -1,0 +1,11 @@
+<let/value="first"/>
+<action/[load, pending]() {
+  return (value = new Promise<string>((resolve) => {
+    (globalThis as any).settle = resolve;
+  }));
+}/>
+<button onClick=load>load</button>
+<try>
+  <await|v|=value><b>${v}</b></await>
+  <@placeholder><i>placeholder</i></@placeholder>
+</try>

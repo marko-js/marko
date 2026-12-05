@@ -70,9 +70,9 @@ export default {
     assertNoArgs(tag);
     assertNoParams(tag);
     assertNoBodyContent(tag);
-    const { elements } = tag.node.var as t.ArrayPattern;
-    for (const name of elements) assertNoTagVarMutation(tag, name!);
-    const call = elements[0] as t.Identifier;
+    const names = (tag.node.var as t.ArrayPattern).elements as t.Identifier[];
+    for (const name of names) assertNoTagVarMutation(tag, name);
+    const [call] = names;
 
     // Client state only the runtime writes: one callable per scope, made as it is
     // created, beside whether one of its acts is open.
@@ -86,11 +86,10 @@ export default {
       tagExtra[kEscapes] = true;
     }
     if (valueAttr) {
-      const callBinding = call.extra!.binding!;
       tagExtra[kFn] = (valueAttr.value as t.Identifier).extra!.binding!;
       // A call after resume reads the function, so the server writes it.
       onFinalizeReferences(() => {
-        if (!callBinding.pruned) addReason(ensureSlot(tagExtra[kFn]!), ALWAYS);
+        if (!binding.pruned) addReason(ensureSlot(tagExtra[kFn]!), ALWAYS);
       });
     }
   },
