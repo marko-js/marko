@@ -1,5 +1,11 @@
 # @marko/runtime-tags
 
+## 6.5.6
+
+### Patch Changes
+
+- [#4806](https://github.com/marko-js/marko/pull/4806) [`404af43`](https://github.com/marko-js/marko/commit/404af438d04c655acb7e0fad8098bb30a59c1be9) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Shrink the form reset handler's frame callback.
+
 ## 6.5.5
 
 ### Patch Changes
