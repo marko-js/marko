@@ -9,6 +9,7 @@ const $calls = /*@__PURE__*/ _let(2, ($scope) => {
 	$goFn3($scope, $goFn2($scope));
 });
 const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+	console.log($scope.g);
 	if (!$scope.g) $scope.f();
 }));
 const $go = /*@__PURE__*/ _const(5);

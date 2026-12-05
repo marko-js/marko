@@ -63,7 +63,7 @@ let flushWrapped: undefined | 1;
 let navigating: undefined | typeof navigates;
 
 // An `<action>`'s variable: its callable, whose each call is an act, and whether one is
-// open. `pending` is set where the template reads that, and then each act shows it.
+// open. `pending` is set where the template reads that, so each act shows it pending.
 export function _action(
   store: Signal<[Call, boolean]>,
   readFn?: (scope: Scope) => Function,
@@ -74,11 +74,13 @@ export function _action(
     let open = 0;
     const call: Call = (...args) => {
       const prev = act;
-      const mine: Act = (act = { n: 1, a: 0, l: [], p: pending });
-      if (pending) {
-        mine.l.push((_) => --open || store(scope, [call, false]));
-        open++ || store(scope, [call, true]);
-      }
+      const mine: Act = (act = {
+        n: 1,
+        a: 0,
+        l: [(_) => --open || store(scope, [call, false])],
+        p: pending,
+      });
+      open++ || store(scope, [call, true]);
       if (dispatchJoins) dispatchAction = mine;
       renders(mine);
       try {

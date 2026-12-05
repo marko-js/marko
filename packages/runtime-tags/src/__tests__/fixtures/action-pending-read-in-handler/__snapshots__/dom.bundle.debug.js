@@ -11,6 +11,7 @@ const $calls = /*@__PURE__*/ _let("calls/2", ($scope) => {
 	$goFn3($scope, $goFn2($scope));
 });
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#a/0"], "click", function() {
+	console.log($scope.pending);
 	if (!$scope.pending) $scope.go();
 }));
 function $setup($scope) {

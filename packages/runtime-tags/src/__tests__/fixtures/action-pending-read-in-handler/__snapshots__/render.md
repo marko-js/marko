@@ -23,9 +23,17 @@ await new Promise(document.defaultView.requestAnimationFrame);
 ```
 UPDATE: a::text "0" => "1"
 ```
+## Console
+```
+LOG false
+```
 
 # Update
 ```js
 document.querySelector("a").click();
 await new Promise(document.defaultView.requestAnimationFrame);
+```
+## Console
+```
+LOG true
 ```
