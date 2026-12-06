@@ -136,6 +136,14 @@ export function getSourcesForReferencedBindings(bindings: ReferencedBindings) {
   return reduce(bindings, mergeBindingSources);
 }
 
+// The sources of the call site's expressions for a set of its child's params.
+export function getCallSiteSources(
+  exprs: KnownExprs,
+  params: Opt<ParamBinding>,
+) {
+  return reduce(params, mergeCallSiteSources, undefined, exprs);
+}
+
 // What reruns the call site expressions passing content to the bindings that
 // derive from it, down the property path it lands at.
 export function getSourcesForDerived({
@@ -147,11 +155,9 @@ export function getSourcesForDerived({
     return reduce(binding, (sources: Sources | undefined, binding) =>
       mergeSources(
         sources,
-        getSourcesForExprs(
-          mapParamBindingToExpr(
-            exprs,
-            getDeepestPropertyAlias(binding, properties) as ParamBinding,
-          ),
+        getCallSiteSources(
+          exprs,
+          getDeepestPropertyAlias(binding, properties) as ParamBinding,
         ),
       ),
     );
@@ -164,6 +170,17 @@ function mergeExprSources(sources: Sources | undefined, expr: t.NodeExtra) {
 
 function mergeBindingSources(sources: Sources | undefined, binding: Binding) {
   return mergeSources(sources, binding.sources);
+}
+
+function mergeCallSiteSources(
+  sources: Sources | undefined,
+  param: ParamBinding,
+  exprs: KnownExprs,
+) {
+  return mergeSources(
+    sources,
+    getSourcesForExprs(mapParamBindingToExpr(exprs, param)),
+  );
 }
 
 // Dereferences params through the call site's expressions (every one of
@@ -181,10 +198,7 @@ export function mapParamReason(
   const params = bindingUtil.filter(reason.param, (param) => {
     if ((param.section.program === body.program) !== ownParams) return true;
     mapped = exprs
-      ? mergeSources(
-          mapped,
-          getSourcesForExprs(mapParamBindingToExpr(exprs, param)),
-        )
+      ? mergeSources(mapped, getCallSiteSources(exprs, param))
       : ALWAYS;
     return false;
   });
