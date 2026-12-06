@@ -41,10 +41,9 @@ import {
   addAlwaysReason,
   addReasonExprs,
   addReason,
+  getCallSiteSources,
   getSourcesForExpr,
-  getSourcesForExprs,
   type KnownExprs,
-  mapParamBindingToExpr,
   mapParamReasonToExpr,
 } from "./reasons";
 import {
@@ -538,7 +537,7 @@ function settleParamCallSiteSources(
 function addCallSiteSources(call: KnownTagExtra, param: ParamBinding) {
   param.callSiteSources = mergeSources(
     param.callSiteSources,
-    getSourcesForExprs(mapParamBindingToExpr(call[kKnownExprs]!, param)),
+    getCallSiteSources(call[kKnownExprs]!, param),
   );
 }
 
@@ -559,7 +558,7 @@ export function addKnownTagReasons(section: Section) {
         if (!findSlot(childScopeBinding, SlotKind.ParamGroup, section, group)) {
           addReason(
             ensureSlot(childScopeBinding, SlotKind.ParamGroup, section, group),
-            getSourcesForExprs(mapParamReasonToExpr(knownExprs, group)),
+            getCallSiteSources(knownExprs, group),
           );
         }
       }
