@@ -22,10 +22,10 @@ var c1_default = _template("b", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "b", 0, 0);
-		$wi__input_item && _subscribe($wi__input_item && $input_item__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1", $wg__input_item);
+		$wi__input_item && _subscribe($input_item__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1", $wg__input_item);
 	}, $scope0_id) };
 	D.content({ depth: 1 });
-	$wi__input_item && _scope($scope0_id, { e: $wi__input_item && $input_item__closures });
+	$wi__input_item && _scope($scope0_id, { e: $input_item__closures });
 });
 
 // template.marko

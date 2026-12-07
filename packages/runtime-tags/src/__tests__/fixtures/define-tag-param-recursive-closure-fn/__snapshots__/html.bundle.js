@@ -33,7 +33,6 @@ var template_default = _template("a", (input) => {
 					_: _scope_with_id($scope1_id),
 					b: $wi__on__OR__depth && _existing_scope($childScope)
 				}), "a1", $wg__input_a || $wg__on);
-				$wg__input_a || $wg__on || ($wi__input_a || $wi__on__OR__depth) && $wg__input_a && _resume_branch($scope2_id);
 				return 0;
 			}
 		}, $scope1_id, "a", $wg__on__OR__depth, 0);

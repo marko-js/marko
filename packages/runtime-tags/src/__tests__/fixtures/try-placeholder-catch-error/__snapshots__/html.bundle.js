@@ -31,7 +31,6 @@ var template_default = _template("a", (input) => {
 			const $scope2_id = _scope_id();
 			_html(`<p>${_text_mark($scope2_id, "a", check(input.title, input.fail), $wg__input_title__OR__input_fail)}</p>`);
 			_subscribe($wi__input_fail && $input_fail__closures, _subscribe($wi__input_title && $input_title__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_title__OR__input_fail), "a1", $wg__input_title__OR__input_fail);
-			$wg__input_title__OR__input_fail || (_write_guard($scope0_reason, 1) || _write_guard($scope0_reason, 2)) && _resume_branch($scope2_id);
 		}, void 0, (err) => {
 			const $scope4_reason = _scope_reason();
 			const $scope4_id = _scope_id();

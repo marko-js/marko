@@ -2,13 +2,14 @@ import { types as t } from "@marko/compiler";
 
 import {
   type Binding,
+  bindingUtil,
   compareReferences,
   getDebugNames,
   getDebugNamesAsIdentifier,
 } from "./bindings";
 import { createOutputMemo } from "./cyclic-memo";
 import { generateUid, ensureSharedUid } from "./generate-uid";
-import { first, some } from "./optional";
+import { first, reduceWhile, some } from "./optional";
 import {
   isGuardedReason,
   mapBodyParams,
@@ -26,17 +27,9 @@ import {
   type Section,
 } from "./sections";
 import { findSectionSlot, findSlot, type Slot, SlotKind } from "./slots";
-import { compareSources, type Sources } from "./sources";
+import { type Sources } from "./sources";
 import { createOutputSectionRecord } from "./state";
 import { withLeadingComment } from "./with-comment";
-
-export function isSameReason(a: Reason | undefined, b: Reason | undefined) {
-  // Reasons read always match whatever their sources: both guard as `1`.
-  return (
-    a === b ||
-    (a && b ? (a.always && b.always) || compareSources(a, b) === 0 : false)
-  );
-}
 
 // The runtime checks a section's guard for a param reason group calls, by the
 // prefix their shared guards are named with.
@@ -203,11 +196,44 @@ export function getWriteGuardForAny(
   return expr || t.numericLiteral(0);
 }
 
-// The expression where the server writes it: `undefined` where it never does.
+// Whether `reason` is unguarded or a written group of it has a param no reason of `reasons` names,
+// in a written group or not. A group's check ors its params', so only the `false` answer is exact.
+export function isWrittenWithoutAny(
+  reason: undefined | Reason,
+  reasons: undefined | Reasons,
+) {
+  return (
+    !isGuardedReason(reason) ||
+    reduceParamGroups(reason.param, orWrittenWithoutAny, false, reasons)
+  );
+}
+
+function orWrittenWithoutAny(
+  without: boolean,
+  section: Section,
+  group: ParamReasonGroup,
+  reasons: undefined | Reasons,
+) {
+  return (
+    without ||
+    (getStaticGroupBit(section, group) !== 0 &&
+      reduceWhile(reasons, dropNamedParams, group) !== undefined)
+  );
+}
+
+// The params of `rest` that `reason` does not name, by a sorted walk: `rest` itself when
+// none drop, `undefined` once each is named.
+function dropNamedParams(rest: ParamReasonGroup, reason: Reason) {
+  return bindingUtil.difference(rest, reason.param);
+}
+
+// The expression where the server writes it: `undefined` where it never does. Inside a write for
+// `within`, a reason as its own section guards it, it takes no guard that write's guard implies.
 export function getExprIfWritten(
   section: Section,
   reason: undefined | Reason,
   expr: t.Expression,
+  within?: Reason,
 ) {
   const ownReason = mapBodyParams(section, reason);
   if (!isGuardedReason(ownReason)) {
@@ -216,7 +242,9 @@ export function getExprIfWritten(
 
   const bit = getGroupsBit(ownReason.param);
   if (bit !== undefined) return bit ? expr : undefined;
-  return andGuard(orEachParamGroup(ownReason.param, "_write_if"), expr);
+  return within && !isWrittenWithoutAny(within, ownReason)
+    ? expr
+    : andGuard(orEachParamGroup(ownReason.param, "_write_if"), expr);
 }
 
 // Whether the server ever writes what the reason guards, where `section` reads it.
@@ -228,30 +256,34 @@ export function isEverWritten(section: Section, reason: undefined | Reason) {
 }
 
 // Whether a guard on `reason` in a known tag's template writes for every render
-// of `call` (in `callSection`): always there, or by a param group it always passes.
+// of `call`: always there, or by a param group it always passes.
 export function isWrittenForCall(
   section: Section,
   reason: undefined | Reason,
   call: t.MarkoTagExtra,
-  callSection: Section,
 ) {
-  if (getWriteBit(section, reason) === 1) return true;
-  const { childScopeBinding, childSection } = call;
   return (
-    !!childScopeBinding &&
-    isDynamicWriteGuard(section, reason) &&
-    reduceParamGroups(
-      reason.param,
-      (written, groupSection, group) =>
-        written ||
-        (groupSection === childSection &&
-          getWriteBit(
-            callSection,
-            findSlot(childScopeBinding, SlotKind.ParamGroup, callSection, group)
-              ?.reason,
-          ) === 1),
-      false,
-    )
+    getWriteBit(section, reason) === 1 ||
+    (!!call.childScopeBinding &&
+      isDynamicWriteGuard(section, reason) &&
+      reduceParamGroups(reason.param, orAlwaysPassedGroup, false, call))
+  );
+}
+
+// The call's scope binding sits in the call's section, where its group slots are keyed.
+function orAlwaysPassedGroup(
+  written: boolean,
+  groupSection: Section,
+  group: ParamReasonGroup,
+  call: t.MarkoTagExtra,
+) {
+  if (written || groupSection !== call.childSection) return written;
+  const scope = call.childScopeBinding!;
+  return (
+    getWriteBit(
+      scope.section,
+      findSlot(scope, SlotKind.ParamGroup, scope.section, group)?.reason,
+    ) === 1
   );
 }
 
@@ -284,23 +316,18 @@ function addGroupBit(
 
 // Each param group's `check`, or-ed together, but for a group never written.
 function orEachParamGroup(params: Sources["param"], check: GroupCheck) {
-  return reduceParamGroups(params, orGroupChecks[check], undefined)!;
+  return reduceParamGroups(params, orGroupCheck, undefined, check)!;
 }
 
-const orGroupChecks = {
-  _write_guard: orGroupCheck("_write_guard"),
-  _write_if: orGroupCheck("_write_if"),
-} satisfies Record<GroupCheck, unknown>;
-
-function orGroupCheck(check: GroupCheck) {
-  return (
-    expr: t.Expression | undefined,
-    section: Section,
-    group: ParamReasonGroup,
-  ) =>
-    getStaticGroupBit(section, group) === 0
-      ? expr
-      : orGuard(expr, getOrShareSectionGuard(section, group, check));
+function orGroupCheck(
+  expr: t.Expression | undefined,
+  section: Section,
+  group: ParamReasonGroup,
+  check: GroupCheck,
+) {
+  return getStaticGroupBit(section, group) === 0
+    ? expr
+    : orGuard(expr, getOrShareSectionGuard(section, group, check));
 }
 
 function orGuard(guard: t.Expression | undefined, other: t.Expression) {

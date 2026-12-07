@@ -15,14 +15,13 @@ var template_default = _template("a", (input) => {
 	}, $scope0_id) };
 	const Wrap = { content: _content("a2", ({ n, content }) => {
 		const $scope1_id = _scope_id();
-		const $scope1_reason = _scope_reason(), $wg__content = _write_guard($scope1_reason, 2), $wg__n = _write_guard($scope1_reason, 1), $wi__n__OR__content = _write_if($scope1_reason, 0);
+		const $scope1_reason = _scope_reason(), $wg__content = _write_guard($scope1_reason, 2), $wg__n = _write_guard($scope1_reason, 1);
 		_html(`<span>${_text_mark($scope1_id, "a", n, $wg__n)}</span>`);
 		_dynamic_tag($scope1_id, "b", content, { title: input.t }, 0, 0, $wg__input_t || $wg__content);
-		($wi__input_t || $wi__n__OR__content) && _subscribe($wi__input_t && $input_t__closures, _scope($scope1_id, {
+		($wi__input_t || _write_if($scope1_reason, 0)) && _subscribe($wi__input_t && $input_t__closures, _scope($scope1_id, {
 			f: $wi__input_t && content,
 			_: ($wi__input_t || _write_if($scope1_reason, 2)) && _scope_with_id($scope0_id)
 		}), "a3", $wg__input_t || $wg__content || $wg__n);
-		$wg__input_t || $wg__content || $wg__n || ($wi__input_t || $wi__n__OR__content) && $wg__input_t && _resume_branch($scope1_id);
 	}, $scope0_id) };
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1 | _write_guard($scope0_reason, 3) << 3 | _write_guard($scope0_reason, 4) << 5);
 	const $childScope = _peek_scope_id();

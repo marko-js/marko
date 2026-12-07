@@ -1,0 +1,13 @@
+<define/Leaf|{ q }|>
+  <u>${q}</u>
+</define>
+<define/Outer|{ k }|>
+  <const/v=input.x + k/>
+  <define/Inner>
+    <i>${input.x}</i>
+    <b>${k}</b>
+    <Leaf q=v/>
+  </define>
+  <Inner/>
+</define>
+<Outer k=input.k/>

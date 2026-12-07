@@ -1,6 +1,6 @@
 // tags/c2.marko
 var c2_default = _template("b", (input) => {
-	const $scope0_reason = _scope_reason(), $wi__input_content = _write_if($scope0_reason, 0), $wg__input_content = _write_guard($scope0_reason, 0);
+	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = /* @__PURE__ */ new Set();
 	const D = { content: _content("b0", ({ depth }) => {
@@ -15,13 +15,13 @@ var c2_default = _template("b", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "b", 0, 0);
-		$wi__input_content && _subscribe($wi__input_content && $input_content__closures, _scope($scope1_id, {
-			e: $wi__input_content && depth,
+		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, {
+			e: depth,
 			_: _scope_with_id($scope0_id)
 		}), "b1", $wg__input_content);
 	}, $scope0_id) };
 	D.content({ depth: 1 });
-	$wi__input_content && _scope($scope0_id, { e: $wi__input_content && $input_content__closures });
+	$wi__input_content && _scope($scope0_id, { e: $input_content__closures });
 });
 
 // template.marko

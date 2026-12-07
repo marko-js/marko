@@ -26,7 +26,6 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 					const $scope2_id = _scope_id();
 					_html(`<i>${_text_mark($scope2_id, "#text/0", input.a + ":" + JSON.stringify(b), $wg__input_b__OR__input_a)}</i>`);
 					$wi__input_b__OR__input_show__OR__input_a && _subscribe($wi__input_b && $b__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/panel.marko", "9:6"), "__tests__/tags/panel.marko_2_input_a#0:5/subscribe", $wg__input_b__OR__input_a), "__tests__/tags/panel.marko_2_b#0:6/subscribe", $wg__input_b__OR__input_a);
-					$wg__input_b__OR__input_a || $wi__input_b__OR__input_show__OR__input_a && ($wg__input_b || _write_guard($scope0_reason, 6)) && _resume_branch($scope2_id);
 					return 0;
 				}
 			}, $scope1_id, "#span/1", $wg__input_show, $wg__input_show, $wg__input_show, "</span>", 1);

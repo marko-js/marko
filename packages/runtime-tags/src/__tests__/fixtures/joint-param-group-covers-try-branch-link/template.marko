@@ -1,0 +1,9 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/n=0/>
+<button.inc onClick() { n++ }>+</button>
+<child title=("t" + n) fail=false slow=resolveAfter("s1", 2)/>
+<child title="t" fail=(n > 5) slow=resolveAfter("s2", 2)/>
+<child title="t" fail=false slow=resolveAfter("s3", 2)/>
+<child title=("t" + n) fail=(n > 5) slow=resolveAfter("s4", 2)/>
+<mid title=("t" + n) fail=false/>
+<mid title="t" fail=(n > 5)/>

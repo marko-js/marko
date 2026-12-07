@@ -34,8 +34,8 @@ var child_default = _template("b", (input) => {
 		depth: 1
 	});
 	$wi__input_x && _scope($scope0_id, {
-		d: $wi__input_x && input.x,
-		e: $wi__input_x && $input_x__closures
+		d: input.x,
+		e: $input_x__closures
 	});
 });
 

@@ -15,14 +15,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) };
 	const Wrap = { content: _content("__tests__/template.marko_1*content", ({ n, content }) => {
 		const $scope1_id = _scope_id();
-		const $scope1_reason = _scope_reason(), $wg__content = _write_guard($scope1_reason, 2), $wg__n = _write_guard($scope1_reason, 1), $wi__n__OR__content = _write_if($scope1_reason, 0);
+		const $scope1_reason = _scope_reason(), $wg__content = _write_guard($scope1_reason, 2), $wg__n = _write_guard($scope1_reason, 1);
 		_html(`<span>${_text_mark($scope1_id, "#text/0", n, $wg__n)}</span>`);
 		_dynamic_tag($scope1_id, "#text/1", content, { title: input.t }, 0, 0, $wg__input_t || $wg__content);
-		($wi__input_t || $wi__n__OR__content) && _subscribe($wi__input_t && $input_t__closures, _scope($scope1_id, {
+		($wi__input_t || _write_if($scope1_reason, 0)) && _subscribe($wi__input_t && $input_t__closures, _scope($scope1_id, {
 			content: $wi__input_t && content,
 			_: ($wi__input_t || _write_if($scope1_reason, 2)) && _scope_with_id($scope0_id)
 		}, "__tests__/template.marko", "3:2", { content: "3:19" }), "__tests__/template.marko_1_input_t#0:3/subscribe", $wg__input_t || $wg__content || $wg__n);
-		$wg__input_t || $wg__content || $wg__n || ($wi__input_t || $wi__n__OR__content) && $wg__input_t && _resume_branch($scope1_id);
 	}, $scope0_id) };
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1 | _write_guard($scope0_reason, 3) << 3 | _write_guard($scope0_reason, 4) << 5);
 	const $childScope = _peek_scope_id();

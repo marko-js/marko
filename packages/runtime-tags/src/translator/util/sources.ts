@@ -74,7 +74,7 @@ export function withSources(
 
 export const sourcesUtil = new Sorted(compareSources);
 
-export function compareSources(a: Sources, b: Sources) {
+function compareSources(a: Sources, b: Sources) {
   if (a.always !== b.always) return a.always ? 1 : -1;
   if (a.global !== b.global) return a.global ? 1 : -1;
   return (

@@ -7,7 +7,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const Outer = { content: _content("__tests__/template.marko_1*content", ({ x, y }) => {
 		const $scope1_id = _scope_id();
 		const $Outer_content__x__closures = new Set();
-		const $scope1_reason = _scope_reason(), $wi__x = _write_if($scope1_reason, 1), $wg__x = _write_guard($scope1_reason, 1), $wi__y = _write_if($scope1_reason, 2), $wi__x__OR__y = _write_if($scope1_reason, 0);
+		const $scope1_reason = _scope_reason(), $wi__x = _write_if($scope1_reason, 1), $wg__x = _write_guard($scope1_reason, 1), $wi__y = _write_if($scope1_reason, 2);
 		const Inner = { content: _content("__tests__/template.marko_2*content", ({ z }) => {
 			const $scope2_id = _scope_id();
 			const $scope2_reason = _scope_reason(), $wg__z = _write_guard($scope2_reason, 0);
@@ -20,9 +20,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_set_scope_reason(_write_guard($scope1_reason, 2) << 1);
 		const $childScope = _peek_scope_id();
 		Inner.content({ z: y });
-		($wi__input_label || $wi__x__OR__y) && _scope($scope1_id, {
+		($wi__input_label || _write_if($scope1_reason, 0)) && _scope($scope1_id, {
 			x: ($wi__input_label || $wi__y) && x,
-			_: ($wi__input_label || $wi__x__OR__y) && _scope_with_id($scope0_id),
+			_: _scope_with_id($scope0_id),
 			"ClosureScopes:x/8": $wi__x && $Outer_content__x__closures,
 			"#childScope/0": $wi__y && _existing_scope($childScope)
 		}, "__tests__/template.marko", "2:2", { x: "2:17" });

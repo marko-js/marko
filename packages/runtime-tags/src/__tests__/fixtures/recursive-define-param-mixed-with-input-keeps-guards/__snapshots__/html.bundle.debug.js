@@ -34,8 +34,8 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 		depth: 1
 	});
 	$wi__input_x && _scope($scope0_id, {
-		input_x: $wi__input_x && input.x,
-		"ClosureScopes:input_x/4": $wi__input_x && $input_x__closures
+		input_x: input.x,
+		"ClosureScopes:input_x/4": $input_x__closures
 	}, "__tests__/tags/child.marko", 0, { input_x: ["input.x"] });
 });
 

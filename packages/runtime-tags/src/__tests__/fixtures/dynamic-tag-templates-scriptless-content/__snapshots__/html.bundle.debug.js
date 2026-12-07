@@ -16,7 +16,7 @@ var italic_default = _template("__tests__/tags/italic.marko", (input) => {
 
 // template.marko
 var template_default = _template("__tests__/template.marko", (input) => {
-	const $scope0_reason = _scope_reason(), $wg__input_bold__OR__input_label = _write_guard($scope0_reason, 2), $wi__input_tag__OR__input_bold__OR__input_label = _write_if($scope0_reason, 3), $wi__input_bold = _write_if($scope0_reason, 5), $wi__input_label = _write_if($scope0_reason, 6);
+	const $scope0_reason = _scope_reason(), $wg__input_bold__OR__input_label = _write_guard($scope0_reason, 2), $wi__input_bold = _write_if($scope0_reason, 5), $wi__input_label = _write_if($scope0_reason, 6), $wi__input_tag__OR__input_bold__OR__input_label = _write_if($scope0_reason, 3);
 	const $scope0_id = _scope_id();
 	const $input_bold__closures = new Set();
 	const $input_label__closures = new Set();
@@ -25,7 +25,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope1_reason = _scope_reason();
 		_dynamic_tag($scope1_id, "#text/0", input.bold ? bold_default : italic_default, { label: input.label }, 0, 0, $wg__input_bold__OR__input_label);
 		$wi__input_tag__OR__input_bold__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _subscribe($wi__input_bold && $input_bold__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:4"), "__tests__/template.marko_1_input_bold#0:4/subscribe", $wg__input_bold__OR__input_label), "__tests__/template.marko_1_input_label#0:5/subscribe", $wg__input_bold__OR__input_label);
-		$wg__input_bold__OR__input_label || $wi__input_tag__OR__input_bold__OR__input_label && (_write_guard($scope0_reason, 5) || _write_guard($scope0_reason, 6)) && _resume_branch($scope1_id);
 	}, $scope0_id, ($scope) => [{
 		input_label: input.label,
 		input_bold: input.bold

@@ -63,7 +63,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				}, "__tests__/template.marko", "7:6"), "__tests__/template.marko_2_input_id#0:5/subscribe", $wg__input_id);
 			}, void 0, "__tests__/template.marko_2*content");
 			_subscribe($wi__input_id && $input_id__closures, _subscribe($wi__input_which && $input_which__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2"), "__tests__/template.marko_1_input_which#0:4/subscribe", $wg__input_which__OR__input_id), "__tests__/template.marko_1_input_id#0:5/subscribe", $wg__input_which__OR__input_id);
-			$wg__input_which__OR__input_id || (_write_guard($scope0_reason, 3) || $wg__input_id) && _resume_branch($scope1_id);
 		}, $scope0_id)
 	});
 	_scope($scope0_id, {

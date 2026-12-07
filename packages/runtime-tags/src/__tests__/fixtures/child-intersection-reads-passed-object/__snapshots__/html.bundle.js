@@ -1,6 +1,6 @@
 // tags/panel.marko
 var panel_default = _template("b", (input) => {
-	const $scope0_reason = _scope_reason(), $wg__input_a__OR__input_b = _write_guard($scope0_reason, 2), $wi__input_show__OR__input_a__OR__input_b = _write_if($scope0_reason, 3), $wg__input_show = _write_guard($scope0_reason, 4), $wi__input_a = _write_if($scope0_reason, 5), $wi__input_b = _write_if($scope0_reason, 6);
+	const $scope0_reason = _scope_reason(), $wg__input_a__OR__input_b = _write_guard($scope0_reason, 2), $wg__input_show = _write_guard($scope0_reason, 4), $wi__input_show__OR__input_a__OR__input_b = _write_if($scope0_reason, 3), $wi__input_a = _write_if($scope0_reason, 5), $wi__input_b = _write_if($scope0_reason, 6);
 	const $scope0_id = _scope_id();
 	const $input_a__closures = /* @__PURE__ */ new Set();
 	const $input_b__closures = /* @__PURE__ */ new Set();
@@ -13,7 +13,6 @@ var panel_default = _template("b", (input) => {
 					const $scope2_id = _scope_id();
 					_html(`<i>${_text_mark($scope2_id, "a", input.a + ":" + JSON.stringify(input.b), $wg__input_a__OR__input_b)}</i>`);
 					$wi__input_show__OR__input_a__OR__input_b && _subscribe($wi__input_b && $input_b__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", $wg__input_a__OR__input_b), "b1", $wg__input_a__OR__input_b);
-					$wg__input_a__OR__input_b || $wi__input_show__OR__input_a__OR__input_b && (_write_guard($scope0_reason, 5) || _write_guard($scope0_reason, 6)) && _resume_branch($scope2_id);
 					return 0;
 				}
 			}, $scope1_id, "a", $wg__input_show, $wg__input_show, $wg__input_show, "</span>", 1);

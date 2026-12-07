@@ -645,7 +645,7 @@ function isAlwaysWritten(
   content: Section | undefined,
 ) {
   return content
-    ? isWrittenForCall(section, reason, content.derives!.tag, content.parent!)
+    ? isWrittenForCall(section, reason, content.derives!.tag)
     : getWriteBit(section, reason) === 1;
 }
 
@@ -912,13 +912,31 @@ export function reduceParamGroups<R>(
   params: Sources["param"],
   fn: (acc: R, section: Section, group: ParamReasonGroup) => R,
   initial: R,
-) {
+): R;
+export function reduceParamGroups<R, C>(
+  params: Sources["param"],
+  fn: (acc: R, section: Section, group: ParamReasonGroup, context: C) => R,
+  initial: R,
+  context: C,
+): R;
+export function reduceParamGroups<R, C>(
+  params: Sources["param"],
+  fn: (
+    acc: R,
+    section: Section,
+    group: ParamReasonGroup,
+    context: C | undefined,
+  ) => R,
+  initial: R,
+  context?: C,
+): R {
   return bindingUtil.reduceRuns(
     params,
     bindingToSection,
     sectionUtil.compare,
     fn,
     initial,
+    context,
   );
 }
 
