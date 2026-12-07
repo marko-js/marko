@@ -116,7 +116,6 @@ import {
 const tagVarBindings = createOutputSectionArray<t.Statement>();
 
 const kParamsTree = Symbol("known tag params tree");
-const kKnownExprs = Symbol("known tag exprs");
 const kPassesInput = Symbol("known tag passes input");
 
 declare module "@marko/compiler/dist/types" {
@@ -131,7 +130,8 @@ declare module "@marko/compiler/dist/types" {
     childSection?: Section;
     /** The child's params tree the call site was analyzed against. */
     [kParamsTree]?: ParamsTree;
-    [kKnownExprs]?: KnownExprs;
+    /** The call site's expressions the child's params derive from. */
+    knownExprs?: KnownExprs;
     /** The call passes its input after its arguments, as written in source. */
     [kPassesInput]?: boolean;
   }
@@ -266,7 +266,7 @@ function analyzeKnownTagParams(
     !node.arguments?.length ||
     !!node.body.body.length ||
     !!node.attributeTags.length;
-  const exprs = (tagExtra[kKnownExprs] = analyzeParams(
+  const exprs = (tagExtra.knownExprs = analyzeParams(
     tagExtra,
     getSection(tag),
     tag,
@@ -537,7 +537,7 @@ function settleParamCallSiteSources(
 function addCallSiteSources(call: KnownTagExtra, param: ParamBinding) {
   param.callSiteSources = mergeSources(
     param.callSiteSources,
-    getCallSiteSources(call[kKnownExprs]!, param),
+    getCallSiteSources(call.knownExprs!, param),
   );
 }
 
@@ -549,7 +549,7 @@ export function addTagVarBindings(section: Section) {
 export function addKnownTagReasons(section: Section) {
   for (const tagExtra of section.knownTags || []) {
     const { childScopeBinding } = tagExtra;
-    const knownExprs = tagExtra[kKnownExprs];
+    const knownExprs = tagExtra.knownExprs;
     const { childSection } = tagExtra;
     if (knownExprs && childSection.paramReasonGroups) {
       for (const group of childSection.paramReasonGroups) {
@@ -1140,7 +1140,7 @@ function writeParamsToSignals(
   }
 
   const attrsTree = paramsTree.properties[i];
-  const { known } = tag.node.extra![kKnownExprs]!;
+  const { known } = tag.node.extra!.knownExprs!;
   if (attrsTree && tag.node.extra![kPassesInput]) {
     writeAttrsToSignals(tag, attrsTree, known![i], `${hint}_input`, info);
   }
