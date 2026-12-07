@@ -6,6 +6,10 @@
 ```
 ## Change
 ```
+INSERT: ::text("2 loading")
+INSERT: ::text("3 loading")
+REMOVE: ::text("2 loading")
+REMOVE: ::text("3 loading")
 INSERT: ::text("1 loading")
 ```
 

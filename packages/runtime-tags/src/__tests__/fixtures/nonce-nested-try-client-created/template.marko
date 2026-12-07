@@ -1,0 +1,12 @@
+<let/show=false/>
+<button onClick() { show = true }>show</button>
+<if=show>
+  <try>
+    <try>
+      <html-script>window.fromInner = 1</html-script>
+      <html-style>.f { color: navy }</html-style>
+      <@catch>inner</@catch>
+    </try>
+    <@catch>outer</@catch>
+  </try>
+</if>

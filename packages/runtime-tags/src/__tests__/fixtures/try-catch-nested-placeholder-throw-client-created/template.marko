@@ -1,0 +1,22 @@
+import { resolveAfter } from "../../utils/resolve";
+
+static function boom(): never {
+  throw new Error("inner placeholder");
+}
+<let/show=false/>
+<button onClick() { show = true }>show</button>
+<if=show>
+  <try>
+    <@placeholder><i>outer loading</i></@placeholder>
+    <@catch|err|><b>${err.message}</b></@catch>
+    <try>
+      <@placeholder><u>inner loading ${boom()}</u></@placeholder>
+      <await|x|=resolveAfter("inner", 1)>
+        <span>${x}</span>
+      </await>
+    </try>
+    <await|y|=resolveAfter("outer", 2)>
+      <div>${y}</div>
+    </await>
+  </try>
+</if>

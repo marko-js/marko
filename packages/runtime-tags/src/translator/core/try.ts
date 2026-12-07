@@ -189,6 +189,7 @@ export default {
 
         signal.build = () => {
           importRuntimeFeature("catch");
+          if (catchTag) importRuntimeFeature("catch-content");
           if (placeholderSection) importRuntimeFeature("placeholder");
           let catchContent: t.Expression | undefined =
             catchSection && t.identifier(catchSection.name);

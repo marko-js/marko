@@ -25,7 +25,6 @@ caught ERROR!
 ```
 REMOVE: #class
 INSERT: ::text("caught "), ::text("ERROR!")
-UPDATE: ::text@7 "" => "ERROR!"
 ```
 
 # Update

@@ -43,5 +43,4 @@ document.querySelector("button:not(.toggle)").click();
 ```
 REMOVE: button
 INSERT: p
-UPDATE: p::text@13 "" => "from catch"
 ```

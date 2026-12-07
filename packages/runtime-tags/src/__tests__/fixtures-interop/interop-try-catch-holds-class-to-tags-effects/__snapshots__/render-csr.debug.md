@@ -23,7 +23,6 @@ caught ERROR!
 REMOVE: #class
 REMOVE: div
 INSERT: ::text("caught "), ::text("ERROR!")
-UPDATE: ::text@7 "" => "ERROR!"
 ```
 
 # Update

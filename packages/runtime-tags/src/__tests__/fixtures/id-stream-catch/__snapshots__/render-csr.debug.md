@@ -63,10 +63,7 @@ UPDATE: #cM_2[aria-describedby] null => "cM_0"
 REMOVE: #cM_2
 REMOVE: label
 INSERT: label, #cM_3
-UPDATE: label[for] null => "cM_3"
-UPDATE: label::text " " => "initial"
 UPDATE: #cM_3[aria-describedby] null => "cM_0"
-UPDATE: #cM_3[id] null => "cM_3"
 ```
 
 # Update checkIds

@@ -6,6 +6,10 @@ a loadingb loading
 ```
 ## Change
 ```
+INSERT: ::text("a inner loading")
+INSERT: ::text("b inner loading")
+REMOVE: ::text("a inner loading")
+REMOVE: ::text("b inner loading")
 INSERT: ::text("a loading")
 INSERT: ::text("b loading")
 ```

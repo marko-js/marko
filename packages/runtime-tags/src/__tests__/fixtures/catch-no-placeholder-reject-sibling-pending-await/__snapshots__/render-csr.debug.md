@@ -7,7 +7,6 @@ Caught: Failure
 ## Change
 ```
 INSERT: ::text("Caught: "), ::text("Failure")
-UPDATE: ::text@8 "" => "Failure"
 ```
 
 # Update

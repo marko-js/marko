@@ -29,7 +29,6 @@ document.querySelector("button").click();
 ```
 REMOVE: button
 INSERT: b
-UPDATE: b::text " " => "nope"
 UPDATE: button::text@6 "1" => "2"
 ```
 ## Console

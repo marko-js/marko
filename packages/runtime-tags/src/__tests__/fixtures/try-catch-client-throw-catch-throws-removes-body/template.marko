@@ -1,0 +1,12 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<let/fail=false/>
+<button.fail onClick() { fail = true }>fail</button>
+<try>
+  <button.inner onClick() { document.body.dataset.handler = "ran" }>inner</button>
+  <span>${fail ? boom("body") : "ok"}</span>
+  <@catch>
+    <i>caught ${boom("catch")}</i>
+  </@catch>
+</try>

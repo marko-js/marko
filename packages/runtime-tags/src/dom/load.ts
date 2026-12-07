@@ -4,6 +4,7 @@ import {
   type BranchScope,
   RendererProp,
   type Scope,
+  SignalKey,
   type Template,
 } from "../common/types";
 import {
@@ -80,7 +81,7 @@ export function _load_setup(
     if (renderer) {
       // Later in this run, once the rest of the owner's setup has
       // buffered every input chunk for the batch below.
-      queueRender(child, insertCached, -1, marker);
+      queueRender(child, insertCached, SignalKey.Unkeyed, marker);
     } else {
       const awaitCounter = startAwait(owner);
       (pending ||= load()).then(
@@ -110,7 +111,7 @@ function queueLoaded(
     queueRender(
       findTryWithPlaceholder(branch)!,
       completeLoad,
-      -1,
+      SignalKey.Unkeyed,
       awaitCounter,
       1e9,
     );

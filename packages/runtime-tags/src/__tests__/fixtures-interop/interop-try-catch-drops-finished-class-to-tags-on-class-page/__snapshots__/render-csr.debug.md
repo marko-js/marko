@@ -29,5 +29,4 @@ LOG "child effect"
 ```
 REMOVE: #page > #class
 INSERT: #page::text("caught "), #page::text("ERROR!")
-UPDATE: #page::text@7 "" => "ERROR!"
 ```

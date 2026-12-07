@@ -13,8 +13,8 @@
       "brotli": 71
     },
     "child.mjs": {
-      "min": 1069,
-      "brotli": 608
+      "min": 611,
+      "brotli": 366
     },
     "grand-child.mjs": {
       "min": 131,

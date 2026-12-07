@@ -31,7 +31,6 @@ document.querySelector("#toggle").click();
 ## Change
 ```
 INSERT: main > i
-UPDATE: main > i::text " " => "boom"
 INSERT: main > em
 UPDATE: main > em::text " " => "c"
 ```

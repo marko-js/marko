@@ -21,5 +21,4 @@ caught ERROR!
 ```
 REMOVE: span
 INSERT: ::text("caught "), ::text("ERROR!")
-UPDATE: ::text@7 "" => "ERROR!"
 ```

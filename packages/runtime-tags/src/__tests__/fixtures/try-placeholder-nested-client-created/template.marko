@@ -1,0 +1,18 @@
+import { resolveAfter } from "../../utils/resolve";
+
+<let/show=false/>
+<button onClick() { show = true }>show</button>
+<if=show>
+  <try>
+    <@placeholder><i>outer loading</i></@placeholder>
+    <try>
+      <@placeholder><u>inner loading</u></@placeholder>
+      <await|x|=resolveAfter("inner", 1)>
+        <span>${x}</span>
+      </await>
+    </try>
+    <await|y|=resolveAfter("outer", 2)>
+      <div>${y}</div>
+    </await>
+  </try>
+</if>

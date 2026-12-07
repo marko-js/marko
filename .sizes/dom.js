@@ -1,4 +1,4 @@
-// size: 25832 (min) 9661 (brotli)
+// size: 25696 (min) 9616 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -1883,36 +1883,20 @@ function dismissPlaceholder(tryBranch) {
 }
 function _try(nodeAccessor, template, walks, setup, placeholderContent, catchContent) {
   nodeAccessor = decodeAccessor(nodeAccessor);
-  let branchAccessor = "A" + nodeAccessor,
-    renderer = _content("", template, walks)();
-  return (scope) => {
-    setBranch(scope, nodeAccessor, renderer, createBranch);
-    let branch = scope[branchAccessor];
+  let renderer = _content("", template, walks, (branch) => {
     ((branch.C = nodeAccessor),
       (branch.E = catchContent),
-      (branch.Q = placeholderContent || void 0),
-      setup && queueRender(branch, setup, -1));
-  };
+      (branch.Q = placeholderContent || void 0));
+    try {
+      setup && setup(branch);
+    } catch (error) {
+      queueRender(branch, renderCatch, -2, error);
+    }
+  })();
+  return (scope) => setBranch(scope, nodeAccessor, renderer, createAndSetupBranch);
 }
 function renderCatch(scope, error) {
-  let tryWithCatch = findTryWithCatch(scope);
-  if (tryWithCatch) {
-    let owner = tryWithCatch._,
-      placeholderBranch = tryWithCatch.P;
-    placeholderBranch &&
-      (tryWithCatch.O && (tryWithCatch.O.i = 0),
-      (owner["A" + tryWithCatch.C] = placeholderBranch),
-      destroyBranch(tryWithCatch));
-    let catchContent = tryWithCatch.E();
-    (setBranch(owner, tryWithCatch.C, catchContent, createBranch),
-      queueRender(
-        owner["A" + tryWithCatch.C],
-        (branch) => {
-          (setupBranch(catchContent, branch), catchContent.d?.(branch, error));
-        },
-        -1,
-      ));
-  } else throw error;
+  throw error;
 }
 function findTryWithPlaceholder(scope) {
   let branch = scope.F;

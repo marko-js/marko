@@ -22,5 +22,4 @@ caught: load failed
 ## Change
 ```
 INSERT: ::text("caught: "), ::text("load failed")
-UPDATE: ::text@8 "" => "load failed"
 ```

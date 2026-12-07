@@ -136,10 +136,7 @@ REMOVE: label
 REMOVE: label
 REMOVE: label
 INSERT: label, #cM_5
-UPDATE: label[for] null => "cM_5"
-UPDATE: label::text " " => "caught"
 UPDATE: #cM_5[aria-describedby] null => "cM_0"
-UPDATE: #cM_5[id] null => "cM_5"
 ```
 
 # Update checkIds

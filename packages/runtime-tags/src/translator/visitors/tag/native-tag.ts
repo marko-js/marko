@@ -64,6 +64,7 @@ import { type Opt, push } from "../../util/optional";
 import { addAlwaysReason, addReasonExprs } from "../../util/reasons";
 import {
   dropNodes,
+  getReferencedBindings,
   mergeReferenceGroup,
   mergeReferences,
   trackDomVarReferences,
@@ -473,8 +474,8 @@ export default {
           addSetupExpr(tagSection, textPlaceholders[0]);
         }
 
-        if (injectsNonce && !spread) {
-          // A nonce statement with no references is written in setup.
+        if (injectsNonce) {
+          // The nonce is set in setup, before the element connects, with a spread too.
           addSetupWork(tagSection);
         }
 
@@ -923,7 +924,8 @@ export default {
         const spreadExpression =
           spread && buildSpreadExpression(attributes, spread, injectsNonce);
 
-        if (injectsNonce && !spread) {
+        // A spread written in setup sets the nonce there itself.
+        if (injectsNonce && (!spread || getReferencedBindings(tagExtra))) {
           addStatement(
             "render",
             tagSection,

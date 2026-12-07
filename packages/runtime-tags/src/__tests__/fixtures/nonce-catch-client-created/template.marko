@@ -1,0 +1,12 @@
+static function boom(): never {
+  throw new Error("boom");
+}
+<let/fail=false/>
+<button onClick() { fail = true }>show</button>
+<try>
+  <p>${fail ? boom() : "ok"}</p>
+  <@catch>
+    <html-script>window.fromCatch = 1</html-script>
+    <html-style>.d { color: purple }</html-style>
+  </@catch>
+</try>

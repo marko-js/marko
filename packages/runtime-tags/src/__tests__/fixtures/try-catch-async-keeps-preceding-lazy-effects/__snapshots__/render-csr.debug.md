@@ -21,7 +21,6 @@ ERROR!
 ## Change
 ```
 INSERT: ::text("ERROR!")
-UPDATE: ::text " " => "ERROR!"
 ```
 
 # Update

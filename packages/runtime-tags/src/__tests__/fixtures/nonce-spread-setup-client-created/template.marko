@@ -1,0 +1,8 @@
+static const attrs = { "data-x": "x" };
+static const ownAttrs = { nonce: "own" };
+<let/show=false/>
+<button onClick() { show = true }>show</button>
+<if=show>
+  <html-style ...attrs>.f { color: olive }</html-style>
+  <html-style ...ownAttrs>.g { color: navy }</html-style>
+</if>

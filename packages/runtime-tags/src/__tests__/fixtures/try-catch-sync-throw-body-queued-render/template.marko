@@ -1,0 +1,18 @@
+static function boom(): never {
+  throw new Error("nope");
+}
+static function rendered<T>(value: T) {
+  document.body.dataset.bodyRendered = "1";
+  return value;
+}
+<let/show=false/>
+<button onClick() { show = true }>show</button>
+<if=show>
+  <try>
+    <span>${rendered(show)}</span>
+    ${boom()}
+    <@catch|err|>
+      <p>${err.message}</p>
+    </@catch>
+  </try>
+</if>

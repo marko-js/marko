@@ -50,5 +50,4 @@ ERROR!
 REMOVE: ::text("loading")
 REMOVE: ::text("mid")
 INSERT: ::text("ERROR!")
-UPDATE: ::text " " => "ERROR!"
 ```

@@ -1,0 +1,9 @@
+<let/show=false/>
+<button onClick() { show = true }>show</button>
+<if=show>
+  <try>
+    <html-script>window.fromTry = 1</html-script>
+    <html-style>.c { color: green }</html-style>
+    <@catch>caught</@catch>
+  </try>
+</if>

@@ -23,6 +23,5 @@ caught bang
 ```
 REMOVE: button
 INSERT: ::text("caught "), ::text("bang")
-UPDATE: ::text@7 "" => "bang"
 UPDATE: button::text@6 "0" => "1"
 ```

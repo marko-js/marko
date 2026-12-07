@@ -18,7 +18,6 @@ outercaught ERROR!
 REMOVE: ::text("loading outer")
 INSERT: ::text("outer")
 INSERT: ::text("caught "), ::text("ERROR!")
-UPDATE: ::text@12 "" => "ERROR!"
 ```
 
 # Update

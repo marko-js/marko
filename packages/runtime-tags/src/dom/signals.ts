@@ -15,6 +15,7 @@ import {
   type EncodedAccessor,
   ReservedId,
   type Scope,
+  SignalKey,
 } from "../common/types";
 import { trackCleanup } from "./abort-signal";
 import {
@@ -180,7 +181,7 @@ export function _for_closure(
       0,
       ownerScope[scopeIdAccessor as Accessor],
     );
-  ownerSignal._ = (scope: Scope) => queueRender(scope, fn, -1);
+  ownerSignal._ = (scope: Scope) => queueRender(scope, fn, SignalKey.Unkeyed);
   return ownerSignal;
 }
 
@@ -222,7 +223,7 @@ export function _for_selector(
       ownerScope[prevKey] = nextKey;
     }
   };
-  ownerSignal._ = (scope: Scope) => queueRender(scope, fn, -1);
+  ownerSignal._ = (scope: Scope) => queueRender(scope, fn, SignalKey.Unkeyed);
   return ownerSignal;
 }
 
@@ -248,7 +249,7 @@ function keyedScopes(
 // created in this update already rendered with current values.
 function queueLiveBranch(scope: BranchScope | undefined, fn: SignalFn) {
   if ((scope?.[AccessorProp.Gen] as number) < runId) {
-    queueRender(scope!, fn, -1);
+    queueRender(scope!, fn, SignalKey.Unkeyed);
   }
 }
 export function _if_closure(
@@ -272,10 +273,10 @@ export function _if_closure(
       ifScope[AccessorProp.Gen] < runId &&
       (scope[branchAccessor] || 0) === branch
     ) {
-      queueRender(ifScope, fn, -1);
+      queueRender(ifScope, fn, SignalKey.Unkeyed);
     }
   };
-  ownerSignal._ = (scope: Scope) => queueRender(scope, fn, -1);
+  ownerSignal._ = (scope: Scope) => queueRender(scope, fn, SignalKey.Unkeyed);
   return ownerSignal;
 }
 
@@ -334,7 +335,7 @@ export function _closure_get(
       scope,
     );
     if (!resumed) {
-      queueRender(scope, fn, -1);
+      queueRender(scope, fn, SignalKey.Unkeyed);
     } else if (
       (
         ownerScope[

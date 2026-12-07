@@ -54,7 +54,6 @@ caught: rejected
 ```
 REMOVE: ::text("loading")
 INSERT: ::text("caught: "), ::text("rejected")
-UPDATE: ::text@8 "" => "rejected"
 ```
 
 # Update

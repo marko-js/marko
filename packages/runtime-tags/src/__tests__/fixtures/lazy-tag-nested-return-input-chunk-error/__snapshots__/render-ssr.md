@@ -28,5 +28,4 @@ document.querySelector(".mount").click();
 ## Change
 ```
 INSERT: .err
-UPDATE: .err::text " " => "simulated chunk load failure: ./v:child.marko.input_label.mjs"
 ```
