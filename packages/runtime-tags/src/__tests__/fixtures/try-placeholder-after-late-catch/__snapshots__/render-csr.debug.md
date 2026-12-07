@@ -14,7 +14,6 @@
 ## Change
 ```
 INSERT: main > em
-UPDATE: main > em::text " " => "boom"
 ```
 
 # Update

@@ -21,7 +21,5 @@ document.querySelector("button").click();
 REMOVE: ::text("a")
 REMOVE: ::text("b")
 INSERT: ::text("0")
-UPDATE: ::text@0 " " => "0"
 INSERT: ::text("1")
-UPDATE: ::text@1 " " => "1"
 ```

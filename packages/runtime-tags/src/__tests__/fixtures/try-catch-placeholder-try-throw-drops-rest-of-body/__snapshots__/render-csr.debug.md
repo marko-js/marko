@@ -10,7 +10,6 @@ INSERT: ::text(" "), p
 REMOVE: ::text(" ")
 REMOVE: p
 INSERT: ::text("caught "), ::text("ERROR!")
-UPDATE: ::text@7 "" => "ERROR!"
 ```
 
 # Update

@@ -25,7 +25,6 @@
 ```
 REMOVE: span
 INSERT: button:nth-of-type(1)
-UPDATE: button:nth-of-type(1)::text " " => "nope"
 ```
 
 # Update
@@ -46,5 +45,4 @@ document.querySelector("button:not(.toggle)").click();
 ```
 REMOVE: button
 INSERT: p
-UPDATE: p::text@13 "" => "from catch"
 ```

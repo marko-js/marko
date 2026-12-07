@@ -43,5 +43,4 @@ Error: ERROR!
 REMOVE: ::text(" -- ")
 REMOVE: button
 INSERT: ::text("Error: ERROR!")
-UPDATE: ::text " " => "Error: ERROR!"
 ```

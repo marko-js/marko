@@ -47,7 +47,6 @@ caught
 ```
 REMOVE: ::text("loading")
 INSERT: ::text("caught")
-UPDATE: ::text " " => "caught"
 ```
 
 # Update

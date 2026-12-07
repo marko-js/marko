@@ -212,14 +212,7 @@ UPDATE: p::text " " => "ok"
 ## Change
 ```
 REMOVE: p
-INSERT: label:nth-of-type(1), #cM_0, label:nth-of-type(2), #cM_2, label:nth-of-type(3), #cM_1
-INSERT: label:nth-of-type(4), #cM_3, label:nth-of-type(5), #cM_5, label:nth-of-type(6), #cM_4
-INSERT: label:nth-of-type(7), #cM_6, label:nth-of-type(8), #cM_8, label:nth-of-type(9), #cM_7
-INSERT: label:nth-of-type(10), #cM_9, label:nth-of-type(11), #cM_b, label:nth-of-type(12), #cM_a
-INSERT: label:nth-of-type(13), #cM_c, label:nth-of-type(14), #cM_e, label:nth-of-type(15), #cM_d
-INSERT: label:nth-of-type(16), #cM_f, label:nth-of-type(17), #cM_h, label:nth-of-type(18), #cM_g
-INSERT: label:nth-of-type(19), #cM_i, label:nth-of-type(20), #cM_k, label:nth-of-type(21), #cM_j
-INSERT: label:nth-of-type(22), #cM_l, label:nth-of-type(23), #cM_n, label:nth-of-type(24), #cM_m
+INSERT: label:nth-of-type(1), #cM_0, label:nth-of-type(2), #cM_2, label:nth-of-type(3), #cM_1, label:nth-of-type(4), #cM_3, label:nth-of-type(5), #cM_5, label:nth-of-type(6), #cM_4, label:nth-of-type(7), #cM_6, label:nth-of-type(8), #cM_8, label:nth-of-type(9), #cM_7, label:nth-of-type(10), #cM_9, label:nth-of-type(11), #cM_b, label:nth-of-type(12), #cM_a, label:nth-of-type(13), #cM_c, label:nth-of-type(14), #cM_e, label:nth-of-type(15), #cM_d, label:nth-of-type(16), #cM_f, label:nth-of-type(17), #cM_h, label:nth-of-type(18), #cM_g, label:nth-of-type(19), #cM_i, label:nth-of-type(20), #cM_k, label:nth-of-type(21), #cM_j, label:nth-of-type(22), #cM_l, label:nth-of-type(23), #cM_n, label:nth-of-type(24), #cM_m
 ```
 
 # Update check

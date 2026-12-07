@@ -9,5 +9,4 @@
 ## Change
 ```
 INSERT: b
-UPDATE: b::text " " => "boom"
 ```

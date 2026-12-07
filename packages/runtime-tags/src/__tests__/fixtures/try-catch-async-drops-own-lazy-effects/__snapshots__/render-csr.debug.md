@@ -35,5 +35,4 @@ ERROR!
 ```
 REMOVE: span
 INSERT: ::text("ERROR!")
-UPDATE: ::text " " => "ERROR!"
 ```

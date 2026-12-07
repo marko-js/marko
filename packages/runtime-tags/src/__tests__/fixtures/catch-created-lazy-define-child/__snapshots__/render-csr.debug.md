@@ -15,7 +15,6 @@
 ```
 REMOVE: p
 INSERT: b
-UPDATE: b::text " " => "SHOWN_x"
 ```
 
 # Update

@@ -113,7 +113,6 @@ UPDATE: .await::text " " => "a"
 ## Change
 ```
 INSERT: .catch
-UPDATE: .catch::text " " => "e"
 ```
 
 # Update

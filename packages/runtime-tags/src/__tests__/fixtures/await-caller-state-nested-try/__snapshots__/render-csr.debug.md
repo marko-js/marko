@@ -25,7 +25,6 @@
 ```
 INSERT: p, span
 UPDATE: p::text " " => "a"
-UPDATE: span::text " " => "acme"
 ```
 
 # Update assertSpanText

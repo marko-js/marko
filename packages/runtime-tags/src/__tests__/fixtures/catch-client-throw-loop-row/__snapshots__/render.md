@@ -24,5 +24,4 @@ container.querySelector("button").click();
 ```
 REMOVE: button
 INSERT: b:nth-of-type(2)
-UPDATE: b:nth-of-type(2)::text " " => "boom"
 ```

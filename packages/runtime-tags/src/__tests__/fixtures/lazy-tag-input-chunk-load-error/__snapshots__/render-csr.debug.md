@@ -28,5 +28,4 @@ document.querySelector("#toggle").click();
 ## Change
 ```
 INSERT: #error
-UPDATE: #error::text " " => "simulated chunk load failure: ./v:child.marko.input_value.mjs"
 ```

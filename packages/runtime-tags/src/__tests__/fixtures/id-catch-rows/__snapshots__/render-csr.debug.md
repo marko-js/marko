@@ -62,15 +62,9 @@ UPDATE: p:nth-of-type(2)::text " " => "2"
 REMOVE: p
 REMOVE: p
 INSERT: label:nth-of-type(1), #cM_1
-UPDATE: label:nth-of-type(1)[for] null => "cM_1"
-UPDATE: label:nth-of-type(1)::text " " => "x"
 UPDATE: #cM_1[aria-describedby] null => "cM_0"
-UPDATE: #cM_1[id] null => "cM_1"
 INSERT: label:nth-of-type(2), #cM_2
-UPDATE: label:nth-of-type(2)[for] null => "cM_2"
-UPDATE: label:nth-of-type(2)::text " " => "y"
 UPDATE: #cM_2[aria-describedby] null => "cM_0"
-UPDATE: #cM_2[id] null => "cM_2"
 ```
 
 # Update checkIds

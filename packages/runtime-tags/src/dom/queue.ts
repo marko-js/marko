@@ -1,5 +1,10 @@
 import { branchesEnabled, withBranches } from "../common/helpers";
-import { AccessorProp, PendingRenderProp, type Scope } from "../common/types";
+import {
+  AccessorProp,
+  PendingRenderProp,
+  type Scope,
+  SignalKey,
+} from "../common/types";
 import type { Signal } from "./signals";
 
 export type PendingRender = {
@@ -150,7 +155,7 @@ export function queueAsyncRender<T, U extends Scope = Scope>(
 ) {
   // Existing pending work already owns a scheduled flush.
   if (!pendingRenders.length) queueMicrotask(run);
-  queueRender(scope, signal, -1, value);
+  queueRender(scope, signal, SignalKey.Unkeyed, value);
 }
 
 // `queueAsyncRender` keyed past every scope id, so it runs after every render
@@ -161,7 +166,13 @@ export function queueLateRender<T, U extends Scope = Scope>(
   value?: T,
 ) {
   if (!pendingRenders.length) queueMicrotask(run);
-  queueRender(scope, signal, -1, value, scope[AccessorProp.Id] + 1e9);
+  queueRender(
+    scope,
+    signal,
+    SignalKey.Unkeyed,
+    value,
+    scope[AccessorProp.Id] + 1e9,
+  );
 }
 
 export function prepareEffects(fn: () => void): unknown[] {

@@ -21,10 +21,7 @@
 ```
 REMOVE: p
 INSERT: b, button:nth-of-type(1), button:nth-of-type(2)
-UPDATE: b::text " " => "SHOWN_x"
 UPDATE: button:nth-of-type(1)::text@0 "" => "b"
-UPDATE: button:nth-of-type(1)::text@2 "" => "0"
-UPDATE: button:nth-of-type(2)::text@4 "" => "0"
 ```
 
 # Update

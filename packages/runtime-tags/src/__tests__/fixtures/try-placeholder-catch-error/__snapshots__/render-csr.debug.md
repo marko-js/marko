@@ -11,7 +11,6 @@
 INSERT: p
 REMOVE: p
 INSERT: p
-UPDATE: p::text " " => "boom b"
 ```
 
 # Update

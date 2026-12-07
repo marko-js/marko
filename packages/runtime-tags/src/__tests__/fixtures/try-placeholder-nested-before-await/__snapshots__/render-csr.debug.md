@@ -6,6 +6,8 @@ outer loading
 ```
 ## Change
 ```
+INSERT: ::text("inner loading")
+REMOVE: ::text("inner loading")
 INSERT: ::text("outer loading")
 ```
 

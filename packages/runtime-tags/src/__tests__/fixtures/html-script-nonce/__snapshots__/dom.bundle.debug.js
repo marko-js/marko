@@ -16,6 +16,7 @@ const $mounted = /*@__PURE__*/ _let("mounted/4", ($scope) => $if($scope, $scope.
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => $mounted($scope, true));
 function $setup($scope) {
 	_attr_nonce($scope, "#script/0");
+	_attr_nonce($scope, "#script/1");
 	$spreadAttrs($scope, { nonce: "override-spread" });
 	$mounted($scope, false);
 	$setup__script($scope);

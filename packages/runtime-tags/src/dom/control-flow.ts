@@ -22,6 +22,7 @@ import {
   RendererProp,
   ReservedId,
   type Scope,
+  SignalKey,
 } from "../common/types";
 import { onAbort } from "./abort-signal";
 import { controllableSpreadHelpers } from "./controllable";
@@ -312,7 +313,9 @@ function countAwait(
       (_) =>
         awaitCounter.i &&
         runEffects(
-          prepareEffects((_?: never) => queueRender(scope, render, -1)),
+          prepareEffects((_?: never) =>
+            queueRender(scope, render, SignalKey.Unkeyed),
+          ),
         ),
     );
   }
@@ -392,25 +395,35 @@ export function _try(
   catchContent?: ReturnType<typeof _content>,
 ) {
   if (!MARKO_DEBUG) nodeAccessor = decodeAccessor(nodeAccessor as number);
-  const branchAccessor = AccessorPrefix.BranchScopes + nodeAccessor;
-  const renderer = _content("", template, walks)();
-
-  // `@catch` and `@placeholder` are static, so this runs once, in setup.
-  return (scope: Scope) => {
-    setBranch(scope, nodeAccessor as string, renderer, createBranch);
-    const branch = scope[branchAccessor];
+  const renderer = _content("", template, walks, (branch) => {
     branch[AccessorProp.BranchAccessor] = nodeAccessor;
     branch[AccessorProp.CatchContent] = catchContent;
     branch[AccessorProp.PlaceholderContent] = placeholderContent || undefined;
-    // Queued so a throw in the body's setup reaches this `<try>`.
-    if (setup) queueRender(branch, setup, -1);
-  };
+    // A throw reaches this `<try>` from the queue, once the body is in its owner.
+    try {
+      setup && setup(branch);
+    } catch (error) {
+      queueRender(branch, renderCatch, SignalKey.SetupThrow, error);
+    }
+  })();
+
+  // `@catch` and `@placeholder` are static, so this runs once, in setup: the body sets up
+  // before it connects, as any branch is.
+  return (scope: Scope) =>
+    setBranch(scope, nodeAccessor as string, renderer, createAndSetupBranch);
+}
+
+// A `let` written only by `enableCatchContent` (`catch-content.feat`), so a page with no
+// `@catch` folds `renderCatch` down to its rethrow.
+let catchContentEnabled: undefined | 1;
+export function enableCatchContent() {
+  catchContentEnabled = 1;
 }
 
 // Catching destroys the content branch (and its subscriptions) for good: a new
 // promise can't recover the boundary, only re-rendering the `<try>` itself.
 export function renderCatch(scope: Scope, error?: unknown) {
-  const tryWithCatch = findTryWithCatch(scope);
+  const tryWithCatch = catchContentEnabled && findTryWithCatch(scope);
   if (!tryWithCatch) {
     throw error;
   } else {
@@ -424,24 +437,32 @@ export function renderCatch(scope: Scope, error?: unknown) {
       ] = placeholderBranch;
       destroyBranch(tryWithCatch);
     }
-    const catchContent = tryWithCatch[AccessorProp.CatchContent]();
-    setBranch(
-      owner,
-      tryWithCatch[AccessorProp.BranchAccessor],
-      catchContent,
-      createBranch,
-    );
-    // Queued so a throw in the catch content reaches an outer `<try>`.
-    queueRender(
-      owner[
-        AccessorPrefix.BranchScopes + tryWithCatch[AccessorProp.BranchAccessor]
-      ],
-      (branch) => {
-        setupBranch(catchContent, branch);
-        catchContent[RendererProp.Params]?.(branch, error);
-      },
-      -1,
-    );
+    // Set up with its error before it connects, as any branch is: the creator is
+    // `createAndSetupBranch` with the error as its params value.
+    try {
+      setBranch(
+        owner,
+        tryWithCatch[AccessorProp.BranchAccessor],
+        tryWithCatch[AccessorProp.CatchContent](),
+        ($global, renderer: Renderer, parentScope, parentNode) => {
+          const branch = setupBranch(
+            renderer,
+            createBranch($global, renderer, parentScope, parentNode),
+          );
+          renderer[RendererProp.Params]?.(branch, error);
+          return branch;
+        },
+      );
+    } catch (catchError) {
+      // A throw removes what the `@catch` was replacing, then reaches an outer `<try>`.
+      removeAndDestroyBranch(
+        owner[
+          AccessorPrefix.BranchScopes +
+            tryWithCatch[AccessorProp.BranchAccessor]
+        ],
+      );
+      renderCatch(owner, catchError);
+    }
   }
 }
 

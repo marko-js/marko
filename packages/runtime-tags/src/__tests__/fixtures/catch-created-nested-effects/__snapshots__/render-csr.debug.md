@@ -26,11 +26,9 @@
 ```
 REMOVE: p
 INSERT: b, div
-UPDATE: b::text " " => "b"
 INSERT: i
 UPDATE: i::text " " => "10"
 INSERT: u
-INSERT: div > s
 UPDATE: div > s::text " " => "10"
 ```
 ## Console

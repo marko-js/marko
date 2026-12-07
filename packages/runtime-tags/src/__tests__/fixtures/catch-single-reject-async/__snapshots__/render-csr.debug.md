@@ -22,5 +22,4 @@ aERROR!def
 REMOVE: ::text("b")
 REMOVE: ::text("c")
 INSERT: ::text("ERROR!")
-UPDATE: ::text@1 " " => "ERROR!"
 ```

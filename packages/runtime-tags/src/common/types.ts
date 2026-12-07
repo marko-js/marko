@@ -6,6 +6,7 @@ import * as ControlledType from "./constants/controlled-type";
 import * as NodeType from "./constants/node-type";
 import * as ReservedId from "./constants/reserved-id";
 import * as ResumeSymbol from "./constants/resume-symbol";
+import * as SignalKey from "./constants/signal-key";
 import * as WalkCode from "./constants/walk-code";
 import * as WalkRangeSize from "./constants/walk-range-size";
 export type Falsy = undefined | null | false | 0 | "";
@@ -75,6 +76,9 @@ export { WalkRangeSize };
 
 type ReservedId = ReservedId.Value;
 export { ReservedId };
+
+type SignalKey = SignalKey.Value;
+export { SignalKey };
 
 export type Accessor = string;
 

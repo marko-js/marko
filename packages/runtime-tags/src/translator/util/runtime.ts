@@ -103,6 +103,7 @@ export function dynamicImport(
 // keeps alive; each is a runtime entry so a dev optimizer sees it before a template imports it.
 export const domRuntimeFeatures = [
   "catch",
+  "catch-content",
   "controllable",
   "controllable-input",
   "controllable-open",
