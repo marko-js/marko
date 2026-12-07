@@ -1,0 +1,13 @@
+import Child from "./child.marko" with { load: "render" }
+
+<let/show=false/>
+<button onClick() { show = true }>show</button>
+<try>
+  <@placeholder><em>loading</em></@placeholder>
+  <try>
+    <@catch|err|><i>caught ${err.message}</i></@catch>
+    <if=show>
+      <Child/>
+    </if>
+  </try>
+</try>

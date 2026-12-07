@@ -1,0 +1,13 @@
+import First from "./first.marko" with { load: "render" }
+import Second from "./second.marko" with { load: "on-click#load" }
+
+<let/show=false/>
+<button#show onClick() { show = true }>show</button>
+<button#load>load</button>
+<try>
+  <@placeholder><em>loading</em></@placeholder>
+  <if=show>
+    <First/>
+    <Second/>
+  </if>
+</try>

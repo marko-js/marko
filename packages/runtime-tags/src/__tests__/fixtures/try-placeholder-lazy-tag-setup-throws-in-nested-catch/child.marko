@@ -1,0 +1,6 @@
+static function fail(): string {
+  throw new Error("setup failed");
+}
+
+<const/message=fail()/>
+<span.child>${message}</span>

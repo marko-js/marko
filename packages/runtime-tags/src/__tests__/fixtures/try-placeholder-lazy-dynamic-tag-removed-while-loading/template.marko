@@ -1,0 +1,9 @@
+import Child from "./child.marko" with { load: "render" }
+
+<let/show=false/>
+<button onClick() { show = !show }>toggle</button>
+<try>
+  <@placeholder><em>loading</em></@placeholder>
+  <b>content</b>
+  <${show ? Child : null}/>
+</try>

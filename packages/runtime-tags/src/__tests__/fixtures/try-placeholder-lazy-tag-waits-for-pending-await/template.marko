@@ -1,0 +1,19 @@
+import Child from "./child.marko" with { load: "render" }
+
+static const initialValue: number | Promise<number> = 1;
+
+<let/show=false/>
+<let/value=initialValue/>
+<let/resolve/>
+<button.show onClick() { show = true }>show</button>
+<button.pend onClick() { value = new Promise((r) => { resolve = r; }) }>pend</button>
+<button.settle onClick() { resolve(2) }>settle</button>
+<try>
+  <@placeholder><em>loading</em></@placeholder>
+  <b>content</b>
+  <await|settled|=value>
+    <if=show>
+      <Child value=settled/>
+    </if>
+  </await>
+</try>
