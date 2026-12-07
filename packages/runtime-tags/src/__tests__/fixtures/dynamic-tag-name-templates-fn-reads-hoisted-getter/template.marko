@@ -1,0 +1,8 @@
+import Child from "<child>"
+static function show(getEl) {
+  getEl().textContent = "pressed";
+}
+<if=input.show>
+  <div/el/>
+</if>
+<${input.show && Child} onPress() { show(el) }/>

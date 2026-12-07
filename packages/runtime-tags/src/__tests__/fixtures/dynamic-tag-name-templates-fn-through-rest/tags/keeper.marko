@@ -1,0 +1,6 @@
+static function refOf(rest) {
+  return rest.getRef();
+}
+<const/{ label, ...rest }=input/>
+<const/ref=refOf(rest)/>
+<button onClick() { ref().textContent = "kept" }>${label}</button>

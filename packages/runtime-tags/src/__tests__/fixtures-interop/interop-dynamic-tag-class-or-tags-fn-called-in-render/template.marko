@@ -1,0 +1,9 @@
+// use tags
+import ClassKeeper from "./components/class-keeper.marko";
+import TagsChild from "./components/tags-child.marko";
+
+// The static tag loads the compat runtime, which the dynamic name's Class
+// component renders through.
+<class-static/>
+<div/el/>
+<${input.useClass ? ClassKeeper : TagsChild} getRef() { return el }/>

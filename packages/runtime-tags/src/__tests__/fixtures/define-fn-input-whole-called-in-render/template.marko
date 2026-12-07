@@ -1,0 +1,9 @@
+static function refOf(input) {
+  return input.getRef();
+}
+<define/Keeper|input|>
+  <const/ref=refOf(input)/>
+  <button onClick() { ref().textContent = "pressed" }>press</button>
+</define>
+<div/el/>
+<Keeper getRef() { return el }/>

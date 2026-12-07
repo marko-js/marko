@@ -662,6 +662,7 @@ function analyzeAttrs(
 ): KnownExprs {
   const inputExpr: KnownExprs = {};
   if (!paramsTree.properties) {
+    setTagAttrDerives(tag.node, paramsTree);
     inputExpr.value = setDerivedFromTag(
       section,
       tag,
@@ -998,6 +999,21 @@ function setDerivedFromTag(
   );
   setDerivedFrom(binding, extra, rootExprs);
   return extra;
+}
+
+// A tag passing its attributes as one input: each derives what `inputTree` reads
+// it by, a property, or the input itself where it or a rest of it is read whole.
+export function setTagAttrDerives(tag: t.MarkoTag, inputTree: ParamsTree) {
+  for (const attr of tag.attributes) {
+    const attrTree =
+      attr.type === "MarkoAttribute" && getParamsTreeAt(inputTree, attr.name);
+    if (attrTree) {
+      setDerivedFrom(
+        attrTree === true ? inputTree.binding : attrTree.binding,
+        (attr.value.extra ??= {}),
+      );
+    }
+  }
 }
 
 // A child in another template that only ever invokes this input; same-program
