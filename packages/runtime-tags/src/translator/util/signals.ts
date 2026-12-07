@@ -36,6 +36,7 @@ import { getReadReplacement } from "./read-replacement";
 import {
   getNodeReasons,
   isGuardedReason,
+  mapBodyParams,
   type Reason,
   type Reasons,
 } from "./reasons";
@@ -116,7 +117,7 @@ import {
   getWriteGuardForAny,
   getWriteReason,
   isBranchAlwaysMarked,
-  isSameReason,
+  isWrittenWithoutAny,
 } from "./write-guard";
 import { flushInto } from "./writer";
 
@@ -1401,6 +1402,9 @@ export function writeHTMLResumeStatements(
       ? undefined
       : (markerGuard ||= getWriteGuardForAny(section, nodeReasons, true));
   const sectionReason = section.reason;
+  // The scope write's reason as the section guards it: what it writes with the scope takes no
+  // guard its guard implies.
+  const ownSectionReason = mapBodyParams(section, sectionReason);
   // The client reads the scope's closest branch wherever the server writes
   // state its handlers assign or a subscription for it: with the scope, or with
   // subscriber sets written only for some renders.
@@ -1442,11 +1446,14 @@ export function writeHTMLResumeStatements(
         }
 
         const closureScopesReason = closureScopes?.reason;
-        const subscribeArg =
-          isGuardedReason(closureScopesReason) &&
-          !isSameReason(closureScopesReason, sectionReason)
-            ? getExprIfWritten(closure.section, closureScopesReason, identifier)
-            : identifier;
+        const subscribeArg = isGuardedReason(closureScopesReason)
+          ? getExprIfWritten(
+              closure.section,
+              closureScopesReason,
+              identifier,
+              ownSectionReason,
+            )
+          : identifier;
         // No call writes the subscriber set: the scope joins none.
         if (subscribeArg) {
           if (subscribeArg === identifier) {
@@ -1490,10 +1497,8 @@ export function writeHTMLResumeStatements(
   const debug = !isOptimize();
   const pendingProperties = getScopeProperties(section);
   const scopeProperties: t.ObjectProperty[] = [];
-  const ifWritten = (reason: Reason, expr: t.Expression) => {
-    if (isSameReason(sectionReason, reason)) return expr;
-    return getExprIfWritten(section, reason, expr);
-  };
+  const ifWritten = (reason: Reason, expr: t.Expression) =>
+    getExprIfWritten(section, reason, expr, ownSectionReason);
 
   let debugVars: t.ObjectProperty[] | undefined;
   const writeBinding = (binding: Binding) => {
@@ -1603,16 +1608,23 @@ export function writeHTMLResumeStatements(
     if (section.hasAbortSignal) {
       // An abort signal's effect always ships.
       link = callRuntime("_resume_branch", scopeIdIdentifier);
-    } else if (sectionReason && !sourcesUtil.has(nodeReasons, sectionReason)) {
-      // The rest ship with the scope write, but where a marker written for the
-      // same reason places the scope.
-      const guard = linkedWithScope
-        ? undefined
-        : getWriteGuardForAny(
-            section,
-            sourcesUtil.difference(linkReasons, nodeReasons),
-            true,
-          );
+    } else if (
+      sectionReason &&
+      !sourcesUtil.has(nodeReasons, sectionReason) &&
+      isWrittenWithoutAny(ownSectionReason, nodeReasons)
+    ) {
+      // The rest ship with the scope write, unless a marker placing the scope is written whenever
+      // they are. A link reason, a closure's sources, has params of its section or above only.
+      const reasons = sourcesUtil.filter(
+        sourcesUtil.difference(linkReasons, nodeReasons),
+        isWrittenWithoutAny,
+        nodeReasons,
+      );
+      // The scope write's guard implies a link guard that tests every param it tests.
+      const guard =
+        linkedWithScope || !isWrittenWithoutAny(ownSectionReason, reasons)
+          ? undefined
+          : getWriteGuardForAny(section, reasons, true);
       if (guard?.type !== "NumericLiteral") {
         const call = callRuntime("_resume_branch", scopeIdIdentifier);
         link = getExprIfWritten(section, sectionReason, andGuard(guard, call));

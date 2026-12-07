@@ -63,7 +63,6 @@ var template_default = _template("a", (input) => {
 				}), "a0", $wg__input_id);
 			}, void 0, "a2");
 			_subscribe($wi__input_id && $input_id__closures, _subscribe($wi__input_which && $input_which__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a3", $wg__input_which__OR__input_id), "a4", $wg__input_which__OR__input_id);
-			$wg__input_which__OR__input_id || (_write_guard($scope0_reason, 3) || $wg__input_id) && _resume_branch($scope1_id);
 		}, $scope0_id)
 	});
 	_scope($scope0_id, {

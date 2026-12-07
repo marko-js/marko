@@ -9,7 +9,7 @@ var reader_default = _template("__tests__/tags/reader.marko", (input) => {
 
 // tags/child.marko
 var child_default = _template("__tests__/tags/child.marko", (input) => {
-	const $scope0_reason = _scope_reason(), $wg__input_b__OR__input_a = _write_guard($scope0_reason, 0), $wg__input_b = _write_guard($scope0_reason, 4), $wi__input_show__OR__input_b__OR__input_a__OR__input_mode = _write_if($scope0_reason, 2), $wg__input_mode = _write_guard($scope0_reason, 6), $wi__input_b = _write_if($scope0_reason, 4), $wi__input_show = _write_if($scope0_reason, 3), $wi__input_a = _write_if($scope0_reason, 5);
+	const $scope0_reason = _scope_reason(), $wg__input_b__OR__input_a = _write_guard($scope0_reason, 0), $wg__input_b = _write_guard($scope0_reason, 4), $wg__input_mode = _write_guard($scope0_reason, 6), $wi__input_show__OR__input_b__OR__input_a__OR__input_mode = _write_if($scope0_reason, 2), $wi__input_b = _write_if($scope0_reason, 4), $wi__input_show = _write_if($scope0_reason, 3), $wi__input_a = _write_if($scope0_reason, 5);
 	const $scope0_id = _scope_id();
 	const $input_a__closures = new Set();
 	_if(() => {
@@ -22,7 +22,6 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 				const $scope2_reason = _scope_reason();
 				_html(`<em>${_text_mark($scope2_id, "#text/0", input.a + c, $wg__input_b__OR__input_a)}</em><i>${_text_mark($scope2_id, "#text/1", c, $wg__input_b)}</i>`);
 				$wi__input_show__OR__input_b__OR__input_a__OR__input_mode && _subscribe($wi__input_b && $if_content__c__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/child.marko", "3:4"), "__tests__/tags/child.marko_2_input_a#0:5/subscribe", $wg__input_b__OR__input_a || $wg__input_b), "__tests__/tags/child.marko_2_c#1:2/subscribe", $wg__input_b__OR__input_a || $wg__input_b);
-				$wg__input_b__OR__input_a || $wg__input_b || $wi__input_show__OR__input_b__OR__input_a__OR__input_mode && _write_guard($scope0_reason, 5) && _resume_branch($scope2_id);
 			}, $scope1_id) };
 			_html("<section>");
 			_attr_content("#section/0", $scope1_id, input.mode ? frag.content : null, $wg__input_mode);

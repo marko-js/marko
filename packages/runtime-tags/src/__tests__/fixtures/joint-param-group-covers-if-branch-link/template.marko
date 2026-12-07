@@ -1,0 +1,11 @@
+<let/n=0/>
+<button.inc onClick() { n++ }>+</button>
+<panel a=n b=1 show=true/>
+<panel a=1 b=n show=true/>
+<panel a=n b=n show=true/>
+<panel a=1 b=1 show=(n % 2 === 0)/>
+<panel a=n b=1 show=(n % 2 === 0)/>
+<panel a=1 b={ value: n } show=true/>
+<mid a=n b=1 show=true/>
+<mid a=1 b=n show=(n % 2 === 0)/>
+<mid a=1 b=1 show=true/>

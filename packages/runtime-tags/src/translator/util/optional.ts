@@ -114,15 +114,33 @@ export class Sorted<T> {
     compareKeys: Compare<K>,
     fn: (acc: R, key: K, run: SortedOneMany<U>) => R,
     initial: R,
+  ): R;
+  reduceRuns<U extends NonNullable<T>, K, R, C>(
+    data: SortedOpt<U>,
+    key: (item: U) => K,
+    compareKeys: Compare<K>,
+    fn: (acc: R, key: K, run: SortedOneMany<U>, context: C) => R,
+    initial: R,
+    context: C,
+  ): R;
+  reduceRuns<U extends NonNullable<T>, K, R, C>(
+    data: SortedOpt<U>,
+    key: (item: U) => K,
+    compareKeys: Compare<K>,
+    fn: (acc: R, key: K, run: SortedOneMany<U>, context: C | undefined) => R,
+    initial: R,
+    context?: C,
   ): R {
     if (!Array.isArray(data)) {
-      return data !== undefined ? fn(initial, key(data), data) : initial;
+      return data !== undefined
+        ? fn(initial, key(data), data, context)
+        : initial;
     }
     let acc = initial;
     for (let start = 0, end; start < data.length; start = end) {
       const runKey = key(data[start]);
       end = gallop(data, start + 1, key, compareKeys, runKey);
-      acc = fn(acc, runKey, slice(data, start, end)!);
+      acc = fn(acc, runKey, slice(data, start, end)!, context);
     }
     return acc;
   }

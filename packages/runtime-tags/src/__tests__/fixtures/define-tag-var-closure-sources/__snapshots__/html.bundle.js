@@ -1,26 +1,26 @@
 // tags/sum-with.marko
 var sum_with_default = _template("b", (input) => {
-	const $scope0_reason = _scope_reason(), $wi__input_n = _write_if($scope0_reason, 0), $wg__input_n = _write_guard($scope0_reason, 0);
+	const $scope0_reason = _scope_reason(), $wi__input_n = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_n__closures = /* @__PURE__ */ new Set();
 	const Sum = { content: _content("b0", ({ a }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		const $return = a + input.n;
-		$wi__input_n && _subscribe($wi__input_n && $input_n__closures, _scope($scope1_id, {
-			c: $wi__input_n && a,
+		$wi__input_n && _subscribe($input_n__closures, _scope($scope1_id, {
+			c: a,
 			_: _scope_with_id($scope0_id)
 		}), "b1", 0);
-		$wi__input_n && $wg__input_n && _resume_branch($scope1_id);
+		$wi__input_n && _resume_branch($scope1_id);
 		return $return;
 	}, $scope0_id) };
 	const $childScope = _peek_scope_id();
 	let x = Sum.content({ a: 1 });
 	$wi__input_n && _var($scope0_id, "b", $childScope, "b2");
-	_html(`<div>${_text_mark($scope0_id, "c", x, $wg__input_n)}</div>`);
+	_html(`<div>${_text_mark($scope0_id, "c", x, _write_guard($scope0_reason, 0))}</div>`);
 	$wi__input_n && _scope($scope0_id, {
-		h: $wi__input_n && $input_n__closures,
-		a: $wi__input_n && _existing_scope($childScope)
+		h: $input_n__closures,
+		a: _existing_scope($childScope)
 	});
 });
 

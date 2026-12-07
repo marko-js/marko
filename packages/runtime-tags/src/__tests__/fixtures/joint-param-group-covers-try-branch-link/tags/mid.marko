@@ -1,0 +1,3 @@
+import { resolveAfter } from "../../../utils/resolve";
+<child title=input.title fail=input.fail slow=resolveAfter("m1", 2)/>
+<child title=String(input.fail) fail=(input.title === "zz") slow=resolveAfter("m2", 2)/>

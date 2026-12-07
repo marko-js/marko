@@ -33,7 +33,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_: _scope_with_id($scope1_id),
 					"#childScope/1": $wi__on__OR__depth && _existing_scope($childScope)
 				}, "__tests__/template.marko", "3:4"), "__tests__/template.marko_2_f#0:6/subscribe", $wg__input_a || $wg__on);
-				$wg__input_a || $wg__on || ($wi__input_a || $wi__on__OR__depth) && $wg__input_a && _resume_branch($scope2_id);
 				return 0;
 			}
 		}, $scope1_id, "#text/0", $wg__on__OR__depth, 0);
