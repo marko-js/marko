@@ -1,11 +1,16 @@
 import {
   AccessorProp,
+  type AwaitCounter,
   type BranchScope,
   RendererProp,
   type Scope,
   type Template,
 } from "../common/types";
-import { startAwait, renderCatch } from "./control-flow";
+import {
+  findTryWithPlaceholder,
+  renderCatch,
+  startAwait,
+} from "./control-flow";
 import { queueAsyncRender, queueRender, runId } from "./queue";
 import { _content, type Renderer, setupBranch, type SetupFn } from "./renderer";
 import { onReady } from "./resume";
@@ -43,13 +48,8 @@ export function _load_template(id: string, load: () => Promise<Renderer>) {
       (pending ||= load()).then(
         (renderer) => {
           Object.assign(lazyTemplate, renderer);
-          queueAsyncRender(branch as BranchScope, (branch) =>
-            insertLoaded(
-              renderer,
-              branch,
-              branch[AccessorProp.StartNode],
-              awaitCounter,
-            ),
+          queueLoaded(branch as BranchScope, awaitCounter, (branch) =>
+            insertLoaded(renderer, branch, branch[AccessorProp.StartNode]),
           );
         },
         loadFailed(branch as BranchScope, awaitCounter),
@@ -86,8 +86,8 @@ export function _load_setup(
       (pending ||= load()).then(
         (mod) => {
           renderer ||= _content("", ...mod._)();
-          queueAsyncRender(child, (child) =>
-            insertLoaded(renderer!, child, marker, awaitCounter),
+          queueLoaded(child, awaitCounter, (child) =>
+            insertLoaded(renderer!, child, marker),
           );
         },
         loadFailed(child, awaitCounter),
@@ -96,13 +96,37 @@ export function _load_setup(
   };
 }
 
+// Renders a branch as its load lands. The count the load took, if any, completes from its
+// `<try>` later in that run, whether that render ran, was skipped or is held.
+function queueLoaded(
+  branch: BranchScope,
+  awaitCounter: AwaitCounter | undefined,
+  render: (branch: BranchScope) => void,
+) {
+  queueAsyncRender(branch, render);
+  if (awaitCounter) {
+    // `queueLateRender`'s `1e9` with no scope id: after every render keyed by one, before each
+    // late one (an `<await>` holds its own count). An uncaught throw in the run drops it too.
+    queueRender(
+      findTryWithPlaceholder(branch)!,
+      completeLoad,
+      -1,
+      awaitCounter,
+      1e9,
+    );
+  }
+}
+
+function completeLoad(_: Scope, awaitCounter: AwaitCounter) {
+  awaitCounter.c();
+}
+
 // Inserts once each chunk's import resolves, relying on the bundler's import to
 // also wait for that chunk's stylesheets.
 function insertLoaded(
   renderer: Renderer,
   branch: BranchScope,
   marker: ChildNode,
-  awaitCounter?: ReturnType<typeof startAwait>,
 ) {
   // Read when it inserts: a pending `<try>` moves its range into a fragment
   // while its placeholder shows, and back once it is dismissed.
@@ -119,13 +143,12 @@ function insertLoaded(
     insert = (_?: never) => {
       insertBranchBefore(branch, parent(), marker);
       marker.remove();
-      awaitCounter?.c();
     };
   let remaining: number;
   if ((remaining = values.size)) {
-    // A module already loaded still waits on its input's chunks, which a pending
-    // `<try>` counts before it dismisses its placeholder.
-    awaitCounter ||= startAwait(branch);
+    // A `@placeholder` above counts the input's chunks on their own: the count of a load
+    // that queued this render completes once this run's renders are done.
+    const awaitCounter = startAwait(branch);
     const fail = loadFailed(branch, awaitCounter);
     // Each entry's signal is cached as its chunk lands, so the render
     // applies every entry synchronously.
@@ -134,7 +157,7 @@ function insertLoaded(
         (mod) =>
           (apply._ = mod._) &&
           !--remaining &&
-          queueAsyncRender(branch, (branch) => {
+          queueLoaded(branch, awaitCounter, (branch) => {
             create();
             values.forEach(([value, apply]) => apply(branch, value));
             insert();
@@ -150,10 +173,7 @@ function insertLoaded(
   }
 }
 
-function loadFailed(
-  scope: BranchScope,
-  awaitCounter?: ReturnType<typeof startAwait>,
-) {
+function loadFailed(scope: BranchScope, awaitCounter?: AwaitCounter) {
   return (error: unknown) => {
     if (awaitCounter) {
       // Complete to dismiss an ancestor `@placeholder`, unless renderCatch zeroed

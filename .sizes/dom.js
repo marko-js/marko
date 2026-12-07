@@ -1,4 +1,4 @@
-// size: 25765 (min) 9634 (brotli)
+// size: 25832 (min) 9661 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2071,8 +2071,8 @@ function _load_template(id, load) {
           (pending ||= load()).then(
             (renderer) => {
               (Object.assign(lazyTemplate, renderer),
-                queueAsyncRender(branch, (branch) =>
-                  insertLoaded(renderer, branch, branch.S, awaitCounter),
+                queueLoaded(branch, awaitCounter, (branch) =>
+                  insertLoaded(renderer, branch, branch.S),
                 ));
             },
             loadFailed(branch, awaitCounter),
@@ -2094,16 +2094,22 @@ function _load_setup(load) {
       (pending ||= load()).then(
         (mod) => {
           ((renderer ||= _content("", ...mod._)()),
-            queueAsyncRender(child, (child) =>
-              insertLoaded(renderer, child, marker, awaitCounter),
-            ));
+            queueLoaded(child, awaitCounter, (child) => insertLoaded(renderer, child, marker)));
         },
         loadFailed(child, awaitCounter),
       );
     }
   };
 }
-function insertLoaded(renderer, branch, marker, awaitCounter) {
+function queueLoaded(branch, awaitCounter, render) {
+  (queueAsyncRender(branch, render),
+    awaitCounter &&
+      queueRender(findTryWithPlaceholder(branch), completeLoad, -1, awaitCounter, 1e9));
+}
+function completeLoad(_, awaitCounter) {
+  awaitCounter.c();
+}
+function insertLoaded(renderer, branch, marker) {
   let parent = (_) => marker.parentNode,
     values = branch.X,
     create = (_) => {
@@ -2113,18 +2119,18 @@ function insertLoaded(renderer, branch, marker, awaitCounter) {
         setupBranch(renderer, branch));
     },
     insert = (_) => {
-      (insertBranchBefore(branch, parent(), marker), marker.remove(), awaitCounter?.c());
+      (insertBranchBefore(branch, parent(), marker), marker.remove());
     },
     remaining;
   if ((remaining = values.size)) {
-    awaitCounter ||= startAwait(branch);
-    let fail = loadFailed(branch, awaitCounter);
+    let awaitCounter = startAwait(branch),
+      fail = loadFailed(branch, awaitCounter);
     values.forEach(([, apply], promise) =>
       promise.then(
         (mod) =>
           (apply._ = mod._) &&
           !--remaining &&
-          queueAsyncRender(branch, (branch) => {
+          queueLoaded(branch, awaitCounter, (branch) => {
             (create(), values.forEach(([value, apply]) => apply(branch, value)), insert());
           }),
         (error) => remaining > 0 && ((remaining = 0), fail(error)),

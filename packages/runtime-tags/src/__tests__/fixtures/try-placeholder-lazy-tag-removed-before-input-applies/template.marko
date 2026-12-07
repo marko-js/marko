@@ -1,0 +1,16 @@
+import Child from "./child.marko" with { load: "render" }
+
+<let/first=false/>
+<let/show=false/>
+<button.first onClick() { first = true }>first</button>
+<button.toggle onClick() { show = !show }>toggle</button>
+<if=first>
+  <Child value="first"/>
+</if>
+<try>
+  <@placeholder><em>loading</em></@placeholder>
+  <b>content</b>
+  <if=show>
+    <Child value="second"/>
+  </if>
+</try>

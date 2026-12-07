@@ -1,0 +1,9 @@
+static const applied: unknown[] = [];
+static function apply(value: unknown) {
+  applied.push(value);
+  return applied.join();
+}
+
+<let/initial=input.value/>
+<span.child>${input.value}/${initial}</span>
+<span.applied>${apply(input.value)}</span>

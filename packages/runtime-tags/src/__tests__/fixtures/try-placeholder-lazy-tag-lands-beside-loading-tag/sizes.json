@@ -1,0 +1,44 @@
+{
+  "dom": {
+    "first.marko.load.mjs": {
+      "min": 107,
+      "brotli": 108
+    },
+    "second.marko.load.mjs": {
+      "min": 107,
+      "brotli": 108
+    },
+    "template.marko.page.mjs": {
+      "min": 3762,
+      "brotli": 1814
+    },
+    "v:first.marko.setup.mjs": {
+      "total": {
+        "min": 68,
+        "brotli": 64
+      },
+      "files": {
+        "first.marko": 79,
+        "v:first.marko.setup.js": 41
+      }
+    },
+    "v:second.marko.setup.mjs": {
+      "total": {
+        "min": 70,
+        "brotli": 64
+      },
+      "files": {
+        "second.marko": 81,
+        "v:second.marko.setup.js": 41
+      }
+    },
+    "shared": {
+      "min": 5584,
+      "brotli": 2536
+    }
+  },
+  "html": {
+    "min": 499,
+    "brotli": 312
+  }
+}
