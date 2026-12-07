@@ -47,7 +47,7 @@ declare module "@marko/compiler/dist/types" {
     tagNameNullable?: boolean;
     tagNameImported?: string;
     /** Every template the name may resolve to, when it can resolve to
-     * nothing else and none is still analyzing. */
+     * nothing else and none is still analyzing or a Class API template. */
     tagNameTemplates?: t.ProgramExtra[];
     tagNameLoad?: LoadImportConfig;
   }
@@ -184,8 +184,13 @@ function analyzeExpressionTagName(
         const childFile = loadFileForImport(getFile(), tagImport!);
         const childExtra = childFile?.ast.program.extra;
         // A template still analyzing (this one, or a cycle) has no
-        // reasons to consult yet, so the name resolves to nothing known.
-        if (!childExtra || childFile!.analyzing) {
+        // reasons to consult yet, nor a Class API one a params tree, so the
+        // name resolves to nothing known.
+        if (
+          !childExtra ||
+          childFile!.analyzing ||
+          childExtra.featureType === "class"
+        ) {
           tagNameTemplates = undefined;
         } else if (!tagNameTemplates.includes(childExtra)) {
           tagNameTemplates.push(childExtra);

@@ -1,0 +1,7 @@
+import Child from "<child>"
+<define/Keeper|{ getRef }|>
+  <const/ref=getRef()/>
+  <button onClick() { ref().textContent = "kept" }>keep</button>
+</define>
+<div/el/>
+<${input.keep ? Keeper : Child} getRef() { return el }/>

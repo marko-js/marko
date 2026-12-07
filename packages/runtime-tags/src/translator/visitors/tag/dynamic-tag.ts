@@ -25,6 +25,7 @@ import {
   knownTagAnalyze,
   knownTagTranslateDOM,
   knownTagTranslateHTML,
+  setTagAttrDerives,
 } from "../../util/known-tag";
 import { isOptimize, isOutputHTML } from "../../util/marko-config";
 import { buildRegistration } from "../../util/module-registrations";
@@ -197,16 +198,24 @@ export default {
 
       const bodySection = ensureBodySection(tagBody);
       // The body depends on the whole tag, as a branch body on its condition.
-      if (bodySection) {
-        bodySection.branchExpr = tagExtra;
-        // Known templates receive the body as `input.content`, as from a known
-        // tag; arguments call them positionally, so the body never reaches them.
-        if (tagExtra.tagNameType === TagNameType.CustomTag && !node.arguments) {
-          // Every attribute merged into the tag's expression, so the tag is
-          // the value any prop those templates read.
-          setTagContentDerives(tag, getDynamicTagInputBindings(tagExtra), {
-            value: tagExtra,
-          });
+      if (bodySection) bodySection.branchExpr = tagExtra;
+      // Known templates receive the attributes and the body as their input, as
+      // from a known tag; arguments call them positionally, with no input.
+      if (tagExtra.tagNameTemplates && !node.arguments) {
+        let inputBindings: Opt<Binding>;
+        // Each template is listed once and its input binding is its own
+        // program's, so the bindings neither repeat nor sort.
+        for (const { paramsTree } of tagExtra.tagNameTemplates) {
+          const inputTree = paramsTree?.properties?.[0];
+          if (inputTree) {
+            inputBindings = concat(inputBindings, inputTree.binding);
+            setTagAttrDerives(node, inputTree);
+          }
+        }
+        // Every attribute merged into the tag's expression, so the tag is
+        // the value any prop those templates read.
+        if (bodySection) {
+          setTagContentDerives(tag, inputBindings, { value: tagExtra });
         }
       }
       trackParamsReferences(tagBody, BindingType.param);
@@ -614,18 +623,6 @@ function mayHaveNativeAttr(
     }
   }
   return false;
-}
-
-// The input binding of every template the name may resolve to; none when any is
-// a Class API template. They come from different programs, so the list is unsorted.
-function getDynamicTagInputBindings(tagExtra: t.MarkoTagExtra): Opt<Binding> {
-  let inputBindings: Opt<Binding>;
-  for (const childExtra of tagExtra.tagNameTemplates || []) {
-    if (childExtra.featureType === "class") return;
-    const inputBinding = childExtra.paramsTree?.properties?.[0]?.binding;
-    if (inputBinding) inputBindings = concat(inputBindings, inputBinding);
-  }
-  return inputBindings;
 }
 
 // Whether the child's variable is wired back to this tag on resume: only once

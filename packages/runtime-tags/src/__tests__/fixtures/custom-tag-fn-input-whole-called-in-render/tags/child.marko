@@ -1,0 +1,5 @@
+static function refOf(input) {
+  return input.getRef();
+}
+<const/ref=refOf(input)/>
+<button onClick() { ref().textContent = "pressed" }>press</button>

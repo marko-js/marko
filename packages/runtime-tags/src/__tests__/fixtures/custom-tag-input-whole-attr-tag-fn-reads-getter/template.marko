@@ -1,0 +1,7 @@
+static function show(getEl) {
+  getEl().textContent = "pressed";
+}
+<div/el/>
+<child>
+  <@item onPress() { show(el) }/>
+</child>
