@@ -385,14 +385,18 @@ export function getSignal(
         // A source intersection runs in its source's pass, so it needs no `_or`.
         if (meta.source) return fn;
         const { returnedBy } = meta;
+        const defaultPending =
+          returnedBy || referencedBindings.length > 2
+            ? t.numericLiteral(referencedBindings.length - 1)
+            : undefined;
+        const scopeIdAccessor =
+          returnedBy && getScopeOffsetAccessorLiteral(returnedBy, true);
         return callRuntime(
           "_or",
           t.numericLiteral(meta.id),
           fn,
-          returnedBy || referencedBindings.length > 2
-            ? t.numericLiteral(referencedBindings.length - 1)
-            : undefined,
-          returnedBy && getScopeOffsetAccessorLiteral(returnedBy, true),
+          defaultPending,
+          scopeIdAccessor,
         );
       };
     } else if (
@@ -405,19 +409,21 @@ export function getSignal(
         // A branch in a section the output never renders is never translated,
         // so it has no hop out of it.
         if (!section.structure || !isDirectClosure(section, closure)) {
+          const getOwnerScope = isInParentSection(closure, section)
+            ? undefined
+            : t.arrowFunctionExpression(
+                [scopeIdentifier],
+                getScopeExpression(section, closure.section),
+              );
+          // Keyed on this subscriber section, as the HTML registration is: a
+          // sibling closure section's id is one nothing looks up.
+          const resumeId = getClosureSubscribeId(section, closure);
           return callRuntime(
             "_closure_get",
             getClosureAccessorLiteral(closure),
             render,
-            isInParentSection(closure, section)
-              ? undefined
-              : t.arrowFunctionExpression(
-                  [scopeIdentifier],
-                  getScopeExpression(section, closure.section),
-                ),
-            // Keyed on this subscriber section, as the HTML registration is: a
-            // sibling closure section's id is one nothing looks up.
-            getClosureSubscribeId(section, closure),
+            getOwnerScope,
+            resumeId,
           );
         }
 
@@ -436,16 +442,19 @@ export function getSignal(
         }
 
         if (isForSelectorClosure(section, closure)) {
+          const ownerValueAccessor = getScopeAccessorLiteral(closure, true);
+          const getValueScope =
+            closure.section !== owner &&
+            t.arrowFunctionExpression(
+              [scopeIdentifier],
+              getScopeExpression(owner, closure.section),
+            );
           return callRuntime(
             "_for_selector",
             accessor,
-            getScopeAccessorLiteral(closure, true),
+            ownerValueAccessor,
             render,
-            closure.section !== owner &&
-              t.arrowFunctionExpression(
-                [scopeIdentifier],
-                getScopeExpression(owner, closure.section),
-              ),
+            getValueScope,
           );
         }
 
@@ -455,14 +464,17 @@ export function getSignal(
           getReferencedBindings(branch.tag),
           owner,
         );
+        const id = t.numericLiteral(
+          closure.closureId! + getForClosureIndex(closure, section),
+        );
+        const scopeIdAccessor =
+          returnedBy && getScopeOffsetAccessorLiteral(returnedBy, true);
         return callRuntime(
           "_for_closure",
           accessor,
           render,
-          t.numericLiteral(
-            closure.closureId! + getForClosureIndex(closure, section),
-          ),
-          returnedBy && getScopeOffsetAccessorLiteral(returnedBy, true),
+          id,
+          scopeIdAccessor,
         );
       };
     }
