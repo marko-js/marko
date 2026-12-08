@@ -1,5 +1,6 @@
 import {
   assertNoNativeAttrTags,
+  assertTagNameAsParsed,
   assertValidLoopKey,
   assertValidTagName,
 } from "../common/errors";
@@ -588,19 +589,18 @@ export const _show = /*@__PURE__*/ withBranches(
   },
 );
 
-// `_content` bakes one id per section, so two instances of it share that id and
-// only their owner tells them apart. Ownerless renderers and string tags keep
-// the bare id, so nothing but owner-bound content pays the suffix.
-export function rendererKey(renderer: Renderer | string | undefined) {
+// `_content` bakes one id per section, so its instances share it and only their owner
+// tells them apart; ownerless renderers keep the bare id.
+export function rendererKey(renderer: Renderer | undefined) {
   // Only owner-bound content is qualified; a Class API interop renderer has no
   // owner, so its id alone is its key.
-  return (renderer as Renderer | undefined)?.[RendererProp.Owner]
-    ? (renderer as Renderer)[RendererProp.Id] +
+  return renderer?.[RendererProp.Owner]
+    ? renderer[RendererProp.Id] +
         // Debug ids can start with a digit, so they need the space; optimized
         // builds keep it too so the key has one format.
         " " +
-        (renderer as Renderer)[RendererProp.Owner]![AccessorProp.Id]
-    : (renderer as Renderer | undefined)?.[RendererProp.Id] || renderer;
+        renderer[RendererProp.Owner][AccessorProp.Id]
+    : renderer?.[RendererProp.Id];
 }
 
 // A `let` the minifier joins with the declarations beside it; a `const` splits them.
@@ -635,6 +635,7 @@ export let _dynamic_tag = /*@__PURE__*/ withBranches(
     ) => {
       if (MARKO_DEBUG && typeof tagNameOrRenderer === "string") {
         assertValidTagName(tagNameOrRenderer);
+        assertTagNameAsParsed(scope[rendererAccessor], tagNameOrRenderer);
       }
 
       const branch = createBranch(
@@ -644,7 +645,9 @@ export let _dynamic_tag = /*@__PURE__*/ withBranches(
         parentNode,
       );
       if (typeof tagNameOrRenderer === "string") {
-        branch[MARKO_DEBUG ? `#${tagNameOrRenderer.toLowerCase()}/0` : "a"] =
+        // Keyed by its element, as the signal below keys a resumed native tag.
+        scope[rendererAccessor] =
+          branch[MARKO_DEBUG ? `#${tagNameOrRenderer.toLowerCase()}/0` : "a"] =
           branch[AccessorProp.StartNode] =
           branch[AccessorProp.EndNode] =
             document.createElementNS(
@@ -683,14 +686,22 @@ export let _dynamic_tag = /*@__PURE__*/ withBranches(
     return (scope, newRenderer, getInput?: () => any) => {
       const normalizedRenderer =
         normalizeDynamicRenderer<Renderer>(newRenderer);
+      // The server writes no key for a native tag or a body with no tag: the
+      // branch resume built tells which, a native tag's starting at its element.
+      scope[rendererAccessor] ??=
+        scope[childScopeAccessor] &&
+        (scope[childScopeAccessor][AccessorProp.StartNode].localName
+          ? scope[childScopeAccessor][AccessorProp.StartNode]
+          : 0);
       if (
-        scope[rendererAccessor] !==
-          (scope[rendererAccessor] =
-            rendererKey(normalizedRenderer) ||
-            // With no body nothing resumes, so a first render without a tag
-            // runs too, setting its variable.
-            (getContent ? undefined : 0)) ||
-        (getContent && !(normalizedRenderer || scope[childScopeAccessor]))
+        // A native tag is keyed by its element, which no renderer's id equals
+        // and whose name the DOM holds.
+        typeof normalizedRenderer === "string"
+          ? scope[rendererAccessor]?.localName !== normalizedRenderer
+          : scope[rendererAccessor] !==
+            // With no key nothing rendered here, so a first render without a tag
+            // runs too: it sets the variable and renders the body.
+            (scope[rendererAccessor] = rendererKey(normalizedRenderer) || 0)
       ) {
         let renderer: Renderer | string | undefined = normalizedRenderer;
         if (renderer) {

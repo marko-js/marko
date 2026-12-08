@@ -1,0 +1,9 @@
+import Card from "<card>"
+<let/native=true/>
+<button onClick() { native = !native }>toggle</button>
+<try>
+  <@placeholder>loading</@placeholder>
+  <await|v|=input.p>
+    <${native ? "b" : Card}>${v}</>
+  </await>
+</try>

@@ -1,0 +1,5 @@
+import Child from "./child.marko" with { load: "on-click.load" }
+<let/show=true/>
+<button.load>load</button>
+<if=show><span onClick() { show = !show }>eager</span></if>
+<Child/>

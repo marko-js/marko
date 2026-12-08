@@ -81,12 +81,12 @@ export function getState(): State {
   return $chunk.boundary.state;
 }
 
-// Mirrors `dom/control-flow.ts` › `rendererKey`: two instances of one content
-// section share its id, so an owner-bound renderer is keyed by its owner too.
+// Mirrors `dom/control-flow.ts` › `rendererKey`, which keys owner-bound content by
+// its owner too. A native tag has no id and writes no key: the client reads its element.
 export function rendererKey(renderer: unknown) {
   return (renderer as ServerRenderer | undefined)?.[RendererProp.Owner] ===
     undefined
-    ? (renderer as ServerRenderer | undefined)?.[RendererProp.Id] || renderer
+    ? (renderer as ServerRenderer | undefined)?.[RendererProp.Id]
     : (renderer as ServerRenderer)[RendererProp.Id] +
         " " +
         (renderer as ServerRenderer)[RendererProp.Owner];
