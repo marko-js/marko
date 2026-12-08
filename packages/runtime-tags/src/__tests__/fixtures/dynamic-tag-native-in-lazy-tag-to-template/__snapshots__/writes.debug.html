@@ -1,0 +1,34 @@
+<button
+  class=load>load</button><span>eager</span><!--M_$2 #span/0--><!--M_|1 #text/0 2--><button
+  class=toggle>toggle</button><!--M_$3 #button/0--><a>body</a><!--M_(3 #text/1 4-->
+<script>
+  ((h, d, l = $ => {
+    d || (d = new Range().createContextualFragment(h), d.querySelectorAll(
+      "script").forEach(s => s.onerror = () => console.error(
+      `The lazy module for "ready:packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-native-in-lazy-tag-to-template/child.marko" failed to load; its server-rendered content cannot become interactive.`
+      )), document.head.append(d))
+  }) => (e => e?.addEventListener("click", l, {
+    once: 1
+  }))(document.querySelector(".load") || (console.warn(
+    "A lazy load trigger could not find an element matching \".load\". The module was loaded immediately."
+    ), l())))(
+    `\x3Cscript async type=module src="child.marko.load.mjs">\x3C/script>`);
+  WALKER_RUNTIME("M")("_");
+  M._.b = {
+    "ready:packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-native-in-lazy-tag-to-template/child.marko": [
+      _ => [3, {
+        native: !0
+      }, {
+        "BranchScopes:#a/0": _(5),
+        "ConditionalRenderer:#a/0": "packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-native-in-lazy-tag-to-template/child.marko_1*content 3"
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-native-in-lazy-tag-to-template/child.marko_0 3"
+    ]
+  };
+  M._.r = [_ => [1, {
+      show: !0
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-native-in-lazy-tag-to-template/template.marko_1 2"
+  ];
+  M._.w()
+</script>

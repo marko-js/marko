@@ -337,6 +337,19 @@ export function assertValidTagName(tagName: string) {
   }
 }
 
+// The parser ignores a tag name's case and `createElementNS` keeps it, so names that
+// differ only in case never match each other's element.
+export function assertTagNameAsParsed(
+  previous: Partial<Element> | undefined,
+  tagName: string,
+) {
+  if (previous?.localName?.toLowerCase() === tagName.toLowerCase()) {
+    throw new Error(
+      `A dynamic tag rendered the native \`<${tagName}>\` tag where \`<${previous.localName}>\` was. The browser's parser ignores the difference in case but the client does not, so the element is created again when it updates. Write the name as the browser parses it: lowercase in HTML, and SVG's mixed case, as in \`foreignObject\`.`,
+    );
+  }
+}
+
 function isTruthy(value: unknown) {
   return value;
 }

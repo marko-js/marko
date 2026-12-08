@@ -1,0 +1,7 @@
+import Card from "<card>"
+<let/native=true/>
+<button onClick() { native = !native }>toggle</button>
+<await|v|=input.p>
+  <span>${v}</span>
+</await>
+<${native ? "b" : Card}>body</>

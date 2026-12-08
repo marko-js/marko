@@ -1,4 +1,4 @@
-// size: 25696 (min) 9616 (brotli)
+// size: 25752 (min) 9652 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -127,7 +127,8 @@ let _dynamic_tag = /*@__PURE__*/ withBranches(
         let branch = createBranch($global, tagNameOrRenderer, scope, parentNode);
         return (
           typeof tagNameOrRenderer == "string" &&
-            (branch.a =
+            (scope[rendererAccessor] =
+              branch.a =
               branch.S =
               branch.K =
                 document.createElementNS(
@@ -150,10 +151,13 @@ let _dynamic_tag = /*@__PURE__*/ withBranches(
     return (scope, newRenderer, getInput) => {
       let normalizedRenderer = normalizeDynamicRenderer(newRenderer);
       if (
-        scope[rendererAccessor] !==
-          (scope[rendererAccessor] =
-            rendererKey(normalizedRenderer) || (getContent ? void 0 : 0)) ||
-        (getContent && !(normalizedRenderer || scope[childScopeAccessor]))
+        ((scope[rendererAccessor] ??=
+          scope[childScopeAccessor] &&
+          (scope[childScopeAccessor].S.localName ? scope[childScopeAccessor].S : 0)),
+        typeof normalizedRenderer == "string"
+          ? scope[rendererAccessor]?.localName !== normalizedRenderer
+          : scope[rendererAccessor] !==
+            (scope[rendererAccessor] = rendererKey(normalizedRenderer) || 0))
       ) {
         let renderer = normalizedRenderer;
         (renderer
@@ -1909,7 +1913,7 @@ function findTryWithCatch(scope) {
   return branch;
 }
 function rendererKey(renderer) {
-  return renderer?.e ? renderer.a + " " + renderer.e.L : renderer?.a || renderer;
+  return renderer?.e ? renderer.a + " " + renderer.e.L : renderer?.a;
 }
 function dynamicTagScript(branch) {
   _attrs_script(branch, "a");
