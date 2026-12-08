@@ -1,5 +1,23 @@
 # @marko/runtime-tags
 
+## 6.5.6
+
+### Patch Changes
+
+- [#4799](https://github.com/marko-js/marko/pull/4799) [`e05b49b`](https://github.com/marko-js/marko/commit/e05b49bf2e5b79e84575f6ca9b63c7eeb306a3dd) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - The modules a lazily loaded tag from another package loads through are placed beside its template, as a registered export's are, rather than named by the package, where no such file resolves.
+
+- [#4813](https://github.com/marko-js/marko/pull/4813) [`cdbaf8c`](https://github.com/marko-js/marko/commit/cdbaf8cecfc82992a30b485066dbc49b11fd09bd) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Shrink server code where a section's resume markers or its scope write already test a guard: the server no longer writes a `_resume_branch` call that could never run, nor tests a scope value's or closure subscription's guard again inside a scope write that tests it.
+
+- [#4812](https://github.com/marko-js/marko/pull/4812) [`6eeeb97`](https://github.com/marko-js/marko/commit/6eeeb97ea12efd591ad80a51f064f727f326cd39) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - A function attribute no longer registers the getters of elements it takes as values, hoisted ones included, in more of the cases where no template that receives it calls it while rendering. On a dynamic tag whose name may only be imported Tags API templates or a falsy value (such as `input.show && Child`): when each template only calls the function from a handler, passes it on to a known child that only calls it, or spreads its input on an element. On a known tag or a `<define>`: when the child or body reads its input whole only in those ways. The server declares no getter for them and the client's is not kept for resume.
+
+- [#4814](https://github.com/marko-js/marko/pull/4814) [`cb1aa26`](https://github.com/marko-js/marko/commit/cb1aa265dae3a528a2082414980afdaf2de91561) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - A `<html-style>` the client renders has the page nonce (`$global.cspNonce`) before it enters the document where it sits directly in a `<try>` body, in a `@catch`, or with a spread. Under a `style-src` nonce policy Chromium 151 and Firefox 159 refused the style in those three places. A page with no `@catch` no longer bundles the runtime code that renders one.
+
+- [#4806](https://github.com/marko-js/marko/pull/4806) [`404af43`](https://github.com/marko-js/marko/commit/404af438d04c655acb7e0fad8098bb30a59c1be9) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Shrink the form reset handler's frame callback.
+
+- [#4815](https://github.com/marko-js/marko/pull/4815) [`38690f2`](https://github.com/marko-js/marko/commit/38690f25c036f95bf0aa44f4d19bf0861b68da9e) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - In optimized builds, a dynamic tag that switches between a native tag and a template whose generated id is spelled like the tag's name (`<${input.href ? "a" : Button}>` where `Button`'s id is `a`) now updates: switching to the native tag threw, and switching from the native tag to the template kept the native tag. In development, a native tag name the browser parses with other casing (`DIV`, or `foreignobject` inside `<svg>`) now reports an error when the tag updates after the page resumes, since it would be created again.
+
+- [#4809](https://github.com/marko-js/marko/pull/4809) [`ecd655e`](https://github.com/marko-js/marko/commit/ecd655ecf5e46f6fc7cbdac8498f61cd1ebd2d57) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Fix a `<try>` keeping its `@placeholder` up for good when a lazy tag under it is removed before it inserts, or throws to a nearer `@catch` as it does.
+
 ## 6.5.5
 
 ### Patch Changes

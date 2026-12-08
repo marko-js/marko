@@ -169,7 +169,7 @@ importers:
         specifier: ^5.44.1
         version: link:../compiler
       '@marko/runtime-tags':
-        specifier: 6.5.5
+        specifier: 6.5.6
         version: link:../runtime-tags
       app-module-path:
         specifier: ^2.2.0
