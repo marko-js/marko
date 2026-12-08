@@ -83,6 +83,14 @@ a `<for>` body (rendered once per item). An `<await>` or `<try>` body renders
 for every value its branch expression takes; an error renders the catch content instead.
 _Avoid_: reselected, conditional branch
 
+**Catch content**:
+A `<try>`'s `@catch`, rendered with the error in place of the body once the
+body throws or rejects. Rendering inside the `<try>` is then ignored until the
+`<try>` itself is replaced. When more than one part of the body throws, which
+error it receives is unspecified and may differ between the server render (the
+first in document order) and a client render (the first its run reaches), so no
+code holds an order.
+
 **Closure**:
 A binding read by another section, allowing its signal to notify live child
 scopes. This names a binding relationship, not a JavaScript function closure.
