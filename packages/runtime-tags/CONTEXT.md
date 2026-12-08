@@ -64,6 +64,12 @@ walk goes on into `b`'s readers.
 A call site maps the callee's param reasons through the expressions it passes,
 to their sources (a passed `<let>` gives a state reason). The reads themselves
 are walked when asked (`someReachedRead`), as for content sites.
+A function that is its own expression is followed as each binding holds it: a
+read that only calls it (`get()`) hands on the call's result and ends the walk,
+and a value another read computes from it (an object holding it) may give it
+back, so that value's readers pass calls. The readers of a function inside a
+larger expression pass calls too: what the expression (an object, a tag's
+attributes read as one) writes beside it may hand it back with no read.
 _Avoid_: landing read
 
 **Branch expression**:

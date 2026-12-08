@@ -12,7 +12,6 @@ import {
   getDebugNames,
   getDebugNamesAsIdentifier,
   getDebugAccess,
-  type Getter,
   hasNonConstantPropertyAlias,
   isDirectAlias,
   isRest,
@@ -267,11 +266,7 @@ const getBindingGetterIdMap = createOutputSectionRecord<
   Map<Binding, t.Identifier>
 >(() => new Map());
 
-export function getBindingGetterIdentifier(
-  binding: Binding,
-  getterSection: Getter["hoisted"],
-) {
-  const section = getterSection || binding.section;
+export function getBindingGetterIdentifier(binding: Binding, section: Section) {
   const idsMap = getBindingGetterIdMap(section);
   let identifier = idsMap.get(binding);
   if (!identifier) {
@@ -952,8 +947,7 @@ function isOwnValueRead(node: t.Node, binding: Binding) {
     !!read &&
     !extra!.assignment &&
     read.binding === binding &&
-    read.properties === undefined &&
-    !read.getter?.invoked
+    read.properties === undefined
   );
 }
 
@@ -1225,29 +1219,26 @@ export function writeSignals(section: Section) {
 
 function writeBindingGetters(binding: Binding) {
   if (!binding.getters) return;
-  for (const [hoistSection, hasReference] of binding.getters) {
-    const getterIdentifier = getBindingGetterIdentifier(binding, hoistSection);
+  for (const [section, hasReference] of binding.getters) {
+    const getterIdentifier = getBindingGetterIdentifier(binding, section);
     const accessors: t.Expression[] = [getScopeAccessorLiteral(binding, true)];
-
-    if (hoistSection) {
-      forEachAncestorSection(
-        binding.section,
-        hoistSection,
-        pushInstancesAccessor,
-        accessors,
-      );
-    }
+    forEachAncestorSection(
+      binding.section,
+      section,
+      pushInstancesAccessor,
+      accessors,
+    );
 
     getProgram().node.body.push(
       t.variableDeclaration("const", [
         t.variableDeclarator(
           getterIdentifier,
-          hoistSection
+          sectionUtil.has(binding.hoists, section)
             ? hasReference
               ? callRuntime(
                   "_hoist_resume",
                   t.stringLiteral(
-                    getResumeRegistryId(hoistSection, binding, "hoist"),
+                    getResumeRegistryId(section, binding, "hoist"),
                   ),
                   ...accessors,
                 )
@@ -1695,15 +1686,15 @@ function replaceBindingReadNode(node: t.Node, signal?: Signal) {
       const { extra } = node.callee;
 
       if (extra?.read) {
-        const { binding, getter } = extra.read;
+        const { binding, hoistSection } = extra.read;
 
-        if (binding.type === BindingType.dom && !getter) {
+        if (binding.type === BindingType.dom && !hoistSection) {
           const replacement = createScopeReadExpression(binding, extra.section);
           return callDebugRuntime("_debug_el_read", replacement) || replacement;
-        } else if (getter?.hoisted) {
+        } else if (hoistSection && hoistSection !== true) {
           node.callee = t.callExpression(
-            getBindingGetterIdentifier(binding, getter.hoisted),
-            [getScopeExpression(extra.section!, getter.hoisted)],
+            getBindingGetterIdentifier(binding, hoistSection),
+            [getScopeExpression(extra.section!, hoistSection)],
           );
         }
       }

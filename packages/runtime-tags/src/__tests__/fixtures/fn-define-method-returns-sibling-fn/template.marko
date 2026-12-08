@@ -1,0 +1,5 @@
+<output id="out"></output>
+<define/Def onRead=() => "v:" + input.title onGet() { return this.onRead }/>
+<for|f| of=[Def.onGet()]>
+  <button class="call" onClick() { document.getElementById("out").textContent = f() }>call</button>
+</for>

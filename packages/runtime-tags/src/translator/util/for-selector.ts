@@ -65,7 +65,7 @@ function onlyComparesKey(
         if (!resolved) return;
         if (resolvesTo(resolved, canonical)) {
           const keyRead = read.comparedTo?.read;
-          if (resolved.getter || !readsKey(keyRead, keyBinding)) {
+          if (resolved.hoistSection || !readsKey(keyRead, keyBinding)) {
             other = true;
           } else {
             found = true;
@@ -106,5 +106,5 @@ function resolvesThrough(
 }
 
 function readsKey(read: t.NodeExtra["read"], keyBinding: Binding): boolean {
-  return !!read && !read.getter && resolvesTo(read, keyBinding);
+  return !!read && !read.hoistSection && resolvesTo(read, keyBinding);
 }

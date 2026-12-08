@@ -1,0 +1,9 @@
+<let/x=1/>
+<if=x>
+  <script>for (const e of el) e.id = "own"</script>
+  <div/el/>
+  <const/v=x && el/>
+  <script>v().title = "t"</script>
+</if>
+<const/w=x && el/>
+<script>w(); for (const e of el) e.className = String(x)</script>

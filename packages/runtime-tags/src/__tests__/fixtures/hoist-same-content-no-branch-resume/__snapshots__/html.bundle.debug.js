@@ -20,7 +20,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_debug_assert_hoist(read);
 					return 0;
 				}
-			}, $scope1_id, "#div/0", 1, $wg__input_inner, $wg__input_inner, "</div>", 1);
+			}, $scope1_id, "#div/0", $wg__input_inner, $wg__input_inner, $wg__input_inner, "</div>", 1);
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2");
 			return 0;
 		}

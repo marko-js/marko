@@ -1,0 +1,9 @@
+<for|item| of=input.items>
+  <if=input.show>
+    <button onClick() {
+      for (const div of el) div.textContent = format();
+    }>${item}</button>
+  </if>
+  <div/el/>
+  <const/format=() => item.toUpperCase()/>
+</for>

@@ -1,0 +1,7 @@
+<output id="out"></output>
+<let/n=0/>
+<const/get=() => "v:" + n/>
+<for|v| of=[get()]>
+  <button class="call" onClick() { document.getElementById("out").textContent = v }>call</button>
+</for>
+<button class="inc" onClick() { n++ }>inc</button>

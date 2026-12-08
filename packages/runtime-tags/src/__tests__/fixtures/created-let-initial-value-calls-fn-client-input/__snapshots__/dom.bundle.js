@@ -5,10 +5,6 @@ const $if_content__x__OR__f = /*@__PURE__*/ _or(3, ($scope) => $if_content__y($s
 const $if_content__x = /*@__PURE__*/ _let(1, $if_content__x__OR__f);
 const $if_content__input_v = /*@__PURE__*/ _if_closure(0, 0, ($scope) => $if_content__x($scope, $scope._.e));
 const $input_v = /*@__PURE__*/ _const(4, $if_content__input_v);
-function $f(v) {
-	return v;
-}
-_resumed.b0 = $f;
 
 // template.marko
 const $v = /*@__PURE__*/ _let(7, ($scope) => $input_v($scope.b, $scope.h));

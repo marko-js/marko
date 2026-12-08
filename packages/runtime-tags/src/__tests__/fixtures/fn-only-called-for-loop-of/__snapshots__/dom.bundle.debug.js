@@ -1,0 +1,14 @@
+// template.marko
+const $template = "<output id=out></output><!><!>";
+const $walks = "b%c";
+const $setup = ($_) => {};
+const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+	document.getElementById("out").textContent = $scope.v;
+}));
+const $for_content__setup = $for_content__setup__script;
+const $for_content__v = /*@__PURE__*/ _const("v");
+const $for_content__$params = $for_content__v;
+const $for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<button class=call>call</button>", " ", $for_content__setup, $for_content__$params);
+const $input_title = /*@__PURE__*/ _const("input_title", ($scope) => $for($scope, [[(() => "v:" + $scope.input_title)()]]));
+const $input = ($scope, input) => $input_title($scope, input.title);
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

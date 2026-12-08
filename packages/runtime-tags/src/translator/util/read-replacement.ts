@@ -21,7 +21,7 @@ import {
   localsIdentifier,
   scopeIdentifier,
 } from "./scope-read";
-import type { Section } from "./sections";
+import { type Section, sectionUtil } from "./sections";
 import { getBindingGetterIdentifier, getSignals, type Signal } from "./signals";
 import {
   getMemberExpressionPropString,
@@ -83,7 +83,7 @@ export function getReadReplacement(
     return;
   }
 
-  if (read.getter?.invoked) return;
+  if (read.hoistSection && extra.invoked) return;
   const base = isOutputDOM()
     ? getDOMReadBase(read, extra.section!, signal)
     : getHTMLReadBase(node, read);
@@ -110,7 +110,7 @@ function getDOMReadBase(
   section: Section,
   signal: Signal | undefined,
 ) {
-  const { binding, properties, getter } = read;
+  const { binding, properties, hoistSection } = read;
   if (read.localFn) {
     // A registered function receives its serialized locals scope; an inline
     // one keeps the lexical reference (following renames).
@@ -126,24 +126,24 @@ function getDOMReadBase(
     return t.identifier(binding.canonical.name);
   }
 
-  if (getter?.hoisted) {
+  if (hoistSection === true) {
+    return t.callExpression(
+      getBindingGetterIdentifier(binding, binding.section),
+      [getScopeExpression(section, binding.section)],
+    );
+  }
+
+  if (hoistSection) {
     // Alias getters are never declared on section.bindings, so debug throws
     // where the optimized build reads `undefined`.
     return binding.aliasOf
       ? callDebugRuntime("_debug_hoist_read_error") || t.buildUndefinedNode()
-      : t.callExpression(getBindingGetterIdentifier(binding, getter.hoisted), [
-          getScopeExpression(section, getter.hoisted),
+      : t.callExpression(getBindingGetterIdentifier(binding, hoistSection), [
+          getScopeExpression(section, hoistSection),
         ]);
   }
 
-  if (properties === undefined && binding.type === BindingType.dom) {
-    return (
-      getter &&
-      t.callExpression(getBindingGetterIdentifier(binding, binding.section), [
-        getScopeExpression(section, binding.section),
-      ])
-    );
-  }
+  if (properties === undefined && binding.type === BindingType.dom) return;
 
   return (
     (read.inOwnBody &&
@@ -167,26 +167,27 @@ function isChildReturnVar(binding: Binding) {
 // name declared in scope reads as written.
 function getHTMLReadBase(
   node: t.Identifier | t.MemberExpression | t.OptionalMemberExpression,
-  { binding, getter }: ResolvedRead,
+  { binding, hoistSection }: ResolvedRead,
 ) {
-  if (getter?.hoisted) {
+  if (hoistSection === true) {
+    // As for a hoist below, a getter only client code reads has a stand-in.
+    return binding.getters!.get(binding.section)
+      ? sectionUtil.has(binding.hoists, binding.section) &&
+          getBindingGetterIdentifier(binding, binding.section)
+      : importRuntime("_el_read_error");
+  }
+
+  if (hoistSection) {
     // Only client code reads this one as a value, so the server has no getter
     // for it; the stand-in throws when called, as the getter does.
     return binding.aliasOf
       ? callRuntime("_hoist_read_error")
-      : binding.getters!.get(getter.hoisted)
-        ? getBindingGetterIdentifier(binding, getter.hoisted)
+      : binding.getters!.get(hoistSection)
+        ? getBindingGetterIdentifier(binding, hoistSection)
         : importRuntime("_hoist_read_error");
   }
 
-  if (binding.type === BindingType.dom) {
-    if (!getter) return;
-    const key = binding.getters!.has(binding.section) && binding.section;
-    // As for a hoist above, a getter only client code reads has a stand-in.
-    return binding.getters!.get(key)
-      ? key && getBindingGetterIdentifier(binding, key)
-      : importRuntime("_el_read_error");
-  }
+  if (binding.type === BindingType.dom) return;
 
   let root: t.Node = node;
   while (

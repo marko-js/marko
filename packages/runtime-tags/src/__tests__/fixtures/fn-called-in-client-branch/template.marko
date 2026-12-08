@@ -1,0 +1,7 @@
+<let/on=false/>
+<const/get=() => "v:" + input.title/>
+<if=on>
+  <let/x=get()/>
+  <output id="out">${x}</output>
+</if>
+<button class="call" onClick() { on = true }>call</button>
