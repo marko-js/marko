@@ -14,7 +14,7 @@ const $if_content__f = /*@__PURE__*/ _const("f", $if_content__x__OR__f);
 const $if_content__setup = ($scope) => {
 	$if_content__input_v._($scope);
 	$if_content__input_w._($scope);
-	$if_content__f($scope, $f);
+	$if_content__f($scope, (v) => v);
 };
 const $if_content__input_w = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__input_w__OR__y);
 const $if = /*@__PURE__*/ _if("#text/0", "<p> </p><span> </span>", "D lD ", $if_content__setup);
@@ -26,8 +26,4 @@ const $input = ($scope, input) => {
 };
 const $input_v = /*@__PURE__*/ _const("input_v", $if_content__input_v);
 const $input_w = /*@__PURE__*/ _const("input_w", $if_content__input_w);
-function $f(v) {
-	return v;
-}
-_resumed["__tests__/template.marko_1/f"] = $f;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

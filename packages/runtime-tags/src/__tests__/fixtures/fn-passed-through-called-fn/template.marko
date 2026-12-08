@@ -1,0 +1,7 @@
+<output id="out"></output>
+<const/go=() => { document.getElementById("out").textContent = "v:" + input.title }/>
+<const/keep=(f: () => void) => () => f/>
+<const/kept=keep(go)/>
+<for|f| of=[kept()]>
+  <button class="call" onClick() { f() }>call</button>
+</for>

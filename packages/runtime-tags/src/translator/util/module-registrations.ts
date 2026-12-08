@@ -26,8 +26,8 @@ import {
 } from "./references";
 import { relativePath, sibling } from "./relative-path";
 import { callRuntime, getRuntimePath, importRuntime } from "./runtime";
-import { getReasonForExpr, landsRetained } from "./solve-reasons";
-import { ALWAYS, mergeSources } from "./sources";
+import { getReasonForExpr, getReasonForFunction } from "./solve-reasons";
+import { mergeSources } from "./sources";
 import { createAnalysisMap } from "./state";
 import {
   getLiteralName,
@@ -110,7 +110,7 @@ export function canIgnoreRegister(
 // this only widens them and registration waits until they settle.
 export function addFunctionReasons() {
   for (const [fnExtra, exprExtras] of referencesByFn) {
-    const reason = resolveReason(exprExtras);
+    const reason = resolveReason(exprExtras, fnExtra);
     if (reason) {
       fnExtra.reason = mergeSources(fnExtra.reason, reason);
     }
@@ -132,7 +132,7 @@ export function finalizeRegistrations() {
   ] of referencesByImport) {
     const reason = fnRoots
       ? resolveTemplateReason(exprExtras)
-      : resolveReason(exprExtras);
+      : resolveReason(exprExtras, undefined);
     if (reason) {
       if (!fnRoots || !isTemplateShipped(fnRoots, exprExtras)) {
         const extra = (node.extra ??= {});
@@ -264,15 +264,15 @@ export function writeModuleRegistrations(program: t.NodePath<t.Program>) {
   program.node.body.push(...statements);
 }
 
-function resolveReason(exprExtras: Set<t.NodeExtra>) {
+function resolveReason(
+  exprExtras: Set<t.NodeExtra>,
+  fnExtra: RegisteredFnExtra | undefined,
+) {
   let reason: undefined | Reason;
   for (const exprExtra of exprExtras) {
     const extra = getCanonicalExpr(exprExtra);
     if (!exprExtra.consumed || extra.retained) {
-      reason = mergeSources(
-        reason,
-        landsRetained(extra) ? ALWAYS : getReasonForExpr(extra),
-      );
+      reason = mergeSources(reason, getReasonForFunction(extra, fnExtra));
     }
   }
 

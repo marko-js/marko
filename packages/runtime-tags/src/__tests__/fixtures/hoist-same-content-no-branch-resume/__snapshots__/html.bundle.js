@@ -19,7 +19,7 @@ var template_default = _template("a", (input) => {
 					}), "a2");
 					return 0;
 				}
-			}, $scope1_id, "a", 1, $wg__input_inner, $wg__input_inner, "</div>", 1);
+			}, $scope1_id, "a", $wg__input_inner, $wg__input_inner, $wg__input_inner, "</div>", 1);
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}

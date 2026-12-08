@@ -1,0 +1,6 @@
+<output id="out"></output>
+<const/get=() => "v:" + input.title/>
+<const/wrap=() => get()/>
+<for|v| of=[wrap()]>
+  <button class="call" onClick() { document.getElementById("out").textContent = v }>call</button>
+</for>

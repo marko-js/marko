@@ -1,0 +1,6 @@
+<output id="out"></output>
+<const/go=() => { document.getElementById("out").textContent = "v:" + input.title }/>
+<const/api={ go, pick() { return this.go } }/>
+<for|f| of=[api.pick()]>
+  <button class="call" onClick() { f() }>call</button>
+</for>

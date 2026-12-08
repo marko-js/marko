@@ -5,7 +5,6 @@ import {
   addAssignedProperty,
   type Binding,
   BindingType,
-  type Getter,
   type ReferencedBindings,
   bindingUtil,
   createBinding,
@@ -56,7 +55,9 @@ export interface Read {
   holder: Binding;
   extra: ReadExtra;
   inOwnBody: boolean;
-  getter: Getter | undefined;
+  /** Set where it reads through its binding's getter: the section the getter
+   * is hoisted to, or `true` for the binding's own section, not hoisted. */
+  hoistSection: Section | true | undefined;
   /** The other side's extra, when an `===` or `!==` compares it with another value. */
   comparedTo: t.NodeExtra | undefined;
   deferred: boolean;
@@ -68,7 +69,7 @@ export interface ResolvedRead {
   binding: Binding;
   properties: Opt<string>;
   inOwnBody: boolean;
-  getter: Getter | undefined;
+  hoistSection: Section | true | undefined;
   /** Set for same-section local reads: the function root that owns the read. */
   localFn?: ReferencedFunctionExtra;
 }
@@ -118,6 +119,9 @@ declare module "@marko/compiler/dist/types" {
     assignment?: Binding;
     assignmentTo?: Binding;
     read?: ResolvedRead;
+    /** A read called where it is read: its expression takes the call's
+     * result, not the value. */
+    invoked?: true;
     /** For an expression root that is a dynamic tag's name, not one of its
      * inputs: that tag. */
     tagName?: t.MarkoTagExtra;
@@ -236,17 +240,17 @@ export function trackDomVarReferences(
     const invoked = isInvokedFunction(ref);
     const hoisted = isReferenceHoisted(babelBinding.path, ref)
       ? getCommonSection(refSection, binding.section)
-      : false;
+      : true;
 
-    const getter: Getter | undefined =
-      !invoked || (hoisted && hoisted !== binding.section)
-        ? { hoisted, invoked }
+    const hoistSection =
+      !invoked || (hoisted !== true && hoisted !== binding.section)
+        ? hoisted
         : undefined;
     setReferencesScope(ref);
-    addReadToExpression(ref, binding, getter);
+    addReadToExpression(ref, binding, hoistSection, invoked);
 
     // Finalize gives a read through a hoisted getter its owner chain.
-    if (!getter?.hoisted && refSection !== section) {
+    if ((!hoistSection || hoistSection === true) && refSection !== section) {
       setReadsOwner(refSection, section);
       addOwnerReason(refSection, section, ALWAYS);
     }
@@ -463,10 +467,12 @@ function trackReferencesForBinding(babelBinding: t.Binding, binding: Binding) {
       // A hoisted tag variable is its getter wherever it is referenced; calling
       // it while rendering throws at runtime (`_hoist_read_error`).
       setReferencesScope(ref);
-      addReadToExpression(ref, binding, {
-        hoisted: getCommonSection(refSection, binding.section),
-        invoked: isInvokedFunction(ref),
-      });
+      addReadToExpression(
+        ref,
+        binding,
+        getCommonSection(refSection, binding.section),
+        isInvokedFunction(ref),
+      );
     } else if (
       binding.type !== BindingType.local ||
       refSection !== binding.section
@@ -602,7 +608,7 @@ function trackAssignment(
             assigned.declared,
           );
         idExtra.assignmentTo = changeBinding;
-        addReadToExpression(id, changeBinding, undefined);
+        addReadToExpression(id, changeBinding, undefined, false);
       }
     }
   });
@@ -921,7 +927,7 @@ function trackReference(
   // The read may resolve elsewhere, but HTML writes one rooted at a declared
   // name as authored.
   (referencePath.node.extra ??= {}).binding = binding;
-  addReadToExpression(root, reference, undefined);
+  addReadToExpression(root, reference, undefined, isInvokedFunction(root));
 }
 
 // Assigning a member (`obj.x = 1`, `obj.x++`, `delete obj.x`, a destructuring
@@ -1087,7 +1093,7 @@ export function addRead(
   exprRoot: t.NodeExtra,
   binding: Binding,
   section: Section,
-  getter: Getter | undefined,
+  hoistSection: Section | true | undefined,
 ) {
   // Every read records the expression it sits in, before any merge.
   extra.exprRoot = exprRoot;
@@ -1095,7 +1101,7 @@ export function addRead(
     binding,
     holder: binding,
     extra: extra as ReadExtra,
-    getter,
+    hoistSection,
     inOwnBody: false,
     comparedTo: undefined,
     deferred: false,
@@ -1211,7 +1217,8 @@ function addReadToExpression(
     | t.NodePath<t.MemberExpression>
     | t.NodePath<t.OptionalMemberExpression>,
   binding: Binding,
-  getter: Getter | undefined,
+  hoistSection: Section | true | undefined,
+  invoked: boolean,
 ) {
   const { node } = root;
   const fnRoot = getFnRoot(root);
@@ -1225,7 +1232,15 @@ function addReadToExpression(
   // reference) must not keep the binding alive.
   if (exprExtra.dropped) return;
   const extra = (node.extra ??= {});
-  const read = addRead(exprExtra, extra, rootExtra, binding, section, getter);
+  const read = addRead(
+    exprExtra,
+    extra,
+    rootExtra,
+    binding,
+    section,
+    hoistSection,
+  );
+  if (invoked) extra.invoked = true;
 
   const { parent } = root;
   if (
@@ -1238,7 +1253,7 @@ function addReadToExpression(
     ).extra ??= {};
   }
 
-  if (!getter && binding.type === BindingType.derived) {
+  if (!hoistSection && binding.type === BindingType.derived) {
     const babelBinding = root.scope.getBinding(binding.name);
     read.inOwnBody =
       !!babelBinding &&
@@ -1247,7 +1262,7 @@ function addReadToExpression(
   }
 
   // A hoisted read spreads the getter, not the variable's properties.
-  if (!getter && root.parent.type === "MarkoSpreadAttribute") {
+  if (!hoistSection && root.parent.type === "MarkoSpreadAttribute") {
     extra.spreadFrom = binding;
   }
 
@@ -1310,9 +1325,9 @@ export function createResolvedRead(
   binding: Binding,
   properties: Opt<string>,
   inOwnBody: boolean = false,
-  getter?: Getter,
+  hoistSection?: Section | true,
 ): ResolvedRead {
-  return { binding, properties, inOwnBody, getter };
+  return { binding, properties, inOwnBody, hoistSection };
 }
 
 export interface ReferencedExtra extends t.NodeExtra {

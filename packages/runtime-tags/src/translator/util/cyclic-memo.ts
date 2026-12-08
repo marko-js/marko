@@ -26,6 +26,16 @@ interface ProvisionalAnswer<R> {
 export function createCyclicMemo<K extends object, R>(
   compute: (key: K) => R,
   cycleAnswer: R,
+): (key: K) => R;
+export function createCyclicMemo<K extends object, R, C>(
+  compute: (key: K, context: C) => R,
+  cycleAnswer: R,
+  context: C,
+): (key: K) => R;
+export function createCyclicMemo<K extends object, R, C>(
+  compute: (key: K, context: C | undefined) => R,
+  cycleAnswer: R,
+  context?: C,
 ): (key: K) => R {
   const cache = new WeakMap<K, R>();
   const computing = new Map<K, number>();
@@ -54,7 +64,7 @@ export function createCyclicMemo<K extends object, R>(
     // The walk state outlives a compile (a diagnostic may throw
     // mid-walk), so every exit restores it.
     try {
-      const result = compute(key);
+      const result = compute(key, context);
       if (provisionalAt >= depth) {
         cache.set(key, result);
       } else if (provisionalTo < depth) {
@@ -107,16 +117,19 @@ const getPassMemos = createAnalysisRecord(() => {
 });
 
 // An analysis memo over the reasons of the moment: each solve pass asks it
-// afresh.
-export function createPassMemo<K extends object, R>(
-  compute: (key: K) => R,
+// afresh. `compute` takes `context` after the key, so it needs no closure.
+export function createPassMemo<K extends object, R, C>(
+  compute: (key: K, context: C) => R,
   cycleAnswer: R,
+  context: C,
 ) {
   const index = passMemoCount++;
   return (key: K): R => {
     const memos = getPassMemos();
     let memo = memos[index] as ((key: K) => R) | undefined;
-    if (!memo) memos[index] = memo = createCyclicMemo(compute, cycleAnswer);
+    if (!memo) {
+      memos[index] = memo = createCyclicMemo(compute, cycleAnswer, context);
+    }
     return memo(key);
   };
 }

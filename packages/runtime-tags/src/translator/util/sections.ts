@@ -149,6 +149,8 @@ export interface Section {
    * chain: a key never changes, so it is no closure. */
   referencedConstants: ReferencedBindings;
   bindings: ReferencedBindings;
+  /** Its bindings a hoist from an ancestor section reads, which reaches them
+   * through its scopes. */
   hoisted: ReferencedBindings;
   /** The closures its `<for>` rows read only by comparing them to the row's
    * key, which a row selector updates. */

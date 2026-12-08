@@ -4,7 +4,6 @@ import { getProgram } from "@marko/compiler/babel-utils";
 import {
   type Binding,
   BindingType,
-  type Getter,
   type Intersection,
   type ParamBinding,
   type ReferencedBindings,
@@ -314,10 +313,12 @@ function resolveBindings() {
     if (binding.hoists) {
       const highestHoistSection = first(binding.hoists);
       addAlwaysReason(binding);
-      binding.section.hoisted = bindingUtil.add(
-        binding.section.hoisted,
-        binding,
-      );
+      if (highestHoistSection !== binding.section) {
+        binding.section.hoisted = bindingUtil.add(
+          binding.section.hoisted,
+          binding,
+        );
+      }
 
       // Each owner up to the hoist holds its child's scopes, which an
       // optional branch's own scopes already are.
@@ -797,8 +798,8 @@ function resolveReferencedBindingsInFunction(
 
   // Every closest reference is one of `refs`, so filtering keeps the order.
   const closest = new Set<Binding>();
-  forEach(reads, ({ getter, binding, holder }) => {
-    if (getter) {
+  forEach(reads, ({ hoistSection, binding, holder }) => {
+    if (hoistSection) {
       // hoisted/getter reads resolve through getters, not signals.
     } else if (binding.type === BindingType.constant) {
       if (bindingUtil.has(refs, binding)) {
@@ -836,21 +837,17 @@ function markLazyRead(binding: Binding) {
 
 function addBindingGetter(
   binding: Binding,
-  { invoked, hoisted }: Getter,
+  hoistSection: Section | true,
   read: Read,
   expr: ReferencedExtra,
 ) {
   const getters = (binding.getters ??= new Map());
-  let written = !invoked && !isClientOnlyRead(read, expr);
-  let key = hoisted;
-  // A getter in its own section serves its reads in place too.
-  if (hoisted === binding.section) {
-    written ||= !!getters.get(false);
-    getters.delete(false);
-  } else if (!hoisted && getters.has(binding.section)) {
-    key = binding.section;
-  }
-  getters.set(key, written || !!getters.get(key));
+  const section = hoistSection === true ? binding.section : hoistSection;
+  getters.set(
+    section,
+    getters.get(section) ||
+      (!read.extra.invoked && !isClientOnlyRead(read, expr)),
+  );
 }
 
 // The server never runs an effect it does not send (a handler, a script), nor
@@ -907,17 +904,17 @@ function resolveReferencedBindings(
 
   forEach(reads, (read) => {
     let { binding } = read;
-    const { extra, getter } = read;
+    const { extra, hoistSection } = read;
 
-    if (getter) {
+    if (hoistSection) {
       extra.section = expr.section;
-      extra.read = createResolvedRead(binding, undefined, false, getter);
-      addBindingGetter(binding, getter, read, expr);
+      extra.read = createResolvedRead(binding, undefined, false, hoistSection);
+      addBindingGetter(binding, hoistSection, read, expr);
       // A hoisted read calls the getter from the section the getter is in.
-      if (getter.hoisted) {
-        binding.hoists = sectionUtil.add(binding.hoists, getter.hoisted);
-        if (!hoistedSection || getter.hoisted.depth < hoistedSection.depth) {
-          hoistedSection = getter.hoisted;
+      if (hoistSection !== true) {
+        binding.hoists = sectionUtil.add(binding.hoists, hoistSection);
+        if (!hoistedSection || hoistSection.depth < hoistedSection.depth) {
+          hoistedSection = hoistSection;
         }
       }
     } else {

@@ -19,6 +19,7 @@ import {
   getSection,
   isOptionalBranch,
   type Section,
+  sectionUtil,
 } from "../../util/sections";
 import {
   addWriteScopeBuilder,
@@ -42,19 +43,23 @@ export default {
       forEachSection((section) => {
         forEach(section.bindings, (binding) => {
           if (!binding.getters) return;
-          for (const [hoistSection, hasReference] of binding.getters) {
+          for (const [getterSection, hasReference] of binding.getters) {
             if (hasReference) {
               htmlSectionStatements.push(
-                hoistSection || section,
+                getterSection,
                 t.variableDeclaration("const", [
-                  hoistSection
+                  sectionUtil.has(binding.hoists, getterSection)
                     ? t.variableDeclarator(
-                        getBindingGetterIdentifier(binding, hoistSection),
+                        getBindingGetterIdentifier(binding, getterSection),
                         callRuntime(
                           "_hoist",
-                          getScopeIdIdentifier(hoistSection),
+                          getScopeIdIdentifier(getterSection),
                           t.stringLiteral(
-                            getResumeRegistryId(hoistSection, binding, "hoist"),
+                            getResumeRegistryId(
+                              getterSection,
+                              binding,
+                              "hoist",
+                            ),
                           ),
                         ),
                       )
@@ -196,7 +201,7 @@ function replaceBindingReadNode(node: t.Node) {
       const read = node.callee.extra?.read;
       if (
         read &&
-        (read.getter !== undefined || read.binding.type === BindingType.dom)
+        (read.hoistSection || read.binding.type === BindingType.dom)
       ) {
         return t.callExpression(
           t.arrowFunctionExpression(

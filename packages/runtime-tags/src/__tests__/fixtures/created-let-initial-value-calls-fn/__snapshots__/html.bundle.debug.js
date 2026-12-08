@@ -1,8 +1,4 @@
 // template.marko
-function $f(v) {
-	return v;
-}
-_resume("__tests__/template.marko_1/f", $f);
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
@@ -10,7 +6,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			let x = input.v;
-			const f = $f;
+			const f = (v) => v;
 			let y = f(x);
 			_html(`<p>${_text_mark($scope1_id, "#text/0", y + input.w, _write_guard($scope0_reason, 3))}</p>`);
 			_write_if($scope0_reason, 1) && _scope($scope1_id, {

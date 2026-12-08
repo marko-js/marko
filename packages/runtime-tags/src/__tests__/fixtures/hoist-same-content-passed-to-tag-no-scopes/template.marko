@@ -1,0 +1,8 @@
+<let/show=false/>
+<button onClick() { show = true }/>
+<if=show>
+  <child>
+    <script>for (const div of el) div.textContent = input.label</script>
+    <div/el/>
+  </child>
+</if>

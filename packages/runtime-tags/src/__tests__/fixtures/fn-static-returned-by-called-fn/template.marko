@@ -1,0 +1,6 @@
+static const go = () => { document.getElementById("out").textContent = "v:a" };
+<output id="out"></output>
+<const/get=() => go/>
+<for|f| of=[get()]>
+  <button class="call" onClick() { f() }>call</button>
+</for>

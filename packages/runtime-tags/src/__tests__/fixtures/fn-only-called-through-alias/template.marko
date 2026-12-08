@@ -1,0 +1,6 @@
+<output id="out"></output>
+<const/get=() => "v:" + input.title/>
+<const/same=get/>
+<for|v| of=[same()]>
+  <button class="call" onClick() { document.getElementById("out").textContent = v }>call</button>
+</for>

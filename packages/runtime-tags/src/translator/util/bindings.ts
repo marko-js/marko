@@ -61,7 +61,7 @@ export interface Binding {
   hoists: SortedOpt<Section>;
   /** By the section each is in, whether the server may write it: a read of it
    * as a value in code the server can run. */
-  getters: Map<Getter["hoisted"], boolean> | undefined;
+  getters: Map<Section, boolean> | undefined;
   property: string | undefined;
   propertyAliases: Map<string, Binding> | undefined;
   excludeProperties: SortedOpt<string>;
@@ -129,11 +129,6 @@ export type Intersection = SortedMany<Binding>;
 export type IntersectionMeta =
   | { source: Binding; id?: undefined; returnedBy?: undefined }
   | { source: undefined; id: number; returnedBy: Binding | undefined };
-
-export interface Getter {
-  hoisted: Section | false;
-  invoked: boolean;
-}
 
 // Pruning deletes from it only once every binding is made, so until then its
 // size is the next one's id.

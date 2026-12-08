@@ -328,12 +328,6 @@ const UNREAD: Readers = { reason: undefined, lands: 0 };
 
 const ALWAYS_READ: Readers = { reason: ALWAYS, lands: 0 };
 
-const exprReaders = createPassMemo(computeExprReaders, UNREAD);
-
-// A binding's answer is per asked path: the value itself, one of its
-// properties (a destructured part), or the whole with every property.
-const bindingReaders = createPassMemo(computeBindingReaders, UNREAD);
-
 // One key per binding and path, shared by every memo and walk asking for it.
 const getWalkKey = createPathKeys<Binding>();
 
@@ -342,7 +336,7 @@ export function getReasonForBinding(
   properties: Opt<string>,
   exprs: KnownExprs | undefined,
 ): undefined | Reason {
-  return readersOf(binding, properties, exprs).reason;
+  return readersOf(bindingReaders, binding, properties, exprs).reason;
 }
 
 // An expression's `getReasonForBinding`: what rereads its value after resume,
@@ -423,32 +417,39 @@ function joinSites(a: ContentSites, b: ContentSites): ContentSites {
         };
 }
 
-// Whether the value lands somewhere retained (itself included), where client
-// code may read a function as is.
-export function landsRetained(extra: t.NodeExtra) {
-  return (
-    !!extra.retained ||
-    (!extra.isEffect && !!(exprReaders(extra).lands & LANDS_RETAINED))
-  );
+// When client code reads a function the expression holds: always where it
+// lands retained, else what rereads it.
+export function getReasonForFunction(
+  extra: t.NodeExtra,
+  fnExtra: t.NodeExtra | undefined,
+): undefined | Reason {
+  if (extra.retained || extra.isEffect) return ALWAYS;
+  // A call of the function itself hands on only its result.
+  const readers =
+    extra === fnExtra
+      ? computeExprReaders(extra, FN_READERS_STEP)
+      : exprReaders(extra);
+  return readers.lands & LANDS_RETAINED ? ALWAYS : readers.reason;
 }
 
-function computeExprReaders(extra: t.NodeExtra): Readers {
+function computeExprReaders(extra: t.NodeExtra, step: Step<Folding>): Readers {
   const folding: Folding = {
     readers: isReturned(extra) ? ALWAYS_READ : UNREAD,
     head: undefined,
   };
-  forEachDerivedStep(extra, undefined, undefined, READERS_STEP, folding);
+  forEachDerivedStep(extra, undefined, undefined, step, folding);
   return folding.readers;
 }
 
 // Who reads a binding the value reaches, in this program's terms: past a call,
 // the callee's reason maps through what the call passes.
 function readersOf(
+  readers: typeof bindingReaders,
   binding: Binding,
   path: Opt<string> | true,
   exprs: KnownExprs | undefined,
 ): Readers {
-  const linked = bindingReaders(getWalkKey(binding, path));
+  const linked = readers(getWalkKey(binding, path));
   return exprs && linked.reason
     ? {
         reason: mapParamReason(binding.section, linked.reason, exprs, true),
@@ -497,10 +498,10 @@ function isPartOf(binding: Binding, value: Binding | undefined) {
   return !!value && binding.aliasOf === value && !isDirectAlias(binding);
 }
 
-function computeBindingReaders([binding, properties]: [
-  Binding,
-  Opt<string> | true,
-]): Readers {
+function computeBindingReaders(
+  [binding, properties]: [Binding, Opt<string> | true],
+  step: Step<Folding>,
+): Readers {
   if (isLeftOut(binding, properties)) return UNREAD;
   const head =
     properties === true || properties === undefined
@@ -511,7 +512,7 @@ function computeBindingReaders([binding, properties]: [
     readers: reason ? { reason, lands: 0 } : UNREAD,
     head,
   };
-  forEachStep(binding, properties, READERS_STEP, folding);
+  forEachStep(binding, properties, step, folding);
   return folding.readers;
 }
 
@@ -523,14 +524,50 @@ interface Folding {
 const READERS_STEP: Step<Folding> = {
   land(folding, read, binding) {
     folding.readers = landIn(folding.readers, read, binding, folding.head);
+    return READERS_STEP;
   },
   reach(folding, binding, path, exprs) {
     folding.readers = mergeReaders(
       folding.readers,
-      readersOf(binding, path, exprs),
+      readersOf(bindingReaders, binding, path, exprs),
     );
   },
 };
+
+// A function its binding holds as it is: a value a read computes from it may
+// give it back, so that read's derives go on as `READERS_STEP` follows them.
+const FN_READERS_STEP: Step<Folding> = {
+  land(folding, read, binding) {
+    // A call hands on its result; an effect calling it reads the slot, which
+    // has its own reason.
+    if (every(binding.reads!.get(read), isInvokedRead)) return;
+    folding.readers = landIn(folding.readers, read, binding, folding.head);
+    return isReferenceTo(read, binding) ? FN_READERS_STEP : READERS_STEP;
+  },
+  reach(folding, binding, path, exprs) {
+    folding.readers = mergeReaders(
+      folding.readers,
+      readersOf(fnReaders, binding, path, exprs),
+    );
+  },
+};
+
+const exprReaders = createPassMemo(computeExprReaders, UNREAD, READERS_STEP);
+
+// A binding's answer is per asked path: the value itself, one of its
+// properties (a destructured part), or the whole with every property.
+const bindingReaders = createPassMemo(
+  computeBindingReaders,
+  UNREAD,
+  READERS_STEP,
+);
+
+// The same for a function the binding holds as it is.
+const fnReaders = createPassMemo(
+  computeBindingReaders,
+  UNREAD,
+  FN_READERS_STEP,
+);
 
 // What a read the binding's value lands in adds: its bits, and an always reason
 // where the template returns it or an effect reads it (other than as content).
@@ -611,9 +648,9 @@ function forEachStep<S>(
   }
   if (binding.reads) {
     for (const read of binding.reads.keys()) {
-      step.land(state, read, binding);
-      if (!read.isEffect) {
-        forEachDerivedStep(read, binding, properties, step, state);
+      const next = step.land(state, read, binding);
+      if (next && !read.isEffect) {
+        forEachDerivedStep(read, binding, properties, next, state);
       }
     }
   }
@@ -668,13 +705,19 @@ function forEachDerivedStep<S>(
 }
 
 interface Step<S> {
-  land(state: S, read: ReferencedExtra, binding: Binding): void;
+  /** Lands the value in a read: the step that follows what the read derives, or
+   * none where the read hands none of the value on. */
+  land(state: S, read: ReferencedExtra, binding: Binding): Step<S> | undefined;
   reach(
     state: S,
     binding: Binding,
     path: Opt<string> | true,
     exprs: KnownExprs | undefined,
   ): void;
+}
+
+function isInvokedRead(read: Read) {
+  return !!read.extra.invoked;
 }
 
 function isReturned(extra: t.NodeExtra) {
@@ -717,6 +760,7 @@ interface Walk {
 const WALK_STEP: Step<Walk> = {
   land(walk, read, binding) {
     walk.found ||= walk.test(read, binding, walk.pastCall);
+    return WALK_STEP;
   },
   reach(walk, binding, path, exprs) {
     const { pastCall } = walk;

@@ -19,11 +19,9 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 });
 function $setup($scope) {
 	$n($scope, 1);
-	$got($scope, $getA($scope)());
+	$got($scope, (() => $a_getter($scope))());
 	$setup__script($scope);
 }
 const $a = ($scope) => () => $scope.n;
-const $getA = ($scope) => () => $a_getter($scope);
 _resumed["__tests__/template.marko_0/a"] = $a;
-_resumed["__tests__/template.marko_0/getA"] = $getA;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);
