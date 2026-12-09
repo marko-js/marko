@@ -1,0 +1,7 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-render-body-read/template.marko:2:6
+      1 | <div>
+    > 2 |   <${input.renderBody}/>
+        |      ^^^^^^^^^^^^^^^^ `renderBody` is the Marko 5 (class API) name for body content, which the tags API passes as [`content`](https://markojs.com/docs/reference/language#tag-content): read `content` instead.
+      3 | </div>
+      4 |
