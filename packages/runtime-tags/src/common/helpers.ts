@@ -60,19 +60,15 @@ export function stringifyClassEntry(name: string, value: unknown) {
 
 const warnedStyleKeys = MARKO_DEBUG ? new Set<string>() : undefined;
 export function stringifyStyleEntry(name: string, value: unknown) {
-  if (
-    MARKO_DEBUG &&
-    /[A-Z]/.test(name) &&
-    !name.includes("-") &&
-    !warnedStyleKeys!.has(name)
-  ) {
-    // Runtime counterpart to the compile-time check, for dynamic style objects.
-    warnedStyleKeys!.add(name);
-    console.warn(
-      `\`${name}\` is not a CSS property name; \`style\` object keys are written verbatim, so it renders as invalid CSS. Use \`${name
-        .replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())
-        .replace(/^ms-/, "-ms-")}\`.`,
-    );
+  if (MARKO_DEBUG && !warnedStyleKeys!.has(name)) {
+    const kebabName = getKebabStyleKey(name);
+    if (kebabName) {
+      // Runtime counterpart to the compile-time check, for dynamic style objects.
+      warnedStyleKeys!.add(name);
+      console.warn(
+        `\`${name}\` is not a CSS property name; \`style\` object keys are written verbatim, so it renders as invalid CSS. Use \`${kebabName}\`.`,
+      );
+    }
   }
   // `NaN`/`0n` fail the falsiness check below (only numeric 0 is
   // special-cased), silently dropping the whole declaration.
@@ -89,6 +85,16 @@ export function stringifyStyleEntry(name: string, value: unknown) {
   return value || value === 0
     ? escapeStyleAttr(name) + ":" + escapeStyleAttr(value + "")
     : "";
+}
+
+// The CSS property a camelCased DOM style name (`backgroundColor`, `WebkitTransform`)
+// stands for; property names are case-insensitive, so only a lower-to-upper hump counts.
+export function getKebabStyleKey(name: string) {
+  if (!name.includes("-") && /[a-z][A-Z]/.test(name)) {
+    return name
+      .replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())
+      .replace(/^(?:webkit|moz|ms)-/, "-$&");
+  }
 }
 
 const unsafeStyleAttrReg = /[\\;]/g;

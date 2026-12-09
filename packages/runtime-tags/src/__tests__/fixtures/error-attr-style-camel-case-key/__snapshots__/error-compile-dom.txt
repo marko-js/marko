@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-attr-style-camel-case-key/template.marko:1:34
+    > 1 | <div style={ color: input.color, backgroundColor: input.color }/>
+        |                                  ^^^^^^^^^^^^^^^ The `style` key `backgroundColor` is written as-is, so it renders `backgroundColor:…`, invalid CSS the browser ignores. [`style=` object](https://markojs.com/docs/reference/native-tag#style) keys are CSS property names, not camelCased DOM style names: use `"background-color"` instead.
+      2 |

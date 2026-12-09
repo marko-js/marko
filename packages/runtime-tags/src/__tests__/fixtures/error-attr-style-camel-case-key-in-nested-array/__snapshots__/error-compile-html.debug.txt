@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-attr-style-camel-case-key-in-nested-array/template.marko:1:59
+    > 1 | <div style=["display:block", [input.show && "margin:0", { "fontSize": input.size }]]/>
+        |                                                           ^^^^^^^^^^ The `style` key `fontSize` is written as-is, so it renders `fontSize:…`, invalid CSS the browser ignores. [`style=` object](https://markojs.com/docs/reference/native-tag#style) keys are CSS property names, not camelCased DOM style names: use `"font-size"` instead.
+      2 |
