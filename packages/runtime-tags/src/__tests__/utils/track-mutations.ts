@@ -161,12 +161,8 @@ function normalizeTree(source: Node, target: Node, ignoredNodes: ChildNode[]) {
           .map((decl) => decl.trim())
           .filter((decl) => decl !== "")
           .map((decl) => {
-            const [property, value] = decl.split(":");
-            return `${property
-              .trim()
-              .replace(/-([a-z])/g, (_, letter) =>
-                letter.toUpperCase(),
-              )}:${value.trim()}`;
+            const colon = decl.indexOf(":");
+            return `${decl.slice(0, colon).trim()}:${decl.slice(colon + 1).trim()}`;
           })
           .sort()
           .join(";"),

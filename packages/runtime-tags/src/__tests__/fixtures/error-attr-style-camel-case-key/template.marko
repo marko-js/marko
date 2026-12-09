@@ -1,0 +1,11 @@
+static const colorName = "color";
+
+<div style={ color: input.color, backgroundColor: input.color }/>
+<div style=["display:block", [input.show && "margin:0", { "fontSize": input.size }]]/>
+<div style={ ...input.style, WebkitTransform: "scale(2)" }/>
+
+<div style={ "background-color": input.color, "--brandColor": input.brand, Color: input.color }/>
+<div style={ [colorName]: input.color }/>
+<div style="background-color: red"/>
+<swatch style={ backgroundColor: input.color }/>
+<div class={ isActive: input.brand }/>

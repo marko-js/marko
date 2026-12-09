@@ -16,6 +16,7 @@ import {
   classNamesReg,
   findRepeatedName,
   getEventType,
+  getKebabStyleKey,
   getStyleProperties,
   getWrongAttrSuggestion,
   isEventHandler,
@@ -261,7 +262,6 @@ export default {
             assertNativeHandlerAttr(tag, attr);
           }
           assertNativeAttrValueType(tag, attr);
-          if (attr.name === "style") warnCamelCaseStyleKeys(tag, attr);
           let delimitedAttrMeta: DelimitedAttrMeta | undefined;
           if (attr.name === "class" || attr.name === "style") {
             delimitedAttrMeta = delimitedAttrMetas[attr.name] =
@@ -1447,41 +1447,6 @@ function assertNativeAttrValueType(
   }
 }
 
-// `style=` keys are written verbatim, so a camelCased DOM name like
-// `backgroundColor` becomes invalid CSS. Warn with the kebab-case equivalent.
-function warnCamelCaseStyleKeys(
-  tag: t.NodePath<t.MarkoTag>,
-  attr: t.MarkoAttribute,
-) {
-  const { value } = attr;
-  const objects =
-    value.type === "ObjectExpression"
-      ? [value]
-      : value.type === "ArrayExpression"
-        ? value.elements.filter(
-            (el): el is t.ObjectExpression => el?.type === "ObjectExpression",
-          )
-        : [];
-
-  for (const object of objects) {
-    for (const prop of object.properties) {
-      if (prop.type !== "ObjectProperty" || prop.computed) continue;
-      const { key } = prop;
-      const name = getLiteralName(key);
-      if (name && !name.includes("-") && /[A-Z]/.test(name)) {
-        const kebab = name
-          .replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())
-          // The lowercase `ms` prefix needs a leading dash: `-ms-…`.
-          .replace(/^ms-/, "-ms-");
-        diagnosticWarn(tag, {
-          label: `\`${name}\` is not a CSS property name; the [\`style=\` object](https://markojs.com/docs/reference/native-tag#style) writes keys out verbatim (unlike the camelCased DOM style API), so this renders as invalid CSS the browser ignores. Use the kebab-case name \`${kebab}\`.`,
-          loc: key.loc ?? undefined,
-        });
-      }
-    }
-  }
-}
-
 function assertNativeHandlerAttr(
   tag: t.NodePath<t.MarkoTag>,
   attr: t.MarkoAttribute,
@@ -2094,6 +2059,11 @@ function addDelimitedAttrObject(
   obj: t.ObjectExpression,
   meta: DelimitedAttrMeta,
 ) {
+  // Checked up front: the loop below stops at a spread, before the keys after it.
+  if (name === "style") {
+    for (const prop of obj.properties) assertKebabStyleKey(tag, prop);
+  }
+
   for (const prop of obj.properties) {
     const key =
       prop.type === "ObjectProperty"
@@ -2115,6 +2085,25 @@ function addDelimitedAttrObject(
       const part = delimitedAttrStringify[name][1](key, evaluated.computed);
       if (part) meta.staticParts.push(part);
     }
+  }
+}
+
+// A `style` object key is written as-is, so a camelCased DOM style name is invalid CSS.
+function assertKebabStyleKey(
+  tag: t.NodePath<t.MarkoTag>,
+  prop: t.ObjectExpression["properties"][number],
+) {
+  const name =
+    prop.type === "ObjectProperty" &&
+    !prop.computed &&
+    getLiteralName(prop.key);
+  const kebabName = name && getKebabStyleKey(name);
+  if (kebabName) {
+    throw tag.hub.buildError(
+      prop.key,
+      `The \`style\` key \`${name}\` is written as-is, so it renders \`${name}:…\`, invalid CSS the browser ignores. [\`style=\` object](https://markojs.com/docs/reference/native-tag#style) keys are CSS property names, not camelCased DOM style names: use \`"${kebabName}"\` instead.`,
+      Error,
+    );
   }
 }
 

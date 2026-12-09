@@ -1,0 +1,27 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-attr-style-camel-case-key/template.marko:3:34
+      1 | static const colorName = "color";
+      2 |
+    > 3 | <div style={ color: input.color, backgroundColor: input.color }/>
+        |                                  ^^^^^^^^^^^^^^^ The `style` key `backgroundColor` is written as-is, so it renders `backgroundColor:…`, invalid CSS the browser ignores. [`style=` object](https://markojs.com/docs/reference/native-tag#style) keys are CSS property names, not camelCased DOM style names: use `"background-color"` instead.
+      4 | <div style=["display:block", [input.show && "margin:0", { "fontSize": input.size }]]/>
+      5 | <div style={ ...input.style, WebkitTransform: "scale(2)" }/>
+      6 |
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-attr-style-camel-case-key/template.marko:4:59
+      2 |
+      3 | <div style={ color: input.color, backgroundColor: input.color }/>
+    > 4 | <div style=["display:block", [input.show && "margin:0", { "fontSize": input.size }]]/>
+        |                                                           ^^^^^^^^^^ The `style` key `fontSize` is written as-is, so it renders `fontSize:…`, invalid CSS the browser ignores. [`style=` object](https://markojs.com/docs/reference/native-tag#style) keys are CSS property names, not camelCased DOM style names: use `"font-size"` instead.
+      5 | <div style={ ...input.style, WebkitTransform: "scale(2)" }/>
+      6 |
+      7 | <div style={ "background-color": input.color, "--brandColor": input.brand, Color: input.color }/>
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-attr-style-camel-case-key/template.marko:5:30
+      3 | <div style={ color: input.color, backgroundColor: input.color }/>
+      4 | <div style=["display:block", [input.show && "margin:0", { "fontSize": input.size }]]/>
+    > 5 | <div style={ ...input.style, WebkitTransform: "scale(2)" }/>
+        |                              ^^^^^^^^^^^^^^^ The `style` key `WebkitTransform` is written as-is, so it renders `WebkitTransform:…`, invalid CSS the browser ignores. [`style=` object](https://markojs.com/docs/reference/native-tag#style) keys are CSS property names, not camelCased DOM style names: use `"-webkit-transform"` instead.
+      6 |
+      7 | <div style={ "background-color": input.color, "--brandColor": input.brand, Color: input.color }/>
+      8 | <div style={ [colorName]: input.color }/>
