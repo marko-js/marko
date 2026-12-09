@@ -810,8 +810,6 @@ function createBindingsAndTrackReferences(
   }
 }
 
-// Marko 5 passes body content as `renderBody`; a Tags template receives none,
-// since its body content is `content`.
 function isRenderBodyRead(object: Binding, prop: string) {
   return prop === "renderBody" && object.canonical.type === BindingType.param;
 }
