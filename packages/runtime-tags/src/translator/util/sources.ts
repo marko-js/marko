@@ -6,6 +6,7 @@ import {
   someUpToAliasRoot,
 } from "./bindings";
 import { every, Sorted, some, type SortedOpt } from "./optional";
+import { isCallerParam, isCallerParamAt, type Section } from "./sections";
 
 export interface Sources {
   state: SortedOpt<Binding>;
@@ -58,6 +59,18 @@ export function createSources(
   }
 
   return { state, param, global, always };
+}
+
+// `sources` reading `$global` or not, keeping everything else it says; unset once it says nothing.
+export function withGlobal(
+  sources: Sources | undefined,
+  global: Sources["global"],
+): Sources | undefined {
+  if (sources?.global === global) return sources;
+  if (sources?.state || sources?.param || sources?.always) {
+    return createSources(sources.state, sources.param, global, sources.always);
+  }
+  return global && globalSources;
 }
 
 // `sources` with other state and params, keeping everything else it says;
@@ -131,6 +144,30 @@ function unionParamSources(a: Sources["param"], b: Sources["param"]) {
 // Its alias root is not one of `params`.
 function isUncoveredAlias(binding: Binding, params: Sources["param"]) {
   return !isCoveredParam(binding.aliasOf, params);
+}
+
+// Whether the sources read a param a caller passes (`isKnownChild`).
+export function hasCallerParamSource(sources: Sources | undefined) {
+  return some(sources?.param, isCallerParam);
+}
+
+// Whether a write in `section` gates on a group of the sources' params.
+export function hasCallerParamSourceAt(
+  sources: Sources | undefined,
+  section: Section,
+) {
+  return some(sources?.param, isCallerParamAt, section);
+}
+
+// A source only the server changes that no caller group gates: `$global`, or a param of a
+// section no known caller renders (a patch renders that section only with server input).
+export function hasUngatedSource(sources: Sources | undefined) {
+  return !!sources?.global || !every(sources?.param, isCallerParam);
+}
+
+// Whether the sources read what the server supplies: params or `$global`.
+export function hasParamOrGlobalSource(sources: Sources | undefined) {
+  return !!(sources?.param || sources?.global);
 }
 
 function isInParams(binding: Binding, params: Sources["param"]) {

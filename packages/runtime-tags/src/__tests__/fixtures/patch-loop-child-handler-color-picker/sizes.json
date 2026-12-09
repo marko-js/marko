@@ -1,0 +1,24 @@
+{
+  "dom": {
+    "template.marko.page.mjs": {
+      "total": {
+        "min": 11315,
+        "brotli": 5015
+      },
+      "files": {
+        "tags/color-picker-header/index.marko": 144,
+        "tags/color-picker-selection/index.marko": 101,
+        "tags/color-picker-footer/index.marko": 378,
+        "tags/color-picker/index.marko": 232
+      }
+    }
+  },
+  "html": {
+    "min": 1219,
+    "brotli": 477
+  },
+  "patch": {
+    "min": 591,
+    "brotli": 190
+  }
+}

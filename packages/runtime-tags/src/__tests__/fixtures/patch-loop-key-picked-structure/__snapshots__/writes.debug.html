@@ -1,0 +1,87 @@
+<button
+  class=add>+</button><!--M_$1 #button/0--><!--M_[--><!--M_[--><u>x</u><!--M_]3 #text/0 4--><!--M_[--><i>B</i><!--M_]3 #text/1 5--><!--M_[--><i>B</i><!--M_]6 #text/0 7--><button
+  class=box>x<!--M_$3 #text/7--></button><!--M_$3 #button/6--><!--M_]2 #text/0 3--><!--M_[--><!--M_[--><u>a</u><!--M_]11 #text/0 12--><!--M_[--><b>A</b><!--M_]11 #text/1 13--><!--M_[--><b>A</b><!--M_]14 #text/0 15--><s>first</s><button
+  class=box>a<!--M_$11 #text/7--></button><!--M_$11 #button/6--><!--M_[11--><!--M_[--><u>b</u><!--M_]19 #text/0 20--><!--M_[--><i>B</i><!--M_]19 #text/1 21--><!--M_[--><i>B</i><!--M_]22 #text/0 23--><button
+  class=box>b<!--M_$19 #text/7--></button><!--M_$19 #button/6--><!--M_]10 #text/0 19-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      list: [{
+        id: "x"
+      }],
+      "#childScope/1": _(2),
+      "#childScope/2": _(10)
+    }, {
+      A: {
+        content: _(2,
+          "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_1*content"
+          )
+      },
+      B: {
+        content: _(2,
+          "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_3*content"
+          )
+      }
+    }, {
+      "#scopeOffset/5": 9,
+      "ConditionalRenderer:#text/1": _.a =
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_3*content 2",
+      "#LoopKey": "x",
+      _: _(2),
+      "#childScope/2": _(6),
+      "#childScope/4": _(8)
+    }, 2, {
+      "ConditionalRenderer:#text/0": _.a
+    }, 1, {
+      "#TagVariable": _(3,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_2_box#11/var"
+        ),
+      _: _(3),
+      "#TagVariableChange": _(8,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_4/valueChange"
+        ),
+      "#ClosestBranchId": 3
+    }, 2, {
+      "#scopeOffset/5": 18,
+      "ConditionalRenderer:#text/1": _.b =
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_1*content 10",
+      "BranchScopes:#text/3": _(16),
+      "#LoopKey": "a",
+      _: _(10),
+      "#childScope/2": _(14),
+      "#childScope/4": _(17)
+    }, 2, {
+      "ConditionalRenderer:#text/0": _.b
+    }, 2, {
+      "#TagVariable": _(11,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_2_box#11/var"
+        ),
+      _: _(11),
+      "#TagVariableChange": _(17,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_4/valueChange"
+        ),
+      "#ClosestBranchId": 11
+    }, 1, {
+      "#scopeOffset/5": 25,
+      "ConditionalRenderer:#text/1": _.c =
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_3*content 10",
+      "#LoopKey": "b",
+      _: _(10),
+      "#childScope/2": _(22),
+      "#childScope/4": _(24)
+    }, 2, {
+      "ConditionalRenderer:#text/0": _.c
+    }, 1, {
+      "#TagVariable": _(19,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_2_box#11/var"
+        ),
+      _: _(19),
+      "#TagVariableChange": _(24,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_4/valueChange"
+        ),
+      "#ClosestBranchId": 19
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/tags/rows.marko_2 3 11 19 packages/runtime-tags/src/__tests__/fixtures/patch-loop-key-picked-structure/template.marko_0 1"
+  ];
+  M._.w()
+</script>

@@ -1,0 +1,11 @@
+<define/Card|{ promise, label }|>
+  <await|x|=promise>
+    <try>
+      <b>${label}</b>
+      <@catch>failed</@catch>
+      <@placeholder>wait</@placeholder>
+    </try>
+    <p>${x}</p>
+  </await>
+</define>
+<Card promise=input.promise label=input.label/>

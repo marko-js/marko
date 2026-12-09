@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang=en>
+
+<head>
+  <title>Hello</title><!--M_$1 #title/1-->
+</head>
+
+<body>
+  <h1>Hello<!--M_$1 #text/2--></h1>
+  <button>0<!--M_$1 #text/4--></button><!--M_$1 #button/3-->
+  <script>
+    WALKER_RUNTIME("M")("_").patchBuild = "b";
+    M._.r = [_ => [1, {
+        n: 0,
+        "#html/0": document.documentElement
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/patch-document-html-lang/template.marko_0 1"
+    ];
+    M._.w()
+  </script>
+</body>
+
+</html>

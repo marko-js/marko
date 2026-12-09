@@ -355,9 +355,9 @@ const idCache = new WeakMap<
   string[],
   Map<string, { id: string; children: Map<string, number> }>
 >();
-// Percent-encode only what is unsafe in string, URL or filesystem contexts;
-// `%` always encodes so the encoding stays reversible (custom ids too).
-const unsafeTemplateIdCharReg = /[\u0000-\u0020\u007f-\uffff"%\\`<>;,]/g;
+// Percent-encode what is unsafe in string, URL or filesystem contexts or delimits ids
+// in a list (`;,=!`); `%` always encodes so the encoding stays reversible (custom ids too).
+const unsafeTemplateIdCharReg = /[\u0000-\u0020\u007f-\uffff"%\\`<>;,=!]/g;
 const normalizeTemplateId = (id: string) =>
   id.replace(
     unsafeTemplateIdCharReg,

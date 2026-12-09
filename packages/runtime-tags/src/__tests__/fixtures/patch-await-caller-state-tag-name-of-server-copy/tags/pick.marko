@@ -1,0 +1,8 @@
+import Child from "./child.marko" with { load: "render" }
+
+<await|x|=input.promise>
+  <${x ? "b" : Child} label=input.label/>
+  <const/Tag=(x ? "u" : Child)/>
+  <${Tag} label=input.label/>
+</await>
+<p>${input.label}</p>

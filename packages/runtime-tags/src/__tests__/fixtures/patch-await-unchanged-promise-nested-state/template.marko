@@ -1,0 +1,7 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/p=Promise.resolve("x")/>
+<await=resolveAfter(1, 1)>
+  <await|x|=p>
+    <b>${x} ${input.label}</b>
+  </await>
+</await>

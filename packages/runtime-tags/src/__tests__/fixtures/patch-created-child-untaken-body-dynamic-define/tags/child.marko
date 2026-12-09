@@ -1,0 +1,9 @@
+<define/Thing>
+  <let/x=input.start/>
+  <button class="x" onClick() { x++ }>${x} ${input.label}</button>
+</define>
+<const/T=Thing/>
+<${T}/>
+<if=input.doc>
+  <body><p>document</p></body>
+</if>

@@ -1,0 +1,6 @@
+import { resolveAfter } from "../../../utils/resolve";
+<for|i| of=[1, 2]>
+  <await|sum|=resolveAfter(input.a + input.b, 1)>
+    <span>${sum + i} ${input.a}</span>
+  </await>
+</for>

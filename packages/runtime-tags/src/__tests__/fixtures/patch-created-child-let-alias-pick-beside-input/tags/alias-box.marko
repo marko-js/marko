@@ -1,0 +1,9 @@
+<const/on=true/>
+<let/obj=input.o/>
+<const/{ k, v }=obj/>
+<const/m=v ? k : "x"/>
+<const/out=m + input.a/>
+<if=on>
+  <b>${out}</b>
+</if>
+<button onClick() { obj = { k: "K", v: false } }>flip</button>

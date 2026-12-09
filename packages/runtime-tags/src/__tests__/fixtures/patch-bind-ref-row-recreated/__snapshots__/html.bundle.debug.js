@@ -1,0 +1,54 @@
+// tags/child.marko
+const $template$1 = "<button class=hold>hold <!></button>";
+const $walks$1 = " Db%l";
+const $setup$1 = [[], ["__tests__/tags/child.marko_0"]];
+_shells({ "__tests__/tags/child.marko": "__tests__/tags/child.marko !__tests__/tags/child.marko_0; Db%;<button class=hold>hold <!></button>" });
+var child_default = _template("__tests__/tags/child.marko", (input) => {
+	const $scope0_reason = _scope_reason();
+	const $scope0_id = _scope_id();
+	_html(`<button class=hold>hold ${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 1) * 2, $scope0_reason, 1)}</button>${_el_mark($scope0_id, "#button/0")}`);
+	_script($scope0_id, "__tests__/tags/child.marko_0");
+	_scope($scope0_id, { input }, "__tests__/tags/child.marko", 0, { input: 0 }) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "PatchMarkedWrite:input", input, !_server_guard($scope0_reason, 0));
+});
+
+// template.marko
+const $template = "<!><!><button class=call> </button>";
+const $walks = "b%b D l";
+const $setup = [[], ["__tests__/template.marko_0"]];
+_shells({
+	"__tests__/template.marko": "__tests__/template.marko !__tests__/template.marko_0;b%b D ;<!><!><button class=call> </button>",
+	"__tests__/template.marko_1*shell": [[
+		[],
+		[],
+		["#childScope/0>", $setup$1]
+	], `;${/*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1)};${$template$1}`]
+});
+var template_default = _template("__tests__/template.marko", (input) => {
+	const $scope0_reason = _scope_reason(), $uf__input_items = _updates_from($scope0_reason, 0);
+	const $scope0_id = _scope_id();
+	let held = null;
+	let shown = "none";
+	_for_of(input.items, (item) => {
+		const $scope1_id = _scope_id();
+		_filled_guard($scope0_reason, 0) && _patch_write($scope1_id, "PatchMarkedWrite:item_label", item?.label, !_server_guard($scope0_reason, 0));
+		_set_scope_reason($uf__input_items << 1 | $uf__input_items << 3);
+		const $childScope = _peek_scope_id($scope1_id, "#childScope/0", 0);
+		child_default({
+			actions: { read: _bind_resume(() => item.label, "__tests__/template.marko_1/actions", $scope1_id) },
+			label: item.label,
+			hold: _bind_resume(function(actions) {
+				held = actions;
+			}, "__tests__/template.marko_1/hold", $scope1_id)
+		});
+		_patch_child_end();
+		_scope($scope1_id, {
+			item_label: item?.label,
+			_: _scope_with_id($scope0_id),
+			"#childScope/0": _existing_scope($childScope)
+		}, "__tests__/template.marko", "3:2", { item_label: ["item.label", "3:6"] });
+	}, "id", $scope0_id, "#text/0", 1, 1, 1, 0, 0, "__tests__/template.marko_1*shell", $scope0_reason, 0);
+	_html(`<button class=call>${_text_mark($scope0_id, "#text/2", shown, 1, 0, 0)}</button>${_el_mark($scope0_id, "#button/1")}`);
+	_script($scope0_id, "__tests__/template.marko_0");
+	_patch_let($scope0_id, "__tests__/template.marko_0_held#6/fill", held);
+	_scope($scope0_id, { held }, "__tests__/template.marko", 0, { held: "1:33" });
+}, 1);

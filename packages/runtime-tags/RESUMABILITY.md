@@ -47,6 +47,144 @@ builds page/load entries, records module `renderedLength`, and measures minified
 and Brotli size. Inspect optimized `dom.bundle.js`, chunk placement, and
 `sizes.json`; raw compiler output does not show transitive retention.
 
+## Patch protocol
+
+With the `patches` compiler option a template also answers a navigation with
+a patch render: a server rerender whose patches apply to the live document
+instead of a new page. `CONTEXT.md` defines the terms (patch render, flush,
+patch, fill, structural param, shell).
+
+- **Updates from.** Every write carries the group bits the caller set
+  (`_set_scope_reason`, read by `_scope_reason`): two bits per param
+  group, client and server. A page render writes what any contribution
+  can change; a patch render fills the holes of server-sourced groups with
+  bare values (writes) and leaves unpatched structure to the resumed page, which the
+  server keeps current through fills (`_fill_*` in `dom/patches/signals.ts`, keyed by
+  `getPatchFillKey`). `translator/util/patch/` decides per binding what a
+  patch fills, writes or leaves alone (`refresh.ts`, `structure.ts`,
+  `decisions.ts`).
+- **Flushes.** `html/patches/writer.ts` (`PatchRenderState`) collects a flush's entries into
+  one nested tree of patches rooted at the page root; scope ids never ride
+  the wire, a patch nests under its parent's structural entry. Each flush
+  is one line and one expression, which `joinFlush` asserts in debug;
+  `dom/patches/apply.ts` evaluates it as an arrow's body.
+- **Applying.** `dom/patches/apply.ts` walks each patch beside its live scope and
+  dispatches each entry by its key prefix (`PatchKey`, debug spelled
+  `Patch<Kind>:`) into `patchers`, one `dom/patches/*.feat.ts` module per kind,
+  imported only where a template emits that kind. A scope a flush creates
+  applies through `setupPatchers`, where every entry is required. On a live
+  scope a write marks its slot only when the value changed (`!==`, as main's
+  `_const` compares), and functions and effects invalidate by one check
+  (`readChanged`) over the marked slots their registrations name, their
+  referenced bindings a patch fills (`_bind_resume`, `_script_patch`): a bind
+  makes a function anew, and an effect's entry re-runs it, only on such a change.
+- **Shells.** Structure a server-rendered branch expression decides (a
+  branch, a loop body, a dynamic tag's content) is created client-side from a shell: the section's
+  template and walk plus the register ids a fresh scope runs, decided per
+  template at analyze exit in `translator/util/shell.ts` (a caller composing
+  a child's root reads that decision) and registered by the HTML module
+  (`_shells`). A flush ships a shell the page's held-shell token
+  lacks, once per response, with the shells its setup entries build from: the
+  content every scope created from it has, an `<await>`'s body and a `<try>`.
+- **Pairing and rejection.** Branches, loops, boundaries and children pair
+  on their resume markers; anything a matched build cannot pair throws,
+  and the caller falls back to a full navigation. A flush that
+  writes into a lazy tag's render waits for its module, like the document's
+  ready channels (`dom/patches/ready.feat.ts`), on its response's token, so a
+  stopped response leaves none waiting; a module that fails rejects a response
+  with a flush waiting on it. Its load makes the page ready once, unless
+  the module's load entry did first (`dom/patch`'s `ready`).
+- **Caught tries.** A `<try>` whose `@catch` shows keeps it, as a client render
+  does (`patches/try` and `patches/catch`), whoever caught it: the document, a
+  client render or a patch. A caught try never reloads; it sticks with the page
+  until the try itself is removed or toggled by a parent's control flow, which
+  creates it anew. (A try still showing its body rejects a `0` catch entry:
+  CONTEXT.md › Client-settled `<await>`.) A patch never replaces its catch,
+  whose closures subscribe as unpatched structure's do. A body that throws again
+  in the patch render, before its entry flushes, sends none; one that renders,
+  or one still pending when a flush goes out, sends its entry `[patch, 1]`,
+  which a caught try leaves unapplied. Only a try a flush creates anew renders
+  its body, or its catch if that throws. A body is told from a catch by its
+  catch renderer, which a patch page's document writes with the try's marks,
+  before the body settles.
+- **Client throws.** A throw from what only the browser renders (client state
+  a fill seeds, which the patch render skips) reaches the nearest `@catch` as a
+  throw in a `<try>`'s setup does: nothing more of that body's patch applies,
+  and which of several throws it shows is unspecified. `patches/catch` wraps
+  the fill patcher, which a bound fill goes through too, and the child patcher,
+  whose `<try>` body entry (or a streaming body's own) routes the throw. A
+  protocol error is a patcher's, so the flush still rejects; the only protocol
+  step inside the fill wrap is a fill's key lookup.
+- **Timing.** Like a reorder, a flush arrives after effects ran and may find
+  its owners changed; the group bits decide what it writes. A caller
+  installed from an effect, as `@marko/run`'s router is, never applies one
+  while in-order content streams, since that content holds every effect.
+- **The submitted form.** Where a template renders a `<form>` (the
+  `patches/form-reset` feature), a `patch()` started in a submit's dispatch resets
+  that form (`resetSubmitted`) after the flush that applied its content, when a
+  document's stream would have brought it: a form in the main stream after the
+  first flush, one in an `<await>` body after the flush settling the body
+  holding it (whether or not its own scope had an entry), and a response with
+  no flush, its page unchanged, as it ends. Its uncontrolled fields show the
+  defaults the patch wrote, and each controlled field first takes what it shows
+  as its default, so it keeps it and no change handler runs. A patch that fails
+  or stops before that flush resets nothing, nor does any other navigation, and
+  a fresh `<form>` the patch rendered in its place needs none. The page knows
+  the form from `window.event`: a router calls `patch()` inside the submit's
+  dispatch.
+- **Transport.** `patch($global, signal)` gives a navigation's request headers
+  and the apply for its response, which the signal stops. `x-marko-patch` is
+  `<build>;<held-shell token>`: the server's build (the integration names it
+  once, `setPatchBuild`) as the document's render data named it. A page's
+  patch has a URL of its own, which caches key apart from the document's and
+  the integration chooses: the recommended convention, `@marko/run`'s, is the
+  page's path with a final `!` (`/` → `/!`, `/about` → `/about!`,
+  `/search?q=x` → `/search!?q=x`), at which no page's path ends (its static
+  build writes it beside the page's HTML at its path with `.js`, `/about.js`,
+  for its router to request instead). A server reads a request it took as a
+  patch request by its URL with `patchRequestKind(headers)`: another build's (`PatchRequestKind.Stale`) is answered before running
+  anything, an uncached 412 with no body; its own, or one without the header
+  (a crawler's, a static host's, a cache's, holding nothing), is
+  `PatchRequestKind.Patch`, rendered with `template.patch(input, headers)`; a
+  browser's load of the URL as anything but a fetch (a `Sec-Fetch-Dest` other
+  than `empty`: another site's `<script src>`, an iframe, a navigation) has no
+  kind and gets no patch. `patchResponseHeaders(kind, headers,
+  response)` gives the headers to set on its answer: the 412's `no-store`,
+  or, once the route has answered with `response` headers, the patch's type
+  with `cross-origin-resource-policy: same-origin`, so no other site's page
+  loads it, and the caching the route names, `private, no-store` where it names none,
+  and `vary: x-marko-patch` after the route's own where the route names its
+  caching and the request's token holds shells. Its `content-type` is the
+  patch's, which the integration sets on the patch alone: an answer other than
+  the patch (the route's redirect or error) takes the caching and keeps its own
+  type. `@marko/run` calls it once, after its handlers and middleware. The
+  body opens with a line naming the build, which the page checks (a static
+  host sends no header), then one flush per line; a `;` line carrying the
+  token ends a response whose shells changed what the page holds. Nothing
+  else marks the end: a cut stream fails its read, and a render that throws
+  aborts it.
+  `apply(response, onCommit, onApplied, onEnd, onFail)` reads the body's lines
+  as flushes: `onCommit` right before the first changes the page, `onApplied`
+  once each flush has applied, with anything it waits on (a lazy module, a body
+  the document still streams), `onEnd` once the body ended and all applied, and
+  `onFail` for a response that is no patch (one whose type is not JavaScript
+  included), a failed flush or a cut stream. A
+  later `patch()` ends the response. `@marko/vite` names the build
+  (`@marko/vite/patch`); `@marko/run` sends the headers and decides what a
+  failure loads.
+
+Each flush runs as the document's resume scripts do: a script element
+carrying their nonce, whose thunk the flush applies, so a nonce CSP needs no
+`unsafe-eval`. The nonce is the live `$global`'s `cspNonce`, which a page
+always serializes. A flush the page's CSP refuses leaves no thunk and fails
+like any other; debug builds warn which nonce the policy must allow. A patch
+render ships no nonce of its own (`_patch_nonce`, `getPatchGlobal`): a
+script's or style's spread entry skips `nonce` so the live element keeps the
+page's. A created scope's shell names its scripts and styles in a setup entry
+(`patches/nonce`), which gives each the page's nonce before it connects, as a
+client render's setup does; a browser still runs no `<html-script>` a patch
+creates.
+
 ## Compiler model
 
 Terms live in [CONTEXT.md](./CONTEXT.md); start here:
@@ -111,10 +249,14 @@ write merges, so they only grow and cycles settle.
 Across known tags, `ensureReasonGroups()` builds each child's param
 reason groups: the param sets its call sites report as two bits. The parent
 calls `_set_scope_reason(...)`; the child consumes and clears it with
-`_scope_reason()`. HTML runtime encoding is two bits per
-group at `1 + 2 * group` (the low bit says the group serializes; a dynamic
-guard shifts into its place), a keyed object of group values past fifteen
-groups, or none. `write-guard.ts` emits/shares `_write_if` and
+`_scope_reason()`. HTML runtime encoding is one value for plain and patch
+templates: two bits per group at `1 + 2 * group` (client contributes, server
+contributes; a dynamic guard shifts into its place), a keyed object of group
+values past fifteen groups, or none. A plain template reads any contribution as
+"write"; a patch template reads the two bits as where the group updates from
+(`_write_if`, `_filled_guard`, `_client_guard`), and a render kind gate
+(`_page_render`) tells a page render, which writes resume data, from a patch,
+which carries fills alone. `write-guard.ts` emits/shares `_write_if` and
 `_write_guard` calls.
 
 ### Signal lowering

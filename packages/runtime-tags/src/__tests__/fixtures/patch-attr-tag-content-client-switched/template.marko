@@ -1,0 +1,20 @@
+<let/on=true/>
+<button onClick() { on = !on }>toggle</button>
+<custom-tag>
+  <if=on>
+    <@thing>Hello</@thing>
+  </if>
+  <else>
+    <@thing>Goodbye</@thing>
+  </else>
+</custom-tag>
+<if=on>
+  <custom-tag>
+    <if=input.x>
+      <@thing>Hi ${input.name}</@thing>
+    </if>
+    <else>
+      <@thing>Bye</@thing>
+    </else>
+  </custom-tag>
+</if>

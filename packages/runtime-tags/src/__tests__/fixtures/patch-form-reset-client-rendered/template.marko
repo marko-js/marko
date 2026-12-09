@@ -1,0 +1,11 @@
+<let/open=false/>
+<let/text=input.text/>
+<button onClick() { open = true }>open</button>
+<if=open>
+  <form method="POST" action="/save">
+    <input name="plain" value=input.plain/>
+    <input name="text" value:=text/>
+    <button>save</button>
+  </form>
+</if>
+<p>${text}</p>

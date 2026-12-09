@@ -13,16 +13,28 @@ import {
   coreTagLink,
 } from "../util/assert";
 import type { Binding } from "../util/bindings";
-import { buildBranchEndArgs, isSingleNodeContent } from "../util/branch-tag";
+import {
+  buildBranchEndArgs,
+  getPatchEndArgs,
+  isSingleNodeContent,
+} from "../util/branch-tag";
 import evaluate, { isConfident } from "../util/evaluate";
 import { declareConstBefore } from "../util/generate-uid";
 import { getParentTag } from "../util/get-parent-tag";
 import { getTagName } from "../util/get-tag-name";
 import { getOnlyChildParentTagName } from "../util/is-only-child-in-parent";
+import { isPatch } from "../util/marko-config";
+import {
+  linkHolePatcher,
+  onReasonsSettled,
+  fillsHole,
+} from "../util/patch/decisions";
+import { patchCreatesOrComposes } from "../util/patch/refresh";
+import { getExprRootGroupArgs } from "../util/patch/writers";
 import { addReasonExprs } from "../util/reasons";
 import { mergeReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import { callRuntime } from "../util/runtime";
+import { callRuntime, linkRuntimeFeature } from "../util/runtime";
 import runtimeInfo from "../util/runtime-info";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import {
@@ -116,6 +128,12 @@ export default {
       if (tagExtra[kStaticDisplay] === undefined) {
         addReasonExprs(ensureSlot(nodeBinding), tagExtra);
         addReasonExprs(ensureSlot(nodeBinding, SlotKind.BranchExpr), tagExtra);
+        tagExtra.rendersValue = true;
+        linkHolePatcher(tagSection, tagExtra, "patches/show");
+      } else if (isPatch()) {
+        onReasonsSettled(() => {
+          if (flushHides(tag)) linkRuntimeFeature("patches/show");
+        });
       }
     },
   },
@@ -128,13 +146,13 @@ export default {
         const staticDisplay = tagExtra[kStaticDisplay];
         if (staticDisplay === true) return;
 
-        if (staticDisplay === false) {
+        if (staticDisplay === false && !flushHides(tag)) {
           writer.writeTo(tag)`<t hidden>`;
           return;
         }
 
         const display = tag.node.attributes[0].value;
-        if (!t.isIdentifier(display)) {
+        if (staticDisplay === undefined && !t.isIdentifier(display)) {
           // Read once; referenced by both bracketing runtime calls.
           htmlDisplayRefs.set(
             tag.node,
@@ -145,8 +163,9 @@ export default {
       exit(tag) {
         const tagExtra = tag.node.extra!;
         const staticDisplay = tagExtra[kStaticDisplay];
+        const hidden = staticDisplay === false && !flushHides(tag);
 
-        if (staticDisplay === false) {
+        if (hidden) {
           writer.writeTo(tag)`</t>`;
         }
 
@@ -154,7 +173,7 @@ export default {
 
         const bodyStatements = tag.node.body.body;
 
-        if (staticDisplay !== undefined) {
+        if (staticDisplay || hidden) {
           replaceWithStatements(tag, bodyStatements);
           return;
         }
@@ -190,22 +209,41 @@ export default {
               ),
             );
 
+        const scopeId = getScopeIdIdentifier(tagSection);
+        const accessor = getScopeAccessorLiteral(nodeBinding);
+        let showEnd: t.Expression;
+        if (fillsHole(tagSection, tagExtra)) {
+          // A patched display's entry is keyed by the node's accessor and names
+          // the start marker's: a created scope finds the range by the two.
+          const start = tagExtra[kStartBinding];
+          const [mask, group] = getExprRootGroupArgs(tagSection, tagExtra);
+          showEnd = callRuntime(
+            "_show_end",
+            scopeId,
+            accessor,
+            display,
+            ...getPatchEndArgs(endArgs),
+            t.numericLiteral(1),
+            mask,
+            group,
+            start && getScopeAccessorLiteral(start, true),
+          );
+        } else {
+          showEnd = callRuntime(
+            "_show_end",
+            scopeId,
+            accessor,
+            display,
+            ...endArgs,
+          );
+        }
         // The runtime calls bracket the body's statements (rather than taking a
         // callback) so declarations in them stay readable by later statements.
-        const statements = [
+        replaceWithStatements(tag, [
           t.expressionStatement(showStart),
           ...bodyStatements,
-          t.expressionStatement(
-            callRuntime(
-              "_show_end",
-              getScopeIdIdentifier(tagSection),
-              getScopeAccessorLiteral(nodeBinding),
-              display,
-              ...endArgs,
-            ),
-          ),
-        ];
-        replaceWithStatements(tag, statements);
+          t.expressionStatement(showEnd),
+        ]);
       },
     },
     dom: {
@@ -242,6 +280,12 @@ export default {
   parseOptions: { controlFlow: true },
   types: runtimeInfo.name + "/tags/show.d.marko",
 } as Tag;
+
+// A scope a flush creates never runs the setup that hides a static `<show>`:
+// there it renders as a constant display, whose flush entry hides it.
+function flushHides(tag: t.NodePath<t.MarkoTag>) {
+  return isPatch() && patchCreatesOrComposes(getSection(tag));
+}
 
 function assertValidShow(tag: t.NodePath<t.MarkoTag>) {
   assertNoVar(tag);

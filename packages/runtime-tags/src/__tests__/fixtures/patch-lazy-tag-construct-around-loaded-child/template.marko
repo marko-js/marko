@@ -1,0 +1,11 @@
+import Outer from "./outer.marko" with { load: "render" }
+import Inner from "./inner.marko" with { load: "render" }
+
+<main>
+  <if=input.inner>
+    <Inner label=input.label n=9/>
+  </if>
+  <if=input.outer>
+    <Outer label=input.label/>
+  </if>
+</main>

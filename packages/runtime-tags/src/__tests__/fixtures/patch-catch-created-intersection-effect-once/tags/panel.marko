@@ -1,0 +1,14 @@
+static function boom(error: unknown): never {
+  throw error;
+}
+<try>
+  <p>${input.error ? boom(input.error) : input.label}</p>
+  <@catch|err|>
+    <const/text=`${input.label}: ${(err as Error).message}`/>
+    <b>${text}</b>
+    <script>
+      globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+      console.log("effect", text);
+    </script>
+  </@catch>
+</try>

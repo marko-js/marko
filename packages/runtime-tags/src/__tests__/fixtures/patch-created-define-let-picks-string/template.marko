@@ -1,0 +1,14 @@
+<const/on=true/>
+<define/Pick|{ start }: { start: boolean }|>
+  <let/flip=start/>
+  <const/one="one"/>
+  <const/two="two"/>
+  <const/pick=flip ? two : one/>
+  <if=on>
+    <b>${pick}</b>
+  </if>
+  <button onClick() { flip = false }>flip</button>
+</define>
+<if=input.show>
+  <Pick start=input.start/>
+</if>

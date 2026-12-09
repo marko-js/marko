@@ -1,12 +1,17 @@
 import type { PendingRender } from "../dom/queue";
 import type { Renderer } from "../dom/renderer";
 import type { SignalFn } from "../dom/signals";
-import type { AccessorProp } from "./accessor.debug";
+import type { AccessorProp, RendererProp } from "./accessor.debug";
 import * as ControlledType from "./constants/controlled-type";
+import * as IdHop from "./constants/id-hop";
 import * as NodeType from "./constants/node-type";
+import * as PatchPairing from "./constants/patch-pairing";
+import * as PatchRequestKind from "./constants/patch-request-kind";
+import * as PatchResponseProp from "./constants/patch-response-prop";
 import * as ReservedId from "./constants/reserved-id";
 import * as ResumeSymbol from "./constants/resume-symbol";
 import * as SignalKey from "./constants/signal-key";
+import * as UpdatesFrom from "./constants/updates-from";
 import * as WalkCode from "./constants/walk-code";
 import * as WalkRangeSize from "./constants/walk-range-size";
 export type Falsy = undefined | null | false | 0 | "";
@@ -23,7 +28,10 @@ export interface BranchScope extends Scope {
   [AccessorProp.TryBranch]: BranchScope | undefined;
   [AccessorProp.PendingRenders]: PendingRender[] | 0 | undefined;
   [AccessorProp.BranchRenders]: PendingRender | undefined;
-  [AccessorProp.DetachedAwait]: Renderer | 0 | undefined;
+  [AccessorProp.DetachedAwait]:
+    | Partial<Pick<Renderer, typeof RendererProp.Setup>>
+    | 0
+    | undefined;
   [AccessorProp.PendingScopes]: Scope[] | void;
 }
 export interface Scope {
@@ -52,19 +60,27 @@ export interface AwaitCounter {
   m?: (effects: unknown[]) => unknown[];
   i: number;
   c: () => void | 1;
+  // Runs the patch work waiting for the try's streamed body, in arrival order.
+  l?: () => void;
 }
 
 export {
   AccessorPrefix,
   AccessorProp,
   ClosureScopesProp,
+  PatchKey,
   ClosureSignalProp,
+  PatchPendingProp,
   PendingRenderProp,
+  RenderDataProp,
   RendererProp,
 } from "./accessor.debug";
 
 type NodeType = NodeType.Value;
 export { NodeType };
+
+type PatchResponseProp = PatchResponseProp.Value;
+export { PatchResponseProp };
 
 // Reserved character codes: 0-31 [control chars], 34 " [double quote],
 // 39 ' [single quote], 92 \ [backslash], 96 ` [backtick]
@@ -107,6 +123,9 @@ export interface Template {
     position?: InsertPosition,
   ): MountedTemplate;
   render(input?: Input): RenderedTemplate;
+  /** Renders a patch for a request `patchRequestKind` reads as `PatchRequestKind.Patch`, under `patchResponseHeaders`.
+   * @experimental The patch protocol may change in a minor release. */
+  patch(input?: Input, headers?: Headers): RenderedTemplate;
 }
 
 export interface MountedTemplate {
@@ -134,3 +153,15 @@ export type RenderedTemplate = PromiseLike<string> &
 
 type ControlledType = ControlledType.Value;
 export { ControlledType };
+
+type UpdatesFrom = UpdatesFrom.Value;
+export { UpdatesFrom };
+
+type IdHop = IdHop.Value;
+export { IdHop };
+
+type PatchPairing = PatchPairing.Value;
+export { PatchPairing };
+
+type PatchRequestKind = PatchRequestKind.Value;
+export { PatchRequestKind };

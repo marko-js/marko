@@ -1,0 +1,31 @@
+// template.marko
+let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
+let $load_Child_tag_input_label = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_label.mjs"), "_a");
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $load_Child_tag_input_label($scope.c, $scope._.d), "b0", 0, "b3", 0);
+const $catch_content__setup = ($scope) => {
+	$catch_content__input_label($scope);
+	$load_Child_setup($scope, $scope.c, $scope.b);
+};
+const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
+const $catch_content = _content$1("b2", "<b> </b><!><!>", "D l%/&", $catch_content__setup, $catch_content__$params);
+
+// child.marko
+var child_exports = /* @__PURE__ */ __exportAll({});
+const $template = "<button><!>:<!></button>";
+const $walks = " D%c%l";
+const $count = /*@__PURE__*/ _fill_let("a1", 6, ($scope) => _text($scope.c, $scope.g));
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
+	$count($scope, +$scope.g + 1);
+}));
+function $setup($scope) {
+	$count($scope, 0);
+	$setup__script($scope);
+}
+const $input_label = ($scope, input_label) => _text($scope.b, input_label);
+
+// v:child.marko.setup.js
+const _ = [
+	$template,
+	$walks,
+	$setup
+];

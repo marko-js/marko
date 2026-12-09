@@ -1,5 +1,5 @@
 import { types as t } from "@marko/compiler";
-import { getFile } from "@marko/compiler/babel-utils";
+import { getFile, getProgram } from "@marko/compiler/babel-utils";
 
 import { BindingType } from "../../util/bindings";
 import {
@@ -8,10 +8,12 @@ import {
   hasSharedUid,
 } from "../../util/generate-uid";
 import isStatic from "../../util/is-static";
-import { getMarkoOpts } from "../../util/marko-config";
+import { getMarkoOpts, isPatch } from "../../util/marko-config";
 import { writeModuleRegistrations } from "../../util/module-registrations";
 import { first, forEach } from "../../util/optional";
+import { getPatchFillBindings, patchCreates } from "../../util/patch/refresh";
 import { getReadReplacement } from "../../util/read-replacement";
+import { getSourcesForExpr } from "../../util/reasons";
 import { callRuntime, importRuntime } from "../../util/runtime";
 import {
   forEachSection,
@@ -21,6 +23,13 @@ import {
   type Section,
   sectionUtil,
 } from "../../util/sections";
+import {
+  buildShell,
+  buildShellMarker,
+  buildShellSetup,
+  getShells,
+  getShellSetup,
+} from "../../util/shell";
 import {
   addWriteScopeBuilder,
   getBindingGetterIdentifier,
@@ -32,6 +41,8 @@ import {
   writeSlot,
 } from "../../util/signals";
 import { findSectionSlot, SlotKind } from "../../util/slots";
+import { getSectionMeta, writeStructureExports } from "../../util/structure";
+import { toObjectProperty } from "../../util/to-property-name";
 import { traverseReplace } from "../../util/traverse";
 import type { TemplateVisitor } from "../../util/visitors";
 import { getScopeReasonStatement } from "../../util/write-guard";
@@ -133,10 +144,9 @@ export default {
       }
 
       writeHTMLResumeStatements(program);
+      const section = getSection(program);
       const statics: t.Statement[] = [];
-      const renderContent: t.Statement[] = [
-        getScopeReasonStatement(getSection(program)),
-      ];
+      const renderContent: t.Statement[] = [getScopeReasonStatement(section)];
 
       for (const child of program.get("body")) {
         if (!isStatic(child)) {
@@ -150,6 +160,52 @@ export default {
       program.node.body = statics;
 
       writeModuleRegistrations(program);
+
+      if (isPatch()) {
+        const shells = getShells();
+        // Naming the template's parts first lets its shells share them.
+        getSectionMeta(section);
+        // A caller's shell composes this template's setup ids as it composes
+        // its markup and walks.
+        program.node.body.push(
+          t.exportNamedDeclaration(
+            t.variableDeclaration("const", [
+              t.variableDeclarator(
+                t.identifier(program.node.extra.exportNames!.setup),
+                buildShellSetup(getShellSetup(section)),
+              ),
+            ]),
+          ),
+        );
+        // Branch shells register at server module load so patches can create
+        // them without the client bundling conditional content.
+        const shellProps: t.ObjectProperty[] = [];
+        for (const id in shells) {
+          const section = shells[id];
+          // A shell's id token is its setup ids; a lone `!` means setup for
+          // seeds alone: a root's, or a created scope's.
+          const setupIds =
+            (!section.parent || patchCreates(section)) &&
+            (buildShellMarker(section) ||
+              (getPatchFillBindings(section) && " !"));
+          shellProps.push(
+            toObjectProperty(
+              id,
+              buildShell(id, section, setupIds || undefined),
+            ),
+          );
+        }
+        // The root's shell is always among them.
+        program.node.body.push(
+          t.expressionStatement(
+            callRuntime("_shells", t.objectExpression(shellProps)),
+          ),
+        );
+        // A parent's shell composes this template's markup and walks, exported
+        // under the dom module's names once the shells have named their parts.
+        writeStructureExports(program);
+        forEachSection(registerClientReturn);
+      }
 
       const contentId = hasSharedUid("content") && ensureSharedUid("content");
       const contentFn = t.arrowFunctionExpression(
@@ -219,5 +275,25 @@ function replaceBindingReadNode(node: t.Node) {
       }
       break;
     }
+  }
+}
+
+// A dynamic tag's patch leaves its variable to the client where the rendered
+// template's or content's own state drives the `<return>`.
+function registerClientReturn(section: Section) {
+  const { returnValueExpr } = section;
+  if (returnValueExpr && getSourcesForExpr(returnValueExpr)?.state) {
+    getProgram().node.body.push(
+      t.expressionStatement(
+        callRuntime(
+          "_stateful_return",
+          t.stringLiteral(
+            section.parent
+              ? getResumeRegistryId(section, "content")
+              : getFile().metadata.marko.id,
+          ),
+        ),
+      ),
+    );
   }
 }

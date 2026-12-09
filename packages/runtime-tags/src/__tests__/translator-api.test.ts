@@ -8,7 +8,10 @@ import { decode } from "@jridgewell/sourcemap-codec";
 import * as compiler from "@marko/compiler";
 
 import * as translator from "../translator";
-import { domRuntimeFeatures } from "../translator/util/runtime";
+import {
+  domPatchRuntimeFeatures,
+  domRuntimeFeatures,
+} from "../translator/util/runtime";
 
 const require = createRequire(import.meta.url);
 
@@ -51,6 +54,27 @@ describe("runtime-tags/translator-api", () => {
       ]);
     });
 
+    it("leads with each side's patch entry for a patch build", () => {
+      assert.deepEqual(translator.getRuntimeEntryFiles("html", true, true), [
+        "@marko/runtime-tags/html/patch",
+        "@marko/runtime-tags/html",
+      ]);
+      assert.deepEqual(translator.getRuntimeEntryFiles("dom", true, true), [
+        "@marko/runtime-tags/dom/patch",
+        "@marko/runtime-tags/dom",
+        ...[...domRuntimeFeatures, ...domPatchRuntimeFeatures].map(
+          (feature) => `@marko/runtime-tags/dom/${feature}.feat`,
+        ),
+      ]);
+    });
+
+    it("returns the dom entries for every output but html", () => {
+      assert.deepEqual(
+        translator.getRuntimeEntryFiles("hydrate", true, true),
+        translator.getRuntimeEntryFiles("dom", true, true),
+      );
+    });
+
     it("includes both runtimes for the interop translator", () => {
       const interop = require("marko/translator") as ReturnType<
         typeof import("../translator/interop").createInteropTranslator
@@ -58,6 +82,18 @@ describe("runtime-tags/translator-api", () => {
       const entries = interop.getRuntimeEntryFiles("html", false);
       assert.ok(entries.includes("@marko/runtime-tags/debug/html"));
       assert.ok(entries.length > 1);
+    });
+
+    it("lists only the tags runtime for an interop patch build", () => {
+      const interop = require("marko/translator") as ReturnType<
+        typeof import("../translator/interop").createInteropTranslator
+      >;
+      for (const output of ["html", "dom"] as const) {
+        assert.deepEqual(
+          interop.getRuntimeEntryFiles(output, false, true),
+          translator.getRuntimeEntryFiles(output, false, true),
+        );
+      }
     });
   });
 
@@ -70,10 +106,10 @@ describe("runtime-tags/translator-api", () => {
         cache: new Map(),
         output: "html",
         optimize: true,
-        getTemplateId: () => 'my template;"id"',
+        getTemplateId: () => 'my template;"id"=a!b',
       },
     );
-    assert.ok(code.includes('"my%20template%3b%22id%22"'), code);
+    assert.ok(code.includes('"my%20template%3b%22id%22%3da%21b"'), code);
   });
 
   it("calls a tag named by its template's import through that import", () => {

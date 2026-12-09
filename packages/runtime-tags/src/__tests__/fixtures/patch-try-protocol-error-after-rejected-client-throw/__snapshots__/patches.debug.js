@@ -1,0 +1,21 @@
+// PATCH
+`packages/runtime-tags/src/__tests__/fixtures/patch-try-protocol-error-after-rejected-client-throw/template.marko_3*shell !;b%;<!><!><!>`
+{
+  "PatchBranch:#text/0": [{
+    "PatchSetupValues:": {
+      "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-try-protocol-error-after-rejected-client-throw/template.marko_3_open#1/fill": !0
+    }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-try-protocol-error-after-rejected-client-throw/template.marko_3*shell"],
+  "PatchChild:BranchScopes:#text/1": [{}, 1]
+}
+;CgM
+
+// PATCH
+{
+  "PatchBranch:#text/0": 0,
+  "PatchChild:BranchScopes:#text/1": [{
+    "PatchBranch:#text/0": [{
+      "PatchText:#text/0": "c"
+    }]
+  }, 1]
+}

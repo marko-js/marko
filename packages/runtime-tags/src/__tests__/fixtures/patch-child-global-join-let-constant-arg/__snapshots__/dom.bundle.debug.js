@@ -1,0 +1,26 @@
+// template.marko
+const $template = $template$1;
+const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1);
+function $setup($scope) {
+	$setup$1($scope["#childScope/0"]);
+	$input_n($scope["#childScope/0"], 1);
+}
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);
+
+// tags/panel.marko
+const $template = "<button>set</button><span> </span>";
+const $walks = " bD l";
+const $count__OR__value = /*@__PURE__*/ _or(7, ($scope) => _text($scope["#text/1"], $scope.count + $scope.value), "__tests__/tags/panel.marko_0_count#5_value#6/setup");
+const $count = /*@__PURE__*/ _fill_let("__tests__/tags/panel.marko_0_count#5/fill", "count/5", $count__OR__value);
+const $setup__script = _script("__tests__/tags/panel.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+	$count($scope, 5);
+}));
+function $setup($scope) {
+	$count($scope, 1);
+	$setup__script($scope);
+}
+const $value = /*@__PURE__*/ _const("value", $count__OR__value);
+const $input_n__$global_n = /*@__PURE__*/ _fill_global("__tests__/tags/panel.marko_0_input_n#4_$global_n#7", ($scope) => $value($scope, $scope.input_n + _debug_global_read($scope.$global, "n")), "n");
+const $input_n = /*@__PURE__*/ _const("input_n", $input_n__$global_n);
+const $input = ($scope, input) => $input_n($scope, input.n);
+var panel_default = /*@__PURE__*/ _template("__tests__/tags/panel.marko", $template, $walks, $setup, $input);

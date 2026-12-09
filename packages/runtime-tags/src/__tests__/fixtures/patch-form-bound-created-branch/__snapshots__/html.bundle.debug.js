@@ -1,0 +1,41 @@
+// template.marko
+const $template = "<form><input name=q><!></form><p> </p>";
+const $walks = "D b%lD l";
+const $setup = [["__tests__/template.marko_0_kept#7_$valueChange#8/setup"], ["__tests__/template.marko_0"]];
+_shells({
+	"__tests__/template.marko": "__tests__/template.marko __tests__/template.marko_0_kept#7_$valueChange#8/setup!__tests__/template.marko_0;D b%lD ;<form><input name=q><!></form><p> </p>",
+	"__tests__/template.marko_1*shell": "__tests__/template.marko_1*shell __tests__/template.marko_1_kept#0:7_$valueChange#0:8/setup!__tests__/template.marko_1; b bD ;<input name=detail><input name=copy><span> </span>"
+});
+var template_default = _template("__tests__/template.marko", (input) => {
+	const $scope0_reason = _scope_reason(), $cg__input_more = _client_guard($scope0_reason, 1);
+	const $scope0_id = _scope_id();
+	let kept = input.q;
+	const $valueChange = _resume_scoped((_new_kept) => kept = _new_kept, "__tests__/template.marko_0/valueChange2", $scope0_id);
+	_html(`<form><input${_attr_input_value($scope0_id, "#input/0", kept, $valueChange)} name=q>${_el_mark($scope0_id, "#input/0")}`);
+	_if(() => {
+		if (input.more) {
+			const $scope1_id = _scope_id();
+			let detail = input.more;
+			_html(`<input${_attr_input_value($scope1_id, "#input/0", detail, _resume_scoped((_new_detail) => detail = _new_detail, "__tests__/template.marko_1/valueChange3", $scope1_id), 3, $cg__input_more << 1, 0)} name=detail>${_el_mark($scope1_id, "#input/0")}<input${_attr_input_value($scope1_id, "#input/1", kept, $valueChange)} name=copy>${_el_mark($scope1_id, "#input/1")}<span>${_text_mark($scope1_id, "#text/2", detail, 1, $cg__input_more << 1, 0)}</span>`);
+			_script($scope1_id, "__tests__/template.marko_1");
+			$cg__input_more && _patch_render($scope1_id, "__tests__/template.marko_1_input_more#0:6/setup");
+			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:4", {
+				"ControlledHandler:#input/0": ["valueChange"],
+				"ControlledHandler:#input/1": ["valueChange"]
+			});
+			return 0;
+		}
+	}, $scope0_id, "#text/1", 1, _write_guard($scope0_reason, 1), 1, 0, 0, ["__tests__/template.marko_1*shell"], $scope0_reason, 1);
+	_html(`</form><p>${_text_mark($scope0_id, "#text/2", kept)}</p>`);
+	_script($scope0_id, "__tests__/template.marko_0");
+	_patch_write($scope0_id, "PatchWrite:$valueChange", $valueChange, 1);
+	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "__tests__/template.marko_0_kept#7/fill", kept);
+	_scope($scope0_id, {
+		kept: _write_if($scope0_reason, 1) && kept,
+		$valueChange
+	}, "__tests__/template.marko", 0, {
+		kept: "1:6",
+		$valueChange: 0,
+		"ControlledHandler:#input/0": ["valueChange"]
+	});
+}, 1);

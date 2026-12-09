@@ -1,0 +1,4 @@
+<try>
+  <${input.content}/>
+  <@catch|err|><p>${(err as Error).message}</p></@catch>
+</try>

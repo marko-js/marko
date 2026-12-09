@@ -1,0 +1,13 @@
+<let/writing=false/>
+<ul>
+  <for|message| of=input.messages by="id">
+    <li>${message.text}</li>
+  </for>
+</ul>
+<if=writing>
+  <form method="post">
+    <textarea name="text"/>
+    <button>Send</button>
+  </form>
+</if>
+<button.open onClick() { writing = true; }>Write</button>

@@ -1,0 +1,12 @@
+<if=input.show>
+  <let/flip=input.start/>
+  <const/one="one"/>
+  <const/two="two"/>
+  <const/pick=flip ? two : one/>
+  <const/add1=(v: number) => v + 1/>
+  <const/add2=(v: number) => v + 2/>
+  <const/add=flip ? add2 : add1/>
+  <b>${pick}</b>
+  <i>${add(10)}</i>
+  <button onClick() { flip = false }>flip</button>
+</if>

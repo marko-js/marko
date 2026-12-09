@@ -1,0 +1,11 @@
+<const/on=true/>
+<if=input.show>
+  <let/flip=input.start/>
+  <const/one=(v) => v + 1/>
+  <const/two=(v) => v + 2/>
+  <const/pick=flip ? two : one/>
+  <if=on>
+    <b>${pick(10)}</b>
+  </if>
+  <button onClick() { flip = true }>flip</button>
+</if>

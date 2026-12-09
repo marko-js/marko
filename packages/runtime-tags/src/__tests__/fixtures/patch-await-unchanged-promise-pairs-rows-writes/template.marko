@@ -1,0 +1,6 @@
+import { resolveAfter } from "../../utils/resolve";
+<for|i| of=[1, 2]>
+  <await|value|=resolveAfter(i, 1)>
+    <span>${value} ${input.label}</span>
+  </await>
+</for>

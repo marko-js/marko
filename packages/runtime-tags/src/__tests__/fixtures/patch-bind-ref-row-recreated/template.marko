@@ -1,0 +1,10 @@
+<let<null | { read(): string }>/held=null/>
+<let/shown="none"/>
+<for|item| of=input.items by="id">
+  <child
+    actions={ read: () => item.label }
+    label=item.label
+    hold(actions: { read(): string }) { held = actions }
+  />
+</for>
+<button.call onClick() { shown = held!.read() }>${shown}</button>

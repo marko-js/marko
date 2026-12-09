@@ -1,0 +1,21 @@
+<if=input.error>
+  <let/q="q"/>
+  <button.q onClick() { q += "!" }>${q}</button>
+  <define/Box|{ v }: { v: string }|>
+    <let/n=0/>
+    <button.inc onClick() { n++ }>${n}</button>
+    <script>
+      globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+      console.log("effect", n, v);
+    </script>
+  </define>
+  <Box v=q/>
+  <define/Label|{ v }: { v: string }|>
+    <let/m=1/>
+    <em>${v + m}</em>
+  </define>
+  <Label v=q/>
+</if>
+<else>
+  <p>ok</p>
+</else>

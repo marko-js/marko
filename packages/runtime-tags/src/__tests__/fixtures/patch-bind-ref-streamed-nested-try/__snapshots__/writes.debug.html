@@ -1,0 +1,87 @@
+<!--M_[--><!--M_!^3--><em>loading</em><!--M_!3--><!--M_]1 #text/0 3--><button
+  class=call>none<!--M_$1 #text/2--></button><!--M_$1 #button/1-->
+<t hidden M_=3><!--M_#b--></t>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [1, {
+      held: null,
+      "ClosureScopes:input_items/10": new Set
+    }, 1, {
+      _: _(1),
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-nested-try/template.marko_6*content"
+        ]
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-nested-try/template.marko_0 1"
+  ];
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=b><!--M_[-->
+  <h2>o1<!--M_$5 #text/0--></h2>
+  <!--M_[--><!--M_!^7--><em>inner</em><!--M_!7--><!--M_]5 #text/1 7--><!--M_]3 #text/0 5-->
+</t>
+<t hidden M_=7><!--M_#c--></t>
+<script>
+  M._.r.push(_ => [7, {
+    _: _(5),
+    "#PlaceholderContent": _._[
+      "packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-nested-try/template.marko_7*content"
+      ]
+  }]);
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=c><!--M_[--><!--M_[--><button class=hold>hold <!>
+      A1<!--M_$11 #text/1--></button><!--M_$11 #button/0--><!--M_[10--><button
+    class=hold>hold <!>
+      B1<!--M_$13 #text/1--></button><!--M_$13 #button/0--><!--M_]9 #text/0 12--><!--M_]7 #text/0 9-->
+</t>
+<script>
+  M._.r.push(_ => [10, {
+    item_label: "A1",
+    _: _(9),
+    "#childScope/0": _(11),
+    "#LoopKey": "a"
+  }, {
+    input: {
+      actions: {
+        read: _(10,
+          "packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-nested-try/template.marko_5/actions"
+          )
+      },
+      label: "A1",
+      hold: _(10,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-nested-try/template.marko_5/hold"
+        )
+    }
+  }, {
+    item_label: "B1",
+    _: _(9),
+    "#childScope/0": _(13),
+    "#LoopKey": "b"
+  }, {
+    input: {
+      actions: {
+        read: _(12,
+          "packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-nested-try/template.marko_5/actions"
+          )
+      },
+      label: "B1",
+      hold: _(12,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-nested-try/template.marko_5/hold"
+        )
+    }
+  }]);
+  M._.j.c = _ => {
+    _.push(
+      "packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-nested-try/tags/child.marko_0 11 13"
+      )
+  };
+  M._.w()
+</script>

@@ -1,0 +1,9 @@
+export interface Input {
+  rows: number[];
+  cols: number[];
+}
+<for|row, r| of=input.rows>
+  <for|col, c| of=input.cols>
+    <i data-r=r data-c=c/>
+  </for>
+</for>

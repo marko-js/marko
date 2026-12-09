@@ -1,0 +1,51 @@
+<button>0<!--M_$1 #text/1--></button><!--M_$1 #button/0--><!--M_[--><!--M_!^3--><em>loading</em><!--M_!3--><!--M_]1 #text/2 3-->
+<t hidden M_=3>
+  <section>
+    <!--M_[--><!--M_!^b--><!--M_[--><!--M_#c--><!--M_#d--><!--M_]5 #text/0 6--><!--M_!b--><!--M_]4 #text/0 5-->
+  </section>
+</t>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [1, {
+      count: 0,
+      "ClosureScopes:input_msg/11": new Set,
+      "ClosureScopes:input_show/12": new Set,
+      "ClosureScopes:input_promise/10": new Set,
+      "ClosureScopes:input_promise2/13": new Set
+    }, 1, {
+      _: _(1),
+      "#childScope/0": _(4),
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/patch-try-await-streaming-bodies-caught-by-first-in-content/template.marko_5*content"
+        ]
+    }, 1, {
+      "ConditionalRenderer:#text/0": "packages/runtime-tags/src/__tests__/fixtures/patch-try-await-streaming-bodies-caught-by-first-in-content/template.marko_2*content 3",
+      "#CatchContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/patch-try-await-streaming-bodies-caught-by-first-in-content/tags/boundary.marko_2*content"
+        ]
+    }, {
+      _: _(3)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-try-await-streaming-bodies-caught-by-first-in-content/template.marko_0 1"
+  ];
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=c><!--M_*6--><!--M_[-->
+  <div id=first>a<!--M_$8 #text/0--></div>
+  <!--M_]8 #text/1--><!--M_]6 #text/0 8-->
+</t>
+<t hidden M_=d><!--M_*6--><!--M_[-->
+  <div id=second>a<!--M_$9 #text/0--></div>
+  <!--M_]9 #text/1--><!--M_]6 #text/1 9-->
+</t>
+<script>
+  M._.r.push(_ => [9, {
+    "ClosureSignalIndex:input_msg/11": 1,
+    "ClosureSignalIndex:input_show/12": 1
+  }]);
+  M._.w()
+</script>

@@ -1,0 +1,7 @@
+<let/open=true/>
+<if=open>
+  <const/unit=$global.unit/>
+  <const/fmt=(b: string) => b + unit/>
+  <fmt-view fn=fmt/>
+</if>
+<button onClick() { open = !open }>t</button>

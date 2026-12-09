@@ -1,0 +1,8 @@
+<let/n=input.start/>
+<define/Row|{ v }|>
+  <button class="x" onClick() { n++ }>${v} ${n} ${input.label}</button>
+</define>
+<Row v=input.label/>
+<if=input.doc>
+  <body><p>document</p></body>
+</if>

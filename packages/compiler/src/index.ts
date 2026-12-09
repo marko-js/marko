@@ -125,6 +125,7 @@ export function getRuntimeEntryFiles(
     return translator.getRuntimeEntryFiles(
       output,
       globalConfig.optimize ?? shouldOptimize(),
+      globalConfig.patches,
     );
   }
 
