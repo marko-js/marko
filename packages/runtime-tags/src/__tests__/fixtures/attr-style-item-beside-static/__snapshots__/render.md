@@ -1,10 +1,10 @@
 # Render
 ```html
 <div
-  style="backgroundColor:blue;display:block"
+  style="background-color:blue;display:block"
 />
 <div
-  style="borderColor:blue"
+  style="border-color:blue"
 />
 <button />
 ```
@@ -15,10 +15,10 @@ document.querySelector("button").click();
 ```
 ```html
 <div
-  style="backgroundColor:blue;color:green;display:block"
+  style="background-color:blue;color:green;display:block"
 />
 <div
-  style="borderColor:blue;color:green"
+  style="border-color:blue;color:green"
 />
 <button />
 ```
@@ -34,10 +34,10 @@ document.querySelector("button").click();
 ```
 ```html
 <div
-  style="backgroundColor:blue;display:block"
+  style="background-color:blue;display:block"
 />
 <div
-  style="borderColor:blue"
+  style="border-color:blue"
 />
 <button />
 ```

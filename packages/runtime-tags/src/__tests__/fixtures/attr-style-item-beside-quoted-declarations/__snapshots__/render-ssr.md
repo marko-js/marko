@@ -4,13 +4,13 @@
   style="color:red';content:'a"
 />
 <div
-  style="background:url(data;color:x)"
+  style="background:url(data:image/png;color:x)"
 />
 <div
-  style="-Note:a\\;color:b"
+  style="--note:a\\;color:b"
 />
 <div
-  style="-Frame:4;-Ratio:16"
+  style="--frame:4:3;--ratio:16:9"
 />
 <div
   style="display:-webkit-box;display:flex"

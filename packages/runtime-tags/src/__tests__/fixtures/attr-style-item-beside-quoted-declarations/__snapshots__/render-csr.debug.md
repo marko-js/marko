@@ -4,13 +4,13 @@
   style="color:red';content:'a"
 />
 <div
-  style="background:url(data;color:x)"
+  style="background:url(data:image/png;color:x)"
 />
 <div
-  style="-Note:a\\;color:b"
+  style="--note:a\\;color:b"
 />
 <div
-  style="-Frame:4;-Ratio:16"
+  style="--frame:4:3;--ratio:16:9"
 />
 <div
   style="display:-webkit-box;display:flex"
@@ -23,13 +23,13 @@
   style="color:green;color:red\";content:\"a"
 />
 <div
-  style="background:url(\"data;color:green;color:x\")"
+  style="background:url(\"data:image/png;color:green;color:x\")"
 />
 <div
-  style="-Note:a\\;color:b;color:green"
+  style="--note:a\\;color:b;color:green"
 />
 <div
-  style="-Frame:4;-Ratio:16;color:green"
+  style="--frame:4:3;--ratio:16:9;color:green"
 />
 <div
   style="display:-webkit-box;display:flex"
