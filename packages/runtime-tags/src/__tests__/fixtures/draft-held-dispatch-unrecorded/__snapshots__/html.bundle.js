@@ -8,6 +8,7 @@ var template_default = _template("a", (input) => {
 	_html(`<p>${_text_mark($scope0_id, "a", q)}</p><a href=/x class=plain>plain</a>${_el_mark($scope0_id, "b")}<a href=/y class=go>go</a>${_el_mark($scope0_id, "c")}<button>type</button>${_el_mark($scope0_id, "d")}`);
 	_script($scope0_id, "a1");
 	_script($scope0_id, "a2");
+	_patch_write($scope0_id, "wk", go, 1);
 	_patch_let($scope0_id, "a3", q, 1, $scope0_reason, 0);
 	_scope($scope0_id, {
 		h: q,

@@ -4,7 +4,7 @@
   cAe: {
     pa: 1
   },
-  va6: "app"
+  Fa6: "app"
 }
 {
   cAe: {

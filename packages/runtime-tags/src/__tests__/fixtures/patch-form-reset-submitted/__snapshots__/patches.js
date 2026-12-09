@@ -15,7 +15,7 @@
     wEd: $,
     n3d: "red"
   },
-  va6: "n2"
+  Fa7: "n2"
 }
 
 // PATCH
@@ -35,5 +35,5 @@
     wEd: $,
     n3d: "red"
   },
-  va6: "n3"
+  Fa7: "n3"
 }

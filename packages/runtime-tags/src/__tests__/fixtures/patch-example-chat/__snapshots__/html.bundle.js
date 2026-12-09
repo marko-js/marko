@@ -11,7 +11,7 @@ var template_default = _template("a", (input) => {
 		msg = "";
 	}, "a0", $scope0_id);
 	let [send, pending] = _action($scope0_id, "a2");
-	_html(`<form method=POST action=/chat><input${_attr_input_value($scope0_id, "b", msg, _resume_scoped((_new_msg) => msg = _new_msg, "a1", $scope0_id))} name=msg>${_el_mark($scope0_id, "b")}<button${_attr("disabled", pending)}>Send</button>${_el_mark($scope0_id, "c")}`);
+	_html(`<form method=POST action=/chat><input${_attr_input_value($scope0_id, "b", msg, _resume_scoped((_new_msg) => msg = _new_msg, "a1", $scope0_id))} name=msg>${_el_mark($scope0_id, "b")}<button${_attr("disabled", pending, $scope0_id, "c", 0, 0)}>Send</button>${_el_mark($scope0_id, "c")}`);
 	_if(() => {
 		if (input.flash?.issues?.msg) {
 			const $scope1_id = _scope_id();
@@ -24,6 +24,8 @@ var template_default = _template("a", (input) => {
 	_html(`</form>${_el_mark($scope0_id, "a")}`);
 	_script($scope0_id, "a5");
 	_script($scope0_id, "a6");
+	_patch_write($scope0_id, "wn", $sendFn, 1);
+	_patch_write($scope0_id, "wp", send, 1);
 	_patch_let($scope0_id, "a7", msg, 1, $scope0_reason, 0);
 	_scope($scope0_id, {
 		l: msg,

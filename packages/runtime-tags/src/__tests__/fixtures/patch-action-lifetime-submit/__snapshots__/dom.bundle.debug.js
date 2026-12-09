@@ -10,7 +10,7 @@ const $if_content__setup = ($scope) => {
 	$await_content($scope);
 };
 const $if = /*@__PURE__*/ _if("#text/2", "<!><!><!>", "b%", $if_content__setup);
-const $receipt = _let("receipt/3", ($scope) => {
+const $receipt = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_receipt#3/fill", "receipt/3", ($scope) => {
 	$if($scope, $scope.receipt ? 0 : 1);
 	$if_content__receipt($scope);
 });

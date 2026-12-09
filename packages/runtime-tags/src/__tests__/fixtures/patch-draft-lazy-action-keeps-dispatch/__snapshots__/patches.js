@@ -1,4 +1,4 @@
 // PATCH
 {
-  vb1: "ready"
+  Fb2: "ready"
 }

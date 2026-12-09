@@ -13,7 +13,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		});
 	}, "__tests__/template.marko_0/sendFn2", $scope0_id);
 	let [send, pending] = _action($scope0_id, "__tests__/template.marko_0_$pattern#5/action");
-	_html(`<form method=POST action=/send><button>${_text_mark($scope0_id, "#text/1", pending ? "sending" : "send")}</button></form>${_el_mark($scope0_id, "#form/0")}`);
+	_html(`<form method=POST action=/send><button>${_text_mark($scope0_id, "#text/1", pending ? "sending" : "send", 1, 0, 0)}</button></form>${_el_mark($scope0_id, "#form/0")}`);
 	_if(() => {
 		if (receipt) {
 			const $scope1_id = _scope_id();
@@ -27,6 +27,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/2");
 	_script($scope0_id, "__tests__/template.marko_0_send#6");
+	_patch_write($scope0_id, "PatchWrite:$sendFn", $sendFn, 1);
+	_patch_write($scope0_id, "PatchWrite:send", send, 1);
+	_patch_let($scope0_id, "__tests__/template.marko_0_receipt#3/fill", receipt);
 	_scope($scope0_id, {
 		$sendFn,
 		send

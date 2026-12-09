@@ -11,6 +11,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<p>${_text_mark($scope0_id, "#text/0", q)}</p><a href=/x class=plain>plain</a>${_el_mark($scope0_id, "#a/1")}<a href=/y class=go>go</a>${_el_mark($scope0_id, "#a/2")}<button>type</button>${_el_mark($scope0_id, "#button/3")}`);
 	_script($scope0_id, "__tests__/template.marko_0_go#10");
 	_script($scope0_id, "__tests__/template.marko_0");
+	_patch_write($scope0_id, "PatchWrite:go", go, 1);
 	_patch_let($scope0_id, "__tests__/template.marko_0_q#7/fill", q, 1, $scope0_reason, 0);
 	_scope($scope0_id, {
 		q,

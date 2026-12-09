@@ -4,20 +4,17 @@ const $setup = [[[
 	"a13",
 	"",
 	"a4"
-], ["Pe", "a8"]], ["a5", "a6"]];
+], ["Pe", "a10"]], ["a5", "a6"]];
 _shells({
-	a8: "a8;D ;<em> </em>",
-	a9: "a9;D ;<s> </s>",
-	a10: "a10;D ;<b> </b>",
-	a11: "a11;D ;<b> </b>",
-	a12: "a12;D ;<s> </s>",
+	a10: "a10;D ;<em> </em>",
+	a11: "a11;D ;<s> </s>",
+	a12: "a12;D ;<b> </b>",
 	a13: [[[
-		["Pa", "a10"],
-		["Pb", "a9"],
+		["Pa", "a12"],
+		["Pb", "a11"],
 		"a2",
 		"a3"
 	]], ";b%b%;<!><!><!><!>"],
-	a14: "a14;D ;<em> </em>",
 	a: [$setup, ";D l b b%bD%;<p> </p><button>load</button><button>type</button><!><div><!></div>"]
 });
 var template_default = _template("a", (input) => {
@@ -65,7 +62,11 @@ var template_default = _template("a", (input) => {
 	_html("</div>");
 	_script($scope0_id, "a5");
 	_script($scope0_id, "a6");
-	_patch_let($scope0_id, "a7", label, 1, 0, 0);
+	_patch_write($scope0_id, "wj", $loadFn, 1);
+	_patch_write($scope0_id, "wl", load, 1);
+	_patch_let($scope0_id, "a7", value);
+	_patch_let($scope0_id, "a8", other);
+	_patch_let($scope0_id, "a9", label, 1, 0, 0);
 	_scope($scope0_id, {
 		h: label,
 		j: $loadFn,

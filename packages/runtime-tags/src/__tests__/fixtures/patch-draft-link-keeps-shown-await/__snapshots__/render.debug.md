@@ -69,3 +69,27 @@ UPDATE: .status::text "ready" => "loading"
 ```
 UPDATE: ul::text "page 1 books" => "page 2 books"
 ```
+
+# Update
+```html
+<a
+  href="?page=3"
+>
+  Next
+</a>
+<p>
+  Page 2
+</p>
+<p
+  class="status"
+>
+  ready
+</p>
+<ul>
+  page 2 books
+</ul>
+```
+## Change
+```
+UPDATE: .status::text "loading" => "ready"
+```

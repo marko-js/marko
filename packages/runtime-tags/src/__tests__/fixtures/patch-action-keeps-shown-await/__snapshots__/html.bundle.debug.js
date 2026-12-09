@@ -11,15 +11,12 @@ _shells({
 	"__tests__/template.marko_5*content": "__tests__/template.marko_5*content;D ;<em> </em>",
 	"__tests__/template.marko_4*content": "__tests__/template.marko_4*content;D ;<s> </s>",
 	"__tests__/template.marko_3*content": "__tests__/template.marko_3*content;D ;<b> </b>",
-	"__tests__/template.marko_1_#text#0/await": "__tests__/template.marko_1_#text#0/await;D ;<b> </b>",
-	"__tests__/template.marko_1_#text#1/await": "__tests__/template.marko_1_#text#1/await;D ;<s> </s>",
 	"__tests__/template.marko_1*content": [[[
 		["PatchAwaitBody:#text/0", "__tests__/template.marko_3*content"],
 		["PatchAwaitBody:#text/1", "__tests__/template.marko_4*content"],
 		"__tests__/template.marko_1_value#0:5/subscribe",
 		"__tests__/template.marko_1_other#0:6/subscribe"
 	]], ";b%b%;<!><!><!><!>"],
-	"__tests__/template.marko_0_#text#4/await": "__tests__/template.marko_0_#text#4/await;D ;<em> </em>",
 	"__tests__/template.marko": [$setup, ";D l b b%bD%;<p> </p><button>load</button><button>type</button><!><div><!></div>"]
 });
 var template_default = _template("__tests__/template.marko", (input) => {
@@ -67,6 +64,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("</div>");
 	_script($scope0_id, "__tests__/template.marko_0");
 	_script($scope0_id, "__tests__/template.marko_0_load#11");
+	_patch_write($scope0_id, "PatchWrite:$loadFn", $loadFn, 1);
+	_patch_write($scope0_id, "PatchWrite:load", load, 1);
+	_patch_let($scope0_id, "__tests__/template.marko_0_value#5/fill", value);
+	_patch_let($scope0_id, "__tests__/template.marko_0_other#6/fill", other);
 	_patch_let($scope0_id, "__tests__/template.marko_0_label#7/fill", label, 1, 0, 0);
 	_scope($scope0_id, {
 		label,

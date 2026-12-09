@@ -8,7 +8,7 @@ const $if_content__setup = ($scope) => {
 	$await_content($scope);
 };
 const $if = /*@__PURE__*/ _if(2, "<!><!><!>", "b%", $if_content__setup);
-const $receipt = _let(3, ($scope) => {
+const $receipt = /*@__PURE__*/ _fill_let("a3", 3, ($scope) => {
 	$if($scope, $scope.d ? 0 : 1);
 	$if_content__receipt($scope);
 });

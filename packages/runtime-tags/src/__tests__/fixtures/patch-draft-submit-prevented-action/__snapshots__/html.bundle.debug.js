@@ -17,6 +17,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let [send] = _action($scope0_id, "__tests__/template.marko_0_$pattern#10/action");
 	_html(`<form method=POST action=/send><input${_attr_input_value($scope0_id, "#input/1", msg, _resume_scoped((_new_msg) => msg = _new_msg, "__tests__/template.marko_0/valueChange", $scope0_id))} name=msg>${_el_mark($scope0_id, "#input/1")}</form>${_el_mark($scope0_id, "#form/0")}<p>${_text_mark($scope0_id, "#text/2", msg)}</p><a href=/x>link</a>${_el_mark($scope0_id, "#a/3")}`);
 	_script($scope0_id, "__tests__/template.marko_0");
+	_patch_write($scope0_id, "PatchWrite:$sendFn", $sendFn, 1);
+	_patch_write($scope0_id, "PatchWrite:send", send, 1);
 	_patch_let($scope0_id, "__tests__/template.marko_0_msg#7/fill", msg, 1, $scope0_reason, 0);
 	_scope($scope0_id, {
 		msg,

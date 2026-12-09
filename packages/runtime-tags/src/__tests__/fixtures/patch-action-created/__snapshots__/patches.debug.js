@@ -7,7 +7,7 @@
       "PatchBind:$sendFn": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1/sendFn2",
       "PatchBind:send": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_$pattern#6/action"
     },
-    "PatchLet:packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_msg#3/fill": "hello"
+    "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_msg#3/fill": "hello"
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1*shell"]
 }
 ;BAE
@@ -20,6 +20,6 @@
       "PatchBind:$sendFn": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1/sendFn2",
       "PatchBind:send": "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_$pattern#6/action"
     },
-    "PatchLet:packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_msg#3/fill": "echo"
+    "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1_msg#3/fill": "echo"
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-action-created/template.marko_1*shell"]
 }

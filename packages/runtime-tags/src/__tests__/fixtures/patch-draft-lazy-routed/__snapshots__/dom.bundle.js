@@ -7,7 +7,7 @@ const $if_content__setup = ($scope) => {
 	$load_Child_setup($scope, $scope.b, $scope.a);
 };
 const $if = /*@__PURE__*/ _if(1, "<!><!><!>", "b%/&", $if_content__setup);
-const $open = _let(5, ($scope) => $if($scope, $scope.f ? 0 : 1));
+const $open = /*@__PURE__*/ _fill_let("b2", 5, ($scope) => $if($scope, $scope.f ? 0 : 1));
 const $setup__script = _script("b1", ($scope) => _on($scope.a, "click", function() {
 	$open($scope, true);
 }));

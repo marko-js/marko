@@ -9,7 +9,7 @@ const $setup__script$1 = _script("b1", ($scope) => _on($scope.a, "click", functi
 
 // template.marko
 const $if_content2__$pattern = _action(_let(1, ($scope) => $if_content2__fromParentSection($scope, $scope.b[0])), ($scope) => $scope._.l, 0, "a4");
-const $if_content2__handlerB = /*@__PURE__*/ _if_closure(0, 0, ($scope) => $if_content2__$pattern($scope, $scope._.l), "a11");
+const $if_content2__handlerB = /*@__PURE__*/ _if_closure(0, 0, ($scope) => $if_content2__$pattern($scope, $scope._.l), "a13");
 const $if_content2__setup__script = _script("a5", ($scope) => _on($scope.a, "click", function() {
 	$scope.c("s");
 }));
@@ -37,14 +37,14 @@ const $handlerB2 = /*@__PURE__*/ _const(11, ($scope) => {
 	$which__OR__handlerA__OR__handlerB($scope);
 	$if_content2__handlerB($scope);
 });
-const $log = _let(8, ($scope) => {
+const $log = /*@__PURE__*/ _fill_let("a10", 8, ($scope) => {
 	_text($scope.e, $scope.i.join(", "));
 	$handlerA2($scope, $handlerA($scope));
 	$handlerB2($scope, $handlerB($scope));
 });
-const $which = _let(9, $which__OR__handlerA__OR__handlerB);
+const $which = /*@__PURE__*/ _fill_let("a11", 9, $which__OR__handlerA__OR__handlerB);
 const $if2 = /*@__PURE__*/ _if(1, "<button class=created>created</button>", " ", $if_content__setup);
-const $show = _let(18, ($scope) => $if2($scope, $scope.s ? 0 : 1));
+const $show = /*@__PURE__*/ _fill_let("a12", 18, ($scope) => $if2($scope, $scope.s ? 0 : 1));
 const $setup__script = _script("a9", ($scope) => {
 	_on($scope.c, "click", function() {
 		$show($scope, true);

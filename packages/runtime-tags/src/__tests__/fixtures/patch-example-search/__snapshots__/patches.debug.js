@@ -4,7 +4,7 @@
   "PatchChild:BranchScopes:#text/4": {
     "PatchPending:#text/0": 1
   },
-  "PatchLet:packages/runtime-tags/src/__tests__/fixtures/patch-example-search/template.marko_0_q#9/fill": "app"
+  "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-example-search/template.marko_0_q#9/fill": "app"
 }
 {
   "PatchChild:BranchScopes:#text/4": {

@@ -55,5 +55,4 @@ await new Promise(setImmediate);
 REMOVE: b
 UPDATE: p::text "loading" => "idle"
 INSERT: s
-UPDATE: s::text " " => "refused"
 ```

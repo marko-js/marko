@@ -48,15 +48,15 @@ const $handlerB2 = /*@__PURE__*/ _const("handlerB", ($scope) => {
 	$which__OR__handlerA__OR__handlerB($scope);
 	$if_content2__handlerB($scope);
 });
-const $log = _let("log/8", ($scope) => {
+const $log = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_log#8/fill", "log/8", ($scope) => {
 	_text($scope["#text/4"], $scope.log.join(", "));
 	$handlerA2($scope, $handlerA($scope));
 	$handlerB2($scope, $handlerB($scope));
 });
-const $which = _let("which/9", $which__OR__handlerA__OR__handlerB);
+const $which = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_which#9/fill", "which/9", $which__OR__handlerA__OR__handlerB);
 const $if = /*@__PURE__*/ _if("#text/0", "<button class=section>section</button>", " ", $if_content2__setup);
 const $if2 = /*@__PURE__*/ _if("#text/1", "<button class=created>created</button>", " ", $if_content__setup);
-const $show = _let("show/18", ($scope) => $if2($scope, $scope.show ? 0 : 1));
+const $show = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_show#18/fill", "show/18", ($scope) => $if2($scope, $scope.show ? 0 : 1));
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_on($scope["#button/2"], "click", function() {
 		$show($scope, true);

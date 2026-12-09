@@ -3,8 +3,8 @@
   cAd: {
     pa: 1
   },
-  va3: 2,
-  va4: "ready"
+  Fa3: 2,
+  Fa4: "ready"
 }
 {
   cAd: {

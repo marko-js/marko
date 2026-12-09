@@ -38,5 +38,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id, "#text/1");
 	_script($scope0_id, "__tests__/template.marko_0");
 	$fg__input_status && _patch_render($scope0_id, "__tests__/template.marko_1_input_status#0:4/setup", "input_status");
+	_patch_let($scope0_id, "__tests__/template.marko_0_open#5/fill", open);
 	_scope($scope0_id, { input_status: input.status }, "__tests__/template.marko", 0, { input_status: ["input.status"] }) || $fg__input_status && _patch_write($scope0_id, "PatchMarkedWrite:input_status", input.status, !_server_guard($scope0_reason, 0));
 }, 1);

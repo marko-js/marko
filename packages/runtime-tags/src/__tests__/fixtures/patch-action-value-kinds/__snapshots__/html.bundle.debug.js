@@ -77,6 +77,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_patch_child_end();
 	_html(`<p>${_text_mark($scope0_id, "#text/4", log.join(", "))}</p><button class=const>const</button>${_el_mark($scope0_id, "#button/5")}<button class=picked>picked</button>${_el_mark($scope0_id, "#button/6")}<button class=flip>flip</button>${_el_mark($scope0_id, "#button/7")}`);
 	_script($scope0_id, "__tests__/template.marko_0");
+	_patch_let($scope0_id, "__tests__/template.marko_0_log#8/fill", log);
+	_patch_let($scope0_id, "__tests__/template.marko_0_which#9/fill", which);
+	_patch_let($scope0_id, "__tests__/template.marko_0_show#18/fill", show);
 	_scope($scope0_id, {
 		log,
 		which,

@@ -12,9 +12,9 @@
     }
   }
 }
-;CgE
+;CAE
 
-// PATCH holding CgE
+// PATCH holding CAE
 {
   n2b: $,
   bd: 0,
@@ -30,7 +30,7 @@
   }
 }
 
-// PATCH holding CgE
+// PATCH holding CAE
 {
   n2b: $,
   bd: 0,

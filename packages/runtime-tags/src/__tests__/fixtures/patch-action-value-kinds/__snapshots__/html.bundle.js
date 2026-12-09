@@ -24,7 +24,7 @@ const $setup = [
 ];
 _shells({
 	a: [$setup, `;${((_w0) => `b%b%b b/${_w0}&D l b b b`)(" b")};${((_w0) => `<!><!><!><button class=show>show</button>${_w0}<p> </p><button class=const>const</button><button class=picked>picked</button><button class=flip>flip</button>`)($template)}`],
-	a6: "a6 a11!a5; ;<button class=section>section</button>"
+	a6: "a6 a13!a5; ;<button class=section>section</button>"
 });
 var template_default = _template("a", (input) => {
 	_scope_reason();
@@ -53,6 +53,7 @@ var template_default = _template("a", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "a", 1, 0, 1, 0, 0, ["a6"], 0, 0);
+	let show = false;
 	_if(() => {}, $scope0_id, "b", 1, 1, 0, 0, 1);
 	_html(`<button class=show>show</button>${_el_mark($scope0_id, "c")}`);
 	_set_scope_reason(2);
@@ -61,6 +62,9 @@ var template_default = _template("a", (input) => {
 	_patch_child_end();
 	_html(`<p>${_text_mark($scope0_id, "e", log.join(", "))}</p><button class=const>const</button>${_el_mark($scope0_id, "f")}<button class=picked>picked</button>${_el_mark($scope0_id, "g")}<button class=flip>flip</button>${_el_mark($scope0_id, "h")}`);
 	_script($scope0_id, "a9");
+	_patch_let($scope0_id, "a10", log);
+	_patch_let($scope0_id, "a11", which);
+	_patch_let($scope0_id, "a12", show);
 	_scope($scope0_id, {
 		i: log,
 		j: which,

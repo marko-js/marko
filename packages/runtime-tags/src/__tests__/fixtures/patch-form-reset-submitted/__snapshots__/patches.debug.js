@@ -15,7 +15,7 @@
     "PatchWrite:ControlledHandler:#select/3": $,
     "PatchControl:3#select/3": "red"
   },
-  "PatchLet:packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0_note#29/fill": "n2"
+  "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0_note#29/fill": "n2"
 }
 
 // PATCH
@@ -35,5 +35,5 @@
     "PatchWrite:ControlledHandler:#select/3": $,
     "PatchControl:3#select/3": "red"
   },
-  "PatchLet:packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0_note#29/fill": "n3"
+  "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-submitted/template.marko_0_note#29/fill": "n3"
 }

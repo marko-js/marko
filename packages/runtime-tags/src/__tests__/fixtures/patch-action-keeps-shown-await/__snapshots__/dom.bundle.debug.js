@@ -20,12 +20,12 @@ const $try_content__other = /*@__PURE__*/ _closure_get("other/13", ($scope) => $
 const $await_content3 = /*@__PURE__*/ _await_content("#text/4", "<em> </em>", "D ");
 const $await_promise = /*@__PURE__*/ _await_promise("#text/4", $await_content3__$params);
 const $value__closure = /*@__PURE__*/ _closure($try_content__value);
-const $value = _let("value/5", ($scope) => {
+const $value = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_value#5/fill", "value/5", ($scope) => {
 	$await_promise($scope, $scope.value);
 	$value__closure($scope);
 });
 const $other__closure = /*@__PURE__*/ _closure($try_content__other);
-const $other = _let("other/6", $other__closure);
+const $other = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_other#6/fill", "other/6", $other__closure);
 const $label = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_label#7/fill", "label/7", ($scope) => _text($scope["#text/0"], $scope.label));
 const $pattern2 = _action_resume(_let("$pattern/10", ($scope) => $load($scope, $scope.$pattern[0])), ($scope) => $scope.$loadFn, 0, "__tests__/template.marko_0_$pattern#10/action");
 const $loadFn3 = /*@__PURE__*/ _const("$loadFn", ($scope) => $pattern2($scope, $scope.$loadFn));

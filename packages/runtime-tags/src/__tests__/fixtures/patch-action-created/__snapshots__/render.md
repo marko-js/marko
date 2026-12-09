@@ -13,8 +13,7 @@
 ```
 ## Change
 ```
-INSERT: a
-INSERT: p
+INSERT: a, p
 ```
 
 # Update `{"show":true,"msg":"echo"}`

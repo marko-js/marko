@@ -9,7 +9,6 @@ const $setup = [[[
 ]], ["__tests__/template.marko_0"]];
 _shells({
 	"__tests__/template.marko_3*content": "__tests__/template.marko_3*content;D ;<ul> </ul>",
-	"__tests__/template.marko_1_#text#0/await": "__tests__/template.marko_1_#text#0/await;D ;<ul> </ul>",
 	"__tests__/template.marko_1*content": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_3*content"]]], ";b%;<!><!><!>"],
 	"__tests__/template.marko": [$setup, "; bDb%lD l%;<a>Next</a><p>Page <!></p><p class=status> </p><!><!>"]
 });
@@ -27,7 +26,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope3_id = _scope_id();
 			_html(`<ul>${_text_mark($scope3_id, "#text/0", books, _write_guard($scope0_reason, 2), $scope0_reason, 2)}</ul>`);
 			_scope($scope3_id, {}, "__tests__/template.marko", "10:4");
-		}, 1, 2, 1, 0, $scope0_reason, 2);
+		}, 1, 0, 1, 0, $scope0_reason, 2);
 		_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope1_id, "__tests__/template.marko_1_input_books#0:8/subscribe", 1);
 		$wi__input_books && _subscribe(_unfilled_if($scope0_reason, 2) && $input_books__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "9:2"), _client_guard($scope0_reason, 2) && "__tests__/template.marko_1_input_books#0:8/subscribe", 0);
 		$wi__input_books && _resume_branch($scope1_id);

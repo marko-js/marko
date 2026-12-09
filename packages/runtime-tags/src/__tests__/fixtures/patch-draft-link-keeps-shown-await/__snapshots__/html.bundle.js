@@ -1,14 +1,13 @@
 // template.marko
 const $setup = [[[
 	"Td",
-	"a7",
+	"a6",
 	"",
 	"a1"
 ]], ["a2"]];
 _shells({
 	a5: "a5;D ;<ul> </ul>",
-	a6: "a6;D ;<ul> </ul>",
-	a7: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
+	a6: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
 	a: [$setup, "; bDb%lD l%;<a>Next</a><p>Page <!></p><p class=status> </p><!><!>"]
 });
 var template_default = _template("a", (input) => {
@@ -25,7 +24,7 @@ var template_default = _template("a", (input) => {
 			const $scope3_id = _scope_id();
 			_html(`<ul>${_text_mark($scope3_id, "a", books, _write_guard($scope0_reason, 2), $scope0_reason, 2)}</ul>`);
 			_scope($scope3_id, {});
-		}, 1, 2, 1, 0, $scope0_reason, 2);
+		}, 1, 0, 1, 0, $scope0_reason, 2);
 		_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope1_id, "a0", 1);
 		$wi__input_books && _subscribe(_unfilled_if($scope0_reason, 2) && $input_books__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 2) && "a0", 0);
 		$wi__input_books && _resume_branch($scope1_id);

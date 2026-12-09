@@ -14,6 +14,8 @@ var template_default = _template("a", (input) => {
 	let [send] = _action($scope0_id, "a2");
 	_html(`<form method=POST action=/send><input${_attr_input_value($scope0_id, "b", msg, _resume_scoped((_new_msg) => msg = _new_msg, "a1", $scope0_id))} name=msg>${_el_mark($scope0_id, "b")}</form>${_el_mark($scope0_id, "a")}<p>${_text_mark($scope0_id, "c", msg)}</p><a href=/x>link</a>${_el_mark($scope0_id, "d")}`);
 	_script($scope0_id, "a3");
+	_patch_write($scope0_id, "wj", $sendFn, 1);
+	_patch_write($scope0_id, "wl", send, 1);
 	_patch_let($scope0_id, "a4", msg, 1, $scope0_reason, 0);
 	_scope($scope0_id, {
 		h: msg,

@@ -10,6 +10,7 @@ var template_default = _template("a", (input) => {
 	let [next, pending] = _action($scope0_id, "a1");
 	_html(`<a${_attr("href", `?page=${page + 1}`)}>Next</a>${_el_mark($scope0_id, "a")}<p${pending ? " class=pending" : ""}>Page ${_text_mark($scope0_id, "c", page, 2)}</p>${_el_mark($scope0_id, "b")}`);
 	_script($scope0_id, "a2");
+	_patch_write($scope0_id, "wf", input.page, 1);
 	_patch_let($scope0_id, "a3", page, 1, $scope0_reason, 0);
 	_scope($scope0_id, {
 		g: page,

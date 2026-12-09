@@ -2,7 +2,7 @@
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 const $if_content__setup = ($scope) => $load_Child_setup($scope, $scope.b, $scope.a);
 const $if = /*@__PURE__*/ _if(3, "<!><!><!>", "b%/&", $if_content__setup);
-const $open = _let(7, ($scope) => $if($scope, $scope.h ? 0 : 1));
+const $open = /*@__PURE__*/ _fill_let("b1", 7, ($scope) => $if($scope, $scope.h ? 0 : 1));
 const $setup__script = _script("b0", ($scope) => {
 	_on($scope.a, "click", function() {
 		$open($scope, true);
@@ -11,7 +11,7 @@ const $setup__script = _script("b0", ($scope) => {
 		$status($scope, "loading");
 	});
 });
-const $status = /*@__PURE__*/ _fill_draft("b1", 8, ($scope) => _text($scope.c, $scope.i));
+const $status = /*@__PURE__*/ _fill_draft("b2", 8, ($scope) => _text($scope.c, $scope.i));
 
 // child.marko
 const $template = "<button class=go> </button>";
