@@ -2059,6 +2059,7 @@ function addDelimitedAttrObject(
   obj: t.ObjectExpression,
   meta: DelimitedAttrMeta,
 ) {
+  // Checked up front: the loop below stops at a spread, before the keys after it.
   if (name === "style") {
     for (const prop of obj.properties) assertKebabStyleKey(tag, prop);
   }
