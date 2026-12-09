@@ -1,0 +1,36 @@
+<let/mounted=false>
+<script>mounted = true;</script>
+<let/saved="no">
+<message message=input.message>
+  <@text>
+    <if=input.editing>
+      <let/value=input.message.text>
+      <form onSubmit(e) { e.preventDefault(); }>
+        <text-area
+          label="Message"
+          value:=value
+          onKeyDown(e) {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              $submitButton().click();
+            } else if (e.key === "Escape") {
+              e.preventDefault();
+              $cancelButton().click();
+            }
+          }
+        >
+          <@actions>
+            <btn/$cancelButton type="button" label="Cancel" onClick() { saved = "cancel:" + input.message.id }>
+              <@icon><i>x</i></@icon>
+            </btn>
+            <btn/$submitButton type="button" label="Save" disabled=mounted && !value.length onClick() { saved = "save:" + input.message.id }>
+              <@icon><i>s</i></@icon>
+            </btn>
+          </@actions>
+        </text-area>
+      </form>
+    </if>
+    <else>${input.message.text}</else>
+  </@text>
+</message>
+<output data-id=input.message.id>${saved}</output>

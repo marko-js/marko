@@ -1,0 +1,10 @@
+<await|x|=input.promise>
+  <input.v value=input.label>
+  <input.c type="checkbox" checked=input.on>
+  <textarea>${input.label}</textarea>
+  <select value=input.label>
+    <option value="L">L</option>
+    <option value=input.label>${input.label}</option>
+  </select>
+  <p>${x}</p>
+</await>

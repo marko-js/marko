@@ -1,0 +1,10 @@
+<let/open=true/>
+<button onClick() { open = !open }>toggle</button>
+<if=open>
+  <await|a|=input.outer>
+    <b>${a}</b>
+    <await|n|=input.inner>
+      <em>${n}</em>
+    </await>
+  </await>
+</if>

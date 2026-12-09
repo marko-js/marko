@@ -17,6 +17,9 @@ import { resolveCursorPosition } from "./resolve-cursor-position";
 import { isResuming } from "./resume";
 
 let inputType = "";
+// Set while a navigation resets the form it submitted (`resetSubmitted`): each
+// controlled field takes what it shows as its default, so the reset leaves it.
+let keepControlled: void | 1;
 
 export function _attr_input_checked_default(
   scope: Scope,
@@ -84,7 +87,9 @@ export function _attr_input_checked_script(
     const checkedChange = scope[
       AccessorPrefix.ControlledHandler + nodeAccessor
     ] as undefined | ((value: unknown) => unknown);
-    if (checkedChange) {
+    if (keepControlled) {
+      if (checkedChange) el.defaultChecked = el.checked;
+    } else if (checkedChange) {
       const newValue = el.checked;
       el.checked = !newValue;
       checkedChange(newValue);
@@ -165,7 +170,9 @@ export function _attr_input_checkedValue_script(
     const checkedValueChange = scope[
       AccessorPrefix.ControlledHandler + nodeAccessor
     ] as undefined | ((value: unknown) => unknown);
-    if (checkedValueChange) {
+    if (keepControlled) {
+      if (checkedValueChange) el.defaultChecked = el.checked;
+    } else if (checkedValueChange) {
       const controlledValueKey = AccessorPrefix.ControlledValue + nodeAccessor;
       const oldValue = scope[controlledValueKey];
       let newValue = Array.isArray(oldValue)
@@ -280,7 +287,9 @@ export function _attr_input_value_script(scope: Scope, nodeAccessor: Accessor) {
     const valueChange = scope[
       AccessorPrefix.ControlledHandler + nodeAccessor
     ] as undefined | ((value: unknown) => unknown);
-    if (valueChange) {
+    if (keepControlled) {
+      if (valueChange) el.defaultValue = el.value;
+    } else if (valueChange) {
       inputType = (ev as InputEvent)?.inputType;
       valueChange(el.value);
       run();
@@ -379,7 +388,11 @@ export function _attr_select_value_script(
     const valueChange = scope[
       AccessorPrefix.ControlledHandler + nodeAccessor
     ] as undefined | ((value: unknown) => unknown);
-    if (valueChange) {
+    if (keepControlled) {
+      if (valueChange) {
+        for (const opt of el.options) opt.defaultSelected = opt.selected;
+      }
+    } else if (valueChange) {
       const oldValue = scope[AccessorPrefix.ControlledValue + nodeAccessor] as
         | string
         | string[];
@@ -575,9 +588,22 @@ function handleFormReset(ev: Event) {
     }
   }
 
-  requestAnimationFrame(
-    (_) => ev.defaultPrevented || handlers.forEach((change) => change()),
-  );
+  if (keepControlled) {
+    handlers.forEach((change) => change());
+  } else {
+    requestAnimationFrame(
+      (_) => ev.defaultPrevented || handlers.forEach((change) => change()),
+    );
+  }
+}
+
+// A navigation's reset of the form it submitted: the uncontrolled fields show the
+// defaults its page wrote, and each controlled field keeps what it shows.
+export function resetSubmitted(form: HTMLFormElement) {
+  keepControlled = 1;
+  // The form's own reset (a control named `reset` shadows it), whose event fires
+  // within the call, before the fields reset (Chromium, Firefox); it returns unset.
+  keepControlled = HTMLFormElement.prototype.reset.call(form);
 }
 
 function hasValueChanged(el: HTMLInputElement) {

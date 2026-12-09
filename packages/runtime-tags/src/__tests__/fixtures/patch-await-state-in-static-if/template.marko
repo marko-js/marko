@@ -1,0 +1,7 @@
+static const ON = true;
+<let/p=Promise.resolve("x")/>
+<if=ON>
+  <await|x|=p>
+    <b>${x} ${input.label}</b>
+  </await>
+</if>

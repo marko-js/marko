@@ -1,0 +1,9 @@
+<let/open=true/>
+<if=open>
+  <const/unit="km"/>
+  <const/name=$global.brand/>
+  <for|i| of=[1, 2]>
+    <em>${name + unit}</em>
+  </for>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

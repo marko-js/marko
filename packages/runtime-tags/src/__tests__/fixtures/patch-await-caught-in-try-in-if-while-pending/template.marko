@@ -1,0 +1,17 @@
+<let/open=true/>
+<button onClick() { open = !open }>toggle</button>
+<try>
+  <if=open>
+    <try>
+      <await|n|=input.promise>
+        <i>${n}</i>
+      </await>
+      <@catch>
+        <em>caught</em>
+      </@catch>
+    </try>
+  </if>
+  <@placeholder>
+    <b>loading</b>
+  </@placeholder>
+</try>

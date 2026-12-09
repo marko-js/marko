@@ -18,6 +18,7 @@ import { isForSelectorClosure } from "./for-selector";
 import { generateUid, generateUidIdentifier } from "./generate-uid";
 import { isCoreTag, isCoreTagName } from "./is-core-tag";
 import type { KnownTagExtra } from "./known-tag";
+import { isPatch } from "./marko-config";
 import {
   addSorted,
   find,
@@ -25,9 +26,11 @@ import {
   type OneMany,
   type Opt,
   Sorted,
+  type SortedOpt,
   reduce,
   some,
 } from "./optional";
+import { getStatefulConsumers } from "./patch/structure";
 import {
   isGuardedReason,
   type KnownExprs,
@@ -36,6 +39,8 @@ import {
   type Reason,
   setParamReasonGroups,
 } from "./reasons";
+import { type ReferencedExtra } from "./references";
+import type { ParamEntries } from "./shell";
 import { type Slot } from "./slots";
 import { getContentSites, getReasonForBinding } from "./solve-reasons";
 import { ALWAYS, mergeSources, type Sources } from "./sources";
@@ -46,6 +51,7 @@ import {
 } from "./state";
 import { getPlaceholderContentType } from "./static-text";
 import { getTagContentType, getTagFacts } from "./tag-facts";
+import { type LoadImportConfig } from "./tag-import";
 import analyzeTagNameType, { TagNameType } from "./tag-name-type";
 import {
   getBranchWriteReason,
@@ -117,6 +123,9 @@ export interface StructureChild {
   name: string;
   binding: Binding;
   renderer?: StructureRef;
+  // A lazy child: its import's load config. It renders at the marker before
+  // it, which the walk steps over.
+  load?: LoadImportConfig;
 }
 
 // A module read written into the markup, read when the module loads.
@@ -163,6 +172,9 @@ export interface Section {
   /** When client code reads anything in its scope: its slots' reasons merged. */
   reason: undefined | Reason;
   paramReasonGroups: ParamReasonGroups | undefined;
+  /** Its params a branch expression derives from, here or in a child they are
+   * passed to (structural params). */
+  structuralParams: SortedOpt<Binding> | undefined;
   returnValueExpr: t.NodeExtra | undefined;
   isHoistThrough: true | undefined;
   branchExpr: t.NodeExtra | undefined;
@@ -192,6 +204,8 @@ export interface Section {
   /** Count of distinct `$signal` expression roots; analyze allocates each
    * root's abort id from this so translates read, never re-derive. */
   abortSignalExprs: number;
+  /** Its expressions that read `$global` keys as they evaluate. */
+  globalReadExprs: ReferencedExtra[] | undefined;
   readsOwner: boolean;
   /** Whether analysis found work keyed by setup in the section, or in a
    * `<define>` body or template it calls in place. */
@@ -203,8 +217,22 @@ export interface Section {
    * binding; an `<if>` chain's at `index`, the renderer index it renders as. */
   branch:
     | { kind: "if"; tag: ControlFlowTagExtra; index: number }
-    | { kind: "for" | "await" | "try"; tag: ControlFlowTagExtra }
+    | { kind: "for" | "await"; tag: ControlFlowTagExtra }
+    | TryBranch
     | undefined;
+  /** A `<try>`'s `@catch` or `@placeholder` body, which renders in the
+   * try's place on an error or while its body is pending. */
+  boundaryContent: false | "catch" | "placeholder";
+  /** Where it sits among the sections around it, set on its first read
+   * (`getEnclosing`), once bindings resolve. */
+  enclosing:
+    | undefined
+    | {
+        /** On the branch path: no dropped content or `@placeholder` around it. */
+        branchPath: boolean;
+        /** Content a consumer or a `<try>` renders encloses it (inclusive). */
+        inContentSection: boolean;
+      };
   /** What renders at its edges, `null` for nothing; set once its body is
    * analyzed (`settleContent`). */
   content:
@@ -220,6 +248,19 @@ export interface Section {
   structure: StructureOp[] | null;
   /** The states of the output building it. */
   outputStates: States | undefined;
+  /** What a patch build's fills write into its params, read by its callers' analyses. */
+  paramEntries: ParamEntries | undefined;
+}
+
+/** A `<try>` body's tag, with its `@catch` body (`null` for an empty one) and its
+ * `@placeholder` body, set once its attribute tags are analyzed. */
+export interface TryBranch {
+  kind: "try";
+  tag: ControlFlowTagExtra;
+  /** Its `@catch` body, `null` for one with no section; set once its attribute
+   * tags are analyzed. */
+  catch: Section | null | undefined;
+  placeholder: Section | undefined;
 }
 
 /** A control flow tag's extra once analyzed: its branches render at its node. */
@@ -301,6 +342,7 @@ export function ensureBodySection(
       slots: [],
       reason: undefined,
       paramReasonGroups: undefined,
+      structuralParams: undefined,
       returnValueExpr: undefined,
       content: undefined,
       branchExpr: undefined,
@@ -312,12 +354,16 @@ export function ensureBodySection(
       landsRetained: false,
       hasAbortSignal: false,
       abortSignalExprs: 0,
+      globalReadExprs: undefined,
       readsOwner: false,
       hasSetupWork: false,
       hasReturnedVar: false,
       branch: undefined,
+      boundaryContent: false,
+      enclosing: undefined,
       structure: parentSection && !parentSection.structure ? null : [],
       outputStates: undefined,
+      paramEntries: undefined,
     };
     if (parentSection) {
       section.program = parentSection.program;
@@ -352,6 +398,41 @@ export function getSectionForBody(
   body: t.NodePath<t.MarkoTagBody | t.Program>,
 ) {
   return body.node.extra?.section;
+}
+
+// Where the section sits among those around it, recorded with its parents' on the
+// first read: only patch decisions, once bindings resolve, read it.
+export function getEnclosing(
+  section: Section,
+): NonNullable<Section["enclosing"]> {
+  if (section.enclosing) return section.enclosing;
+  const enclosing = section.parent && getEnclosing(section.parent);
+  return (section.enclosing = enclosing
+    ? {
+        branchPath:
+          enclosing.branchPath &&
+          !section.dropped &&
+          section.boundaryContent !== "placeholder",
+        inContentSection:
+          enclosing.inContentSection || isContentSection(section),
+      }
+    : {
+        branchPath: true,
+        inContentSection: false,
+      });
+}
+
+// A `@catch` content's param: the error it shows.
+export function isCatchError(binding: Binding) {
+  return binding.section.boundaryContent === "catch";
+}
+
+// Content: a body a tag takes as a value, a dynamic tag's body, or boundary content.
+export function isContentSection(section: Section) {
+  return (
+    !section.branch &&
+    (!!section.derives || !!section.branchExpr || !!section.boundaryContent)
+  );
 }
 
 // Content analysis dropped is rendered by no output, so translate never visits it.
@@ -546,6 +627,22 @@ export function getNodeContentType(
 // a template, or a body its direct calls render.
 export function isKnownChild(section: Section) {
   return !section.parent || !!section.renderedBy;
+}
+
+// A `<define>` body its known calls alone render: its var is read nowhere else.
+export function isOnlyCalled(body: Section) {
+  return (
+    !!body.renderedBy && !!body.derives && !some(body.derives.binding, isUsed)
+  );
+}
+
+function isUsed(binding: Binding) {
+  return !!(binding.reads || binding.aliases || binding.propertyAliases);
+}
+
+// A param a caller passes: a known child's.
+export function isCallerParam(param: Binding) {
+  return isKnownChild(param.section);
 }
 
 // Whether resumed text leading the section may follow text the server wrote with
@@ -745,6 +842,10 @@ export function getRendererReason(section: Section) {
   // writes just its id, to compare against the client's renderer.
   if (section.branchExpr?.tagNameType === TagNameType.NativeTag) return;
 
+  // Content a content site or call renders with client state (a `<let>` holding it too)
+  // renders on the client, so its renderer registers.
+  if (isPatch() && getStatefulConsumers(section)) return ALWAYS;
+
   const { derives } = section;
 
   if (derives) {
@@ -767,6 +868,17 @@ export function getRendererReason(section: Section) {
   }
 
   return ALWAYS;
+}
+
+// The read renders the content it reads: as its body, or a tag named by it alone.
+export function isContentRender(read: ReferencedExtra) {
+  return !!(read.rendersContent || read.nameOnly);
+}
+
+// A hoist reads the section's scopes through its owner, so content's renderer adds
+// each scope it creates to its owner's set.
+export function isHoistedThrough(section: Section) {
+  return !!(section.hoisted || section.isHoistThrough);
 }
 
 // Resume restores an optional branch's scopes into its owner, so a change can
@@ -871,6 +983,29 @@ export function ensureReasonGroups(
   }
 }
 
+// A patch write asks the sources of each group its callers pass.
+export function ensureCallerParamGroups(sources: Sources | undefined) {
+  if (isGuardedReason(sources)) ensureCallerGroups(sources.param);
+}
+
+// The same of the params alone, whatever else is read beside them.
+export function ensureCallerGroups(params: Sources["param"]) {
+  for (const [section, group] of getCallerParamGroups(params)) {
+    ensureParamReasonGroup(section, group);
+  }
+}
+
+// The caller groups a patch guard asks of a set at `section`, those
+// `ensureCallerParamGroups` records: client state or `always` answers it statically.
+export function getGuardedCallerGroupsAt(sources: Sources, section: Section) {
+  if (!isGuardedReason(sources)) {
+    throw new Error(
+      "Invalid compiler state, a patch guard cannot ask the caller groups of an unguarded set (client state or `always`).",
+    );
+  }
+  return getCallerParamGroupsAt(sources.param, section);
+}
+
 function ensureParamReasonGroup(section: Section, group: ParamReasonGroup) {
   const { paramReasonGroups } = section;
   const groups: ParamReasonGroups = paramReasonGroups
@@ -908,6 +1043,43 @@ export function forEachParamGroup(
   fn: (section: Section, group: ParamReasonGroup) => void,
 ) {
   bindingUtil.forEachRun(params, bindingToSection, sectionUtil.compare, fn);
+}
+
+// Each group of params a caller passes (`isKnownChild`), with its section:
+// the call's mask reports where it updates from at render.
+export function getCallerParamGroups(params: Sources["param"]) {
+  return reduceParamGroups(
+    params,
+    addCallerParamGroup,
+    [] as [Section, ParamReasonGroup][],
+  );
+}
+
+function addCallerParamGroup(
+  groups: [Section, ParamReasonGroup][],
+  section: Section,
+  group: ParamReasonGroup,
+) {
+  if (isKnownChild(section)) groups.push([section, group]);
+  return groups;
+}
+
+// The caller groups a write in `section` gates on (`isCallerParamAt`).
+export function getCallerParamGroupsAt(
+  params: Sources["param"],
+  section: Section,
+) {
+  return getCallerParamGroups(params).filter(([body]) =>
+    isSameOrAncestorSection(body, section),
+  );
+}
+
+// Whether a write in `section` gates on the param's group: a caller passes it
+// to `section` or a body around it, whose scope reason `section` reads.
+export function isCallerParamAt(param: Binding, section: Section) {
+  return (
+    isCallerParam(param) && isSameOrAncestorSection(param.section, section)
+  );
 }
 
 export function reduceParamGroups<R>(

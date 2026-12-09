@@ -1,0 +1,22 @@
+{
+  "dom": {
+    "template.marko.page.mjs": {
+      "total": {
+        "min": 8494,
+        "brotli": 3833
+      },
+      "files": {
+        "tags/path-child.marko": 182,
+        "template.marko": 584
+      }
+    }
+  },
+  "html": {
+    "min": 489,
+    "brotli": 314
+  },
+  "patch": {
+    "min": 24,
+    "brotli": 28
+  }
+}

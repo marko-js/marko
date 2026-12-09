@@ -1,0 +1,42 @@
+<button>toggle</button><!--M_$1 #button/0--><!--M_[-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+    input_outer: (p => p = new Promise((f, r) => _.a = {
+      f,
+      r(e) {
+        p.catch(_ => 0);
+        r(e)
+      }
+    }))(),
+    input_inner: (p => p = new Promise((f, r) => _.b = {
+      f,
+      r(e) {
+        p.catch(_ => 0);
+        r(e)
+      }
+    }))(),
+    open: !0,
+    "ClosureScopes:input_inner/8": new Set
+  }]];
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<!--M_[--><b>a<!--M_$3 #text/0--></b>
+<script>
+  M._.r.push(_ => ((_.c = _(1)["ClosureScopes:input_inner/8"]).add(_(3)), 0),
+    _ => (_.a.f("a"), 0));
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<!--M_[--><em>b<!--M_$4 #text/0--></em><!--M_]3 #text/1 4--><!--M_]2 #text/0 3--><!--M_]1 #text/1 2-->
+<script>
+  M._.r.push(_ => (_.b.f("b"), 0),
+    "packages/runtime-tags/src/__tests__/fixtures/patch-during-in-order-nested-await-rejects/template.marko_0 1"
+    );
+  M._.w()
+</script>

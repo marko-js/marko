@@ -1,0 +1,7 @@
+<let/editing=false/>
+<if=editing>
+  <form>
+    <input type="hidden" name="id" value=input.id valueChange=undefined/>
+  </form>
+</if>
+<button.open onClick() { editing = true; }>Edit</button>

@@ -1,0 +1,13 @@
+<let/text=input.text/>
+<if=input.step === 1>
+  <form method="POST" action="/one">
+    <input name="plain" value=input.plain/>
+    <input name="text" value:=text/>
+  </form>
+</if>
+<else>
+  <form method="POST" action="/two">
+    <input name="plain" value=input.plain/>
+    <input name="text" value:=text/>
+  </form>
+</else>

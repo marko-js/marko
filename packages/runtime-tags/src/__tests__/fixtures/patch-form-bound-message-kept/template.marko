@@ -1,0 +1,7 @@
+<session-value/error value=input.error/>
+<draft-value/text value=(error && error.text) || ""/>
+<form>
+  <text-area name="text" value:=text/>
+  <button disabled=!text.length>Send</button>
+</form>
+<p>${text}</p>

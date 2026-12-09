@@ -1,0 +1,15 @@
+import Child from "./child.marko" with { load: "render" }
+static function check(fail: boolean) {
+  if (fail) throw new Error("boom");
+  return "ok";
+}
+<let/open=false/>
+<button onClick() { open = true }>open</button>
+<try>
+  <@placeholder><i>loading</i></@placeholder>
+  <p>${check(input.fail)}</p>
+  <if=open>
+    <Child/>
+  </if>
+  <@catch><b>caught</b></@catch>
+</try>

@@ -1,0 +1,19 @@
+static function fail(): never {
+  throw new Error("caught");
+}
+<let<null | { read(): string }>/held=null/>
+<let/shown="none"/>
+<let/failed=false/>
+<try>
+  <for|item| of=input.items by="id">
+    <child
+      actions={ read: () => item.label }
+      label=item.label
+      hold(actions: { read(): string }) { held = actions }
+    />
+  </for>
+  <if=failed>${fail()}</if>
+  <@catch><strong>caught</strong></@catch>
+</try>
+<button.fail onClick() { failed = true }>fail</button>
+<button.call onClick() { shown = held!.read() }>${shown}</button>

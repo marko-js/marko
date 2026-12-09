@@ -1,5 +1,6 @@
 import { types as t } from "@marko/compiler";
 
+import { UpdatesFrom } from "../../common/types";
 import {
   type Binding,
   bindingUtil,
@@ -9,7 +10,11 @@ import {
 } from "./bindings";
 import { createOutputMemo } from "./cyclic-memo";
 import { generateUid, ensureSharedUid } from "./generate-uid";
+import { isPatch } from "./marko-config";
 import { first, reduceWhile, some } from "./optional";
+import { getPatchKeyedReason, hasPatchKeyedNodes } from "./patch/decisions";
+import { patchFillsSection } from "./patch/structure";
+import { getCallUpdatesFrom } from "./patch/writers";
 import {
   isGuardedReason,
   mapBodyParams,
@@ -20,6 +25,8 @@ import { callRuntime, type HTMLRuntimeHelpers } from "./runtime";
 import {
   findParamReasonGroupIndex,
   getParamReasonGroupIndex,
+  getScopeIdIdentifier,
+  isOnlyCalled,
   isOptionalBranch,
   isSameOrAncestorSection,
   type ParamReasonGroup,
@@ -27,7 +34,7 @@ import {
   type Section,
 } from "./sections";
 import { findSectionSlot, findSlot, type Slot, SlotKind } from "./slots";
-import { type Sources } from "./sources";
+import { ALWAYS, mergeSources, type Sources } from "./sources";
 import { createOutputSectionRecord } from "./state";
 import { withLeadingComment } from "./with-comment";
 
@@ -36,24 +43,69 @@ import { withLeadingComment } from "./with-comment";
 const groupCheckPrefixes = {
   _write_guard: "wg",
   _write_if: "wi",
+  // A patch build's checks of the mask alone,
+  _client_guard: "cg",
+  _server_guard: "sg",
+  _updates_from: "uf",
+  // and of the render context too, which is fixed only within one body.
+  _filled_guard: "fg",
+  _unfilled_if: "ui",
+  _client_renders: "cr",
 } satisfies Partial<Record<HTMLRuntimeHelpers, string>>;
-type GroupCheck = keyof typeof groupCheckPrefixes;
+export type GroupCheck = keyof typeof groupCheckPrefixes;
+type MaskCheck = Exclude<
+  GroupCheck,
+  "_filled_guard" | "_unfilled_if" | "_client_renders"
+>;
+
+// The sources no caller gates (`hasUngatedSource`) are one group, which no mask holds: only a
+// patch changes them, so every render passes it the server's constant.
+export const UNGATED = 0;
+// A group a check asks of: a section's param group, or the ungated group.
+export type Group = CallerGroup | typeof UNGATED;
+export type CallerGroup = [section: Section, params: ParamReasonGroup];
 
 // Keyed by param reason group: a section's guard for a set of params is
 // that group's check, whatever else the reason reads.
 interface GuardShares {
-  names: Map<number, string>;
-  pending: Map<number, t.ParenthesizedExpression>;
+  names: Map<ParamReasonGroup, string>;
+  pending: Map<ParamReasonGroup, t.ParenthesizedExpression>;
 }
 
-const getSectionGuards = createOutputSectionRecord((section: Section) => ({
-  shares: new Map<GroupCheck, GuardShares>(),
+interface SharedGuards {
+  shares: Map<GroupCheck, GuardShares>;
+  declarators: t.VariableDeclarator[];
+}
+
+const getSectionGuards = createOutputSectionRecord<
+  SharedGuards & {
+    /** The statement consuming the reason, once a body has it. */
+    statement: t.Statement | undefined;
+  }
+>((section) => ({
+  shares: new Map(),
   declarators: [
     t.variableDeclarator(
       scopeReasonIdentifier(section),
       callRuntime("_scope_reason"),
     ),
   ],
+  statement: undefined,
+}));
+
+// A body's checks of the render context (whether a page renders, and for groups
+// of the bodies around it), shared beside its scope id.
+const getBodyGuards = createOutputSectionRecord<
+  SharedGuards & { page: boolean }
+>((section) => ({
+  shares: new Map(),
+  declarators: [
+    t.variableDeclarator(
+      getScopeIdIdentifier(section),
+      callRuntime("_scope_id"),
+    ),
+  ],
+  page: false,
 }));
 
 // Packs groups' 2-bit values into a call site's reason (a keyed object past
@@ -105,15 +157,33 @@ export function buildGroupMask(
 // Every section body consumes (and clears) its caller's reason; it binds it,
 // with its shared guards, only when a guard is dynamic.
 export function getScopeReasonStatement(section: Section): t.Statement {
-  return hasGuardedReason(section)
-    ? t.variableDeclaration("const", getSectionGuards(section).declarators)
-    : t.expressionStatement(callRuntime("_scope_reason"));
+  if (hasGuardedReason(section)) {
+    const guards = getSectionGuards(section);
+    return (guards.statement = t.variableDeclaration(
+      "const",
+      guards.declarators,
+    ));
+  }
+  const statement = t.expressionStatement(callRuntime("_scope_reason"));
+  // A patch body's param writes follow it.
+  if (isPatch()) getSectionGuards(section).statement = statement;
+  return statement;
+}
+
+// The statement consuming the section's reason, once its body has one.
+export function getEmittedReasonStatement(section: Section) {
+  return getSectionGuards(section).statement;
+}
+
+// The statement claiming a body's scope id, with the checks it shares there.
+export function getScopeIdStatement(section: Section) {
+  return t.variableDeclaration("const", getBodyGuards(section).declarators);
 }
 
 // A binding's write reason: whether, and under which guard, the server
-// writes it.
+// writes it (also where a patch keys an entry on it).
 export function getWriteReason(binding: Binding) {
-  return findSlot(binding)?.reason;
+  return getSlotWriteReason(findSlot(binding));
 }
 
 // The guard a node's resume marker writes under, from its slot's write reason:
@@ -129,7 +199,20 @@ export function isMarkerWritten(nodeBinding: Binding) {
 
 // A branch's write reason: whether the server writes the scope it resumes.
 export function getBranchWriteReason(section: Section) {
-  return findSectionSlot(section, SlotKind.Branch)?.reason;
+  return getSlotWriteReason(findSectionSlot(section, SlotKind.Branch));
+}
+
+// The reason a slot writes with (its write reason): its reason, and what a patch
+// keying an entry on it reads.
+export function getSlotWriteReason(slot: Slot | undefined) {
+  return slot && mergeSources(getPatchKeyedReason(slot), slot.reason);
+}
+
+// A scope is written when any slot in it is, a patch-keyed node's included.
+export function getSectionWriteReason(section: Section) {
+  return isPatch() && hasPatchKeyedNodes(section)
+    ? mergeSources(ALWAYS, section.reason)
+    : section.reason;
 }
 
 // Resume joins a branch to its parent at the marker its tag writes wherever the
@@ -160,11 +243,11 @@ export function getWriteGuard(
         );
   }
 
-  const bit = getGroupsBit(reason.param);
+  const bit = getGroupsBit(reason, "_write_guard");
   if (bit !== undefined) {
     return bit && omitUnconditional ? undefined : t.numericLiteral(bit);
   }
-  return orEachParamGroup(reason.param, "_write_guard");
+  return getDynamicGuard(section, reason, "_write_guard");
 }
 
 export function getWriteGuardForAny(
@@ -196,15 +279,21 @@ export function getWriteGuardForAny(
   return expr || t.numericLiteral(0);
 }
 
-// Whether `reason` is unguarded or a written group of it has a param no reason of `reasons` names,
-// in a written group or not. A group's check ors its params', so only the `false` answer is exact.
+// Whether `reason` is unguarded, or reads a written group that no reason of `reasons` reads: the
+// ungated one (`$global`), or one by a param none reads, in a written group or not. A check ors
+// its params', so only `false` is exact.
 export function isWrittenWithoutAny(
   reason: undefined | Reason,
   reasons: undefined | Reasons,
 ) {
   return (
     !isGuardedReason(reason) ||
-    reduceParamGroups(reason.param, orWrittenWithoutAny, false, reasons)
+    reduceParamGroups(
+      reason.param,
+      orWrittenWithoutAny,
+      !!reason.global && !some(reasons, readsGlobal),
+      reasons,
+    )
   );
 }
 
@@ -216,7 +305,7 @@ function orWrittenWithoutAny(
 ) {
   return (
     without ||
-    (getStaticGroupBit(section, group) !== 0 &&
+    (getStaticGroupBit(section, group, "_write_if") !== 0 &&
       reduceWhile(reasons, dropNamedParams, group) !== undefined)
   );
 }
@@ -227,32 +316,114 @@ function dropNamedParams(rest: ParamReasonGroup, reason: Reason) {
   return bindingUtil.difference(rest, reason.param);
 }
 
+function readsGlobal(reason: Reason) {
+  return reason.global;
+}
+
 // The expression where the server writes it: `undefined` where it never does. Inside a write for
 // `within`, a reason as its own section guards it, it takes no guard that write's guard implies.
+// The slot it writes, if one, says whether a changed `$global` key's re-run reads it.
 export function getExprIfWritten(
   section: Section,
   reason: undefined | Reason,
   expr: t.Expression,
   within?: Reason,
+  slot?: Slot,
 ) {
   const ownReason = mapBodyParams(section, reason);
   if (!isGuardedReason(ownReason)) {
     return ownReason && expr;
   }
 
-  const bit = getGroupsBit(ownReason.param);
+  const bit = getGroupsBit(ownReason, "_write_if");
   if (bit !== undefined) return bit ? expr : undefined;
-  return within && !isWrittenWithoutAny(within, ownReason)
+  // A scope's own `$global` write holds on every page, so it implies none that tests structure.
+  return within &&
+    !(within.global && isUnfilledRead(section, slot)) &&
+    !isWrittenWithoutAny(within, ownReason)
     ? expr
-    : andGuard(orEachParamGroup(ownReason.param, "_write_if"), expr);
+    : andGuard(getDynamicGuard(section, ownReason, "_write_if", slot), expr);
+}
+
+// Each group's check or-ed, the ungated group's (`$global`) first, which a page writes for a slot
+// its re-run reads where that is unpatched.
+function getDynamicGuard(
+  section: Section,
+  reason: Sources & { state: undefined },
+  check: "_write_guard" | "_write_if",
+  slot?: Slot,
+) {
+  const paramGuard = reduceParamGroups(
+    reason.param,
+    orGroupCheck,
+    undefined,
+    check,
+  );
+  if (!reason.global) return paramGuard!;
+  const page = getGroupCheck(section, UNGATED, check);
+  const ungated = isUnfilledRead(section, slot)
+    ? andGuard(page, getGroupCheck(section, UNGATED, "_unfilled_if"))
+    : page;
+  return paramGuard ? orGuard(ungated, paramGuard) : ungated;
+}
+
+// A slot a changed `$global` key's re-run reads, where a patch fills the section unless its
+// structure is unpatched; elsewhere every render of it is unpatched.
+function isUnfilledRead(section: Section, slot: Slot | undefined) {
+  return !!slot?.globalRerun && patchFillsSection(section);
+}
+
+// Branch and boundary bodies declare no reason of their own; the nearest
+// enclosing content body or the root does.
+export function getReasonSection(section: Section) {
+  let cur = section;
+  while (cur.parent && cur.branch) cur = cur.parent;
+  return cur;
+}
+
+// A page render's gate, for what a page and a patch render pass differently:
+// a known child's group arguments, content locals, the ungated group.
+export function scopePageIdentifier(section: Section) {
+  const state = getBodyGuards(section);
+  const id = t.identifier(ensureSharedUid(`scope${section.id}_page`, section));
+  if (!state.page) {
+    state.page = true;
+    state.declarators.push(
+      t.variableDeclarator(t.cloneNode(id), callRuntime("_page_render")),
+    );
+  }
+  return id;
+}
+
+// A group's runtime check arguments: its section's reason and its index.
+export function getGroupArgs(
+  section: Section,
+  group: ParamReasonGroup,
+  index = getParamReasonGroupIndex(section, group),
+): [t.Expression, t.Expression] {
+  return [
+    scopeReasonIdentifier(section),
+    withLeadingComment(t.numericLiteral(index), getDebugNames(group)),
+  ];
 }
 
 // Whether the server ever writes what the reason guards, where `section` reads it.
 export function isEverWritten(section: Section, reason: undefined | Reason) {
   const ownReason = mapBodyParams(section, reason);
   return isGuardedReason(ownReason)
-    ? getGroupsBit(ownReason.param) !== 0
+    ? getGroupsBit(ownReason, "_write_if") !== 0
     : !!ownReason;
+}
+
+// Whether only a changed `$global` key leads client code to read what the reason guards: the
+// ungated group alone writes it (no state, `always` or written param group).
+export function isGlobalOnlyRead(section: Section, reason: undefined | Reason) {
+  const ownReason = mapBodyParams(section, reason);
+  return (
+    isGuardedReason(ownReason) &&
+    !!ownReason.global &&
+    reduceParamGroups(ownReason.param, addGroupBit, 0, "_write_if") === 0
+  );
 }
 
 // Whether a guard on `reason` in a known tag's template writes for every render
@@ -290,23 +461,30 @@ function orAlwaysPassedGroup(
 // The constant a reason's guard folds to: `0` unwritten, `1` always written.
 export function getWriteBit(section: Section, reason: undefined | Reason) {
   return isDynamicWriteGuard(section, reason)
-    ? getGroupsBit(reason.param)
+    ? getGroupsBit(reason, "_write_guard")
     : reason
       ? 1
       : 0;
 }
 
-// `1` where some group is always written, `0` where every group never is.
-function getGroupsBit(params: Sources["param"]) {
-  return reduceParamGroups(params, addGroupBit, 0 as number | undefined);
+// `1` where some group's `check` always holds, `0` where every group's never does: the
+// ungated group's (`$global`), then each param group's.
+function getGroupsBit(reason: Sources, check: GroupCheck) {
+  return reduceParamGroups(
+    reason.param,
+    addGroupBit,
+    reason.global ? getGroupBit(UNGATED, check) : (0 as number | undefined),
+    check,
+  );
 }
 
 function addGroupBit(
   bit: number | undefined,
   section: Section,
   group: ParamReasonGroup,
+  check: GroupCheck,
 ) {
-  const groupBit = getStaticGroupBit(section, group);
+  const groupBit = getStaticGroupBit(section, group, check);
   return bit === 1 || groupBit === 1
     ? 1
     : bit === 0 && groupBit === 0
@@ -314,72 +492,126 @@ function addGroupBit(
       : undefined;
 }
 
-// Each param group's `check`, or-ed together, but for a group never written.
-function orEachParamGroup(params: Sources["param"], check: GroupCheck) {
-  return reduceParamGroups(params, orGroupCheck, undefined, check)!;
-}
-
 function orGroupCheck(
   expr: t.Expression | undefined,
   section: Section,
   group: ParamReasonGroup,
-  check: GroupCheck,
+  check: MaskCheck,
 ) {
-  return getStaticGroupBit(section, group) === 0
-    ? expr
-    : orGuard(expr, getOrShareSectionGuard(section, group, check));
+  return orGuard(expr, getOrShareSectionGuard(section, group, check));
 }
 
-function orGuard(guard: t.Expression | undefined, other: t.Expression) {
-  return guard ? t.logicalExpression("||", guard, other) : other;
+// A check folded to `1` holds always, so the guard does; one folded to `0` adds nothing.
+export function orGuard(guard: t.Expression | undefined, other: t.Expression) {
+  return !guard || isNever(guard) || isAlways(other)
+    ? other
+    : isNever(other) || isAlways(guard)
+      ? guard
+      : t.logicalExpression("||", guard, other);
 }
 
+// A guard folded to `1` holds always and one folded to `0` never; what is never stays so.
 export function andGuard(
   guard: t.Expression | undefined | false,
   expr: t.Expression,
 ) {
-  return guard ? t.logicalExpression("&&", guard, expr) : expr;
+  return !guard || isAlways(guard) || isNever(expr)
+    ? expr
+    : isNever(guard)
+      ? guard
+      : t.logicalExpression("&&", guard, expr);
+}
+
+// The guarded expression where it ever holds: none where a guard folds to never.
+export function ifEver(expr: t.Expression | undefined | false) {
+  return expr && !isNever(expr) ? expr : undefined;
+}
+
+// A guard's negation, folded where the guard is.
+export function notGuard(guard: t.Expression) {
+  return isAlways(guard)
+    ? t.numericLiteral(0)
+    : isNever(guard)
+      ? t.numericLiteral(1)
+      : t.unaryExpression("!", guard);
+}
+
+export function isNever(guard: t.Expression) {
+  return guard.type === "NumericLiteral" && guard.value === 0;
+}
+
+export function isAlways(guard: t.Expression) {
+  return guard.type === "NumericLiteral" && guard.value === 1;
+}
+
+// A check of the mask alone, shared beside its group's reason.
+export function getOrShareSectionGuard(
+  section: Section,
+  params: ParamReasonGroup,
+  check: MaskCheck,
+): t.Expression {
+  return shareGroupCheck(getSectionGuards(section), section, params, check);
+}
+
+// A check `section` evaluates of a group of `groupSection`: one also reading the
+// render context shares only within that body, beside its own reason or scope id.
+function getOrShareGroupCheck(
+  section: Section,
+  groupSection: Section,
+  params: ParamReasonGroup,
+  check: GroupCheck,
+) {
+  return shareGroupCheck(
+    section === groupSection ||
+      (check !== "_filled_guard" &&
+        check !== "_unfilled_if" &&
+        check !== "_client_renders")
+      ? getSectionGuards(groupSection)
+      : getBodyGuards(section),
+    groupSection,
+    params,
+    check,
+  );
 }
 
 // The first use stays inline; a second shares it through a declarator.
-function getOrShareSectionGuard(
+function shareGroupCheck(
+  guards: SharedGuards,
   section: Section,
   params: ParamReasonGroup,
   check: GroupCheck,
 ): t.Expression {
   if (!section.paramReasonGroups) return scopeReasonIdentifier(section);
+  const bit = getStaticGroupBit(section, params, check);
+  if (bit !== undefined) return t.numericLiteral(bit);
 
-  const state = getSectionGuards(section);
-  let tracking = state.shares.get(check);
-  if (!tracking) state.shares.set(check, (tracking = createGuardShares()));
+  let tracking = guards.shares.get(check);
+  if (!tracking) guards.shares.set(check, (tracking = createGuardShares()));
   const index = getParamReasonGroupIndex(section, params);
-  const name = tracking.names.get(index);
+  const group = section.paramReasonGroups[index];
+  const name = tracking.names.get(group);
   if (name) return t.identifier(name);
 
-  const guard = callRuntime(
-    check,
-    scopeReasonIdentifier(section),
-    withLeadingComment(t.numericLiteral(index), getDebugNames(params)),
-  );
-  const pending = tracking.pending.get(index);
+  const guard = callRuntime(check, ...getGroupArgs(section, params, index));
+  const pending = tracking.pending.get(group);
   if (!pending) {
     const expr = t.parenthesizedExpression(guard);
-    tracking.pending.set(index, expr);
+    tracking.pending.set(group, expr);
     return expr;
   }
 
   const shared = generateUid(
     `${groupCheckPrefixes[check]}__${getDebugNamesAsIdentifier(params)}`,
   );
-  tracking.names.set(index, shared);
-  tracking.pending.delete(index);
-  state.declarators.push(t.variableDeclarator(t.identifier(shared), guard));
+  tracking.names.set(group, shared);
+  tracking.pending.delete(group);
+  guards.declarators.push(t.variableDeclarator(t.identifier(shared), guard));
   pending.expression = t.identifier(shared);
   return t.parenthesizedExpression(t.identifier(shared));
 }
 
 // Whether the guard for a reason is a runtime mask rather than a constant.
-function isDynamicWriteGuard(
+export function isDynamicWriteGuard(
   section: Section,
   reason: undefined | Reason,
 ): reason is Sources & { state: undefined } {
@@ -392,23 +624,87 @@ function isOutsideSection(param: Binding, section: Section) {
   return !isSameOrAncestorSection(param.section, section);
 }
 
-// The constant every render of a `<define>` body's group passes, where each call passes the
-// same; none where a recursive call passes more than the group, or params no guard groups.
-function getStaticGroupBit(body: Section, group: ParamReasonGroup) {
+// The constant every call of a `<define>` body passes for its group (plain: its write bit; patch:
+// where it updates from); none where calls differ or pass more, or params no guard groups.
+function getStaticGroupValue(body: Section, group: ParamReasonGroup) {
   const index = findParamReasonGroupIndex(body, group);
   return index === -1
     ? undefined
-    : getBodyGroupBit(body.paramReasonGroups![index]);
+    : getBodyGroupValue(body.paramReasonGroups![index]);
 }
 
-const getBodyGroupBit = createOutputMemo((group: ParamReasonGroup) => {
+const getBodyGroupValue = createOutputMemo((group: ParamReasonGroup) => {
   const body = first(group).section;
-  return isOnlyCalled(body) ? getCallsBit(body, group) : undefined;
+  return isOnlyCalled(body) ? getCallsValue(body, group) : undefined;
 }, undefined);
 
-function getCallsBit(body: Section, group: ParamReasonGroup) {
+// What `check` returns for a group every call passes the same constant, where that
+// decides it: in a plain build its write bit, in a patch build its value's answer.
+function getStaticGroupBit(
+  section: Section,
+  group: ParamReasonGroup,
+  check: GroupCheck,
+) {
+  const value = getStaticGroupValue(section, group);
+  return value === undefined || !isPatch()
+    ? value
+    : getPatchCheckBit(check, value);
+}
+
+// What `check` returns for a group where its value decides it: the ungated group's is the server's.
+export function getGroupBit(group: Group, check: GroupCheck) {
+  return group === UNGATED
+    ? getPatchCheckBit(check, UpdatesFrom.Server)
+    : getStaticGroupBit(group[0], group[1], check);
+}
+
+// `check` of a group as `section` evaluates it: folded where the group's value decides it, else
+// a param group's shared check, or the render context for the ungated group, which has no mask.
+export function getGroupCheck(
+  section: Section,
+  group: Group,
+  check: GroupCheck,
+) {
+  if (group !== UNGATED) {
+    return getOrShareGroupCheck(section, group[0], group[1], check);
+  }
+  const bit = getGroupBit(group, check);
+  return bit !== undefined
+    ? t.numericLiteral(bit)
+    : check === "_unfilled_if"
+      ? callRuntime("_unfilled_if")
+      : scopePageIdentifier(getReasonSection(section));
+}
+
+// What a patch build's check returns for a group's value, where that decides it; others
+// also read whether a page renders, the whole mask or the render context.
+export function getPatchCheckBit(check: GroupCheck, value: number) {
+  switch (check) {
+    case "_updates_from":
+      return value;
+    case "_client_guard":
+      return value & UpdatesFrom.Client;
+    case "_server_guard":
+      return +(value === UpdatesFrom.Server);
+    case "_unfilled_if":
+      return value & UpdatesFrom.Client || (value ? undefined : 0);
+    case "_filled_guard":
+      return value ? +(value === UpdatesFrom.Server) : undefined;
+    // Only a group the client updates is the client's alone, and only in a patch render.
+    case "_client_renders":
+      return value & UpdatesFrom.Client ? undefined : 0;
+    // A contribution writes on a page and never in a patch render, so only none decides.
+    case "_write_guard":
+    case "_write_if":
+      return value ? undefined : 0;
+  }
+}
+
+// What every call passes in its mask for the group, where each passes the same constant:
+// a plain call its write bit, a patch call where the group updates from.
+function getCallsValue(body: Section, group: ParamReasonGroup) {
   const renderedBy = body.renderedBy!;
-  let bit: number | undefined;
+  let value: number | undefined;
   for (const call of Array.isArray(renderedBy) ? renderedBy : [renderedBy]) {
     const callSection = call.childScopeBinding.section;
     const reason = findSlot(
@@ -417,28 +713,27 @@ function getCallsBit(body: Section, group: ParamReasonGroup) {
       callSection,
       group,
     )?.reason;
-    // A recursive call passing the group back passes the group's own bit.
-    if (isGuardedReason(reason) && !compareReferences(reason.param, group)) {
+    // A recursive call passing the group back (and no `$global` a patch
+    // changes) passes the group's own value.
+    if (
+      isGuardedReason(reason) &&
+      !reason.global &&
+      !compareReferences(reason.param, group)
+    ) {
       continue;
     }
-    const callBit = getWriteBit(callSection, reason);
-    if (callBit === undefined || (bit !== undefined && bit !== callBit)) {
+    const callValue = isPatch()
+      ? getCallUpdatesFrom(call, group)
+      : getWriteBit(callSection, reason);
+    if (
+      callValue === undefined ||
+      (value !== undefined && value !== callValue)
+    ) {
       return;
     }
-    bit = callBit;
+    value = callValue;
   }
-  return bit;
-}
-
-// A `<define>` body its known calls alone render: its var is read nowhere else.
-function isOnlyCalled(body: Section) {
-  return (
-    !!body.renderedBy && !!body.derives && !some(body.derives.binding, isUsed)
-  );
-}
-
-function isUsed(binding: Binding) {
-  return !!(binding.reads || binding.aliases || binding.propertyAliases);
+  return value;
 }
 
 function createGuardShares(): GuardShares {

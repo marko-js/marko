@@ -1,0 +1,12 @@
+<const/on=true/>
+<for|row| of=input.rows by="id">
+  <let/obj=row.o/>
+  <const/{ k, v }=obj/>
+  <const/m=v ? k : "x"/>
+  <const/a=row.a + ""/>
+  <const/out=m + a/>
+  <if=on>
+    <b>${out}</b>
+  </if>
+  <button onClick() { obj = { k: "K", v: false } }>flip</button>
+</for>

@@ -1,0 +1,12 @@
+<let/q="label"/>
+<button.rename onClick() { q += "!" }>rename</button>
+<define/Tree|{ v, d }: { v: string; d: number }|>
+  <let/n=0/>
+  <button.inc onClick() { n++ }>${v + n}</button>
+  <if=d>
+    <Tree v=("r" + q) d=(d - 1)/>
+  </if>
+</define>
+<if=input.error>
+  <Tree v=q d=2/>
+</if>

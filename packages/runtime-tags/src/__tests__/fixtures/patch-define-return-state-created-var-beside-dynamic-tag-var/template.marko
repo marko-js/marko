@@ -1,0 +1,12 @@
+import one from "./tags/one.marko";
+import two from "./tags/two.marko";
+<let/n=1/>
+<define/Thing>
+  <return=n/>
+</define>
+<if=input.show>
+  <Thing/a/>
+  <${input.which ? one : two}/x a=input.a/>
+  <p>${a}:${x}</p>
+</if>
+<button onClick() { n++ }>${n}</button>

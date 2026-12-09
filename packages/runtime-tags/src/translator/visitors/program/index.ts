@@ -20,9 +20,11 @@ import {
   getMarkoOpts,
   getReadyId,
   isOutputHTML,
+  isPatch,
 } from "../../util/marko-config";
 import { finalizeRegistrations } from "../../util/module-registrations";
 import { type ParamsTree, exposeParamsTree } from "../../util/params-tree";
+import { finalizeReasonsSettled } from "../../util/patch/decisions";
 import { isGuardedReason, mapBodyParams } from "../../util/reasons";
 import { trackParamsReferences } from "../../util/references";
 import { writeBodyStatements } from "../../util/replace-with-statements";
@@ -35,6 +37,7 @@ import { createScopeIdentifiers } from "../../util/scope-read";
 import { isSectionRendererElided } from "../../util/section-renderer";
 import { ensureBodySection, settleContent } from "../../util/sections";
 import { finalizeSetupWork } from "../../util/setup-work";
+import { linkKnownTagPatchEntries, linkPatchFills } from "../../util/shell";
 import { solveReasons } from "../../util/solve-reasons";
 import type { TemplateVisitor } from "../../util/visitors";
 import { compat } from "../tag/dynamic-tag";
@@ -45,7 +48,7 @@ import { preAnalyze } from "./pre-analyze";
 declare module "@marko/compiler/dist/types" {
   export interface ProgramExtra {
     /** Client code reads something of its own after resume (a section, or a
-     * renderer it registers), so a page bundles it. */
+     * renderer it registers, what a flush seeds or fills), so a page bundles it. */
     hasResumes?: boolean;
     /** What the template reads of its params (its input is the first), the
      * contract its callers keep. */
@@ -134,6 +137,13 @@ export default {
         // A template with no setup work lets its callers skip its setup export
         // (checked when this template translates).
         finalizeSetupWork();
+        // What a page with this module links, once reasons and setup work settle:
+        // the runtime features its patches apply through.
+        if (isPatch()) {
+          finalizeReasonsSettled();
+          linkPatchFills();
+          linkKnownTagPatchEntries();
+        }
       }
     },
   },
@@ -167,11 +177,12 @@ export default {
         if (isLoadEntry) {
           const readyId = getReadyId(entryFile)!;
           // A rejected chunk blocks this ready id forever: debug reports it;
-          // production saves the bytes (devtools shows the network error).
-          const report = !markoOpts.optimize;
+          // patch pages also report in production so waiting flushes settle.
+          const report = !markoOpts.optimize || isPatch();
           program.node.body = [
             t.importDeclaration(
               [
+                // A patch page's `ready` runs once, if a flush's load ran it first.
                 t.importSpecifier(t.identifier("ready"), t.identifier("ready")),
                 ...(report
                   ? [

@@ -1,9 +1,5 @@
 import { type Opt, reduce } from "./optional";
-import {
-  createAnalysisRecord,
-  createOutputMap,
-  createOutputRecord,
-} from "./state";
+import { createOutputMap, createOutputRecord } from "./state";
 
 // Every cyclic memo's running computations, outermost first, numbered as they start:
 // a cycle may close through another memo, whose computations are then as provisional.
@@ -106,23 +102,32 @@ export function createOutputMemo<K extends object, R>(
   return (key: K) => getMemo()(key);
 }
 
-// Each analysis's pass memos, one slot per `createPassMemo`: a solve pass clears
-// them in one list, so a memo no pass asks costs nothing.
+// Each file's pass memos, one slot per `createPassMemo`: the analysis's, which a solve
+// pass clears in one list, and an output's, of settled reasons. One no pass asks costs nothing.
 let passMemoCount = 0;
-const getPassMemos = createAnalysisRecord(() => {
+const getPassMemos = createOutputRecord(() => {
   // Pushed rather than filled, so the array is packed on every Node version.
   const memos: (((key: never) => unknown) | undefined)[] = [];
   while (memos.length < passMemoCount) memos.push(undefined);
   return memos;
 });
 
-// An analysis memo over the reasons of the moment: each solve pass asks it
-// afresh. `compute` takes `context` after the key, so it needs no closure.
+// A memo over the reasons of the moment, asked afresh each solve pass and by each output
+// once they settle. `compute` takes `context` after the key, so it needs no closure.
+export function createPassMemo<K extends object, R>(
+  compute: (key: K) => R,
+  cycleAnswer: R,
+): (key: K) => R;
 export function createPassMemo<K extends object, R, C>(
   compute: (key: K, context: C) => R,
   cycleAnswer: R,
   context: C,
-) {
+): (key: K) => R;
+export function createPassMemo<K extends object, R, C>(
+  compute: (key: K, context: C | undefined) => R,
+  cycleAnswer: R,
+  context?: C,
+): (key: K) => R {
   const index = passMemoCount++;
   return (key: K): R => {
     const memos = getPassMemos();

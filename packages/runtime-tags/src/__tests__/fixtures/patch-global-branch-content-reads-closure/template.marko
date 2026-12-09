@@ -1,0 +1,8 @@
+<let/open=true/>
+<if=open>
+  <const/unit="km"/>
+  <if=$global.flag>
+    <card><em>${unit}</em></card>
+  </if>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

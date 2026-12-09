@@ -1,0 +1,11 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/count=1/>
+<button onClick() { count = 5 }>set</button>
+<p>${input.label}</p>
+<for|i| of=[1, 2]>
+  <await|value|=resolveAfter(i, 1)>
+    <await|next|=resolveAfter(value + 1, 1)>
+      <span>${count + next}</span>
+    </await>
+  </await>
+</for>

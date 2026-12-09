@@ -1,0 +1,8 @@
+<output id="out"></output>
+<define/Make|{ title }|>
+  <const/go=() => { document.getElementById("out").textContent = "v:" + title }/>
+  <const/api={ nested: { go } }/>
+  <return=api.nested/>
+</define>
+<Make/r title=input.title/>
+<reader fn=r.go label=input.title/>

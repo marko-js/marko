@@ -17,7 +17,7 @@ import {
 } from "./get-root";
 import isInvokedFunction from "./is-invoked-function";
 import isStatic from "./is-static";
-import { getMarkoOpts, isOutputHTML } from "./marko-config";
+import { getMarkoOpts, isOutputHTML, isPatch } from "./marko-config";
 import { isGuardedReason, type Reason } from "./reasons";
 import {
   getCanonicalExpr,
@@ -26,8 +26,13 @@ import {
 } from "./references";
 import { relativePath, sibling } from "./relative-path";
 import { callRuntime, getRuntimePath, importRuntime } from "./runtime";
-import { getReasonForExpr, getReasonForFunction } from "./solve-reasons";
-import { mergeSources } from "./sources";
+import {
+  getReasonForExpr,
+  getReasonForFunction,
+  landsInitialValue,
+  landsRetainedAsInput,
+} from "./solve-reasons";
+import { ALWAYS, mergeSources } from "./sources";
 import { createAnalysisMap } from "./state";
 import {
   getLiteralName,
@@ -272,7 +277,14 @@ function resolveReason(
   for (const exprExtra of exprExtras) {
     const extra = getCanonicalExpr(exprExtra);
     if (!exprExtra.consumed || extra.retained) {
-      reason = mergeSources(reason, getReasonForFunction(extra, fnExtra));
+      // A patch may re-run any intersection reading a `<let>`, so code in its initial
+      // value is read whatever its caller passes.
+      reason = mergeSources(
+        reason,
+        isPatch() && landsInitialValue(extra)
+          ? ALWAYS
+          : getReasonForFunction(extra, fnExtra),
+      );
     }
   }
 
@@ -280,13 +292,21 @@ function resolveReason(
 }
 
 // When the server writes a template: an effect reading it runs on the client
-// instead of reading it from the resume data.
+// instead; a patch may write one in an unknown tag's input or a `<let>`'s initial value.
 function resolveTemplateReason(exprExtras: Set<t.NodeExtra>) {
   let reason: undefined | Reason;
   for (const exprExtra of exprExtras) {
     const extra = getCanonicalExpr(exprExtra);
     if (!extra.isEffect) {
-      reason = mergeSources(reason, getReasonForExpr(extra));
+      // A dynamic tag reads its attributes as one; one its known templates read
+      // derives where the template goes past the call.
+      const passed = exprExtra.derives ? exprExtra : extra;
+      reason = mergeSources(
+        reason,
+        isPatch() && (landsRetainedAsInput(passed) || landsInitialValue(passed))
+          ? ALWAYS
+          : getReasonForExpr(extra),
+      );
     }
   }
 

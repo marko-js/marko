@@ -1,0 +1,7 @@
+<let/count=input.start/>
+<const/total=count + input.label.length/>
+<button class="x" onClick() { count++ }>${count} ${input.label}</button>
+<p class="total">${total}</p>
+<if=input.doc>
+  <section><p>document</p></section>
+</if>

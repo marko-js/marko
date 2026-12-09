@@ -1,0 +1,68 @@
+// template.marko
+const $setup = [[[
+	"Tb",
+	"a10",
+	"a2"
+], [
+	"Td",
+	"a8",
+	"a4"
+]], ["a5"]];
+_shells({
+	a7: "a7;D ;<s> </s>",
+	a4: "a4",
+	a2: "a2",
+	a8: [[[["Pa", "a7"]]], ";b%;<!><!><!>"],
+	a9: "a9;D%c%;<p><!>:<!></p>",
+	a10: [[[["Pa", "a9"], "a1"]], ";b%;<!><!><!>"],
+	a: [$setup, "; b%bD l%;<button>fail</button><!><b> </b><!><!>"]
+});
+var template_default = _template("a", (input) => {
+	const $scope0_reason = _scope_reason(), $cg__input_label = _client_guard($scope0_reason, 1), $wg__input_label = _write_guard($scope0_reason, 1), $wi__input_promise = _write_if($scope0_reason, 0);
+	const $scope0_id = _scope_id();
+	const $input_label__closures = /* @__PURE__ */ new Set();
+	const $p__closures = /* @__PURE__ */ new Set();
+	const $input_promise__closures = /* @__PURE__ */ new Set();
+	let p = input.promise;
+	_html(`<button>fail</button>${_el_mark($scope0_id, "a")}`);
+	_try($scope0_id, "b", () => {
+		_scope_reason();
+		const $scope1_id = _scope_id();
+		_await($scope1_id, "a", p, (x) => {
+			const $scope2_id = _scope_id();
+			_html(`<p>${_text_mark($scope2_id, "a", x)}:${_text_mark($scope2_id, "b", input.label, $wg__input_label * 2, $scope0_reason, 1)}</p>`);
+			_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope2_id, "a0", $cg__input_label);
+			_subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope2_id, {}), $cg__input_label && "a0");
+		}, 1, 1, 1);
+		_subscribe($p__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", 0);
+		_resume_branch($scope1_id);
+	}, void 0, () => {
+		_scope_reason();
+		_scope_id();
+		_html("<em>caught</em>");
+	}, 0, "a2");
+	_html(`<b>${_text_mark($scope0_id, "c", input.label, $wg__input_label, $scope0_reason, 1)}</b>`);
+	_try($scope0_id, "d", () => {
+		_scope_reason();
+		const $scope3_id = _scope_id();
+		_await($scope3_id, "a", input.promise, (x) => {
+			const $scope6_id = _scope_id();
+			_html(`<s>${_text_mark($scope6_id, "a", x, _write_guard($scope0_reason, 0), $scope0_reason, 0)}</s>`);
+			_scope($scope6_id, {});
+		}, 1, 0, 1, 0, $scope0_reason, 0);
+		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope3_id, "a3", 1);
+		$wi__input_promise && _subscribe(_unfilled_if($scope0_reason, 0) && $input_promise__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 0) && "a3", 0);
+		$wi__input_promise && _resume_branch($scope3_id);
+	}, void 0, () => {
+		_scope_reason();
+		_scope_id();
+		_html("<i>server caught</i>");
+	}, 0, "a4");
+	_script($scope0_id, "a5");
+	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "a6", p);
+	_scope($scope0_id, {
+		k: _write_if($scope0_reason, 1) && _unfilled_if($scope0_reason, 1) && $input_label__closures,
+		l: $p__closures,
+		j: $wi__input_promise && _unfilled_if($scope0_reason, 0) && $input_promise__closures
+	});
+}, 1);

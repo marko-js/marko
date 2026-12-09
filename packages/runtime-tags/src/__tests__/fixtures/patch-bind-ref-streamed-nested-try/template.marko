@@ -1,0 +1,21 @@
+<let<null | { read(): string }>/held=null/>
+<let/shown="none"/>
+<try>
+  <await|outer|=input.outer>
+    <h2>${outer}</h2>
+    <try>
+      <await|items|=input.items>
+        <for|item| of=items by="id">
+          <child
+            actions={ read: () => item.label }
+            label=item.label
+            hold(actions: { read(): string }) { held = actions }
+          />
+        </for>
+      </await>
+      <@placeholder><em>inner</em></@placeholder>
+    </try>
+  </await>
+  <@placeholder><em>loading</em></@placeholder>
+</try>
+<button.call onClick() { shown = held!.read() }>${shown}</button>

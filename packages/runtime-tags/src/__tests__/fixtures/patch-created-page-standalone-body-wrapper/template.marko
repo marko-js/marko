@@ -1,0 +1,7 @@
+<header><h1>${input.label}</h1></header>
+<if=input.page<=0>
+  <page-one label=input.label/>
+</if>
+<else>
+  <page-two label=input.label start=input.start/>
+</else>

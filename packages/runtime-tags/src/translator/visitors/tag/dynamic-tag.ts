@@ -15,6 +15,12 @@ import { assertNoNativeAttrTags } from "../../util/assert";
 import { type Binding, BindingType, reserveId } from "../../util/bindings";
 import { setTagContentDerives } from "../../util/content-derives";
 import {
+  getKinds,
+  getValueKind,
+  isConfident,
+  KIND_STRING,
+} from "../../util/evaluate";
+import {
   generateUidIdentifier,
   getUnusedParamIdentifier,
 } from "../../util/generate-uid";
@@ -27,15 +33,33 @@ import {
   knownTagTranslateHTML,
   setTagAttrDerives,
 } from "../../util/known-tag";
-import { isOptimize, isOutputHTML } from "../../util/marko-config";
+import { isOptimize, isOutputHTML, isPatch } from "../../util/marko-config";
 import { buildRegistration } from "../../util/module-registrations";
 import { analyzeAttributeTags } from "../../util/nested-attribute-tags";
-import { concat, type Opt } from "../../util/optional";
-import { addAlwaysReason, addReasonExprs } from "../../util/reasons";
+import { concat, type Opt, toArray } from "../../util/optional";
+import {
+  keepsSeededMarker,
+  linkHolePatcher,
+  fillsHole,
+  onReasonsSettled,
+} from "../../util/patch/decisions";
+import { nextIdSite } from "../../util/patch/id-sites";
+import { recordStructuralParams } from "../../util/patch/structure";
+import {
+  getExprRootGroupArgs,
+  getRendererGroupArgs,
+  guardClientTagName,
+} from "../../util/patch/writers";
+import {
+  addAlwaysReason,
+  addReasonExprs,
+  getSourcesForExpr,
+} from "../../util/reasons";
 import {
   getAllTagReferenceNodes,
   isTagVarUsed,
   mergeReferences,
+  onFinalizeReferences,
   trackParamsReferences,
   trackVarReferences,
   getReferencedBindings,
@@ -46,6 +70,7 @@ import {
   callRuntime,
   getCompatRuntimeFile,
   importRuntimeFeature,
+  linkRuntimeFeature,
 } from "../../util/runtime";
 import {
   getPrefixedScopeAccessor,
@@ -65,6 +90,7 @@ import {
   type Section,
   StructureKind,
 } from "../../util/sections";
+import { namesRegisteredTemplates } from "../../util/shell";
 import {
   addValue,
   getResumeRegistryId,
@@ -133,6 +159,26 @@ export default {
       if (node.extra!.tagNameType === TagNameType.NativeTag) {
         assertNoNativeAttrTags(tag);
       }
+      // A name the template shows may be a string other than a folded one may render
+      // a `<form>`, so it links the reset as `<form>` does; one it can't see doesn't.
+      if (isPatch()) {
+        const name = getValueKind(node.name, tag.get("name"));
+        if (
+          getKinds(name) & KIND_STRING &&
+          !(isConfident(name) && name.computed !== "form")
+        ) {
+          linkRuntimeFeature("patches/form-reset");
+        }
+      }
+      // A class API template fails its own patch compile (`isTagsAPI`), so
+      // only a legacy taglib `renderer` reaches here.
+      if (node.extra!.featureType === "class" && isPatch()) {
+        throw tag
+          .get("name")
+          .buildCodeFrameError(
+            `The Marko 5 (class API) tag \`${getTagNameHint(node)}\` cannot render with the experimental \`patches\` option, which compiles the tags API only. Migrate it to the tags API, stop rendering it, or turn \`patches\` off.`,
+          );
+      }
       if (node.var && node.extra!.featureType === "class") {
         throw tag
           .get("var")
@@ -166,6 +212,7 @@ export default {
       // Name-only tags are left out: flagging them registers sibling attr-tag
       // props through `for` items, so a bare function as the name stays unregistered.
       if (inputNodes.length) tagExtra.retained = true;
+      if (node.name.type !== "StringLiteral") tagExtra.rendersContent = true;
       const tagBody = tag.get("body");
       const hasVar = !!tag.node.var;
       const usesVar = isTagVarUsed(tag);
@@ -186,6 +233,17 @@ export default {
         tag,
         tagSection,
       ));
+      // The dynamic tag entry applies without this template's dom module.
+      linkHolePatcher(tagSection, tagExtra, "patches/dynamic-tag");
+      // Fallback: a write a patch fills into its params (a `<let>` its input seeds,
+      // say, or a value a handler reads) links page-level.
+      if (
+        isPatch() &&
+        node.name.type !== "StringLiteral" &&
+        inputNodes.length
+      ) {
+        linkRuntimeFeature("patches/marked-write");
+      }
 
       if (hasVar) {
         tagSection.hasReturnedVar = true;
@@ -232,6 +290,19 @@ export default {
         tagExtra.nameOnly = true;
       }
 
+      if (isPatch()) {
+        // The params the tag derives from are structural, as a branch's are.
+        onFinalizeReferences(() => {
+          recordStructuralParams(getSourcesForExpr(tagExtra));
+        });
+        // A tag client state names is the patch's to create alone: its entry
+        // rides a created scope's setup, with the child entry of what it renders.
+        onReasonsSettled(() => {
+          if (keepsSeededMarker(tagSection, tagExtra)) {
+            linkRuntimeFeature("patches/setup-child");
+          }
+        });
+      }
       // A class API tag without a tags template renders only through the
       // interop: dom output renders nothing at its marker, nor its body.
       if (
@@ -427,28 +498,88 @@ export default {
         const markerGuard = getMarkerGuard(nodeBinding);
         // For a debug build's check that the tag it renders is not lazy.
         const debugTagVar = !isOptimize() && node.var && t.numericLiteral(1);
-        // The resumed variable's id, which `_var` wires.
+        // The resumed variable's id: `_var` wires it, a patch entry fills it.
         const varId =
           node.var &&
           isTagVarResumed(tag) &&
           getResumeRegistryId(tagSection, node.var.extra?.binding, "var");
+        // A patched tag writes its entry from what it renders (the entry ships
+        // no statically empty input) and marks its branch whatever its reason.
+        const emptyInput =
+          !node.arguments &&
+          argsOrInput.type === "ObjectExpression" &&
+          !argsOrInput.properties.length;
+        let patched = 0;
+        let groupArgs: t.Expression[] = [];
+        let rendererArgs: t.Expression[] = [];
+        let createdOnly: t.NumericLiteral | undefined;
+        if (fillsHole(tagSection, tag.node.extra)) {
+          groupArgs = getExprRootGroupArgs(tagSection, tagExtra);
+          // A renderer the name hands unchanged pairs while its input changes.
+          if (groupArgs.length) {
+            rendererArgs = getRendererGroupArgs(
+              tagSection,
+              tagExtra,
+              groupArgs,
+            );
+          }
+          createdOnly = keepsSeededMarker(tagSection, tagExtra)
+            ? t.numericLiteral(1)
+            : absentArg(0);
+          patched =
+            (emptyInput ? 2 : 1) |
+            (namesRegisteredTemplates(tagSection, tagExtra) ? 4 : 0);
+        }
+        const tagVarArg =
+          patched && varId ? t.stringLiteral(varId) : debugTagVar;
         const scopeIdArg = getScopeIdIdentifier(tagSection);
         const accessorArg = getScopeAccessorLiteral(nodeBinding);
         // Fallback content for a null or string renderer, as the DOM passes.
         const contentArg = contentProp ? contentProp.value : absentArg(0);
         const inputIsArgs = node.arguments ? t.numericLiteral(1) : absentArg(0);
         const markerArg = markerGuard || absentArg(1);
-        const dynamicTagExpr = callRuntime(
-          "_dynamic_tag",
-          scopeIdArg,
-          accessorArg,
-          tagExpression,
-          argsOrInput,
-          contentArg,
-          inputIsArgs,
-          markerArg,
-          debugTagVar,
-        );
+        let dynamicTagExpr: t.Expression;
+        if (isPatch()) {
+          // `patched` (its flags, with the call site an `<id>` names above
+          // them) follows the input: the order a patch build's calls are smallest in.
+          patched |= nextIdSite() << 3;
+          const branches = tagExtra.clientBranchContents;
+          const clientBranchIds =
+            branches && toArray(branches, getContentIdLiteral);
+          dynamicTagExpr = callRuntime(
+            "_dynamic_tag",
+            scopeIdArg,
+            accessorArg,
+            guardClientTagName(tagExpression),
+            argsOrInput,
+            patched ? t.numericLiteral(patched) : absentArg(0),
+            contentArg,
+            inputIsArgs,
+            markerArg,
+            groupArgs[0],
+            groupArgs[1],
+            createdOnly,
+            rendererArgs[0],
+            rendererArgs[1] || (!rendererArgs[0] && absentArg(0)),
+            tagVarArg || (clientBranchIds && absentArg(0)),
+            clientBranchIds &&
+              (clientBranchIds.length === 1
+                ? clientBranchIds[0]
+                : t.arrayExpression(clientBranchIds)),
+          );
+        } else {
+          dynamicTagExpr = callRuntime(
+            "_dynamic_tag",
+            scopeIdArg,
+            accessorArg,
+            tagExpression,
+            argsOrInput,
+            contentArg,
+            inputIsArgs,
+            markerArg,
+            tagVarArg,
+          );
+        }
 
         if (varId) {
           const dynamicScopeIdentifier = generateUidIdentifier(
@@ -494,7 +625,10 @@ export default {
         if (tag.node.var && isTagVarResumed(tag)) {
           const varBinding = tag.node.var.extra!.binding!;
           tagVarSignal = initValue(varBinding);
-          tagVarSignal.register = true;
+          // A patch writes the variable's value by its resume id.
+          tagVarSignal.register = fillsHole(tagSection, tag.node.extra)
+            ? "fill"
+            : true;
           tagVarSignal.referenced = true;
           tagVarSignal.buildAssignment = (valueSection, value) =>
             buildVarChange(
@@ -629,4 +763,8 @@ function mayHaveNativeAttr(
 // something reads the value, or writes it back through the tag.
 function isTagVarResumed(tag: t.NodePath<t.MarkoTag>) {
   return !tag.node.var!.extra!.binding!.pruned || isTagVarAssigned(tag);
+}
+
+function getContentIdLiteral(content: Section) {
+  return t.stringLiteral(getResumeRegistryId(content, "content"));
 }

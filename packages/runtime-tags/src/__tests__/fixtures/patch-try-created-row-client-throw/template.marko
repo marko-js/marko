@@ -1,0 +1,11 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<try>
+  <for|item| of=input.items by="id">
+    <let/open=true/>
+    <button onClick() { open = !open }>${item.id}</button>
+    <if=open><p>${boom("row")}</p></if>
+  </for>
+  <@catch|err|><b>${(err as Error).message}</b></@catch>
+</try>

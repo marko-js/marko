@@ -4,12 +4,17 @@ import { getFile, importDefault } from "@marko/compiler/babel-utils";
 import type { Binding } from "../../util/bindings";
 import { getUnusedParamIdentifier } from "../../util/generate-uid";
 import { addTagVarBindings } from "../../util/known-tag";
+import { isPatch } from "../../util/marko-config";
 import {
   buildRegistration,
   writeModuleRegistrations,
 } from "../../util/module-registrations";
 import { forEach } from "../../util/optional";
-import { callDebugRuntime, callRuntime } from "../../util/runtime";
+import {
+  callDebugRuntime,
+  callRuntime,
+  importRuntimeFeature,
+} from "../../util/runtime";
 import {
   getScopeAccessor,
   getSectionScopesAccessorLiteral,
@@ -21,6 +26,7 @@ import {
   getDynamicTagContentClosures,
   getSectionForBody,
   isDynamicClosure,
+  isHoistedThrough,
   type Section,
   branchRendererArgs,
 } from "../../util/sections";
@@ -42,10 +48,17 @@ import {
 } from "../../util/structure";
 import { toPropertyName } from "../../util/to-property-name";
 import type { TemplateVisitor } from "../../util/visitors";
+import { isGlobalOnlyRead } from "../../util/write-guard";
 
 export default {
   translate: {
     enter(program) {
+      // A page that loads this module takes the features analyze linked
+      // from it rather than from its entry.
+      if (program.node.extra.runtimeFeatures)
+        for (const feature of program.node.extra.runtimeFeatures) {
+          importRuntimeFeature(feature);
+        }
       const section = getSectionForBody(program)!;
       forEachSectionReverse((childSection) => {
         if (childSection !== section) {
@@ -112,7 +125,11 @@ export default {
                 tagParamsIdentifier,
               ]);
             } else {
-              const registerReason = childSection.rendererReason;
+              // Content only a changed `$global` key reads registers by reference, as a function does:
+              // the pure `_content`, which the code creating it keeps.
+              const registerReason =
+                !isGlobalOnlyRead(childSection, childSection.rendererReason) &&
+                childSection.rendererReason;
               const registryId = getResumeRegistryId(childSection, "content");
               const objProps: t.ObjectExpression["properties"] = [];
               forEach(childSection.localClosures, (closure) => {
@@ -155,11 +172,16 @@ export default {
                     setupIdentifier,
                     tagParamsIdentifier,
                   ),
-                  childSection.hoisted || childSection.isHoistThrough
+                  isHoistedThrough(childSection)
                     ? getSectionScopesAccessorLiteral(childSection)
                     : undefined,
                 ]),
               );
+
+              // A flush binds registered content by id (a loop's values ride along).
+              if (registerReason && isPatch()) {
+                importRuntimeFeature("patches/bind");
+              }
 
               if (objProps.length) {
                 renderer = callRuntime(

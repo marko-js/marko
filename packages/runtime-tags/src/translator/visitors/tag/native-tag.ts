@@ -54,6 +54,7 @@ import {
   getMarkoOpts,
   isOptimize,
   isOutputHTML,
+  isPatch,
 } from "../../util/marko-config";
 import {
   getModuleRead,
@@ -61,6 +62,18 @@ import {
   toModuleReadExpression,
 } from "../../util/module-read";
 import { type Opt, push } from "../../util/optional";
+import {
+  linkHolePatcher,
+  fillsHole,
+  onReasonsSettled,
+} from "../../util/patch/decisions";
+import { nextIdSite } from "../../util/patch/id-sites";
+import { patchCreatesOrComposes } from "../../util/patch/refresh";
+import {
+  buildPatchTextContent,
+  getExprRootGroupArgs,
+  getPatchHoleGroupArgs,
+} from "../../util/patch/writers";
 import { addAlwaysReason, addReasonExprs } from "../../util/reasons";
 import {
   dropNodes,
@@ -69,6 +82,7 @@ import {
   mergeReferences,
   trackDomVarReferences,
   isTagVarUsed,
+  getCanonicalExpr,
 } from "../../util/references";
 import { replaceWithStatements } from "../../util/replace-with-statements";
 import {
@@ -76,9 +90,11 @@ import {
   callRuntime,
   importRuntime,
   importRuntimeFeature,
+  linkRuntimeFeature,
 } from "../../util/runtime";
 import {
   getPrefixedScopeAccessor,
+  getScopeAccessor,
   getScopeAccessorLiteral,
 } from "../../util/scope-accessor";
 import {
@@ -92,6 +108,7 @@ import {
   type StructureNode,
 } from "../../util/sections";
 import { addSetupExpr, addSetupWork } from "../../util/setup-work";
+import { getNonceAccessors } from "../../util/shell";
 import {
   addHTMLEffectCall,
   addStatement,
@@ -122,6 +139,7 @@ const htmlSelectArgs = createOutputMap<
   {
     helper: "_attr_select_value" | "_attrs_select_value";
     args: (t.Expression | false)[];
+    patchArgs: t.Expression[];
   }
 >();
 
@@ -184,6 +202,10 @@ export default {
 
       if (tagName === "option") {
         assertOptionInSelectWithValue(tag);
+      }
+      // A form the router submits resets once its patch ends.
+      if (tagName === "form" && isPatch()) {
+        linkRuntimeFeature("patches/form-reset");
       }
 
       const isTextOnly = tagFacts.textBody;
@@ -280,10 +302,14 @@ export default {
             hasEventHandlers = true;
             addSetupExpr(tagSection, attr.value);
           } else {
-            if (isChangeHandlerAttr) valueExtra.retained = true;
+            if (isChangeHandlerAttr) {
+              valueExtra.retained = true;
+              valueExtra.changeHandler = true;
+            }
             if (isDynamicAttr(attr.value, delimitedAttrMeta)) {
               hasDynamicAttributes = true;
               addSetupExpr(tagSection, attr.value);
+              valueExtra.rendersValue = true;
             } else if (attr.name === "content" && !tagFacts.htmlContentAttr) {
               // Content is rendered by the client whatever its value.
               addSetupExpr(tagSection, attr.value);
@@ -386,6 +412,12 @@ export default {
       const injectsNonce =
         (tagName === "script" || tagName === "style") &&
         indexByName.nonce === undefined;
+      const spreadContent =
+        !!spread &&
+        content === undefined &&
+        !node.body.body.length &&
+        !isTextOnly &&
+        !getTagDef(tag)?.parseOptions?.openTagOnly;
       const tagExtra = (node.extra ??= {});
 
       let textPlaceholders: undefined | t.Node[];
@@ -427,14 +459,32 @@ export default {
           getProgram().node.extra.isInteractive = true;
         }
 
+        if (content !== undefined) {
+          const contentExtra = (attributes[content].value.extra ??= {});
+          contentExtra.rendersContent = true;
+          linkHolePatcher(tagSection, contentExtra, "patches/attr-content");
+        }
+
         if (spread) {
           const spreadExtra = mergeReferences(
             tagSection,
             tag.node,
             spread.map((index) => attributes[index].value),
           );
+          linkHolePatcher(
+            tagSection,
+            spreadExtra,
+            "patches/attrs",
+            spreadContent && "patches/attr-content",
+            // A spread owning the element's controllable (no static one
+            // survives the merge) re-claims it at run time.
+            !controllable &&
+              controllableElements.has(tagName) &&
+              "controllable",
+          );
 
           spreadExtra.rendersContent = true;
+          spreadExtra.rendersValue = true;
           // Functions in native tag attrs are only ever invoked (handlers)
           // or stringified from static source, so reads inside can be lazy.
           for (const index of spread) {
@@ -447,7 +497,23 @@ export default {
           const values = controllable.attrs.map(
             (index) => attrAt(attributes, index)?.value,
           );
-          exprExtras = mergeReferenceGroup(tagSection, values);
+          const controlExtra = mergeReferenceGroup(tagSection, values);
+          exprExtras = controlExtra;
+          if (values.some(rendersValue)) {
+            controlExtra.rendersValue = true;
+          }
+          // A patched control's entries apply through its type's feature, which
+          // loads `patches/control`.
+          linkHolePatcher(
+            tagSection,
+            controlExtra,
+            patchControlFeatures[
+              getDOMControllableDefaultHelper(
+                getControllableHelper(tagName, controllable.state),
+                controllable,
+              )
+            ],
+          );
         }
 
         if (own) {
@@ -465,18 +531,27 @@ export default {
         }
 
         if (textPlaceholders) {
-          exprExtras = push(
-            exprExtras,
+          const textExtra =
             textPlaceholders.length === 1
               ? (textPlaceholders[0].extra ??= {})
-              : mergeReferenceGroup(tagSection, textPlaceholders),
-          );
+              : mergeReferenceGroup(tagSection, textPlaceholders);
+          exprExtras = push(exprExtras, textExtra);
           addSetupExpr(tagSection, textPlaceholders[0]);
+          textExtra.rendersValue = true;
+          linkHolePatcher(tagSection, textExtra, "patches/text-content");
         }
 
         if (injectsNonce) {
           // The nonce is set in setup, before the element connects, with a spread too.
           addSetupWork(tagSection);
+          // A scope a patch creates takes the page's nonce from its shell's setup.
+          if (isPatch()) {
+            onReasonsSettled(() => {
+              if (patchCreatesOrComposes(tagSection)) {
+                linkRuntimeFeature("patches/nonce");
+              }
+            });
+          }
         }
 
         if (hasEventHandlers || usesVar) {
@@ -503,8 +578,16 @@ export default {
             write`${getStaticAttrMarkup(name, evaluated.computed)}`;
           } else if (name === "class" || name === "style") {
             const meta = delimitedAttrMetas[name]!;
+            const items = getDelimitedAttrItems(name, meta);
+            if (isDynamicAttr(value, meta)) {
+              linkHolePatcher(
+                tagSection,
+                value.extra!,
+                items ? `patches/attr-${name}-item` : "patches/attr",
+              );
+            }
             const { staticParts } = meta;
-            if (staticParts.length && getDelimitedAttrItems(name, meta)) {
+            if (staticParts.length && items) {
               if (staticParts.every(isLiteralPart)) {
                 write`${getStaticAttrMarkup(name, staticParts)}`;
               } else {
@@ -522,6 +605,8 @@ export default {
                 write`"`;
               }
             }
+          } else {
+            linkHolePatcher(tagSection, value.extra!, "patches/attr");
           }
         }
       }
@@ -535,12 +620,7 @@ export default {
         controllable,
         spread,
         injectsNonce,
-        spreadContent:
-          !!spread &&
-          content === undefined &&
-          !node.body.body.length &&
-          !isTextOnly &&
-          !getTagDef(tag)?.parseOptions?.openTagOnly,
+        spreadContent,
       };
     },
     exit(tag) {
@@ -649,13 +729,43 @@ export default {
 
         write`<${tagName}`;
 
-        if (injectsNonce && !spread) {
-          write`${callRuntime("_attr_nonce")}`;
+        if (injectsNonce) {
+          if (!spread) write`${callRuntime("_attr_nonce")}`;
+          // A patch sends no nonce: a created scope's setup gives it the page's.
+          if (isPatch() && patchCreatesOrComposes(tagSection)) {
+            getNonceAccessors(tagSection).push(getScopeAccessor(nodeBinding!));
+          }
         }
 
+        // A patched control's helper writes the bind and control entries from
+        // the values it renders.
+        let patchArgs: t.Expression[] = [];
         let writeAtStartOfBody: t.Expression | undefined;
 
         if (controllable) {
+          // The control's attributes read as one group.
+          const controlExtra = attrAt(
+            attributes,
+            controllable.attrs.find(isDefined),
+          )!.value.extra!;
+          // Client code sets the handler with its value wherever that group reads
+          // client state, so a patch writes the handler only with its control.
+          if (fillsHole(tagSection, controlExtra)) {
+            // Bits: 1 the control's entry, 2 its handler's bind; both take
+            // that group. 4 and 8 name an `<input>` value's default writer.
+            patchArgs = [
+              t.numericLiteral(
+                (attrAt(attributes, controllable.attrs[1]) ? 3 : 1) |
+                  (controllable.valueMode === "dynamic"
+                    ? 4
+                    : controllable.valueMode === "attribute"
+                      ? 8
+                      : 0),
+              ),
+              ...getExprRootGroupArgs(tagSection, controlExtra),
+            ];
+          }
+
           const args = controllable.attrs.map(
             (index, i) =>
               attrAt(attributes, index)?.value || (i === 1 && absentArg(0)),
@@ -664,6 +774,7 @@ export default {
             htmlSelectArgs.set(tag.node, {
               helper: "_attr_select_value",
               args,
+              patchArgs,
             });
           } else if (tagName !== "textarea") {
             write`${callRuntime(
@@ -671,8 +782,9 @@ export default {
               getScopeIdIdentifier(tagSection),
               nodeAccessor,
               ...args,
+              ...patchArgs,
             )}`;
-          } else if (controllable.attrs[1] === undefined) {
+          } else if (controllable.attrs[1] === undefined && !patchArgs.length) {
             writeAtStartOfBody = callRuntime("_textarea_value", ...args);
           } else {
             writeAtStartOfBody = callRuntime(
@@ -680,6 +792,7 @@ export default {
               getScopeIdIdentifier(tagSection),
               nodeAccessor,
               ...args,
+              ...patchArgs,
             );
           }
 
@@ -713,6 +826,7 @@ export default {
             htmlSelectArgs.set(tag.node, {
               helper: "_attrs_select_value",
               args: [spreadIdentifier],
+              patchArgs: [],
             });
             spreadExpression = spreadIdentifier;
           } else if (tagName === "textarea") {
@@ -735,6 +849,24 @@ export default {
           for (const index of own) {
             const { name, value } = attributes[index] as t.MarkoAttribute;
             const evaluated = evaluate(value);
+
+            if (
+              value.extra!.rendersValue &&
+              fillsHole(tagSection, value.extra)
+            ) {
+              // The attribute's helper also writes its patch entry (the
+              // expression appears once): the element and group args trail.
+              write`${buildPatchAttrCall(
+                tag,
+                tagName,
+                name,
+                value,
+                getScopeIdIdentifier(tagSection),
+                getScopeAccessorLiteral(nodeBinding!),
+                ...getExprRootGroupArgs(tagSection, value.extra!),
+              )}`;
+              continue;
+            }
 
             if (tagName === "option" && name === "value") {
               write`${callRuntime("_attr_option_value", value)}`;
@@ -764,41 +896,111 @@ export default {
           addHTMLEffectCall(tagSection, tagExtra);
           const scopeIdArg = getScopeIdIdentifier(tagSection);
           const tagNameArg = t.stringLiteral(tagName);
-          const markerGuard = spreadContent && getMarkerGuard(nodeBinding!);
-          spreadCall = skipExpression
-            ? callRuntime(
-                spreadContent ? "_attrs_partial_content" : "_attrs_partial",
-                spreadExpression,
-                skipExpression,
-                nodeAccessor,
-                scopeIdArg,
-                tagNameArg,
-                markerGuard,
-              )
-            : callRuntime(
-                spreadContent ? "_attrs_content" : "_attrs",
-                spreadExpression,
-                nodeAccessor,
-                scopeIdArg,
-                tagNameArg,
-                markerGuard,
-              );
-          if (!spreadContent) write`${spreadCall}`;
+          // A patch write renders the set itself, by its flag and group args.
+          let flag: t.Expression | undefined;
+          let mask: t.Expression | undefined;
+          let group: t.Expression | undefined;
+          if (fillsHole(tagSection, tagExtra)) {
+            flag = getPatchSpreadFlag(tagName, !!controllable, injectsNonce);
+            [mask, group] = getPatchHoleGroupArgs(tagSection, tagExtra);
+          }
+          if (spreadContent) {
+            // A patch pairs through content it writes, a constant group's too: it resumes.
+            const markerGuard =
+              (!mask && getMarkerGuard(nodeBinding!)) || absentArg(1);
+            const site = isPatch() && t.numericLiteral(nextIdSite());
+            spreadCall = skipExpression
+              ? callRuntime(
+                  "_attrs_partial_content",
+                  spreadExpression,
+                  skipExpression,
+                  nodeAccessor,
+                  scopeIdArg,
+                  tagNameArg,
+                  markerGuard,
+                  site,
+                  flag,
+                  mask,
+                  group,
+                )
+              : callRuntime(
+                  "_attrs_content",
+                  spreadExpression,
+                  nodeAccessor,
+                  scopeIdArg,
+                  tagNameArg,
+                  markerGuard,
+                  site,
+                  flag,
+                  mask,
+                  group,
+                );
+          } else {
+            spreadCall = skipExpression
+              ? callRuntime(
+                  "_attrs_partial",
+                  spreadExpression,
+                  skipExpression,
+                  nodeAccessor,
+                  scopeIdArg,
+                  tagNameArg,
+                  flag,
+                  mask,
+                  group,
+                )
+              : callRuntime(
+                  "_attrs",
+                  spreadExpression,
+                  nodeAccessor,
+                  scopeIdArg,
+                  tagNameArg,
+                  flag,
+                  mask,
+                  group,
+                );
+            write`${spreadCall}`;
+          }
         }
 
         if (isOpenOnly || isTextOnly) {
           write`>`;
         } else if (contentAttr) {
           write`>`;
+          const content = contentAttr.value;
+          // A `content=` a patch writes ships an `AttrContent` entry (applied as its own
+          // signal does) and resumes: the patch pairs through it, a constant group's too.
+          const patches = fillsHole(tagSection, content.extra);
+          const scopeId = getScopeIdIdentifier(tagSection);
+          const markerGuard =
+            (!patches && getMarkerGuard(nodeBinding!)) || absentArg(1);
           (tag.node.body.body as t.Statement[]) = [
             t.expressionStatement(
-              callRuntime(
-                "_attr_content",
-                nodeAccessor,
-                getScopeIdIdentifier(tagSection),
-                contentAttr.value,
-                getMarkerGuard(nodeBinding!),
-              ),
+              isPatch()
+                ? patches
+                  ? callRuntime(
+                      "_attr_content",
+                      nodeAccessor,
+                      scopeId,
+                      content,
+                      t.numericLiteral(nextIdSite()),
+                      markerGuard,
+                      ...getPatchHoleGroupArgs(tagSection, content.extra!),
+                    )
+                  : callRuntime(
+                      "_attr_content",
+                      nodeAccessor,
+                      scopeId,
+                      content,
+                      t.numericLiteral(nextIdSite()),
+                      markerGuard,
+                    )
+                : callRuntime(
+                    "_attr_content",
+                    nodeAccessor,
+                    scopeId,
+                    content,
+                    markerGuard,
+                  ),
             ),
           ];
         } else if (spreadContent) {
@@ -858,12 +1060,22 @@ export default {
                   [],
                   t.blockStatement(tag.node.body.body),
                 ),
+                ...selectArgs.patchArgs,
               ),
             ),
           ];
         } else if (isTextOnly) {
           const rawTextHelper = getRawTextEscapeHelper(tagName);
-          if (rawTextHelper) {
+          const textExtra = getTextContentExtra(tag.node);
+          if (textExtra && fillsHole(tagSection, textExtra)) {
+            write`${buildPatchTextContent(
+              tagSection,
+              nodeBinding!,
+              bodyToText(tag.node.body, tagName === "title"),
+              rawTextHelper || "_escape",
+              textExtra,
+            )}`;
+          } else if (rawTextHelper) {
             // Raw text escapers neutralize multi-character tokens, so the whole
             // body escapes as one string: a `</script` split across adjacent
             // interpolations slips past per-placeholder calls.
@@ -1156,6 +1368,15 @@ export default {
   }),
 } satisfies TemplateVisitor<t.MarkoTag>;
 
+// A text-only body's placeholders, merged into one expression.
+function getTextContentExtra(node: t.MarkoTag) {
+  for (const child of node.body.body) {
+    if (child.type === "MarkoPlaceholder") {
+      return getCanonicalExpr(child.value.extra!);
+    }
+  }
+}
+
 function getRelatedControllable(
   tagName: string,
   attributes: t.MarkoTag["attributes"],
@@ -1291,6 +1512,20 @@ function getDOMControllableDefaultHelper(
     : (`${helper}_default` as const);
 }
 
+// A patched spread's flag: `1` when it claims the element's controllable, `2`
+// when it carries the page's nonce (`injectsNonce`), which the live element keeps.
+function getPatchSpreadFlag(
+  tagName: string,
+  controllable: boolean,
+  injectsNonce: boolean,
+) {
+  return !controllable && controllableElements.has(tagName)
+    ? t.numericLiteral(1)
+    : injectsNonce
+      ? t.numericLiteral(2)
+      : absentArg(0);
+}
+
 // The spread object both outputs write: the spreads and the attributes among
 // them, with the nonce the page requires when nothing sets it.
 function buildSpreadExpression(
@@ -1303,12 +1538,14 @@ function buildSpreadExpression(
     props.push(
       t.objectProperty(
         t.identifier("nonce"),
-        t.memberExpression(
-          isOutputHTML()
-            ? callRuntime("$global")
-            : toMemberExpression(scopeIdentifier, getAccessorProp().Global),
-          t.identifier("cspNonce"),
-        ),
+        isOutputHTML() && isPatch()
+          ? callRuntime("_patch_nonce")
+          : t.memberExpression(
+              isOutputHTML()
+                ? callRuntime("$global")
+                : toMemberExpression(scopeIdentifier, getAccessorProp().Global),
+              t.identifier("cspNonce"),
+            ),
       ),
     );
   }
@@ -1381,6 +1618,20 @@ function getControllableHelper(tagName: string, state: Controllable["state"]) {
           : ("_attr_input_value" as const);
   }
 }
+
+// By the default writer a control's client render passes: the feature applying
+// a patch's entries with it.
+const patchControlFeatures = {
+  _attr_input_checked_default: "patches/control-checked",
+  _attr_input_checkedValue_default: "patches/control-checked-value",
+  _attr_details_open_default: "patches/control-open",
+  _attr_dialog_open_default: "patches/control-open",
+  _attr_select_value_default: "patches/control-select",
+  _attr_textarea_value_default: "patches/control-input",
+  _attr_input_value_default: "patches/control-input",
+  _attr_input_value_dynamic_default: "patches/control-input-dynamic",
+  _attr_input_value_attribute_default: "patches/control-input-attribute",
+} as const;
 
 function assertValidNativeAttrName(
   tag: t.NodePath<t.MarkoTag>,
@@ -1986,6 +2237,54 @@ function toKeyGroup({ key }: DelimitedAttrValue) {
   return [key];
 }
 
+// The patched attribute's helper; class, style and an `<option>`'s value (which
+// marks it selected) each have their own, and so do a class's or style's items.
+function buildPatchAttrCall(
+  tag: t.NodePath<t.MarkoTag>,
+  tagName: string,
+  name: string,
+  value: t.Expression,
+  ...trailing: t.Expression[]
+) {
+  if (tagName === "option" && name === "value") {
+    return callRuntime("_attr_option_value", value, ...trailing);
+  }
+  if (name !== "class" && name !== "style") {
+    return callRuntime("_attr", t.stringLiteral(name), value, ...trailing);
+  }
+  const meta = getDelimitedAttrMeta(tag, name, value);
+  const items = getDelimitedAttrItems(name, meta);
+  return items
+    ? callRuntime(
+        `_attr_${name}_items`,
+        name === "class"
+          ? buildClassString(meta.staticParts, [])
+          : buildStyleStatics(meta.staticParts),
+        t.objectExpression(items.map(toItemProperty)),
+        ...trailing,
+      )
+    : callRuntime(`_attr_${name}`, value, ...trailing);
+}
+
+// A style's static parts as the page renders them: a module read may be an object.
+function buildStyleStatics(parts: DelimitedAttrPart[]) {
+  return parts.every(isLiteralPart)
+    ? t.stringLiteral(parts.join(";"))
+    : t.arrayExpression(parts.map(toDelimitedPartExpression));
+}
+
+function toItemProperty({
+  key,
+  value,
+}: {
+  key: DelimitedAttrPart;
+  value: t.Expression;
+}) {
+  return isLiteralPart(key)
+    ? t.objectProperty(toPropertyName(key), value)
+    : t.objectProperty(toModuleReadExpression(key), value, true);
+}
+
 // A class or style value the template holds whole never needs the element.
 function isDynamicAttr(
   value: t.Expression,
@@ -2165,4 +2464,8 @@ function addToggle(
   alternate: DelimitedAttrPart | undefined,
 ) {
   (meta.toggles ||= []).push({ key, value, alternate });
+}
+
+function rendersValue(value: t.Node | undefined) {
+  return value?.extra?.rendersValue;
 }

@@ -1,0 +1,8 @@
+<let/sel=0/>
+<define/Pick|{ sel }|>
+  <for|item, i| of=input.items>
+    <if=i === sel><b>${item}</b></if>
+  </for>
+</define>
+<Pick sel=sel/>
+<button onClick() { sel++ }>next</button>

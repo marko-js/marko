@@ -1,0 +1,15 @@
+<let/open=true/>
+<if=open>
+  <define/Outer|{ o, a }|>
+    <define/Box|{ o2, a2 }|>
+      <let/x=o2/>
+      <let/y=o2/>
+      <const/out=x + y + a2/>
+      <b>${out}</b>
+      <button.flip onClick() { x = "X"; y = "Y" }>flip</button>
+    </define>
+    <Box o2=o a2=a/>
+  </define>
+  <Outer o=input.o a=input.a/>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

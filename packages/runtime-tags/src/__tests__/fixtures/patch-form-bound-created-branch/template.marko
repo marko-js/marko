@@ -1,0 +1,11 @@
+<let/kept=input.q>
+<form>
+  <input name="q" value:=kept>
+  <if=input.more>
+    <let/detail=input.more>
+    <input name="detail" value:=detail>
+    <input name="copy" value:=kept>
+    <span>${detail}</span>
+  </if>
+</form>
+<p>${kept}</p>

@@ -1,0 +1,11 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<if=input.show>
+  <let/open=true/>
+  <if=open><p>${boom("outside")}</p></if>
+</if>
+<try>
+  <if=globalThis.__PATCH_TRY_LATER_SHOWN__><b>${input.title}</b></if>
+  <@catch>caught</@catch>
+</try>

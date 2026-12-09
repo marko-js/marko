@@ -5,9 +5,11 @@ import { BindingType, createBinding } from "../util/bindings";
 import { injectTextCoercion } from "../util/body-to-text";
 import buildStringExpression from "../util/build-string-expression";
 import { isOutputHTML } from "../util/marko-config";
+import { linkHolePatcher, fillsHole } from "../util/patch/decisions";
+import { getPatchHoleGroupArgs } from "../util/patch/writers";
 import { addReasonExprs } from "../util/reasons";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import { callRuntime } from "../util/runtime";
+import { absentArg, callRuntime } from "../util/runtime";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import { createScopeReadExpression, scopeIdentifier } from "../util/scope-read";
 import {
@@ -29,7 +31,7 @@ import {
 import * as structure from "../util/structure";
 import { isInTextBody } from "../util/tag-facts";
 import type { TemplateVisitor } from "../util/visitors";
-import { getMarkerGuard, isMarkerWritten } from "../util/write-guard";
+import { getMarkerGuard, isMarkerWritten, isNever } from "../util/write-guard";
 import * as writer from "../util/writer";
 
 const kTextAfter = Symbol("text may merge after the placeholder");
@@ -58,6 +60,12 @@ export default {
         analyzeSiblingText(placeholder);
         addSetupExpr(section, node.value);
         addReasonExprs(ensureSlot(nodeBinding), valueExtra);
+        valueExtra.rendersValue = true;
+        linkHolePatcher(
+          section,
+          valueExtra,
+          node.escape ? "patches/text" : "patches/html",
+        );
       }
     },
     exit(placeholder) {
@@ -118,29 +126,54 @@ function translateExit(placeholder: t.NodePath<t.MarkoPlaceholder>) {
   const extra = node.extra || {};
   const nodeBinding = extra.nodeBinding;
   const text = getStaticPlaceholderText(node);
+  const section = getSection(placeholder);
+  const valueExtra = value.extra!;
+  // A state-sourced hole derives through the signal graph, and inside
+  // unpatched structure owner fills refresh it: neither patch-writes.
+  const filledHole = isHTML && !!nodeBinding && fillsHole(section, valueExtra);
 
-  if (text !== undefined && (isHTML || node.escape)) {
+  // Static markup has no template text to ride: a created scope gets it
+  // from the flush like a dynamic hole.
+  if (
+    text !== undefined &&
+    (isHTML || node.escape) &&
+    !(filledHole && !node.escape)
+  ) {
     if (isHTML) {
       write`${text}`;
     }
   } else {
-    const section = getSection(placeholder);
     if (isHTML) {
-      if (nodeBinding && isMarkerWritten(nodeBinding)) {
+      // A filled hole's helper also writes its fill, so it runs where no marker does.
+      if (nodeBinding && (filledHole || isMarkerWritten(nodeBinding))) {
+        const guard = getMarkerGuard(nodeBinding);
+        const helper = node.escape ? "_text_mark" : "_html_mark";
+        const scopeId = getScopeIdIdentifier(section);
+        const accessor = getScopeAccessorLiteral(nodeBinding);
         // `2` (or a guard scaled to 0/2) also asks the runtime to write a
         // `<!>` between non-empty text and the mergeable text before it.
-        const guard = getMarkerGuard(nodeBinding);
-        write`${callRuntime(
-          node.escape ? "_text_mark" : "_html_mark",
-          getScopeIdIdentifier(section),
-          getScopeAccessorLiteral(nodeBinding),
-          value,
-          (extra.textBefore ?? getSectionTextBefore(section) ?? true)
+        const markerGuard =
+          guard && isNever(guard)
             ? guard
-              ? t.binaryExpression("*", guard, t.numericLiteral(2))
-              : t.numericLiteral(2)
-            : guard,
-        )}`;
+            : (extra.textBefore ?? getSectionTextBefore(section) ?? true)
+              ? guard
+                ? t.binaryExpression("*", guard, t.numericLiteral(2))
+                : t.numericLiteral(2)
+              : guard || absentArg(1);
+        // The patch write is also the output and resume writer, so the value
+        // evaluates once; its group args follow.
+        write`${
+          filledHole
+            ? callRuntime(
+                helper,
+                scopeId,
+                accessor,
+                value,
+                markerGuard,
+                ...getPatchHoleGroupArgs(section, valueExtra),
+              )
+            : callRuntime(helper, scopeId, accessor, value, markerGuard)
+        }`;
       } else {
         write`${
           node.escape

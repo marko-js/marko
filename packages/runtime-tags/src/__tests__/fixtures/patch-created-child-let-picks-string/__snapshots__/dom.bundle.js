@@ -1,0 +1,8 @@
+// tags/pick-box.marko
+const $if_content__pick = /*@__PURE__*/ _if_closure(0, 0, ($scope) => _text($scope.a, $scope._.k), "b4");
+const $pick = /*@__PURE__*/ _const(10, $if_content__pick);
+const $flip__OR__one__OR__two = /*@__PURE__*/ _or(9, ($scope) => $pick($scope, $scope.g ? $scope.i : $scope.h), "b3", 2);
+const $setup__script = _script("b1", ($scope) => _on($scope.b, "click", function() {
+	$flip($scope, false);
+}));
+const $flip = /*@__PURE__*/ _fill_let("b2", 6, $flip__OR__one__OR__two);

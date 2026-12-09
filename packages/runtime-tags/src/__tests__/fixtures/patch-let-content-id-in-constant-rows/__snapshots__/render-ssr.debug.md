@@ -1,0 +1,107 @@
+# Render `{"label":"a"}`
+```html
+<p>
+  a
+</p>
+<button>
+  clear
+</button>
+<input
+  id="sM_-childScope1_0-text1_0-0-rid"
+  name="r"
+  type="radio"
+/>
+<label
+  for="sM_-childScope1_0-text1_0-0-rid"
+>
+  1
+</label>
+<input
+  id="sM_-childScope1_0-text1_0-1-rid"
+  name="r"
+  type="radio"
+/>
+<label
+  for="sM_-childScope1_0-text1_0-1-rid"
+>
+  2
+</label>
+<input
+  id="sM_-childScope1_0-text2_1-0-rid"
+  name="r"
+  type="radio"
+/>
+<label
+  for="sM_-childScope1_0-text2_1-0-rid"
+>
+  1
+</label>
+<input
+  id="sM_-childScope1_0-text2_1-1-rid"
+  name="r"
+  type="radio"
+/>
+<label
+  for="sM_-childScope1_0-text2_1-1-rid"
+>
+  2
+</label>
+```
+
+# Update check
+
+# Update `{"label":"b"}`
+```html
+<p>
+  b
+</p>
+<button>
+  clear
+</button>
+<input
+  id="sM_-childScope1_0-text1_0-0-rid"
+  name="r"
+  type="radio"
+/>
+<label
+  for="sM_-childScope1_0-text1_0-0-rid"
+>
+  1
+</label>
+<input
+  id="sM_-childScope1_0-text1_0-1-rid"
+  name="r"
+  type="radio"
+/>
+<label
+  for="sM_-childScope1_0-text1_0-1-rid"
+>
+  2
+</label>
+<input
+  id="sM_-childScope1_0-text2_1-0-rid"
+  name="r"
+  type="radio"
+/>
+<label
+  for="sM_-childScope1_0-text2_1-0-rid"
+>
+  1
+</label>
+<input
+  id="sM_-childScope1_0-text2_1-1-rid"
+  name="r"
+  type="radio"
+/>
+<label
+  for="sM_-childScope1_0-text2_1-1-rid"
+>
+  2
+</label>
+```
+## Change
+```
+UPDATE: p::text "a" => "b"
+```
+
+# Update check

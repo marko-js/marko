@@ -1,0 +1,25 @@
+static function fail(): string {
+  throw new Error("boom");
+}
+<let<null | { read(): string }>/held=null/>
+<let/shown="none"/>
+<try>
+  <try>
+    <if=input.show>
+      <for|item| of=input.items by="id">
+        <child
+          actions={ read: () => item.label }
+          label=item.label
+          hold(actions: { read(): string }) { held = actions }
+        />
+      </for>
+    </if>
+    <if=input.boom>${fail()}</if>
+    <@catch><strong>caught</strong></@catch>
+  </try>
+  <@placeholder><em>loading</em></@placeholder>
+</try>
+<await|late|=input.late>
+  <em>${late}</em>
+</await>
+<button.call onClick() { shown = held ? held.read() : "nothing held" }>${shown}</button>

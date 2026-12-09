@@ -1,0 +1,6 @@
+static function pick(input: { fn(): string }) {
+  return input.fn;
+}
+<const/g=pick(input)/>
+<output/el/>
+<script>el().textContent = g()</script>
