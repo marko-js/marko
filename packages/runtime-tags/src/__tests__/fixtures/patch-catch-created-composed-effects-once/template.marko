@@ -1,0 +1,10 @@
+<let/label="label"/>
+<button.rename onClick() { label += "!" }>rename</button>
+<panel label=label error=input.error>
+  <i>${label}</i>
+  <script>
+    const runs = (globalThis.effectRunsByShape ||= {});
+    runs.content = (runs.content || 0) + 1;
+    console.log("content", label);
+  </script>
+</panel>

@@ -17,6 +17,7 @@ import {
   resetPassMemos,
 } from "./cyclic-memo";
 import { addKnownTagReasons, type KnownTagExtra } from "./known-tag";
+import { isPatch } from "./marko-config";
 import { addFunctionReasons, referencesByFn } from "./module-registrations";
 import {
   at,
@@ -31,13 +32,17 @@ import {
   size,
   some,
 } from "./optional";
+import { ensurePatchReasonGroups } from "./patch/refresh";
+import { mayRenderOnClient, recordKnownTagPatchFacts } from "./patch/structure";
 import {
   addOwnerReason,
   addReason,
+  addRerunReason,
   getReasonsVersion,
   getSourcesForDerived,
   getSourcesForExpr,
   getSourcesForReferencedBindings,
+  isGuardedReason,
   type KnownExprs,
   mapParamReason,
   type Reason,
@@ -45,7 +50,9 @@ import {
 import {
   type Read,
   type ReferencedExtra,
+  getConstantBindings,
   getConstantBindingsInFunction,
+  getReferencedBindings,
   getReferencedBindingsInFunction,
   getBindingsDerivedFrom,
 } from "./references";
@@ -54,6 +61,7 @@ import {
   forEachSection,
   getDynamicClosureIndex,
   getRendererReason,
+  isContentRender,
   isDynamicClosure,
   isSameOrAncestorSection,
   type Section,
@@ -62,13 +70,16 @@ import {
 import { findSlot, ensureSlot, SlotKind } from "./slots";
 import {
   ALWAYS,
+  globalSources,
   type Sources,
   isCoveredParam,
   isSupersetSources,
   mergeSources,
   sharesSources,
+  withGlobal,
   withSources,
 } from "./sources";
+import { getSectionWriteReason, getSlotWriteReason } from "./write-guard";
 
 export function solveReasons(
   intersectionsBySection: Map<Section, Intersection[]>,
@@ -87,7 +98,7 @@ export function solveReasons(
     addRegisteredFnReasons();
   } while (reasonsVersion !== getReasonsVersion());
   // Once slot reasons settle, only a call can gain work from another section.
-  solveCalls(solveSectionReasons);
+  solveCalls((section) => solveSectionReasons(section, intersectionsBySection));
   forEachSection(settleRenderer);
 }
 
@@ -99,16 +110,28 @@ function settleRenderer(section: Section) {
     !!derives && some(derives.binding, landsRetainedAt, derives.properties);
 }
 
-// A scope is written when any slot in it is; its guards test the groups of
-// each slot's reason and of the scope's.
-function solveSectionReasons(section: Section) {
+// A scope is written when any slot in it is; its guards test the groups of each
+// slot's write reason and of the scope's, guarded only where the reason is.
+function solveSectionReasons(
+  section: Section,
+  intersectionsBySection: Map<Section, Intersection[]>,
+) {
   addKnownTagReasons(section);
+  if (isPatch()) recordKnownTagPatchFacts(section);
   let { reason } = section;
   for (const slot of section.slots) {
     reason = mergeSources(reason, slot.reason);
-    ensureReasonGroups(section, slot.reason);
+    ensureReasonGroups(section, getSlotWriteReason(slot));
   }
-  ensureReasonGroups(section, (section.reason = reason));
+  section.reason = reason;
+  if (isGuardedReason(reason)) {
+    ensureReasonGroups(section, getSectionWriteReason(section));
+  }
+  // Groups lay out the mask callers pack: one per set of params a runtime
+  // question asks of, whether the client reads a write and what sources a patch's.
+  if (isPatch()) {
+    ensurePatchReasonGroups(section, intersectionsBySection.get(section));
+  }
 }
 
 // An intersection member is read when its partners' sources change, unless
@@ -143,6 +166,10 @@ function addIntersectionReasons(
             hasReadIntermediate(member, partner, new Set())
           ) {
             addMemberReason(section, member, partner.sources);
+          } else if (partner.sources?.global) {
+            // A partner a changed `$global` key refreshes re-runs the intersection wherever the
+            // client holds the member, so the member's own sources say where, beside the key's.
+            addMemberReason(section, member, withGlobal(member.sources, true));
           }
         }
       }
@@ -162,6 +189,23 @@ function getDisjointSources(intersection: Intersection) {
   if (size(all.state) + size(all.param) === count) return all;
 }
 
+// A changed `$global` key re-runs what reads it wherever the client holds the values it reads,
+// which each keep the key's source beside their own sources.
+export function addGlobalReadReasons(section: Section) {
+  if (section.globalReadExprs) {
+    for (const expr of section.globalReadExprs) {
+      forEach(getReferencedBindings(expr), addOwnSourcesReason, section);
+      forEach(getConstantBindings(expr), addOwnSourcesReason, section);
+    }
+  }
+}
+
+function addOwnSourcesReason(member: Binding, section: Section) {
+  addMemberReason(section, member, withGlobal(member.sources, true));
+}
+
+// Work a changed `$global` key re-runs reads the member, but a member that is state is read by its
+// joins in any structure, since no patch fills one (it writes the partner instead).
 function addMemberReason(
   section: Section,
   member: Binding,
@@ -176,7 +220,8 @@ function addMemberReason(
         mergeSources(member.sources, reason),
       );
     }
-    addReason(ensureSlot(member), reason);
+    if (member.sources?.state) addReason(ensureSlot(member), reason);
+    else addRerunReason(ensureSlot(member), reason);
   }
 }
 
@@ -248,7 +293,7 @@ function getBranchExprReason(section: Section) {
 
 // What creates `section`, or a section between it and `ancestor`, anew on the
 // client (always, still with its sources, when anything can).
-function getBranchExprReasonUntil(section: Section, ancestor: Section) {
+export function getBranchExprReasonUntil(section: Section, ancestor: Section) {
   let reason: Sources | undefined;
   for (let cur = section; cur !== ancestor; cur = cur.parent!) {
     reason = mergeSources(reason, getBranchExprReason(cur));
@@ -265,12 +310,19 @@ function addClosureReasons(section: Section) {
 
 function addReferencedClosureReasons(closure: Binding, section: Section) {
   addClosureReason(closure, section);
-  if (closure.sources && isDynamicClosure(section, closure)) {
-    addReason(ensureSlot(closure, SlotKind.ClosureScopes), closure.sources);
+  const { sources } = closure;
+  if (sources && isDynamicClosure(section, closure)) {
+    // A changed `$global` key re-runs a closure reading it alone from any structure, a patch's
+    // write included, so its set is read wherever the client may render a subscriber.
+    const reason =
+      sources.state || sources.param
+        ? sources
+        : mayRenderOnClient(section) && ALWAYS;
+    addReason(ensureSlot(closure, SlotKind.ClosureScopes), reason);
     if (getDynamicClosureIndex(closure, section)) {
       addReason(
         ensureSlot(closure, SlotKind.ClosureSignalIndex, section),
-        closure.sources,
+        reason,
       );
     }
   }
@@ -288,7 +340,18 @@ function addClosureReason(binding: Binding, section: Section) {
       : withoutOwnSources(binding, branchesReason),
   );
   if (isDynamicClosure(section, binding)) {
-    addOwnerReason(section, sourceSection, branchesReason);
+    addOwnerReason(
+      section,
+      sourceSection,
+      withGlobal(branchesReason, undefined),
+    );
+  }
+  // A changed `$global` key renders the nearest section whose branch expression reason reads it,
+  // linked to its owner, so a read below reaches the closure through the owner chain above it.
+  if (branchesReason?.global) {
+    let branch = section;
+    while (!getBranchExprReason(branch)?.global) branch = branch.parent!;
+    addOwnerReason(branch.parent!, sourceSection, globalSources);
   }
 }
 
@@ -316,8 +379,9 @@ function addRegisteredFnReasons() {
   for (const fn of referencesByFn.keys()) {
     const reason = fn.reason;
     if (reason) {
+      // A function reads its values as the work calling it does, a `$global` key's re-run included.
       const addReadReason = (binding: Binding) => {
-        addReason(ensureSlot(binding), reason);
+        addRerunReason(ensureSlot(binding), reason);
         if (binding.section !== fn.section) {
           addOwnerReason(fn.section, binding.section, reason);
         }
@@ -339,13 +403,17 @@ interface Readers {
 const LANDS_RETAINED = 1;
 // Reaches a retained read as more than a dynamic tag's name.
 const LANDS_RETAINED_INPUT = 2;
+// Lands in a read rendering it as content (`isContentRender`).
+const LANDS_CONTENT_RENDER = 4;
+// Reaches the initial value of an uncontrolled `<let>` read after resume.
+const LANDS_INITIAL_VALUE = 8;
 
 const UNREAD: Readers = { reason: undefined, lands: 0 };
 
 const ALWAYS_READ: Readers = { reason: ALWAYS, lands: 0 };
 
 // One key per binding and path, shared by every memo and walk asking for it.
-const getWalkKey = createPathKeys<Binding>();
+export const getWalkKey = createPathKeys<Binding>();
 
 export function getReasonForBinding(
   binding: Binding,
@@ -446,6 +514,43 @@ export function getReasonForFunction(
       ? computeExprReaders(extra, FN_READERS_STEP)
       : exprReaders(extra);
   return readers.lands & LANDS_RETAINED ? ALWAYS : readers.reason;
+}
+
+// Whether the value lands somewhere retained (itself included) as more than a
+// dynamic tag's name.
+export function landsRetainedAsInput(extra: t.NodeExtra) {
+  return (
+    !!extra.retained || !!(exprReaders(extra).lands & LANDS_RETAINED_INPUT)
+  );
+}
+
+// Whether the value reaches, or is, the initial value of an uncontrolled `<let>`
+// that client code reads after resume.
+export function landsInitialValue(extra: t.NodeExtra) {
+  return (
+    isReadInitialValue(extra as ReferencedExtra) ||
+    !!(exprReaders(extra).lands & LANDS_INITIAL_VALUE)
+  );
+}
+
+// Whether the value lands in a read rendering it as content.
+export function isRenderedContent(binding: Binding) {
+  return !!(
+    bindingReaders(getWalkKey(binding, true)).lands & LANDS_CONTENT_RENDER
+  );
+}
+
+// Whether `test` passes a read the content reaches (`someReachedRead`).
+export function someContentRead(content: Section, test: ReadTest) {
+  const { binding, properties } = content.derives!;
+  return some(binding, (part) => someReachedRead(part, properties, test));
+}
+
+// Whether `test` passes a read the expression's value reaches (`someReachedRead`).
+export function someExprRead(extra: t.NodeExtra, test: ReadTest) {
+  const walk = createWalk(test);
+  forEachDerivedStep(extra, undefined, undefined, WALK_STEP, walk);
+  return walk.found;
 }
 
 function computeExprReaders(extra: t.NodeExtra, step: Step<Folding>): Readers {
@@ -624,15 +729,38 @@ function withLands(readers: Readers, lands: number): Readers {
 
 // The bits a read the binding's value lands in adds: only a retained one counts.
 function getLandingBits(read: ReferencedExtra, binding: Binding) {
-  return read.retained
-    ? isNamedBy(read, binding)
-      ? LANDS_RETAINED
-      : LANDS_RETAINED | LANDS_RETAINED_INPUT
-    : 0;
+  return (
+    (read.retained
+      ? isNamedBy(read, binding)
+        ? LANDS_RETAINED
+        : LANDS_RETAINED | LANDS_RETAINED_INPUT
+      : 0) | (isPatch() ? getPatchLandingBits(read) : 0)
+  );
+}
+
+function getPatchLandingBits(read: ReferencedExtra) {
+  return (
+    (isContentRender(read) ? LANDS_CONTENT_RENDER : 0) |
+    (isReadInitialValue(read) ? LANDS_INITIAL_VALUE : 0)
+  );
+}
+
+function isReadInitialValue(read: ReferencedExtra) {
+  return !!read.initialValue && some(read.derives, isReadAfterResume);
+}
+
+// A `<let>` read after resume; in a patch build, one rendered as content too: a patch
+// reaches the instance its client-picked value resumed (a dynamic tag it names).
+function isReadAfterResume(binding: Binding) {
+  const readers = bindingReaders(getWalkKey(binding, true));
+  return !!(
+    readers.reason ||
+    (isPatch() && readers.lands & LANDS_CONTENT_RENDER)
+  );
 }
 
 // A dynamic tag reads the value only as its name.
-function isNamedBy(read: ReferencedExtra, binding: Binding) {
+export function isNamedBy(read: ReferencedExtra, binding: Binding) {
   return every(binding.reads?.get(read), isTagNameRead);
 }
 
@@ -641,7 +769,7 @@ function isTagNameRead({ extra }: Read) {
 }
 
 // The path names a property the binding (a rest) leaves out.
-function isLeftOut(binding: Binding, properties: Opt<string> | true) {
+export function isLeftOut(binding: Binding, properties: Opt<string> | true) {
   return (
     properties !== undefined &&
     properties !== true &&
@@ -651,7 +779,7 @@ function isLeftOut(binding: Binding, properties: Opt<string> | true) {
 
 // Each step a value at `properties` takes through its aliases and derives links:
 // a read it lands in, or a binding and path it goes on to (past a call, its `exprs`).
-function forEachStep<S>(
+export function forEachStep<S>(
   binding: Binding,
   properties: Opt<string> | true,
   step: Step<S>,
@@ -720,7 +848,7 @@ function forEachDerivedStep<S>(
   }
 }
 
-interface Step<S> {
+export interface Step<S> {
   /** Lands the value in a read: the step that follows what the read derives, or
    * none where the read hands none of the value on. */
   land(state: S, read: ReferencedExtra, binding: Binding): Step<S> | undefined;
@@ -748,20 +876,24 @@ type ReadTest = (
 
 // Whether `test` passes a read the value at `properties` reaches, given the binding
 // reading it and whether past a call.
-function someReachedRead(
+export function someReachedRead(
   binding: Binding,
   properties: Opt<string> | true,
   test: ReadTest,
 ) {
-  const walk: Walk = {
+  const walk = createWalk(test);
+  walkFrom(walk, binding, properties);
+  return walk.found;
+}
+
+function createWalk(test: ReadTest): Walk {
+  return {
     test,
     found: false,
     pastCall: false,
     walked: new Set(),
     walkedPastCall: new Set(),
   };
-  walkFrom(walk, binding, properties);
-  return walk.found;
 }
 
 interface Walk {

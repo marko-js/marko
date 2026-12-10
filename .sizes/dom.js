@@ -1,4 +1,18 @@
-// size: 25752 (min) 9652 (brotli)
+// size: 25794 (min) 9650 (brotli)
+// packages/runtime-tags/dist/dom.mjs
+let empty = [];
+let rest = Symbol();
+function attrTag(attrs) {
+  return ((attrs[Symbol.iterator] = attrTagIterator), (attrs[rest] = empty), attrs);
+}
+function attrTags(first, attrs) {
+  return first
+    ? (first[rest] === empty ? (first[rest] = [attrs]) : first[rest].push(attrs), first)
+    : attrTag(attrs);
+}
+function* attrTagIterator() {
+  (yield this, yield* this[rest]);
+}
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -1090,6 +1104,9 @@ function _el(accessor) {
 function _el_resume(id, accessor) {
   return (_resumed[id] = _el(accessor));
 }
+function _register(id, factory) {
+  return (_resumed[id] = factory);
+}
 function _dynamic_tag_var_resume(accessor) {
   ((accessor = decodeAccessor(accessor)),
     (_resumed["-" + accessor] = (scope) => (_) => {
@@ -1972,24 +1989,11 @@ function byFirstArg(name) {
   return name;
 }
 // packages/runtime-tags/dist/dom.mjs
-let empty = [];
-let rest = Symbol();
 let _template = (id, template, walks, setup, inputSignal) => {
   let renderer = _content(id, template, walks, setup, inputSignal)();
   return ((renderer.mount = mount), (renderer._ = renderer), (_resumed[id] = renderer));
 };
 let noop = (_) => 0;
-function attrTag(attrs) {
-  return ((attrs[Symbol.iterator] = attrTagIterator), (attrs[rest] = empty), attrs);
-}
-function attrTags(first, attrs) {
-  return first
-    ? (first[rest] === empty ? (first[rest] = [attrs]) : first[rest].push(attrs), first)
-    : attrTag(attrs);
-}
-function* attrTagIterator() {
-  (yield this, yield* this[rest]);
-}
 function mount(input = {}, reference, position) {
   let branch,
     parentNode = reference,

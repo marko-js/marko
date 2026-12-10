@@ -1,0 +1,9 @@
+<let/n=0/>
+<const/fn=(input.mode === "a" ? () => "a" + n : () => "b" + n)/>
+<pre/log/>
+<script>
+  const el = log();
+  el.textContent += (el.fn === fn ? "same:" : "new:") + fn() + ";";
+  el.fn = fn;
+</script>
+<button onClick() { n++ }>inc</button>

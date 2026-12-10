@@ -1,0 +1,401 @@
+// Per-tag patch decisions, from each expression's write sources
+// (derived from its resolved reads) and its section's place in a patch render.
+import { types as t } from "@marko/compiler";
+
+import {
+  type Binding,
+  BindingType,
+  bindingUtil,
+  getDeclaredAlias,
+  isRest,
+} from "../bindings";
+import { createOutputMemo, createPassMemo } from "../cyclic-memo";
+import { mergeInitialValueSources } from "../finalize-references";
+import { isRestReadByKey } from "../get-declared-binding-expression";
+import type { KnownTagExtra } from "../known-tag";
+import { isPatch } from "../marko-config";
+import { every, forEach, reduce, some, type SortedOpt } from "../optional";
+import {
+  getPassedSources,
+  getSourcesForExpr,
+  getSourcesForReferencedBindings,
+  isGuardedReason,
+  type KnownExprs,
+  mapParamReason,
+  mapParamReasonToExpr,
+} from "../reasons";
+import { getConstantBindings, type ReferencedExtra } from "../references";
+import { type DOMRuntimeFeature, linkRuntimeFeature } from "../runtime";
+import {
+  getCallerParamGroupsAt,
+  isLoopBody,
+  isOptionalBranch,
+  type Section,
+} from "../sections";
+import type { Signal } from "../signals";
+import { findSlot, SlotKind, type Slot } from "../slots";
+import { getContentSites } from "../solve-reasons";
+import {
+  ALWAYS,
+  hasUngatedSource,
+  mergeSources,
+  type Sources,
+  sourcesUtil,
+  withSources,
+} from "../sources";
+import { createAnalysisArray } from "../state";
+import { type Group, UNGATED } from "../write-guard";
+import {
+  fillsInitialValue,
+  getPatchFill,
+  patchCreatesOrComposes,
+  runsByEntry,
+  runsEffectOnPatch,
+} from "./refresh";
+import {
+  isKnownChildNode,
+  patchesBranchesAt,
+  patchFillsSection,
+} from "./structure";
+
+// A hole a patch writes (a value, a control's, a site it renders): in patch-written
+// structure, not state-sourced unless it only seeds a created scope.
+export function fillsHole(section: Section, extra: t.NodeExtra | undefined) {
+  if (!patchFillsSection(section)) return false;
+  const sources = getFillSources(extra);
+  return !sources?.state || seedsOnly(section, sources);
+}
+
+// Read only from `<let>`s at the initial value the server renders where the scope
+// is created: the hole seeds a created scope alone.
+function seedsOnly(section: Section, sources: Sources | undefined) {
+  return (
+    !!sources?.state &&
+    !sources.param &&
+    !sources.global &&
+    patchCreatesOrComposes(section) &&
+    every(sources.state, holdsInitialValue, section)
+  );
+}
+
+// A `<let>` at the initial value the server renders as the section's scope is created:
+// created with it, and unfilled.
+function holdsInitialValue(state: Binding, section: Section) {
+  return (
+    state.readsInitialValues &&
+    isCreatedWith(section, state.section) &&
+    !fillsInitialValue(state)
+  );
+}
+
+// The section's scope exists only as `owner`'s is created: the owner's own, a body
+// every call renders in such a scope, or content its callee renders as it is created.
+function isCreatedWith(section: Section, owner: Section): boolean {
+  return (
+    section === owner ||
+    (section.renderedBy
+      ? every(section.renderedBy, isCallCreatedWith, owner)
+      : !!section.derives &&
+        isCreatedWithCallee(section.derives) &&
+        isCreatedWith(section.parent!, owner))
+  );
+}
+
+function isCallCreatedWith(call: KnownTagExtra, owner: Section) {
+  return isCreatedWith(call.childScopeBinding.section, owner);
+}
+
+// A recursive template reaches the content again at its own sites: that cycle adds
+// no condition, since the branch ending the recursion answers on the way.
+const isCreatedWithCallee = createOutputMemo(
+  (derives: NonNullable<Section["derives"]>) => {
+    const { unseen, sites, deepSites } = getContentSites(derives);
+    return (
+      !unseen &&
+      !deepSites &&
+      !!sites &&
+      every(sites, isSiteCreatedWith, derives)
+    );
+  },
+  true,
+);
+
+function isSiteCreatedWith(
+  site: t.MarkoTagExtra,
+  derives: NonNullable<Section["derives"]>,
+) {
+  const siteSection = site.nodeBinding!.section;
+  const sources = getSourcesForExpr(site);
+  return (
+    (!sources ||
+      !mapParamReason(siteSection.program, sources, derives.exprs, true)) &&
+    isCreatedWith(siteSection, siteSection.program)
+  );
+}
+
+// The expression is a value as declared or passed, so reading it computes on nothing: a declared
+// one (an alias reads as it), one input off its template's `input`, or a key a rest is read by.
+export function isValueReference({ read }: t.NodeExtra) {
+  if (!read || read.properties !== undefined) return false;
+  const { canonical } = read.binding;
+  const { aliasOf } = canonical;
+  if (canonical.declared) return true;
+  if (!aliasOf) return false;
+  if (!aliasOf.section.parent && aliasOf.aliasOf === aliasOf.section.params) {
+    return true;
+  }
+  const rest = getDeclaredAlias(aliasOf);
+  return !!rest && isRest(rest) && isRestReadByKey(rest);
+}
+
+// The sources take client state: every `<let>` is, assigned or not.
+export function hasClientState(sources: Sources | undefined) {
+  return !!sources?.state;
+}
+
+// A seed-only hole: its `<let>`s' signals rewrite the node, so the page keeps its
+// marker whatever the group.
+export function keepsSeededMarker(
+  section: Section,
+  extra: t.NodeExtra | undefined,
+) {
+  return seedsOnly(section, getFillSources(extra));
+}
+
+// A read rendering a hole a patch fills (`fillsHole`): its value or content renders
+// into its node, or it picks its tag's branch.
+export function isFilledHole(read: ReferencedExtra) {
+  return (
+    !!(
+      read.rendersValue ||
+      read.rendersContent ||
+      (read.nodeBinding && findSlot(read.nodeBinding, SlotKind.BranchExpr))
+    ) && fillsHole(read.section, read)
+  );
+}
+
+// A slot the writer keys a patch entry on: a node's, or a branch or loop row a patch pairs.
+export function isPatchKeyedSlot(slot: Slot) {
+  return isPatch() && !!getPatchKeying(slot);
+}
+
+// What a patch keying the slot adds to its reason: always where a patch pairs through
+// it, the caller groups of the values a patch writes into its node.
+export function getPatchKeyedReason(slot: Slot) {
+  const keying = isPatch() && getPatchKeying(slot);
+  if (keying === "pairs") return ALWAYS;
+  if (keying) {
+    const rendered = reduce(slot.reasonExprs, mergeRenderedValueSources);
+    // No call decides a source its caller groups don't gate.
+    return hasUngatedSource(rendered) ? ALWAYS : rendered;
+  }
+}
+
+// A scope with a patch-keyed node is written.
+export const hasPatchKeyedNodes = createPassMemo(
+  (section: Section) => section.slots.some(isPatchKeyedNode),
+  false,
+);
+
+// What a write's group mask composes (`buildWriteGroupArgs` builds it): its caller
+// groups, then the ungated group where it reads a source none gates, or (`seed`) only
+// the caller groups' client bit.
+export interface WriteGroups {
+  groups: Group[];
+  params?: Sources["param"];
+  seed?: boolean;
+}
+
+// The groups of a write in `section` gating on `sources` (none: no caller group
+// gates it, read as the server's); `stable`: never changes, a mask of `0`.
+export function getWriteGroups(
+  section: Section,
+  sources: Sources | undefined,
+  stable?: boolean,
+): WriteGroups | undefined {
+  if (stable) return { groups: [] };
+  // A state-mixed write has no caller group (`ensureCallerParamGroups`).
+  if (!isGuardedReason(sources)) return;
+  const groups = getMaskGroups(section, sources);
+  if (groups.length) return { groups, params: sources.param };
+}
+
+// The groups a mask in `section` composes for `sources`: the caller groups, then the ungated
+// group where a source none gates is read; none where no caller group gates them.
+export function getMaskGroups(section: Section, sources: Sources | undefined) {
+  const groups: Group[] = getCallerParamGroupsAt(sources?.param, section);
+  if (groups.length && hasUngatedSource(sources)) groups.push(UNGATED);
+  return groups;
+}
+
+// An expression's; a value fixed for the scope's lifetime (constant, `<id>`,
+// `<define>`) only seeds a created scope.
+export function getExprWriteGroups(
+  section: Section,
+  extra: t.NodeExtra | undefined,
+) {
+  const sources = getFillSources(extra);
+  return seedsOnly(section, sources)
+    ? getSeedWriteGroups(section, sources!.state)
+    : getWriteGroups(section, sources, !sources);
+}
+
+// A seed of the states' initial values: the client's bit of the groups they read.
+function getSeedWriteGroups(
+  section: Section,
+  states: Sources["state"],
+): WriteGroups {
+  const params = getStateInitialValueSources(states)?.param;
+  return {
+    groups: getCallerParamGroupsAt(params, section),
+    params,
+    seed: true,
+  };
+}
+
+// What a patch render writes of an effect (`getEffectEntryArgs`): its entry, where it
+// reads a value the patch writes, under the groups of `written` (none: every render).
+export function getEffectWrites(section: Section, signal: Signal) {
+  const reads: Binding[] = [];
+  const byEntry = runsByEntry(signal.referencedBindings);
+  forEach(signal.referencedBindings, (binding) => {
+    const root = binding.canonical;
+    if (runsEffectOnPatch(root) || (byEntry && getPatchFill(root).fill)) {
+      reads.push(root);
+    }
+  });
+  if (!reads.length) return;
+  // Only a value the patch writes in place re-runs it: a server group's.
+  let written: SortedOpt<Sources>;
+  for (const read of reads) {
+    const sources = getSourcesForReferencedBindings(read);
+    if (!getWriteGroups(section, sources)) return { reads, written: undefined };
+    written = sourcesUtil.add(written, sources!);
+  }
+  return { reads, written };
+}
+
+// The params whose caller groups say where the client renders a value alone: those it reads,
+// and those its state's initial values read (a `<let>` starts from them).
+export function getClientRendersParams(sources: Sources | undefined) {
+  return (
+    sources &&
+    bindingUtil.union(
+      sources.param,
+      getStateInitialValueSources(sources.state)?.param,
+    )
+  );
+}
+
+// The params and `$global` each state's initial value reads, through other states.
+// A controlled `<let>` that is no state root has no initial-value fact, so it answers none.
+export function getStateInitialValueSources(states: Sources["state"]) {
+  const sources = reduce(states, mergeInitialValueSources);
+  return sources && withSources(sources, undefined, sources.param);
+}
+
+// What a patch write of the expression follows: its reads' sources, `$global`'s
+// for the keys it reads, and its loop keys' (a key changes with its collection).
+export function getFillSources(extra: t.NodeExtra | undefined) {
+  return mergeSources(
+    extra && getSourcesForExpr(extra),
+    getSourcesForReferencedBindings(getConstantBindings(extra)),
+  );
+}
+
+function mergeRenderedValueSources(
+  sources: Sources | undefined,
+  expr: t.NodeExtra,
+) {
+  return rendersServerValue(expr)
+    ? mergeSources(sources, getFillSources(expr))
+    : sources;
+}
+
+// A child's param intersects another, the call (`exprs`) passing client state among
+// them: the client re-runs that intersection where its group is the client's.
+export function intersectsClientState(
+  param: Binding,
+  exprs: KnownExprs | undefined,
+) {
+  return (
+    !!exprs &&
+    !!param.section.paramReasonGroups?.some(
+      (params) =>
+        Array.isArray(params) &&
+        bindingUtil.has(params, param) &&
+        !!getPassedSources(mapParamReasonToExpr(exprs, params))?.state,
+    )
+  );
+}
+
+// The runtime features a hole's patch entries apply through (its patchers, and
+// `controllable` a spread re-claims), linked where a patch writes it.
+export function linkHolePatcher(
+  section: Section,
+  extra: t.NodeExtra,
+  ...features: (DOMRuntimeFeature | false)[]
+) {
+  if (isPatch()) {
+    onReasonsSettled(() => {
+      if (fillsHole(section, extra)) {
+        for (const feature of features) {
+          if (feature) linkRuntimeFeature(feature);
+        }
+      }
+    });
+  }
+}
+
+// A patch link reads reasons (through fills), so it runs once the solve settles
+// them, still at analysis exit, where the page entry reads linked features.
+const settledFinalizers = createAnalysisArray<() => void>();
+
+export function onReasonsSettled(finalize: () => void) {
+  settledFinalizers.push(finalize);
+}
+
+export function finalizeReasonsSettled() {
+  for (const finalize of settledFinalizers) finalize();
+}
+
+function isPatchKeyedNode(slot: Slot) {
+  return slot.kind === SlotKind.Value && !!getPatchKeying(slot);
+}
+
+// Why a patch keys the slot, from sources and structure; being keyed is no
+// reason.
+const getPatchKeying = createPassMemo(computePatchKeying, undefined);
+
+function computePatchKeying(slot: Slot) {
+  if (slot.kind === SlotKind.Branch) {
+    // A branch or loop row a patch pairs (an `<if>` branch by index, even
+    // under a constant test).
+    const section = slot.owner;
+    if (
+      isOptionalBranch(section) &&
+      patchesBranchesAt(section.branch.tag.nodeBinding)
+    ) {
+      return "pairs";
+    }
+  } else if (
+    slot.kind === SlotKind.Value &&
+    slot.owner.type === BindingType.dom &&
+    patchFillsSection(slot.section)
+  ) {
+    const node = slot.owner;
+    if (isKnownChildNode(node)) {
+      // A known child's scope, which a patch pairs through.
+      return "pairs";
+    } else if (some(node.branchBodies, isLoopBody) && patchesBranchesAt(node)) {
+      // The marker of loop rows a patch pairs.
+      return "pairs";
+    } else if (some(slot.reasonExprs, rendersServerValue)) {
+      return "values";
+    }
+  }
+}
+
+function rendersServerValue(extra: t.NodeExtra) {
+  return !!extra.rendersValue && !getFillSources(extra)?.state;
+}

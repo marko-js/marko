@@ -1,0 +1,15 @@
+<let/upper=false/>
+<let/p=null/>
+<let/resolve/>
+<const/up=() => "U" + input.title/>
+<const/low=() => "l" + input.title/>
+<const/pick=upper ? up : low/>
+<try>
+  <script>console.log("in try", input.title)</script>
+  <if=p><await|v|=p><b>${v}</b></await></if>
+  <@placeholder><i>loading</i></@placeholder>
+</try>
+<script>console.log("run", pick())</script>
+<button#toggle onClick() { upper = !upper }>toggle</button>
+<button#pend onClick() { p = new Promise(r => { resolve = r; }) }>pend</button>
+<button#settle onClick() { resolve("done") }>settle</button>

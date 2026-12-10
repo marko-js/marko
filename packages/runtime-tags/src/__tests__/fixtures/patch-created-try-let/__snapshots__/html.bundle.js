@@ -1,0 +1,36 @@
+// template.marko
+_shells({
+	a2: "a2",
+	a4: "a4 !a0; D ;<button> </button>",
+	a: "a;b%;<!><!><!>",
+	a3: [[[[
+		"Ta",
+		"a4",
+		"a2"
+	]]], ";b%;<!><!><!>"]
+});
+var template_default = _template("a", (input) => {
+	const $scope0_reason = _scope_reason();
+	const $scope0_id = _scope_id();
+	_if(() => {
+		if (input.show) {
+			const $scope1_id = _scope_id();
+			_try($scope1_id, "a", () => {
+				_scope_reason();
+				const $scope2_id = _scope_id();
+				let open = false;
+				_html(`<button>${_text_mark($scope2_id, "b", "open")}</button>${_el_mark($scope2_id, "a")}`);
+				_script($scope2_id, "a0");
+				_patch_let($scope2_id, "a1", open);
+				_scope($scope2_id, { c: open });
+			}, void 0, () => {
+				_scope_reason();
+				_scope_id();
+				_html("caught");
+			}, 0, "a2");
+			_write_if($scope0_reason, 0) && _scope($scope1_id, {});
+			return 0;
+		}
+	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a3"], $scope0_reason, 0);
+	_scope($scope0_id, {});
+}, 1);

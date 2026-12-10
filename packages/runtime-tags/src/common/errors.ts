@@ -12,6 +12,14 @@ import {
 
 export const lowercaseOnAttrReg = /^on[a-z]/;
 
+// A tag variable set again while its scope first renders, which only a write while
+// rendering does (its initial value or controller sets it once).
+export function assignedWhileRenderingError(name: string) {
+  return new Error(
+    `\`${name}\` is a [tag variable](https://markojs.com/docs/reference/language#tag-variables) and can only be assigned within a script or event handler, not while rendering.`,
+  );
+}
+
 export function assertValidAttrValue(name: string, value: unknown) {
   if (value && typeof value !== "string" && lowercaseOnAttrReg.test(name)) {
     throw new Error(

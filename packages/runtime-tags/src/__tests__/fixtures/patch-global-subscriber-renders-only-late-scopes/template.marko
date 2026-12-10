@@ -1,0 +1,14 @@
+static function rendered(where: string, value: string) {
+  console.log(where, value);
+  return value;
+}
+<let/open=true/>
+<button onClick() { open = !open }/>
+<if=open>
+  <em>${rendered("document", $global.label)}</em>
+  <b>${rendered("document brand", $global.brand)}</b>
+  <script>console.log("document effect", $global.brand)</script>
+</if>
+<if=input.show>
+  <holder/>
+</if>

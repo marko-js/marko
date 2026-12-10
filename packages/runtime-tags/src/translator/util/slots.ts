@@ -39,6 +39,8 @@ interface BaseSlot {
   /** The sources whose changes lead client code to read it after resume,
    * unset while nothing does. */
   reason: Reason | undefined;
+  /** Whether work a changed `$global` key re-runs reads it, which a patch fills where it renders. */
+  globalRerun: boolean;
   /** The expressions it holds or renders, whose sources its reason takes. */
   reasonExprs: Opt<t.NodeExtra>;
 }
@@ -125,6 +127,7 @@ function ensureIn(
     owner,
     group,
     reason: undefined,
+    globalRerun: false,
     reasonExprs: undefined,
   } as Slot;
   slots.splice(~index, 0, slot);

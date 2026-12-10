@@ -1,0 +1,209 @@
+# Render `{"plain":"p1","wrapped":"w1","text":"t1","agree":false,"size":"s","color":"red"}`
+```html
+<form
+  action="/save"
+  method="POST"
+>
+  <input
+    name="plain"
+    value="p1"
+  />
+  <input
+    name="wrapped"
+    value="w1"
+  />
+  <input
+    name="wagree"
+    type="checkbox"
+  />
+  <input
+    checked=""
+    name="wsize"
+    type="radio"
+    value="s"
+  />
+  <input
+    name="wsize"
+    type="radio"
+    value="m"
+  />
+  <select
+    name="wcolor"
+  >
+    <option
+      selected=""
+      value="red"
+    >
+      red
+    </option>
+    <option
+      value="blue"
+    >
+      blue
+    </option>
+  </select>
+  <input
+    name="text"
+    value="t1"
+  />
+  <input
+    name="agree"
+    type="checkbox"
+  />
+  <input
+    checked=""
+    name="size"
+    type="radio"
+    value="s"
+  />
+  <input
+    name="size"
+    type="radio"
+    value="m"
+  />
+  <select
+    name="color"
+  >
+    <option
+      selected=""
+      value="red"
+    >
+      red
+    </option>
+    <option
+      value="blue"
+    >
+      blue
+    </option>
+  </select>
+  <button>
+    save
+  </button>
+  <button
+    type="reset"
+  >
+    reset
+  </button>
+</form>
+<a
+  href="/other"
+>
+  other
+</a>
+<p>
+  t1  s red
+</p>
+```
+
+# Update
+```js
+for (const name of ["plain", "wrapped", "text"]) {
+  const el = field(document, name);
+  el.value = name + " typed";
+  el.dispatchEvent(
+    new document.defaultView.Event("input", { bubbles: true }),
+  );
+}
+```
+```html
+<form
+  action="/save"
+  method="POST"
+>
+  <input
+    default-value="p1"
+    name="plain"
+    value="plain typed"
+  />
+  <input
+    default-value="w1"
+    name="wrapped"
+    value="wrapped typed"
+  />
+  <input
+    name="wagree"
+    type="checkbox"
+  />
+  <input
+    checked=""
+    name="wsize"
+    type="radio"
+    value="s"
+  />
+  <input
+    name="wsize"
+    type="radio"
+    value="m"
+  />
+  <select
+    name="wcolor"
+  >
+    <option
+      selected=""
+      value="red"
+    >
+      red
+    </option>
+    <option
+      value="blue"
+    >
+      blue
+    </option>
+  </select>
+  <input
+    default-value="t1"
+    name="text"
+    value="text typed"
+  />
+  <input
+    name="agree"
+    type="checkbox"
+  />
+  <input
+    checked=""
+    name="size"
+    type="radio"
+    value="s"
+  />
+  <input
+    name="size"
+    type="radio"
+    value="m"
+  />
+  <select
+    name="color"
+  >
+    <option
+      selected=""
+      value="red"
+    >
+      red
+    </option>
+    <option
+      value="blue"
+    >
+      blue
+    </option>
+  </select>
+  <button>
+    save
+  </button>
+  <button
+    type="reset"
+  >
+    reset
+  </button>
+</form>
+<a
+  href="/other"
+>
+  other
+</a>
+<p>
+  text typed  s red
+</p>
+```
+## Change
+```
+UPDATE: p::text@0 "t1" => "text typed"
+```

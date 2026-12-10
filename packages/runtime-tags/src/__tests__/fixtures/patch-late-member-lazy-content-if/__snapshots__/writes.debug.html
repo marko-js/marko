@@ -1,0 +1,28 @@
+<script async type=module src="child.marko.load.mjs"></script>
+<button>t</button><!--M_$1 #button/0-->
+<div>
+  <!--M_[--><span>a<!--M_$4 #text/0--></span><!--M_|3 #text/0 4--><!--M_]2 #text/0 3-->
+</div>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.b = {
+    "ready:packages/runtime-tags/src/__tests__/fixtures/patch-late-member-lazy-content-if/child.marko": [
+      _ => [2, {
+        "ConditionalRenderer:#text/0": "packages/runtime-tags/src/__tests__/fixtures/patch-late-member-lazy-content-if/template.marko_1*content 1"
+      }, {
+        _: _(1)
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/patch-late-member-lazy-content-if/template.marko_2_input_label#0:5/subscribe 4 packages/runtime-tags/src/__tests__/fixtures/patch-late-member-lazy-content-if/template.marko_1_open#0:6/subscribe 3"
+    ]
+  };
+  M._.r = [_ => [1, {
+      input_label: "a",
+      open: !0,
+      "ClosureScopes:input_label/7": new Set,
+      "ClosureScopes:open/8": new Set,
+      "#childScope/2": _(2)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-late-member-lazy-content-if/template.marko_0 1"
+  ];
+  M._.w()
+</script>

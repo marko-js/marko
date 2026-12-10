@@ -1,0 +1,11 @@
+// template.marko
+const $template = "<main></main>";
+const $walks = " b";
+const $setup = ($_) => {};
+const $placeholder_content = _content_resume("__tests__/template.marko_3*content", "loading");
+const $if_content__try = /*@__PURE__*/ _try("#text/0", "<em>static</em>", 0, 0, $placeholder_content);
+const $if_content__setup = $if_content__try;
+const $if = /*@__PURE__*/ _if("#main/0", "<!><!><!>", "b%", $if_content__setup);
+const $input_show = ($scope, input_show) => $if($scope, input_show ? 0 : 1);
+const $input = ($scope, input) => $input_show($scope, input.show);
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, " b", 0, $input);

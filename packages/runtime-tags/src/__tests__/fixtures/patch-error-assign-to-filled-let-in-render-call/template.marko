@@ -1,0 +1,12 @@
+<let/mode="a"/>
+<let/last=0/>
+<const/handler=mode === "a" ? (n: number) => { last = n } : (n: number) => { last = -n }/>
+<p>${last}</p>
+<if=input.show>
+  <let/count=0 valueChange=handler/>
+  <const/bump=() => {
+    count = 1;
+    return count;
+  }/>
+  <span>${mode === "a" && bump()}</span>
+</if>

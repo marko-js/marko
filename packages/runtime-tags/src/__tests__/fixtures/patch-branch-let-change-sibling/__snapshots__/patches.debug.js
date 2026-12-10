@@ -1,0 +1,9 @@
+// PATCH
+`packages/runtime-tags/src/__tests__/fixtures/patch-branch-let-change-sibling/template.marko_1*shell packages/runtime-tags/src/__tests__/fixtures/patch-branch-let-change-sibling/template.marko_1_store_set#0:11/setup!packages/runtime-tags/src/__tests__/fixtures/patch-branch-let-change-sibling/template.marko_1;Db%l ;<span>Seen <!></span><button>+</button>`
+{
+  "PatchText:#text/2": "b",
+  "PatchBranch:#text/4": [{
+    "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-branch-let-change-sibling/template.marko_1_count#2/fill": 0
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-branch-let-change-sibling/template.marko_1*shell"]
+}
+;BgI

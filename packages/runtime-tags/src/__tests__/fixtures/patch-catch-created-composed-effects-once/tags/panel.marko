@@ -1,0 +1,19 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<define/Message|{ text }: { text: string }|>
+  <em>${text}</em>
+  <script>
+    const runs = (globalThis.effectRunsByShape ||= {});
+    runs.define = (runs.define || 0) + 1;
+    console.log("define", text);
+  </script>
+</define>
+<try>
+  <p>${input.error ? boom(input.error) : "ok"}</p>
+  <@catch|err|>
+    <rows error=err label=input.label/>
+    <Message text=String(err)/>
+    <${input.content}/>
+  </@catch>
+</try>

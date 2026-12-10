@@ -2,6 +2,7 @@ import {
   _el_read_error,
   _hoist_read_error,
   assertHandlerIsFunction,
+  assignedWhileRenderingError,
 } from "../common/errors";
 import { decodeAccessor } from "../common/helpers";
 import { toArray } from "../common/opt";
@@ -52,9 +53,7 @@ export function _let<T>(id: EncodedAccessor, fn?: SignalFn) {
       if (scope[AccessorProp.Gen] === runId) {
         // Its initial value sets it once, as its scope first renders.
         if (MARKO_DEBUG && valueAccessor in scope) {
-          throw new Error(
-            `\`${valueAccessor}\` is a [tag variable](https://markojs.com/docs/reference/language#tag-variables) and can only be assigned within a script or event handler, not while rendering.`,
-          );
+          throw assignedWhileRenderingError(valueAccessor);
         }
         scope[valueAccessor] = value;
         fn?.(scope);

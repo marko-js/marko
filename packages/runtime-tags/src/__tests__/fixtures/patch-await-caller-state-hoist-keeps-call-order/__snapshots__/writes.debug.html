@@ -1,0 +1,13 @@
+<!--M_[-->
+<p>a:<!>Ada<!--M_$3 #text/1-->:<!>1<!--M_$3 #text/2--></p>
+<pre>a,Ada</pre><!--M_]2 #text/0 3-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+    "#childScope/0": _(2)
+  }], _ => [3, {
+    calls: ["a", "Ada"],
+    $a: 1
+  }]];
+  M._.w()
+</script>

@@ -1,0 +1,19 @@
+<!--M_[-->
+<form method=POST action=/one><input value=p1
+    name=plain><!--M_$2 #input/0--><input value=t1
+    name=text><!--M_$2 #input/1--></form><!--M_]1 #text/0 2-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      text: "t1",
+      $valueChange: _.a = _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-replaced/template.marko_0/valueChange2"
+        )
+    }, {
+      "ControlledHandler:#input/1": _.a,
+      _: _(1)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-replaced/template.marko_1 2"
+  ];
+  M._.w()
+</script>

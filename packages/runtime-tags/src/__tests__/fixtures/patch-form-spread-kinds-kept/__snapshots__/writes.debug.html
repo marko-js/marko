@@ -1,0 +1,72 @@
+<form><input type=checkbox name=on><!--M_$2 #input/0--><select name=sort>
+    <option value=new selected>New</option>
+    <option value=old>Old</option>
+    <option value=top>Top</option>
+  </select><!--M_$3 #select/0--><!--M_[--><input type=radio value=s checked
+    name=size><!--M_$6 #input/0--><!--M_[5--><input type=radio value=m
+    name=size><!--M_$8 #input/0--><!--M_[7--><input type=radio value=l
+    name=size><!--M_$10 #input/0--><!--M_]1 #text/2 9--><input name=plain
+    value=p1><!--M_$11 #input/0--><input name=shown
+    value=new><!--M_$12 #input/0--><input value=p1
+    name=heard><!--M_$13 #input/0--></form>
+<p>false<!--M_$1 #text/6-->
+  <!>new<!--M_$1 #text/7-->
+    <!>s<!--M_$1 #text/8--> <!--M_%1 #text/9-->
+</p>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      "#childScope/0": _(2),
+      "#childScope/1": _(3),
+      "#childScope/3": _(11),
+      "#childScope/4": _(12),
+      "#childScope/5": _(13)
+    }, {
+      "ControlledType:#input/0": 0,
+      "ControlledHandler:#input/0": _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/template.marko_0/checkedChange"
+        )
+    }, {
+      "ControlledType:#select/0": 3,
+      "ControlledHandler:#select/0": _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/template.marko_0/valueChange"
+        ),
+      "BranchScopes:#select/0": _(4),
+      "ConditionalRenderer:#select/0": "packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/template.marko_2*content 1"
+    }, 1, {
+      value: "s",
+      _: _(1),
+      "#childScope/0": _(6)
+    }, {
+      "ControlledType:#input/0": 1,
+      "ControlledHandler:#input/0": _(5,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/template.marko_1/checkedValueChange"
+        )
+    }, {
+      value: "m",
+      _: _(1),
+      "#childScope/0": _(8)
+    }, {
+      "ControlledType:#input/0": 1,
+      "ControlledHandler:#input/0": _(7,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/template.marko_1/checkedValueChange"
+        )
+    }, {
+      value: "l",
+      _: _(1),
+      "#childScope/0": _(10)
+    }, {
+      "ControlledType:#input/0": 1,
+      "ControlledHandler:#input/0": _(9,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/template.marko_1/checkedValueChange"
+        )
+    }, 2, {
+      "ControlledType:#input/0": 2,
+      "ControlledHandler:#input/0": _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/template.marko_0/valueChange2"
+        )
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/tags/check-box.marko_0_input#2 2 packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/tags/pick-list.marko_0_input#2 3 packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/tags/radio-button.marko_0_input#2 6 8 10 packages/runtime-tags/src/__tests__/fixtures/patch-form-spread-kinds-kept/tags/text-field.marko_0_input#2 11 12 13"
+  ];
+  M._.w()
+</script>

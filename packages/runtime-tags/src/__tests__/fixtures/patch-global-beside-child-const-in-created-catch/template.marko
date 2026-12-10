@@ -1,0 +1,9 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<try>
+  <p>${input.early ? boom("early") : "ok"}</p>
+  <@catch>
+    <unit-view/>
+  </@catch>
+</try>

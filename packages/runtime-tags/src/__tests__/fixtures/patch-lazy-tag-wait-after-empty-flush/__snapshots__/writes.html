@@ -1,0 +1,19 @@
+<script async type=module src="child.marko.load.mjs"></script>
+<!--M_[--><b>static<!--M_$2 a--></b><!--M_]1 a 2-->
+<script>
+  WALKER_RUNTIME("M")("_").n = "b";
+  M._.r = [_ => [1, {
+    Da: "a"
+  }]];
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<!--M_[--><b>a<!--M_$4 a--></b><!--M_]1 b 3-->
+<script>
+  M._.r.push(_ => [3, {
+    b: _(4)
+  }]);
+  M._.w()
+</script>

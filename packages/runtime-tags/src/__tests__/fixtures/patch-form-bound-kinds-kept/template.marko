@@ -1,0 +1,15 @@
+<let/on=input.on>
+<let/sort=input.sort>
+<let/size=input.size>
+<form>
+  <input type="checkbox" checked:=on>
+  <select value:=sort>
+    <option value="new">New</option>
+    <option value="old">Old</option>
+    <option value="top">Top</option>
+  </select>
+  <for|value| of=["s", "m", "l"]>
+    <input type="radio" name="size" value=value checkedValue:=size>
+  </for>
+</form>
+<p>${String(on)} ${sort} ${size}</p>

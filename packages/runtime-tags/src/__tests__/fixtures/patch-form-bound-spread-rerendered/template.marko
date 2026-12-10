@@ -1,0 +1,7 @@
+<let/on=input.post.on>
+<let/title=input.post.title>
+<form>
+  <check-box name="on" title=input.error checked:=on/>
+  <text-field name="title" placeholder=input.error value:=title/>
+</form>
+<p>${String(on)} ${title}</p>

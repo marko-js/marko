@@ -21,13 +21,13 @@ import {
 import { finalizeContentDerives } from "./content-derives";
 import { generateUid } from "./generate-uid";
 import { type KnownTagExtra, settleCallSiteSources } from "./known-tag";
+import { isPatch } from "./marko-config";
 import {
   every,
   concat,
   filter,
   forEach,
   first,
-  last,
   type Opt,
   type SortedOneMany,
   push,
@@ -42,6 +42,7 @@ import {
   addReasonExprs,
   addReason,
   applyReasonExprs,
+  getSourcesForExpr,
   getSourcesForReferencedBindings,
   getStateSurvivingCall,
   mapParamBindingToExpr,
@@ -49,6 +50,7 @@ import {
 import {
   type AssignedBindingExtra,
   type Read,
+  type ReadExtra,
   type ReferencedExtra,
   type ReferencedFunctionExtra,
   type ResolvedRead,
@@ -57,18 +59,23 @@ import {
   assignments,
   getBindingsDerivedFrom,
   getCanonicalExpr,
+  getGlobalReads,
+  getGlobalSignalReads,
+  getReferencedBindings,
   readsByExpression,
   referenceFinalizers,
   getValueReferences,
   isPureExpr,
   isReferencedExtra,
   setResolvedFunctionReads,
+  setNameRead,
   setResolvedReads,
 } from "./references";
 import {
   getForClosureIndex,
   forEachSection,
   getDirectClosures,
+  isHoistedThrough,
   isOptionalBranch,
   type Section,
   sectionUtil,
@@ -78,6 +85,7 @@ import {
 } from "./sections";
 import { addSetupWork } from "./setup-work";
 import { ensureSectionSlot, ensureSlot, SlotKind } from "./slots";
+import { addGlobalReadReasons } from "./solve-reasons";
 import {
   ALWAYS,
   type Sources,
@@ -157,9 +165,14 @@ function resolveReads(intersectionsBySection: Map<Section, Intersection[]>) {
         reads,
         intersectionsBySection,
       );
-      setResolvedReads(expr, exprBindings.referencedBindings);
-      if (exprBindings.globalBindings) {
-        getProgram().node.extra.hasGlobalRead = true;
+      setResolvedReads(
+        expr,
+        exprBindings.referencedBindings,
+        exprBindings.constantBindings,
+        exprBindings.globalBindings,
+      );
+      if (getGlobalReads(expr)) {
+        (expr.section.globalReadExprs ||= []).push(expr);
       }
       if (!exprBindings.referencedBindings) {
         // With no resolved references, any statement this expression keys
@@ -373,7 +386,7 @@ function addSectionReasons(section: Section) {
     const branchSlot = ensureSectionSlot(section, SlotKind.Branch);
     addReason(
       branchSlot,
-      section.isHoistThrough || section.hoisted
+      isHoistedThrough(section)
         ? mergeSources(ALWAYS, closureSources)
         : closureSources,
     );
@@ -383,6 +396,8 @@ function addSectionReasons(section: Section) {
       section.branchExpr,
     );
   }
+
+  addGlobalReadReasons(section);
 }
 
 // Dense per-section ids for bindings, intersections, and closure accessors.
@@ -394,6 +409,23 @@ export function allocateIds(
     const { bindings } = section;
     const intersectionSources = new Map<Intersection, Binding | undefined>();
     const intersectionMeta = (section.intersections = new Map());
+    // A `$global` read beside other values renders once per run, as their intersection with its
+    // keys. It joins after the solve, which has already given its reads their reasons.
+    if (section.globalReadExprs) {
+      for (const expr of section.globalReadExprs) {
+        const referenced = getReferencedBindings(expr);
+        if (referenced) {
+          expr.globalIntersection = getCanonicalIntersection(
+            intersectionsBySection,
+            section,
+            bindingUtil.union(
+              referenced,
+              getGlobalSignalReads(expr, getGlobalReads(expr)!),
+            ) as Intersection,
+          );
+        }
+      }
+    }
     const intersections = (intersectionsBySection.get(section) || []).filter(
       (intersection) => {
         const source = getIntersectionSource(
@@ -409,8 +441,11 @@ export function allocateIds(
     if (intersections.length) {
       const sectionAnchors = (anchors = new Map());
       for (const intersection of intersections) {
-        // Members are of the section or its ancestors, so owned ones trail.
-        const anchor = last(intersection);
+        // Members are of the section or its ancestors, so owned ones trail; `$global` keys hold
+        // no id, so the anchor is the last other member.
+        const anchor = intersection.findLast(
+          (member) => member.type !== BindingType.global,
+        )!;
         if (anchor.section === section) {
           sectionAnchors.set(intersection, anchor);
         }
@@ -566,7 +601,9 @@ function resolveIntersectionSource(
     sources = mergeSources(sources, member.sources);
   }
 
-  if (!sources || (sources.state && sources.param)) {
+  // A `$global` member changes apart from the source beside it (only a patch changes
+  // `$global` after render), so the intersection runs on its own.
+  if (!sources || (sources.state && sources.param) || sources.global) {
     return undefined;
   }
 
@@ -600,11 +637,57 @@ function resolveBindingSources(binding: Binding) {
   if (aliasRoot !== binding) {
     resolveBindingSources(aliasRoot);
     binding.sources = aliasRoot.sources;
-  } else if (binding.type === BindingType.let && binding.assignments) {
+  } else if (
+    binding.type === BindingType.let &&
+    (binding.assignments || isPatch())
+  ) {
+    // A patch build keeps every `<let>` as client state, assigned or not.
     binding.sources = createSources(binding, undefined);
+    if (isPatch()) resolveInitialValue(binding);
   } else {
     resolveDerivedSources(binding);
   }
+}
+
+// A `<let>`'s initial value: what its value reads (a change handler is no part of it), through
+// those of the state it reads, and whether it reads only initial values (of `<let>`s created with
+// its scope).
+function resolveInitialValue(binding: Binding) {
+  const extra = binding.derivedFrom as ReferencedExtra;
+  const reads = readsByExpression.get(extra) ?? undefined;
+  const sources = reduce(
+    getReferencedBindings(extra),
+    (sources: Sources | undefined, ref: Binding) =>
+      some(reads, (read) => isValueReadOf(read, ref))
+        ? mergeResolvedSources(sources, ref)
+        : sources,
+    undefined,
+  );
+  binding.initialValueSources = reduce(
+    sources?.state,
+    mergeInitialValueSources,
+    sources,
+  );
+  binding.readsInitialValues = every(
+    sources?.state,
+    readsInitialValuesIn,
+    binding.section,
+  );
+}
+
+function isValueReadOf(read: Read, ref: Binding) {
+  return read.extra.read?.binding === ref && !read.extra.exprRoot.changeHandler;
+}
+
+function readsInitialValuesIn(state: Binding, section: Section) {
+  return state.readsInitialValues && state.section === section;
+}
+
+export function mergeInitialValueSources(
+  sources: Sources | undefined,
+  state: Binding,
+) {
+  return mergeSources(sources, state.initialValueSources);
 }
 
 function resolveDerivedSources(binding: Binding) {
@@ -612,9 +695,19 @@ function resolveDerivedSources(binding: Binding) {
 
   if (exprs === undefined) {
     binding.sources = createSources(binding, undefined);
-  } else if (exprs) {
+    return;
+  }
+  // A `$global` key a child's `<return>` reads changes its variable too.
+  const returned = binding.returnedBy?.section?.returnValueExpr;
+  if (returned && getSourcesForExpr(returned)?.global) {
+    binding.sources = globalSources;
+  }
+  if (exprs) {
     const refs = getValueReferences(exprs);
     binding.sources = reduce(refs, mergeResolvedSources, binding.sources);
+    if (some(exprs, readsGlobalValue)) {
+      binding.sources = mergeSources(binding.sources, globalSources);
+    }
     binding.intersection = Array.isArray(refs)
       ? refs
       : refs && getRootIntersection(refs);
@@ -653,6 +746,12 @@ function mapReturnedParams(
   if (params !== sources.param || state !== sources.state) {
     binding.sources = mergeSources(mapped, withSources(sources, state, params));
   }
+}
+
+// A `<let>`'s initial value reads `$global` once, at creation, as `getValueReferences`
+// reads its bindings.
+function readsGlobalValue(expr: t.NodeExtra) {
+  return !expr.initialValue && !!getGlobalReads(expr);
 }
 
 function mergeResolvedSources(sources: Sources | undefined, ref: Binding) {
@@ -862,7 +961,7 @@ function isClientOnlyRead({ fnRoot }: Read, expr: ReferencedExtra) {
 
 // A lazy read is excluded from `referencedBindings` and instead reads the
 // binding's scope slot on invocation, which its slot owner then stores.
-function isLazyRead(
+export function isLazyRead(
   read: Read,
   binding: Binding,
   isChangeHandlerRead: boolean,
@@ -932,7 +1031,11 @@ function resolveReferencedBindings(
       if (binding.type === BindingType.global) {
         // `$global` reads stay verbatim member chains: no read slot,
         // no signal, no register-id participation.
-        globalBindings = bindingUtil.add(globalBindings, binding);
+        getProgram().node.extra.hasGlobalRead = true;
+        // The paths read as the expression evaluates (a lazy read reads it live).
+        if (!isLazyRead(read, binding, isChangeHandlerRead, expr)) {
+          globalBindings = bindingUtil.add(globalBindings, binding);
+        }
       } else if (binding.type !== BindingType.dom) {
         // A read outside a getter is from this section or an enclosing one; a
         // constant one already resolved to its outermost constant.
@@ -962,6 +1065,8 @@ function resolveReferencedBindings(
         }
       }
     }
+    // A dynamic tag's name that is one read records it (`getNameRead`).
+    if (isNameRead(extra)) setNameRead(expr, extra.read);
     allBindings = bindingUtil.add(allBindings, binding);
   });
 
@@ -995,6 +1100,11 @@ function resolveReferencedBindings(
     closureSection,
     hoistedSection,
   };
+}
+
+// A dynamic tag's name that is one read as written.
+function isNameRead(extra: ReadExtra) {
+  return extra === extra.exprRoot && !!extra.tagName;
 }
 
 // The section's one array equal to `intersection`, recorded when new, so equal

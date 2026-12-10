@@ -1,0 +1,13 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/count=0/>
+<button onClick() { count++ }>${count}</button>
+<main>
+  <try>
+    <await|v|=resolveAfter("hi", 3)>
+      <span>${v}</span>
+    </await>
+    <@placeholder>
+      <em>${input.label}</em>
+    </@placeholder>
+  </try>
+</main>

@@ -101,6 +101,7 @@ export {
   _dynamic_tag_var_resume,
   _el,
   _el_resume,
+  _register,
   _resumed,
   _var_resume,
   init,

@@ -1,0 +1,22 @@
+<form method=POST action=/main><input value=m1 name=main><!--M_$1 #input/0-->
+</form><!--M_[-->
+<form method=POST action=/reply><input value=r1
+    name=reply><!--M_$3 #input/0--><input value=n1
+    name=note><!--M_$3 #input/1--></form>
+<form method=POST action=/static><input name=static></form><!--M_]1 #text/1 3-->
+<p>1<!--M_$2 #text/0--></p>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      "ClosureScopes:note/10": new Set,
+      "#childScope/2": _(2)
+    }], _ => [3, {
+      "ControlledHandler:#input/1": _(3,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-await/template.marko_1/valueChange"
+        ),
+      "#childScope/2": _(4)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-await/template.marko_1 3 packages/runtime-tags/src/__tests__/fixtures/patch-form-reset-await/template.marko_1_note#0:9/subscribe 3"
+  ];
+  M._.w()
+</script>

@@ -16,7 +16,11 @@ export interface Translator extends TaglibTranslator {
   analyze?: Visitors;
   preferAPI?: "tags" | "class";
   version?: string;
-  getRuntimeEntryFiles?(output: string, optimize: boolean): string[];
+  getRuntimeEntryFiles?(
+    output: string,
+    optimize: boolean,
+    patches: boolean,
+  ): string[];
   /** Its LLM syntax reference: relative to its module, then, once loaded, to the cwd. */
   cheatsheet?: string;
 }

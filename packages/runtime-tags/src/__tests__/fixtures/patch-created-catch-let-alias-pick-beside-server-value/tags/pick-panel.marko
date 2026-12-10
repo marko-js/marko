@@ -1,0 +1,18 @@
+static function boom(error: unknown): never {
+  throw error;
+}
+<const/on=true/>
+<try>
+  <p>${input.error ? boom(input.error) : "ok"}</p>
+  <@catch>
+    <let/obj=input.o/>
+    <const/{ k, v }=obj/>
+    <const/m=v ? k : "x"/>
+    <const/a=input.a + ""/>
+    <const/out=m + a/>
+    <if=on>
+      <b>${out}</b>
+    </if>
+    <button onClick() { obj = { k: "K", v: false } }>flip</button>
+  </@catch>
+</try>

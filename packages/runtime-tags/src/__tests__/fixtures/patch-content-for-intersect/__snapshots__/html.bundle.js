@@ -1,0 +1,30 @@
+// tags/box/index.marko
+_shells({ b: "b;D%;<div class=box><!></div>" });
+var box_default = _template("b", (input) => {
+	const $scope0_reason = _scope_reason();
+	const $scope0_id = _scope_id();
+	_html("<div class=box>");
+	_dynamic_tag($scope0_id, "a", input.content, {}, 2, 0, 0, _write_guard($scope0_reason, 0), $scope0_reason, 0);
+	_html("</div>");
+	_scope($scope0_id, {});
+});
+
+// template.marko
+_shells({ a: "a !a2;D%b ;<main><!><button>+</button></main>" });
+var template_default = _template("a", (input) => {
+	const $scope0_reason = _scope_reason(), $wi__input_title = _write_if($scope0_reason, 0);
+	_write_guard($scope0_reason, 0);
+	const $scope0_id = _scope_id();
+	const $input_title__closures = /* @__PURE__ */ new Set();
+	let open = false;
+	_html("<main>");
+	_if(() => {}, $scope0_id, "a", 1, 1, 0, 0, 1);
+	_html(`<button>+</button>${_el_mark($scope0_id, "b")}</main>`);
+	_script($scope0_id, "a2");
+	_patch_let($scope0_id, "a4", open);
+	_scope($scope0_id, {
+		e: input.title,
+		f: open,
+		g: $wi__input_title && $input_title__closures
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.title, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a3", "e");
+}, 1);

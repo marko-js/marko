@@ -1,0 +1,15 @@
+// PATCH
+`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-error-effect-once/tags/panel.marko_1*content`
+{
+  "PatchChild:#childScope/1": {
+    "PatchCatch:#text/0": {
+      "PatchMarkedWrite:err_message": "x",
+      "PatchText:#text/0": "x",
+      "PatchSetup:": {
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-error-effect-once/tags/panel.marko_1_input_label#0:3/subscribe": 0
+      },
+      "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-error-effect-once/tags/panel.marko_1_input_label#0:3_err_message#3/setup": "err_message"
+    }
+  }
+}
+;CAE

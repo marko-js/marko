@@ -1,0 +1,6 @@
+static function onChange(v) {
+  console.log("change", v);
+}
+<let/count=input.start/>
+<span>box ${count}</span>
+<return=count valueChange=onChange/>

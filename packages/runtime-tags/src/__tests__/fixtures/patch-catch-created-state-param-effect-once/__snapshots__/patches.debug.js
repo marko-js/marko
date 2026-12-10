@@ -1,0 +1,16 @@
+// PATCH
+`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-state-param-effect-once/tags/panel.marko_1*content !packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-state-param-effect-once/tags/panel.marko_1`
+{
+  "PatchChild:#childScope/1": {
+    "PatchCatch:#text/0": {
+      "PatchSetup:": {
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-state-param-effect-once/tags/panel.marko_1_input_label#0:3/subscribe": 0
+      },
+      "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-state-param-effect-once/tags/panel.marko_1_input_label#0:3_count#2/setup": "",
+      "PatchSetupValues:": {
+        "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-state-param-effect-once/tags/panel.marko_1_count#2/fill": 0
+      }
+    }
+  }
+}
+;CAE

@@ -10,6 +10,8 @@ import * as nodeInfo from "./get-node-info";
 
 const { DOMElement, DOMCollection } = plugins;
 
+// `ignoreConsole` drops records the fixture expects (a debug-only
+// rejection warning), so debug and optimize logs still match.
 export default function createMutationTracker(
   browser: {
     window: JSDOM["window"];
@@ -17,6 +19,8 @@ export default function createMutationTracker(
   },
   /** Rejections the run leaves unhandled by design (`String(reason)`). */
   allowedRejections: string[] = [],
+  ignoreConsole?: RegExp,
+  runtimeId?: string,
 ) {
   let cleaned = false;
   let hasRendered = false;
@@ -68,6 +72,9 @@ export default function createMutationTracker(
       this.logUpdate(input);
       hasRendered = true;
     },
+    logStatus(status: string) {
+      logs.push(status);
+    },
     logUpdate(update?: unknown) {
       const pending = observer.takeRecords();
       if (pending.length) {
@@ -79,8 +86,26 @@ export default function createMutationTracker(
       throwErrors();
       logRecords(update);
     },
+    /** What changed since `beginUpdate` (nodes, values, console), taken
+     * unlogged: for a step that must leave the page as it is. */
+    takeChanges() {
+      const records = [...(pendingMutations || []), ...observer.takeRecords()];
+      pendingMutations = undefined;
+      const changes: Change[] = [];
+      for (const record of records) {
+        if (changesValue(record)) pushChanges(record, changes, runtimeId);
+      }
+      return [
+        ...changes.map(({ text }) => text),
+        ...consoleCapture.records().map(formatConsoleRecord),
+      ].filter(Boolean);
+    },
     getLogs() {
       return logs.length ? logs.join("\n\n") + "\n" : "";
+    },
+    /** The latest step's entry: its console output names a rejection's reason. */
+    getLastLog() {
+      return logs[logs.length - 1] || "";
     },
     async cleanup() {
       observer.disconnect();
@@ -102,9 +127,12 @@ export default function createMutationTracker(
     const entry = getStatusString(
       window.document.body,
       pendingMutations || [],
-      consoleCapture.records(),
+      consoleCapture
+        .records()
+        .filter((record) => !ignoreConsole?.test(String(record.args[0]))),
       update,
       hasRendered,
+      runtimeId,
     );
     if (entry !== null) logs.push(entry);
     pendingMutations = undefined;
@@ -135,6 +163,26 @@ export default function createMutationTracker(
   }
 }
 
+// The body as the render log prints it, markers, scripts and whitespace dropped.
+// A comparison (`compare`) drops the log's default marks and an empty `class`/`style`.
+export function formatBody(body: Document["body"], compare?: PageCompare) {
+  pageCompare = compare;
+  const clone = cloneAndSanitize(body);
+  return Array.from(clone.childNodes, formatNode)
+    .filter(Boolean)
+    .join("\n")
+    .trim();
+}
+
+/** A comparison prints each control's live value (`values`), its default there
+ * (`defaults`), or its live value and any default that differs (`all`). */
+export type PageCompare = "values" | "defaults" | "all";
+
+function formatNode(node: Node) {
+  return format(node, { plugins: [DOMElement, DOMCollection] }).trim();
+}
+
+let pageCompare: PageCompare | undefined;
 function cloneAndSanitize(body: Document["body"]) {
   const clone = body.cloneNode(true) as ParentNode;
   const ignoredNodes: ChildNode[] = [];
@@ -153,42 +201,50 @@ function normalizeTree(source: Node, target: Node, ignoredNodes: ChildNode[]) {
   }
   if (nodeInfo.isElement(target) && nodeInfo.isElement(source)) {
     const style = target.getAttribute("style");
-    if (style) {
-      target.setAttribute(
-        "style",
-        style
-          .split(";")
-          .map((decl) => decl.trim())
-          .filter((decl) => decl !== "")
-          .map((decl) => {
-            const [property, value] = decl.split(":");
-            return `${property
-              .trim()
-              .replace(/-([a-z])/g, (_, letter) =>
-                letter.toUpperCase(),
-              )}:${value.trim()}`;
-          })
-          .sort()
-          .join(";"),
-      );
+    if (style !== null) {
+      const normalized = style
+        .split(";")
+        .map((decl) => decl.trim())
+        .filter((decl) => decl !== "")
+        .map((decl) => {
+          const [property, value] = decl.split(":");
+          return `${property
+            .trim()
+            .replace(/-([a-z])/g, (_, letter) =>
+              letter.toUpperCase(),
+            )}:${value.trim()}`;
+        })
+        .sort()
+        .join(";");
+      if (normalized || !pageCompare) {
+        target.setAttribute("style", normalized);
+      } else {
+        target.removeAttribute("style");
+      }
+    }
+    if (pageCompare && target.getAttribute("class") === "") {
+      target.removeAttribute("class");
     }
 
+    const printDefaults = pageCompare === "defaults";
     if (nodeInfo.isInputElement(target) && nodeInfo.isInputElement(source)) {
       if (target.type === "checkbox" || target.type === "radio") {
-        if (source.defaultChecked && !source.checked) {
-          target.setAttribute("default-checked", "");
-        }
-        if (source.checked) {
+        markDefault(
+          target,
+          "default-checked",
+          source.defaultChecked,
+          source.checked,
+        );
+        if (printDefaults ? source.defaultChecked : source.checked) {
           target.setAttribute("checked", "");
         } else {
           target.removeAttribute("checked");
         }
       } else {
-        if (source.defaultValue && source.defaultValue !== source.value) {
-          target.setAttribute("default-value", source.defaultValue);
-        }
-        if (source.value) {
-          target.setAttribute("value", source.value);
+        markDefault(target, "default-value", source.defaultValue, source.value);
+        const value = printDefaults ? source.defaultValue : source.value;
+        if (value) {
+          target.setAttribute("value", value);
         } else {
           target.removeAttribute("value");
         }
@@ -197,18 +253,19 @@ function normalizeTree(source: Node, target: Node, ignoredNodes: ChildNode[]) {
       nodeInfo.isTextAreaElement(target) &&
       nodeInfo.isTextAreaElement(source)
     ) {
-      if (source.defaultValue && source.defaultValue !== source.value) {
-        target.setAttribute("default-value", source.defaultValue);
-      }
-      target.textContent = source.value;
+      markDefault(target, "default-value", source.defaultValue, source.value);
+      target.textContent = printDefaults ? source.defaultValue : source.value;
     } else if (
       nodeInfo.isOptionElement(target) &&
       nodeInfo.isOptionElement(source)
     ) {
-      if (source.defaultSelected && !source.selected) {
-        target.setAttribute("default-selected", "");
-      }
-      if (source.selected) {
+      markDefault(
+        target,
+        "default-selected",
+        source.defaultSelected,
+        source.selected,
+      );
+      if (printDefaults ? source.defaultSelected : source.selected) {
         target.setAttribute("selected", "");
       } else {
         target.removeAttribute("selected");
@@ -218,6 +275,22 @@ function normalizeTree(source: Node, target: Node, ignoredNodes: ChildNode[]) {
 
   for (let i = 0; i < source.childNodes.length; i++) {
     normalizeTree(source.childNodes[i], target.childNodes[i], ignoredNodes);
+  }
+}
+
+// The log marks a default that is set and differs from what shows; `all`
+// marks any that differs, so an unset default shows as `""` or `"false"`.
+function markDefault(
+  target: Element,
+  name: string,
+  defaultValue: string | boolean,
+  shown: string | boolean,
+) {
+  if (
+    defaultValue !== shown &&
+    (pageCompare === "all" || (!pageCompare && defaultValue))
+  ) {
+    target.setAttribute(name, defaultValue === true ? "" : `${defaultValue}`);
   }
 }
 
@@ -239,13 +312,16 @@ function getStatusString(
   consoleRecords: ConsoleRecord[],
   update: unknown,
   hasRendered: boolean,
+  runtimeId?: string,
 ): string | null {
   const updateStr = getUpdateString(update);
   // In page order of where each change landed, so a step reads top to bottom
   // rather than in the order its independent renders happened to run.
   const changes: Change[] = [];
-  for (const record of mutationRecords) pushChanges(record, changes);
-  changes.sort(compareChanges);
+  for (const record of mutationRecords) {
+    pushChanges(record, changes, runtimeId);
+  }
+  changes.sort((a, b) => compareChanges(a, b, runtimeId));
   let formattedMutations = "";
   for (const { text } of changes) {
     formattedMutations += formattedMutations ? `\n${text}` : text;
@@ -255,14 +331,7 @@ function getStatusString(
     .filter(Boolean)
     .join("\n");
   const formattedHTML =
-    !body || (hasRendered && !formattedMutations)
-      ? ""
-      : Array.from(cloneAndSanitize(body).childNodes, (node) =>
-          format(node, { plugins: [DOMElement, DOMCollection] }).trim(),
-        )
-          .filter(Boolean)
-          .join("\n")
-          .trim();
+    !body || (hasRendered && !formattedMutations) ? "" : formatBody(body);
 
   if (
     hasRendered &&
@@ -291,15 +360,21 @@ function getErrorStatusString(
 interface Change {
   text: string;
   at: number[] | undefined;
+  // Where a removed node landed, if it moved.
+  landed?: number[];
 }
 
-function pushChanges(record: MutationRecord, changes: Change[]) {
+function pushChanges(
+  record: MutationRecord,
+  changes: Change[],
+  runtimeId?: string,
+) {
   const { target, oldValue } = record;
 
   if (record.type === "characterData") {
     if (!target.parentNode || !isIgnoredMutationNode(target.parentNode)) {
       changes.push({
-        text: `UPDATE: ${nodeInfo.getNodePath(target)} ${JSON.stringify(
+        text: `UPDATE: ${nodeInfo.getNodePath(target, runtimeId)} ${JSON.stringify(
           oldValue || "",
         )} => ${JSON.stringify(target.nodeValue || "")}`,
         at: getPagePath(target),
@@ -313,7 +388,7 @@ function pushChanges(record: MutationRecord, changes: Change[]) {
       attributeName as string,
     );
     changes.push({
-      text: `UPDATE: ${nodeInfo.getNodePath(target)}[${attributeName}] ${JSON.stringify(
+      text: `UPDATE: ${nodeInfo.getNodePath(target, runtimeId)}[${attributeName}] ${JSON.stringify(
         oldValue,
       )} => ${JSON.stringify(newValue)}`,
       at: getPagePath(target),
@@ -333,16 +408,17 @@ function pushChanges(record: MutationRecord, changes: Change[]) {
       if (node.isConnected) {
         at ||= getPagePath(node);
         inserted += nodeInfo.isElement(node)
-          ? nodeInfo.getNodePath(node)
-          : nodeInfo.getNodeSelector([node], node.parentNode!);
+          ? nodeInfo.getNodePath(node, runtimeId)
+          : nodeInfo.getNodeSelector([node], node.parentNode!, runtimeId);
       } else {
-        inserted += nodeInfo.getNodeSelector([node], target);
+        inserted += nodeInfo.getNodeSelector([node], target, runtimeId);
       }
     }
     if (removed) {
       changes.push({
-        text: `REMOVE: ${nodeInfo.getNodeSelector(removed, target)}`,
+        text: `REMOVE: ${nodeInfo.getNodeSelector(removed, target, runtimeId)}`,
         at: getPositionIn(target),
+        landed: getPagePath(removed[0]),
       });
     }
     if (inserted) {
@@ -375,17 +451,48 @@ function getPagePath(node: Node) {
   return path.reverse();
 }
 
-// Ancestors before their descendants, changes out of the page last.
-function compareChanges(a: Change, b: Change) {
-  if (a.at && b.at) {
-    for (let i = 0; i < a.at.length && i < b.at.length; i++) {
-      if (a.at[i] !== b.at[i]) return a.at[i] - b.at[i];
+// Ancestors before their descendants, changes out of the page last. Ties go by
+// text, whose structural ids each build names apart, then by where a moved node landed.
+function compareChanges(a: Change, b: Change, runtimeId?: string) {
+  const at = comparePaths(a.at, b.at);
+  if (at) return at;
+  const aText = runtimeId
+    ? nodeInfo.normalizeStructuralIds(a.text, runtimeId)
+    : a.text;
+  const bText = runtimeId
+    ? nodeInfo.normalizeStructuralIds(b.text, runtimeId)
+    : b.text;
+  return aText < bText
+    ? -1
+    : aText > bText
+      ? 1
+      : comparePaths(a.landed, b.landed);
+}
+
+// Page order, paths out of the page last.
+function comparePaths(a: number[] | undefined, b: number[] | undefined) {
+  if (a && b) {
+    for (let i = 0; i < a.length && i < b.length; i++) {
+      if (a[i] !== b[i]) return a[i] - b[i];
     }
-    if (a.at.length !== b.at.length) return a.at.length - b.at.length;
-  } else if (a.at || b.at) {
-    return a.at ? -1 : 1;
+    return a.length - b.length;
   }
-  return a.text < b.text ? -1 : a.text > b.text ? 1 : 0;
+  return a ? -1 : b ? 1 : 0;
+}
+
+// A write of the value already there changes nothing.
+function changesValue(record: MutationRecord) {
+  switch (record.type) {
+    case "attributes":
+      return (
+        record.oldValue !==
+        (record.target as Element).getAttribute(record.attributeName!)
+      );
+    case "characterData":
+      return record.oldValue !== record.target.nodeValue;
+    default:
+      return true;
+  }
 }
 
 function isIgnoredMutationNode(node: Node) {
