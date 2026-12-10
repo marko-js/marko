@@ -1,0 +1,35 @@
+// PATCH
+[`packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/template.marko_1*shell #childScope/0>PatchAwaitBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/tags/outer.marko_1*content!#childScope/0>packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/tags/outer.marko_0;/ b%c&b;<button>x</button><!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/tags/outer.marko_1*content packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/tags/outer.marko_1_c#0:6/subscribe;/D%l&;<section><!></section>`]
+{
+  "PatchBranch:#text/0": [{
+    "PatchChild:#childScope/0": {
+      "PatchSetup:": {
+        "PatchPending:#text/1": 1
+      },
+      "PatchChild:BranchScopes:#text/1": {},
+      "PatchSetupValues:": {
+        "PatchBindFill:packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/tags/outer.marko_0_c#6/fill": "^packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/template.marko_2*content"
+      }
+    }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/template.marko_1*shell"],
+  "PatchMarkedWrite:input_label": "b",
+  "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/template.marko_0_input_label#4/subscribers": "input_label"
+}
+;DRQ
+
+// PATCH holding DRQ
+{
+  "PatchBranch:#text/0": [{
+    "PatchChild:#childScope/0": {
+      "PatchSetup:": {
+        "PatchPending:#text/1": 1
+      },
+      "PatchChild:BranchScopes:#text/1": {},
+      "PatchSetupValues:": {
+        "PatchBindFill:packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/tags/outer.marko_0_c#6/fill": "^packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/template.marko_2*content"
+      }
+    }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/template.marko_1*shell"],
+  "PatchMarkedWrite:input_label": "c",
+  "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-ready/template.marko_0_input_label#4/subscribers": "input_label"
+}

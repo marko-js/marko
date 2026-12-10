@@ -1,0 +1,10 @@
+<define/A|{ calc, ...rest }|>
+  <let/n=0/>
+  <if=true>
+    <const/g=() => n + JSON.stringify(rest)/>
+    <button.a onClick() { n++; console.log(g(), calc()) }>${n}</button>
+  </if>
+</define>
+<let/s=0/>
+<A calc() { return s } label=input.label/>
+<button.s onClick() { s++ }>${s}</button>

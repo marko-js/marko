@@ -45,6 +45,12 @@ export interface Binding {
   /** The identifier of each emitted assignment to it (set in finalize). */
   assignments: Opt<AssignedBindingExtra>;
   sources: undefined | Sources;
+  /** For a `<let>`: its initial value reads no state but `<let>`s created with its
+   * scope, at theirs. */
+  readsInitialValues: boolean;
+  /** For a `<let>` that is its own state source (patch builds): the sources its
+   * initial value reads, through those of the state it reads. */
+  initialValueSources: undefined | Sources;
   /** The intersection whose work computes it, or the nearest one it derives
    * from. Set on alias roots only. */
   intersection: Intersection | undefined;
@@ -179,6 +185,8 @@ export function createBinding(
     excludeProperties,
     assignedProperties: undefined,
     sources: undefined,
+    readsInitialValues: false,
+    initialValueSources: undefined,
     intersection: undefined,
     derivedFrom: undefined,
     reads: undefined,
@@ -395,6 +403,110 @@ export function someAlias(
   return false;
 }
 
+// Whether the binding, or any alias of it (transitively), passes `test`: the
+// value itself, read through any name, and none of its parts.
+export function someValueAlias(
+  binding: Binding,
+  test: (binding: Binding) => boolean,
+): boolean {
+  if (test(binding)) return true;
+  if (binding.aliases) {
+    for (const alias of binding.aliases) {
+      if (someValueAlias(alias, test)) return true;
+    }
+  }
+  return false;
+}
+
+// Whether the binding, or a direct alias of it, passes `test`: one hop, as an
+// alias only names a canonical binding.
+export function someDirectAlias(
+  binding: Binding,
+  test: (binding: Binding) => boolean,
+): boolean;
+export function someDirectAlias<C>(
+  binding: Binding,
+  test: (binding: Binding, context: C) => boolean,
+  context: C,
+): boolean;
+export function someDirectAlias<C>(
+  binding: Binding,
+  test: (binding: Binding, context: C | undefined) => boolean,
+  context?: C,
+): boolean {
+  if (test(binding, context)) return true;
+  if (binding.aliases) {
+    for (const alias of binding.aliases) {
+      if (isDirectAlias(alias) && test(alias, context)) return true;
+    }
+  }
+  return false;
+}
+
+// Whether the binding or a property alias of it, at any depth, passes `test`.
+export function somePart(
+  binding: Binding,
+  test: (part: Binding) => boolean,
+): boolean {
+  if (test(binding)) return true;
+  if (binding.propertyAliases) {
+    for (const part of binding.propertyAliases.values()) {
+      if (somePart(part, test)) return true;
+    }
+  }
+  return false;
+}
+
+// Whether a read of the binding passes `test`.
+export function someBindingRead(
+  binding: Binding,
+  test: (read: ReferencedExtra, binding: Binding) => unknown,
+) {
+  if (binding.reads) {
+    for (const read of binding.reads.keys()) {
+      if (test(read, binding)) return true;
+    }
+  }
+  return false;
+}
+
+// Whether one of the binding's recorded reads (an identifier reading it) passes `test`.
+export function someReadOf(binding: Binding, test: (read: Read) => boolean) {
+  if (binding.reads) {
+    for (const reads of binding.reads.values()) {
+      if (some(reads, test)) return true;
+    }
+  }
+  return false;
+}
+
+// A value a read of the binding derives passes `test`.
+export function someDerivedRead(
+  binding: Binding,
+  test: (derived: Binding, expr: ReferencedExtra) => boolean,
+) {
+  if (binding.reads) {
+    for (const expr of binding.reads.keys()) {
+      if (some(expr.derives, test, expr)) return true;
+    }
+  }
+  return false;
+}
+
+// Whether a read of the binding in `section` passes `test`.
+export function someReadIn(
+  binding: Binding,
+  section: Section,
+  test: (read: ReferencedExtra, binding: Binding) => boolean,
+) {
+  if (binding.reads) {
+    for (const read of binding.reads.keys()) {
+      if (read.section === section && test(read, binding)) return true;
+    }
+  }
+  return false;
+}
+
 // Whether the binding, or a value it aliases (transitively), passes `test`.
 export function someUpToAliasRoot<A>(
   binding: Binding | undefined,
@@ -490,6 +602,14 @@ export function isTemplateParam(binding: Binding) {
   return binding.type === BindingType.param && !binding.section.parent;
 }
 
+// A param by type (a template's or `<define>`'s), or the section's params and their
+// aliases, a loop item's (typed `derived`) included.
+export function isSectionParam(binding: Binding) {
+  if (binding.type === BindingType.param) return true;
+  const root = getAliasRoot(binding);
+  return root === root.section.params;
+}
+
 export function getDebugNames(bindings: ReferencedBindings) {
   return mapToString(bindings, ", ", toDebugName);
 }
@@ -537,12 +657,7 @@ function isReadBeyondInvoking(binding: Binding) {
   ) {
     return true;
   }
-  if (binding.reads) {
-    for (const reads of binding.reads.values()) {
-      if (some(reads, isReadOutsideInvokeOnly)) return true;
-    }
-  }
-  return false;
+  return someReadOf(binding, isReadOutsideInvokeOnly);
 }
 
 function isReadOutsideInvokeOnly(read: Read) {

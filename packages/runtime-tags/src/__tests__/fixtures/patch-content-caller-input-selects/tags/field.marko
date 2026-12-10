@@ -1,0 +1,6 @@
+<text-area error=input.error>
+  <@actions>
+    <button/$send>send</button>
+  </@actions>
+</text-area>
+<button.mark onClick() { $send().textContent += "!" }>mark</button>

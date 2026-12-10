@@ -1,0 +1,16 @@
+<if=input.error>
+  <let/q="q"/>
+  <let/r="r"/>
+  <button.q onClick() { q += "!" }>${q}</button>
+  <define/Box|{ a, b }: { a: string; b: string }|>
+    <const/c=a + b/>
+    <script>
+      globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+      console.log("effect", c);
+    </script>
+  </define>
+  <Box a=q b=r/>
+</if>
+<else>
+  <p>ok</p>
+</else>

@@ -1,0 +1,44 @@
+// PATCH
+[`packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-define-param-name/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-define-param-name/tags/text-area.marko_2*shell;b%;<!><!><!>`]
+{
+  "PatchChild:#childScope/0": {
+    "PatchChild:#childScope/1": {
+      "PatchBranch:#text/0": [{
+        "PatchDynamicTag:#text/0": "^^^^packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-define-param-name/template.marko_1*content",
+        "PatchChild:BranchScopes:#text/0": {
+          "PatchText:#text/0": "b"
+        }
+      }, "packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-define-param-name/tags/text-area.marko_2*shell"]
+    }
+  },
+  "PatchMarkedWrite:input_title": "b",
+  "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-define-param-name/template.marko_0_input_title#5/subscribers": "input_title"
+}
+;CQo
+
+// PATCH holding CQo
+{
+  "PatchChild:#childScope/0": {
+    "PatchChild:#childScope/1": {
+      "PatchBranch:#text/0": 0
+    }
+  },
+  "PatchMarkedWrite:input_title": "c",
+  "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-define-param-name/template.marko_0_input_title#5/subscribers": "input_title"
+}
+
+// PATCH holding CQo
+{
+  "PatchChild:#childScope/0": {
+    "PatchChild:#childScope/1": {
+      "PatchBranch:#text/0": [{
+        "PatchDynamicTag:#text/0": "^^^^packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-define-param-name/template.marko_1*content",
+        "PatchChild:BranchScopes:#text/0": {
+          "PatchText:#text/0": "d"
+        }
+      }, "packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-define-param-name/tags/text-area.marko_2*shell"]
+    }
+  },
+  "PatchMarkedWrite:input_title": "d",
+  "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-define-param-name/template.marko_0_input_title#5/subscribers": "input_title"
+}

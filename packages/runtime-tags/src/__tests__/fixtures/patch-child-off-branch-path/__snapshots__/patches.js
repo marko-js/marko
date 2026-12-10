@@ -1,0 +1,100 @@
+// PATCH
+[`b6 Pb=b10`, `b10;D ;<b> </b>`]
+{
+  $: {
+    brand: "bmce"
+  },
+  cAc: {
+    pa: 1
+  },
+  cd: {
+    cAa: {
+      pa: 1
+    },
+    cAb: 0,
+    xg: "o2",
+    Sb8: "g",
+    kb: {
+      ca: {
+        s: {
+          ta: "fixed"
+        }
+      },
+      pb: 1,
+      cAb: {
+        ta: "o2"
+      },
+      s: {
+        i: "b4"
+      }
+    }
+  },
+  xg: "b",
+  Sa7: "g",
+  xk: "bmce!",
+  Sa8: "k"
+}
+{
+  cAc: {
+    cAa: {
+      ta: "s2"
+    }
+  },
+  cd: {
+    cAa: {
+      cAa: {
+        ta: "s2"
+      }
+    }
+  }
+}
+;GgQD
+
+// PATCH holding GgQD
+{
+  $: {
+    brand: "cmce"
+  },
+  cAc: {
+    pa: 1,
+    cAa: {
+      ta: "s3"
+    }
+  },
+  cd: {
+    cAa: {
+      pa: 1,
+      cAa: {
+        ta: "s3"
+      }
+    },
+    cAb: 0,
+    xg: (p => p = new Promise((f, r) => _.a = {
+      f,
+      r(e) {
+        p.catch(_ => 0);
+        r(e)
+      }
+    }))(),
+    Sb8: "g",
+    kb: {
+      ca: {
+        s: {
+          ta: "fixed"
+        }
+      },
+      pb: 1,
+      s: {
+        i: "b4"
+      },
+      cAb: {
+        ta: "o3"
+      }
+    }
+  },
+  xg: "c",
+  Sa7: "g",
+  xk: "cmce!",
+  Sa8: "k"
+}
+(_.a.f("o3"), 0)

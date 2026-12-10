@@ -1,0 +1,6 @@
+<const/filters=$global.data.filters>
+<for|row| of=$global.data.rows>
+  <fold>
+    <button onClick() { document.body.dataset.out = JSON.stringify({ ...filters, row, on: !filters.on }) }>${filters.on}</button>
+  </fold>
+</for>

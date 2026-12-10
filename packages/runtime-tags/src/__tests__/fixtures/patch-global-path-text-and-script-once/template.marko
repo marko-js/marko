@@ -1,0 +1,9 @@
+<let/open=true/>
+<button onClick() { open = !open }>t</button>
+<if=open>
+  <em>${$global.user.name + input.label}</em>
+  <script>
+    globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+    console.log("effect", $global.user.name, input.label);
+  </script>
+</if>

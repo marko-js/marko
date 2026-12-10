@@ -1,0 +1,12 @@
+<define/Actions>
+  <${input.actions}/>
+</define>
+<div>
+  <if=input.error>
+    <span>${input.error}</span>
+    <Actions/>
+  </if>
+  <if=input.open>
+    <section><${Actions}/></section>
+  </if>
+</div>

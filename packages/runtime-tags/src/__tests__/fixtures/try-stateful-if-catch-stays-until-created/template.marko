@@ -1,0 +1,15 @@
+static function len(data: any) {
+  return data.label.length;
+}
+<let/open=true/>
+<button onClick() { open = !open }>toggle</button>
+<if=input.show>
+  <try>
+    <h2>${input.title}</h2>
+    <button onClick() { console.log(input.title) }>log</button>
+    <if=open>
+      <p>${len(input.data)}</p>
+    </if>
+    <@catch>caught</@catch>
+  </try>
+</if>

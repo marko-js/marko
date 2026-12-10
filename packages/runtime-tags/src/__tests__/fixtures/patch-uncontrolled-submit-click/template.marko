@@ -1,0 +1,7 @@
+<let/editing=false/>
+<if=editing>
+  <form>
+    <input type="submit" value=input.label valueChange=undefined/>
+  </form>
+</if>
+<button.open onClick() { editing = true; }>Edit</button>

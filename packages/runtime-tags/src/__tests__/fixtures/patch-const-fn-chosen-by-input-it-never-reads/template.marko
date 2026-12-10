@@ -1,0 +1,8 @@
+<const/fn=(input.y > 0 ? () => "a:" + input.x : () => "b")/>
+<pre/log/>
+<script>
+  const el = log();
+  el.textContent = fn();
+  console.log((el.fn === fn ? "same:" : "new:") + fn());
+  el.fn = fn;
+</script>

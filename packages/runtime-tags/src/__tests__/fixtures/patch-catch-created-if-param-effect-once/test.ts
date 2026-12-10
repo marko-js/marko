@@ -1,0 +1,30 @@
+import assert from "node:assert";
+
+import type { TestConfig } from "../../main.test";
+import { named } from "../../utils/resolve";
+
+declare global {
+  var effectRuns: number | undefined;
+}
+
+const effectRuns = (count: number) =>
+  named(function assertEffectRuns(document: Document) {
+    assert.equal(document.defaultView!.effectRuns, count);
+  });
+
+// A patch creates a `@catch` with an `<if>` whose effect reads a param its caller passes client
+// state: the effect runs once, and once more for the client's change.
+export const config: TestConfig = {
+  patches: true,
+  steps: [
+    { show: true },
+    { show: true, error: new Error("x") },
+    effectRuns(1),
+    rename,
+    effectRuns(2),
+  ],
+};
+
+function rename(document: Document) {
+  document.querySelector<HTMLButtonElement>("button.rename")!.click();
+}

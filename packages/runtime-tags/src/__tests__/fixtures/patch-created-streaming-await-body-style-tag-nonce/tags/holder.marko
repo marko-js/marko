@@ -1,0 +1,13 @@
+<try>
+  <section>
+    <for|item| of=input.items by="id">
+      <await|value|=item.promise>
+        <style>
+          .zStream { color: ${input.tint}; }
+        </style>
+        <p class="zStream">${value}</p>
+      </await>
+    </for>
+  </section>
+  <@placeholder>loading</@placeholder>
+</try>

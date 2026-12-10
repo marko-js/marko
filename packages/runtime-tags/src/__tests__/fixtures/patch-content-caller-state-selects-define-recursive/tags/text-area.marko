@@ -1,0 +1,12 @@
+<define/Tree|{ depth }|>
+  <${input.actions}/>
+  <if=depth>
+    <Tree depth=depth - 1/>
+  </if>
+</define>
+<div>
+  <if=input.error>
+    <span>${input.error}</span>
+    <Tree depth=1/>
+  </if>
+</div>

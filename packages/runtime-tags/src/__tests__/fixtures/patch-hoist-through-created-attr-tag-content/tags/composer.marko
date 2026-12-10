@@ -1,0 +1,28 @@
+<let/value="hi">
+<let/mounted=false>
+<script>mounted = true;</script>
+<let/sent="no">
+<form onSubmit(e) { e.preventDefault(); }>
+  <text-area
+    label="Message"
+    value:=value
+    onKeyDown(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        $submitButton().click();
+      }
+    }
+  >
+    <@actions>
+      <btn/$submitButton
+        type="button"
+        label="Send"
+        disabled=mounted && !value.length
+        onClick() { sent = "sent:" + input.slug }
+      >
+        <@icon><i>send</i></@icon>
+      </btn>
+    </@actions>
+  </text-area>
+</form>
+<output>${sent}</output>

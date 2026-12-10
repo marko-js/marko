@@ -1,0 +1,19 @@
+<let/count=0/>
+<button onClick() { count++ }>${count}</button>
+<main>
+  <try>
+    <await|v|=input.outer>
+      <em>${v}</em>
+    </await>
+    <@placeholder>
+      <p>loading</p>
+      <if=input.flag>
+        <b>ph</b>
+        <script>
+          const main = document.querySelector("main")!;
+          main.dataset.ph = String(+(main.dataset.ph || 0) + 1);
+        </script>
+      </if>
+    </@placeholder>
+  </try>
+</main>

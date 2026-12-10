@@ -1,0 +1,65 @@
+# Render `{"items":[{"key":"a","on":true},{"key":"b","on":false}]}`
+```html
+<p>
+  <label
+    for="sM_-0-text0_1-uid-1"
+  >
+    attr
+  </label>
+  <input
+    id="sM_-0-text0_1-uid-1"
+  />
+</p>
+<p>
+  <label
+    for="sM_-0-childScope1_2-text0_0-uid"
+  >
+    body
+  </label>
+  <input
+    id="sM_-0-childScope1_2-text0_0-uid"
+  />
+</p>
+<p>
+  <label
+    for="sM_-0-text2_3-uid"
+  >
+    body
+  </label>
+  <input
+    id="sM_-0-text2_3-uid"
+  />
+</p>
+<div>
+  <label
+    for="sM_-1-text0_1-uid-1"
+  >
+    attr
+  </label>
+  <input
+    id="sM_-1-text0_1-uid-1"
+  />
+</div>
+<div>
+  <label
+    for="sM_-1-childScope1_2-text0_0-uid"
+  >
+    body
+  </label>
+  <input
+    id="sM_-1-childScope1_2-text0_0-uid"
+  />
+</div>
+<div>
+  <label
+    for="sM_-1-text2_3-uid"
+  >
+    body
+  </label>
+  <input
+    id="sM_-1-text2_3-uid"
+  />
+</div>
+```
+
+# Update checkIds

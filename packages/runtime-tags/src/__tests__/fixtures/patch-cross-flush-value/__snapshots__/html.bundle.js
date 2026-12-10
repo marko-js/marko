@@ -1,0 +1,59 @@
+// tags/tagged/index.marko
+const $template = "<button><!>:<!></button>";
+const $walks = " D%c%l";
+const $setup$1 = [[], ["b0"]];
+_shells({ b: "b !b0; D%c%;<button><!>:<!></button>" });
+var tagged_default = _template("b", (input) => {
+	const $scope0_reason = _scope_reason();
+	const $scope0_id = _scope_id();
+	let count = 0;
+	_html(`<button${_attr("id", input.id, $scope0_id, "a", $scope0_reason, 0)}>${_text_mark($scope0_id, "b", input.tag.name, _write_guard($scope0_reason, 2), $scope0_reason, 2)}:${_text_mark($scope0_id, "c", count, 2)}</button>${_el_mark($scope0_id, "a")}`);
+	_script($scope0_id, "b0");
+	_patch_let($scope0_id, "b1", count);
+	_scope($scope0_id, {
+		g: input.tag,
+		i: count
+	}) || _filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "xg", input.tag, !_server_guard($scope0_reason, 1));
+});
+
+// template.marko
+const $setup = [[["Pa", "a1"], ["Pb", "a0"]]];
+_shells({
+	a0: [[
+		[],
+		[],
+		["a>", $setup$1]
+	], `;${/*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks)};${$template}`],
+	a1: [[
+		[],
+		[],
+		["a>", $setup$1]
+	], `;${/*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks)};${$template}`],
+	a: [$setup, ";b%b%;<!><!><!><!>"]
+});
+var template_default = _template("a", (input) => {
+	const $scope0_reason = _scope_reason(), $uf__input_first = _updates_from($scope0_reason, 0), $uf__input_second = _updates_from($scope0_reason, 1);
+	const $scope0_id = _scope_id();
+	_await($scope0_id, "a", input.first, (a) => {
+		const $scope1_id = _scope_id();
+		_set_scope_reason($uf__input_first << 3 | $uf__input_first << 5);
+		const $childScope = _peek_scope_id($scope1_id, "a", 0);
+		tagged_default({
+			id: "a",
+			tag: a.tag
+		});
+		_patch_child_end();
+		_scope($scope1_id, { a: _existing_scope($childScope) });
+	}, 1, 0, 1, 0, $scope0_reason, 0);
+	_await($scope0_id, "b", input.second, (b) => {
+		const $scope2_id = _scope_id();
+		_set_scope_reason($uf__input_second << 3 | $uf__input_second << 5);
+		const $childScope2 = _peek_scope_id($scope2_id, "a", 1);
+		tagged_default({
+			id: "b",
+			tag: b.tag
+		});
+		_patch_child_end();
+		_scope($scope2_id, { a: _existing_scope($childScope2) });
+	}, 1, 0, 1, 0, $scope0_reason, 1);
+}, 1);

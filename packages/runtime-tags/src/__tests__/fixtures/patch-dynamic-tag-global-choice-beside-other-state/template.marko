@@ -1,0 +1,6 @@
+<let/n=0/>
+<button.toggle onClick() { n++ }>${n}</button>
+<define/Wrap|{ content }|>
+  <div class="wrap"><${content}/></div>
+</define>
+<${$global.p ? "p" : Wrap}><em>hello</em></>

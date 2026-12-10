@@ -1,0 +1,185 @@
+# Render `{"show":false}`
+```html
+<section>
+  <label
+    for="sM_-childScope0_2-text0_0-childScope0_1-uid"
+  >
+    direct
+  </label>
+  <input
+    id="sM_-childScope0_2-text0_0-childScope0_1-uid"
+  />
+</section>
+<section>
+  <em>
+    none
+  </em>
+</section>
+<section>
+  <label
+    for="sM_-childScope2_5-childScope0_1-text0_0-text0_0-childScope0_4-uid"
+  >
+    body
+  </label>
+  <input
+    id="sM_-childScope2_5-childScope0_1-text0_0-text0_0-childScope0_4-uid"
+  />
+</section>
+<section>
+  <em>
+    none
+  </em>
+</section>
+<section>
+  <label
+    for="sM_-childScope4_8-childScope0_0-text0_0-childScope0_7-uid"
+  >
+    attr
+  </label>
+  <input
+    id="sM_-childScope4_8-childScope0_0-text0_0-childScope0_7-uid"
+  />
+</section>
+<section>
+  <label
+    for="sM_-childScope5_9-text0_0-childScope0_0-uid"
+  >
+    defined
+  </label>
+  <input
+    id="sM_-childScope5_9-text0_0-childScope0_0-uid"
+  />
+</section>
+<label
+  for="sM_-childScope6_11-childScope0_2-text0_0-text0_1-childScope0_10-uid"
+>
+  define
+</label>
+<input
+  id="sM_-childScope6_11-childScope0_2-text0_0-text0_1-childScope0_10-uid"
+/>
+<em>
+  none
+</em>
+<label
+  for="sM_-childScope8_14-childScope0_1-text0_0-childScope0_13-uid"
+>
+  inner
+</label>
+<input
+  id="sM_-childScope8_14-childScope0_1-text0_0-childScope0_13-uid"
+/>
+<em>
+  none
+</em>
+<label
+  for="sM_-childScope10_16-text0_0-uid"
+>
+  named
+</label>
+<input
+  id="sM_-childScope10_16-text0_0-uid"
+/>
+```
+
+# Update check
+
+# Update `{"show":true}`
+```html
+<section>
+  <label
+    for="sM_-childScope0_2-text0_0-childScope0_1-uid"
+  >
+    direct
+  </label>
+  <input
+    id="sM_-childScope0_2-text0_0-childScope0_1-uid"
+  />
+</section>
+<section>
+  <em>
+    none
+  </em>
+</section>
+<section>
+  <label
+    for="sM_-childScope2_5-childScope0_1-text0_0-text0_0-childScope0_4-uid"
+  >
+    body
+  </label>
+  <input
+    id="sM_-childScope2_5-childScope0_1-text0_0-text0_0-childScope0_4-uid"
+  />
+</section>
+<section>
+  <em>
+    none
+  </em>
+</section>
+<section>
+  <label
+    for="sM_-childScope4_8-childScope0_0-text0_0-childScope0_7-uid"
+  >
+    attr
+  </label>
+  <input
+    id="sM_-childScope4_8-childScope0_0-text0_0-childScope0_7-uid"
+  />
+</section>
+<section>
+  <label
+    for="sM_-childScope5_9-text0_0-childScope0_0-uid"
+  >
+    defined
+  </label>
+  <input
+    id="sM_-childScope5_9-text0_0-childScope0_0-uid"
+  />
+</section>
+<label
+  for="sM_-childScope6_11-childScope0_2-text0_0-text0_1-childScope0_10-uid"
+>
+  define
+</label>
+<input
+  id="sM_-childScope6_11-childScope0_2-text0_0-text0_1-childScope0_10-uid"
+/>
+<em>
+  none
+</em>
+<label
+  for="sM_-childScope8_14-childScope0_1-text0_0-childScope0_13-uid"
+>
+  inner
+</label>
+<input
+  id="sM_-childScope8_14-childScope0_1-text0_0-childScope0_13-uid"
+/>
+<em>
+  none
+</em>
+<label
+  for="sM_-childScope10_16-text0_0-uid"
+>
+  named
+</label>
+<input
+  id="sM_-childScope10_16-text0_0-uid"
+/>
+<section>
+  <label
+    for="sM_-childScope0_18-childScope0_1-text0_0-text0_0-childScope0_17-uid"
+  >
+    created
+  </label>
+  <input
+    id="sM_-childScope0_18-childScope0_1-text0_0-text0_0-childScope0_17-uid"
+  />
+</section>
+```
+## Change
+```
+INSERT: section:nth-of-type(7)
+```
+
+# Update check

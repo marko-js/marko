@@ -1,0 +1,31 @@
+// PATCH
+`packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-serialized/template.marko_1*content`
+{
+  "$global:": {
+    label: "b"
+  },
+  "PatchCatch:#text/0": {
+    "PatchText:#text/0": "b",
+    "PatchSetup:": {
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-serialized/template.marko_1_label#0:1/subscribe": 0
+    }
+  },
+  "PatchMarkedWrite:label": "b",
+  "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-serialized/template.marko_0_label#1/subscribers": "label"
+}
+;BgE
+
+// PATCH holding BgE
+{
+  "$global:": {
+    label: "c"
+  },
+  "PatchCatch:#text/0": {
+    "PatchText:#text/0": "c",
+    "PatchSetup:": {
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-serialized/template.marko_1_label#0:1/subscribe": 0
+    }
+  },
+  "PatchMarkedWrite:label": "c",
+  "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-serialized/template.marko_0_label#1/subscribers": "label"
+}

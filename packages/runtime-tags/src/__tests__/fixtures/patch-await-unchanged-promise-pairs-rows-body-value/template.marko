@@ -1,0 +1,9 @@
+import { resolveAfter } from "../../utils/resolve";
+<for|i| of=[1, 2]>
+  <await|v|=resolveAfter(i, 1)>
+    <const/t=input.n * v/>
+    <script>
+      console.log("row", v, t);
+    </script>
+  </await>
+</for>

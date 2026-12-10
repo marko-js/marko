@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "route-pg.marko.load.mjs": {
+      "min": 91,
+      "brotli": 84
+    },
+    "template.marko.page.mjs": {
+      "min": 2015,
+      "brotli": 1055
+    },
+    "route-pg.mjs": {
+      "total": {
+        "min": 2762,
+        "brotli": 1304
+      },
+      "files": {
+        "tags/tab-editor.marko": 288,
+        "tags/route-pg.marko": 306
+      }
+    },
+    "shared": {
+      "min": 7714,
+      "brotli": 3667
+    }
+  },
+  "html": {
+    "min": 347,
+    "brotli": 240
+  },
+  "patch": {
+    "min": 131,
+    "brotli": 135
+  }
+}

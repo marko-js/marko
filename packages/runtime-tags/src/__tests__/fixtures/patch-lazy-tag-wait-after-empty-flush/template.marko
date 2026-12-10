@@ -1,0 +1,9 @@
+import Child from "./child.marko" with { load: "render" }
+import { resolveAfter } from "../../utils/resolve";
+
+<let/n=0/>
+<let/p=resolveAfter("x")/>
+<${n ? null : Child} label="static"/>
+<await|v|=p>
+  <Child label=input.label/>
+</await>

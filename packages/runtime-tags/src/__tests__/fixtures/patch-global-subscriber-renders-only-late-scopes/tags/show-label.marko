@@ -1,0 +1,7 @@
+static function rendered(where: string, value: string) {
+  console.log(where, value);
+  return value;
+}
+<i>${rendered("created", $global.label)}</i>
+<u>${rendered("created brand", $global.brand)}</u>
+<script>console.log("created effect", $global.brand)</script>

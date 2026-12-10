@@ -1,0 +1,7 @@
+static function seen(label: string) {
+  console.log(`rendered ${label}`);
+  return label;
+}
+<let/count=1/>
+<button onClick() { count++ }>${seen(String(count))}</button>
+<script>console.log(`effect ${count}`)</script>

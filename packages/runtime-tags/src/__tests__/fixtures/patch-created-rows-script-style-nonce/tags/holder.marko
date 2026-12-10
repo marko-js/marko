@@ -1,0 +1,6 @@
+<for|item| of=input.items by="id">
+  <html-script>window.fromFor = 1</html-script>
+  <html-style>.x { color: red }</html-style>
+  <html-style ...input.attrs>.y { color: blue }</html-style>
+  <p>${item.id}</p>
+</for>

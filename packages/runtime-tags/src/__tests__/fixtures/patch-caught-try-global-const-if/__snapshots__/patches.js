@@ -1,0 +1,35 @@
+// PATCH
+[`a3`, `a1;D ;<button> </button>`]
+{
+  ka: {
+    ba: [{
+      ta: "b",
+      s: {
+        Sa0: 0
+      }
+    }, "a1"],
+    s: {
+      Sa4: 0
+    }
+  },
+  xc: "b",
+  Sa7: "c"
+}
+;CQo
+
+// PATCH holding CQo
+{
+  ka: {
+    ba: [{
+      ta: "c",
+      s: {
+        Sa0: 0
+      }
+    }, "a1"],
+    s: {
+      Sa4: 0
+    }
+  },
+  xc: "c",
+  Sa7: "c"
+}

@@ -1,0 +1,5 @@
+import { rejectAfter, resolveAfter } from "../../utils/resolve";
+<h1>${input.title}</h1>
+<await|x|=(globalThis.__AWAIT_FAILS__ ? rejectAfter(new Error("nope")) : resolveAfter("ok"))>
+  <p>${x}</p>
+</await>

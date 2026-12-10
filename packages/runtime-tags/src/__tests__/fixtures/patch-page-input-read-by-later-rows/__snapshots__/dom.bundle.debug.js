@@ -1,0 +1,33 @@
+// template.marko
+const $template = "<!><!><!>";
+const $walks = "b%c";
+const $for_content__sel__OR__item_id = /*@__PURE__*/ _or(5, ($scope) => _attr_class_item($scope["#button/0"], "on", $scope.item_id === $scope._._.sel), "__tests__/template.marko_2_sel#0:5_item_id#4/setup");
+const $for_content__sel = /*@__PURE__*/ _closure_get("sel/7", $for_content__sel__OR__item_id, "__tests__/template.marko_2_sel#0:5/subscribe", ($scope) => $scope._._);
+const $for_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+	$sel($scope._._, $scope.item_id);
+}));
+const $for_content__setup = ($scope) => {
+	$for_content__sel($scope);
+	$for_content__setup__script($scope);
+};
+const $for_content__item_id = /*@__PURE__*/ _const("item_id", ($scope) => {
+	_text($scope["#text/1"], $scope.item_id);
+	$for_content__sel__OR__item_id($scope);
+});
+const $for_content__$params = ($scope, item) => $for_content__item_id($scope, item?.id);
+const $if_content__for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<button> </button>", " D ", $for_content__setup, $for_content__$params);
+const $if_content__input_items = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__for($scope, [$scope._.input_items]), "__tests__/template.marko_1_input_items#0:4/setup");
+const $if_content__setup = $if_content__input_items;
+const $sel__closure = /*@__PURE__*/ _closure($for_content__sel);
+const $sel = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_sel#5/fill", "sel/5", $sel__closure);
+function $setup($scope) {
+	$sel($scope, "");
+}
+const $if = /*@__PURE__*/ _if("#text/0", "<!><!><!>", "b%", $if_content__setup);
+const $input_b = ($scope, input_b) => $if($scope, input_b ? 0 : 1);
+const $input = ($scope, input) => {
+	$input_b($scope, input.b);
+	$input_items($scope, input.items);
+};
+const $input_items = /*@__PURE__*/ _const("input_items", $if_content__input_items);
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup, $input);

@@ -1,0 +1,9 @@
+<if=input.show>
+  <await|value|=input.promise>
+    <try>
+      <let/count=0/>
+      <button onClick() { count++ }>${value} ${count}</button>
+      <@placeholder/>
+    </try>
+  </await>
+</if>

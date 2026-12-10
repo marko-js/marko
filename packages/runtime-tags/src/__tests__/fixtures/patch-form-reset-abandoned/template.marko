@@ -1,0 +1,11 @@
+<let/note=input.note/>
+<try>
+  <await|thread|=input.thread>
+    <form method="POST" action="/send">
+      <input name="msg" value=input.msg/>
+      <input name="note" value:=note/>
+    </form>
+    <ul>${thread}</ul>
+  </await>
+  <@placeholder><i>loading</i></@placeholder>
+</try>

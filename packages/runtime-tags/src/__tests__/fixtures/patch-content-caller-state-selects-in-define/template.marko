@@ -1,0 +1,8 @@
+<let/error="bad"/>
+<text-area error=error>
+  <@actions>
+    <button>send</button>
+  </@actions>
+</text-area>
+<button onClick() { error = error ? undefined : "bad" }>toggle</button>
+<p>${input.title}</p>

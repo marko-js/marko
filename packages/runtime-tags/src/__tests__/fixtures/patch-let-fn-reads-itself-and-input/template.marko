@@ -1,0 +1,4 @@
+<let/s={ n: 1, get: () => s.n + input.x }/>
+<pre/out/>
+<script>out().textContent = String(s.get())</script>
+<button onClick() { s = { n: s.n + 1, get: s.get } }>+</button>

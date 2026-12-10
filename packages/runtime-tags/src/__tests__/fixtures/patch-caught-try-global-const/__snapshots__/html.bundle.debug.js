@@ -1,0 +1,37 @@
+// template.marko
+const $template = "<!><!><!>";
+const $walks = "b%c";
+function boom() {
+	throw new Error("boom");
+}
+const $setup = [[[
+	"PatchTryBody:#text/0",
+	"__tests__/template.marko_2*content",
+	"__tests__/template.marko_1*content"
+]]];
+_shells({
+	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content;D ;<p> </p>",
+	"__tests__/template.marko_1*content": "__tests__/template.marko_1*content",
+	"__tests__/template.marko": [$setup, ";b%;<!><!><!>"]
+});
+var template_default = _template("__tests__/template.marko", (input) => {
+	_scope_reason();
+	const $scope0_id = _scope_id(), $scope0_page = _page_render();
+	const $global$1 = $global();
+	const filters = $global$1.data.filters;
+	_try($scope0_id, "#text/0", () => {
+		const $scope2_reason = _scope_reason();
+		const $scope2_id = _scope_id();
+		_html(`<p>${_text_mark($scope2_id, "#text/0", filters.fail ? boom() : "ok", 1, 4, 0)}</p>`);
+		_unfilled_if() && _patch_subscribe($scope2_id, "__tests__/template.marko_2_filters_fail#0:3/subscribe", 0, 1);
+		_scope($scope2_id, { _: $scope0_page && _unfilled_if() && _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2");
+	}, void 0, () => {
+		const $scope1_reason = _scope_reason();
+		const $scope1_id = _scope_id();
+		_html(`<div><button>${_text_mark($scope1_id, "#text/0", filters.on, 1, 4, 0)}</button></div>`);
+		_unfilled_if() && _patch_subscribe($scope1_id, "__tests__/template.marko_1_filters_on#0:2/subscribe", 0, 1);
+		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:4");
+	}, 0, "__tests__/template.marko_1*content");
+	_fill_global_subscribe("__tests__/template.marko_0_$global_data#6", $scope0_id);
+	_scope($scope0_id, { filters_on: filters?.on }, "__tests__/template.marko", 0, { filters_on: ["filters.on", "4:8"] }) || _patch_write($scope0_id, "PatchMarkedWrite:filters_on", filters?.on) && _patch_subscribers($scope0_id, "__tests__/template.marko_0_filters_on#2/subscribers", "filters_on");
+}, 1);

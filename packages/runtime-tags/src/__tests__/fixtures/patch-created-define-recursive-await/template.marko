@@ -1,0 +1,11 @@
+<define/Tree|{ item }|>
+  <wrap><em>${item.label}</em></wrap>
+  <try>
+    <await|next|=item.next><Tree item=next/></await>
+    <@catch>.</@catch>
+  </try>
+</define>
+<if=input.show>
+  <Tree item=input.item/>
+  <tree item=input.item/>
+</if>

@@ -1,0 +1,14 @@
+<!--M_[-->
+<p>a<!--M_$2 #text/0--></p><!--M_]2 #text/1--><!--M_[2-->
+<p>b<!--M_$3 #text/0--></p><!--M_]3 #text/1--><!--M_]1 #text/0 3-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [2, {
+    "#LoopKey": "a",
+    _: _(1)
+  }, {
+    "#LoopKey": "b",
+    _: _(1)
+  }]];
+  M._.w()
+</script>

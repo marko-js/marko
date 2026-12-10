@@ -1,0 +1,11 @@
+<let/n=1/>
+<define/Thing>
+  <return=n/>
+</define>
+<if=input.show>
+  <await|v|=input.promise>
+    <Thing/value/>
+    <span>${v}:${value}</span>
+  </await>
+</if>
+<button onClick() { n++ }>${n}</button>

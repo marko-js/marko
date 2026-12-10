@@ -1,0 +1,35 @@
+// template.marko
+const $Row_content__walks = "b%c";
+const $Row_content__template = "<!><!><!>";
+const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button class=bump>bump</button>`)($Row_content__template);
+const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)($Row_content__walks);
+const $catch_content = _content_resume("__tests__/template.marko_3*content", "x");
+const $try_content__filters_label__OR__x = /*@__PURE__*/ _or(1, ($scope) => _text($scope["#text/0"], $scope._._.filters_label + $scope._.x), "__tests__/template.marko_2_filters_label#0:3_x#1:3/setup");
+const $try_content__filters_label = /*@__PURE__*/ _closure_get("filters_label/5", $try_content__filters_label__OR__x, "__tests__/template.marko_2_filters_label#0:3/subscribe", ($scope) => $scope._._);
+const $try_content__setup = ($scope) => {
+	$try_content__filters_label($scope);
+	$try_content__x($scope);
+};
+const $try_content__x = /*@__PURE__*/ _closure_get("x/6", $try_content__filters_label__OR__x, "__tests__/template.marko_2_x#1:3/subscribe");
+const $Row_content__try = /*@__PURE__*/ _try("#text/0", "<span> </span>", "D ", $try_content__setup, 0, $catch_content);
+const $Row_content__setup = $Row_content__try;
+const $Row_content__tag_input_x__closure = /*@__PURE__*/ _closure($try_content__x);
+const $Row_content__tag_input_x = /*@__PURE__*/ _const("x", $Row_content__tag_input_x__closure);
+const $Row_content__$params = ($scope, $params2) => $Row_content__$temp($scope, $params2[0]);
+const $Row_content__$temp = ($scope, $temp) => $Row_content__tag_input_x($scope, $temp.x);
+const $filters = ($scope, filters) => $filters_label($scope, filters?.label);
+const $filters_label__closure = /*@__PURE__*/ _closure($try_content__filters_label);
+const $filters_label = /*@__PURE__*/ _const("filters_label", $filters_label__closure);
+const $setup__$global_data = /*@__PURE__*/ _fill_global_path("__tests__/template.marko_0_$global_data#5", ($scope) => $filters($scope, $scope.$global.data.filters), "data", "filters");
+const $x = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_x#4/fill", "x/4", ($scope) => $Row_content__tag_input_x($scope["#childScope/0"], $scope.x));
+const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+	$x($scope, $scope.x + "!");
+}));
+function $setup($scope) {
+	$scope["#childScope/0"]._ = $scope;
+	$Row_content__setup($scope["#childScope/0"]);
+	$x($scope, "1");
+	$setup__$global_data($scope);
+	$setup__script($scope);
+}
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

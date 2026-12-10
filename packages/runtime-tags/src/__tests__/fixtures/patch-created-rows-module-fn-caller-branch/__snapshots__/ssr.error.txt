@@ -1,0 +1,35 @@
+A patch unexpectedly rejected (set `expect_rejection` if intended).
+# Update `{"show":true,"items":[1,2]}`
+```html
+<em>
+   
+</em>
+<em>
+   
+</em>
+<b>
+  a
+</b>
+<button
+  class="toggle"
+>
+  toggle
+</button>
+<button
+  class="l"
+>
+  l
+</button>
+<button
+  class="o"
+>
+  o
+</button>
+```
+## Change
+```
+INSERT: em:nth-of-type(1)
+INSERT: em:nth-of-type(2)
+INSERT: b, .toggle
+UPDATE: b::text " " => "a"
+```

@@ -1,0 +1,7 @@
+<let/read="none"/>
+<for|row| of=input.rows by="id">
+  <wrap>
+    <const/label=() => row.id/>
+  </wrap>
+</for>
+<button onClick() { read = [...label].join(",") }>${read}</button>

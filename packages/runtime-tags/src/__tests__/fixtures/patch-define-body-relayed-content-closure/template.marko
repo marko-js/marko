@@ -1,0 +1,15 @@
+<const/filters=$global.data.filters>
+<if=filters>
+  <if=!filters.on><p>off</p></if>
+  <else>
+    <define/Body|{ content }|>
+      <span>${filters.on}</span>
+      <wrap content=content/>
+    </define>
+    <if=filters>
+      <Body>
+        <button onClick() { document.body.dataset.out = JSON.stringify({ ...filters, on: !filters.on }) }>${filters.on}</button>
+      </Body>
+    </if>
+  </else>
+</if>

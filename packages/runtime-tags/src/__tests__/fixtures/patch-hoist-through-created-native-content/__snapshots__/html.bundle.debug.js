@@ -1,0 +1,53 @@
+// template.marko
+const $template = "<!><!><button> </button>";
+const $walks = "b%b D l";
+const $setup = [[], ["__tests__/template.marko_0"]];
+_shells({
+	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content;b%=ClosureScopes:2;<!><!><!>",
+	"__tests__/template.marko": "__tests__/template.marko !__tests__/template.marko_0;b%b D ;<!><!><button> </button>",
+	"__tests__/template.marko_1*shell": "__tests__/template.marko_1*shell; ;<div></div>",
+	"__tests__/template.marko_3*shell": "__tests__/template.marko_3*shell;D ;<span> </span>"
+});
+var template_default = _template("__tests__/template.marko", (input) => {
+	const $scope0_reason = _scope_reason(), $sg__input_rows = _server_guard($scope0_reason, 0), $cg__input_rows = _client_guard($scope0_reason, 0);
+	const $scope0_id = _scope_id();
+	let read = "none";
+	_for_of(input.rows, (row) => {
+		const $scope1_id = _scope_id();
+		const $Items_content__subscribers = new Set();
+		const $for_content__row_items__closures = new Set();
+		const Items = { content: _content("__tests__/template.marko_2*content", () => {
+			const $scope2_id = _scope_id();
+			const $scope2_reason = _scope_reason();
+			_for_of(row.items, (item) => {
+				const $scope3_id = _scope_id(), $fg__input_rows = _filled_guard($scope0_reason, 0);
+				$fg__input_rows && _patch_write($scope3_id, "PatchMarkedWrite:item_label", item?.label, !$sg__input_rows);
+				const label = _bind_resume(() => row.id + ":" + item.label, "__tests__/template.marko_3/label", $scope3_id);
+				$fg__input_rows && _patch_write($scope3_id, "PatchMarkedWrite:label", label, !$sg__input_rows);
+				_html(`<span>${_text_mark($scope3_id, "#text/0", item.label, _write_guard($scope0_reason, 0), $scope0_reason, 0)}</span>`);
+				_scope($scope3_id, {
+					item_label: item?.label,
+					label,
+					_: _scope_with_id($scope2_id)
+				}, "__tests__/template.marko", "4:6", {
+					item_label: ["item.label", "4:10"],
+					label: "5:14"
+				});
+				_debug_assert_hoist(label);
+			}, "id", $scope2_id, "#text/0", 1, 1, 1, 0, 0, "__tests__/template.marko_3*shell", $scope0_reason, 0);
+			$cg__input_rows && _patch_render($scope2_id, "__tests__/template.marko_2_row_items#1:3/subscribe");
+			_subscribe(_unfilled_if($scope0_reason, 0) && $for_content__row_items__closures, _subscribe($Items_content__subscribers, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "3:4")), $cg__input_rows && "__tests__/template.marko_2_row_items#1:3/subscribe");
+		}, $scope1_id, 0) };
+		_html("<div>");
+		_attr_content("#div/0", $scope1_id, Items, 0, 1, 0, 0);
+		_html("</div>");
+		_scope($scope1_id, {
+			"#LoopKey": row?.id,
+			"ClosureScopes:2": $Items_content__subscribers,
+			"ClosureScopes:row_items/6": _write_if($scope0_reason, 0) && $for_content__row_items__closures
+		}, "__tests__/template.marko", "2:2", { "#LoopKey": ["row.id", "2:6"] });
+	}, "id", $scope0_id, "#text/0", 1, 1, 1, 0, 0, "__tests__/template.marko_1*shell", $scope0_reason, 0);
+	_html(`<button>${_text_mark($scope0_id, "#text/2", read, 1, 0, 0)}</button>${_el_mark($scope0_id, "#button/1")}`);
+	_script($scope0_id, "__tests__/template.marko_0");
+	_scope($scope0_id, {}, "__tests__/template.marko", 0);
+}, 1);

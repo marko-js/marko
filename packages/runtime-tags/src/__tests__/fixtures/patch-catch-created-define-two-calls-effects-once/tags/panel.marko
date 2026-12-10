@@ -1,0 +1,25 @@
+static function boom(error: unknown): never {
+  throw error;
+}
+<try>
+  <p>${input.error ? boom(input.error) : "ok"}</p>
+  <@catch|err|>
+    <define/Message|{ text }: { text: string }|>
+      <const/detail=`${text}: ${(err as Error).message}`/>
+      <i>${detail}</i>
+      <script>
+        const runs = (globalThis.effectRunsByShape ||= {});
+        runs[detail] = (runs[detail] || 0) + 1;
+      </script>
+      <for|item| of=[1, 2]>
+        <u>${item}</u>
+        <script>
+          const runs = (globalThis.effectRunsByShape ||= {});
+          runs[text + item] = (runs[text + item] || 0) + 1;
+        </script>
+      </for>
+    </define>
+    <Message text=(err as Error).message/>
+    <Message text="k"/>
+  </@catch>
+</try>

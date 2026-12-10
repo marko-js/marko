@@ -1,0 +1,10 @@
+<let/open=true/>
+<button onClick() { open = !open }>t</button>
+<if=open>
+  <await|n|=Promise.resolve(1)>
+    <script>
+      globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+      console.log("effect", $global.brand, input.label);
+    </script>
+  </await>
+</if>

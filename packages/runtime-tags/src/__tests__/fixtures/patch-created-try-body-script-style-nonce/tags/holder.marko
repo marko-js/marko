@@ -1,0 +1,8 @@
+<if=input.show>
+  <try>
+    <html-script>window.fromTry = 1</html-script>
+    <html-style>.x { color: red }</html-style>
+    <html-style ...input.attrs>.y { color: blue }</html-style>
+    <@catch>failed</@catch>
+  </try>
+</if>

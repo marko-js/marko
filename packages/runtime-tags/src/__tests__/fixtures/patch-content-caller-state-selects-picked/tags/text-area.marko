@@ -1,0 +1,11 @@
+<div>
+  <textarea onKeyDown=input.onKeyDown/>
+  <if=input.actions || input.error>
+    <div>
+      <if=input.error>
+        <span>${input.error}</span>
+      </if>
+      <${input.actions}/>
+    </div>
+  </if>
+</div>

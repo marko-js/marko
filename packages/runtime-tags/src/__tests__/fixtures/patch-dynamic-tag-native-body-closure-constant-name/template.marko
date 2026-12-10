@@ -1,0 +1,7 @@
+<const/filters=$global.data.filters>
+<if=!filters><p>none</p></if>
+<else>
+  <fold as="section">
+    <button onClick() { document.body.dataset.out = JSON.stringify({ ...filters, on: !filters.on }) }>${filters.on}</button>
+  </fold>
+</else>

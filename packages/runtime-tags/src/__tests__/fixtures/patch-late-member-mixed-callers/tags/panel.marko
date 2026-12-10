@@ -1,0 +1,10 @@
+<let/open=true/>
+<button.o onClick() { open = !open }>o</button>
+<try>
+  <await|v|=input.outer>
+    <if=open>
+      <span>${input.b}</span>
+    </if>
+  </await>
+  <@placeholder>loading</@placeholder>
+</try>

@@ -1,0 +1,12 @@
+import type { TestConfig } from "../../main.test";
+
+const g = (fail: boolean, label: string) => ({
+  $global: { data: { filters: { fail, label } } },
+});
+
+// A caught `<try>`'s `@catch` renders a `<define>` whose body reads a `<const>` of `$global`:
+// patches changing the key update it.
+export const config: TestConfig = {
+  patches: true,
+  steps: [g(true, "a"), g(true, "b"), g(true, "c")],
+};

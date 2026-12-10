@@ -1,0 +1,6 @@
+// PATCH
+[`packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-nested-await/template.marko_1*shell #childScope/0>PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-nested-await/tags/show-await.marko_1*content packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-nested-await/template.marko_1_p#0:6/setup;b/b%c&b;<!><!><!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-nested-await/tags/show-await.marko_1*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-nested-await/tags/show-await.marko_2*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-nested-await/tags/show-await.marko_2*content;D ;<b> </b>`]
+{
+  "PatchBranch:#text/1": [{}, "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-nested-await/template.marko_1*shell"]
+}
+;CxY

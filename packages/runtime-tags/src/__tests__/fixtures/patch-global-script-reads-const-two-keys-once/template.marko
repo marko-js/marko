@@ -1,0 +1,9 @@
+<let/open=true/>
+<button onClick() { open = !open }>t</button>
+<if=open>
+  <const/unit=$global.unit + "!"/>
+  <script>
+    globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+    console.log("effect", $global.brand, unit);
+  </script>
+</if>

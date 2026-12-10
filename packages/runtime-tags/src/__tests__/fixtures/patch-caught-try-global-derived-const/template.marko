@@ -1,0 +1,9 @@
+static function boom(): never {
+  throw new Error("boom");
+}
+<const/filters=$global.data.filters>
+<const/label=filters.label + "!">
+<try>
+  <p>${filters.fail ? boom() : "ok"}</p>
+  <@catch><div><button>${label}</button></div></@catch>
+</try>

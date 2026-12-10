@@ -1,0 +1,8 @@
+<await|outer|=input.outer>
+  <p>${outer}</p>
+  <await|inner|=input.inner>
+    <form method="POST" action="/inner">
+      <input name="inner" value=inner/>
+    </form>
+  </await>
+</await>

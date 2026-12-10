@@ -1,0 +1,44 @@
+<form><input type=checkbox><!--M_$1 #input/0--><select>
+    <option value=new selected>New</option>
+    <option value=old>Old</option>
+    <option value=top>Top</option>
+  </select><!--M_$1 #select/1--><!--M_[--><input value=s checked type=radio
+    name=size><!--M_$2 #input/0--><!--M_[2--><input value=m type=radio
+    name=size><!--M_$3 #input/0--><!--M_[3--><input value=l type=radio
+    name=size><!--M_$4 #input/0--><!--M_]1 #text/2 4--></form>
+<p>false<!--M_$1 #text/3-->
+  <!>new<!--M_$1 #text/4-->
+    <!>s<!--M_$1 #text/5-->
+</p>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      "ControlledHandler:#input/0": _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-bound-kinds-kept/template.marko_0/checkedChange"
+        ),
+      "ControlledHandler:#select/1": _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-bound-kinds-kept/template.marko_0/valueChange"
+        )
+    }, {
+      "ControlledHandler:#input/0": _(2,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-bound-kinds-kept/template.marko_1/checkedValueChange"
+        ),
+      value: "s",
+      _: _(1)
+    }, {
+      "ControlledHandler:#input/0": _(3,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-bound-kinds-kept/template.marko_1/checkedValueChange"
+        ),
+      value: "m",
+      _: _(1)
+    }, {
+      "ControlledHandler:#input/0": _(4,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-bound-kinds-kept/template.marko_1/checkedValueChange"
+        ),
+      value: "l",
+      _: _(1)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-form-bound-kinds-kept/template.marko_1 2 3 4 packages/runtime-tags/src/__tests__/fixtures/patch-form-bound-kinds-kept/template.marko_0 1"
+  ];
+  M._.w()
+</script>

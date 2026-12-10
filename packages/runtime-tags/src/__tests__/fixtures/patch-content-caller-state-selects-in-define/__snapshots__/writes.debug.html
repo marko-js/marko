@@ -1,0 +1,31 @@
+<div>
+  <!--M_[--><span>bad<!--M_$4 #text/0--></span><!--M_[--><button>send</button><!--M_]4 #text/1 5--><!--M_]3 #text/0 4-->
+</div><button>toggle</button><!--M_$1 #button/1-->
+<p>a<!--M_$1 #text/2--></p>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      error: "bad",
+      "#childScope/0": _(2)
+    }, {
+      input_actions: {
+        content: _(1,
+          "packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-in-define/template.marko_1*content"
+          ),
+        *[Symbol.iterator]() {
+          yield this
+        }
+      },
+      "ClosureScopes:input_error/5": new Set([_(4), _(3)]),
+      "#childScope/0": _(3)
+    }, {
+      _: _(2)
+    }, {
+      "ConditionalRenderer:#text/1": "packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-in-define/template.marko_1*content 1",
+      _: _(3),
+      "ClosureSignalIndex:input_error/5": 1
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-content-caller-state-selects-in-define/template.marko_0 1"
+  ];
+  M._.w()
+</script>

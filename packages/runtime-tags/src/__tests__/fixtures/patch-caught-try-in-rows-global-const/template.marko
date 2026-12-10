@@ -1,0 +1,10 @@
+static function boom(): never {
+  throw new Error("boom");
+}
+<const/filters=$global.data.filters>
+<for|n| of=[1, 2]>
+  <try>
+    <p>${filters.fail ? boom() : "ok"}</p>
+    <@catch><b>${n}${filters.label}</b></@catch>
+  </try>
+</for>

@@ -5,6 +5,7 @@ import {
   addAssignedProperty,
   type Binding,
   BindingType,
+  type Intersection,
   type ReferencedBindings,
   bindingUtil,
   createBinding,
@@ -23,6 +24,7 @@ import { getExprRoot, getFnParent, getFnRoot, getMarkoRoot } from "./get-root";
 import { isEventOrChangeHandler } from "./is-event-or-change-handler";
 import isInvokedFunction from "./is-invoked-function";
 import isStatic from "./is-static";
+import { isPatch } from "./marko-config";
 import {
   concat,
   forEach,
@@ -45,8 +47,9 @@ import { ALWAYS } from "./sources";
 import { createAnalysisArray, createAnalysisMap } from "./state";
 import { getMemberExpressionPropString } from "./to-property-name";
 
-export interface ReferencedFunctionExtra
-  extends t.FunctionExtra, ReferencedExtra {}
+export interface ReferencedFunctionExtra extends t.FunctionExtra {
+  section: Section;
+}
 
 export interface Read {
   binding: Binding;
@@ -77,8 +80,10 @@ export interface ResolvedRead {
 // What finalize resolves an expression or function to read, set only then
 // and read through the accessors below.
 const kReferencedBindings = Symbol("referenced bindings");
+const kConstantBindings = Symbol("constant bindings");
+const kGlobalReads = Symbol("global reads");
 const kReferencedBindingsInFunction = Symbol("referenced bindings in function");
-const kConstantBindingsInFunction = Symbol("constant bindings in function");
+const kNameRead = Symbol("name read");
 
 declare module "@marko/compiler/dist/types" {
   export interface ProgramExtra {
@@ -88,20 +93,18 @@ declare module "@marko/compiler/dist/types" {
     globalBinding?: Binding;
   }
 
-  export interface MarkoTagExtra {
-    /** The dom binding the tag is addressed by: its node or marker; an only
-     * child control flow tag shares its parent's. */
-    nodeBinding?: Binding;
-  }
-
-  export interface MarkoPlaceholderExtra {
-    /** The dom binding the placeholder's text node is held in. */
-    nodeBinding?: Binding;
-  }
-
   export interface NodeExtra {
+    /** The dom binding a tag or placeholder is addressed by: its node, marker or
+     * text node; an only child control flow tag shares its parent's. */
+    nodeBinding?: Binding;
     section?: Section;
     [kReferencedBindings]?: ReferencedBindings;
+    [kConstantBindings]?: ReferencedBindings;
+    [kGlobalReads]?: ReferencedBindings;
+    /** For a `$global` read that also reads other values: those values and its keys, the
+     * intersection whose render id its signal takes. */
+    globalIntersection?: Intersection;
+    [kNameRead]?: ResolvedRead;
     /** The bindings it derives, in the order it derives them: call sites
      * derive a child template's, so no one template's order sorts them. */
     derives?: Opt<Binding>;
@@ -138,21 +141,26 @@ declare module "@marko/compiler/dist/types" {
     /** Any function it holds is only ever invoked, never read as a value, so
      * the reads inside resolve when it runs. */
     invokeOnly?: true;
+    /** Its tag holds it as a value's change handler: checks it is set and calls
+     * it, never compares it. Unlike `invokeOnly`, its reads stay eager. */
+    changeHandler?: true;
     /** The bindings this expression reads only by spreading them as is. */
     spreadFrom?: SortedOpt<Binding>;
-    /** A `content` it spreads is rendered (as the element's body, or as a
-     * `<meta>`'s attribute), so its effect never reads it. */
+    /** A `content` it spreads or sets, or a dynamic tag name, is rendered (as a
+     * body, or a `<meta>`'s attribute), so its effect never reads it. */
     rendersContent?: true;
+    /** Its value renders into its tag's node (an attribute, a text, a comment's
+     * or a style's), which the node's slot lists among its reason expressions. */
+    rendersValue?: true;
     merged?: NodeExtra;
   }
 
-  export interface FunctionExtra {
+  export interface FunctionExtra extends NodeExtra {
     /** Its body uses its scope when invoked, so a registered one is given it;
      * complete once references finalize. */
     referencesScope?: boolean;
     [kReferencedBindingsInFunction]?: ReferencedBindings;
     referencedLocalBindingsInFunction?: SortedOpt<Binding>;
-    [kConstantBindingsInFunction]?: ReferencedBindings;
     name?: string;
     registryId?: string;
     /** When client code reads the function itself, which registers it. */
@@ -1351,10 +1359,14 @@ export interface AssignedBindingExtra extends ReferencedExtra {
   fnRoot: ReferencedFunctionExtra | undefined;
 }
 
-// State the client can change after resume: a resumable assignment writes it,
-// or a child's `<return>` computes it from what this template cannot see.
+// State the client can change after resume: a resumable assignment writes it, a child's
+// `<return>` computes it, or it's a `<let>` in a patch build, which keeps every `<let>`'s signal.
 export function hasResumableWriter(source: Binding) {
-  return !!source.returnedBy || hasResumableAssignment(source);
+  return (
+    (isPatch() && source.type === BindingType.let) ||
+    !!source.returnedBy ||
+    hasResumableAssignment(source)
+  );
 }
 
 // A resumed instance runs only its effects and its registered functions, so
@@ -1373,7 +1385,7 @@ export function isAssignedBindingExtra(
   return isReferencedExtra(extra) && extra.assignment !== undefined;
 }
 
-export interface RegisteredFnExtra extends ReferencedExtra, t.FunctionExtra {
+export interface RegisteredFnExtra extends ReferencedFunctionExtra {
   exprRoot: t.NodeExtra;
   name: string;
   registryId: string;
@@ -1422,13 +1434,19 @@ function addValueReferences(refs: ReferencedBindings, expr: t.NodeExtra) {
     : refs;
 }
 
+// Loop keys it reads (an expression root's, or a function body's): constant within their branch,
+// they change only with the collection they key.
+export function getConstantBindings(extra: t.NodeExtra | undefined) {
+  return extra && getCanonicalExpr(extra)[kConstantBindings];
+}
+
 // What a function's body reads when invoked, resolved with its expression.
 export function getReferencedBindingsInFunction(extra: t.FunctionExtra) {
   return extra[kReferencedBindingsInFunction];
 }
 
 export function getConstantBindingsInFunction(extra: t.FunctionExtra) {
-  return extra[kConstantBindingsInFunction];
+  return extra[kConstantBindings];
 }
 
 export function setResolvedFunctionReads(
@@ -1437,16 +1455,60 @@ export function setResolvedFunctionReads(
   constantBindings: ReferencedBindings,
 ) {
   extra[kReferencedBindingsInFunction] = referencedBindings;
-  extra[kConstantBindingsInFunction] = constantBindings;
+  extra[kConstantBindings] = constantBindings;
   // A constant, like a referenced binding, is read from the scope that holds it.
   extra.referencesScope ||= !!(referencedBindings || constantBindings);
+}
+
+// The read a dynamic tag's name is, where the name is one read as written.
+export function getNameRead(extra: t.NodeExtra) {
+  return getCanonicalExpr(extra)[kNameRead];
+}
+
+export function setNameRead(
+  extra: ReferencedExtra,
+  read: ResolvedRead | undefined,
+) {
+  extra[kNameRead] = read;
 }
 
 export function setResolvedReads(
   extra: ReferencedExtra,
   referencedBindings: ReferencedBindings,
+  constantBindings: ReferencedBindings,
+  globalBindings: ReferencedBindings,
 ) {
   extra[kReferencedBindings] = referencedBindings;
+  extra[kConstantBindings] = constantBindings;
+  extra[kGlobalReads] = globalBindings;
+}
+
+// The `$global` reads an expression makes as it evaluates (each the deepest alias it reads),
+// which only a patch build follows: only a patch changes `$global` after the page renders.
+export function getGlobalReads(extra: t.NodeExtra | undefined) {
+  return extra && isPatch() ? getCanonicalExpr(extra)[kGlobalReads] : undefined;
+}
+
+// What names an expression's `$global` signal: a script's own reads, else the `$global` keys it
+// reads, so work reading the same keys shares one signal.
+export function getGlobalSignalReads(
+  expr: t.NodeExtra,
+  reads: ReferencedBindings,
+) {
+  return getCanonicalExpr(expr).isEffect
+    ? reads
+    : reduce(reads, addGlobalKey, undefined as ReferencedBindings);
+}
+
+function addGlobalKey(keys: ReferencedBindings, read: Binding) {
+  return bindingUtil.add(keys, toGlobalKey(read));
+}
+
+// The `$global` key a read is under (`$global.user` for `$global.user.name`), or `$global` itself
+// for a read of the whole object.
+function toGlobalKey(read: Binding) {
+  while (read.aliasOf?.aliasOf) read = read.aliasOf;
+  return read;
 }
 
 export function getCanonicalExpr<T extends t.NodeExtra>(extra: T): T {

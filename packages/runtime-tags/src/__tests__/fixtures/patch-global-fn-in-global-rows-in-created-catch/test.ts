@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+
+import type { TestConfig } from "../../main.test";
+import { named } from "../../utils/resolve";
+
+const shows = (text: string) =>
+  named(function assertText(document: Document) {
+    let ems = "";
+    document
+      .querySelectorAll("em")
+      .forEach((em) => (ems += em.textContent + ";"));
+    assert.equal(ems, text);
+  });
+const step = (
+  early: boolean,
+  brand: string,
+  unit: string,
+  show: boolean,
+  rows: number,
+) => ({
+  early,
+  $global: {
+    brand,
+    unit,
+    show,
+    list: Array.from({ length: rows }, (_, i) => i),
+    serializedGlobals: ["brand", "unit", "show", "list"],
+  },
+});
+
+// A patch creates a `@catch` whose rows over `$global.list` each pass a child a function reading a
+// constant: the `@catch` renderer keeps the function, registered by reference.
+export const config: TestConfig = {
+  patches: true,
+  steps: [
+    step(false, "p", "km", true, 1),
+    step(true, "q", "km", true, 1),
+    shows("qkm;"),
+    step(true, "q", "km", true, 2),
+    shows("qkm;qkm;"),
+    step(true, "r", "km", true, 2),
+    shows("rkm;rkm;"),
+    step(true, "s", "km", true, 0),
+    shows(""),
+  ],
+};

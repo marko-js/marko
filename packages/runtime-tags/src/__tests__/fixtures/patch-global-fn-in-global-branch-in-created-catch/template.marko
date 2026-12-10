@@ -1,0 +1,13 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<try>
+  <p>${input.early ? boom("early") : "ok"}</p>
+  <@catch>
+    <const/unit=$global.unit/>
+    <const/fmt=(b: string) => b + unit/>
+    <if=$global.show>
+      <fmt-view fn=fmt/>
+    </if>
+  </@catch>
+</try>
