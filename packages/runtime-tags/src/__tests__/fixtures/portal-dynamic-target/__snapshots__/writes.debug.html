@@ -1,0 +1,57 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <div id=a></div>
+  <div id=b></div><button class=move>move</button><!--M_$1 #button/0-->
+  <t hidden M_=b><!--M_[--><button
+      class=inc>0<!--M_$3 #text/1--></button><!--M_$3 #button/0--><!--M_]1 #portal/2 2-->
+  </t>
+  <script>
+    ((e = document.getElementById("a")) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"#a\" did not match any element in the document."
+        );
+      if (e.classList.contains("active")) throw new Error(
+        "The class `active` is already present on `<portal=\"#a\">`.");
+      e.classList.add("active");
+      if (e.hasAttribute("data-slot")) throw new Error(
+        "The attribute `data-slot` is already set on `<portal=\"#a\">`.");
+      e.setAttribute("data-slot", "yes")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    ((s = document.currentScript, p = s, t) => {
+      for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+      t = document.getElementById("a");
+      if (!t) throw new Error(
+        "The `<portal>` target \"#a\" did not match any element in the document."
+        );
+      M._.l.b = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.b = {
+        r: "",
+        c: Boolean
+      };
+    })();
+    M._.r = [_ => [1, {
+        target: "#a",
+        count: 0,
+        "ClosureScopes:count/5": new Set([_(3)])
+      }, 1, {
+        _: _(1)
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target/template.marko_0_#portal_resume#1/portal 1 packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target/template.marko_0 1"
+    ];
+    M._.j.b = _ => {
+      _.push(
+        "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target/template.marko_1 3 _portalBranch 2"
+        )
+    };
+    M._.w()
+  </script>
+</body>
+
+</html>

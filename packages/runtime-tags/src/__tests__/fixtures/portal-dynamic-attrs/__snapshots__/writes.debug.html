@@ -1,0 +1,52 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main><!--M_[--><!--M_]1 #text/0 2--><button
+      class=toggle>toggle</button><!--M_$1 #button/1--><button
+      class=color>color</button><!--M_$1 #button/2--><button
+      class=cls>cls</button><!--M_$1 #button/3--></main>
+  <script>
+    ((e = document.documentElement) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"html\" did not match any element in the document."
+        );
+      if (e.classList.contains("dark")) throw new Error(
+        "The class `dark` is already present on `<portal=\"html\">`.");
+      e.classList.add("dark");
+      if (e.style.getPropertyValue("--brand")) throw new Error(
+        "The style property `--brand` is already set on `<portal=\"html\">`."
+        );
+      e.style.setProperty("--brand", "red");
+      if (e.hasAttribute("data-mode")) throw new Error(
+        "The attribute `data-mode` is already set on `<portal=\"html\">`."
+        );
+      e.setAttribute("data-mode", "on")
+    })();
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("modal-open")) throw new Error(
+        "The class `modal-open` is already present on `<portal=\"body\">`."
+        );
+      if (e.classList.contains("extra")) throw new Error(
+        "The class `extra` is already present on `<portal=\"body\">`.");
+      e.classList.add("modal-open", "extra")
+    })();
+    WALKER_RUNTIME("M")("_");
+    M._.r = [_ => [1, {
+        open: !0,
+        color: "red",
+        cls: "extra"
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-attrs/template.marko_1_#portal_resume#0/portal 2 packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-attrs/template.marko_1_#portal_resume#1/portal 2 packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-attrs/template.marko_0 1"
+    ];
+    M._.w()
+  </script>
+</body>
+
+</html>

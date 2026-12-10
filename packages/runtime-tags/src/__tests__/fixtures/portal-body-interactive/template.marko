@@ -1,0 +1,18 @@
+<let/open=true/>
+<let/count=0/>
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <button class="toggle" onClick() { open = !open }>toggle</button>
+      <if=open>
+        <portal="body" class="modal-open">
+          <div class="modal">
+            <button class="inc" onClick() { count++ }>${count}</button>
+          </div>
+        </portal>
+      </if>
+    </main>
+    <footer>end</footer>
+  </body>
+</html>

@@ -204,7 +204,7 @@ export interface Section {
    * binding; an `<if>` chain's at `index`, the renderer index it renders as. */
   branch:
     | { kind: "if"; tag: ControlFlowTagExtra; index: number }
-    | { kind: "for" | "await" | "try"; tag: ControlFlowTagExtra }
+    | { kind: "for" | "await" | "try" | "portal"; tag: ControlFlowTagExtra }
     | undefined;
   /** What renders at its edges, `null` for nothing; set once its body is
    * analyzed (`settleContent`). */
@@ -652,10 +652,12 @@ function isStartMarked(
   const tagSection = nodeBinding.section;
   return (
     branch.kind === "try" ||
-    (branch.kind === "await"
-      ? isAlwaysWritten(tagSection, section.reason, content)
-      : isAlwaysWritten(tagSection, getBranchWriteReason(section), content) &&
-        isAlwaysWritten(tagSection, getWriteReason(nodeBinding), content))
+    (branch.kind === "portal"
+      ? false
+      : branch.kind === "await"
+        ? isAlwaysWritten(tagSection, section.reason, content)
+        : isAlwaysWritten(tagSection, getBranchWriteReason(section), content) &&
+          isAlwaysWritten(tagSection, getWriteReason(nodeBinding), content))
   );
 }
 

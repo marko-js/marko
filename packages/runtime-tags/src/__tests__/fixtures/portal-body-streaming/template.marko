@@ -1,0 +1,23 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/count=0/>
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <portal="body" class="from-main">
+        <div class="modal">
+          <button class="inc" onClick() { count++ }>${count}</button>
+          <try>
+            <@placeholder>loading modal</@placeholder>
+            <await|v|=resolveAfter("loaded", 1)><span class="res">${v}</span></await>
+          </try>
+        </div>
+      </portal>
+      <try>
+        <@placeholder>loading main</@placeholder>
+        <await|v|=resolveAfter("main-done", 2)><p class="main-res">${v}</p></await>
+      </try>
+    </main>
+    <footer>end</footer>
+  </body>
+</html>

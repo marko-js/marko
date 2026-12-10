@@ -1,0 +1,39 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main>
+    <p>content</p>
+  </main>
+  <footer>end</footer>
+  <t hidden>
+    <div class=banner>Hello</div>
+  </t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("has-banner")) throw new Error(
+        "The class `has-banner` is already present on `<portal=\"body\">`."
+        );
+      e.classList.add("has-banner")
+    })();
+    ((s = document.currentScript, p = s, q, t) => {
+      p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      q = p.nextSibling;
+      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+        .childNodes), p.remove());
+      p = q;
+    })()
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+<let/a=0/>
+<let/b=0/>
+<let/open=true/>
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <portal="body" onClick() { a++ }/>
+      <if=open>
+        <portal="body" onClick() { b++ }/>
+      </if>
+      <p class="counts">${a}:${b}</p>
+      <button class="hit">hit</button>
+      <button class="toggle" onClick(e) { e.stopPropagation(); open = !open }>toggle</button>
+    </main>
+  </body>
+</html>

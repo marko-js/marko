@@ -1,0 +1,73 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main><!--M_[--><!--M_!^6-->loading main<!--M_!6--><!--M_]1 #text/0 6-->
+  </main>
+  <footer>end</footer>
+  <t hidden M_=6><!--M_#c--></t>
+  <t hidden M_=b>
+    <div class=modal><button
+        class=inc>0<!--M_$2 #text/1--></button><!--M_$2 #button/0--><!--M_[--><!--M_!^4-->loading
+      modal<!--M_!4--><!--M_]2 #text/2 4--></div>
+  </t>
+  <t hidden M_=4><!--M_#d--></t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("from-main")) throw new Error(
+        "The class `from-main` is already present on `<portal=\"body\">`."
+        );
+      e.classList.add("from-main")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    ((s = document.currentScript, p = s, t) => {
+      for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      M._.l.b = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.b = {
+        r: "",
+        c: Boolean
+      };
+    })();
+    M._.r = [_ => [1, {
+      count: 0,
+      "ClosureScopes:count/4": new Set([_(2)])
+    }, {
+      _: _(1)
+    }]];
+    M._.j.b = _ => {
+      _.push(
+        "packages/runtime-tags/src/__tests__/fixtures/portal-body-streaming/template.marko_1 2"
+        )
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=d><span class=res>loaded</span></t>
+  <script>
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=c>
+    <p class=main-res>main-done</p>
+  </t>
+  <script>
+    M._.w()
+  </script>
+</body>
+
+</html>

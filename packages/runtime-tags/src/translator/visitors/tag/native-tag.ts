@@ -1832,7 +1832,7 @@ function buildClassString(
   return buildStringExpression(strs) || t.stringLiteral("");
 }
 
-function toDelimitedPartExpression(part: DelimitedAttrPart) {
+export function toDelimitedPartExpression(part: DelimitedAttrPart) {
   return isLiteralPart(part)
     ? t.stringLiteral(part)
     : toModuleReadExpression(part);
@@ -1983,7 +1983,7 @@ function isDynamicAttr(
 
 // The values the client writes one at a time, leaving the template's static part
 // (none when only the whole value can be written); no item repeats another part's name.
-function getDelimitedAttrItems(
+export function getDelimitedAttrItems(
   name: "class" | "style",
   { needsWholeValue, toggles }: DelimitedAttrMeta,
 ) {
@@ -2003,11 +2003,11 @@ function getDelimitedAttrItems(
   return items;
 }
 
-function isLiteralPart(part: DelimitedAttrPart): part is string {
+export function isLiteralPart(part: DelimitedAttrPart): part is string {
   return typeof part === "string";
 }
 
-function getDelimitedAttrMeta(
+export function getDelimitedAttrMeta(
   tag: t.NodePath<t.MarkoTag>,
   name: "class" | "style",
   value: t.Expression,

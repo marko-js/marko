@@ -18,6 +18,7 @@ import ImportTag from "./import";
 import LetTag from "./let";
 import LifecycleTag from "./lifecycle";
 import LogTag from "./log";
+import PortalTag from "./portal";
 import ReturnTag from "./return";
 import ScriptTag from "./script";
 import ServerTag from "./server";
@@ -49,6 +50,7 @@ export default {
   "<let>": LetTag,
   "<lifecycle>": LifecycleTag,
   "<log>": LogTag,
+  "<portal>": PortalTag,
   "<return>": ReturnTag,
   "<script>": ScriptTag,
   "<server>": ServerTag,

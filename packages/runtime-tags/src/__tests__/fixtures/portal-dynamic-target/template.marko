@@ -1,0 +1,13 @@
+<let/target="#a"/>
+<let/count=0/>
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <div id="a"/>
+    <div id="b"/>
+    <button class="move" onClick() { target = target === "#a" ? "#b" : "#a" }>move</button>
+    <portal=target class="active" data-slot="yes">
+      <button class="inc" onClick() { count++ }>${count}</button>
+    </portal>
+  </body>
+</html>

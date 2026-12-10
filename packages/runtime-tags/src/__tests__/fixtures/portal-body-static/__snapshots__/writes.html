@@ -1,0 +1,28 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main>
+    <p>content</p>
+  </main>
+  <footer>end</footer>
+  <t hidden>
+    <div class=banner>Hello</div>
+  </t>
+  <script>
+    document.body.classList.add("has-banner");
+    ((s = document.currentScript, p = s, q, t) => {
+      p = p.previousSibling;
+      t = document.body;
+      q = p.nextSibling;
+      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+        .childNodes), p.remove());
+      p = q;
+    })()
+  </script>
+</body>
+
+</html>

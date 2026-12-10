@@ -1,0 +1,44 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main>
+    <p>content</p>
+  </main>
+  <script>
+    ((e = document.documentElement) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"html\" did not match any element in the document."
+        );
+      if (e.classList.contains("dark")) throw new Error(
+        "The class `dark` is already present on `<portal=\"html\">`.");
+      e.classList.add("dark");
+      if (e.hasAttribute("data-theme")) throw new Error(
+        "The attribute `data-theme` is already set on `<portal=\"html\">`."
+        );
+      e.setAttribute("data-theme", "dark")
+    })();
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("a")) throw new Error(
+        "The class `a` is already present on `<portal=\"body\">`.");
+      if (e.classList.contains("b")) throw new Error(
+        "The class `b` is already present on `<portal=\"body\">`.");
+      e.classList.add("a", "b");
+      if (e.style.getPropertyValue("--x")) throw new Error(
+        "The style property `--x` is already set on `<portal=\"body\">`.");
+      e.style.setProperty("--x", "10px");
+      if (e.hasAttribute("data-page")) throw new Error(
+        "The attribute `data-page` is already set on `<portal=\"body\">`."
+        );
+      e.setAttribute("data-page", "home")
+    })()
+  </script>
+</body>
+
+</html>

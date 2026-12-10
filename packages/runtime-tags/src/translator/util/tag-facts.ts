@@ -52,6 +52,7 @@ const coreTagFacts: Record<CoreTagName, TagFacts> = {
   let: noContentFacts,
   lifecycle: noContentFacts,
   log: noContentFacts,
+  portal: noContentFacts,
   return: noContentFacts,
   script: noContentFacts,
   server: noContentFacts,

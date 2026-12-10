@@ -14,3 +14,5 @@ export const DYNAMIC_TAG_VAR_REGISTER_ID = MARKO_DEBUG ? "_dynamicTagVar" : "-";
 export const PLACEHOLDER_DISMISS_REGISTER_ID = MARKO_DEBUG
   ? "_placeholderDismiss"
   : "_f";
+
+export const PORTAL_BRANCH_REGISTER_ID = MARKO_DEBUG ? "_portalBranch" : "_p";

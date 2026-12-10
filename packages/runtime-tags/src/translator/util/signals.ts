@@ -1730,7 +1730,7 @@ function replaceRenderNode(node: t.Node, signal?: Signal) {
   );
 }
 
-function replaceEffectNode(node: t.Node) {
+export function replaceEffectNode(node: t.Node) {
   return replaceAssignedNode(node) || replaceBindingReadNode(node);
 }
 

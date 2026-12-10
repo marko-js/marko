@@ -350,6 +350,37 @@ export function assertTagNameAsParsed(
   }
 }
 
+export function assertValidPortalTarget(
+  target: unknown,
+  hasBody?: boolean,
+): asserts target is string {
+  if (typeof target !== "string" || !target.trim()) {
+    throw new Error(
+      `The \`<portal>\` target must be a non-empty CSS selector string, but received ${
+        typeof target === "string"
+          ? JSON.stringify(target)
+          : `type "${typeof target}"`
+      }.`,
+    );
+  }
+  if (hasBody && target.trim().toLowerCase() === "html") {
+    throw new Error(
+      `A \`<portal>\` targeting \`"html"\` cannot have body content; only attributes, classes, styles, and event handlers are supported on \`<html>\`.`,
+    );
+  }
+}
+
+export function assertPortalElement(
+  target: string,
+  el: Element | null,
+): asserts el is Element {
+  if (!el) {
+    throw new Error(
+      `The \`<portal>\` target ${JSON.stringify(target)} did not match any element in the document.`,
+    );
+  }
+}
+
 function isTruthy(value: unknown) {
   return value;
 }

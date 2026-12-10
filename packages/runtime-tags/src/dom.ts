@@ -87,6 +87,21 @@ export {
   _load_trigger,
   _load_visible_trigger,
 } from "./dom/load";
+export {
+  _portal,
+  _portal_attr,
+  _portal_class,
+  _portal_class_item,
+  _portal_class_names,
+  _portal_class_resume,
+  _portal_cleanup,
+  _portal_el,
+  _portal_on,
+  _portal_seed,
+  _portal_style,
+  _portal_style_item,
+  _portal_style_resume,
+} from "./dom/portal";
 export { run } from "./dom/queue";
 export {
   _content,

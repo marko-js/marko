@@ -58,6 +58,7 @@ const pureDOMFunctions = new Set<string>([
   "_for_to_unkeyed",
   "_for_until",
   "_for_until_unkeyed",
+  "_portal",
   "_hoist",
   "_el",
   "_let",
@@ -114,6 +115,7 @@ export const domRuntimeFeatures = [
   "dynamic-tag-var",
   "lazy",
   "placeholder",
+  "portal",
 ] as const;
 export type DOMRuntimeFeature = (typeof domRuntimeFeatures)[number];
 const importedFeatures = createOutputSet<DOMRuntimeFeature>();

@@ -1,0 +1,18 @@
+<let/open=true/>
+<let/color="red"/>
+<let/cls="extra"/>
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <portal="html" class={ dark: open } style={ "--brand": color } data-mode=(open && "on")/>
+      <if=open>
+        <portal="body" class="modal-open"/>
+        <portal="body" class=cls/>
+      </if>
+      <button class="toggle" onClick() { open = !open }>toggle</button>
+      <button class="color" onClick() { color = color === "red" ? "blue" : "red" }>color</button>
+      <button class="cls" onClick() { cls = cls === "extra" ? "other" : "extra" }>cls</button>
+    </main>
+  </body>
+</html>

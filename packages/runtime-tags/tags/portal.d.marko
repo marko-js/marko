@@ -1,0 +1,28 @@
+/* File for types only, not actual implementation */
+
+/**
+ * Patches attributes, classes, styles, event handlers, and/or appends content
+ * onto an existing DOM element matched by a CSS selector.
+ *
+ * [Marko docs](https://markojs.com/docs/reference/core-tag#portal)
+ */
+export type Input =
+  | (Omit<Marko.HTML.Html, "value" | "content"> & {
+      /** Targets `document.documentElement`. Body content is not allowed on `"html"`. */
+      value: "html";
+    })
+  | (Omit<Marko.HTML.Body, "value" | "content"> & {
+      /** Targets `document.body`. */
+      value: "body";
+      content?: Marko.Body;
+    })
+  | (Omit<Marko.HTML.Head, "value" | "content"> & {
+      /** Targets `document.head`. */
+      value: "head";
+      content?: Marko.Body;
+    })
+  | (Omit<Marko.HTML.GlobalAttributes, "value" | "content"> & {
+      /** Non-empty CSS selector matching an existing element in the document. */
+      value: string;
+      content?: Marko.Body;
+    });
