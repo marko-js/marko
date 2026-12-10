@@ -16,3 +16,5 @@
 # Update `{"label":"b"}`
 
 # Update Release
+
+## Patch rejected (navigate)

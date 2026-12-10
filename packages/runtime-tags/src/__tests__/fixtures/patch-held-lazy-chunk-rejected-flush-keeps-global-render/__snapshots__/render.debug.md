@@ -33,6 +33,8 @@ WARN "A patch flush's script did not run. If this page's Content Security Policy
 ERROR TypeError: script.f is not a function
 ```
 
+## Patch rejected (navigate)
+
 # Update showsThePatchedValue
 
 # Update allowFlushScripts

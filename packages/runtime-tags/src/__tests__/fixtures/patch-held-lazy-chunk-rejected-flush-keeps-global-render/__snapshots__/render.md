@@ -28,6 +28,8 @@
 UPDATE: em::text "p" => "q"
 ```
 
+## Patch rejected (navigate)
+
 # Update showsThePatchedValue
 
 # Update allowFlushScripts

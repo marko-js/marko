@@ -41,6 +41,8 @@ document.querySelector("button").click();
 UPDATE: div > b::text "0" => "1"
 ```
 
+## Patch rejected (navigate)
+
 # Update rendersTheLet
 
 # Update allowFlushScripts

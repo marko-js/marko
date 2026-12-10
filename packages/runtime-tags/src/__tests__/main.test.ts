@@ -663,6 +663,27 @@ function testFixtures(interop?: true) {
               let landing = 0;
               // The latest input's response.
               let response: ReturnType<typeof streamPatch> | undefined;
+              // The latest response whose failure the log reported.
+              let reportedFailure: typeof response;
+              // A body a response created applies its patches as the client's value settles: one
+              // failing there fails the response after its step, and the page navigates then.
+              // Read after each step on the page, before each input's response, and at the end.
+              const reportLateFailure = () => {
+                if (!response?.failed || reportedFailure === response) {
+                  return true;
+                }
+                reportedFailure = response;
+                client = undefined;
+                if (!config.expect_rejection) {
+                  throw new Error(
+                    "A patch unexpectedly rejected (set `expect_rejection` if intended).\n" +
+                      tracker.getLastLog(),
+                  );
+                }
+                rejected = true;
+                tracker.logStatus("## Patch rejected (navigate)");
+                return !!config.stay_on_rejection;
+              };
               // Whether any response of the run reported once stopped: one a later `patch()`
               // stopped may still have a flush waiting, which lands steps later.
               let reportedStopped = false;
@@ -785,25 +806,27 @@ function testFixtures(interop?: true) {
                   diverged = true;
                 },
                 onPatchResponse: supersede,
-                afterStep: withClient
-                  ? async (update) => {
-                      // A thrown step's error has no client render to compare.
-                      if (isThrows(update)) client = undefined;
-                      if (!client) return;
-                      if (landing) {
-                        // A step's assertions describe the lagging page; one failing
-                        // here skips the rest of its step, so actions go first.
-                        await client.apply(update).catch(assertionsOnly);
-                        await client.settle();
-                        return;
+                afterStep:
+                  usesPatches || withClient
+                    ? async (update) => {
+                        if (!reportLateFailure()) return false;
+                        // A thrown step's error has no client render to compare.
+                        if (isThrows(update)) client = undefined;
+                        if (!client) return;
+                        if (landing) {
+                          // A step's assertions describe the lagging page; one failing
+                          // here skips the rest of its step, so actions go first.
+                          await client.apply(update).catch(assertionsOnly);
+                          await client.settle();
+                          return;
+                        }
+                        await client.apply(update);
+                        // A document still streaming is not yet the page to compare.
+                        if (!hasFlush) {
+                          await assertPatchedLikeClient(String(update));
+                        }
                       }
-                      await client.apply(update);
-                      // A document still streaming is not yet the page to compare.
-                      if (!hasFlush) {
-                        await assertPatchedLikeClient(String(update));
-                      }
-                    }
-                  : undefined,
+                    : undefined,
                 onInput: usesPatches
                   ? async (build, betweenFlushes, throwsError, from) => {
                       // A navigation follows the delivered document unless the
@@ -811,6 +834,7 @@ function testFixtures(interop?: true) {
                       if (hasFlush && !config.patch_while_streaming) {
                         await drainFlushes();
                       }
+                      if (!reportLateFailure()) return false;
                       const input = build();
                       // A step whose render throws has no fresh or client
                       // render to compare.
@@ -992,6 +1016,7 @@ function testFixtures(interop?: true) {
                           );
                         }
                         rejected = true;
+                        reportedFailure = response;
                         tracker.logStatus("## Patch rejected (navigate)");
                       }
                       return applied || config.stay_on_rejection;
@@ -1010,6 +1035,9 @@ function testFixtures(interop?: true) {
                   else assert.ok(applied, `Held patch ${i + 1} did not apply.`);
                 });
               }
+              if (comparesOnceLanded && client) await browser.runAsyncScripts();
+              // Once the run's last work ran: a response failing there fails now.
+              reportLateFailure();
               // A response the page stopped never ends.
               if (response?.closed && !response.failed) {
                 assert.ok(
@@ -1035,7 +1063,6 @@ function testFixtures(interop?: true) {
               }
 
               if (comparesOnceLanded && client) {
-                await browser.runAsyncScripts();
                 await assertPatchedLikeClient("the held patches landed");
               }
             } catch (err) {
@@ -1290,9 +1317,10 @@ async function runSteps(
   run: () => void,
   opts: {
     onStep?: () => void;
+    // `false` ends the run, as a rejected patch's navigation does.
     afterStep?: (
       update: Wait | Flush | ((document: Document) => unknown),
-    ) => Promise<void>;
+    ) => Promise<void | false>;
     // `build` makes the step's input once the run delivers it, so the promises
     // a navigation makes start with its render.
     onInput?: (
@@ -1320,7 +1348,7 @@ async function runSteps(
       await browser.runAsyncScripts();
       run();
       tracker.logUpdate();
-      if (opts.afterStep) await opts.afterStep(update);
+      if ((await opts.afterStep?.(update)) === false) break;
     } else if (isRelease(update)) {
       await browser.releaseLoads();
       await browser.runAsyncScripts();
@@ -1340,7 +1368,7 @@ async function runSteps(
         run();
         tracker.logUpdate();
       }
-      if (opts.afterStep) await opts.afterStep(update);
+      if ((await opts.afterStep?.(update)) === false) break;
     } else if (isPatchResponse(update)) {
       // The patched page's own response, which a client render has no patch to apply.
       opts.onStep?.();
@@ -1367,7 +1395,7 @@ async function runSteps(
       } else {
         tracker.logUpdate(isNamed(update) ? update.name : update);
       }
-      if (opts.afterStep) await opts.afterStep(update);
+      if ((await opts.afterStep?.(update)) === false) break;
     } else if (opts.onInput) {
       const between = isNavigate(update) ? update.betweenFlushes : undefined;
       const build = () =>
