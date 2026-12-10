@@ -718,9 +718,6 @@ function createBindingsAndTrackReferences(
           );
         } else {
           const key = getPatternKey(scope, prop);
-          if (isRenderBodyRead(patternBinding, key)) {
-            throw scope.path.hub.buildError(prop.key, renderBodyError);
-          }
 
           if (hasRest) {
             excludeProperties = propertiesUtil.add(excludeProperties, key);
@@ -811,7 +808,12 @@ function createBindingsAndTrackReferences(
 }
 
 function isRenderBodyRead(object: Binding, prop: string) {
-  return prop === "renderBody" && object.canonical.type === BindingType.param;
+  const { canonical } = object;
+  return (
+    prop === "renderBody" &&
+    canonical.type === BindingType.param &&
+    canonical.aliasOf === canonical.section.params
+  );
 }
 
 const renderBodyError =
