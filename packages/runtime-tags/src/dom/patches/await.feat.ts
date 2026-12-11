@@ -133,13 +133,16 @@ function onStreamLanded(
   const awaitCounter = tryBranch?.[AccessorProp.AwaitCounter];
   const queued = awaitCounter?.l;
   if (queued) {
-    awaitCounter!.l = (_?: never) => (queued(), fn());
+    queued.push(fn);
   } else if (!behind) {
     const complete = awaitCounter!.c;
-    awaitCounter!.l = fn;
+    awaitCounter!.l = [fn];
     awaitCounter!.c = (_?: never) =>
       complete() ||
-      queueAsyncRender(scope, queueEffect, (_: Scope) => awaitCounter!.l!());
+      queueAsyncRender(scope, queueEffect, (_: Scope) =>
+        // Clear the list before a bind walks again, as queuePendingEffects does.
+        awaitCounter!.l!.forEach((run) => run(), (awaitCounter!.l = undefined)),
+      );
   }
 }
 // A bind reference into a body its try still streams walks again `behind` the entries
