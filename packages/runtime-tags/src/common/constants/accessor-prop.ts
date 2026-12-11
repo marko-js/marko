@@ -20,6 +20,7 @@ export const ParentBranch = "N";
 export const PendingEffects = "J";
 export const PendingEffectScopes = "JS";
 export const PendingRenders = "W";
+export const PendingPatches = "PP";
 export const PendingScopes = "Y";
 export const PlaceholderBranch = "P";
 export const PlaceholderContent = "Q";

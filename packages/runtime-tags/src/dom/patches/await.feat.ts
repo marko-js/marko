@@ -8,16 +8,17 @@ import {
   PatchPendingProp,
   PatchResponseProp,
   RenderDataProp,
-  RendererProp,
   type Scope,
+  SignalKey,
 } from "../../common/types";
 import { _await_promise, findTryWithPlaceholder } from "../control-flow";
-import { queueAsyncRender, queueEffect } from "../queue";
+import { queueAsyncRender, queueEffect, queueRender } from "../queue";
 import "./child.feat";
 // A row's await settling after its loop's flush, in any template below the
 // loop, re-links the row at its index.
 import "./loop-item.feat";
 import { createBranch, setupBranch } from "../renderer";
+import { _resumed, type PatchResponse } from "../resume";
 import { collectScopes, syncGen } from "../scope";
 import {
   applyInFlush,
@@ -25,9 +26,9 @@ import {
   holdReset,
   installBindRefWait,
   patchers,
+  type PatchValues,
   renderData,
   setupPatchers,
-  withCreating,
 } from "./apply";
 import { installSetupEntry } from "./setup-entry";
 import { getContent } from "./shells";
@@ -35,6 +36,15 @@ import { getContent } from "./shells";
 declare module "./apply" {
   interface PatchValues {
     [PatchKey.AwaitBody]: string[];
+  }
+}
+declare module "../../common/types" {
+  interface BranchScope {
+    // A created body whose value the client settles, until that value sets it up: the
+    // response its patches came from, and the patches.
+    [AccessorProp.PendingPatches]:
+      | [PatchResponse, PatchValues[typeof PatchKey.Child][]]
+      | undefined;
   }
 }
 
@@ -148,6 +158,9 @@ installBindRefWait(onStreamLanded);
 
 // A created body's setup ran as its patch applied: `resolveAwait` only inserts it.
 const setUp = {};
+// Whether the pending patches applying are not their page's latest response's: a body they
+// create then joins its owners as a resumed scope does, rendering what changed since.
+let stale: unknown;
 const applyChild = patchers[PatchKey.Child]!;
 patchers[PatchKey.Child] = (scope, link, value) => {
   const accessor = link.slice(AccessorPrefix.BranchScopes.length);
@@ -182,32 +195,79 @@ patchers[PatchKey.Child] = (scope, link, value) => {
       ),
     );
   } else {
-    // A created await body sets up before its patch applies, which may start
-    // nested boundaries, and inserts as its value settles (`resolveAwait`).
     const awaitBranch = scope[link] as BranchScope;
     const renderer = awaitBranch[AccessorProp.DetachedAwait];
-    const apply = (_?: never) => {
+    const pending = scope[AccessorPrefix.Promise + accessor] as
+      | Partial<PatchPending>
+      | undefined;
+    if (!renderer) {
       applyChild(scope, link, value);
-      (
-        scope[AccessorPrefix.Promise + accessor] as
-          | Partial<PatchPending>
-          | undefined
-      )?.[PatchPendingProp.Resolve]?.();
-    };
-    if (renderer) {
-      // Kept for `resolveAwait`: the client's value gives the body's `<let>`s
-      // their initial value, as main's does.
+      pending?.[PatchPendingProp.Resolve]?.();
+    } else if (pending?.[PatchPendingProp.Resolve]) {
+      // The patch settles the value: the body sets up now, and inserts as it settles.
       awaitBranch[AccessorProp.PendingScopes]?.forEach(syncGen);
       setupBranch(renderer, awaitBranch);
       awaitBranch[AccessorProp.DetachedAwait] = setUp;
-      // A shell content's walk created the body's scopes with no setup.
-      if ((renderer as { [RendererProp.Shell]?: 1 })[RendererProp.Shell]) {
-        withCreating(apply);
-      } else {
-        apply();
-      }
+      applyChild(scope, link, value);
+      pending[PatchPendingProp.Resolve]();
     } else {
-      apply();
+      // The client settles the value: `resolveAwait` sets the body up in that value's run, and
+      // its patches apply after, as a render main parks while the value pends.
+      const response = renderData[RenderDataProp.PatchResponse]!;
+      const patches = awaitBranch[AccessorProp.PendingPatches];
+      // Its subscribers join now, so a later fill's render reaches it, parked behind these.
+      joinSubscribers(awaitBranch, (value as Scope)[PatchKey.Setup]);
+      if (patches?.[0] === response) {
+        patches[1].push(value);
+      } else {
+        // A later response's patches replace an earlier one's.
+        if (!patches) {
+          queueRender(awaitBranch, applyPendingPatches, SignalKey.SetupThrow, [
+            scope,
+            link,
+          ]);
+        }
+        awaitBranch[AccessorProp.PendingPatches] = [response, [value]];
+      }
     }
   }
 };
+
+// Applies a body's pending patches as the response that sent them, once its value set it up. One
+// failing fails that response.
+function applyPendingPatches(
+  body: BranchScope,
+  [scope, link]: [Scope, string],
+) {
+  const [response, patches] = body[AccessorProp.PendingPatches]!;
+  const latest = renderData[RenderDataProp.PatchResponse];
+  body[AccessorProp.PendingPatches] = undefined;
+  renderData[RenderDataProp.PatchResponse] = response;
+  stale = response !== latest;
+  try {
+    for (const patch of patches) patchers[PatchKey.Child]!(scope, link, patch);
+  } catch (error) {
+    // A stopped response has no `done`.
+    response[PatchResponseProp.Done]?.(0);
+    if (MARKO_DEBUG) console.error(error);
+  } finally {
+    renderData[RenderDataProp.PatchResponse] = latest;
+    stale = 0;
+  }
+}
+
+// A body's subscribers join its owners' sets as its patches wait: as a created scope's (`Join`)
+// where those are the latest response's, else as a resumed scope's (`_resumed`).
+function joinSubscribers(body: BranchScope, setup: Scope | undefined) {
+  for (const key in setup) {
+    if (
+      MARKO_DEBUG
+        ? key.startsWith(PatchKey.Subscribers)
+        : key[0] === PatchKey.Subscribers
+    ) {
+      const id = key.slice(PatchKey.Subscribers.length);
+      if (stale) (_resumed[id] as (scope: Scope) => void)(body);
+      else setupPatchers[PatchKey.Subscribers]!(body, id, "");
+    }
+  }
+}

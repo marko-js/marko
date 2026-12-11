@@ -46,7 +46,6 @@ function waitFlush(
   // It joins its response's waiting flushes, unevaluated (as a ready channel's thunk
   // is), on the token: a response that stops empties it, so none of them applies.
   response[PatchResponseProp.Apply] = apply;
-  response[PatchResponseProp.Done] = done;
   (response[PatchResponseProp.Waiting] ||= []).push([
     readyIds,
     ledFlush.slice(start),

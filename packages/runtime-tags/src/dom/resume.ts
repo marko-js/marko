@@ -67,8 +67,8 @@ export interface RenderData {
   // The server's account of what this render holds: the opaque token its
   // last patch response ended with, sent with the next request.
   [RenderDataProp.HeldShells]?: string;
-  // Its last patch response, which the next one stops: what it left waiting
-  // never applies once it stopped.
+  // Its last patch response, which the next one stops: of what it left waiting, only a
+  // created `<await>` body's pending patches apply once it stopped.
   [RenderDataProp.PatchResponse]?: PatchResponse;
 }
 // A patch response's token, which its change marks hold: it holds the response's
@@ -81,9 +81,11 @@ export type PatchResponse = [
   // pending `<await>` body holding the form, or `0` once the form's content applied.
   held?: BranchScope | 0,
   // Its waiting flushes (`patches/ready`), each its ready ids and text, in order,
-  // then the apply and the done they run by.
+  // then the apply they run by.
   waiting?: [readyIds: string[], flush: string][],
   apply?: (flush: string, done: FlushDone) => void,
+  // What its flushes report by, and what they leave to apply later (a waiting flush,
+  // a created `<await>` body's pending patches).
   done?: FlushDone,
 ];
 type RegisteredFn<S extends Scope = Scope> = (scope: S) => void;

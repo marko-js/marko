@@ -215,8 +215,8 @@ export function patch(
       ? bindRef!(root, data as PatchHop[], id, bound, locals)
       : trees[data as number]) as SerializeContext;
   const render = curRenders[$global.renderId];
-  // The signal, a failure or the next `patch()` stops the response at once:
-  // it stops reading, and nothing it left waiting applies or reports.
+  // The signal, a failure or the next `patch()` stops the response at once: it stops reading,
+  // nothing it left waiting reports, and only a created `<await>` body's pending patches apply.
   const stop = (_?: Event) => {
     if (patchResponse[PatchResponseProp.Stop]) {
       patchResponse.length = 0;
@@ -343,6 +343,9 @@ export function patch(
           : MARKO_DEBUG
             ? fail("a flush did not apply")
             : fail();
+      // On the token, for what settles after its flush: a waiting flush, a created
+      // `<await>` body's pending patches.
+      patchResponse[PatchResponseProp.Done] = done;
       const why = (_?: never) =>
         build
           ? response.status === 412
