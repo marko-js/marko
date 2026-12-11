@@ -27,7 +27,12 @@ import {
   type Signal,
   type SignalFn,
 } from "../signals";
-import { readChanged, patchFills, setupPatchers } from "./apply";
+import {
+  pendingPatchesEnabled,
+  readChanged,
+  patchFills,
+  setupPatchers,
+} from "./apply";
 
 // A declaration doubles as its fill; `fillFn` (renders minus what the
 // flush does itself) is the fill's run when it differs, `0` when nothing is left.
@@ -122,7 +127,7 @@ export function _fill_let_change<T>(
           }
           controlled!.add(scope);
         }
-        if (scope[valueAccessor] === value) {
+        if (!pendingPatchesEnabled || scope[valueAccessor] === value) {
           return (scope[valueChangeAccessor] = valueChange);
         }
       }

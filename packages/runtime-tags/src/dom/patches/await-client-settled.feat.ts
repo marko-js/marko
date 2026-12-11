@@ -14,7 +14,13 @@ import { onAbort } from "../abort-signal";
 import { findTryWithPlaceholder, startAwait } from "../control-flow";
 import { queueAsyncRender, queueLateRender, queueRender } from "../queue";
 import { _resumed, type PatchResponse } from "../resume";
-import { patchers, type PatchValues, renderData, setupPatchers } from "./apply";
+import {
+  enablePendingPatches,
+  patchers,
+  type PatchValues,
+  renderData,
+  setupPatchers,
+} from "./apply";
 import { createAwaitBranch } from "./await.feat";
 import { installSetupEntry } from "./setup-entry";
 import { setPendingFills } from "./signals";
@@ -31,6 +37,7 @@ declare module "../../common/types" {
 
 // Module evaluation is the enablement: the compiler links it where a patch may create the
 // scope of an `<await>` the client settles.
+enablePendingPatches();
 
 // A created scope's setup names each of its `<await>`s' bodies (`key=id`), created from that
 // shell as its entry lands: a value the client settles first waits for it, as for a streamed body.

@@ -43,6 +43,11 @@ export const patchers: { [K in PatchKind]?: Patcher<K> } = {};
 // The patchers of a setup envelope (`PatchKey.Setup`), which applies only to a
 // scope its flush created.
 export const setupPatchers: typeof patchers = {};
+// Set by `patches/await-client-settled`: unset, what only its pending patches need folds away.
+export let pendingPatchesEnabled: undefined | 1;
+export function enablePendingPatches() {
+  pendingPatchesEnabled = 1;
+}
 // Installed where a template renders a `<form>` (`patches/form-reset`); declared
 // ahead of every read, so a bundle without it drops all it gates, in any chunk.
 let resetForm: ((form: HTMLFormElement) => void) | undefined;
@@ -343,9 +348,8 @@ export function patch(
           : MARKO_DEBUG
             ? fail("a flush did not apply")
             : fail();
-      // On the token, for what settles after its flush: a waiting flush, a created
-      // `<await>` body's pending patches.
-      patchResponse[PatchResponseProp.Done] = done;
+      // On the token, for a created `<await>` body's pending patches, which may apply after it ended.
+      if (pendingPatchesEnabled) patchResponse[PatchResponseProp.Done] = done;
       const why = (_?: never) =>
         build
           ? response.status === 412
