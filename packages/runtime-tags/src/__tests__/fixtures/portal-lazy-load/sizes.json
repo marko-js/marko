@@ -9,8 +9,8 @@
       "brotli": 1382
     },
     "child.mjs": {
-      "min": 915,
-      "brotli": 502
+      "min": 1094,
+      "brotli": 596
     },
     "v:child.marko.setup.mjs": {
       "min": 70,

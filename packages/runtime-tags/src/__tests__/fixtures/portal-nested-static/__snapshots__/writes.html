@@ -15,16 +15,14 @@
     <meta name=portal-meta content=1>
   </t>
   <script>
-    ((s = document.currentScript, p = s, i = 2, q, t) => {
+    ((s = document.currentScript, p = s, i = 2, m = (t, q = p.nextSibling) => {
+      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+        .childNodes), p.remove());
+      p = q
+    }) => {
       for (; i--;) p = p.previousSibling;
-      t = document.body;
-      q = p.nextSibling;
-      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-        .childNodes), p.remove());
-      p = q;
-      t = document.head;
-      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-        .childNodes), p.remove());
+      m(document.body);
+      m(document.head);
     })()
   </script>
 </body>

@@ -2194,6 +2194,7 @@ const accessorPrefixDescriptions: Record<string, string> = {
   IdFallback: "the generated id",
   KeyedScopes: "the keyed scopes",
   Lifecycle: "the lifecycle handlers",
+  Portal: "the portal state",
   Promise: "the pending promise",
   TagVariableChange: "the tag variable change handler",
   TryBranch: "the try branch",

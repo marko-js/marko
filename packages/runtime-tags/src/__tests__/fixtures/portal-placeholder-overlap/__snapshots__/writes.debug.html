@@ -1,0 +1,79 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main><!--M_[--><!--M_!^3--><!--M_[--><button
+      id=flip>0<!--M_$4 #text/1--></button><!--M_$4 #button/0--><!--M_]1 #PlaceholderBranch3 2--><!--M_!3--><!--M_]1 #text/0 3-->
+  </main>
+  <t hidden M_=3><!--M_#b--></t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("dark")) throw new Error(
+        "The class `dark` is already present on `<portal=\"body\">`.");
+      e.classList.add("dark");
+      if (e.hasAttribute("data-mode")) throw new Error(
+        "The attribute `data-mode` is already set on `<portal=\"body\">`."
+        );
+      e.setAttribute("data-mode", "even")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    M._.r = [_ => [3, {
+        "#PlaceholderBranch": _(2)
+      }, {
+        "Portal:0": 1,
+        "Portal:p": "3",
+        "#ClosestBranchId": 2,
+        n: 0
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-overlap/template.marko_2_#portal_resume#2/portal 4 packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-overlap/template.marko_2 4"
+    ];
+    M._.j[3] = _ => {
+      ((d = M._.d ||= {})["3"]?.(), d["3"] = 1);
+      ((e = document.body) => (e.classList.remove("dark"), e.removeAttribute(
+        "data-mode")))();
+      _.push("_placeholderDismiss 3")
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=b><span>ready</span></t>
+  <script>
+    M._.r.push(_ => [3, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-overlap/template.marko_2*content"
+        ]
+    }, 1, {
+      "Portal:0": 1,
+      "#ClosestBranchId": 3
+    }]);
+    M._.j.b = _ => {
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("dark")) throw new Error(
+          "The class `dark` is already present on `<portal=\"body\">`.");
+        e.classList.add("dark");
+        if (e.hasAttribute("data-mode")) throw new Error(
+          "The attribute `data-mode` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-mode", "ready")
+      })();
+      _.push(
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-overlap/template.marko_3_#portal_resume#1/portal 5"
+        )
+    };
+    M._.w()
+  </script>
+</body>
+
+</html>

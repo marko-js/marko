@@ -426,6 +426,7 @@ export default {
     }
 
     if (hasEvents) {
+      section.hasEffectCleanup = true;
       getProgram().node.extra.isInteractive = true;
     }
 
@@ -649,6 +650,12 @@ export default {
         if (hasBody) {
           writeHTMLResumeStatements(tag);
           const nodeBinding = tagExtra.nodeBinding!;
+          const bodyDynamicReason = !staticTarget
+            ? getWriteReason(nodeBinding)
+            : undefined;
+          const bodyDynamicGuard = bodyDynamicReason
+            ? getWriteGuard(section, bodyDynamicReason, false)
+            : undefined;
           statements.push(
             t.expressionStatement(
               callRuntime(
@@ -660,7 +667,7 @@ export default {
                 ),
                 getScopeIdIdentifier(section),
                 getScopeAccessorLiteral(nodeBinding),
-                !staticTarget ? t.numericLiteral(1) : undefined,
+                bodyDynamicGuard,
               ),
             ),
           );

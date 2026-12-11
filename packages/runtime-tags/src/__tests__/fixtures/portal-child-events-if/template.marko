@@ -1,0 +1,8 @@
+<let/show=true/>
+<let/hits=0/>
+<if=show>
+  <child onHit() { hits++ }/>
+</if>
+<button id="hit">Hit</button>
+<button id="toggle" onClick(e) { e.stopPropagation(); show = !show }>Toggle</button>
+<output>${hits}</output>

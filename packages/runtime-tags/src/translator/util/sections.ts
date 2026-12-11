@@ -190,6 +190,10 @@ export interface Section {
    * where client code may read it as is. Settled by the solve. */
   landsRetained: boolean;
   hasAbortSignal: boolean;
+  /** Whether an effect in this section registers cleanup via `trackCleanup`
+   * without `$signal` (e.g. `<portal on*>`), so the scope must resume linked
+   * to its closest branch. */
+  hasEffectCleanup: boolean;
   /** Count of distinct `$signal` expression roots; analyze allocates each
    * root's abort id from this so translates read, never re-derive. */
   abortSignalExprs: number;
@@ -312,6 +316,7 @@ export function ensureBodySection(
       rendererReason: undefined,
       landsRetained: false,
       hasAbortSignal: false,
+      hasEffectCleanup: false,
       abortSignalExprs: 0,
       readsOwner: false,
       hasSetupWork: false,

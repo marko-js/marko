@@ -28,6 +28,7 @@ import {
   deferBranchStart,
   flushBoundaryPortalUndo,
   getAsyncContent,
+  kInShow,
   type ScopeInternals,
   withAsyncContent,
   withBranchId,
@@ -42,7 +43,10 @@ export function _show_start(
   parentEndTag?: string | 0,
 ) {
   if (MARKO_DEBUG) {
-    $chunk.boundary.state.showDepth++;
+    $chunk.context = {
+      ...$chunk.context,
+      [kInShow]: (($chunk.context?.[kInShow] as number) || 0) + 1,
+    };
   }
   if (display) {
     // The wrapper itself is the range's single node.
@@ -66,7 +70,10 @@ export function _show_end(
   singleNode?: 1 | 0,
 ) {
   if (MARKO_DEBUG) {
-    $chunk.boundary.state.showDepth--;
+    $chunk.context = {
+      ...$chunk.context,
+      [kInShow]: (($chunk.context?.[kInShow] as number) || 1) - 1,
+    };
   }
   // Consume a scope id for the range holder the resume marks create.
   const branchId = _scope_id();

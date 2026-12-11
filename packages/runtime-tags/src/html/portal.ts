@@ -15,7 +15,7 @@ import {
 } from "../common/helpers";
 import { PORTAL_BRANCH_REGISTER_ID } from "../common/meta";
 import { push } from "../common/opt";
-import { type Accessor, ResumeSymbol } from "../common/types";
+import { AccessorPrefix, type Accessor, ResumeSymbol } from "../common/types";
 import { _escape_script } from "./content";
 import { toAccess } from "./serializer";
 import {
@@ -30,6 +30,7 @@ import {
   kBranchId,
   kInPlaceholder,
   kInPortalBody,
+  kInShow,
   type PartialScope,
   withBranchId,
   withContext,
@@ -381,7 +382,10 @@ export function _portal_resume(
   writeForUpdate?: unknown,
 ) {
   const { state } = $chunk.boundary;
-  const removable = getContext(kInPlaceholder)
+  const ph = getContext(kInPlaceholder) as
+    | { id: string; dyn: boolean }
+    | undefined;
+  const removable = ph
     ? !!writeForUpdate
     : isInResumedBranch() || !!state.embedState;
   let nonEmpty: PartialScope | undefined;
@@ -392,6 +396,10 @@ export function _portal_resume(
   }
   if (removable && registryId && (hasWork || writeForUpdate)) {
     ensureEmbedAnchor(state);
+    if (ph) {
+      ph.dyn = true;
+      (nonEmpty ||= {})[AccessorPrefix.Portal + "p"] = ph.id;
+    }
     if (nonEmpty) _scope(scopeId, nonEmpty);
     _resume_branch(scopeId);
     _script(scopeId, registryId);
@@ -405,11 +413,11 @@ export function _portal_body(
   content: () => void,
   scopeId?: number,
   accessor?: Accessor,
-  dynamicTarget?: 1,
+  dynamicTarget?: 1 | 0,
 ) {
   if (MARKO_DEBUG) {
     assertValidPortalTarget(target, true);
-    if ($chunk.boundary.state.showDepth) {
+    if (getContext(kInShow)) {
       throw new Error(
         `A \`<portal>\` with body content cannot be rendered inside \`<show>\`. Use \`<if>\` instead.`,
       );

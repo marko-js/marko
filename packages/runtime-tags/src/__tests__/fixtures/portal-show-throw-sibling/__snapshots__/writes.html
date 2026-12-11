@@ -1,0 +1,10 @@
+<span>caught</span>
+<t hidden>
+  <div class=ok>ok</div>
+</t>
+<script>
+  ((s = document.currentScript, p = s.previousSibling, t = document.body) => {
+    t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+      .childNodes), p.remove())
+  })()
+</script>

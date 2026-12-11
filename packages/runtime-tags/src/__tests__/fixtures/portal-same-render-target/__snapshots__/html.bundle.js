@@ -14,7 +14,7 @@ var template_default = _template("a", (input) => {
 			_portal_body($portal_target, () => {
 				_scope_id();
 				_html("<span class=inner>Teleported</span>");
-			}, $scope1_id, "b", 1);
+			}, $scope1_id, "b");
 			_scope($scope1_id, {});
 			return 0;
 		}

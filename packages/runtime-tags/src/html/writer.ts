@@ -172,6 +172,7 @@ export function withContext<T, U, V>(
 export const kBranchId = Symbol("Branch Id");
 export const kInPlaceholder = Symbol("In Placeholder");
 export const kInPortalBody = Symbol("In Portal Body");
+export const kInShow = Symbol("In Show");
 
 const kAsyncContent = Symbol("Async Content");
 
@@ -705,13 +706,13 @@ export class State implements Channel {
   public hasWrittenResume = false;
   public walkOnNextFlush = false;
   public embedState: 0 | 1 | 2 = 0;
-  public showDepth = 0;
   public trailerHTML = "";
   public resumes = "";
   public nonceAttr = "";
   public serializer = new SerializerState();
   public writeReorders: Chunk[] | null = null;
   public heldPortalBodies: Opt<Chunk> = null;
+  public placeholderPortals?: Map<Chunk, { i: number; bodies: Chunk[] }>;
   public scopes = new Map<number, ScopeInternals>();
   // A scope by id, for the locals of registered content once it is sent.
   public scope = (scopeId: number) => scopeWithId(this, scopeId);
@@ -1174,10 +1175,11 @@ export class Chunk {
     const prevPortalBodies = this.portalBodies;
     this.portals = undefined;
     this.portalBodies = null;
+    const placeholderPortalCtx = { id: reorderId, dyn: false };
     const beforeBranch = deferBranchStart(this);
     if (
       this.render(() =>
-        withContext(kInPlaceholder, true, () =>
+        withContext(kInPlaceholder, placeholderPortalCtx, () =>
           withBranchId(placeholderBranchId, placeholder.render),
         ),
       ) !== this
@@ -1199,7 +1201,9 @@ export class Chunk {
     this.portalBodies = concat(prevPortalBodies, placeholderBodies);
     let placeholderBodyIds: string[] | undefined;
     if (placeholderBodies) {
+      const trackedBodies: Chunk[] = [];
       const markPlaceholderBody = (portalChunk: Chunk) => {
+        trackedBodies.push(portalChunk);
         const pid = state.nextReorderId();
         portalChunk.html = state.mark(Mark.Placeholder, pid) + portalChunk.html;
         let tail = portalChunk;
@@ -1224,17 +1228,31 @@ export class Chunk {
       for (const portalChunk of toArray(placeholderBodies)) {
         markPlaceholderBody(portalChunk);
       }
+      (state.placeholderPortals ||= new Map()).set(body, {
+        i: 1,
+        bodies: trackedBodies,
+      });
     }
-    if (placeholderUndoPortals || placeholderBodyIds) {
+    if (
+      placeholderPortalCtx.dyn ||
+      placeholderUndoPortals ||
+      placeholderBodyIds
+    ) {
+      const phDismiss = placeholderPortalCtx.dyn
+        ? `((d=${state.runtimePrefix}.d||={})[${quoteScriptString(reorderId)}]?.(),d[${quoteScriptString(reorderId)}]=1)`
+        : "";
       body.portalUndo = concatScripts(
         body.portalUndo,
         concatScripts(
-          placeholderUndoPortals
-            ? serializePortalUndo(placeholderUndoPortals)
-            : "",
-          placeholderBodyIds
-            ? serializePortalBodyUndo(state.runtimePrefix, placeholderBodyIds)
-            : "",
+          phDismiss,
+          concatScripts(
+            placeholderUndoPortals
+              ? serializePortalUndo(placeholderUndoPortals)
+              : "",
+            placeholderBodyIds
+              ? serializePortalBodyUndo(state.runtimePrefix, placeholderBodyIds)
+              : "",
+          ),
         ),
       );
     }
@@ -1533,7 +1551,7 @@ export class Chunk {
           hasPortalResumeOrAsync(pendingPortalBodies);
         if (useReorder) {
           for (const portalChunk of toArray(pendingPortalBodies)) {
-            if (!portalChunk.boundary.aborted) {
+            if (portalChunk.portalTarget && !portalChunk.boundary.aborted) {
               portalChunk.reorderId = state.nextReorderId();
               state.reorder(portalChunk);
             }
@@ -1580,6 +1598,8 @@ export class Chunk {
           );
         }
 
+        const phGroup = state.placeholderPortals?.get(reorderedChunk);
+        if (phGroup) state.placeholderPortals!.delete(reorderedChunk);
         const { reorderId, reorderBranch, portalTarget } = reorderedChunk;
         if (portalTarget) {
           const targetCode = portalTargetExpr(portalTarget);
@@ -1691,11 +1711,19 @@ export class Chunk {
               holeBranch > rootBranch ? holeBranch : reorderBranch;
             // It queues itself once settled, or once its boundary aborts.
             (cur.boundary.pendingReorders ||= new Set()).add(cur);
+            if (phGroup) {
+              phGroup.i++;
+              state.placeholderPortals!.set(cur, phGroup);
+            }
             cur.html = cur.effects = cur.scripts = cur.lastEffect = "";
             cur.next = null;
           }
 
           cur = next;
+        }
+
+        if (phGroup && !--phGroup.i) {
+          for (const b of phGroup.bodies) b.portalTarget = null;
         }
 
         if (reorderPortals) {
@@ -1769,7 +1797,7 @@ export class Chunk {
       const targets: string[] = [];
       for (let i = 0; i < staticPortals.length; i++) {
         const portalChunk = staticPortals[i];
-        if (portalChunk.boundary.aborted) continue;
+        if (!portalChunk.portalTarget || portalChunk.boundary.aborted) continue;
         let bodyHTML = "";
         for (let cur: Chunk | null = portalChunk; cur; cur = cur.next) {
           bodyHTML += cur.html;
@@ -1791,24 +1819,28 @@ export class Chunk {
         scripts = concatScripts(scripts, serializePortalOps(staticPortalsOps));
       }
       const count = targets.length;
-      if (count) {
-        let body = "";
-        for (let i = 0; i < count; i++) {
-          const target = targets[i];
-          const check = MARKO_DEBUG
-            ? `if(!t)throw new Error(${quoteScriptString(`The \`<portal>\` target ${JSON.stringify(target)} did not match any element in the document.`)});`
-            : "";
-          body +=
-            `t=${portalTargetExpr(target)};${check}` +
-            (count > 1 && i < count - 1 ? "q=p.nextSibling;" : "") +
-            "t===s.parentNode?p.replaceWith(...p.childNodes):(t.append(...p.childNodes),p.remove());" +
-            (count > 1 && i < count - 1 ? "p=q;" : "");
-        }
+      if (count === 1) {
+        const target = targets[0];
+        const check = MARKO_DEBUG
+          ? `if(!t)throw new Error(${quoteScriptString(`The \`<portal>\` target ${JSON.stringify(target)} did not match any element in the document.`)});`
+          : "";
         scripts = concatScripts(
           scripts,
-          count === 1
-            ? `((s=document.currentScript,p=s.previousSibling,t)=>{${body}})()`
-            : `((s=document.currentScript,p=s,i=${count},q,t)=>{for(;i--;)p=p.previousSibling;${body}})()`,
+          `((s=document.currentScript,p=s.previousSibling,t=${portalTargetExpr(target)})=>{${check}t===s.parentNode?p.replaceWith(...p.childNodes):(t.append(...p.childNodes),p.remove())})()`,
+        );
+      } else if (count) {
+        let calls = "";
+        for (const target of targets) {
+          calls += MARKO_DEBUG
+            ? `m(${portalTargetExpr(target)},${quoteScriptString(target)});`
+            : `m(${portalTargetExpr(target)});`;
+        }
+        const check = MARKO_DEBUG
+          ? `if(!t)throw new Error("The \`<portal>\` target "+JSON.stringify(k)+" did not match any element in the document.");`
+          : "";
+        scripts = concatScripts(
+          scripts,
+          `((s=document.currentScript,p=s,i=${count},m=(t${MARKO_DEBUG ? ",k" : ""},q=p.nextSibling)=>{${check}t===s.parentNode?p.replaceWith(...p.childNodes):(t.append(...p.childNodes),p.remove());p=q})=>{for(;i--;)p=p.previousSibling;${calls}})()`,
         );
       }
     }
@@ -2079,7 +2111,12 @@ function takePortalBodies(chunk: Chunk, state: State) {
 
 function hasPortalResumeOrAsync(portals: Opt<Chunk>): boolean {
   for (const portalChunk of toArray(portals)) {
-    if (!portalChunk || portalChunk.boundary.aborted) continue;
+    if (
+      !portalChunk ||
+      !portalChunk.portalTarget ||
+      portalChunk.boundary.aborted
+    )
+      continue;
     if (portalChunk.boundary.withinCatch) return true;
     for (let cur: Chunk | null = portalChunk; cur; cur = cur.next) {
       if (

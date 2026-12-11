@@ -39,7 +39,7 @@ UPDATE: #flip::text "0" => "1"
 ```
 ## Change
 ```
-UPDATE: body[class] "odd" => ""
+UPDATE: body[class] "" => ""
 UPDATE: body[class] "odd" => ""
 REMOVE: main > #flip
 INSERT: main > span

@@ -17,10 +17,12 @@
       P: _(2)
     }, {
       S0: 1,
+      Sp: "3",
       G: 2,
       d: 0
     }], "a0 4 a1 4"];
     M._.j[3] = _ => {
+      ((d = M._.d ||= {})["3"]?.(), d["3"] = 1);
       document.body.classList.remove("even");
       _.push("_f 3")
     };

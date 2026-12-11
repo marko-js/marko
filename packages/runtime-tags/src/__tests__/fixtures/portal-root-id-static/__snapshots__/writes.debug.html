@@ -1,0 +1,22 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <div id=sM_1></div>
+  <t hidden><span class=teleported>Static</span></t>
+  <script>
+    ((s = document.currentScript, p = s.previousSibling, t = document
+      .getElementById("sM_1")) => {
+      if (!t) throw new Error(
+        "The `<portal>` target \"#sM_1\" did not match any element in the document."
+        );
+      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+        .childNodes), p.remove())
+    })()
+  </script>
+</body>
+
+</html>

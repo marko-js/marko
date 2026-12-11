@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_portal_body($portal_target, () => {
 				const $scope2_id = _scope_id();
 				_html("<span class=inner>Teleported</span>");
-			}, $scope1_id, "#portal/1", 1);
+			}, $scope1_id, "#portal/1");
 			_scope($scope1_id, {}, "__tests__/template.marko", "4:2");
 			return 0;
 		}

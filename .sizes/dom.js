@@ -1,4 +1,4 @@
-// size: 29297 (min) 10667 (brotli)
+// size: 29406 (min) 10742 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2033,29 +2033,39 @@ function _portal_query(target) {
         : document.querySelector(target);
   }
 }
-function getPortalEl(target) {
-  return _portal_query(target);
-}
 function _portal_resolve(val) {
   return typeof val == "string" ? _portal_query(val) : val;
 }
 function _portal_with(scope, target, fn, cacheSlot) {
-  let cached = cacheSlot !== void 0 && scope["S" + cacheSlot],
-    el = cached && typeof cached != "string" ? cached : _portal_query(target);
+  let cached = cacheSlot === void 0 ? void 0 : scope["S" + cacheSlot],
+    el = cached || _portal_query(target);
   el
-    ? (cacheSlot !== void 0 && el !== cached && (scope["S" + cacheSlot] = el), fn(el))
+    ? (cacheSlot !== void 0 && !cached && (scope["S" + cacheSlot] = el), fn(el))
     : rendering &&
       queueEffect(scope, (s) => {
         if (s.F?.H !== 0) {
-          let cur = cacheSlot !== void 0 && s["S" + cacheSlot],
-            resolved = cur && typeof cur != "string" ? cur : getPortalEl(target);
-          (cacheSlot !== void 0 && resolved !== cur && (s["S" + cacheSlot] = resolved),
+          let resolved =
+            (cacheSlot === void 0 ? void 0 : s["S" + cacheSlot]) || _portal_query(target);
+          (cacheSlot !== void 0 && (s["S" + cacheSlot] = resolved),
             runEffects(prepareEffects((_) => fn(resolved))));
         }
       });
 }
 function _portal_cleanup(scope, fn) {
-  trackCleanup(scope, { delete: fn });
+  let phId = scope.Sp;
+  if (phId) {
+    let g = scope.$,
+      render = self[g.runtimeId]?.[g.renderId],
+      dismissed = render && (render.d ||= {}),
+      prev = dismissed?.[phId];
+    if (prev === 1) return;
+    let active = 1,
+      run = (_) => {
+        active && ((active = 0), fn(scope));
+      };
+    (dismissed && (dismissed[phId] = prev ? (_) => (prev(), run()) : run),
+      trackCleanup(scope, { delete: run }));
+  } else trackCleanup(scope, { delete: fn });
 }
 function _portal_class_item(scope, maskIndex, bit, el, names, value) {
   let accessor = "S" + maskIndex,

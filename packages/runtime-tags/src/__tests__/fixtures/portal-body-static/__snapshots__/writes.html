@@ -14,10 +14,9 @@
   </t>
   <script>
     document.body.classList.add("has-banner");
-    ((s = document.currentScript, p = s.previousSibling, t) => {
-      t = document.body;
+    ((s = document.currentScript, p = s.previousSibling, t = document.body) => {
       t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-        .childNodes), p.remove());
+        .childNodes), p.remove())
     })()
   </script>
 </body>

@@ -55,14 +55,6 @@ export function _portal_query(target: unknown): Element | null {
   }
 }
 
-function getPortalEl(target: unknown): Element {
-  const el = _portal_query(target);
-  if (MARKO_DEBUG) {
-    assertPortalElement(target as string, el);
-  }
-  return el!;
-}
-
 export function _portal_resolve(
   val: Element | string | undefined,
 ): Element | null | undefined {
@@ -76,30 +68,29 @@ export function _portal_with(
   cacheSlot?: number,
 ) {
   const cached =
-    cacheSlot !== undefined &&
-    (scope[AccessorPrefix.Portal + cacheSlot] as Element | undefined);
-  const el =
-    cached && typeof cached !== "string" ? cached : _portal_query(target);
+    cacheSlot !== undefined
+      ? (scope[AccessorPrefix.Portal + cacheSlot] as Element | undefined)
+      : undefined;
+  const el = cached || _portal_query(target);
   if (el) {
-    if (cacheSlot !== undefined && el !== cached) {
+    if (cacheSlot !== undefined && !cached) {
       scope[AccessorPrefix.Portal + cacheSlot] = el;
     }
     fn(el);
   } else if (rendering) {
     queueEffect(scope, (s) => {
       if (s[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] !== 0) {
-        const cur =
-          cacheSlot !== undefined &&
-          (s[AccessorPrefix.Portal + cacheSlot] as
-            | Element
-            | string
-            | undefined);
         const resolved =
-          cur && typeof cur !== "string" ? cur : getPortalEl(target);
-        if (cacheSlot !== undefined && resolved !== cur) {
+          (cacheSlot !== undefined
+            ? (s[AccessorPrefix.Portal + cacheSlot] as Element | undefined)
+            : undefined) || _portal_query(target);
+        if (MARKO_DEBUG) {
+          assertPortalElement(target as string, resolved);
+        }
+        if (cacheSlot !== undefined) {
           s[AccessorPrefix.Portal + cacheSlot] = resolved;
         }
-        runEffects(prepareEffects((_?: never) => fn(resolved)));
+        runEffects(prepareEffects((_?: never) => fn(resolved!)));
       }
     });
   } else if (MARKO_DEBUG) {
@@ -108,7 +99,27 @@ export function _portal_with(
 }
 
 export function _portal_cleanup(scope: Scope, fn: (scope: Scope) => void) {
-  trackCleanup(scope, { delete: fn });
+  const phId = scope[AccessorPrefix.Portal + "p"] as string | undefined;
+  if (phId) {
+    const g = scope[AccessorProp.Global];
+    const render = (self as any)[g.runtimeId as string]?.[g.renderId as string];
+    const dismissed = render && (render.d ||= {});
+    const prev = dismissed?.[phId];
+    if (prev === 1) return;
+    let active: 0 | 1 = 1;
+    const run = (_?: Scope) => {
+      if (active) {
+        active = 0;
+        fn(scope);
+      }
+    };
+    if (dismissed) {
+      dismissed[phId] = prev ? (_?: never) => (prev(), run()) : run;
+    }
+    trackCleanup(scope, { delete: run });
+  } else {
+    trackCleanup(scope, { delete: fn });
+  }
 }
 
 function checkClassOverlap(el: Element, names: string) {

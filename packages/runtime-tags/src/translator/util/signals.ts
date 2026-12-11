@@ -1616,8 +1616,8 @@ export function writeHTMLResumeStatements(
   // writes one needs no link; a dynamic marker guards it, none writes it plain.
   if (!markerAlwaysWritten && !isBranchAlwaysMarked(section)) {
     let link: t.Expression | undefined;
-    if (section.hasAbortSignal) {
-      // An abort signal's effect always ships.
+    if (section.hasAbortSignal || section.hasEffectCleanup) {
+      // An abort signal's or cleanup-registering effect always ships.
       link = callRuntime("_resume_branch", scopeIdIdentifier);
     } else if (
       sectionReason &&
