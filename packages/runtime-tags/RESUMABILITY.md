@@ -90,7 +90,8 @@ patch, fill, structural param, shell).
   flush whose entry settles it, so that entry always finds a scope it created,
   and until then the client's value waits (`_await_promise` defers it, as for a
   body still streaming), counted on its `@placeholder`. One the patch fills sets
-  up as it lands; for one the client settles, the patches wait in the body for
+  up as it lands; for one the client settles (`patches/await-client-settled`,
+  linked where a patch may create one), the patches wait in the body for
   that value's run (`resolveAwait`), applying after its setup and params as a
   render main parks there, as the latest response that sent them. One that
   cannot apply then fails that response (its token's `done`), even after it
