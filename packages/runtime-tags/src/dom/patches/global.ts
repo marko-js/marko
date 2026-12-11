@@ -3,6 +3,7 @@ import { toArray } from "../../common/opt";
 import {
   AccessorPrefix,
   AccessorProp,
+  ClosureSubscriberProp,
   type EncodedAccessor,
   PatchKey,
   type Scope,
@@ -10,8 +11,8 @@ import {
 import { queueAsyncRender, queueEffect, queueRender } from "../queue";
 import { _resumed } from "../resume";
 import { type SignalFn, subscribeToScopeSet } from "../signals";
-import { patchers, renderData } from "./apply";
-import { _filled_id } from "./signals";
+import { patchers, renderData, setupPatchers } from "./apply";
+import { _filled_id, joinCreated } from "./signals";
 
 declare module "./apply" {
   interface PatchValues {
@@ -50,6 +51,11 @@ export function _fill_global(
     }
     subscribeToScopeSet(globalScopes, id, scope);
   };
+  // A scope a flush creates joins as a closure subscriber does (`PatchKey.Subscribers`).
+  (_resumed[id] as { [ClosureSubscriberProp.Join]?: (scope: Scope) => void })[
+    ClosureSubscriberProp.Join
+  ] = (scope) => subscribeToScopeSet(globalScopes, id, scope);
+  setupPatchers[PatchKey.Subscribers] = joinCreated;
   return (globalSignals[id] = [
     (scope: Scope) => {
       signal(scope);

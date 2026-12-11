@@ -239,7 +239,7 @@ export function _closure_get(
   return closureSignal;
 }
 
-const joinCreated = (scope: Scope, id: string) =>
+export const joinCreated = (scope: Scope, id: string) =>
   (_resumed[id] as CreatedSubscriber)[ClosureSubscriberProp.Join](scope);
 type CreatedSubscriber = {
   _: ReturnType<typeof _base_closure_get>;
