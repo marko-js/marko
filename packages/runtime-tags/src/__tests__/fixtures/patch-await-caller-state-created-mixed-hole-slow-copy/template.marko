@@ -1,0 +1,7 @@
+<let/q="q0"/>
+<button.q onClick() { q = "q1"; }>q</button>
+<let/p=input.promise/>
+<button.swap onClick() { p = Promise.resolve("swapped"); }>swap</button>
+<if=input.show>
+  <show-await promise=p label=input.label other=q/>
+</if>

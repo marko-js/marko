@@ -1,0 +1,9 @@
+<let/p=input.promise/>
+<let/resolve/>
+<button.open onClick() { p = new Promise((r) => { resolve = r; }); }>pend</button>
+<button.settle disabled=!resolve onClick() { resolve("settled"); }>settle</button>
+<for|item| of=input.items by="id">
+  <await|x|=p>
+    <b>${item.label}:${x}</b>
+  </await>
+</for>

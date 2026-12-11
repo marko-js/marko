@@ -1,0 +1,7 @@
+<await|x|=input.promise>
+  <try>
+    <let/m=x/>
+    <button.m data-item=input.item onClick() { m += "!"; }>${m}</button>
+    <@catch|err|>${err.message}</@catch>
+  </try>
+</await>

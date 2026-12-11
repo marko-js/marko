@@ -1,0 +1,11 @@
+// tags/show-await.marko
+const $await_content__$params = ($scope, x) => _text($scope.c, x);
+const $await_promise = /*@__PURE__*/ _await_promise(0, $await_content__$params);
+const $input_promise = $await_promise;
+
+// template.marko
+const $for_content__p = /*@__PURE__*/ _for_closure(1, ($scope) => $input_promise($scope.a, $scope._.g), "a3", 7);
+const $p = /*@__PURE__*/ _fill_let("a2", 6, $for_content__p);
+const $setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
+	$p($scope, Promise.resolve("swapped"));
+}));

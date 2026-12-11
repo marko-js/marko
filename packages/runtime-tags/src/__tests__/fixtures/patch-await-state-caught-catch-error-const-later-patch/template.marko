@@ -1,0 +1,16 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<let/p=input.promise/>
+<let/resolve/>
+<button.open onClick() { p = new Promise((r) => { resolve = r; }); }>pend</button>
+<button.settle disabled=!resolve onClick() { resolve("settled"); }>settle</button>
+<try>
+  <p>${input.fail ? boom(input.label) : "ok"}</p>
+  <@catch|err|>
+    <const/c=(err as Error).message + "!"/>
+    <await|x|=p>
+      <b>${c}:${x}</b>
+    </await>
+  </@catch>
+</try>

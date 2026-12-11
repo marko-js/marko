@@ -1,0 +1,11 @@
+<let/p=input.promise/>
+<let/q=input.inner/>
+<let/resolve/>
+<button.open onClick() { p = new Promise((r) => { resolve = r; }); }>pend</button>
+<button.settle disabled=!resolve onClick() { resolve("settled"); }>settle</button>
+<try>
+  <if=input.show>
+    <show-await promise=p inner=q label=input.label/>
+  </if>
+  <@placeholder><em>loading</em></@placeholder>
+</try>

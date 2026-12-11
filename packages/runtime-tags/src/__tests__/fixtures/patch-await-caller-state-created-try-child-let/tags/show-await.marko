@@ -1,0 +1,6 @@
+<await|x|=input.promise>
+  <try>
+    <child-let value=x/>
+    <@catch|err|>${err.message}</@catch>
+  </try>
+</await>

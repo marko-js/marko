@@ -1,0 +1,7 @@
+<await|x|=input.promise>
+  <try>
+    <let/n=input.start/>
+    <button.inc onClick() { n++; }>${n}:${x}</button>
+    <@catch|err|>${err.message}</@catch>
+  </try>
+</await>

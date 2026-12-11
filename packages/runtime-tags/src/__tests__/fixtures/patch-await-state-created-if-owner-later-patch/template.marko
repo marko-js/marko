@@ -1,0 +1,10 @@
+<let/p=input.promise/>
+<let/resolve/>
+<button.open onClick() { p = new Promise((r) => { resolve = r; }); }>pend</button>
+<button.settle disabled=!resolve onClick() { resolve("settled"); }>settle</button>
+<if=input.show>
+  <const/l=input.label + "!"/>
+  <await|x|=p>
+    <b>${l}:${x}</b>
+  </await>
+</if>

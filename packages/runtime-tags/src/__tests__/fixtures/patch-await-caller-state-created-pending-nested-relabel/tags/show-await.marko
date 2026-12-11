@@ -1,0 +1,8 @@
+<await|x|=input.promise>
+  <p>${x}</p>
+  <let/q=input.label/>
+  <await|y|=q>
+    <let/m=input.label/>
+    <button.inc onClick() { m += "!"; }>${m}:${y}:${x}</button>
+  </await>
+</await>

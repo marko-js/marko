@@ -1,0 +1,24 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<let/p=input.promise/>
+<let/resolve/>
+<button.open onClick() { p = new Promise((r) => { resolve = r; }); }>pend</button>
+<button.settle disabled=!resolve onClick() { resolve("settled"); }>settle</button>
+<if=input.reject>
+  <let/open=true/>
+  <if=open>
+    <p>${boom("client")}</p>
+  </if>
+</if>
+<try>
+  <p>${input.fail ? boom("x") : input.label}</p>
+  <@catch|err|>
+    <await|x|=p>
+      <b>${input.label}:${x}</b>
+      <script>
+        globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+      </script>
+    </await>
+  </@catch>
+</try>

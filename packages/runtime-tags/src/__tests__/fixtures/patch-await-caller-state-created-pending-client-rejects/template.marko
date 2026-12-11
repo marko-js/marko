@@ -1,0 +1,13 @@
+<let/p=input.promise/>
+<let/reject/>
+<button.open onClick() { p = new Promise((_, r) => { reject = r; }); }>pend</button>
+<button.fail disabled=!reject onClick() { reject(new Error("no")); }>fail</button>
+<output id="out"></output>
+<try>
+  <if=input.show>
+    <show-await promise=p/>
+  </if>
+  <@catch|err|>
+    <em>${(err as Error).message}</em>
+  </@catch>
+</try>

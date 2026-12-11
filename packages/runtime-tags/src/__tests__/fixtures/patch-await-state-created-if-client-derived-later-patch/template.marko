@@ -1,0 +1,12 @@
+<let/p=input.promise/>
+<let/resolve/>
+<let/n=0/>
+<button.open onClick() { p = new Promise((r) => { resolve = r; }); }>pend</button>
+<button.inc onClick() { n++ }>inc</button>
+<button.settle disabled=!resolve onClick() { resolve("settled"); }>settle</button>
+<if=input.show>
+  <const/v=input.label + n/>
+  <await|x|=p>
+    <b>${v}:${x}</b>
+  </await>
+</if>

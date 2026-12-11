@@ -1,0 +1,8 @@
+<let/p=input.promise/>
+<button.swap onClick() { p = Promise.resolve("swapped"); }>swap</button>
+<if=input.show>
+  <await|x|=p>
+    <let/n=input.start/>
+    <button.inc onClick() { n++ }>${n}:${x}</button>
+  </await>
+</if>

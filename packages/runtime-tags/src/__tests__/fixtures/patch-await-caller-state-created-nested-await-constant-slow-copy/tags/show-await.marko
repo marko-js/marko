@@ -1,0 +1,6 @@
+<await|x|=input.promise>
+  <await|y|=Promise.resolve("inner")>
+    <b>${y}:${input.label}</b>
+  </await>
+  <p>${x}</p>
+</await>

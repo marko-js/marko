@@ -1,0 +1,11 @@
+<let/p=input.promise/>
+<let/q=input.inner/>
+<let/d=input.deep/>
+<let/resolveP/>
+<let/resolveQ/>
+<button.open onClick() { p = new Promise((r) => { resolveP = r; }); q = new Promise((r) => { resolveQ = r; }); }>pend</button>
+<button.settle-p onClick() { resolveP("P"); }>settle p</button>
+<button.settle-q onClick() { resolveQ("Q"); }>settle q</button>
+<if=input.show>
+  <show-await promise=p inner=q deep=d label=input.label/>
+</if>

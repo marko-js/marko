@@ -1,0 +1,15 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<let/p=input.promise/>
+<let/broken=false/>
+<button.break onClick() { broken = true; }>break</button>
+<try>
+  <p>${broken ? boom("client") : input.fail ? boom(input.label) : "ok"}</p>
+  <@catch|err|>
+    <i>${err.message}</i>
+    <await|x|=p>
+      <b>${err.message}:${x}</b>
+    </await>
+  </@catch>
+</try>

@@ -1,0 +1,37 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<let/p=input.promise/>
+<let/p2=input.promise/>
+<let/resolve/>
+<let/resolve2/>
+<button.open onClick() {
+  p = new Promise((r) => { resolve = r; });
+  p2 = new Promise((r) => { resolve2 = r; });
+}>pend</button>
+<button.settle disabled=!resolve onClick() { resolve("settled"); }>settle</button>
+<button.settle2 disabled=!resolve2 onClick() { resolve2("inner"); }>settle inner</button>
+<try>
+  <p>${input.fail ? boom("x") : "ok"}</p>
+  <@catch|err|>
+    <await|x|=p>
+      <const/v=input.label + "?"/>
+      <i>${v}:${x}</i>
+      <try>
+        <u>${v}</u>
+        <script>
+          globalThis.tryRuns = (globalThis.tryRuns || 0) + 1;
+          console.log("try effect", v);
+        </script>
+        <@catch>caught</@catch>
+      </try>
+      <await|y|=p2>
+        <b>${v}:${y}</b>
+        <script>
+          globalThis.innerRuns = (globalThis.innerRuns || 0) + 1;
+          console.log("inner effect", v);
+        </script>
+      </await>
+    </await>
+  </@catch>
+</try>

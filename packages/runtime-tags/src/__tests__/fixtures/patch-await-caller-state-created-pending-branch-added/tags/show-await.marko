@@ -1,0 +1,7 @@
+<await|x|=input.promise>
+  <if=input.flag>
+    <let/m=x/>
+    <button.m onClick() { m += "!"; }>${m}</button>
+  </if>
+  <p>${x}</p>
+</await>

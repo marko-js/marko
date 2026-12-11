@@ -1,0 +1,12 @@
+<let/p=input.promise/>
+<let/resolve/>
+<let/keep=true/>
+<button.open onClick() { p = new Promise((r) => { resolve = r; }); }>pend</button>
+<button.settle disabled=!resolve onClick() { resolve("settled"); }>settle</button>
+<button.drop onClick() { keep = false; }>drop</button>
+<output id="out"></output>
+<if=keep>
+  <if=input.show>
+    <show-await promise=p/>
+  </if>
+</if>

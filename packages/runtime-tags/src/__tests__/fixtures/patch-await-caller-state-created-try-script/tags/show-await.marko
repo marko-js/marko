@@ -1,0 +1,9 @@
+<await|x|=input.promise>
+  <try>
+    <let/m=x/>
+    <output/ran/>
+    <button.m onClick() { m += "!"; }>${m}</button>
+    <script>ran().textContent = (parseInt(ran().textContent!) || 0) + 1 + " " + m</script>
+    <@catch|err|>${err.message}</@catch>
+  </try>
+</await>

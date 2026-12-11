@@ -1,0 +1,35 @@
+<button class=open>pend</button><!--M_$1 #button/0--><button disabled
+  class=settle-a>settle a</button><!--M_$1 #button/1--><button disabled
+  class=settle-b>settle b</button><!--M_$1 #button/2--><!--M_[-->
+<p>ok<!--M_$2 #text/0--></p><!--M_]1 #text/3 2--><!--M_[-->
+<p>ok<!--M_$3 #text/0--></p><!--M_]1 #text/4 3-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      input_label: "a",
+      pa: _.b = (p => p = new Promise((f, r) => _.a = {
+        f,
+        r(e) {
+          p.catch(_ => 0);
+          r(e)
+        }
+      }))(),
+      pb: _.b,
+      "ClosureScopes:input_label/15": new Set,
+      "ClosureScopes:pa/18": new Set,
+      "ClosureScopes:pb/19": new Set
+    }, {
+      _: _(1),
+      "#CatchContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/patch-await-state-held-body-after-held-body-effect-once/template.marko_1*content"
+        ]
+    }, {
+      _: _(1),
+      "#CatchContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/patch-await-state-held-body-after-held-body-effect-once/template.marko_4*content"
+        ]
+    }], _ => (_.a.f("a"), 0),
+    "packages/runtime-tags/src/__tests__/fixtures/patch-await-state-held-body-after-held-body-effect-once/template.marko_0 1"
+  ];
+  M._.w()
+</script>

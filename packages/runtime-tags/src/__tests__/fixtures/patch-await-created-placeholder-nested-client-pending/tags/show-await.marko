@@ -1,0 +1,9 @@
+<await|x|=input.promise>
+  <let/n=1/>
+  <p>${x}</p>
+  <output/mounted/>
+  <await|y|=input.inner>
+    <button.inc onClick() { n++; }>${y}:${n}</button>
+    <script>mounted().textContent += "mounted"</script>
+  </await>
+</await>

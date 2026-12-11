@@ -1,0 +1,14 @@
+static function fail(): never {
+  throw new Error("failed");
+}
+<await|x|=input.promise>
+  <p>${x}</p>
+  <output/mounted/>
+  <try>
+    <span>${input.fail ? fail() : "ok"}</span>
+    <script>mounted().textContent += "mounted"</script>
+    <@catch>
+      <i>caught</i>
+    </@catch>
+  </try>
+</await>

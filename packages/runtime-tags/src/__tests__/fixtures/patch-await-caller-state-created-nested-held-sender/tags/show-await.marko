@@ -1,0 +1,14 @@
+<await|x|=input.promise>
+  <p>${input.label}:${x}</p>
+  <await|y|=input.inner>
+    <b>${input.label}:${y}</b>
+    <try>
+      <await|z|=input.deep>
+        <i>${z}</i>
+      </await>
+      <@catch>
+        <u>caught</u>
+      </@catch>
+    </try>
+  </await>
+</await>

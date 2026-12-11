@@ -1,0 +1,13 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<let/p=input.promise/>
+<try>
+  <p>${input.fail ? boom(input.label) : input.label}</p>
+  <@catch|err|>
+    <await|x|=p>
+      <let/q=input.label/>
+      <button.inc onClick() { q += "!"; }>${q}:${x}</button>
+    </await>
+  </@catch>
+</try>

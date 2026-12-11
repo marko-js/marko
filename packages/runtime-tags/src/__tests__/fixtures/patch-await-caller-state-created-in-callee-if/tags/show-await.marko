@@ -1,0 +1,9 @@
+<if=input.show>
+  <await|x|=input.promise>
+    <try>
+      <let/m=x/>
+      <button.m onClick() { m += "!"; }>${m}</button>
+      <@catch|err|>${err.message}</@catch>
+    </try>
+  </await>
+</if>

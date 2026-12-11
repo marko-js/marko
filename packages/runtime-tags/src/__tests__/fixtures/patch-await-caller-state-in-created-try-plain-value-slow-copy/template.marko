@@ -1,0 +1,9 @@
+<let/p=input.promise/>
+<button.swap onClick() { p = Promise.resolve("swapped"); }>swap</button>
+<if=input.show>
+  <try>
+    <b>${input.label}</b>
+    <show-await promise=p kind="static"/>
+    <@placeholder><em>loading</em></@placeholder>
+  </try>
+</if>

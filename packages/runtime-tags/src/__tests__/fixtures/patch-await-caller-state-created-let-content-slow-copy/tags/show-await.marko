@@ -1,0 +1,6 @@
+<await|x|=input.promise>
+  <let/shown=input.content/>
+  <button.hide onClick() { shown = undefined; }>hide</button>
+  <${shown}/>
+  <p>${x}</p>
+</await>

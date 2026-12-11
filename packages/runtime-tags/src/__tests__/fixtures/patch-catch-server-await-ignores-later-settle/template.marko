@@ -1,0 +1,17 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+static function dataFor(msg: string) {
+  return msg === "L"
+    ? Promise.resolve("l")
+    : new Promise<string>((resolve) => setTimeout(resolve, 10, "m"));
+}
+<try>
+  <p>${input.fail ? boom(input.label) : "ok"}</p>
+  <@catch|err|>
+    <i>${(err as Error).message}</i>
+    <await|y|=dataFor((err as Error).message)>
+      <b>${(err as Error).message}:${y}</b>
+    </await>
+  </@catch>
+</try>

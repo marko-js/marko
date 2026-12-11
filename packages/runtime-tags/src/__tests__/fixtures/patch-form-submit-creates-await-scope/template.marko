@@ -1,0 +1,8 @@
+<form method="POST" action="/main">
+  <input name="main" value=input.main/>
+</form>
+<if=input.show>
+  <await|thread|=input.thread>
+    <p>${thread}</p>
+  </await>
+</if>

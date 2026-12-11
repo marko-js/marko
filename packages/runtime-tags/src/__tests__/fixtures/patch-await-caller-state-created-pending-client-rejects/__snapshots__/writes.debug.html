@@ -1,0 +1,24 @@
+<button class=open>pend</button><!--M_$1 #button/0--><button disabled
+  class=fail>fail</button><!--M_$1 #button/1--><output
+  id=out></output><!--M_[--><!--M_]2 #text/0--><!--M_]1 #text/2 2-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      p: (p => p = new Promise((f, r) => _.a = {
+        f,
+        r(e) {
+          p.catch(_ => 0);
+          r(e)
+        }
+      }))(),
+      "ClosureScopes:p/10": new Set
+    }, {
+      _: _(1),
+      "#CatchContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-pending-client-rejects/template.marko_3*content"
+        ]
+    }], _ => (_.a.f("a"), 0),
+    "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-pending-client-rejects/template.marko_0 1"
+  ];
+  M._.w()
+</script>

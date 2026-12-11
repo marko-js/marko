@@ -1,0 +1,8 @@
+<await|x|=input.promise>
+  <output/out/>
+  <for|item| of=input.items>
+    <i>${item}</i>
+    <script>out().textContent += item</script>
+  </for>
+  <p>${x}</p>
+</await>

@@ -1,0 +1,9 @@
+<let/q=input.inner/>
+<try>
+  <if=input.show>
+    <show-await promise=input.promise inner=q/>
+  </if>
+  <@catch|err|>
+    <u>outer caught</u>
+  </@catch>
+</try>

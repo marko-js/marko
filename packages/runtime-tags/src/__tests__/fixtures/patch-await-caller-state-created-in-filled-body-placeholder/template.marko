@@ -1,0 +1,10 @@
+<let/q=input.inner/>
+<try>
+  <await|x|=input.data>
+    <p>${x}</p>
+    <if=input.show>
+      <show-await promise=q/>
+    </if>
+  </await>
+  <@placeholder><em>loading</em></@placeholder>
+</try>

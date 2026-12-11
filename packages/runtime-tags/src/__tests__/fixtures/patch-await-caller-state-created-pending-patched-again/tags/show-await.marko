@@ -1,0 +1,5 @@
+<await|x|=input.promise>
+  <p>${input.label}:${x}</p>
+  <output/read/>
+  <script>read().textContent = (parseInt(read().textContent!) || 0) + 1 + " " + input.label</script>
+</await>

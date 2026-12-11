@@ -1,0 +1,6 @@
+<await|x|=input.promise>
+  <for|item| of=input.items>
+    <let/m=x + item/>
+    <button.m onClick() { m += "!"; }>${m}</button>
+  </for>
+</await>

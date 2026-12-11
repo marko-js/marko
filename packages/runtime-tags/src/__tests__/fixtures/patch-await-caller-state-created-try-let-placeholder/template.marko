@@ -1,0 +1,7 @@
+<let/p=input.promise/>
+<try>
+  <if=input.show>
+    <show-await promise=p/>
+  </if>
+  <@placeholder><em>loading</em></@placeholder>
+</try>

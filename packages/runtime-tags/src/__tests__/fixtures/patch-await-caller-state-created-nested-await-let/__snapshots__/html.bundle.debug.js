@@ -1,0 +1,69 @@
+// tags/show-await.marko
+const $template$1 = "<!><!><!>";
+const $walks$1 = "b%c";
+const $setup$1 = [[["PatchAwaitBody:#text/0", "__tests__/tags/show-await.marko_1*content"]]];
+_shells({
+	"__tests__/tags/show-await.marko_2*content": "__tests__/tags/show-await.marko_2*content !__tests__/tags/show-await.marko_2; D%c%;<button class=m><!>:<!></button>",
+	"__tests__/tags/show-await.marko_1*content": [[[["PatchAwaitBody:#text/0", "__tests__/tags/show-await.marko_2*content"]]], ";b%;<!><!><!>"],
+	"__tests__/tags/show-await.marko": [$setup$1, ";b%;<!><!><!>"]
+});
+var show_await_default = _template("__tests__/tags/show-await.marko", (input) => {
+	const $scope0_reason = _scope_reason(), $cg__input_promise = _client_guard($scope0_reason, 0);
+	const $scope0_id = _scope_id();
+	_await($scope0_id, "#text/0", input.promise, (x) => {
+		const $scope1_id = _scope_id();
+		const $await_content__x__closures = new Set();
+		_await($scope1_id, "#text/0", Promise.resolve(x + "!"), (y) => {
+			const $scope2_id = _scope_id(), $fg__input_promise = _filled_guard($scope0_reason, 0);
+			let m = y;
+			let n = x;
+			_html(`<button class=m>${_text_mark($scope2_id, "#text/1", m)}:${_text_mark($scope2_id, "#text/2", n, 2)}</button>${_el_mark($scope2_id, "#button/0")}`);
+			_script($scope2_id, "__tests__/tags/show-await.marko_2");
+			_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope2_id, "__tests__/tags/show-await.marko_2_x#1:2/subscribe", $cg__input_promise);
+			$fg__input_promise && _patch_let($scope2_id, "__tests__/tags/show-await.marko_2_m#5/fill", m);
+			$fg__input_promise && _patch_let($scope2_id, "__tests__/tags/show-await.marko_2_n#6/fill", n);
+			_subscribe(_unfilled_if($scope0_reason, 0) && $await_content__x__closures, _scope($scope2_id, {
+				m,
+				n
+			}, "__tests__/tags/show-await.marko", "2:4", {
+				m: "3:10",
+				n: "4:10"
+			}), $cg__input_promise && "__tests__/tags/show-await.marko_2_x#1:2/subscribe");
+		}, 1, 0, 1, 0, $scope0_reason, 0);
+		_write_if($scope0_reason, 0) && _scope($scope1_id, { "ClosureScopes:x/3": _unfilled_if($scope0_reason, 0) && $await_content__x__closures }, "__tests__/tags/show-await.marko", "1:2");
+	}, 1, 0, 1, 0, $scope0_reason, 0);
+});
+
+// template.marko
+const $template = "<!><!><!>";
+const $walks = "b%c";
+const $setup = [[]];
+_shells({
+	"__tests__/template.marko": "__tests__/template.marko !;b%;<!><!><!>",
+	"__tests__/template.marko_1*shell": [[
+		["__tests__/template.marko_1_p#0:5/setup"],
+		[],
+		["#childScope/0>", $setup$1]
+	], `;${/*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c")};${/*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1)}`]
+});
+var template_default = _template("__tests__/template.marko", (input) => {
+	const $scope0_reason = _scope_reason();
+	const $scope0_id = _scope_id();
+	let p = input.promise;
+	_if(() => {
+		if (input.show) {
+			const $scope1_id = _scope_id();
+			_set_scope_reason(2);
+			const $childScope = _peek_scope_id($scope1_id, "#childScope/0", 0);
+			show_await_default({ promise: p });
+			_patch_child_end();
+			_scope($scope1_id, {
+				_: _scope_with_id($scope0_id),
+				"#childScope/0": _existing_scope($childScope)
+			}, "__tests__/template.marko", "2:2");
+			return 0;
+		}
+	}, $scope0_id, "#text/0", 1, _write_guard($scope0_reason, 1), 1, 0, 0, ["__tests__/template.marko_1*shell"], $scope0_reason, 1);
+	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "__tests__/template.marko_0_p#5/fill", p);
+	_scope($scope0_id, { p: _write_if($scope0_reason, 1) && p }, "__tests__/template.marko", 0, { p: "1:6" });
+}, 1);

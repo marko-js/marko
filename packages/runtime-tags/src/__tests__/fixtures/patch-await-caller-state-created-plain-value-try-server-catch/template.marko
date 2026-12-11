@@ -1,0 +1,5 @@
+<let/p=input.promise/>
+<button.plain onClick() { p = "plain"; }>plain</button>
+<if=input.show>
+  <show-await promise=p fail=input.fail/>
+</if>

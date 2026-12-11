@@ -1,0 +1,5 @@
+<let/q=input.inner/>
+<button.swap onClick() { q = Promise.resolve("swapped"); }>swap</button>
+<if=input.show>
+  <show-await promise=input.promise inner=q label="static"/>
+</if>

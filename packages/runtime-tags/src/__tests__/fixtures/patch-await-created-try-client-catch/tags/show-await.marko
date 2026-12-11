@@ -1,0 +1,15 @@
+static function clientOnly(): never {
+  throw new Error("client only");
+}
+<await|x|=input.promise>
+  <let/n=1/>
+  <button.inc onClick() { n++; }>${x}</button>
+  <output/mounted/>
+  <try>
+    <span>${typeof document === "object" && n ? clientOnly() : "ok"}</span>
+    <script>mounted().textContent += "mounted"</script>
+    <@catch|err|>
+      <i>caught ${(err as Error).message}</i>
+    </@catch>
+  </try>
+</await>

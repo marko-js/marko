@@ -1,0 +1,19 @@
+<await|x|=input.promise>
+  <p>${x}</p>
+  <try>
+    <await|y|=input.gone>
+      <b>${y}</b>
+    </await>
+    <@catch>
+      <i>caught</i>
+    </@catch>
+  </try>
+  <try>
+    <await|z|=input.inner>
+      <u>${z}</u>
+    </await>
+    <@catch>
+      <em>caught too</em>
+    </@catch>
+  </try>
+</await>
