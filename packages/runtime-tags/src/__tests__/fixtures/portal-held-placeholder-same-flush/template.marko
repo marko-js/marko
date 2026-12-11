@@ -1,0 +1,23 @@
+import { resolveAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <portal="body">
+            <div class="spinner">Loading</div>
+          </portal>
+          <span>loading</span>
+        </@placeholder>
+        <await|v|=resolveAfter("fast", 1)>
+          <span>${v}</span>
+        </await>
+      </try>
+      <await|v|=resolveAfter("slow", 1)>
+        <p class="slow">${v}</p>
+      </await>
+    </main>
+    <footer>end</footer>
+  </body>
+</html>

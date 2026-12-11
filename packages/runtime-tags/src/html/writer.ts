@@ -174,6 +174,18 @@ export const kInPlaceholder = Symbol("In Placeholder");
 export const kInPortalBody = Symbol("In Portal Body");
 export const kInShow = Symbol("In Show");
 
+export function enterShowContext() {
+  const ctx = ($chunk.context ||= { [kPendingContexts]: 0 } as any);
+  ctx[kPendingContexts]++;
+  ctx[kInShow] = ((ctx[kInShow] as number) || 0) + 1;
+}
+
+export function exitShowContext() {
+  const ctx = $chunk.context as any;
+  ctx[kPendingContexts]--;
+  ctx[kInShow]--;
+}
+
 const kAsyncContent = Symbol("Async Content");
 
 // Async content under `kAsyncContent`: the owner `visit` an unmarked `<await>` writes
@@ -713,6 +725,7 @@ export class State implements Channel {
   public writeReorders: Chunk[] | null = null;
   public heldPortalBodies: Opt<Chunk> = null;
   public placeholderPortals?: Map<Chunk, { i: number; bodies: Chunk[] }>;
+  public hasStatefulPlaceholder = false;
   public scopes = new Map<number, ScopeInternals>();
   // A scope by id, for the locals of registered content once it is sent.
   public scope = (scopeId: number) => scopeWithId(this, scopeId);
@@ -1175,7 +1188,7 @@ export class Chunk {
     const prevPortalBodies = this.portalBodies;
     this.portals = undefined;
     this.portalBodies = null;
-    const placeholderPortalCtx = { id: reorderId, dyn: false };
+    const placeholderPortalCtx = { dyn: false };
     const beforeBranch = deferBranchStart(this);
     if (
       this.render(() =>
@@ -1238,8 +1251,9 @@ export class Chunk {
       placeholderUndoPortals ||
       placeholderBodyIds
     ) {
+      const reorderAccess = toAccess(reorderId);
       const phDismiss = placeholderPortalCtx.dyn
-        ? `((d=${state.runtimePrefix}.d||={})[${quoteScriptString(reorderId)}]?.(),d[${quoteScriptString(reorderId)}]=1)`
+        ? `((d=${state.runtimePrefix}.d||={})=>d${reorderAccess}!=1&&(d${reorderAccess}?.(),d${reorderAccess}=1))()`
         : "";
       body.portalUndo = concatScripts(
         body.portalUndo,
@@ -1261,6 +1275,7 @@ export class Chunk {
     const stateful = this.effects !== effects;
     applyBranchStart(this, beforeBranch, stateful);
     if (stateful) {
+      state.hasStatefulPlaceholder = true;
       this.render(writeScope, branchId, {
         [AccessorProp.PlaceholderBranch]: scopeWithId(
           state,
@@ -1405,11 +1420,21 @@ export class Chunk {
   render<T, U>(content: (val: T, val2: U) => void, val: T, val2: U): Chunk;
   render<T, U>(content: (val?: T, val2?: U) => void, val?: T, val2?: U): Chunk {
     const prev = $chunk;
+    const prevCtx = MARKO_DEBUG ? this.context : null;
+    const prevShow = MARKO_DEBUG ? (prevCtx?.[kInShow] as number) || 0 : 0;
     $chunk = this;
     try {
       content(val, val2);
       return $chunk;
     } catch (err) {
+      if (MARKO_DEBUG && prevCtx) {
+        const diff = ((prevCtx[kInShow] as number) || 0) - prevShow;
+        if (diff) {
+          prevCtx[kInShow] = prevShow;
+          prevCtx[kPendingContexts] =
+            (prevCtx[kPendingContexts] as number) - diff;
+        }
+      }
       this.boundary.abort(err);
       return this;
     } finally {
@@ -1588,6 +1613,7 @@ export class Chunk {
 
     if (state.writeReorders) {
       for (const reorderedChunk of state.writeReorders) {
+        if (reorderedChunk.portalTarget === "") continue;
         needsWalk = true;
 
         if (!state.hasReorderRuntime) {
@@ -1623,6 +1649,7 @@ export class Chunk {
         let reorderScripts = "";
         let reorderPortalUndo = "";
         let reorderPortals: Map<string, PortalOps> | undefined;
+        let hasNestedPortalBodies = false;
         // A caught one streams empty, so the reorder around it still completes.
         let cur: Chunk | null = reorderedChunk.boundary.aborted
           ? null
@@ -1678,7 +1705,11 @@ export class Chunk {
               );
             } else {
               for (const nestedPortal of toArray(cur.portalBodies)) {
-                if (!nestedPortal.boundary.aborted) {
+                if (
+                  nestedPortal.portalTarget &&
+                  !nestedPortal.boundary.aborted
+                ) {
+                  hasNestedPortalBodies = true;
                   nestedPortal.reorderId = state.nextReorderId();
                   state.writeReorders.push(nestedPortal);
                 }
@@ -1723,7 +1754,7 @@ export class Chunk {
         }
 
         if (phGroup && !--phGroup.i) {
-          for (const b of phGroup.bodies) b.portalTarget = null;
+          for (const b of phGroup.bodies) b.portalTarget = "";
         }
 
         if (reorderPortals) {
@@ -1734,6 +1765,16 @@ export class Chunk {
         }
         if (reorderPortalUndo) {
           reorderScripts = concatScripts(reorderPortalUndo, reorderScripts);
+        }
+        if (
+          state.hasStatefulPlaceholder &&
+          !portalTarget &&
+          (reorderPortals || hasNestedPortalBodies)
+        ) {
+          reorderScripts = concatScripts(
+            `((d=${runtimePrefix}.d||={},k=${runtimePrefix}.p${toAccess(reorderId!)}.r)=>d[k]!=1&&(d[k]?.(),d[k]=1))()`,
+            reorderScripts,
+          );
         }
 
         if (reorderEffects) {

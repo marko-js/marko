@@ -1,0 +1,13 @@
+<let/open=true/>
+<let/dark=true/>
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <if=open>
+      <show=true>
+        <button id="close" onClick() { open = false; }>close</button>
+      </show>
+    </if>
+    <portal="body" class={ dark }/>
+  </body>
+</html>

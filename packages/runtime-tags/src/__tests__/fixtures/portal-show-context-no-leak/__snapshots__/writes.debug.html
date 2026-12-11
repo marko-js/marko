@@ -1,0 +1,26 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body><!--M_[--><button
+    id=close>close</button><!--M_$2 #button/0--><!--M_]1 #text/0 2-->
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("dark")) throw new Error(
+        "The class `dark` is already present on `<portal=\"body\">`.");
+      e.classList.add("dark")
+    })();
+    WALKER_RUNTIME("M")("_");
+    M._.r = [
+      "packages/runtime-tags/src/__tests__/fixtures/portal-show-context-no-leak/template.marko_1 2"
+    ];
+    M._.w()
+  </script>
+</body>
+
+</html>

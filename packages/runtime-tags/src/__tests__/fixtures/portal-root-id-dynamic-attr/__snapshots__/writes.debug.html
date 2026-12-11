@@ -1,0 +1,36 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <div id=sM_1></div><button id=toggle>toggle</button><!--M_$1 #button/1-->
+  <t hidden M_=b><span class=teleported>Static</span></t>
+  <script>
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    ((s = document.currentScript, p = s, f = (r, o) => o = {
+      i: 1,
+      r,
+      c: _ => --o.i
+    }, t) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      t = document.getElementById("sM_1");
+      if (!t) throw new Error(
+        "The `<portal>` target \"#sM_1\" did not match any element in the document."
+        );
+      M._.l.b = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.b = f("");
+    })();
+    M._.r = [_ => [1, {
+        open: !1,
+        $portal_target: "#sM_1"
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-root-id-dynamic-attr/template.marko_0 1"
+    ];
+    M._.w()
+  </script>
+</body>
+
+</html>

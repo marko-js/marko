@@ -1,0 +1,12 @@
+<id/slotId/>
+<let/open=false/>
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <div id=slotId/>
+    <button id="toggle" onClick() { open = !open; }>toggle</button>
+    <portal=`#${slotId}` class={ open }>
+      <span class="teleported">Static</span>
+    </portal>
+  </body>
+</html>

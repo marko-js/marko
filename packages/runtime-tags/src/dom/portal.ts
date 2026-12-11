@@ -99,7 +99,22 @@ export function _portal_with(
 }
 
 export function _portal_cleanup(scope: Scope, fn: (scope: Scope) => void) {
-  const phId = scope[AccessorPrefix.Portal + "p"] as string | undefined;
+  let phId: string | undefined;
+  for (
+    let b: BranchScope | undefined = (scope as BranchScope)[
+      AccessorProp.BranchAccessor
+    ]
+      ? (scope as BranchScope)
+      : scope[AccessorProp.ClosestBranch];
+    b;
+    b = b[AccessorProp.ParentBranch]
+  ) {
+    const ba = b[AccessorProp.BranchAccessor];
+    if (ba?.startsWith(AccessorProp.PlaceholderBranch)) {
+      phId = ba.slice(AccessorProp.PlaceholderBranch.length);
+      break;
+    }
+  }
   if (phId) {
     const g = scope[AccessorProp.Global];
     const render = (self as any)[g.runtimeId as string]?.[g.renderId as string];

@@ -28,7 +28,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_script($scope2_id, "__tests__/template.marko_2");
 				_subscribe($count__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "12:4"), "__tests__/template.marko_2_count#0:7/subscribe");
 			}, $scope1_id, "#portal/1", 1);
-			_scope($scope1_id, {}, "__tests__/template.marko", "11:2");
+			_scope($scope1_id, { $portal_target }, "__tests__/template.marko", "11:2", { $portal_target: 0 });
 			return 0;
 		}
 	}, $scope0_id, "#text/0");

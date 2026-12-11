@@ -1,0 +1,21 @@
+import { resolveAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <let/on=false/>
+          <button id="on" onClick() { on = !on; }>toggle</button>
+          <if=on>
+            <portal="body" data-mode="ph" class="dark"/>
+          </if>
+        </@placeholder>
+        <await|v|=resolveAfter("ready", 1)>
+          <portal="body" data-mode=v class="dark"/>
+          <span>${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

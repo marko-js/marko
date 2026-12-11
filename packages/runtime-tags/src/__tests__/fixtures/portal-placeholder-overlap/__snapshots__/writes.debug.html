@@ -28,14 +28,13 @@
         "#PlaceholderBranch": _(2)
       }, {
         "Portal:0": 1,
-        "Portal:p": "3",
         "#ClosestBranchId": 2,
         n: 0
       }],
       "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-overlap/template.marko_2_#portal_resume#2/portal 4 packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-overlap/template.marko_2 4"
     ];
     M._.j[3] = _ => {
-      ((d = M._.d ||= {})["3"]?.(), d["3"] = 1);
+      ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.(), d[3] = 1))();
       ((e = document.body) => (e.classList.remove("dark"), e.removeAttribute(
         "data-mode")))();
       _.push("_placeholderDismiss 3")
@@ -56,6 +55,8 @@
       "#ClosestBranchId": 3
     }]);
     M._.j.b = _ => {
+      ((d = M._.d ||= {}, k = M._.p.b.r) => d[k] != 1 && (d[k]?.(), d[k] = 1))
+      ();
       ((e = document.body) => {
         if (!e) throw new Error(
           "The `<portal>` target \"body\" did not match any element in the document."

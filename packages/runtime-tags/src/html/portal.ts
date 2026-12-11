@@ -15,7 +15,7 @@ import {
 } from "../common/helpers";
 import { PORTAL_BRANCH_REGISTER_ID } from "../common/meta";
 import { push } from "../common/opt";
-import { AccessorPrefix, type Accessor, ResumeSymbol } from "../common/types";
+import { type Accessor, ResumeSymbol } from "../common/types";
 import { _escape_script } from "./content";
 import { toAccess } from "./serializer";
 import {
@@ -382,9 +382,7 @@ export function _portal_resume(
   writeForUpdate?: unknown,
 ) {
   const { state } = $chunk.boundary;
-  const ph = getContext(kInPlaceholder) as
-    | { id: string; dyn: boolean }
-    | undefined;
+  const ph = getContext(kInPlaceholder) as { dyn: boolean } | undefined;
   const removable = ph
     ? !!writeForUpdate
     : isInResumedBranch() || !!state.embedState;
@@ -396,10 +394,7 @@ export function _portal_resume(
   }
   if (removable && registryId && (hasWork || writeForUpdate)) {
     ensureEmbedAnchor(state);
-    if (ph) {
-      ph.dyn = true;
-      (nonEmpty ||= {})[AccessorPrefix.Portal + "p"] = ph.id;
-    }
+    if (ph) ph.dyn = true;
     if (nonEmpty) _scope(scopeId, nonEmpty);
     _resume_branch(scopeId);
     _script(scopeId, registryId);

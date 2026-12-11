@@ -1,4 +1,4 @@
-// size: 29406 (min) 10742 (brotli)
+// size: 29483 (min) 10777 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2052,7 +2052,14 @@ function _portal_with(scope, target, fn, cacheSlot) {
       });
 }
 function _portal_cleanup(scope, fn) {
-  let phId = scope.Sp;
+  let phId;
+  for (let b = scope.C ? scope : scope.F; b; b = b.N) {
+    let ba = b.C;
+    if (ba?.startsWith("P")) {
+      phId = ba.slice(1);
+      break;
+    }
+  }
   if (phId) {
     let g = scope.$,
       render = self[g.runtimeId]?.[g.renderId],

@@ -22,13 +22,13 @@ import {
 import { type Binding, BindingType, createBinding } from "../util/bindings";
 import { initBranchSection } from "../util/branch-tag";
 import evaluate, { isConfident } from "../util/evaluate";
-import { generateUidIdentifier } from "../util/generate-uid";
+import { generateUid, generateUidIdentifier } from "../util/generate-uid";
 import { getAccessorPrefix } from "../util/get-accessor-enums";
 import { isCoreTagName } from "../util/is-core-tag";
 import { isOptimize } from "../util/marko-config";
 import { type Opt, push } from "../util/optional";
 import { addReasonExprs } from "../util/reasons";
-import { mergeReferences } from "../util/references";
+import { addRead, mergeReferences, setDerivedFrom } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import {
   callDebugRuntime,
@@ -37,7 +37,7 @@ import {
 } from "../util/runtime";
 import runtimeInfo from "../util/runtime-info";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
-import { scopeIdentifier } from "../util/scope-read";
+import { createScopeReadExpression, scopeIdentifier } from "../util/scope-read";
 import {
   branchRendererArgs,
   type ControlFlowTagExtra,
@@ -47,13 +47,14 @@ import {
   getSection,
   getSectionForBody,
 } from "../util/sections";
-import { addSetupWork } from "../util/setup-work";
+import { addSetupExpr, addSetupWork } from "../util/setup-work";
 import {
   addHTMLEffectCall,
   addStatement,
   addValue,
   getResumeRegistryId,
   getSignal,
+  initValue,
   trimEmptyArgs,
   writeHTMLResumeStatements,
 } from "../util/signals";
@@ -75,6 +76,7 @@ const kHasAttrs = Symbol("<portal> has attrs");
 const kHasStaticAttrs = Symbol("<portal> has static attrs");
 const kHasEvents = Symbol("<portal> has events");
 const kResumeBinding = Symbol("<portal> resume cleanup binding");
+const kTargetBinding = Symbol("<portal> target binding");
 const kTargetSlot = Symbol("<portal> target slot");
 const kMaskSlots = Symbol("<portal> mask slots");
 const kPortalSlot = Symbol("<portal> attr slot");
@@ -93,6 +95,7 @@ declare module "@marko/compiler/dist/types" {
     [kHasStaticAttrs]?: boolean;
     [kHasEvents]?: boolean;
     [kResumeBinding]?: Binding;
+    [kTargetBinding]?: Binding;
     [kTargetSlot]?: number;
     [kMaskSlots]?: number[];
   }
@@ -324,7 +327,7 @@ export default {
     let hasEvents = false;
     let decomposedCount = 0;
     let updateExprs: Opt<t.NodeExtra>;
-    const dynamicSharedNodes: t.Node[] = staticTarget ? [] : [targetExpr];
+    const dynamicSharedNodes: t.Node[] = [];
 
     for (const attr of attributes) {
       if (attr === valueAttr) continue;
@@ -400,8 +403,28 @@ export default {
     tagExtra[kHasEvents] = hasEvents;
 
     const isFastTarget = !!getFastTargetExpr(staticTarget);
+    const splitTarget =
+      !staticTarget && hasBody && dynamicSharedNodes.length > 0;
     if (!staticTarget) {
-      mergeReferences(section, node, dynamicSharedNodes);
+      if (splitTarget) {
+        const targetBinding = (tagExtra[kTargetBinding] = createBinding(
+          generateUid("portal_target"),
+          BindingType.derived,
+          section,
+          undefined,
+          undefined,
+          undefined,
+          null,
+          true,
+        ));
+        setDerivedFrom(targetBinding, targetExtra);
+        addSetupExpr(section, targetExpr);
+        const mergedTag = mergeReferences(section, node, dynamicSharedNodes);
+        addRead(mergedTag, {}, mergedTag, targetBinding, section, undefined);
+      } else {
+        dynamicSharedNodes.unshift(targetExpr);
+        mergeReferences(section, node, dynamicSharedNodes);
+      }
       if (hasAttrs || hasEvents) {
         tagExtra[kTargetSlot] = portalSlotCounter.next(section.name);
         updateExprs = push(updateExprs, tagExtra);
@@ -442,7 +465,10 @@ export default {
         tag: tagExtra,
       });
       if (!staticTarget) {
-        addReasonExprs(ensureSlot(nodeBinding), tagExtra);
+        addReasonExprs(
+          ensureSlot(nodeBinding),
+          splitTarget ? targetExtra : tagExtra,
+        );
       }
     }
 
@@ -477,7 +503,10 @@ export default {
         if (staticTarget) {
           targetRef = t.stringLiteral(staticTarget);
         } else {
-          const targetId = generateUidIdentifier("portal_target");
+          const targetBinding = tagExtra[kTargetBinding];
+          const targetId = targetBinding
+            ? t.identifier(targetBinding.name)
+            : generateUidIdentifier("portal_target");
           statements.push(
             t.variableDeclaration("const", [
               t.variableDeclarator(targetId, valueAttr.value),
@@ -1067,8 +1096,37 @@ export default {
           }
         } else {
           const elParam = t.identifier("el");
+          const targetBinding = tagExtra[kTargetBinding];
           const renderBody: t.Statement[] = [];
           let prevId: t.Identifier | undefined;
+
+          if (targetBinding) {
+            const targetSignal = initValue(targetBinding);
+            addValue(
+              section,
+              targetExpr.extra,
+              targetSignal,
+              t.cloneNode(targetExpr, true),
+            );
+            if (bodySignal) {
+              targetSignal.render.push(
+                t.expressionStatement(
+                  callRuntime(
+                    "_portal_with",
+                    scopeIdentifier,
+                    createScopeReadExpression(targetBinding),
+                    t.arrowFunctionExpression(
+                      [elParam],
+                      t.callExpression(bodySignal.identifier, [
+                        scopeIdentifier,
+                        elParam,
+                      ]),
+                    ),
+                  ),
+                ),
+              );
+            }
+          }
 
           if (hasAttrs || hasEvents) {
             prevId = generateUidIdentifier("prev");
@@ -1143,7 +1201,7 @@ export default {
             }
           }
 
-          if (bodySignal) {
+          if (bodySignal && !targetBinding) {
             renderBody.push(
               t.expressionStatement(
                 t.callExpression(bodySignal.identifier, [
@@ -1162,7 +1220,9 @@ export default {
               callRuntime(
                 "_portal_with",
                 scopeIdentifier,
-                t.cloneNode(targetExpr, true),
+                targetBinding
+                  ? createScopeReadExpression(targetBinding)
+                  : t.cloneNode(targetExpr, true),
                 t.arrowFunctionExpression(
                   [elParam],
                   toOnlyExpressionOrBlock(renderBody),
