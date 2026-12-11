@@ -1,0 +1,6 @@
+<let/p=input.promise/>
+<if=input.show>
+  <await|x|=p>
+    <p>${$global.flag}:${x}</p>
+  </await>
+</if>
