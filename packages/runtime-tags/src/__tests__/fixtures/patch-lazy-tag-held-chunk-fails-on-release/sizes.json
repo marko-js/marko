@@ -14,15 +14,15 @@
     },
     "badge.mjs": {
       "min": 1248,
-      "brotli": 651
+      "brotli": 650
     },
     "child.mjs": {
       "min": 216,
       "brotli": 149
     },
     "shared": {
-      "min": 4437,
-      "brotli": 2329
+      "min": 4425,
+      "brotli": 2321
     }
   },
   "html": {

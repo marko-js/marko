@@ -12,10 +12,10 @@ import {
 } from "../../common/types";
 import {
   abortRun,
-  pendingEffects,
   rendering,
   run,
   runEffects,
+  runRenders,
   startRun,
 } from "../queue";
 import {
@@ -448,9 +448,6 @@ function runFlush(render: RenderData, apply: () => void): Applied {
     );
   }
   let rendered: unknown;
-  // Ahead of effects a settled await queued outside a run, so their errors stay
-  // the app's: it runs once every render is done.
-  pendingEffects.unshift((_: 0) => (rendered = 1), 0);
   try {
     renderData = render;
     // Entries apply as a render does: a live `<let>` keeps its value, and a
@@ -458,6 +455,10 @@ function runFlush(render: RenderData, apply: () => void): Applied {
     startRun();
     apply();
     const effects = render.m!([]);
+    runRenders();
+    // A render failure rejects the flush. After the heap drains, even an
+    // effect queued by an earlier await reports its error to the app.
+    rendered = 1;
     run();
     runEffects(effects);
   } catch (error) {

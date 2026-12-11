@@ -10,11 +10,11 @@
     },
     "route-play.mjs": {
       "min": 3457,
-      "brotli": 1688
+      "brotli": 1684
     },
     "shared": {
-      "min": 7611,
-      "brotli": 3623
+      "min": 7596,
+      "brotli": 3612
     }
   },
   "html": {

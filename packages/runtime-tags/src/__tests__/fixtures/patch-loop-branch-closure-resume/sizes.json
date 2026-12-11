@@ -9,12 +9,12 @@
       "brotli": 431
     },
     "route-cl.mjs": {
-      "min": 5040,
-      "brotli": 2462
+      "min": 5045,
+      "brotli": 2455
     },
     "shared": {
-      "min": 8060,
-      "brotli": 3779
+      "min": 8048,
+      "brotli": 3771
     }
   },
   "html": {

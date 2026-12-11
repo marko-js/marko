@@ -6,12 +6,12 @@
     },
     "template.marko.page.mjs": {
       "min": 1043,
-      "brotli": 577
+      "brotli": 578
     },
     "page.mjs": {
       "total": {
         "min": 2082,
-        "brotli": 1044
+        "brotli": 1040
       },
       "files": {
         "tags/box.marko": 192,
@@ -20,7 +20,7 @@
       }
     },
     "shared": {
-      "min": 13050,
+      "min": 13039,
       "brotli": 5835
     }
   },
