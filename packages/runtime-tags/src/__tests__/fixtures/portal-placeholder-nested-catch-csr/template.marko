@@ -1,0 +1,29 @@
+import { rejectAfter, resolveAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <let/on=false/>
+          <button id="on" onClick() { on = !on; }>toggle</button>
+          <if=on>
+            <portal="body" data-mode="outer-ph" class="dark"/>
+          </if>
+        </@placeholder>
+        <try>
+          <@catch>
+            <portal="body" data-mode="inner" class="dark"/>
+            <span class="caught">inner-caught</span>
+          </@catch>
+          <await|v|=rejectAfter(new Error("boom"), 1)>
+            <span>${v}</span>
+          </await>
+        </try>
+        <await|v|=resolveAfter("outer", 2)>
+          <span class="outer">${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

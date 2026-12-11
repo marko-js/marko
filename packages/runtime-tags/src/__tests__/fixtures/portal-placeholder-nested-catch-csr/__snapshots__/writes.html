@@ -1,0 +1,59 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main><!--M_[--><!--M_!^3--><!--M_[--><button
+      id=on>toggle</button><!--M_$5 a--><!--M_]5 b--><!--M_]1 P3 2--><!--M_!3--><!--M_]1 a 3-->
+  </main>
+  <t hidden M_=3>
+    <!--M_[--><!--M_!^b--><!--M_#c--><!--M_!b--><!--M_]3 a 4--><!--M_#d--></t>
+  <script>
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    M._.r = [_ => [3, {
+      P: _(2)
+    }, 1, {
+      c: !1
+    }], "a1 5"];
+    M._.j[3] = _ => {
+      _.push("_f 3")
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=c><!--M_*4--></t>
+  <t hidden M_=b><!--M_*4--><span class=caught>inner-caught</span></t>
+  <script>
+    M._.r.push(_ => [6, {
+      G: 3
+    }]);
+    M._.j.b = _ => {
+      ((p = M._.p[3], c, f = _ => {
+        ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.forEach(f => f()), d[
+          3] = 1))();
+        ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
+          "data-mode", "inner")))()
+      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
+      f())();
+      _.push("a2 6")
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=d><span class=outer>outer</span></t>
+  <script>
+    M._.r.push(_ => [3, {
+      Q: _._.a4
+    }]);
+    M._.w()
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+import { resolveAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <portal="body" class="loading"/>
+          <span>loading</span>
+        </@placeholder>
+        <portal="body" class="modal-open">
+          <div class="pb">early</div>
+        </portal>
+        <await|v|=resolveAfter("done", 1)>
+          <span>${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

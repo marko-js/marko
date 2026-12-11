@@ -1,0 +1,73 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main>
+    <!--M_[--><!--M_!^3--><span>loading</span><!--M_!3--><!--M_]1 #text/0 3-->
+  </main>
+  <t hidden M_=3><!--M_#b--></t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("loading")) throw new Error(
+        "The class `loading` is already present on `<portal=\"body\">`.");
+      e.classList.add("loading")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    M._.r = [_ => [3, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-sibling-body/template.marko_2*content"
+        ]
+    }]];
+    M._.j[3] = _ => {
+      document.body.classList.remove("loading");
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("modal-open")) throw new Error(
+          "The class `modal-open` is already present on `<portal=\"body\">`."
+          );
+        e.classList.add("modal-open")
+      })();
+      _.push(
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-sibling-body/template.marko_1_#portal_resume#1/portal 3"
+        )
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=b><span>done</span></t>
+  <t hidden M_=c><!--M_[-->
+    <div class=pb>early</div><!--M_]3 #portal/2 4-->
+  </t>
+  <script>
+    ((s = document.currentScript, p = s, f = (r, o) => o = {
+      i: 1,
+      r,
+      c: _ => --o.i
+    }, t) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.c = f(3);
+    })();
+    M._.j.c = _ => {
+      _.push("_portalBranch 4")
+    };
+    M._.w()
+  </script>
+</body>
+
+</html>

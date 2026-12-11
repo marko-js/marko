@@ -1,0 +1,106 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main>
+    <!--M_[--><!--M_!^3--><span>outer-ph</span><!--M_!3--><!--M_]1 #text/0 3-->
+  </main>
+  <t hidden M_=3>
+    <!--M_[--><!--M_!^5--><span>inner-ph</span><!--M_!5--><!--M_]3 #text/0 5--><!--M_#b-->
+  </t>
+  <t hidden M_=5><!--M_#c--></t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("dark")) throw new Error(
+        "The class `dark` is already present on `<portal=\"body\">`.");
+      e.classList.add("dark");
+      if (e.hasAttribute("data-mode")) throw new Error(
+        "The attribute `data-mode` is already set on `<portal=\"body\">`."
+        );
+      e.setAttribute("data-mode", "outer-ph")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    M._.j[3] = _ => {
+      ((e = document.body) => (e.classList.remove("dark"), e.removeAttribute(
+        "data-mode")))();
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("inner-ph")) throw new Error(
+          "The class `inner-ph` is already present on `<portal=\"body\">`."
+          );
+        e.classList.add("inner-ph");
+        if (e.hasAttribute("data-mode")) throw new Error(
+          "The attribute `data-mode` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-mode", "inner-ph")
+      })()
+    };
+    M._.j[5] = _ => {
+      ((p = M._.p[3], c, f = _ => {
+        ((e = document.body) => (e.classList.remove("inner-ph"), e
+          .removeAttribute("data-mode")))()
+      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
+      f())()
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=c><span class=inner>inner</span></t>
+  <script>
+    M._.r = [_ => [5, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_4*content"
+        ]
+    }, 2, {
+      "Portal:0": 1,
+      "#ClosestBranchId": 5
+    }]];
+    M._.j.c = _ => {
+      ((p = M._.p[3], c, f = _ => {
+        ((e = document.body) => {
+          if (!e) throw new Error(
+            "The `<portal>` target \"body\" did not match any element in the document."
+            );
+          if (e.classList.contains("dark")) throw new Error(
+            "The class `dark` is already present on `<portal=\"body\">`."
+            );
+          e.classList.add("dark");
+          if (e.hasAttribute("data-mode")) throw new Error(
+            "The attribute `data-mode` is already set on `<portal=\"body\">`."
+            );
+          e.setAttribute("data-mode", "inner")
+        })()
+      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
+      f())();
+      _.push(
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_5_#portal_resume#1/portal 8"
+        )
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=b><span class=outer>outer</span></t>
+  <script>
+    M._.r.push(_ => [3, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_2*content"
+        ]
+    }]);
+    M._.w()
+  </script>
+</body>
+
+</html>

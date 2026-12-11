@@ -710,7 +710,10 @@ export function tryBoundary(
       if (boundary.aborted) return;
       // A reordered catch names the try's branch for the client to adopt it into.
       if (bodyEnd.consumed || !inOrder) {
-        catchChunk.reorderBranch = catchChunk.phBranchId = branchId;
+        catchChunk.reorderBranch = branchId;
+        if (bodyBoundary.pendingTry?.stateful) {
+          catchChunk.phBranchId = branchId;
+        }
       }
 
       if (bodyEnd.consumed) {

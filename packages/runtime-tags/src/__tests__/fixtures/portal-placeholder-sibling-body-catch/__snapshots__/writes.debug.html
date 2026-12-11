@@ -1,0 +1,74 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main>
+    <!--M_[--><!--M_!^b--><!--M_!^3--><span>loading</span><!--M_!3--><!--M_!b--><!--M_]1 #text/0 3-->
+  </main>
+  <t hidden M_=3><!--M_#c--></t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("loading")) throw new Error(
+        "The class `loading` is already present on `<portal=\"body\">`.");
+      e.classList.add("loading")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    M._.r = [_ => [3, {
+      "#CatchContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-sibling-body-catch/template.marko_3*content"
+        ],
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-sibling-body-catch/template.marko_2*content"
+        ]
+    }]];
+    M._.j[3] = _ => {
+      document.body.classList.remove("loading");
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("modal-open")) throw new Error(
+          "The class `modal-open` is already present on `<portal=\"body\">`."
+          );
+        e.classList.add("modal-open")
+      })();
+      _.push(
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-sibling-body-catch/template.marko_1_#portal_resume#1/portal 3"
+        )
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=c></t>
+  <t hidden M_=b><!--M_*3--><span>caught</span></t>
+  <script>
+    M._.r.push(_ => [3, {
+      "#CatchContent": 0,
+      "#PlaceholderContent": 0
+    }]);
+    M._.j.b = _ => {
+      document.body.classList.remove("loading", "modal-open");
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("errored")) throw new Error(
+          "The class `errored` is already present on `<portal=\"body\">`."
+          );
+        e.classList.add("errored")
+      })()
+    };
+    M._.w()
+  </script>
+</body>
+
+</html>

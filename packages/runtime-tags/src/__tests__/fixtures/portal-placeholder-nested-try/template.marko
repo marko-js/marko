@@ -1,0 +1,27 @@
+import { resolveAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <portal="body" data-mode="outer-ph" class="dark"/>
+          <span>outer-ph</span>
+        </@placeholder>
+        <try>
+          <@placeholder>
+            <portal="body" data-mode="inner-ph" class="inner-ph"/>
+            <span>inner-ph</span>
+          </@placeholder>
+          <await|v|=resolveAfter("inner", 1)>
+            <portal="body" data-mode=v class="dark"/>
+            <span class="inner">${v}</span>
+          </await>
+        </try>
+        <await|v|=resolveAfter("outer", 2)>
+          <span class="outer">${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

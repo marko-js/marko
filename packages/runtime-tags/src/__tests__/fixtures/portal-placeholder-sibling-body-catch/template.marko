@@ -1,0 +1,24 @@
+import { rejectAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <portal="body" class="loading"/>
+          <span>loading</span>
+        </@placeholder>
+        <@catch>
+          <portal="body" class="errored"/>
+          <span>caught</span>
+        </@catch>
+        <portal="body" class="modal-open">
+          <div class="pb">early</div>
+        </portal>
+        <await|v|=rejectAfter(new Error("boom"), 1)>
+          <span>${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

@@ -31,8 +31,8 @@
   <t hidden M_=b><!--M_*3--><span>caught</span></t>
   <script>
     M._.j.b = _ => {
-      ((d = M._.d ||= {}, k = 3) => d[k] != 1 && (d[k]?.forEach(f => f()), d[
-        k] = 1))();
+      ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.forEach(f => f()), d[3] = 1))
+      ();
       ((e = document.body) => {
         if (!e) throw new Error(
           "The `<portal>` target \"body\" did not match any element in the document."
