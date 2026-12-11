@@ -64,10 +64,33 @@ export function _fill_let<T>(
   fn?: SignalFn,
   fillFn?: SignalFn | 0,
 ) {
-  return fill(key, _let<T>(id, fn), id, fillFn);
+  const signal = fill(key, _let<T>(id, fn), id, fillFn);
+  if (MARKO_DEBUG) {
+    // A fill is the first value until its scope's render sets it again in that run, as a later
+    // fill's render does in an `<await>` body its patches wait in: optimized builds take it too.
+    const valueAccessor = (id as string).slice(
+      0,
+      (id as string).lastIndexOf("/"),
+    );
+    const applyFill = patchFills[key];
+    const filled = new WeakMap<Scope, number>();
+    patchFills[key] = (scope, value) => {
+      filled.set(scope, runId);
+      applyFill(scope, value);
+    };
+    return ((scope: Scope, value: T) => {
+      if (scope[AccessorProp.Gen] === runId && filled.get(scope) === runId) {
+        scope[valueAccessor] = value;
+        fn?.(scope);
+        return value;
+      }
+      return signal(scope, value);
+    }) as typeof signal;
+  }
+  return signal;
 }
-// A fill is the controller's value, never an assignment the handler takes. A scope its flush
-// created holds the fill's value as it first renders, so its controller sets only the handler.
+// A fill is the controller's value, never an assignment the handler takes. As its scope first
+// renders, its controller sets the handler, and a value a later fill's render brings.
 export function _fill_let_change<T>(
   key: string,
   id: EncodedAccessor,
@@ -94,7 +117,9 @@ export function _fill_let_change<T>(
           }
           controlled!.add(scope);
         }
-        return (scope[valueChangeAccessor] = valueChange);
+        if (scope[valueAccessor] === value) {
+          return (scope[valueChangeAccessor] = valueChange);
+        }
       }
       return signal(scope, value, valueChange);
     },
