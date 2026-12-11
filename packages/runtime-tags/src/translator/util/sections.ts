@@ -652,12 +652,11 @@ function isStartMarked(
   const tagSection = nodeBinding.section;
   return (
     branch.kind === "try" ||
-    (branch.kind === "portal"
-      ? false
-      : branch.kind === "await"
+    (branch.kind !== "portal" &&
+      (branch.kind === "await"
         ? isAlwaysWritten(tagSection, section.reason, content)
         : isAlwaysWritten(tagSection, getBranchWriteReason(section), content) &&
-          isAlwaysWritten(tagSection, getWriteReason(nodeBinding), content))
+          isAlwaysWritten(tagSection, getWriteReason(nodeBinding), content)))
   );
 }
 

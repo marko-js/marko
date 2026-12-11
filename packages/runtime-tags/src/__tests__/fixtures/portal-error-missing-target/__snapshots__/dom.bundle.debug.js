@@ -1,10 +1,15 @@
 // template.marko
 const $template = "";
 const $walks = "";
-_script("__tests__/template.marko_0_#portal_resume#0/portal", ($scope) => {
-	_portal_seed($scope, 0, _portal_el("#does-not-exist"), (e) => e.classList.remove("dark"));
-});
+function $portal_cleanup($scope) {
+	const el = _portal_query("#does-not-exist");
+	if (el) {
+		el.classList.remove("dark");
+	}
+}
+_script("__tests__/template.marko_0_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 function $setup($scope) {
-	_portal_class_item($scope, 0, _portal_el("#does-not-exist"), "dark", 1);
+	_portal_cleanup($scope, $portal_cleanup);
+	_portal_with($scope, "#does-not-exist", (el) => _portal_class_add(el, "dark"));
 }
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", "", "", $setup);

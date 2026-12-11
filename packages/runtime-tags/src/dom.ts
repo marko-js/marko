@@ -90,17 +90,22 @@ export {
 export {
   _portal,
   _portal_attr,
+  _portal_attr_add,
   _portal_class,
+  _portal_class_add,
+  _portal_class_cleanup,
   _portal_class_item,
-  _portal_class_names,
-  _portal_class_resume,
   _portal_cleanup,
   _portal_el,
   _portal_on,
-  _portal_seed,
+  _portal_query,
+  _portal_resolve,
   _portal_style,
+  _portal_style_add,
+  _portal_style_cleanup,
   _portal_style_item,
-  _portal_style_resume,
+  _portal_style_remove,
+  _portal_with,
 } from "./dom/portal";
 export { run } from "./dom/queue";
 export {

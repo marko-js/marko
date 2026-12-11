@@ -1,0 +1,22 @@
+<button id=swap>Swap</button><!--M_$1 #button/0-->
+<script>
+  ((e = document.body) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"body\" did not match any element in the document."
+      );
+    if (e.classList.contains("extra")) throw new Error(
+      "The class `extra` is already present on `<portal=\"body\">`.");
+    e.classList.add("extra");
+    if (e.style.getPropertyValue("color")) throw new Error(
+      "The style property `color` is already set on `<portal=\"body\">`.");
+    e.style.setProperty("color", "red")
+  })();
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+      "Portal:0": "extra",
+      "Portal:1": "color: red"
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-root-opaque/template.marko_0 1"
+  ];
+  M._.w()
+</script>

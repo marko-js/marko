@@ -1,23 +1,27 @@
 import {
-  assertPortalElement,
   assertUniqueClassNames,
   assertUniqueStyleProperties,
   assertValidAttrValue,
   assertValidPortalTarget,
 } from "../common/errors";
 import {
+  IMPORTANT_REG,
   isNotNullishOrFalse,
+  parseStyleDecls,
+  SIMPLE_ID_REG,
   stringifyClassEntry,
   stringifyStyleEntry,
   toDelimitedString,
 } from "../common/helpers";
 import { PORTAL_BRANCH_REGISTER_ID } from "../common/meta";
+import { push } from "../common/opt";
 import { type Accessor, ResumeSymbol } from "../common/types";
 import { _escape_script } from "./content";
 import { toAccess } from "./serializer";
 import {
   $chunk,
   _resume_branch,
+  _scope,
   _scope_id,
   _script,
   Chunk,
@@ -25,7 +29,10 @@ import {
   isInResumedBranch,
   kBranchId,
   kInPlaceholder,
+  kInPortalBody,
+  type PartialScope,
   withBranchId,
+  withContext,
 } from "./writer";
 
 export interface PortalOps {
@@ -34,9 +41,6 @@ export interface PortalOps {
   styles?: [prop: string, val: string][];
   attrs?: [name: string, val: string][];
 }
-
-const SIMPLE_ID_REG = /^#[a-zA-Z0-9_-]+$/;
-const IMPORTANT_REG = /\s*!important\s*$/i;
 
 export function quoteScriptString(str: string) {
   return _escape_script(JSON.stringify(str));
@@ -266,15 +270,8 @@ export function serializePortalBodyUndo(
   return `((l=${runtimePrefix}.l,d=document.createElement("t"),a,b,n)=>{for(const i of ${quoteScriptString(ids.join(" "))}.split(" ")){for(a=l["^"+i],b=l[i];a&&a!=b;a=n)n=a.nextSibling,d.append(a);b&&d.append(b)}})()`;
 }
 
-export function _portal_class(target: unknown, value: unknown) {
-  if (MARKO_DEBUG) {
-    assertValidPortalTarget(target);
-    assertUniqueClassNames(value);
-  }
-  const str = toDelimitedString(value, " ", stringifyClassEntry);
-  if (!str) return;
-  const ops = getOps(target as string);
-  const tokens = str.split(/\s+/).filter(Boolean);
+function addPortalClasses(target: string, tokens: string[]) {
+  const ops = getOps(target);
   if (MARKO_DEBUG && ops.classes) {
     for (const c of tokens) {
       if (ops.classes.includes(c)) {
@@ -287,15 +284,43 @@ export function _portal_class(target: unknown, value: unknown) {
   (ops.classes ||= []).push(...tokens);
 }
 
+export function _portal_class_item(
+  target: unknown,
+  names: string,
+  value: unknown,
+): 0 | 1 {
+  if (MARKO_DEBUG) {
+    assertValidPortalTarget(target);
+  }
+  if (!value) return 0;
+  const tokens = names.split(/\s+/).filter(Boolean);
+  if (!tokens.length) return 0;
+  addPortalClasses(target as string, tokens);
+  return 1;
+}
+
+export function _portal_class(target: unknown, value: unknown): string {
+  if (MARKO_DEBUG) {
+    assertValidPortalTarget(target);
+    assertUniqueClassNames(value);
+  }
+  const str = toDelimitedString(value, " ", stringifyClassEntry);
+  if (!str) return "";
+  const tokens = str.split(/\s+/).filter(Boolean);
+  if (!tokens.length) return "";
+  addPortalClasses(target as string, tokens);
+  return tokens.join(" ");
+}
+
 export function _portal_style_item(
   target: unknown,
   prop: string,
   value: unknown,
-) {
+): 0 | 1 {
   if (MARKO_DEBUG) {
     assertValidPortalTarget(target);
   }
-  if (!(value || value === 0)) return;
+  if (!(value || value === 0)) return 0;
   const ops = getOps(target as string);
   if (MARKO_DEBUG && ops.styles?.some(([p]) => p === prop)) {
     throw new Error(
@@ -303,18 +328,21 @@ export function _portal_style_item(
     );
   }
   (ops.styles ||= []).push([prop, value + ""]);
+  return 1;
 }
 
-export function _portal_style(target: unknown, value: unknown) {
+export function _portal_style(target: unknown, value: unknown): string {
   if (MARKO_DEBUG) {
     assertValidPortalTarget(target);
     assertUniqueStyleProperties(value);
   }
   const str = toDelimitedString(value, ";", stringifyStyleEntry);
-  if (!str) return;
+  if (!str) return "";
+  const decls = parseStyleDecls(str);
+  if (!decls.length) return "";
   const ops = getOps(target as string);
   const styles = (ops.styles ||= []);
-  for (const [prop, val] of parseStyleDecls(str)) {
+  for (const [prop, val] of decls) {
     if (MARKO_DEBUG && styles.some(([p]) => p === prop)) {
       throw new Error(
         `The style property \`${prop}\` is already set on \`<portal=${JSON.stringify(target)}>\` by another \`<portal>\`.`,
@@ -322,14 +350,19 @@ export function _portal_style(target: unknown, value: unknown) {
     }
     styles.push([prop, val]);
   }
+  return str;
 }
 
-export function _portal_attr(target: unknown, name: string, value: unknown) {
+export function _portal_attr(
+  target: unknown,
+  name: string,
+  value: unknown,
+): 0 | 1 {
   if (MARKO_DEBUG) {
     assertValidPortalTarget(target);
     assertValidAttrValue(name, value);
   }
-  if (!isNotNullishOrFalse(value)) return;
+  if (!isNotNullishOrFalse(value)) return 0;
   const ops = getOps(target as string);
   if (MARKO_DEBUG && ops.attrs?.some(([a]) => a === name)) {
     throw new Error(
@@ -337,21 +370,26 @@ export function _portal_attr(target: unknown, name: string, value: unknown) {
     );
   }
   (ops.attrs ||= []).push([name, value === true ? "" : value + ""]);
+  return 1;
 }
 
 export function _portal_resume(
   scopeId: number,
   registryId: string,
-  always?: 1,
+  hasWork: unknown,
+  scopeProps?: PartialScope,
+  writeForUpdate?: unknown,
 ) {
   const { state } = $chunk.boundary;
-  if (
-    !getContext(kInPlaceholder) &&
-    (always || isInResumedBranch() || state.embedded)
-  ) {
+  const removable =
+    !getContext(kInPlaceholder) && (isInResumedBranch() || !!state.embedState);
+  if (removable && (hasWork || writeForUpdate)) {
     ensureEmbedAnchor(state);
+    if (hasWork && scopeProps) _scope(scopeId, scopeProps);
     _resume_branch(scopeId);
     _script(scopeId, registryId);
+  } else if (writeForUpdate && hasWork && scopeProps) {
+    _scope(scopeId, scopeProps);
   }
 }
 
@@ -371,73 +409,40 @@ export function _portal_body(
   const portalChunk = new Chunk(boundary, null, chunk.context, chunk.channel);
   portalChunk.portalTarget = target as string;
   portalChunk.reorderBranch = (chunk.context?.[kBranchId] as number) || 0;
+  const inPlaceholder = !!chunk.context?.[kInPlaceholder];
+  if (inPlaceholder) state.captureContext(portalChunk);
 
   if (
     scopeId !== undefined &&
-    !getContext(kInPlaceholder) &&
-    (dynamicTarget || isInResumedBranch() || state.embedded)
+    !inPlaceholder &&
+    (dynamicTarget || isInResumedBranch() || state.embedState)
   ) {
     ensureEmbedAnchor(state);
     const branchId = _scope_id();
-    portalChunk.render(() => {
-      $chunk.writeHTML(state.mark(ResumeSymbol.BranchStart, ""));
-      withBranchId(branchId, content);
-      $chunk.writeHTML(
-        state.mark(
-          ResumeSymbol.BranchEnd,
-          scopeId + " " + accessor + " " + branchId,
-        ),
-      );
-      _script(branchId, PORTAL_BRANCH_REGISTER_ID);
-    });
+    portalChunk.render(() =>
+      withContext(kInPortalBody, true, () => {
+        $chunk.writeHTML(state.mark(ResumeSymbol.BranchStart, ""));
+        withBranchId(branchId, content);
+        $chunk.writeHTML(
+          state.mark(
+            ResumeSymbol.BranchEnd,
+            scopeId + " " + accessor + " " + branchId,
+          ),
+        );
+        _script(branchId, PORTAL_BRANCH_REGISTER_ID);
+      }),
+    );
   } else {
-    portalChunk.render(content);
+    portalChunk.render(() => withContext(kInPortalBody, true, content));
   }
 
-  (chunk.portalBodies ||= []).push(portalChunk);
+  chunk.portalBodies = push(chunk.portalBodies, portalChunk);
 }
 
 function ensureEmbedAnchor(state: typeof $chunk.boundary.state) {
-  if (state.embedded && !state.hasEmbedAnchor && !$chunk.portalTarget) {
-    state.hasEmbedAnchor = true;
+  if (state.embedState === 1 && !getContext(kInPortalBody)) {
+    state.embedState = 2;
     state.needsWalkerRuntime = true;
     $chunk.writeHTML(state.mark(ResumeSymbol.ReorderStart, ""));
   }
-}
-
-// Unused in SSR (kept for type parity with client assert if needed).
-export { assertPortalElement };
-
-const styleDeclTokenReg =
-  /\\[\s\S]|"(?:\\[\s\S]|[^"\\])*"?|'(?:\\[\s\S]|[^'\\])*'?|[():;]/g;
-function parseStyleDecls(declarations: string): [string, string][] {
-  const result: [string, string][] = [];
-  let depth = 0;
-  let start = 0;
-  let colon = -1;
-  for (const { 0: token, index } of declarations.matchAll(styleDeclTokenReg)) {
-    if (token === "(") {
-      depth++;
-    } else if (token === ")") {
-      depth--;
-    } else if (!depth) {
-      if (token === ";") {
-        if (colon >= 0) {
-          const prop = declarations.slice(start, colon).trim();
-          const val = declarations.slice(colon + 1, index).trim();
-          if (prop && val) result.push([prop, val]);
-          colon = -1;
-        }
-        start = index + 1;
-      } else if (token === ":" && colon < 0) {
-        colon = index;
-      }
-    }
-  }
-  if (colon >= 0) {
-    const prop = declarations.slice(start, colon).trim();
-    const val = declarations.slice(colon + 1).trim();
-    if (prop && val) result.push([prop, val]);
-  }
-  return result;
 }

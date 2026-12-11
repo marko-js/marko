@@ -1,0 +1,37 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <div class=target-box></div><button
+    id=toggle>Toggle</button><!--M_$1 #button/0-->
+  <script nonce=abc123>
+    ((e = document.querySelector(".target-box")) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \".target-box\" did not match any element in the document."
+        );
+      if (e.style.getPropertyValue("--x")) throw new Error(
+        "The style property `--x` is already set on `<portal=\".target-box\">`."
+        );
+      e.style.setProperty("--x", "10px");
+      if (e.style.getPropertyValue("color")) throw new Error(
+        "The style property `color` is already set on `<portal=\".target-box\">`."
+        );
+      e.style.setProperty("color", "red", "important")
+    })();
+    WALKER_RUNTIME("M")("_");
+    M._.r = [_ => [0, {
+        cspNonce: "abc123"
+      }, {
+        "Portal:0": 1,
+        important: !0
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-important-and-nonce/template.marko_0 1"
+    ];
+    M._.w()
+  </script>
+</body>
+
+</html>

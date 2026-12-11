@@ -6,7 +6,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let count = 0;
 	_html(`<html lang=en><head><title>x</title>${_flush_head()}</head><body><main>`);
 	_portal_class("body", "from-main");
-	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#1/portal");
+	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#1/portal", 1);
 	_portal_body("body", () => {
 		const $scope1_id = _scope_id();
 		_html(`<div class=modal><button class=inc>${_text_mark($scope1_id, "#text/1", count)}</button>${_el_mark($scope1_id, "#button/0")}`);

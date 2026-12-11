@@ -1,9 +1,11 @@
 // template.marko
 const $template = "<html lang=en><head><title>x</title></head><body><main><button class=toggle>toggle</button><!></main><footer>end</footer></body></html>";
 const $walks = "DbE b%n";
-_script("__tests__/template.marko_1_#portal_resume#0/portal", ($scope) => {
-	_portal_seed($scope, 0, _portal_el("body", 1), (e) => e.classList.remove("modal-open"));
-});
+function $portal_cleanup($scope) {
+	const el = document.body;
+	el.classList.remove("modal-open");
+}
+_script("__tests__/template.marko_1_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $portal_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/1"], $scope._._.count), ($scope) => $scope._._, "__tests__/template.marko_2_count#0:3/subscribe");
 const $portal_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope._._, +$scope._._.count + 1);
@@ -14,8 +16,9 @@ const $portal_content__setup = ($scope) => {
 };
 const $if_content__portal = /*@__PURE__*/ _portal("#portal/1", "<div class=modal><button class=inc> </button></div>", "D D ", $portal_content__setup);
 const $if_content__setup = ($scope) => {
-	_portal_class_item($scope, 0, _portal_el("body", 1), "modal-open", 1);
-	$if_content__portal($scope, _portal_el("body", 1));
+	_portal_cleanup($scope, $portal_cleanup);
+	_portal_class_add(document.body, "modal-open");
+	$if_content__portal($scope, document.body);
 };
 const $if = /*@__PURE__*/ _if("#text/1", 0, 0, $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/2", ($scope) => $if($scope, $scope.open ? 0 : 1));

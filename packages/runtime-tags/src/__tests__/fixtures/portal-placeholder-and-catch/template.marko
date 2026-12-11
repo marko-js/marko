@@ -1,0 +1,25 @@
+import { rejectAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <portal="body" class="loading" data-phase="loading">
+            <div class="ph-banner">Loading...</div>
+          </portal>
+          <span>loading</span>
+        </@placeholder>
+        <@catch|err|>
+          <portal="body" class="errored" data-phase="error">
+            <div class="err-banner">${err.message}</div>
+          </portal>
+          <span>error: ${err.message}</span>
+        </@catch>
+        <await|v|=rejectAfter(new Error("fail"), 1)>
+          <span>${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

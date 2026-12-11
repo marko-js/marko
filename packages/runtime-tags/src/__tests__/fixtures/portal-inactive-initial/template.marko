@@ -1,0 +1,7 @@
+<let/show=true/>
+<let/on=false/>
+<if=show>
+  <portal="body" class={ x: on } data-x=(on && "yes") style={ "--y": on && "1" }/>
+</if>
+<button id="on" onClick() { on = !on }>On</button>
+<button id="show" onClick() { show = !show }>Show</button>

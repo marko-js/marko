@@ -6,7 +6,7 @@ var template_default = _template("a", (input) => {
 	_portal_class("body", "embed-open");
 	_portal_attr("body", "data-embed", "1");
 	_portal_style("body", "--embed: 1");
-	_portal_resume($scope0_id, "a0");
+	_portal_resume($scope0_id, "a0", 1);
 	_portal_body("body", () => {
 		_scope_id();
 		_html("<div class=embed-modal>Modal</div>");

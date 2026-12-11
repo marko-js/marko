@@ -14,22 +14,24 @@
       .setAttribute("data-slot", "yes")))();
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
-    ((s = document.currentScript, p = s, t) => {
-      for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+    ((s = document.currentScript, p = s, f = (r, o) => o = {
+      i: 1,
+      r,
+      c: _ => --o.i
+    }, t) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
       t = document.getElementById("a");
       M._.l.b = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.b = {
-        r: "",
-        c: Boolean
-      };
+      M._.p.b = f("");
     })();
     M._.r = [_ => [1, {
+      S0: "#a",
       d: "#a",
       e: 0,
       f: new Set([_(3)])
     }, 1, {
       _: _(1)
-    }], "a0 1 a3 1"];
+    }], "a3 1"];
     M._.j.b = _ => {
       _.push("a1 3 _p 2")
     };

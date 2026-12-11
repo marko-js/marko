@@ -1,25 +1,30 @@
 // template.marko
 const $template = "<html lang=en><head><title>x</title></head><body><main><!></main></body></html>";
 const $walks = "DbE%n";
-_script("__tests__/template.marko_2_#portal_resume#1/portal", ($scope) => {
-	_portal_seed($scope, 0, _portal_el("body"), (e) => e.classList.remove("caught"));
-	if ("error") _portal_seed($scope, 1, _portal_el("body"), (e) => e.removeAttribute("data-state"));
-	_portal_style_resume($scope, 2, _portal_el("body"), "color: blue");
-});
-_script("__tests__/template.marko_1_#portal_resume#1/portal", ($scope) => {
-	_portal_seed($scope, 0, _portal_el("body"), (e) => e.classList.remove("tentative"));
-	if ("trying") _portal_seed($scope, 1, _portal_el("body"), (e) => e.removeAttribute("data-state"));
-	_portal_style_resume($scope, 2, _portal_el("body"), "color: red");
-});
+function $portal_cleanup($scope) {
+	const el = document.body;
+	el.classList.remove("caught");
+	el.removeAttribute("data-state");
+	_portal_style_remove(el, "color: blue");
+}
+_script("__tests__/template.marko_2_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
+function $portal_cleanup2($scope) {
+	const el = document.body;
+	el.classList.remove("tentative");
+	el.removeAttribute("data-state");
+	_portal_style_remove(el, "color: red");
+}
+_script("__tests__/template.marko_1_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $portal_content__err_message = /*@__PURE__*/ _closure_get("err_message/6", ($scope) => _text($scope["#text/0"], $scope._.err_message), 0, "__tests__/template.marko_3_err_message#2:5/subscribe");
 const $portal_content__setup = $portal_content__err_message;
 const $catch_content__portal = /*@__PURE__*/ _portal("#portal/2", "<div class=caught-banner> </div>", "D ", $portal_content__setup);
 const $catch_content__setup = ($scope) => {
-	_portal_class_item($scope, 0, _portal_el("body"), "caught", 1);
-	_portal_attr($scope, 1, _portal_el("body"), "data-state", "error");
-	_portal_style($scope, 2, _portal_el("body"), "color: blue");
-	$catch_content__portal($scope, _portal_el("body", 1));
+	_portal_cleanup($scope, $portal_cleanup);
+	_portal_class_add(document.body, "caught");
+	_portal_attr_add(document.body, "data-state", "error");
+	_portal_style_add(document.body, "color: blue");
+	$catch_content__portal($scope, document.body);
 };
 const $catch_content__err_message__closure = /*@__PURE__*/ _closure($portal_content__err_message);
 const $catch_content__err_message = /*@__PURE__*/ _const("err_message", ($scope) => {
@@ -32,11 +37,12 @@ const $try_content__portal = /*@__PURE__*/ _portal("#portal/2", "<div class=tent
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<p> </p>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $try_content__setup = ($scope) => {
-	_portal_class_item($scope, 0, _portal_el("body"), "tentative", 1);
-	_portal_attr($scope, 1, _portal_el("body"), "data-state", "trying");
-	_portal_style($scope, 2, _portal_el("body"), "color: red");
+	_portal_cleanup($scope, $portal_cleanup2);
+	_portal_class_add(document.body, "tentative");
+	_portal_attr_add(document.body, "data-state", "trying");
+	_portal_style_add(document.body, "color: red");
 	$await_content($scope);
-	$try_content__portal($scope, _portal_el("body", 1));
+	$try_content__portal($scope, document.body);
 	$try_content__await_promise($scope, rejectAfter(new Error("boom"), 1));
 };
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content__setup, 0, $catch_content);

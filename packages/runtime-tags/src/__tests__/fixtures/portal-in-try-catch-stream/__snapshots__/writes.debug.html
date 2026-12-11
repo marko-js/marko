@@ -61,17 +61,18 @@
       e.setAttribute("data-state", "error")
     })();
     REORDER_RUNTIME(M._);
-    ((s = document.currentScript, p = s, t) => {
-      for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+    ((s = document.currentScript, p = s, f = (r, o) => o = {
+      i: 1,
+      r,
+      c: _ => --o.i
+    }, t) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
       t = document.body;
       if (!t) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
         );
       M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.c = {
-        r: "",
-        c: Boolean
-      };
+      M._.p.c = f("");
     })();
     M._.r.push(_ => [2, {
       "#CatchContent": 0

@@ -26,6 +26,9 @@ export interface BranchScope extends Scope {
   [AccessorProp.DetachedAwait]: Renderer | 0 | undefined;
   [AccessorProp.PendingScopes]: Scope[] | void;
 }
+export interface Subscription<S extends Scope = Scope> {
+  delete(scope: S): void;
+}
 export interface Scope {
   [AccessorProp.Owner]: Scope | undefined;
   [AccessorProp.Global]: Record<string, unknown>;
@@ -39,7 +42,7 @@ export interface Scope {
   [AccessorProp.ClosestBranch]: BranchScope | undefined;
   [AccessorProp.ClosestBranchId]: number | undefined;
   [AccessorProp.PendingEffects]: Set<SignalFn> | null | undefined;
-  [AccessorProp.Subscriptions]: Set<Scope>[] | undefined;
+  [AccessorProp.Subscriptions]: Subscription<any>[] | undefined;
   [x: `___${string}`]: never;
   [x: string | number]: any;
   [x: symbol]: unknown;

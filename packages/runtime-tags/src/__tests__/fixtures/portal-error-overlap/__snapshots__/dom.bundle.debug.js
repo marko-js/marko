@@ -1,14 +1,20 @@
 // template.marko
 const $template = "<html lang=en><head><title>x</title></head><body></body></html>";
 const $walks = "b";
-_script("__tests__/template.marko_0_#portal_resume#0/portal", ($scope) => {
-	_portal_seed($scope, 0, _portal_el("body"), (e) => e.classList.remove("dup"));
-});
-_script("__tests__/template.marko_0_#portal_resume#1/portal", ($scope) => {
-	_portal_seed($scope, 1, _portal_el("body"), (e) => e.classList.remove("dup"));
-});
+function $portal_cleanup($scope) {
+	const el = document.body;
+	el.classList.remove("dup");
+}
+_script("__tests__/template.marko_0_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
+function $portal_cleanup2($scope) {
+	const el = document.body;
+	el.classList.remove("dup");
+}
+_script("__tests__/template.marko_0_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 function $setup($scope) {
-	_portal_class_item($scope, 0, _portal_el("body"), "dup", 1);
-	_portal_class_item($scope, 1, _portal_el("body"), "dup", 1);
+	_portal_cleanup($scope, $portal_cleanup);
+	_portal_class_add(document.body, "dup");
+	_portal_cleanup($scope, $portal_cleanup2);
+	_portal_class_add(document.body, "dup");
 }
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b", $setup);

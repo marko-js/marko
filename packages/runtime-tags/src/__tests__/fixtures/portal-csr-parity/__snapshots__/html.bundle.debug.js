@@ -8,20 +8,21 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let open = false;
 	let target = "body";
 	_html("<div id=slot></div>");
-	_portal_class("html", ["app", { "is-active": active }]);
-	_portal_attr("html", "data-mode", active ? "on" : "off");
-	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#4/portal");
-	_portal_class("body", { active });
-	_portal_style("body", { "--root": count });
-	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#5/portal");
+	_portal_class("html", "app");
+	const $portal_mask = _portal_class_item("html", "is-active", active) | _portal_attr("html", "data-mode", active ? "on" : "off") << 1;
+	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#4/portal", 1, { "Portal:0": $portal_mask }, 1);
+	const $portal_mask2 = _portal_class_item("body", "active", active) | _portal_style_item("body", "--root", count) << 1;
+	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#5/portal", $portal_mask2, { "Portal:1": $portal_mask2 }, 1);
 	_if(() => {
 		if (open) {
 			const $scope1_id = _scope_id();
-			_portal_class(target, { highlight: count > 1 });
-			_portal_style(target, { "--count": count });
-			_portal_attr(target, "data-count", count);
-			_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal", 1);
-			_portal_body(target, () => {
+			const $portal_target = target;
+			const $portal_mask3 = _portal_class_item($portal_target, "highlight", count > 1) | _portal_style_item($portal_target, "--count", count) << 1 | _portal_attr($portal_target, "data-count", count) << 2;
+			_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal", $portal_mask3, {
+				"Portal:1": $portal_target,
+				"Portal:0": $portal_mask3
+			}, 1);
+			_portal_body($portal_target, () => {
 				const $scope2_id = _scope_id();
 				_html(`<div class=modal><span class=val>${_text_mark($scope2_id, "#text/0", count)}</span><button id=inc>Inc</button>${_el_mark($scope2_id, "#button/1")}</div>`);
 				_script($scope2_id, "__tests__/template.marko_2");

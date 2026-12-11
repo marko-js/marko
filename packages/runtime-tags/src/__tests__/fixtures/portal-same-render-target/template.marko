@@ -1,0 +1,9 @@
+<id/slotId/>
+<let/show=true/>
+<div id=slotId/>
+<if=show>
+  <portal=`#${slotId}` class="ready">
+    <span class="inner">Teleported</span>
+  </portal>
+</if>
+<button id="toggle" onClick() { show = !show }>Toggle</button>

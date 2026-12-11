@@ -1,0 +1,30 @@
+<span>child</span><!--M_|1 #text/0 2--><button
+  id=toggle>Toggle</button><!--M_$1 #button/1-->
+<script>
+  ((e = document.body) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"body\" did not match any element in the document."
+      );
+    if (e.classList.contains("other")) throw new Error(
+      "The class `other` is already present on `<portal=\"body\">`.");
+    if (e.classList.contains("on")) throw new Error(
+      "The class `on` is already present on `<portal=\"body\">`.");
+    e.classList.add("other", "on");
+    if (e.style.getPropertyValue("--z")) throw new Error(
+      "The style property `--z` is already set on `<portal=\"body\">`.");
+    e.style.setProperty("--z", "10px");
+    if (e.hasAttribute("data-x")) throw new Error(
+      "The attribute `data-x` is already set on `<portal=\"body\">`.");
+    e.setAttribute("data-x", "hello")
+  })();
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+      show: !0
+    }, 1, {
+      "Portal:0": 13,
+      "#ClosestBranchId": 2
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-child-tag-cleanup/tags/child.marko_0_#portal_resume#0/portal 3 packages/runtime-tags/src/__tests__/fixtures/portal-child-tag-cleanup/template.marko_0 1"
+  ];
+  M._.w()
+</script>

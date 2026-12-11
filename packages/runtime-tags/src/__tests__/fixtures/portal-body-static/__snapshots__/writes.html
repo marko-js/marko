@@ -14,13 +14,10 @@
   </t>
   <script>
     document.body.classList.add("has-banner");
-    ((s = document.currentScript, p = s, q, t) => {
-      p = p.previousSibling;
+    ((s = document.currentScript, p = s.previousSibling, t) => {
       t = document.body;
-      q = p.nextSibling;
       t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
         .childNodes), p.remove());
-      p = q;
     })()
   </script>
 </body>

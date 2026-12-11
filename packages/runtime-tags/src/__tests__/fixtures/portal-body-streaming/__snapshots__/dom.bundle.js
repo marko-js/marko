@@ -1,7 +1,8 @@
 // template.marko
-_script("a1", ($scope) => {
-	_portal_seed($scope, 0, document.body, (e) => e.classList.remove("from-main"));
-});
+function $portal_cleanup($scope) {
+	document.body.classList.remove("from-main");
+}
+_script("a1", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $placeholder_content2 = _content("a4", "loading main");
 const $placeholder_content = _content("a0", "loading modal");
 const $portal_content__count = /*@__PURE__*/ _closure_get(4, ($scope) => _text($scope.b, $scope._.d), 0, "a3");

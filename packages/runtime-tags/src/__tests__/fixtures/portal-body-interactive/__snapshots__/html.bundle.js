@@ -10,7 +10,7 @@ var template_default = _template("a", (input) => {
 		{
 			const $scope1_id = _scope_id();
 			_portal_class("body", "modal-open");
-			_portal_resume($scope1_id, "a0");
+			_portal_resume($scope1_id, "a0", 1);
 			_portal_body("body", () => {
 				const $scope2_id = _scope_id();
 				_html(`<div class=modal><button class=inc>${_text_mark($scope2_id, "b", count)}</button>${_el_mark($scope2_id, "a")}</div>`);

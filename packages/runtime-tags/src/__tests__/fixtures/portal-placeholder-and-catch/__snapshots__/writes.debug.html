@@ -1,0 +1,96 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main>
+    <!--M_[--><!--M_!^b--><!--M_!^3--><span>loading</span><!--M_!3--><!--M_!b--><!--M_]1 #text/0 3-->
+  </main>
+  <t hidden M_=3><!--M_#e--></t>
+  <t hidden M_=d><!--M_!^c-->
+    <div class=ph-banner>Loading...</div><!--M_!c-->
+  </t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("loading")) throw new Error(
+        "The class `loading` is already present on `<portal=\"body\">`.");
+      e.classList.add("loading");
+      if (e.hasAttribute("data-phase")) throw new Error(
+        "The attribute `data-phase` is already set on `<portal=\"body\">`."
+        );
+      e.setAttribute("data-phase", "loading")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    ((s = document.currentScript, p = s, f = (r, o) => o = {
+      i: 1,
+      r,
+      c: _ => --o.i
+    }, t) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.d = f(2);
+    })();
+    M._.j[3] = _ => {
+      ((e = document.body) => (e.classList.remove("loading"), e
+        .removeAttribute("data-phase")))();
+      ((a = M._.l["^c"], b = M._.l.c, d = document.createElement("t"), n) => {
+        for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
+        b && d.append(b)
+      })()
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=e></t>
+  <t hidden M_=b><!--M_*3--><span>error: fail</span></t>
+  <t hidden M_=f>
+    <div class=err-banner>fail</div>
+  </t>
+  <script>
+    ((s = document.currentScript, p = s, f = (r, o) => o = {
+      i: 1,
+      r,
+      c: _ => --o.i
+    }, t) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      M._.l.f = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.f = f("");
+    })();
+    M._.j.b = _ => {
+      ((e = document.body) => (e.classList.remove("loading"), e
+        .removeAttribute("data-phase")))();
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("errored")) throw new Error(
+          "The class `errored` is already present on `<portal=\"body\">`."
+          );
+        e.classList.add("errored");
+        if (e.hasAttribute("data-phase")) throw new Error(
+          "The attribute `data-phase` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-phase", "error")
+      })()
+    };
+    M._.w()
+  </script>
+</body>
+
+</html>

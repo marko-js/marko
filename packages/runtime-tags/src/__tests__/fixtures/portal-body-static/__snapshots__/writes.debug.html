@@ -22,16 +22,13 @@
         );
       e.classList.add("has-banner")
     })();
-    ((s = document.currentScript, p = s, q, t) => {
-      p = p.previousSibling;
+    ((s = document.currentScript, p = s.previousSibling, t) => {
       t = document.body;
       if (!t) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
         );
-      q = p.nextSibling;
       t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
         .childNodes), p.remove());
-      p = q;
     })()
   </script>
 </body>

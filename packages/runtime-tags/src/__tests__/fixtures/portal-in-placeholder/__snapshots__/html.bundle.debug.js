@@ -10,8 +10,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope4_id = _scope_id();
 			_portal_class("body", "is-loaded");
 			_portal_attr("body", "data-status", "ready");
-			_portal_style("body", { "--phase": "1" });
-			_portal_resume($scope4_id, "__tests__/template.marko_4_#portal_resume#1/portal");
+			_portal_style("body", "--phase:1");
+			_portal_resume($scope4_id, "__tests__/template.marko_4_#portal_resume#1/portal", 1);
 			_portal_body("body", () => {
 				const $scope5_id = _scope_id();
 				_html(`<div class=loaded-banner>${_escape(v)}</div>`);
@@ -23,8 +23,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope2_id = _scope_id();
 		_portal_class("body", "is-loading");
 		_portal_attr("body", "data-status", "loading");
-		_portal_style("body", { "--phase": "0" });
-		_portal_resume($scope2_id, "__tests__/template.marko_2_#portal_resume#0/portal");
+		_portal_style("body", "--phase:0");
+		_portal_resume($scope2_id, "__tests__/template.marko_2_#portal_resume#0/portal", 1);
 		_portal_body("body", () => {
 			const $scope3_id = _scope_id();
 			_html("<div class=loading-banner>Loading...</div>");

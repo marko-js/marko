@@ -1,9 +1,11 @@
 // template.marko
 const $template = "<html lang=en><head><title>x</title></head><body><main><!></main><footer>end</footer></body></html>";
 const $walks = "DbE%n";
-_script("__tests__/template.marko_0_#portal_resume#1/portal", ($scope) => {
-	_portal_seed($scope, 0, _portal_el("body", 1), (e) => e.classList.remove("from-main"));
-});
+function $portal_cleanup($scope) {
+	const el = document.body;
+	el.classList.remove("from-main");
+}
+_script("__tests__/template.marko_0_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $placeholder_content2 = _content_resume("__tests__/template.marko_6*content", "loading main");
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<p class=main-res> </p>", "D ");
@@ -35,9 +37,10 @@ const $count = /*@__PURE__*/ _let("count/3", $count__closure);
 const $portal = /*@__PURE__*/ _portal("#portal/2", "<div class=modal><button class=inc> </button><!></div>", "D D l%", $portal_content__setup);
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content2);
 function $setup($scope) {
-	_portal_class_item($scope, 0, _portal_el("body", 1), "from-main", 1);
+	_portal_cleanup($scope, $portal_cleanup);
+	_portal_class_add(document.body, "from-main");
 	$count($scope, 0);
-	$portal($scope, _portal_el("body", 1));
+	$portal($scope, document.body);
 	$try($scope);
 }
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

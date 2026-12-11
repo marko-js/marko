@@ -10,7 +10,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (open) {
 			const $scope1_id = _scope_id();
 			_portal_class("body", "modal-open");
-			_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal");
+			_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal", 1);
 			_portal_body("body", () => {
 				const $scope2_id = _scope_id();
 				_html(`<div class=modal><button class=inc>${_text_mark($scope2_id, "#text/1", count)}</button>${_el_mark($scope2_id, "#button/0")}</div>`);

@@ -1,0 +1,9 @@
+<let/important=true/>
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <div class="target-box"/>
+    <portal=".target-box" style={ color: important ? "red !important" : "blue", "--x": "10px" }/>
+    <button id="toggle" onClick() { important = !important }>Toggle</button>
+  </body>
+</html>

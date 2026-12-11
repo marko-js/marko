@@ -1,0 +1,8 @@
+import Child from "./child.marko" with { load: "render" }
+<let/n=1/>
+<let/show=true/>
+<if=show>
+  <Child n=n/>
+</if>
+<button id="inc" onClick() { n++ }>+</button>
+<button id="toggle" onClick() { show = !show }>Toggle</button>

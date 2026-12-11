@@ -1,0 +1,38 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main></main>
+  <t hidden>
+    <div class=outer>
+      <p>inner</p>
+    </div>
+  </t>
+  <t hidden>
+    <meta name=portal-meta content=1>
+  </t>
+  <script>
+    ((s = document.currentScript, p = s, i = 2, q, t) => {
+      for (; i--;) p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      q = p.nextSibling;
+      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+        .childNodes), p.remove());
+      p = q;
+      t = document.head;
+      if (!t) throw new Error(
+        "The `<portal>` target \"head\" did not match any element in the document."
+        );
+      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+        .childNodes), p.remove());
+    })()
+  </script>
+</body>
+
+</html>

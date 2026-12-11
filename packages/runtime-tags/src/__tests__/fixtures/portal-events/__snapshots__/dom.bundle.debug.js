@@ -1,12 +1,12 @@
 // template.marko
 const $template = "<html lang=en><head><title>x</title></head><body><main><!><p class=counts><!>:<!></p><button class=hit>hit</button><button class=toggle>toggle</button></main></body></html>";
 const $walks = "DbE%bD%c%lb n";
-const $if_content__b__script = _script("__tests__/template.marko_1_b#0:5", ($scope) => _portal_on($scope, 0, _portal_el("body"), "click", function() {
+const $if_content__b__script = _script("__tests__/template.marko_1_b#0:5", ($scope) => _portal_on($scope, 0, document.body, "click", function() {
 	$b($scope._, +$scope._.b + 1);
 }));
 const $if_content__b = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__b__script);
 const $if_content__setup = $if_content__b;
-const $a__script = _script("__tests__/template.marko_0_a#4", ($scope) => _portal_on($scope, 0, _portal_el("body"), "click", function() {
+const $a__script = _script("__tests__/template.marko_0_a#4", ($scope) => _portal_on($scope, 0, document.body, "click", function() {
 	$a($scope, +$scope.a + 1);
 }));
 const $a = /*@__PURE__*/ _let("a/4", ($scope) => {

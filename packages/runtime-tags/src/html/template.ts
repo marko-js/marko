@@ -100,7 +100,7 @@ export function startRender(
   );
 
   if (template[RendererProp.Embed]) {
-    state.embedded = true;
+    state.embedState = 1;
     head.render(() =>
       writeWaitReady(template[RendererProp.Id]!, template, input),
     );

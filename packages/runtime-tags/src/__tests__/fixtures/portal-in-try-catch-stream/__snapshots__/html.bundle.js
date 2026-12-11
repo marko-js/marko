@@ -9,7 +9,7 @@ var template_default = _template("a", (input) => {
 		_portal_class("body", "tentative");
 		_portal_attr("body", "data-state", "trying");
 		_portal_style("body", "color: red");
-		_portal_resume($scope1_id, "a2");
+		_portal_resume($scope1_id, "a2", 1);
 		_portal_body("body", () => {
 			_scope_id();
 			_html("<div class=tentative-banner>Trying...</div>");
@@ -25,7 +25,7 @@ var template_default = _template("a", (input) => {
 		_portal_class("body", "caught");
 		_portal_attr("body", "data-state", "error");
 		_portal_style("body", "color: blue");
-		_portal_resume($scope2_id, "a0");
+		_portal_resume($scope2_id, "a0", 1);
 		_portal_body("body", () => {
 			const $scope3_id = _scope_id();
 			_html(`<div class=caught-banner>${_text_mark($scope3_id, "a", err.message, $wg__err_message)}</div>`);

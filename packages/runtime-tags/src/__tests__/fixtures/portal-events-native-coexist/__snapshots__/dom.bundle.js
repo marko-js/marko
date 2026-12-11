@@ -1,5 +1,5 @@
 // template.marko
-const $if_content__log__script = _script("a1", ($scope) => _portal_on($scope, 0, document.getElementById("box"), "click", function() {
+const $if_content__log__script = _script("a1", ($scope) => _portal_on($scope, 0, _portal_el("#box"), "click", function() {
 	$log($scope._, [...$scope._.i, "portal"]);
 }));
 const $if_content__log = /*@__PURE__*/ _if_closure(3, 0, $if_content__log__script);

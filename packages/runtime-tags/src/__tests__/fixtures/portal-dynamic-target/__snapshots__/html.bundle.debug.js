@@ -6,10 +6,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let target = "#a";
 	let count = 0;
 	_html(`<html lang=en><head><title>x</title>${_flush_head()}</head><body><div id=a></div><div id=b></div><button class=move>move</button>${_el_mark($scope0_id, "#button/0")}`);
-	_portal_class(target, "active");
-	_portal_attr(target, "data-slot", "yes");
-	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#1/portal", 1);
-	_portal_body(target, () => {
+	const $portal_target = target;
+	_portal_class($portal_target, "active");
+	_portal_attr($portal_target, "data-slot", "yes");
+	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#1/portal", 1, { "Portal:0": $portal_target }, 1);
+	_portal_body($portal_target, () => {
 		const $scope1_id = _scope_id();
 		_html(`<button class=inc>${_text_mark($scope1_id, "#text/1", count)}</button>${_el_mark($scope1_id, "#button/0")}`);
 		_script($scope1_id, "__tests__/template.marko_1");

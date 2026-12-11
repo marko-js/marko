@@ -18,7 +18,7 @@ declare module "@marko/compiler/dist/types" {
   export interface ProgramExtra {
     isInteractive?: boolean;
     hasClientStatement?: boolean;
-    hasPortal?: boolean;
+    hasUnmountCleanup?: boolean;
     page?: boolean;
   }
 }
@@ -170,7 +170,8 @@ const builder = {
 
     const isEmbed = !entryFile.path.node.extra.page;
     const init =
-      !!programExtra.isInteractive || (isEmbed && !!programExtra.hasPortal);
+      !!programExtra.isInteractive ||
+      (isEmbed && !!programExtra.hasUnmountCleanup);
     const hasClientStatement = !!programExtra.hasClientStatement;
     // The topmost templates with client side work or resumes are what the
     // bundle links; everything below one of them arrives through its imports.

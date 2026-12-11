@@ -187,6 +187,41 @@ export function getStyleProperties(declarations: string) {
 const styleTokenReg =
   /\\[\s\S]|"(?:\\[\s\S]|[^"\\])*"?|'(?:\\[\s\S]|[^'\\])*'?|[():;]/g;
 
+export const IMPORTANT_REG = /\s*!important\s*$/i;
+export const SIMPLE_ID_REG = /^#[a-zA-Z_][a-zA-Z0-9_-]*$/;
+
+export function parseStyleDecls(declarations: string): [string, string][] {
+  const result: [string, string][] = [];
+  let depth = 0;
+  let start = 0;
+  let colon = -1;
+  for (const { 0: token, index } of declarations.matchAll(styleTokenReg)) {
+    if (token === "(") {
+      depth++;
+    } else if (token === ")") {
+      depth--;
+    } else if (!depth) {
+      if (token === ";") {
+        if (colon >= 0) {
+          const prop = declarations.slice(start, colon).trim();
+          const val = declarations.slice(colon + 1, index).trim();
+          if (prop && val) result.push([prop, val]);
+          colon = -1;
+        }
+        start = index + 1;
+      } else if (token === ":" && colon < 0) {
+        colon = index;
+      }
+    }
+  }
+  if (colon >= 0) {
+    const prop = declarations.slice(start, colon).trim();
+    const val = declarations.slice(colon + 1).trim();
+    if (prop && val) result.push([prop, val]);
+  }
+  return result;
+}
+
 // The runtime lowercases event names, but the types accept only the exact DOM
 // camelCase spelling (eg `onKeyDown`) — deliberate; type-check flags the rest.
 export function isEventHandler(name: string): name is `on${string}` {

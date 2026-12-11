@@ -1,7 +1,8 @@
 // template.marko
-_script("a0", ($scope) => {
-	_portal_seed($scope, 0, document.body, (e) => e.classList.remove("modal-open"));
-});
+function $portal_cleanup($scope) {
+	document.body.classList.remove("modal-open");
+}
+_script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $portal_content__count = /*@__PURE__*/ _closure_get(4, ($scope) => _text($scope.b, $scope._._.d), ($scope) => $scope._._, "a2");
 const $portal_content__setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
 	$count($scope._._, +$scope._._.d + 1);
@@ -12,7 +13,8 @@ const $portal_content__setup = ($scope) => {
 };
 const $if_content__portal = /*@__PURE__*/ _portal(1, "<div class=modal><button class=inc> </button></div>", "D D ", $portal_content__setup);
 const $if_content__setup = ($scope) => {
-	_portal_class_item($scope, 0, document.body, "modal-open", 1);
+	_portal_cleanup($scope, $portal_cleanup);
+	_portal_class_add(document.body, "modal-open");
 	$if_content__portal($scope, document.body);
 };
 const $if = /*@__PURE__*/ _if(1, 0, 0, $if_content__setup);

@@ -1,0 +1,24 @@
+<let/items=[
+  { id: 1, name: "One" },
+  { id: 2, name: "Two" },
+]/>
+<div id="list"/>
+<for|item| of=items by=(i => i.id)>
+  <portal="#list" class=`item-${item.id}` data-first=(item.id === 1 && "yes")>
+    <div class="row">${item.name}</div>
+  </portal>
+</for>
+<button
+  id="add"
+  onClick() {
+    items = [...items, { id: 3, name: "Three" }];
+  }>
+  Add
+</button>
+<button
+  id="drop"
+  onClick() {
+    items = items.slice(1);
+  }>
+  Drop
+</button>

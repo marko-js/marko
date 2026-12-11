@@ -1,4 +1,4 @@
-import { AccessorProp, type Scope } from "../common/types";
+import { AccessorProp, type Scope, type Subscription } from "../common/types";
 import { queueEffect, rendering } from "./queue";
 
 export function $signalReset(scope: Scope, id: string | number) {
@@ -28,7 +28,10 @@ export function onAbort(scope: Scope, id: string | number, abort: () => void) {
 }
 
 /** Enrols `scope` with its branch so destroying the branch cleans it up. */
-export function trackCleanup(scope: Scope, subscribers?: Set<Scope>) {
+export function trackCleanup<S extends Scope>(
+  scope: S,
+  subscribers?: Subscription<S>,
+) {
   const branch = scope[AccessorProp.ClosestBranch];
   if (branch) (branch[AccessorProp.AbortScopes] ||= new Set()).add(scope);
   if (subscribers) {

@@ -56,6 +56,7 @@ export {
   _portal_attr,
   _portal_body,
   _portal_class,
+  _portal_class_item,
   _portal_resume,
   _portal_style,
   _portal_style_item,

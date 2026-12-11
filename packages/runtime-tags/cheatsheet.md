@@ -73,6 +73,19 @@ Marko 6 = HTML superset, not JSX and not Marko 4/5 syntax. `.marko` files are co
 
 `<if>` destroys/rebuilds its content; `<show>` renders it and hides it, on the server too (use for toggles that must keep state).
 
+## Portals (`<portal>`)
+
+```marko
+<portal="html" class={ dark } style={ "--brand": brand } data-theme=theme/>
+<if=open>
+  <portal="body" class="modal-open" onKeyDown(e) { if (e.key === "Escape") open = false }>
+    <div class="modal">${input.title}</div>
+  </portal>
+</if>
+```
+
+`<portal=selector>` sets classes, styles, attributes, event handlers, and/or appends body content onto an existing element matched by a CSS selector string (no element refs, no `...spread`, no controllable `*Change` attrs, no body on `"html"`, and no body inside `<show>`). On SSR it flushes into Marko's trailing `<script>` without FOUC (0 B client JS when static); client teardown cleans up attributes, events, and teleported nodes synchronously. Multiple portals stack additively (`class`/`style` error in dev only on overlapping tokens/properties; `on*` events overlap freely; other attrs error on conflicting live values).
+
 ## Async (`<await>`)
 
 ```marko

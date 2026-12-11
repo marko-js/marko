@@ -1,4 +1,9 @@
-import { AccessorProp, type BranchScope, type Scope } from "../common/types";
+import {
+  AccessorProp,
+  type BranchScope,
+  type Scope,
+  type Subscription,
+} from "../common/types";
 import {
   $signalReset,
   abortsEnabled,
@@ -93,7 +98,7 @@ function cleanupScope(scope: Scope) {
   }
 }
 
-function unsubscribe(this: Scope, subscribers: Set<Scope>) {
+function unsubscribe(this: Scope, subscribers: Subscription) {
   subscribers.delete(this);
 }
 

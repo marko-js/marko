@@ -6,17 +6,15 @@ var template_default = _template("a", (input) => {
 	let color = "red";
 	let cls = "extra";
 	_html(`<html lang=en><head><title>x</title>${_flush_head()}</head><body><main>`);
-	_portal_class("html", { dark: open });
-	_portal_style("html", { "--brand": color });
-	_portal_attr("html", "data-mode", "on");
-	_portal_resume($scope0_id, "a0");
+	const $portal_mask = _portal_class_item("html", "dark", open) | _portal_style_item("html", "--brand", color) << 1 | _portal_attr("html", "data-mode", "on") << 2;
+	_portal_resume($scope0_id, "a0", $portal_mask, { "S0": $portal_mask }, 1);
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
 			_portal_class("body", "modal-open");
-			_portal_resume($scope1_id, "a1");
-			_portal_class("body", cls);
-			_portal_resume($scope1_id, "a2");
+			_portal_resume($scope1_id, "a1", 1);
+			const $portal_class = _portal_class("body", cls);
+			_portal_resume($scope1_id, "a2", $portal_class, { "S0": $portal_class }, 1);
 			_scope($scope1_id, {});
 			return 0;
 		}

@@ -60,7 +60,6 @@ document.getElementById(id).click();
 ```
 ## Change
 ```
-UPDATE: body[class] "active" => "active"
 UPDATE: body[data-count] null => "1"
 UPDATE: body[style] "--root: 1;" => "--root: 1; --count: 1;"
 INSERT: .modal
@@ -258,7 +257,6 @@ document.getElementById(id).click();
 ## Change
 ```
 UPDATE: body[style] "--root: 2;" => "--root: 3;"
-UPDATE: #slot[class] "highlight" => "highlight"
 UPDATE: #slot[data-count] "2" => "3"
 UPDATE: #slot[style] "--count: 2;" => "--count: 3;"
 UPDATE: .val::text "2" => "3"
@@ -344,6 +342,7 @@ document.getElementById(id).click();
 ```
 ## Change
 ```
+UPDATE: body[class] "highlight" => ""
 UPDATE: body[data-count] "3" => null
 UPDATE: body[style] "--root: 3; --count: 3;" => "--root: 3;"
 REMOVE: div

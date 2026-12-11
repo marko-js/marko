@@ -1,0 +1,19 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/open=true/>
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <if=open>
+        <portal="body">
+          <div class="modal">
+            <await|v|=resolveAfter("loaded", 1)>
+              <span class="res">${v}</span>
+            </await>
+          </div>
+        </portal>
+      </if>
+      <button id="toggle" onClick() { open = !open }>Toggle</button>
+    </main>
+  </body>
+</html>
