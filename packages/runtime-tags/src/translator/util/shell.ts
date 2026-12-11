@@ -34,6 +34,7 @@ import {
   isStatefulStructure,
   patchFillsSection,
   patchMayFillSection,
+  rendersOnlyItsValue,
 } from "./patch/structure";
 import {
   shellEffects,
@@ -847,7 +848,10 @@ function getShellSetupIds(section: Section) {
     if (shellId) {
       const accessor = getScopeAccessor(branch!.tag.nodeBinding);
       if (branch!.kind === "await") {
-        ids.push([getPatchKey().AwaitBody + accessor, shellId]);
+        const entry: SetupEntry = [getPatchKey().AwaitBody + accessor, shellId];
+        // Created as its scope is: no entry it waits for lands it.
+        if (rendersOnlyItsValue(body)) entry.push("1");
+        ids.push(entry);
       } else {
         const catchId = getTryCatchId(body);
         const placeholderId = getTryPlaceholderId(body);

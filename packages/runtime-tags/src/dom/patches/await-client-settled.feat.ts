@@ -42,13 +42,19 @@ enablePendingPatches();
 // A created scope's setup names each of its `<await>`s' bodies (`key=id`), created from that
 // shell as its entry lands: a value the client settles first waits for it, as for a streamed body.
 installSetupEntry(PatchKey.AwaitBody, (scope, accessor, ids) => {
-  scope[AccessorPrefix.AwaitShell + accessor] = ids;
-  queueRender(
-    scope,
-    countAwaitBody,
-    SignalKey.Unkeyed,
-    AccessorPrefix.AwaitCount + accessor,
-  );
+  // A body only its value renders (`1`) needs no entry: it is created now, as it would be
+  // without this feature.
+  if (ids[1]) {
+    createAwaitBranch(scope, accessor, ids);
+  } else {
+    scope[AccessorPrefix.AwaitShell + accessor] = ids;
+    queueRender(
+      scope,
+      countAwaitBody,
+      SignalKey.Unkeyed,
+      AccessorPrefix.AwaitCount + accessor,
+    );
+  }
 });
 
 // Until its body lands, the `<await>` counts on the `@placeholder` its scope's setup built,

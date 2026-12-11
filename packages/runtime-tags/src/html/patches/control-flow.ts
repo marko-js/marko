@@ -489,6 +489,7 @@ export function _await<T>(
   mayBeClientBranch?: 1,
   mask?: GroupMask,
   group?: number,
+  ownValueOnly?: 1,
 ) {
   const state = getState();
   if (!(state instanceof PatchRenderState)) {
@@ -522,9 +523,9 @@ export function _await<T>(
         const branchId = _peek_scope_id();
         linkBranch(state, scopeId, accessor, branchId);
         if (creatable) {
-          // A scope this flush creates has no body until this entry lands, so it is forced,
-          // for a body with no writes of its own too.
-          ensureScopePatch(state, branchId);
+          // A scope this flush creates has no body until this entry lands, so it is forced, for
+          // a body with no writes of its own too, unless only its value renders it.
+          if (!ownValueOnly) ensureScopePatch(state, branchId);
           content(value);
         } else {
           pairedBranch<T, void>(content)(value);

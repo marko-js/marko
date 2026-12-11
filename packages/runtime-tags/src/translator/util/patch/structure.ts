@@ -2,7 +2,7 @@
 // and wire channels belong to ./decisions, ./refresh, ./writers.
 import { types as t } from "@marko/compiler";
 
-import { type Binding, bindingUtil } from "../bindings";
+import { type Binding, BindingType, bindingUtil } from "../bindings";
 import { createPassMemo } from "../cyclic-memo";
 import { type KnownTagExtra, someCallPasses } from "../known-tag";
 import { isPatch } from "../marko-config";
@@ -50,7 +50,7 @@ import {
   type Sources,
   sourcesUtil,
 } from "../sources";
-import { hasClientState } from "./decisions";
+import { hasClientState, hasPatchKeyedNodes } from "./decisions";
 
 // Every render of the section is patch-written: on the branch path, outside
 // stateful structure.
@@ -355,6 +355,20 @@ export const isStatefulStructure = createPassMemo((section: Section) => {
     isStatefulAtEveryContentSite(section)
   );
 }, false);
+
+// An `<await>` body holding no `<let>`, section or node a patch keys: the client renders all of it
+// from what it holds, so its shell is its whole server render.
+export const rendersOnlyItsValue = createPassMemo(
+  (body: Section) =>
+    !body.children.length &&
+    !some(body.bindings, isLetBinding) &&
+    !hasPatchKeyedNodes(body),
+  false,
+);
+
+function isLetBinding(binding: Binding) {
+  return binding.type === BindingType.let;
+}
 
 // The client renders the body, or settles an `<await>` body's promise, by its branch
 // expression: client state or every call passing state picks it, or stateful structure holds it.

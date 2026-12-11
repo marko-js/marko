@@ -22,6 +22,7 @@ import {
   patchFillsSection,
   patchMayFillSection,
   recordAwaitedParams,
+  rendersOnlyItsValue,
 } from "../util/patch/structure";
 import { alwaysPairs, getExprRootGroupArgs } from "../util/patch/writers";
 import { getSourcesForExpr } from "../util/reasons";
@@ -49,6 +50,7 @@ import {
   getSectionForBody,
   mayMergeWithText,
   type ControlFlowTagExtra,
+  type Section,
 } from "../util/sections";
 import { addSetupWork } from "../util/setup-work";
 import {
@@ -180,7 +182,10 @@ export default {
                 ? t.numericLiteral(1)
                 : absentArg(0),
               // A promise no patch changes is the live page's to settle.
-              ...getExprRootGroupArgs(section, bodySection.branchExpr!),
+              ...withOwnValueOnly(
+                getExprRootGroupArgs(section, bodySection.branchExpr!),
+                bodySection,
+              ),
             )
           : callRuntime(
               "_await",
@@ -241,3 +246,14 @@ export default {
   }),
   types: runtimeInfo.name + "/tags/await.d.marko",
 } as Tag;
+
+// A body only its value renders creates with its scope, so no entry of it is forced.
+function withOwnValueOnly(groupArgs: t.Expression[], body: Section) {
+  return rendersOnlyItsValue(body)
+    ? [
+        groupArgs[0] || absentArg(0),
+        groupArgs[1] || absentArg(0),
+        t.numericLiteral(1),
+      ]
+    : groupArgs;
+}
