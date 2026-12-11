@@ -9,7 +9,7 @@ import {
 } from "./bindings";
 import { createOutputMemo } from "./cyclic-memo";
 import { generateUid, ensureSharedUid } from "./generate-uid";
-import { first, reduceWhile, some } from "./optional";
+import { first, reduce, reduceWhile, some } from "./optional";
 import {
   isGuardedReason,
   mapBodyParams,
@@ -164,7 +164,7 @@ export function getWriteGuard(
   if (bit !== undefined) {
     return bit && omitUnconditional ? undefined : t.numericLiteral(bit);
   }
-  return orEachParamGroup(reason.param, "_write_guard");
+  return orEachParamGroup(reason.param, "_write_guard")!;
 }
 
 export function getWriteGuardForAny(
@@ -186,14 +186,14 @@ export function getWriteGuardForAny(
     }
   }
 
-  let expr: t.Expression | undefined;
-  for (const reason of reasons) {
-    if (getWriteBit(section, reason) !== 0) {
-      expr = orGuard(expr, getWriteGuard(section, reason, false)!);
-    }
-  }
+  return reduce(reasons, orWriteGuard) || t.numericLiteral(0);
+}
 
-  return expr || t.numericLiteral(0);
+// The first pass ruled out unconditional writes. A reason with no written
+// param group adds nothing.
+function orWriteGuard(expr: t.Expression | undefined, reason: Reason) {
+  const guard = orEachParamGroup(reason.param, "_write_guard");
+  return guard ? orGuard(expr, guard) : expr;
 }
 
 // Whether `reason` is unguarded or a written group of it has a param no reason of `reasons` names,
@@ -244,7 +244,7 @@ export function getExprIfWritten(
   if (bit !== undefined) return bit ? expr : undefined;
   return within && !isWrittenWithoutAny(within, ownReason)
     ? expr
-    : andGuard(orEachParamGroup(ownReason.param, "_write_if"), expr);
+    : andGuard(orEachParamGroup(ownReason.param, "_write_if")!, expr);
 }
 
 // Whether the server ever writes what the reason guards, where `section` reads it.
@@ -316,7 +316,7 @@ function addGroupBit(
 
 // Each param group's `check`, or-ed together, but for a group never written.
 function orEachParamGroup(params: Sources["param"], check: GroupCheck) {
-  return reduceParamGroups(params, orGroupCheck, undefined, check)!;
+  return reduceParamGroups(params, orGroupCheck, undefined, check);
 }
 
 function orGroupCheck(
