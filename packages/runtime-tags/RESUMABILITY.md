@@ -86,6 +86,15 @@ patch, fill, structural param, shell).
   (`_shells`). A flush ships a shell the page's held-shell token
   lacks, once per response, with the shells its setup entries build from: the
   content every scope created from it has, an `<await>`'s body and a `<try>`.
+  A `<try>` builds with its scope; an `<await>` body is created detached by the
+  flush whose entry settles it, so that entry always finds a scope it created,
+  and until then the client's value waits (`_await_promise` defers it, as for a
+  body still streaming), counted on its `@placeholder`. One the patch fills sets
+  up as it lands; for one the client settles, the patches wait in the body for
+  that value's run (`resolveAwait`), applying after its setup and params as a
+  render main parks there, as the latest response that sent them. One that
+  cannot apply then fails that response (its token's `done`), even after it
+  ended; a stopped response reports nothing.
 - **Pairing and rejection.** Branches, loops, boundaries and children pair
   on their resume markers; anything a matched build cannot pair throws,
   and the caller falls back to a full navigation. A flush that
@@ -168,7 +177,8 @@ patch, fill, structural param, shell).
   once each flush has applied, with anything it waits on (a lazy module, a body
   the document still streams), `onEnd` once the body ended and all applied, and
   `onFail` for a response that is no patch (one whose type is not JavaScript
-  included), a failed flush or a cut stream. A
+  included), a failed flush or a cut stream, or, even after `onEnd`, a created
+  `<await>` body's patch that cannot apply as the client's value settles. A
   later `patch()` ends the response. `@marko/vite` names the build
   (`@marko/vite/patch`); `@marko/run` sends the headers and decides what a
   failure loads.

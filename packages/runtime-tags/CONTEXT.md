@@ -407,7 +407,8 @@ that. A closure subscriber has one id: among the setup ids it runs its setup
 the setup envelope's `PatchKey.Subscribers` key with its id it resumes it
 (main's resume). After the composed scopes' ids, the content the scope always
 has leads its own as setup entries (`key=id…`, keyed and applied as a setup
-envelope's): each `<await>`'s body (`PatchKey.AwaitBody`, its shell) and `<try>`
+envelope's): each `<await>`'s body (`PatchKey.AwaitBody`, the shell its entry creates it
+from as it lands) and `<try>`
 (`PatchKey.TryBody`, its body's shell, `@catch` and `@placeholder`). Each such
 entry's first id names a shell, which ships wherever this one does. Entries by
 accessor do what the client setup does to the scope's elements: the page's
@@ -582,8 +583,17 @@ _Avoid_: client-owned structure, client-selected
 **Client-settled `<await>`**:
 An `<await>` whose promise the client settles: its own state, or one of a caller group
 holding the client's bit. A patch render awaits the server's copy as a document render does,
-writes no pending entry, and renders the body with the copy's value paired with the live
-body, so only what the server owns there is written. A copy that rejects reaches the nearest
+writes no pending entry, and renders the body with the copy's value, so only what the server
+owns there is written; the value itself is the client's, from its own promise. A live body
+pairs. In a scope a patch creates, the body is created from its shell as its entry lands,
+and a value the client settled first waits for it, counted on its `@placeholder`, as for a
+body the document streams. Its patches (`PendingPatches`, the latest response's) then wait
+for the client's value: `resolveAwait` sets the body up in that value's run, and they apply
+after it, as a render main parks in a pending body (`PendingRenders`), so its `<let>`s
+take their first value there. Its subscribers join its owners as the entry lands, so a later
+fill's render parks behind those patches; one its patches create joins as a resumed scope
+does where a later response applied since. Where a patch cannot apply there, the response
+that sent it fails, even after it ended, and the page loads it. A copy that rejects reaches the nearest
 `<try>` with a `@catch`, whose entry is then `0`: a page that caught that try keeps its
 `@catch`, and any other rejects the patch and loads the document, since a page showing the
 body or awaiting its own promise has nothing of the copy's to render. With no such try the
@@ -610,7 +620,8 @@ never reloads (one still showing its body can: **Client-settled `<await>`**), an
 sticks with the page until the try itself is removed or toggled by a parent's
 control flow, which creates it anew. A patch never replaces its catch, which follows
 the page through fills as unpatched structure does, and a body entry the patch sends
-for it applies nothing.
+for it applies nothing, in that response's later flushes too (`IgnoredResponse`): a
+late settle there included.
 _Avoid_: recovered try
 
 **`$global` signal**:
