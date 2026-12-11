@@ -8,7 +8,6 @@ function $portal_cleanup($scope) {
 		if ($mask & 1) el.classList.remove("dark");
 		if ($mask & 2) el.style.removeProperty("--brand");
 		if ($mask & 4) el.removeAttribute("data-mode");
-		$scope["Portal:0"] = 0;
 	}
 }
 _script("__tests__/template.marko_0_#portal_resume#4/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
@@ -26,7 +25,7 @@ const $if_content__cls = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => _po
 const $if_content__setup = ($scope) => {
 	$if_content__cls._($scope);
 	_portal_cleanup($scope, $portal_cleanup2);
-	_portal_class_add(document.body, "modal-open");
+	_debug_portal_class_add(document.body, "modal-open");
 	_portal_cleanup($scope, $portal_cleanup3);
 };
 const $if = /*@__PURE__*/ _if("#text/0", 0, 0, $if_content__setup);

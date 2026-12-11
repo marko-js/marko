@@ -11,8 +11,8 @@ _script("__tests__/template.marko_0_#portal_resume#0/portal", ($scope) => _porta
 const $portal = /*@__PURE__*/ _portal("#portal/1", "<div class=embed-modal>Modal</div>");
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.body, "embed-open");
-	_portal_attr_add(document.body, "data-embed", "1");
+	_debug_portal_class_add(document.body, "embed-open");
+	_debug_portal_attr_add(document.body, "data-embed", "1");
 	_portal_style_add(document.body, "--embed: 1");
 	$portal($scope, document.body);
 }

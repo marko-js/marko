@@ -6,7 +6,6 @@ function $portal_cleanup($scope) {
 	if ($mask) {
 		if ($mask & 1) el.classList.remove("is-active");
 		if ($mask & 2) el.removeAttribute("data-mode");
-		$scope.S0 = 0;
 	}
 }
 _script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
@@ -16,7 +15,6 @@ function $portal_cleanup2($scope) {
 	if ($mask2) {
 		if ($mask2 & 1) el.classList.remove("active");
 		if ($mask2 & 2) el.style.removeProperty("--root");
-		$scope.S1 = 0;
 	}
 }
 _script("a1", ($scope) => _portal_cleanup($scope, $portal_cleanup2));

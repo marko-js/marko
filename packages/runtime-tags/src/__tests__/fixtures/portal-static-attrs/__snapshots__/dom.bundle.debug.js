@@ -21,13 +21,13 @@ function $portal_cleanup3($scope) {
 _script("__tests__/template.marko_0_#portal_resume#2/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup3));
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.documentElement, "dark");
-	_portal_attr_add(document.documentElement, "data-theme", "dark");
+	_debug_portal_class_add(document.documentElement, "dark");
+	_debug_portal_attr_add(document.documentElement, "data-theme", "dark");
 	_portal_cleanup($scope, $portal_cleanup2);
-	_portal_class_add(document.body, "a");
+	_debug_portal_class_add(document.body, "a");
 	_portal_style_add(document.body, "--x:10px");
-	_portal_attr_add(document.body, "data-page", "home");
+	_debug_portal_attr_add(document.body, "data-page", "home");
 	_portal_cleanup($scope, $portal_cleanup3);
-	_portal_class_add(document.body, "b");
+	_debug_portal_class_add(document.body, "b");
 }
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b", $setup);

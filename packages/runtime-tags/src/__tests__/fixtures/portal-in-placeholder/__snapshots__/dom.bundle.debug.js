@@ -20,8 +20,8 @@ const $portal_content2__setup = $portal_content2__v;
 const $await_content__portal = /*@__PURE__*/ _portal("#portal/2", "<div class=loaded-banner> </div>", "D ", $portal_content2__setup);
 const $await_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup2);
-	_portal_class_add(document.body, "is-loaded");
-	_portal_attr_add(document.body, "data-status", "ready");
+	_debug_portal_class_add(document.body, "is-loaded");
+	_debug_portal_attr_add(document.body, "data-status", "ready");
 	_portal_style_add(document.body, "--phase:1");
 	$await_content__portal($scope, document.body);
 };
@@ -30,8 +30,8 @@ const $await_content__$params = $await_content__v;
 const $placeholder_content__portal = /*@__PURE__*/ _portal("#portal/1", "<div class=loading-banner>Loading...</div>");
 const $placeholder_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.body, "is-loading");
-	_portal_attr_add(document.body, "data-status", "loading");
+	_debug_portal_class_add(document.body, "is-loading");
+	_debug_portal_attr_add(document.body, "data-status", "loading");
 	_portal_style_add(document.body, "--phase:0");
 	$placeholder_content__portal($scope, document.body);
 };

@@ -16,6 +16,7 @@ import {
   getUnusedParamIdentifier,
 } from "../../util/generate-uid";
 import { getTagNameHint } from "../../util/get-tag-name";
+import { isCoreTagName } from "../../util/is-core-tag";
 import {
   type KnownTagExtra,
   knownTagAnalyze,
@@ -80,6 +81,21 @@ export default {
 
       if (childExtra.page) {
         programExtra.page ??= true;
+      }
+
+      if (childExtra.hasBodyPortal) {
+        programExtra.hasBodyPortal = true;
+        let cur: t.NodePath | null = tag.parentPath;
+        while (cur) {
+          if (cur.isMarkoTag() && isCoreTagName(cur, "show")) {
+            throw tag
+              .get("name")
+              .buildCodeFrameError(
+                `A \`<portal>\` with body content cannot be rendered inside [\`<show>\`](https://markojs.com/docs/reference/core-tag#show). Use [\`<if>\`](https://markojs.com/docs/reference/core-tag#if) instead.`,
+              );
+          }
+          cur = cur.parentPath;
+        }
       }
 
       if (tagExtra.tagNameLoad) {

@@ -37,12 +37,11 @@ import { prepareEffects, queueEffect, rendering, runEffects } from "./queue";
 import { _content, createAndSetupBranch, type SetupFn } from "./renderer";
 import { insertBranchBefore } from "./scope";
 
-export function _portal_query(target: unknown, hasBody?: 1): Element | null {
+export function _portal_query(target: unknown): Element | null {
   if (MARKO_DEBUG) {
-    assertValidPortalTarget(target, !!hasBody);
+    assertValidPortalTarget(target);
   }
-  const sel = target as string;
-  switch (sel) {
+  switch (target as string) {
     case "html":
       return document.documentElement;
     case "body":
@@ -50,14 +49,14 @@ export function _portal_query(target: unknown, hasBody?: 1): Element | null {
     case "head":
       return document.head;
     default:
-      return SIMPLE_ID_REG.test(sel)
-        ? document.getElementById(sel.slice(1))
-        : document.querySelector(sel);
+      return SIMPLE_ID_REG.test(target as string)
+        ? document.getElementById((target as string).slice(1))
+        : document.querySelector(target as string);
   }
 }
 
-export function _portal_el(target: unknown, hasBody?: 1): Element {
-  const el = _portal_query(target, hasBody);
+function getPortalEl(target: unknown): Element {
+  const el = _portal_query(target);
   if (MARKO_DEBUG) {
     assertPortalElement(target as string, el);
   }
@@ -74,15 +73,32 @@ export function _portal_with(
   scope: Scope,
   target: unknown,
   fn: (el: Element) => void,
-  hasBody?: 1,
+  cacheSlot?: number,
 ) {
-  const el = _portal_query(target, hasBody);
+  const cached =
+    cacheSlot !== undefined &&
+    (scope[AccessorPrefix.Portal + cacheSlot] as Element | undefined);
+  const el =
+    cached && typeof cached !== "string" ? cached : _portal_query(target);
   if (el) {
+    if (cacheSlot !== undefined && el !== cached) {
+      scope[AccessorPrefix.Portal + cacheSlot] = el;
+    }
     fn(el);
   } else if (rendering) {
     queueEffect(scope, (s) => {
       if (s[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] !== 0) {
-        const resolved = _portal_el(target, hasBody);
+        const cur =
+          cacheSlot !== undefined &&
+          (s[AccessorPrefix.Portal + cacheSlot] as
+            | Element
+            | string
+            | undefined);
+        const resolved =
+          cur && typeof cur !== "string" ? cur : getPortalEl(target);
+        if (cacheSlot !== undefined && resolved !== cur) {
+          s[AccessorPrefix.Portal + cacheSlot] = resolved;
+        }
         runEffects(prepareEffects((_?: never) => fn(resolved)));
       }
     });
@@ -105,10 +121,8 @@ function checkClassOverlap(el: Element, names: string) {
   }
 }
 
-export function _portal_class_add(el: Element, names: string) {
-  if (MARKO_DEBUG) {
-    checkClassOverlap(el, names);
-  }
+export function _debug_portal_class_add(el: Element, names: string) {
+  checkClassOverlap(el, names);
   _attr_class_names(el, names, 1);
 }
 
@@ -144,7 +158,7 @@ export function _portal_class(
   index: number,
   el: Element,
   value: unknown,
-  prevTarget?: Element,
+  prevTarget?: Element | null,
 ) {
   const accessor = AccessorPrefix.Portal + index;
   if (MARKO_DEBUG) {
@@ -206,7 +220,7 @@ export function _portal_class(
 export function _portal_class_cleanup(
   scope: Scope,
   index: number,
-  el?: Element,
+  el?: Element | null,
 ) {
   const cur = scope[AccessorPrefix.Portal + index] as
     | string
@@ -273,7 +287,7 @@ export function _portal_style(
   index: number,
   el: HTMLElement,
   value: unknown,
-  prevTarget?: HTMLElement,
+  prevTarget?: HTMLElement | null,
 ) {
   const accessor = AccessorPrefix.Portal + index;
   if (MARKO_DEBUG) {
@@ -309,8 +323,8 @@ export function _portal_style(
       }
       for (const [prop, val] of next) {
         if (
-          !prevMap.has(prop) &&
           MARKO_DEBUG &&
+          !prevMap.has(prop) &&
           el.style.getPropertyValue(prop)
         ) {
           throw new Error(
@@ -340,7 +354,7 @@ export function _portal_style(
 export function _portal_style_cleanup(
   scope: Scope,
   index: number,
-  el?: HTMLElement,
+  el?: HTMLElement | null,
 ) {
   const cur = scope[AccessorPrefix.Portal + index] as
     | string
@@ -353,14 +367,16 @@ export function _portal_style_cleanup(
   }
 }
 
-export function _portal_attr_add(el: Element, name: string, value: unknown) {
-  if (MARKO_DEBUG) {
-    assertValidAttrValue(name, value);
-    if (el.hasAttribute(name)) {
-      throw new Error(
-        `The attribute \`${name}\` is already set on the \`<portal>\` target.`,
-      );
-    }
+export function _debug_portal_attr_add(
+  el: Element,
+  name: string,
+  value: unknown,
+) {
+  assertValidAttrValue(name, value);
+  if (el.hasAttribute(name)) {
+    throw new Error(
+      `The attribute \`${name}\` is already set on the \`<portal>\` target.`,
+    );
   }
   _attr(el, name, value);
 }
@@ -394,7 +410,7 @@ export function _portal_attr(
 
 type PortalEventHandler = (ev: Event, target: Element) => void;
 type PortalEventSlot = [
-  el: Element,
+  el: Element | null,
   type: string,
   handler: PortalEventHandler | false | null | undefined,
 ];
@@ -436,6 +452,7 @@ function attachPortalEventSlot(
 
 function detachPortalEventSlot(slot: PortalEventSlot) {
   const [el, type] = slot;
+  if (!el) return;
   const key = 1 + type;
   const dispatcher = (el as any)[key] as PortalEventDispatcher | undefined;
   if (dispatcher?.p) {
@@ -451,7 +468,7 @@ function detachPortalEventSlot(slot: PortalEventSlot) {
 export function _portal_on(
   scope: Scope,
   index: number,
-  el: Element,
+  el: Element | null | undefined,
   type: string,
   handler: PortalEventHandler | false | null | undefined,
 ) {
@@ -464,20 +481,31 @@ export function _portal_on(
   }
   const slot = scope[accessor] as PortalEventSlot | undefined;
   if (slot) {
-    if (slot[0] !== el) {
+    if (el && slot[0] !== el) {
       detachPortalEventSlot(slot);
       slot[0] = el;
       attachPortalEventSlot(el, type, slot);
     }
     slot[2] = handler;
   } else {
-    const newSlot: PortalEventSlot = [el, type, handler];
-    attachPortalEventSlot(el, type, newSlot);
+    const newSlot: PortalEventSlot = [el || null, type, handler];
+    if (el) attachPortalEventSlot(el, type, newSlot);
     scope[accessor] = newSlot;
     _portal_cleanup(scope, (s) => {
       const cur = s[accessor] as PortalEventSlot | undefined;
       if (cur) detachPortalEventSlot(cur);
     });
+  }
+}
+
+export function _portal_on_move(scope: Scope, index: number, el: Element) {
+  const slot = scope[AccessorPrefix.Portal + index] as
+    | PortalEventSlot
+    | undefined;
+  if (slot && slot[0] !== el) {
+    detachPortalEventSlot(slot);
+    slot[0] = el;
+    attachPortalEventSlot(el, slot[1], slot);
   }
 }
 
@@ -500,6 +528,11 @@ export const _portal = /*@__PURE__*/ withBranches(function _portal(
   const branchAccessor = AccessorPrefix.BranchScopes + nodeAccessor;
   const renderer = _content("", template, walks, setup)();
   return (scope: Scope, el: Element) => {
+    if (MARKO_DEBUG && el === document.documentElement) {
+      throw new Error(
+        `A \`<portal>\` targeting \`"html"\` cannot have body content; only attributes, classes, styles, and event handlers are supported on \`<html>\`.`,
+      );
+    }
     let branch = scope[branchAccessor] as BranchScope | undefined;
     if (branch) {
       if (branch[AccessorProp.StartNode].parentNode !== el) {

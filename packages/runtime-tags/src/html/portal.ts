@@ -375,21 +375,28 @@ export function _portal_attr(
 
 export function _portal_resume(
   scopeId: number,
-  registryId: string,
+  registryId: string | 0,
   hasWork: unknown,
   scopeProps?: PartialScope,
   writeForUpdate?: unknown,
 ) {
   const { state } = $chunk.boundary;
-  const removable =
-    !getContext(kInPlaceholder) && (isInResumedBranch() || !!state.embedState);
-  if (removable && (hasWork || writeForUpdate)) {
+  const removable = getContext(kInPlaceholder)
+    ? !!writeForUpdate
+    : isInResumedBranch() || !!state.embedState;
+  let nonEmpty: PartialScope | undefined;
+  if (scopeProps && hasWork) {
+    for (const k in scopeProps) {
+      if (scopeProps[k]) (nonEmpty ||= {})[k] = scopeProps[k];
+    }
+  }
+  if (removable && registryId && (hasWork || writeForUpdate)) {
     ensureEmbedAnchor(state);
-    if (hasWork && scopeProps) _scope(scopeId, scopeProps);
+    if (nonEmpty) _scope(scopeId, nonEmpty);
     _resume_branch(scopeId);
     _script(scopeId, registryId);
-  } else if (writeForUpdate && hasWork && scopeProps) {
-    _scope(scopeId, scopeProps);
+  } else if (writeForUpdate && nonEmpty) {
+    _scope(scopeId, nonEmpty);
   }
 }
 
@@ -402,6 +409,11 @@ export function _portal_body(
 ) {
   if (MARKO_DEBUG) {
     assertValidPortalTarget(target, true);
+    if ($chunk.boundary.state.showDepth) {
+      throw new Error(
+        `A \`<portal>\` with body content cannot be rendered inside \`<show>\`. Use \`<if>\` instead.`,
+      );
+    }
   }
   const chunk = $chunk;
   const { boundary } = chunk;

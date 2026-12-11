@@ -1,0 +1,52 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main><!--M_[--><!--M_!^3--><!--M_[--><button
+      id=flip>0<!--M_$4 #text/1--></button><!--M_$4 #button/0--><!--M_]1 #PlaceholderBranch3 2--><!--M_!3--><!--M_]1 #text/0 3-->
+  </main>
+  <t hidden M_=3><!--M_#b--></t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("even")) throw new Error(
+        "The class `even` is already present on `<portal=\"body\">`.");
+      e.classList.add("even")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    M._.r = [_ => [3, {
+        "#PlaceholderBranch": _(2)
+      }, {
+        "Portal:0": 1,
+        "#ClosestBranchId": 2,
+        n: 0
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-interactive/template.marko_2_#portal_resume#2/portal 4 packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-interactive/template.marko_2 4"
+    ];
+    M._.j[3] = _ => {
+      document.body.classList.remove("even");
+      _.push("_placeholderDismiss 3")
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=b><span>done</span></t>
+  <script>
+    M._.r.push(_ => [3, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-interactive/template.marko_2*content"
+        ]
+    }]);
+    M._.w()
+  </script>
+</body>
+
+</html>

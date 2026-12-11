@@ -1,4 +1,4 @@
-// size: 29117 (min) 10622 (brotli)
+// size: 29297 (min) 10667 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2019,9 +2019,8 @@ let _portal = /*@__PURE__*/ withBranches(function (nodeAccessor, template, walks
         trackCleanup(branch, portalBranchCleanup));
   };
 });
-function _portal_query(target, hasBody) {
-  let sel = target;
-  switch (sel) {
+function _portal_query(target) {
+  switch (target) {
     case "html":
       return document.documentElement;
     case "body":
@@ -2029,34 +2028,34 @@ function _portal_query(target, hasBody) {
     case "head":
       return document.head;
     default:
-      return SIMPLE_ID_REG.test(sel)
-        ? document.getElementById(sel.slice(1))
-        : document.querySelector(sel);
+      return SIMPLE_ID_REG.test(target)
+        ? document.getElementById(target.slice(1))
+        : document.querySelector(target);
   }
 }
-function _portal_el(target, hasBody) {
-  return _portal_query(target, hasBody);
+function getPortalEl(target) {
+  return _portal_query(target);
 }
 function _portal_resolve(val) {
   return typeof val == "string" ? _portal_query(val) : val;
 }
-function _portal_with(scope, target, fn, hasBody) {
-  let el = _portal_query(target, hasBody);
+function _portal_with(scope, target, fn, cacheSlot) {
+  let cached = cacheSlot !== void 0 && scope["S" + cacheSlot],
+    el = cached && typeof cached != "string" ? cached : _portal_query(target);
   el
-    ? fn(el)
+    ? (cacheSlot !== void 0 && el !== cached && (scope["S" + cacheSlot] = el), fn(el))
     : rendering &&
       queueEffect(scope, (s) => {
         if (s.F?.H !== 0) {
-          let resolved = _portal_el(target, hasBody);
-          runEffects(prepareEffects((_) => fn(resolved)));
+          let cur = cacheSlot !== void 0 && s["S" + cacheSlot],
+            resolved = cur && typeof cur != "string" ? cur : getPortalEl(target);
+          (cacheSlot !== void 0 && resolved !== cur && (s["S" + cacheSlot] = resolved),
+            runEffects(prepareEffects((_) => fn(resolved))));
         }
       });
 }
 function _portal_cleanup(scope, fn) {
   trackCleanup(scope, { delete: fn });
-}
-function _portal_class_add(el, names) {
-  _attr_class_names(el, names, 1);
 }
 function _portal_class_item(scope, maskIndex, bit, el, names, value) {
   let accessor = "S" + maskIndex,
@@ -2122,8 +2121,7 @@ function _portal_style(scope, index, el, value, prevTarget) {
       for (let [prop, val] of next) setStyleProp(el, prop, val);
     } else {
       for (let prop of prevMap.keys()) next.has(prop) || el.style.removeProperty(prop);
-      for (let [prop, val] of next)
-        (prevMap.has(prop), prevMap.get(prop) !== val && setStyleProp(el, prop, val));
+      for (let [prop, val] of next) prevMap.get(prop) !== val && setStyleProp(el, prop, val);
     }
   } else for (let [prop, val] of next) setStyleProp(el, prop, val);
   scope[accessor] = [el, next];
@@ -2132,9 +2130,6 @@ function _portal_style_cleanup(scope, index, el) {
   let cur = scope["S" + index];
   if (typeof cur == "string") cur && el && _portal_style_remove(el, cur);
   else if (cur) for (let prop of cur[1].keys()) cur[0].style.removeProperty(prop);
-}
-function _portal_attr_add(el, name, value) {
-  _attr(el, name, value);
 }
 function _portal_attr(scope, maskIndex, bit, el, name, value) {
   let accessor = "S" + maskIndex,
@@ -2168,8 +2163,9 @@ function attachPortalEventSlot(el, type, slot) {
   dispatcher.p.add(slot);
 }
 function detachPortalEventSlot(slot) {
-  let [el, type] = slot,
-    key = 1 + type,
+  let [el, type] = slot;
+  if (!el) return;
+  let key = 1 + type,
     dispatcher = el[key];
   if (dispatcher?.p && (dispatcher.p.delete(slot), !dispatcher.p.size)) {
     let native = dispatcher.n;
@@ -2180,18 +2176,25 @@ function _portal_on(scope, index, el, type, handler) {
   let accessor = "S" + index,
     slot = scope[accessor];
   if (slot)
-    (slot[0] !== el &&
+    (el &&
+      slot[0] !== el &&
       (detachPortalEventSlot(slot), (slot[0] = el), attachPortalEventSlot(el, type, slot)),
       (slot[2] = handler));
   else {
-    let newSlot = [el, type, handler];
-    (attachPortalEventSlot(el, type, newSlot),
+    let newSlot = [el || null, type, handler];
+    (el && attachPortalEventSlot(el, type, newSlot),
       (scope[accessor] = newSlot),
       _portal_cleanup(scope, (s) => {
         let cur = s[accessor];
         cur && detachPortalEventSlot(cur);
       }));
   }
+}
+function _portal_on_move(scope, index, el) {
+  let slot = scope["S" + index];
+  slot &&
+    slot[0] !== el &&
+    (detachPortalEventSlot(slot), (slot[0] = el), attachPortalEventSlot(el, slot[1], slot));
 }
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];

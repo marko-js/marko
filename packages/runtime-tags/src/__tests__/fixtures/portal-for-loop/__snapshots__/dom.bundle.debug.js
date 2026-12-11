@@ -2,13 +2,9 @@
 const $template = "<div id=list></div><!><button id=add>Add</button><button id=drop>Drop</button>";
 const $walks = "b%b b b";
 function $portal_cleanup($scope) {
-	const el = _portal_query("#list");
+	const el = $scope["Portal:2"] || _portal_query("#list");
 	if (el) {
-		const $mask = $scope["Portal:1"];
-		if ($mask) {
-			if ($mask & 1) el.removeAttribute("data-first");
-			$scope["Portal:1"] = 0;
-		}
+		if ($scope["Portal:1"] & 1) el.removeAttribute("data-first");
 		_portal_class_cleanup($scope, 0, el);
 	}
 }
@@ -18,9 +14,9 @@ const $portal_content__setup = $portal_content__item_name;
 const $for_content__portal = /*@__PURE__*/ _portal("#portal/1", "<div class=row> </div>", "D ", $portal_content__setup);
 const $for_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_with($scope, "#list", (el) => $for_content__portal($scope, el), 1);
-	_portal_with($scope, "#list", (el) => _portal_attr($scope, 1, 1, el, "data-first", $scope["#LoopKey"] === 1 && "yes"));
-	_portal_with($scope, "#list", (el) => _portal_class($scope, 0, el, `item-${$scope["#LoopKey"]}`));
+	_portal_with($scope, "#list", (el) => $for_content__portal($scope, el), 2);
+	_portal_with($scope, "#list", (el) => _portal_attr($scope, 1, 1, el, "data-first", $scope["#LoopKey"] === 1 && "yes"), 2);
+	_portal_with($scope, "#list", (el) => _portal_class($scope, 0, el, `item-${$scope["#LoopKey"]}`), 2);
 };
 const $for_content__$params = ($scope, item) => $for_content__item_name($scope, item?.name);
 const $for_content__item_name__closure = /*@__PURE__*/ _closure($portal_content__item_name);

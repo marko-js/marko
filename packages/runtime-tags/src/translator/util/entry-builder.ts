@@ -19,6 +19,7 @@ declare module "@marko/compiler/dist/types" {
     isInteractive?: boolean;
     hasClientStatement?: boolean;
     hasUnmountCleanup?: boolean;
+    hasBodyPortal?: boolean;
     page?: boolean;
   }
 }

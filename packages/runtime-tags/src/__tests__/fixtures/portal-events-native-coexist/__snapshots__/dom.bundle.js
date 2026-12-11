@@ -1,7 +1,7 @@
 // template.marko
-const $if_content__log__script = _script("a1", ($scope) => _portal_on($scope, 0, _portal_el("#box"), "click", function() {
+const $if_content__log__script = _script("a1", ($scope) => _portal_with($scope, "#box", (el) => _portal_on($scope, 0, el, "click", function() {
 	$log($scope._, [...$scope._.i, "portal"]);
-}));
+}), 1));
 const $if_content__log = /*@__PURE__*/ _if_closure(3, 0, $if_content__log__script);
 const $if_content__setup = $if_content__log;
 const $log = /*@__PURE__*/ _let(8, ($scope) => {

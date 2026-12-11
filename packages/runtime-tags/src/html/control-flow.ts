@@ -41,6 +41,9 @@ export function _show_start(
   branchExprGuard?: number,
   parentEndTag?: string | 0,
 ) {
+  if (MARKO_DEBUG) {
+    $chunk.boundary.state.showDepth++;
+  }
   if (display) {
     // The wrapper itself is the range's single node.
     if (resumesMarker(markerGuard, branchExprGuard, parentEndTag)) {
@@ -62,6 +65,9 @@ export function _show_end(
   parentEndTag?: string | 0,
   singleNode?: 1 | 0,
 ) {
+  if (MARKO_DEBUG) {
+    $chunk.boundary.state.showDepth--;
+  }
   // Consume a scope id for the range holder the resume marks create.
   const branchId = _scope_id();
   const wrap = !display;

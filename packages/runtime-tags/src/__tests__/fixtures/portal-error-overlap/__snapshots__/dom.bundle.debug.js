@@ -13,8 +13,8 @@ function $portal_cleanup2($scope) {
 _script("__tests__/template.marko_0_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.body, "dup");
+	_debug_portal_class_add(document.body, "dup");
 	_portal_cleanup($scope, $portal_cleanup2);
-	_portal_class_add(document.body, "dup");
+	_debug_portal_class_add(document.body, "dup");
 }
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b", $setup);

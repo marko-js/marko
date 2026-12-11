@@ -8,7 +8,6 @@ function $portal_cleanup$1($scope) {
 		if ($mask & 2) el.classList.remove("other");
 		if ($mask & 4) el.removeAttribute("data-x");
 		if ($mask & 8) el.style.removeProperty("--z");
-		$scope.S0 = 0;
 	}
 }
 _script("b0", ($scope) => _portal_cleanup($scope, $portal_cleanup$1));

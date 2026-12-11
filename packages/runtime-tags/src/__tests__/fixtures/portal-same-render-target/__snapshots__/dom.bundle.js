@@ -12,7 +12,7 @@ const $if_content__slotId = /*@__PURE__*/ _if_closure(1, 0, ($scope) => _portal_
 	if ($prev !== el) {
 		if ($prev) $portal_detach($scope, $prev);
 		$scope.S0 = el;
-		_portal_class_add(el, "ready");
+		_attr_class_names(el, "ready", 1);
 	}
 	$if_content__portal($scope, el);
 }));

@@ -1832,7 +1832,7 @@ function buildClassString(
   return buildStringExpression(strs) || t.stringLiteral("");
 }
 
-export function toDelimitedPartExpression(part: DelimitedAttrPart) {
+function toDelimitedPartExpression(part: DelimitedAttrPart) {
   return isLiteralPart(part)
     ? t.stringLiteral(part)
     : toModuleReadExpression(part);

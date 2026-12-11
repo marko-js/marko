@@ -38,7 +38,7 @@ const $portal = /*@__PURE__*/ _portal("#portal/2", "<div class=modal><button cla
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content2);
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.body, "from-main");
+	_debug_portal_class_add(document.body, "from-main");
 	$count($scope, 0);
 	$portal($scope, document.body);
 	$try($scope);

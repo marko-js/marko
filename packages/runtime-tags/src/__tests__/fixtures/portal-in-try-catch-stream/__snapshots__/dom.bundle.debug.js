@@ -21,8 +21,8 @@ const $portal_content__setup = $portal_content__err_message;
 const $catch_content__portal = /*@__PURE__*/ _portal("#portal/2", "<div class=caught-banner> </div>", "D ", $portal_content__setup);
 const $catch_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.body, "caught");
-	_portal_attr_add(document.body, "data-state", "error");
+	_debug_portal_class_add(document.body, "caught");
+	_debug_portal_attr_add(document.body, "data-state", "error");
 	_portal_style_add(document.body, "color: blue");
 	$catch_content__portal($scope, document.body);
 };
@@ -38,8 +38,8 @@ const $await_content = /*@__PURE__*/ _await_content("#text/0", "<p> </p>", "D ")
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $try_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup2);
-	_portal_class_add(document.body, "tentative");
-	_portal_attr_add(document.body, "data-state", "trying");
+	_debug_portal_class_add(document.body, "tentative");
+	_debug_portal_attr_add(document.body, "data-state", "trying");
 	_portal_style_add(document.body, "color: red");
 	$await_content($scope);
 	$try_content__portal($scope, document.body);

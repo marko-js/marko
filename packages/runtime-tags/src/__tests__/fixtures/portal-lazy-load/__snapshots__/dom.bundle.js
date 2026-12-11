@@ -22,18 +22,14 @@ const $setup__script = _script("b0", ($scope) => {
 function $portal_cleanup($scope) {
 	const el = document.body;
 	el.classList.remove("lazy-open");
-	const $mask = $scope.S0;
-	if ($mask) {
-		if ($mask & 1) el.removeAttribute("data-n");
-		$scope.S0 = 0;
-	}
+	if ($scope.S0 & 1) el.removeAttribute("data-n");
 }
 _script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $portal_content__input_n = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "a1");
 const $portal = /*@__PURE__*/ _portal(1, "<div class=lazy-modal>Lazy <!></div>", "Db%", $portal_content__input_n);
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.body, "lazy-open");
+	_attr_class_names(document.body, "lazy-open", 1);
 	$portal($scope, document.body);
 }
 const $input_n__closure = /*@__PURE__*/ _closure($portal_content__input_n);

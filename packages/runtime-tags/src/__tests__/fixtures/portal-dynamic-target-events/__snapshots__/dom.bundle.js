@@ -1,13 +1,17 @@
 // template.marko
-const $target__OR__hits__script = _script("a1", ($scope) => _portal_with($scope, $scope.c, (el) => _portal_on($scope, 0, el, "click", function() {
-	$hits($scope, +$scope.d + 1);
-})));
-const $target__OR__hits = /*@__PURE__*/ _or(4, $target__OR__hits__script);
-const $target = /*@__PURE__*/ _let(2, $target__OR__hits);
-const $hits = /*@__PURE__*/ _let(3, ($scope) => {
-	_text($scope.b, $scope.d);
-	$target__OR__hits($scope);
+const $target = /*@__PURE__*/ _let(3, ($scope) => _portal_with($scope, $scope.d, (el) => {
+	if (_portal_resolve($scope.S1) !== el) {
+		$scope.S1 = el;
+		_portal_on_move($scope, 0, el);
+	}
+}));
+const $hits__script = _script("a1", ($scope) => _portal_on($scope, 0, _portal_resolve($scope.S1), "click", function() {
+	$hits($scope, +$scope.e + 1);
+}));
+const $hits = /*@__PURE__*/ _let(4, ($scope) => {
+	_text($scope.b, $scope.e);
+	$hits__script($scope);
 });
 const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
-	$target($scope, $scope.c === "#a" ? "#b" : "#a");
+	$target($scope, $scope.d === "#a" ? "#b" : "#a");
 }));

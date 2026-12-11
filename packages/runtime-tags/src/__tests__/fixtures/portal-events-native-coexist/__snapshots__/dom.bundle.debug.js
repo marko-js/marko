@@ -1,9 +1,9 @@
 // template.marko
 const $template = "<div id=box><button id=inner-bubble>Bubble</button><button id=inner-stop>Stop</button></div><!><button id=update-native>Update Native</button><button id=toggle-native>Toggle Native</button><button id=toggle-portal>Toggle Portal</button><output> </output>";
 const $walks = " D b l%b b b bD l";
-const $if_content__log__script = _script("__tests__/template.marko_1_log#0:8", ($scope) => _portal_on($scope, 0, _portal_el("#box"), "click", function() {
+const $if_content__log__script = _script("__tests__/template.marko_1_log#0:8", ($scope) => _portal_with($scope, "#box", (el) => _portal_on($scope, 0, el, "click", function() {
 	$log($scope._, [...$scope._.log, "portal"]);
-}));
+}), 1));
 const $if_content__log = /*@__PURE__*/ _if_closure("#text/3", 0, $if_content__log__script);
 const $if_content__setup = $if_content__log;
 const $log = /*@__PURE__*/ _let("log/8", ($scope) => {

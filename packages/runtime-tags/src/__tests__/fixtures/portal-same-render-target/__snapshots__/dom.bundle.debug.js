@@ -16,10 +16,10 @@ const $if_content__slotId = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => 
 	if ($prev !== el) {
 		if ($prev) $portal_detach($scope, $prev);
 		$scope["Portal:0"] = el;
-		_portal_class_add(el, "ready");
+		_debug_portal_class_add(el, "ready");
 	}
 	$if_content__portal($scope, el);
-}, 1));
+}));
 const $if_content__setup = ($scope) => {
 	$if_content__slotId._($scope);
 	_portal_cleanup($scope, $portal_cleanup);

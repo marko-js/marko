@@ -8,7 +8,6 @@ function $portal_cleanup($scope) {
 	if ($mask) {
 		if ($mask & 1) el.classList.remove("is-active");
 		if ($mask & 2) el.removeAttribute("data-mode");
-		$scope["Portal:0"] = 0;
 	}
 }
 _script("__tests__/template.marko_0_#portal_resume#4/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
@@ -18,7 +17,6 @@ function $portal_cleanup2($scope) {
 	if ($mask2) {
 		if ($mask2 & 1) el.classList.remove("active");
 		if ($mask2 & 2) el.style.removeProperty("--root");
-		$scope["Portal:1"] = 0;
 	}
 }
 _script("__tests__/template.marko_0_#portal_resume#5/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
@@ -56,7 +54,7 @@ const $if_content__count__OR__target = /*@__PURE__*/ _or(2, ($scope) => _portal_
 	_portal_style_item($scope, 0, 2, el, "--count", $scope._.count);
 	_portal_attr($scope, 0, 4, el, "data-count", $scope._.count);
 	$if_content__portal($scope, el);
-}, 1));
+}));
 const $if_content__count = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__count__OR__target);
 const $if_content__setup = ($scope) => {
 	$if_content__count._($scope);
@@ -92,7 +90,7 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 });
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.documentElement, "app");
+	_debug_portal_class_add(document.documentElement, "app");
 	_portal_cleanup($scope, $portal_cleanup2);
 	$active($scope, true);
 	$count($scope, 1);

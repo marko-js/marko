@@ -1,0 +1,18 @@
+import { resolveAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <let/n=0/>
+          <portal="body" class={ even: !(n % 2), odd: n % 2 }/>
+          <button id="flip" onClick() { n++ }>${n}</button>
+        </@placeholder>
+        <await|v|=resolveAfter("done", 1)>
+          <span>${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

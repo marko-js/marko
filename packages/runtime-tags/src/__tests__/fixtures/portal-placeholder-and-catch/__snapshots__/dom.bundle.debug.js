@@ -19,8 +19,8 @@ const $portal_content2__setup = $portal_content2__err_message;
 const $catch_content__portal = /*@__PURE__*/ _portal("#portal/2", "<div class=err-banner> </div>", "D ", $portal_content2__setup);
 const $catch_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup2);
-	_portal_class_add(document.body, "errored");
-	_portal_attr_add(document.body, "data-phase", "error");
+	_debug_portal_class_add(document.body, "errored");
+	_debug_portal_attr_add(document.body, "data-phase", "error");
 	$catch_content__portal($scope, document.body);
 };
 const $catch_content__err_message__closure = /*@__PURE__*/ _closure($portal_content2__err_message);
@@ -33,8 +33,8 @@ const $catch_content = _content_resume("__tests__/template.marko_4*content", "<s
 const $placeholder_content__portal = /*@__PURE__*/ _portal("#portal/1", "<div class=ph-banner>Loading...</div>");
 const $placeholder_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.body, "loading");
-	_portal_attr_add(document.body, "data-phase", "loading");
+	_debug_portal_class_add(document.body, "loading");
+	_debug_portal_attr_add(document.body, "data-phase", "loading");
 	$placeholder_content__portal($scope, document.body);
 };
 const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "<span>loading</span>", 0, $placeholder_content__setup);

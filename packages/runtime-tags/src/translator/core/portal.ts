@@ -30,7 +30,11 @@ import { type Opt, push } from "../util/optional";
 import { addReasonExprs } from "../util/reasons";
 import { mergeReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import { callRuntime, importRuntimeFeature } from "../util/runtime";
+import {
+  callDebugRuntime,
+  callRuntime,
+  importRuntimeFeature,
+} from "../util/runtime";
 import runtimeInfo from "../util/runtime-info";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import { scopeIdentifier } from "../util/scope-read";
@@ -285,6 +289,7 @@ export default {
 
     if (hasBody) {
       assertNotInsideShow(tag);
+      getProgram().node.extra.hasBodyPortal = true;
     }
 
     const targetEval = evaluate(valueAttr.value);
@@ -328,13 +333,9 @@ export default {
       if (isEventHandler(attr.name)) {
         hasEvents = true;
         attrExtra[kPortalSlot] = portalSlotCounter.next(section.name);
-        if (staticTarget) {
-          const merged = mergeReferences(section, attr, [attr.value]);
-          merged.isEffect = true;
-          merged.consumed = true;
-        } else {
-          dynamicSharedNodes.push(attr.value);
-        }
+        const merged = mergeReferences(section, attr, [attr.value]);
+        merged.isEffect = true;
+        merged.consumed = true;
       } else if (attr.name === "class" || attr.name === "style") {
         const dec = getDecomposableItems(tag, attr.name, attr.value);
         if (dec) {
@@ -398,19 +399,18 @@ export default {
     tagExtra[kHasStaticAttrs] = hasStaticAttrs;
     tagExtra[kHasEvents] = hasEvents;
 
+    const isFastTarget = !!getFastTargetExpr(staticTarget);
     if (!staticTarget) {
       mergeReferences(section, node, dynamicSharedNodes);
-      if (hasEvents) {
-        tagExtra.isEffect = true;
-        tagExtra.consumed = true;
-      }
-      if (hasAttrs) {
+      if (hasAttrs || hasEvents) {
         tagExtra[kTargetSlot] = portalSlotCounter.next(section.name);
         updateExprs = push(updateExprs, tagExtra);
       }
+    } else if (!isFastTarget && (hasAttrs || hasEvents)) {
+      tagExtra[kTargetSlot] = portalSlotCounter.next(section.name);
     }
 
-    if (hasAttrs) {
+    if (hasAttrs || (!staticTarget && hasEvents)) {
       const resumeBinding = (tagExtra[kResumeBinding] = createBinding(
         "#portal_resume",
         BindingType.dom,
@@ -486,12 +486,8 @@ export default {
         }
 
         if (hasEvents) {
-          if (staticTarget) {
-            for (const ev of events) {
-              addHTMLEffectCall(section, ev.attrExtra);
-            }
-          } else {
-            addHTMLEffectCall(section, tagExtra);
+          for (const ev of events) {
+            addHTMLEffectCall(section, ev.attrExtra);
           }
         }
 
@@ -578,17 +574,12 @@ export default {
           );
         }
 
-        if (hasAttrs && tagExtra[kResumeBinding]) {
-          const resumeId = getResumeRegistryId(
-            section,
-            tagExtra[kResumeBinding],
-            "portal",
-          );
+        if (tagExtra[kResumeBinding]) {
           const portalPrefix = getAccessorPrefix().Portal;
           const scopeProps: t.ObjectProperty[] = [];
           const workTerms: t.Expression[] = [];
 
-          if (tagExtra[kTargetSlot] !== undefined) {
+          if (!staticTarget && tagExtra[kTargetSlot] !== undefined) {
             scopeProps.push(
               t.objectProperty(
                 t.stringLiteral(portalPrefix + tagExtra[kTargetSlot]),
@@ -612,20 +603,34 @@ export default {
             workTerms.push(t.cloneNode(id));
           }
 
-          const hasWorkExpr = hasStaticAttrs
-            ? t.numericLiteral(1)
-            : workTerms.reduce((acc, cur) =>
-                t.logicalExpression("||", acc, cur),
-              );
+          const hasWorkExpr =
+            hasStaticAttrs || (!staticTarget && hasEvents)
+              ? t.numericLiteral(1)
+              : workTerms.reduce((acc, cur) =>
+                  t.logicalExpression("||", acc, cur),
+                );
 
           const updateReason = getWriteReason(tagExtra[kResumeBinding]);
-          const updateGuard = updateReason
-            ? getWriteGuard(section, updateReason, false)
-            : undefined;
+          const updateGuard =
+            !staticTarget && hasEvents
+              ? t.numericLiteral(1)
+              : updateReason
+                ? getWriteGuard(section, updateReason, false)
+                : undefined;
+
+          const registryArg = hasAttrs
+            ? t.stringLiteral(
+                getResumeRegistryId(
+                  section,
+                  tagExtra[kResumeBinding],
+                  "portal",
+                ),
+              )
+            : t.numericLiteral(0);
 
           const args: (t.Expression | undefined)[] = [
             getScopeIdIdentifier(section),
-            t.stringLiteral(resumeId),
+            registryArg,
             hasWorkExpr,
             scopeProps.length ? t.objectExpression(scopeProps) : undefined,
             updateGuard,
@@ -682,8 +687,6 @@ export default {
         const { staticAttrs, decomposed, opaque, events } =
           collectPortalEntries(tag, valueAttr, maskSlots);
         const fastTarget = getFastTargetExpr(staticTarget);
-        const bodyDebugFlag =
-          !isOptimize() && hasBody ? t.numericLiteral(1) : undefined;
 
         let bodySignal: ReturnType<typeof getSignal> | undefined;
         if (hasBody) {
@@ -706,41 +709,63 @@ export default {
         let detachFnId: t.Identifier | undefined;
 
         if (hasAttrs) {
-          const detachStmts = (elId: t.Expression) => {
+          const buildMaskCleanupStmts = (
+            elId: t.Expression,
+            resetMask: boolean,
+          ) => {
             const stmts: t.Statement[] = [];
             for (const st of staticAttrs) {
               stmts.push(buildStaticRemoveStmt(elId, st));
             }
             for (const slot of maskSlots) {
               const itemsInSlot = decomposed.filter((d) => d.maskSlot === slot);
-              const maskId = generateUidIdentifier("mask");
-              const body: t.Statement[] = [];
-              for (const item of itemsInSlot) {
-                body.push(
+              if (!resetMask && itemsInSlot.length === 1) {
+                stmts.push(
                   t.ifStatement(
-                    t.binaryExpression("&", maskId, t.numericLiteral(item.bit)),
-                    buildDecomposedRemoveStmt(elId, item),
+                    t.binaryExpression(
+                      "&",
+                      portalSlotMember(scopeIdentifier, slot),
+                      t.numericLiteral(itemsInSlot[0].bit),
+                    ),
+                    buildDecomposedRemoveStmt(elId, itemsInSlot[0]),
                   ),
                 );
+              } else {
+                const maskId = generateUidIdentifier("mask");
+                const body: t.Statement[] = [];
+                for (const item of itemsInSlot) {
+                  body.push(
+                    t.ifStatement(
+                      t.binaryExpression(
+                        "&",
+                        maskId,
+                        t.numericLiteral(item.bit),
+                      ),
+                      buildDecomposedRemoveStmt(elId, item),
+                    ),
+                  );
+                }
+                if (resetMask) {
+                  body.push(
+                    t.expressionStatement(
+                      t.assignmentExpression(
+                        "=",
+                        portalSlotMember(scopeIdentifier, slot),
+                        t.numericLiteral(0),
+                      ),
+                    ),
+                  );
+                }
+                stmts.push(
+                  t.variableDeclaration("const", [
+                    t.variableDeclarator(
+                      maskId,
+                      portalSlotMember(scopeIdentifier, slot),
+                    ),
+                  ]),
+                  t.ifStatement(maskId, t.blockStatement(body)),
+                );
               }
-              body.push(
-                t.expressionStatement(
-                  t.assignmentExpression(
-                    "=",
-                    portalSlotMember(scopeIdentifier, slot),
-                    t.numericLiteral(0),
-                  ),
-                ),
-              );
-              stmts.push(
-                t.variableDeclaration("const", [
-                  t.variableDeclarator(
-                    maskId,
-                    portalSlotMember(scopeIdentifier, slot),
-                  ),
-                ]),
-                t.ifStatement(maskId, t.blockStatement(body)),
-              );
             }
             return stmts;
           };
@@ -755,7 +780,7 @@ export default {
                 t.functionDeclaration(
                   detachFnId,
                   [scopeIdentifier, elParam],
-                  t.blockStatement(detachStmts(elParam)),
+                  t.blockStatement(buildMaskCleanupStmts(elParam, true)),
                 ),
               );
             }
@@ -804,13 +829,17 @@ export default {
             const cleanupBody: t.Statement[] = [];
             const targetLookup =
               fastTarget ??
-              callRuntime("_portal_query", t.stringLiteral(staticTarget));
+              t.logicalExpression(
+                "||",
+                portalSlotMember(scopeIdentifier, targetSlot!),
+                callRuntime("_portal_query", t.stringLiteral(staticTarget)),
+              );
             cleanupBody.push(
               t.variableDeclaration("const", [
                 t.variableDeclarator(elParam, t.cloneNode(targetLookup, true)),
               ]),
             );
-            const inner = detachStmts(elParam);
+            const inner = buildMaskCleanupStmts(elParam, false);
             for (const op of opaque) {
               inner.push(
                 t.expressionStatement(
@@ -926,6 +955,10 @@ export default {
             }
           } else {
             const elParam = t.identifier("el");
+            const cacheSlotArg =
+              targetSlot !== undefined
+                ? t.numericLiteral(targetSlot)
+                : undefined;
             const setupInWith: t.Statement[] = [];
             for (const st of staticAttrs) {
               setupInWith.push(buildStaticAddStmt(elParam, st));
@@ -953,7 +986,7 @@ export default {
                     [elParam],
                     toOnlyExpressionOrBlock(setupInWith),
                   ),
-                  bodyDebugFlag,
+                  cacheSlotArg,
                 ),
                 true,
               );
@@ -971,6 +1004,7 @@ export default {
                     [elParam],
                     buildDecomposedApplyExpr(elParam, item),
                   ),
+                  cacheSlotArg,
                 ),
                 true,
               );
@@ -994,6 +1028,7 @@ export default {
                       op.value,
                     ),
                   ),
+                  cacheSlotArg,
                 ),
                 true,
               );
@@ -1004,12 +1039,21 @@ export default {
                 section,
                 ev.attrExtra,
                 callRuntime(
-                  "_portal_on",
+                  "_portal_with",
                   scopeIdentifier,
-                  t.numericLiteral(ev.slot),
-                  callRuntime("_portal_el", t.stringLiteral(staticTarget)),
-                  t.stringLiteral(ev.type),
-                  ev.value,
+                  t.stringLiteral(staticTarget),
+                  t.arrowFunctionExpression(
+                    [elParam],
+                    callRuntime(
+                      "_portal_on",
+                      scopeIdentifier,
+                      t.numericLiteral(ev.slot),
+                      elParam,
+                      t.stringLiteral(ev.type),
+                      ev.value,
+                    ),
+                  ),
+                  cacheSlotArg,
                 ),
               );
             }
@@ -1019,7 +1063,7 @@ export default {
           const renderBody: t.Statement[] = [];
           let prevId: t.Identifier | undefined;
 
-          if (hasAttrs) {
+          if (hasAttrs || hasEvents) {
             prevId = generateUidIdentifier("prev");
             renderBody.push(
               t.variableDeclaration("const", [
@@ -1054,6 +1098,18 @@ export default {
             );
             for (const st of staticAttrs) {
               swapBody.push(buildStaticAddStmt(elParam, st));
+            }
+            for (const ev of events) {
+              swapBody.push(
+                t.expressionStatement(
+                  callRuntime(
+                    "_portal_on_move",
+                    scopeIdentifier,
+                    t.numericLiteral(ev.slot),
+                    elParam,
+                  ),
+                ),
+              );
             }
             renderBody.push(
               t.ifStatement(
@@ -1104,37 +1160,26 @@ export default {
                   [elParam],
                   toOnlyExpressionOrBlock(renderBody),
                 ),
-                bodyDebugFlag,
               ),
               true,
             );
           }
 
-          if (hasEvents) {
-            const eventBody = events.map((ev) =>
-              t.expressionStatement(
-                callRuntime(
-                  "_portal_on",
-                  scopeIdentifier,
-                  t.numericLiteral(ev.slot),
-                  elParam,
-                  t.stringLiteral(ev.type),
-                  ev.value,
-                ),
-              ),
-            );
+          for (const ev of events) {
             addStatement(
               "effect",
               section,
-              tagExtra,
+              ev.attrExtra,
               callRuntime(
-                "_portal_with",
+                "_portal_on",
                 scopeIdentifier,
-                t.cloneNode(targetExpr, true),
-                t.arrowFunctionExpression(
-                  [elParam],
-                  toOnlyExpressionOrBlock(eventBody),
+                t.numericLiteral(ev.slot),
+                callRuntime(
+                  "_portal_resolve",
+                  portalSlotMember(scopeIdentifier, targetSlot!),
                 ),
+                t.stringLiteral(ev.type),
+                ev.value,
               ),
             );
           }
@@ -1148,17 +1193,33 @@ export default {
 } as Tag;
 
 function buildStaticAddStmt(el: t.Expression, st: StaticAttrEntry) {
+  if (st.kind === "class") {
+    return t.expressionStatement(
+      callDebugRuntime(
+        "_debug_portal_class_add",
+        el,
+        t.stringLiteral(st.key),
+      ) ||
+        callRuntime(
+          "_attr_class_names",
+          el,
+          t.stringLiteral(st.key),
+          t.numericLiteral(1),
+        ),
+    );
+  }
+  if (st.kind === "style") {
+    return t.expressionStatement(
+      callRuntime("_portal_style_add", el, t.stringLiteral(st.key)),
+    );
+  }
   return t.expressionStatement(
-    st.kind === "class"
-      ? callRuntime("_portal_class_add", el, t.stringLiteral(st.key))
-      : st.kind === "style"
-        ? callRuntime("_portal_style_add", el, t.stringLiteral(st.key))
-        : callRuntime(
-            "_portal_attr_add",
-            el,
-            t.stringLiteral(st.key),
-            st.value!,
-          ),
+    callDebugRuntime(
+      "_debug_portal_attr_add",
+      el,
+      t.stringLiteral(st.key),
+      st.value!,
+    ) || callRuntime("_attr", el, t.stringLiteral(st.key), st.value!),
   );
 }
 

@@ -705,6 +705,7 @@ export class State implements Channel {
   public hasWrittenResume = false;
   public walkOnNextFlush = false;
   public embedState: 0 | 1 | 2 = 0;
+  public showDepth = 0;
   public trailerHTML = "";
   public resumes = "";
   public nonceAttr = "";
@@ -1650,10 +1651,17 @@ export class Chunk {
             cur.portals = undefined;
           }
           if (cur.portalBodies) {
-            for (const nestedPortal of toArray(cur.portalBodies)) {
-              if (!nestedPortal.boundary.aborted) {
-                nestedPortal.reorderId = state.nextReorderId();
-                state.writeReorders.push(nestedPortal);
+            if (this.async) {
+              state.heldPortalBodies = concat(
+                state.heldPortalBodies,
+                cur.portalBodies,
+              );
+            } else {
+              for (const nestedPortal of toArray(cur.portalBodies)) {
+                if (!nestedPortal.boundary.aborted) {
+                  nestedPortal.reorderId = state.nextReorderId();
+                  state.writeReorders.push(nestedPortal);
+                }
               }
             }
             cur.portalBodies = null;

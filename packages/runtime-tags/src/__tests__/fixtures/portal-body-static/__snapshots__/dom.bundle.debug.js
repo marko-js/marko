@@ -9,7 +9,7 @@ _script("__tests__/template.marko_0_#portal_resume#0/portal", ($scope) => _porta
 const $portal = /*@__PURE__*/ _portal("#portal/1", "<div class=banner>Hello</div>");
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.body, "has-banner");
+	_debug_portal_class_add(document.body, "has-banner");
 	$portal($scope, document.body);
 }
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b", $setup);

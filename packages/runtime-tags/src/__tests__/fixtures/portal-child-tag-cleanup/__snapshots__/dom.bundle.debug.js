@@ -9,7 +9,6 @@ function $portal_cleanup$1($scope) {
 		if ($mask & 2) el.classList.remove("other");
 		if ($mask & 4) el.removeAttribute("data-x");
 		if ($mask & 8) el.style.removeProperty("--z");
-		$scope["Portal:0"] = 0;
 	}
 }
 _script("__tests__/tags/child.marko_0_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup$1));
@@ -54,7 +53,7 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($sc
 }));
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);
-	_portal_class_add(document.body, "other");
+	_debug_portal_class_add(document.body, "other");
 	$show($scope, true);
 	$setup__script($scope);
 }

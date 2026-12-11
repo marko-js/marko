@@ -21,8 +21,8 @@ const $target = /*@__PURE__*/ _let(3, ($scope) => _portal_with($scope, $scope.d,
 	if ($prev !== el) {
 		if ($prev) $portal_detach($scope, $prev);
 		$scope.S0 = el;
-		_portal_class_add(el, "active");
-		_portal_attr_add(el, "data-slot", "yes");
+		_attr_class_names(el, "active", 1);
+		_attr(el, "data-slot", "yes");
 	}
 	$portal($scope, el);
 }));

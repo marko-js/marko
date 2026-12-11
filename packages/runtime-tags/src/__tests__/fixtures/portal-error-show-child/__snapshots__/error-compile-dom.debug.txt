@@ -1,0 +1,7 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/portal-error-show-child/template.marko:2:4
+      1 | <show=false>
+    > 2 |   <child/>
+        |    ^^^^^ A `<portal>` with body content cannot be rendered inside [`<show>`](https://markojs.com/docs/reference/core-tag#show). Use [`<if>`](https://markojs.com/docs/reference/core-tag#if) instead.
+      3 | </show>
+      4 |
