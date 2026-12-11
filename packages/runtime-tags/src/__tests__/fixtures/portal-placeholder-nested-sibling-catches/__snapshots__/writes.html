@@ -1,0 +1,73 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main><!--M_[--><!--M_!^3--><span>outer-ph</span><!--M_!3--><!--M_]1 a 3-->
+  </main>
+  <t hidden M_=3>
+    <!--M_[--><!--M_!^b--><!--M_#d--><!--M_!b--><!--M_]3 a 4--><!--M_[--><!--M_!^c--><!--M_#e--><!--M_!c--><!--M_]3 b 5--><!--M_#f-->
+  </t>
+  <script>
+    ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
+      "data-mode", "outer-ph")))();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    M._.j[3] = _ => {
+      ((e = document.body) => (e.classList.remove("dark"), e.removeAttribute(
+        "data-mode")))()
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=d><!--M_*4--></t>
+  <t hidden M_=b><!--M_*4--><span class=c1>c1</span></t>
+  <script>
+    M._.r = [_ => [7, {
+      G: 3
+    }]];
+    M._.j.b = _ => {
+      ((p = M._.p[3], c, f = _ => {
+        document.body.setAttribute("data-i", "n1-err")
+      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
+      f())();
+      _.push("a1 7")
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=e><!--M_*5--></t>
+  <t hidden M_=c><!--M_*5--><span class=c2>c2</span></t>
+  <script>
+    M._.r.push(_ => [8, {
+      G: 3
+    }]);
+    M._.j.c = _ => {
+      ((p = M._.p[3], c, f = _ => {
+        ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
+          "data-mode", "n2-err")))()
+      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
+      f())();
+      _.push("a3 8")
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=f><span class=outer>outer</span></t>
+  <script>
+    M._.r.push(_ => [3, {
+      Q: _._.a5
+    }]);
+    M._.w()
+  </script>
+</body>
+
+</html>

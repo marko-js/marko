@@ -900,6 +900,7 @@ export function NOOP() {}
 
 interface PendingTry {
   id: string;
+  boundary: Boundary;
   i: number;
   stateful: boolean;
   hasDeferredOps?: boolean;
@@ -1284,6 +1285,7 @@ export class Chunk {
     const stateful = this.effects !== effects;
     const pendingTry: PendingTry = {
       id: reorderId,
+      boundary: body.boundary,
       i: 1,
       stateful,
       phBodies: trackedBodies,
@@ -1669,7 +1671,7 @@ export class Chunk {
         let cur: Chunk | null = reorderedChunk.boundary.aborted
           ? null
           : reorderedChunk;
-        if (!cur && ownTry?.hasDeferredOps) {
+        if (!cur && ownTry?.hasDeferredOps && ownTry.boundary.aborted) {
           ownTry.hasDeferredOps = false;
           scripts = concatScripts(
             scripts,
@@ -1840,7 +1842,8 @@ export class Chunk {
           }
         }
         if (portalScripts && enclosingTries.length) {
-          for (const t of enclosingTries) {
+          for (let k = enclosingTries.length; k--;) {
+            const t = enclosingTries[k];
             t.hasDeferredOps = true;
             const acc = toAccess(t.id);
             portalScripts = `((p=${runtimePrefix}.p${acc},c,f=_=>{${portalScripts}})=>p?.i?(c=p.c,p.c=_=>c()||(p.a?0:f())):p?.a||f())()`;

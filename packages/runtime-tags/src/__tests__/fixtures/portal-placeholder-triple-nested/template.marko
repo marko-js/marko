@@ -1,0 +1,36 @@
+import { resolveAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <portal="body" data-mode="t1" class="t1"/>
+          <span>t1-ph</span>
+        </@placeholder>
+        <try>
+          <@placeholder>
+            <portal="body" data-mode="t2" class="t2"/>
+            <span>t2-ph</span>
+          </@placeholder>
+          <try>
+            <@placeholder>
+              <portal="body" data-mode="t3" class="t3"/>
+              <span>t3-ph</span>
+            </@placeholder>
+            <await|v|=resolveAfter("done", 1)>
+              <portal="body" data-mode=v/>
+              <span class="t3">${v}</span>
+            </await>
+          </try>
+          <await|v|=resolveAfter("m2", 2)>
+            <span class="t2">${v}</span>
+          </await>
+        </try>
+        <await|v|=resolveAfter("m1", 3)>
+          <span class="t1">${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

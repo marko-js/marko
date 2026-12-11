@@ -1,0 +1,141 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main><!--M_[--><!--M_!^3--><span>t1-ph</span><!--M_!3--><!--M_]1 #text/0 3-->
+  </main>
+  <t hidden M_=3>
+    <!--M_[--><!--M_!^5--><span>t2-ph</span><!--M_!5--><!--M_]3 #text/0 5--><!--M_#b-->
+  </t>
+  <t hidden M_=5>
+    <!--M_[--><!--M_!^7--><span>t3-ph</span><!--M_!7--><!--M_]5 #text/0 7--><!--M_#c-->
+  </t>
+  <t hidden M_=7><!--M_#d--></t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("t1")) throw new Error(
+        "The class `t1` is already present on `<portal=\"body\">`.");
+      e.classList.add("t1");
+      if (e.hasAttribute("data-mode")) throw new Error(
+        "The attribute `data-mode` is already set on `<portal=\"body\">`."
+        );
+      e.setAttribute("data-mode", "t1")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    M._.j[3] = _ => {
+      ((e = document.body) => (e.classList.remove("t1"), e.removeAttribute(
+        "data-mode")))();
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("t2")) throw new Error(
+          "The class `t2` is already present on `<portal=\"body\">`.");
+        e.classList.add("t2");
+        if (e.hasAttribute("data-mode")) throw new Error(
+          "The attribute `data-mode` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-mode", "t2")
+      })()
+    };
+    M._.j[5] = _ => {
+      ((p = M._.p[3], c, f = _ => {
+        ((e = document.body) => (e.classList.remove("t2"), e
+          .removeAttribute("data-mode")))();
+        ((e = document.body) => {
+          if (!e) throw new Error(
+            "The `<portal>` target \"body\" did not match any element in the document."
+            );
+          if (e.classList.contains("t3")) throw new Error(
+            "The class `t3` is already present on `<portal=\"body\">`."
+            );
+          e.classList.add("t3");
+          if (e.hasAttribute("data-mode")) throw new Error(
+            "The attribute `data-mode` is already set on `<portal=\"body\">`."
+            );
+          e.setAttribute("data-mode", "t3")
+        })()
+      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
+      f())()
+    };
+    M._.j[7] = _ => {
+      ((p = M._.p[5], c, f = _ => {
+        ((p = M._.p[3], c, f = _ => {
+            ((e = document.body) => (e.classList.remove("t3"), e
+              .removeAttribute("data-mode")))()
+          }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p
+          ?.a || f())()
+      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
+      f())()
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=d><span class=t3>done</span></t>
+  <script>
+    M._.r = [_ => [7, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-triple-nested/template.marko_6*content"
+        ]
+    }, 3, {
+      "Portal:0": 1,
+      "#ClosestBranchId": 7
+    }]];
+    M._.j.d = _ => {
+      ((p = M._.p[5], c, f = _ => {
+        ((p = M._.p[3], c, f = _ => {
+            ((e = document.body) => {
+              if (!e) throw new Error(
+                "The `<portal>` target \"body\" did not match any element in the document."
+                );
+              if (e.hasAttribute("data-mode")) throw new Error(
+                "The attribute `data-mode` is already set on `<portal=\"body\">`."
+                );
+              e.setAttribute("data-mode", "done")
+            })()
+          }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p
+          ?.a || f())()
+      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
+      f())();
+      _.push(
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-triple-nested/template.marko_7_#portal_resume#1/portal 11"
+        )
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=c><span class=t2>m2</span></t>
+  <script>
+    M._.r.push(_ => [5, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-triple-nested/template.marko_4*content"
+        ]
+    }]);
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=b><span class=t1>m1</span></t>
+  <script>
+    M._.r.push(_ => [3, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-triple-nested/template.marko_2*content"
+        ]
+    }]);
+    M._.w()
+  </script>
+</body>
+
+</html>

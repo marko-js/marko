@@ -1,0 +1,35 @@
+import { rejectAfter, resolveAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <portal="body" data-mode="outer-ph" class="dark"/>
+          <span>outer-ph</span>
+        </@placeholder>
+        <try>
+          <@catch>
+            <portal="body" data-i="n1-err"/>
+            <span class="c1">c1</span>
+          </@catch>
+          <await|v|=rejectAfter(new Error("e1"), 1)>
+            <span>${v}</span>
+          </await>
+        </try>
+        <try>
+          <@catch>
+            <portal="body" data-mode="n2-err" class="dark"/>
+            <span class="c2">c2</span>
+          </@catch>
+          <await|v|=rejectAfter(new Error("e2"), 2)>
+            <span>${v}</span>
+          </await>
+        </try>
+        <await|v|=resolveAfter("outer", 3)>
+          <span class="outer">${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>
