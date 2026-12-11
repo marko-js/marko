@@ -11,7 +11,11 @@ import {
   SignalKey,
 } from "../../common/types";
 import { onAbort } from "../abort-signal";
-import { findTryWithPlaceholder, startAwait } from "../control-flow";
+import {
+  completeAwaitCounter,
+  findTryWithPlaceholder,
+  startAwait,
+} from "../control-flow";
 import { queueAsyncRender, queueLateRender, queueRender } from "../queue";
 import { _resumed, type PatchResponse } from "../resume";
 import {
@@ -68,14 +72,10 @@ function countAwaitBody(scope: Scope, count: string) {
       scope,
       count,
       (_?: never) =>
-        scope[count] && queueAsyncRender(tryBranch, releaseAwait, awaitCounter),
+        scope[count] &&
+        queueAsyncRender(tryBranch, completeAwaitCounter, awaitCounter),
     );
   }
-}
-
-// Completes the count by the `c` it has as it runs: a waiting patch may have wrapped it.
-function releaseAwait(_: Scope, awaitCounter: AwaitCounter) {
-  awaitCounter.c();
 }
 
 // The body lands, detached as `_await_content` makes one, and a value the client deferred
@@ -97,7 +97,7 @@ function landBody(scope: Scope, accessor: string) {
     if (scope[count]) {
       queueLateRender(
         findTryWithPlaceholder(scope)!,
-        releaseAwait,
+        completeAwaitCounter,
         scope[count] as AwaitCounter,
       );
     }

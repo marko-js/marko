@@ -45,13 +45,20 @@ import {
   getSettledParamsTree,
   hasAllKnownProperties,
 } from "./params-tree";
-import { isPatchKeyedSlot, onReasonsSettled } from "./patch/decisions";
+import {
+  hasClientState,
+  isPatchKeyedSlot,
+  onReasonsSettled,
+} from "./patch/decisions";
 import { nextIdSite } from "./patch/id-sites";
 import { linkNamesBodyOwner } from "./patch/refresh";
 import {
   calleeKeepsInput,
+  hasAwaitedParam,
   hasStructuralParam,
   patchFillsSection,
+  patchMayFillSection,
+  recordAwaitedParams,
   recordStructuralParams,
 } from "./patch/structure";
 import {
@@ -200,6 +207,10 @@ export function knownTagAnalyze(
     // Children inside unpatched structure never pair from a patch.
     onReasonsSettled(() => {
       if (patchFillsSection(section)) linkRuntimeFeature("patches/child");
+      // Passing the client's state for an awaited param has the client settle that `<await>`.
+      if (patchMayFillSection(section) && passesClientStateToAwait(tagExtra)) {
+        linkRuntimeFeature("patches/await-client-settled");
+      }
     });
   }
   ensureBodySection(tagBody);
@@ -678,11 +689,17 @@ export function addKnownTagReasons(section: Section) {
     const { childSection } = tagExtra;
     if (knownExprs && childSection.paramReasonGroups) {
       for (const group of childSection.paramReasonGroups) {
-        // A group already mapped to a slot can become structural later.
-        if (patch && hasStructuralParam(group)) {
-          recordStructuralParams(
-            getPassedSources(mapParamReasonToExpr(knownExprs, group)),
-          );
+        // A group already mapped to a slot can become structural or awaited later.
+        if (patch) {
+          const structural = hasStructuralParam(group);
+          const awaited = hasAwaitedParam(group);
+          if (structural || awaited) {
+            const sources = getPassedSources(
+              mapParamReasonToExpr(knownExprs, group),
+            );
+            if (structural) recordStructuralParams(sources);
+            if (awaited) recordAwaitedParams(sources);
+          }
         }
         // The sources of the slot itself are already settled.
         if (!findSlot(childScopeBinding, SlotKind.ParamGroup, section, group)) {
@@ -1792,4 +1809,15 @@ function isRestTree([, tree]: [AttrTagMeta, ParamsTree | true]) {
 
 function toAttrTagDeclarator([attrTagMeta]: [AttrTagMeta, ParamsTree | true]) {
   return t.variableDeclarator(getAttrTagIdentifier(attrTagMeta));
+}
+
+function passesClientStateToAwait({ knownExprs, childSection }: KnownTagExtra) {
+  return (
+    !!knownExprs &&
+    hasClientState(
+      getPassedSources(
+        mapParamReasonToExpr(knownExprs, childSection.awaitedParams),
+      ),
+    )
+  );
 }

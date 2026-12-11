@@ -494,6 +494,11 @@ export function recordAwaitedParams(sources: Sources | undefined) {
   }
 }
 
+// Whether a param reason group (one section's params) holds an awaited one.
+export function hasAwaitedParam(group: ParamReasonGroup) {
+  return bindingUtil.intersects(group, first(group).section.awaitedParams);
+}
+
 // Whether a param reason group (one section's params) holds a structural one.
 export function hasStructuralParam(group: ParamReasonGroup) {
   return bindingUtil.intersects(group, first(group).section.structuralParams);

@@ -12,10 +12,10 @@ import buildStringExpression from "./build-string-expression";
 import { createOutputMemo } from "./cyclic-memo";
 import { hasClientWork } from "./entry-builder";
 import { getPatchKey } from "./get-accessor-enums";
-import { getParamGroupSources, type KnownTagExtra } from "./known-tag";
+import { getParamGroupSources } from "./known-tag";
 import { isOptimize, isPatch } from "./marko-config";
 import { forEach, type SortedOpt, toArray } from "./optional";
-import { hasCallerGroupsAt, hasClientState, onReasonsSettled } from "./patch/decisions";
+import { hasCallerGroupsAt, onReasonsSettled } from "./patch/decisions";
 import {
   patchMayCreate,
   getCreatedSetup,
@@ -33,7 +33,6 @@ import {
   inStatefulStructure,
   isStatefulStructure,
   patchFillsSection,
-  patchMayFillSection,
   rendersOnlyItsValue,
 } from "./patch/structure";
 import {
@@ -146,26 +145,7 @@ export function linkPatchFills() {
     recordIntersectionRenders(section);
     forEach(section.bindings, recordClosureRenders);
     if (shellNamesScopes(section)) linkRuntimeFeature("patches/hoist");
-    // A call passing the client's state for an awaited param has the client settle that `<await>`.
-    if (
-      section.knownTags &&
-      patchMayFillSection(section) &&
-      section.knownTags.some(passesClientStateToAwait)
-    ) {
-      linkRuntimeFeature("patches/await-client-settled");
-    }
   });
-}
-
-function passesClientStateToAwait({ knownExprs, childSection }: KnownTagExtra) {
-  return (
-    !!knownExprs &&
-    hasClientState(
-      getPassedSources(
-        mapParamReasonToExpr(knownExprs, childSection.awaitedParams),
-      ),
-    )
-  );
 }
 
 // Once param entries are recorded (`linkPatchFills`), each call links the

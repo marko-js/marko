@@ -318,7 +318,10 @@ function countAwait(
   }
 }
 
-function completeAwaitCounter(_scope: Scope, awaitCounter: AwaitCounter) {
+export function completeAwaitCounter(
+  _scope: Scope,
+  awaitCounter: AwaitCounter,
+) {
   awaitCounter.c();
   if (awaitCounter.m) {
     const fnScopes = new Map<unknown, Set<Scope>>();
