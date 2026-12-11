@@ -1,0 +1,113 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main>
+    <!--M_[--><!--M_!^3--><span>placeholder</span><!--M_!3--><!--M_]1 #text/0 3-->
+  </main>
+  <t hidden M_=3><!--M_#d--></t>
+  <t hidden M_=c><!--M_!^b-->
+    <div class=loading-banner>Loading...</div><!--M_!b-->
+  </t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("is-loading")) throw new Error(
+        "The class `is-loading` is already present on `<portal=\"body\">`."
+        );
+      e.classList.add("is-loading");
+      if (e.style.getPropertyValue("--phase")) throw new Error(
+        "The style property `--phase` is already set on `<portal=\"body\">`."
+        );
+      e.style.setProperty("--phase", "0");
+      if (e.hasAttribute("data-status")) throw new Error(
+        "The attribute `data-status` is already set on `<portal=\"body\">`."
+        );
+      e.setAttribute("data-status", "loading")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    ((s = document.currentScript, p = s, t) => {
+      for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.c = {
+        r: 2,
+        c: Boolean
+      };
+    })();
+    M._.j[3] = _ => {
+      ((e = document.body) => (e.classList.remove("is-loading"), e.style
+        .removeProperty("--phase"), e.removeAttribute("data-status")))();
+      ((a = M._.l["^b"], b = M._.l.b, d = document.createElement("t"), n) => {
+        for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
+        b && d.append(b)
+      })()
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=d><span>Loaded</span></t>
+  <t hidden M_=e><!--M_[-->
+    <div class=loaded-banner>Loaded</div><!--M_]6 #portal/2 7-->
+  </t>
+  <script>
+    ((s = document.currentScript, p = s, t) => {
+      for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      M._.l.e = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.e = {
+        r: 3,
+        c: Boolean
+      };
+    })();
+    M._.r = [_ => [3, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-in-placeholder/template.marko_2*content"
+        ]
+    }, 2, {
+      "#ClosestBranchId": 3
+    }]];
+    M._.j.d = _ => {
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("is-loaded")) throw new Error(
+          "The class `is-loaded` is already present on `<portal=\"body\">`."
+          );
+        e.classList.add("is-loaded");
+        if (e.style.getPropertyValue("--phase")) throw new Error(
+          "The style property `--phase` is already set on `<portal=\"body\">`."
+          );
+        e.style.setProperty("--phase", "1");
+        if (e.hasAttribute("data-status")) throw new Error(
+          "The attribute `data-status` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-status", "ready")
+      })();
+      _.push(
+        "packages/runtime-tags/src/__tests__/fixtures/portal-in-placeholder/template.marko_4_#portal_resume#1/portal 6"
+        )
+    };
+    M._.j.e = _ => {
+      _.push("_portalBranch 7")
+    };
+    M._.w()
+  </script>
+</body>
+
+</html>

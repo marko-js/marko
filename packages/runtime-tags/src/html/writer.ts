@@ -26,10 +26,13 @@ import {
 } from "./inlined-runtimes.debug";
 import {
   mergePortalMaps,
+  mergePortalUndo,
   type PortalOps,
   portalTargetExpr,
   quoteScriptString,
+  serializePortalBodyUndo,
   serializePortalOps,
+  serializePortalUndo,
 } from "./portal";
 import {
   K_SCOPE_ID,
@@ -167,6 +170,7 @@ export function withContext<T, U, V>(
 }
 
 export const kBranchId = Symbol("Branch Id");
+export const kInPlaceholder = Symbol("In Placeholder");
 
 const kAsyncContent = Symbol("Async Content");
 
@@ -594,6 +598,19 @@ export function writeWaitReady(
 
   if (body === bodyEnd) {
     chunk.writeHTML(body.html);
+    if (body.portalUndo) {
+      chunk.portalUndo = concatScripts(chunk.portalUndo, body.portalUndo);
+      body.portalUndo = "";
+    }
+    if (body.portals) {
+      chunk.portals = mergePortalMaps(chunk.portals, body.portals);
+      body.portals = undefined;
+    }
+    if (body.portalBodies) {
+      if (chunk.portalBodies) chunk.portalBodies.push(...body.portalBodies);
+      else chunk.portalBodies = body.portalBodies;
+      body.portalBodies = null;
+    }
     body.deferOwnReady();
     chunk.deferredReady = push(chunk.deferredReady, body);
   } else {
@@ -687,6 +704,8 @@ export class State implements Channel {
   public hasReorderRuntime = false;
   public hasWrittenResume = false;
   public walkOnNextFlush = false;
+  public embedded = false;
+  public hasEmbedAnchor = false;
   public trailerHTML = "";
   public resumes = "";
   public nonceAttr = "";
@@ -887,6 +906,8 @@ export class Boundary {
   public children?: Boundary[];
   // In a `<try>` body with a `@catch`, which may remove what streamed of it.
   public withinCatch = false;
+  public flushedPortals?: Map<string, PortalOps>;
+  public flushedPortalBodies?: string[];
   constructor(state: State, signal?: AbortSignal, parent?: Boundary) {
     this.state = state;
     this.parent = parent;
@@ -970,6 +991,8 @@ export class Chunk {
   public consumed = false;
   public reorderId: string | null = null;
   public portalTarget: string | null = null;
+  public portalUndo = "";
+  public portalUndoId: string | null = null;
   public portals: Map<string, PortalOps> | undefined = undefined;
   public portalBodies: Chunk[] | null = null;
   // The branch its reorder's content joins when its id does not name it: a
@@ -1041,6 +1064,8 @@ export class Chunk {
     this.html += chunk.html;
     this.effects = concatEffects(this.effects, chunk.effects);
     this.scripts = concatScripts(this.scripts, chunk.scripts);
+    this.portalUndo = concatScripts(this.portalUndo, chunk.portalUndo);
+    chunk.portalUndo = "";
     this.lastEffect = chunk.lastEffect || this.lastEffect;
     this.deferredReady = concat(this.deferredReady, chunk.takeDeferredReady());
     if (chunk.portals) {
@@ -1145,10 +1170,18 @@ export class Chunk {
     const reorderId = (body.reorderId = branchId + "");
     this.writeHTML(state.mark(Mark.Placeholder, reorderId));
     const { effects } = this;
+    const prevPortals = this.portals;
+    const prevPortalBodiesLen = this.portalBodies
+      ? this.portalBodies.length
+      : 0;
+    this.portals = undefined;
     const beforeBranch = deferBranchStart(this);
     if (
-      this.render(withBranchId, placeholderBranchId, placeholder.render) !==
-      this
+      this.render(() =>
+        withContext(kInPlaceholder, true, () =>
+          withBranchId(placeholderBranchId, placeholder.render),
+        ),
+      ) !== this
     ) {
       // TODO: eventually this should be allowed.
       // Once it's allowed we'll need check if placeholder needs to be disposed once body complete.
@@ -1161,6 +1194,48 @@ export class Chunk {
     // An abort here fires the `@catch` that takes this chunk's place, or ends
     // the render.
     if (this.boundary.aborted) return true;
+    let placeholderUndoPortals = mergePortalUndo(undefined, this.portals);
+    this.portals = mergePortalMaps(prevPortals, this.portals);
+    let placeholderBodyIds: string[] | undefined;
+    if (this.portalBodies && this.portalBodies.length > prevPortalBodiesLen) {
+      const markPlaceholderBody = (portalChunk: Chunk) => {
+        const pid = state.nextReorderId();
+        portalChunk.portalUndoId = pid;
+        portalChunk.html = state.mark(Mark.Placeholder, pid) + portalChunk.html;
+        let tail = portalChunk;
+        for (;;) {
+          if (tail.portals) {
+            placeholderUndoPortals = mergePortalUndo(
+              placeholderUndoPortals,
+              tail.portals,
+            );
+          }
+          if (tail.portalBodies) {
+            for (const nested of tail.portalBodies) markPlaceholderBody(nested);
+          }
+          if (!tail.next) break;
+          tail = tail.next;
+        }
+        tail.writeHTML(state.mark(Mark.PlaceholderEnd, pid));
+        (placeholderBodyIds ||= []).push(pid);
+      };
+      for (let i = prevPortalBodiesLen; i < this.portalBodies.length; i++) {
+        markPlaceholderBody(this.portalBodies[i]);
+      }
+    }
+    if (placeholderUndoPortals || placeholderBodyIds) {
+      body.portalUndo = concatScripts(
+        body.portalUndo,
+        concatScripts(
+          placeholderUndoPortals
+            ? serializePortalUndo(placeholderUndoPortals)
+            : "",
+          placeholderBodyIds
+            ? serializePortalBodyUndo(state.runtimePrefix, placeholderBodyIds)
+            : "",
+        ),
+      );
+    }
     // A placeholder with effects is a branch like the body: live while the body
     // streams, destroyed when the reorder swaps it in.
     const stateful = this.effects !== effects;
@@ -1222,6 +1297,7 @@ export class Chunk {
     let html = "";
     let effects = "";
     let scripts = "";
+    let portalUndo = "";
     let portals: Map<string, PortalOps> | undefined;
     let portalBodies: Chunk[] | null = null;
     // The chunk ending the effects of one boundary that `effects` holds.
@@ -1250,7 +1326,14 @@ export class Chunk {
         }
         scripts = concatScripts(scripts, cur.scripts);
       }
+      if (cur.portalUndo) {
+        portalUndo = concatScripts(portalUndo, cur.portalUndo);
+        cur.portalUndo = "";
+      }
       if (cur.portals) {
+        if (cur.boundary.withinCatch) {
+          recordFlushedPortals(cur.boundary, cur.portals);
+        }
         portals = mergePortalMaps(portals, cur.portals);
         cur.portals = undefined;
       }
@@ -1285,6 +1368,12 @@ export class Chunk {
     cur.deferredReady = concat(deferredReady, cur.deferredReady);
     cur.html = html + cur.html;
     cur.scripts = concatScripts(scripts, cur.scripts);
+    if (portalUndo) {
+      cur.portalUndo = concatScripts(portalUndo, cur.portalUndo);
+    }
+    if (cur.portals && cur.boundary.withinCatch) {
+      recordFlushedPortals(cur.boundary, cur.portals);
+    }
     if (portals) cur.portals = mergePortalMaps(portals, cur.portals);
     if (portalBodies) {
       if (cur.portalBodies) portalBodies.push(...cur.portalBodies);
@@ -1418,6 +1507,10 @@ export class Chunk {
       ? ""
       : joinHeldEffects(this.takeHeldEffects(), this.effects);
     let { html, scripts } = this;
+    if (this.portalUndo) {
+      scripts = concatScripts(this.portalUndo, scripts);
+      this.portalUndo = "";
+    }
     if (this.portals) {
       scripts = concatScripts(scripts, serializePortalOps(this.portals));
       this.portals = undefined;
@@ -1509,11 +1602,22 @@ export class Chunk {
         // While in-order content holds them, one boundary's effects at a time.
         let effectsBoundary = reorderedChunk.boundary;
         let reorderScripts = "";
+        let reorderPortalUndo = "";
         let reorderPortals: Map<string, PortalOps> | undefined;
         // A caught one streams empty, so the reorder around it still completes.
         let cur: Chunk | null = reorderedChunk.boundary.aborted
           ? null
           : reorderedChunk;
+        let catchPortalUndoId = "";
+        if (
+          cur &&
+          portalTarget &&
+          cur.boundary.withinCatch &&
+          !cur.portalUndoId
+        ) {
+          catchPortalUndoId = state.nextReorderId();
+          recordFlushedPortalBody(cur.boundary, catchPortalUndoId);
+        }
         reorderedChunk.reorderId = null;
 
         while (cur) {
@@ -1533,7 +1637,17 @@ export class Chunk {
           );
           cur.consumed = true;
           reorderHTML += cur.html;
+          if (cur.portalUndo) {
+            reorderPortalUndo = concatScripts(
+              reorderPortalUndo,
+              cur.portalUndo,
+            );
+            cur.portalUndo = "";
+          }
           if (cur.portals) {
+            if (cur.boundary.withinCatch) {
+              recordFlushedPortals(cur.boundary, cur.portals);
+            }
             reorderPortals = mergePortalMaps(reorderPortals, cur.portals);
             cur.portals = undefined;
           }
@@ -1584,6 +1698,9 @@ export class Chunk {
             reorderScripts,
           );
         }
+        if (reorderPortalUndo) {
+          reorderScripts = concatScripts(reorderPortalUndo, reorderScripts);
+        }
 
         if (reorderEffects) {
           if (this.async) {
@@ -1621,7 +1738,13 @@ export class Chunk {
           (!portalTarget && reorderBranch
             ? state.mark(ResumeSymbol.ReorderStart, reorderBranch + "")
             : "") +
+          (catchPortalUndoId
+            ? state.mark(Mark.Placeholder, catchPortalUndoId)
+            : "") +
           reorderHTML +
+          (catchPortalUndoId
+            ? state.mark(Mark.PlaceholderEnd, catchPortalUndoId)
+            : "") +
           "</t>";
       }
 
@@ -1932,6 +2055,7 @@ function takePortalBodies(chunk: Chunk, state: State) {
 function hasPortalResumeOrAsync(portals: Chunk[]) {
   for (const portalChunk of portals) {
     if (portalChunk.boundary.aborted) continue;
+    if (portalChunk.boundary.withinCatch) return true;
     for (let cur: Chunk | null = portalChunk; cur; cur = cur.next) {
       if (cur.async || cur.effects || cur.scripts || cur.deferredReady) {
         return true;
@@ -1939,6 +2063,39 @@ function hasPortalResumeOrAsync(portals: Chunk[]) {
     }
   }
   return false;
+}
+
+function recordFlushedPortals(
+  boundary: Boundary,
+  portals: Map<string, PortalOps>,
+) {
+  for (
+    let b: Boundary | undefined = boundary;
+    b && b.withinCatch;
+    b = b.parent
+  ) {
+    b.flushedPortals = mergePortalUndo(b.flushedPortals, portals);
+  }
+}
+
+function recordFlushedPortalBody(boundary: Boundary, id: string) {
+  for (
+    let b: Boundary | undefined = boundary;
+    b && b.withinCatch;
+    b = b.parent
+  ) {
+    (b.flushedPortalBodies ||= []).push(id);
+  }
+}
+
+export function flushBoundaryPortalUndo(boundary: Boundary, state: State) {
+  const attrUndo = boundary.flushedPortals
+    ? serializePortalUndo(boundary.flushedPortals)
+    : "";
+  const bodyUndo = boundary.flushedPortalBodies
+    ? serializePortalBodyUndo(state.runtimePrefix, boundary.flushedPortalBodies)
+    : "";
+  return concatScripts(attrUndo, bodyUndo);
 }
 
 function concatEffects(a: string, b: string) {
@@ -1949,7 +2106,7 @@ function concatSequence(a: string, b: string) {
   return a ? (b ? a + "," + b : a) : b;
 }
 
-function concatScripts(a: string, b: string) {
+export function concatScripts(a: string, b: string) {
   return a ? (b ? a + ";" + b : a) : b;
 }
 

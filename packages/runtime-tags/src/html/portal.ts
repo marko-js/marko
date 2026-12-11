@@ -14,14 +14,17 @@ import {
 import { PORTAL_BRANCH_REGISTER_ID } from "../common/meta";
 import { type Accessor, ResumeSymbol } from "../common/types";
 import { _escape_script } from "./content";
+import { toAccess } from "./serializer";
 import {
   $chunk,
   _resume_branch,
   _scope_id,
   _script,
   Chunk,
+  getContext,
   isInResumedBranch,
   kBranchId,
+  kInPlaceholder,
   withBranchId,
 } from "./writer";
 
@@ -182,6 +185,87 @@ export function serializePortalOps(map: Map<string, PortalOps>): string {
   return result;
 }
 
+export function mergePortalUndo(
+  dest: Map<string, PortalOps> | undefined,
+  src: Map<string, PortalOps> | undefined,
+): Map<string, PortalOps> | undefined {
+  if (!src) return dest;
+  dest ||= new Map();
+  for (const [target, srcOps] of src) {
+    let destOps = dest.get(target);
+    if (!destOps) {
+      destOps = { target };
+      dest.set(target, destOps);
+    }
+    if (srcOps.classes) {
+      const classes = (destOps.classes ||= []);
+      for (const c of srcOps.classes) {
+        if (!classes.includes(c)) classes.push(c);
+      }
+    }
+    if (srcOps.styles) {
+      const styles = (destOps.styles ||= []);
+      for (const entry of srcOps.styles) {
+        if (!styles.some(([p]) => p === entry[0])) styles.push(entry);
+      }
+    }
+    if (srcOps.attrs) {
+      const attrs = (destOps.attrs ||= []);
+      for (const entry of srcOps.attrs) {
+        if (!attrs.some(([a]) => a === entry[0])) attrs.push(entry);
+      }
+    }
+  }
+  return dest;
+}
+
+export function serializePortalUndo(map: Map<string, PortalOps>): string {
+  let result = "";
+  for (const ops of map.values()) {
+    const stmts: string[] = [];
+    const targetCode = portalTargetExpr(ops.target);
+
+    if (ops.classes?.length) {
+      stmts.push(
+        `e.classList.remove(${ops.classes.map(quoteScriptString).join(",")})`,
+      );
+    }
+
+    if (ops.styles?.length) {
+      for (const [prop] of ops.styles) {
+        stmts.push(`e.style.removeProperty(${quoteScriptString(prop)})`);
+      }
+    }
+
+    if (ops.attrs?.length) {
+      for (const [name] of ops.attrs) {
+        stmts.push(`e.removeAttribute(${quoteScriptString(name)})`);
+      }
+    }
+
+    if (!stmts.length) continue;
+
+    const snippet =
+      stmts.length === 1
+        ? targetCode + stmts[0].slice(1)
+        : `((e=${targetCode})=>(${stmts.join(",")}))()`;
+    result = result ? result + ";" + snippet : snippet;
+  }
+  return result;
+}
+
+export function serializePortalBodyUndo(
+  runtimePrefix: string,
+  ids: string[],
+): string {
+  if (!ids.length) return "";
+  if (ids.length === 1) {
+    const id = ids[0];
+    return `((a=${runtimePrefix}.l[${quoteScriptString("^" + id)}],b=${runtimePrefix}.l${toAccess(id)},d=document.createElement("t"),n)=>{for(;a&&a!=b;a=n)n=a.nextSibling,d.append(a);b&&d.append(b)})()`;
+  }
+  return `((l=${runtimePrefix}.l,d=document.createElement("t"),a,b,n)=>{for(const i of ${quoteScriptString(ids.join(" "))}.split(" ")){for(a=l["^"+i],b=l[i];a&&a!=b;a=n)n=a.nextSibling,d.append(a);b&&d.append(b)}})()`;
+}
+
 export function _portal_class(target: unknown, value: unknown) {
   if (MARKO_DEBUG) {
     assertValidPortalTarget(target);
@@ -260,7 +344,12 @@ export function _portal_resume(
   registryId: string,
   always?: 1,
 ) {
-  if (always || isInResumedBranch()) {
+  const { state } = $chunk.boundary;
+  if (
+    !getContext(kInPlaceholder) &&
+    (always || isInResumedBranch() || state.embedded)
+  ) {
+    ensureEmbedAnchor(state);
     _resume_branch(scopeId);
     _script(scopeId, registryId);
   }
@@ -283,7 +372,12 @@ export function _portal_body(
   portalChunk.portalTarget = target as string;
   portalChunk.reorderBranch = (chunk.context?.[kBranchId] as number) || 0;
 
-  if (scopeId !== undefined && (dynamicTarget || isInResumedBranch())) {
+  if (
+    scopeId !== undefined &&
+    !getContext(kInPlaceholder) &&
+    (dynamicTarget || isInResumedBranch() || state.embedded)
+  ) {
+    ensureEmbedAnchor(state);
     const branchId = _scope_id();
     portalChunk.render(() => {
       $chunk.writeHTML(state.mark(ResumeSymbol.BranchStart, ""));
@@ -301,6 +395,14 @@ export function _portal_body(
   }
 
   (chunk.portalBodies ||= []).push(portalChunk);
+}
+
+function ensureEmbedAnchor(state: typeof $chunk.boundary.state) {
+  if (state.embedded && !state.hasEmbedAnchor && !$chunk.portalTarget) {
+    state.hasEmbedAnchor = true;
+    state.needsWalkerRuntime = true;
+    $chunk.writeHTML(state.mark(ResumeSymbol.ReorderStart, ""));
+  }
 }
 
 // Unused in SSR (kept for type parity with client assert if needed).

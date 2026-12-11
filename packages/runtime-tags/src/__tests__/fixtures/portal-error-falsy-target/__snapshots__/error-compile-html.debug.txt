@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/portal-error-falsy-target/template.marko:1:9
+    > 1 | <portal="" class="nope"/>
+        |         ^^ The [`<portal>` tag](https://markojs.com/docs/reference/core-tag#portal) target must be a non-empty CSS selector string.
+      2 |

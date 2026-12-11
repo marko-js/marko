@@ -456,6 +456,7 @@ type PortalEventSlot = [
 ];
 type PortalEventDispatcher = ((ev: Event, target: Element) => void) & {
   p?: Set<PortalEventSlot>;
+  n?: PortalEventHandler | null;
 };
 
 function attachPortalEventSlot(
@@ -468,16 +469,39 @@ function attachPortalEventSlot(
   if (!dispatcher?.p) {
     const prev = dispatcher;
     const set = new Set<PortalEventSlot>();
-    dispatcher = (ev, target) => {
-      prev?.(ev, target);
+    const fn: PortalEventDispatcher = (ev, target) => {
+      fn.n?.(ev, target);
       for (const s of set) {
         if (s[2]) s[2](ev, target);
       }
     };
-    dispatcher.p = set;
-    _on(el, type as any, dispatcher);
+    fn.p = set;
+    fn.n = prev;
+    Object.defineProperty(el, key, {
+      configurable: true,
+      get: () => fn,
+      set(val) {
+        fn.n = val;
+      },
+    });
+    _on(el, type as any, prev as any);
+    dispatcher = fn;
   }
-  dispatcher.p.add(slot);
+  dispatcher.p!.add(slot);
+}
+
+function detachPortalEventSlot(slot: PortalEventSlot) {
+  const [el, type] = slot;
+  const key = 1 + type;
+  const dispatcher = (el as any)[key] as PortalEventDispatcher | undefined;
+  if (dispatcher?.p) {
+    dispatcher.p.delete(slot);
+    if (!dispatcher.p.size) {
+      const native = dispatcher.n;
+      delete (el as any)[key];
+      (el as any)[key] = native || null;
+    }
+  }
 }
 
 export function _portal_on(
@@ -494,9 +518,7 @@ export function _portal_on(
   const slot = scope[accessor] as PortalEventSlot | undefined;
   if (slot) {
     if (slot[0] !== el) {
-      (
-        (slot[0] as any)[1 + type] as PortalEventDispatcher | undefined
-      )?.p?.delete(slot);
+      detachPortalEventSlot(slot);
       slot[0] = el;
       attachPortalEventSlot(el, type, slot);
     }
@@ -507,11 +529,7 @@ export function _portal_on(
     scope[accessor] = newSlot;
     _portal_cleanup(scope, (s) => {
       const cur = s[accessor] as PortalEventSlot | undefined;
-      if (cur) {
-        (
-          (cur[0] as any)[1 + cur[1]] as PortalEventDispatcher | undefined
-        )?.p?.delete(cur);
-      }
+      if (cur) detachPortalEventSlot(cur);
     });
   }
 }

@@ -217,6 +217,10 @@ export default {
       );
     }
 
+    if (hasAttrs || hasBody) {
+      getProgram().node.extra.hasPortal = true;
+    }
+
     if (hasEvents) {
       section.hasAbortSignal = true;
       getProgram().node.extra.isInteractive = true;

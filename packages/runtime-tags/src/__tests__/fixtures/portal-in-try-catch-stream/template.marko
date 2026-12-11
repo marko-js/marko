@@ -1,0 +1,24 @@
+import { rejectAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@catch|err|>
+          <portal="body" class="caught" data-state="error" style="color: blue"/>
+          <portal="body">
+            <div class="caught-banner">${err.message}</div>
+          </portal>
+          <p>Caught: ${err.message}</p>
+        </@catch>
+        <portal="body" class="tentative" data-state="trying" style="color: red"/>
+        <portal="body">
+          <div class="tentative-banner">Trying...</div>
+        </portal>
+        <await|v|=rejectAfter(new Error("boom"), 1)>
+          <p>${v}</p>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

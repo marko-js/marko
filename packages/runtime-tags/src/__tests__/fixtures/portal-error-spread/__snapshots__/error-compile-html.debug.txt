@@ -1,0 +1,6 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/portal-error-spread/template.marko:2:16
+      1 | <const/attrs={ class: "dark" }/>
+    > 2 | <portal="body" ...attrs/>
+        |                ^^^^^^^^ The [`<portal>` tag](https://markojs.com/docs/reference/core-tag#portal) does not support [`...spread` attributes](https://markojs.com/docs/reference/language#spread-attributes).
+      3 |

@@ -1,0 +1,60 @@
+<let/log=[]/>
+<let/nativeLabel="n1"/>
+<let/nativeEnabled=true/>
+<let/portalMounted=true/>
+
+<div
+  id="box"
+  onClick=(
+    nativeEnabled
+      ? () => {
+          log = [...log, `native:${nativeLabel}`];
+        }
+      : null
+  )>
+  <button
+    id="inner-bubble"
+    onClick() {
+      log = [...log, "inner"];
+    }>
+    Bubble
+  </button>
+  <button
+    id="inner-stop"
+    onClick(e) {
+      e.stopPropagation();
+      log = [...log, "stopped"];
+    }>
+    Stop
+  </button>
+</div>
+
+<if=portalMounted>
+  <portal="#box" onClick() {
+    log = [...log, "portal"];
+  }/>
+</if>
+
+<button
+  id="update-native"
+  onClick() {
+    nativeLabel = "n2";
+  }>
+  Update Native
+</button>
+<button
+  id="toggle-native"
+  onClick() {
+    nativeEnabled = !nativeEnabled;
+  }>
+  Toggle Native
+</button>
+<button
+  id="toggle-portal"
+  onClick() {
+    portalMounted = !portalMounted;
+  }>
+  Toggle Portal
+</button>
+
+<output>${log.join(",")}</output>

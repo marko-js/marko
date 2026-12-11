@@ -1,0 +1,24 @@
+import { resolveAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <try>
+        <@placeholder>
+          <portal="body" class="is-loading" data-status="loading" style={ "--phase": "0" }/>
+          <portal="body">
+            <div class="loading-banner">Loading...</div>
+          </portal>
+          <span>placeholder</span>
+        </@placeholder>
+        <await|v|=resolveAfter("Loaded", 1)>
+          <portal="body" class="is-loaded" data-status="ready" style={ "--phase": "1" }/>
+          <portal="body">
+            <div class="loaded-banner">${v}</div>
+          </portal>
+          <span>${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

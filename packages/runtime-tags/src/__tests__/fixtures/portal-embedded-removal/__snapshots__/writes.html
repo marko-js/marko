@@ -1,0 +1,30 @@
+<div id=embed-root><!--Membedded*-->
+  <p>Embed content</p>
+</div>
+<t hidden Membedded=b><!--Membedded[-->
+  <div class=embed-modal>Modal</div><!--Membedded]1 b 2-->
+</t>
+<script>
+  ((e = document.body) => (e.classList.add("embed-open"), e.style.setProperty(
+    "--embed", "1"), e.setAttribute("data-embed", "1")))();
+  WALKER_RUNTIME("M")("embedded");
+  M.embedded.b = {
+    a: ["a0 1"]
+  };
+  REORDER_RUNTIME(M.embedded);
+  ((s = document.currentScript, p = s, t) => {
+    for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+    t = document.body;
+    M.embedded.l.b = t.insertBefore(new Text(), t === s.parentNode ? p :
+    null);
+    M.embedded.p.b = {
+      r: "",
+      c: Boolean
+    };
+  })();
+  M.embedded.b.a.push(1);
+  M.embedded.j.b = _ => {
+    (b => b.splice(b.indexOf(1), 1, "_p 2"))(M.embedded.b.a)
+  };
+  M.embedded.w()
+</script>

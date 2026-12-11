@@ -1,0 +1,7 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/portal-error-html-body/template.marko:1:9
+    > 1 | <portal="html">
+        |         ^^^^^^ A [`<portal>` tag](https://markojs.com/docs/reference/core-tag#portal) targeting `"html"` cannot have body content; only attributes, classes, styles, and event handlers are supported on `<html>`.
+      2 |   <div>nope</div>
+      3 | </portal>
+      4 |

@@ -1,0 +1,73 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main><!--M_[--><!--M_!^3--><span>placeholder</span><!--M_!3--><!--M_]1 a 3-->
+  </main>
+  <t hidden M_=3><!--M_#d--></t>
+  <t hidden M_=c><!--M_!^b-->
+    <div class=loading-banner>Loading...</div><!--M_!b-->
+  </t>
+  <script>
+    ((e = document.body) => (e.classList.add("is-loading"), e.style.setProperty(
+      "--phase", "0"), e.setAttribute("data-status", "loading")))();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    ((s = document.currentScript, p = s, t) => {
+      for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+      t = document.body;
+      M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.c = {
+        r: 2,
+        c: Boolean
+      };
+    })();
+    M._.j[3] = _ => {
+      ((e = document.body) => (e.classList.remove("is-loading"), e.style
+        .removeProperty("--phase"), e.removeAttribute("data-status")))();
+      ((a = M._.l["^b"], b = M._.l.b, d = document.createElement("t"), n) => {
+        for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
+        b && d.append(b)
+      })()
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=d><span>Loaded</span></t>
+  <t hidden M_=e><!--M_[-->
+    <div class=loaded-banner>Loaded</div><!--M_]6 c 7-->
+  </t>
+  <script>
+    ((s = document.currentScript, p = s, t) => {
+      for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+      t = document.body;
+      M._.l.e = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.e = {
+        r: 3,
+        c: Boolean
+      };
+    })();
+    M._.r = [_ => [3, {
+      Q: _._.a2
+    }, 2, {
+      G: 3
+    }]];
+    M._.j.d = _ => {
+      ((e = document.body) => (e.classList.add("is-loaded"), e.style
+        .setProperty("--phase", "1"), e.setAttribute("data-status", "ready")
+        ))();
+      _.push("a1 6")
+    };
+    M._.j.e = _ => {
+      _.push("_p 7")
+    };
+    M._.w()
+  </script>
+</body>
+
+</html>

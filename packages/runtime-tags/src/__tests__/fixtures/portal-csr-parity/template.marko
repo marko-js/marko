@@ -1,0 +1,22 @@
+<let/active=true/>
+<let/count=1/>
+<let/open=false/>
+<let/target="body"/>
+
+<div id="slot"/>
+
+<portal="html" class=["app", { "is-active": active }] data-mode=(active ? "on" : "off")/>
+<portal="body" class={ active } style={ "--root": count }/>
+
+<if=open>
+  <portal=target class={ highlight: count > 1 } style={ "--count": count } data-count=count>
+    <div class="modal">
+      <span class="val">${count}</span>
+      <button id="inc" onClick() { count++ }>Inc</button>
+    </div>
+  </portal>
+</if>
+
+<button id="toggle-active" onClick() { active = !active }>Active</button>
+<button id="toggle-open" onClick() { open = !open }>Open</button>
+<button id="swap-target" onClick() { target = target === "body" ? "#slot" : "body" }>Swap</button>

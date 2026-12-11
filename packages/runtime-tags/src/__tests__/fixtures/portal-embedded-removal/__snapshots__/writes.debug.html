@@ -1,0 +1,52 @@
+<div id=embed-root><!--Membedded*-->
+  <p>Embed content</p>
+</div>
+<t hidden Membedded=b><!--Membedded[-->
+  <div class=embed-modal>Modal</div><!--Membedded]1 #portal/1 2-->
+</t>
+<script>
+  ((e = document.body) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"body\" did not match any element in the document."
+      );
+    if (e.classList.contains("embed-open")) throw new Error(
+      "The class `embed-open` is already present on `<portal=\"body\">`.");
+    e.classList.add("embed-open");
+    if (e.style.getPropertyValue("--embed")) throw new Error(
+      "The style property `--embed` is already set on `<portal=\"body\">`."
+      );
+    e.style.setProperty("--embed", "1");
+    if (e.hasAttribute("data-embed")) throw new Error(
+      "The attribute `data-embed` is already set on `<portal=\"body\">`.");
+    e.setAttribute("data-embed", "1")
+  })();
+  WALKER_RUNTIME("M")("embedded");
+  M.embedded.b = {
+    "packages/runtime-tags/src/__tests__/fixtures/portal-embedded-removal/template.marko": [
+      "packages/runtime-tags/src/__tests__/fixtures/portal-embedded-removal/template.marko_0_#portal_resume#0/portal 1"
+    ]
+  };
+  REORDER_RUNTIME(M.embedded);
+  ((s = document.currentScript, p = s, t) => {
+    for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+    t = document.body;
+    if (!t) throw new Error(
+      "The `<portal>` target \"body\" did not match any element in the document."
+      );
+    M.embedded.l.b = t.insertBefore(new Text(), t === s.parentNode ? p :
+    null);
+    M.embedded.p.b = {
+      r: "",
+      c: Boolean
+    };
+  })();
+  M.embedded.b[
+    "packages/runtime-tags/src/__tests__/fixtures/portal-embedded-removal/template.marko"
+    ].push(1);
+  M.embedded.j.b = _ => {
+    (b => b.splice(b.indexOf(1), 1, "_portalBranch 2"))(M.embedded.b[
+      "packages/runtime-tags/src/__tests__/fixtures/portal-embedded-removal/template.marko"
+      ])
+  };
+  M.embedded.w()
+</script>

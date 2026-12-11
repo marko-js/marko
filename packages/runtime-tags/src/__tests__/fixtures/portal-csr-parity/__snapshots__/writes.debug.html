@@ -1,0 +1,42 @@
+<div id=slot></div><!--M_]1 #text/0--><button
+  id=toggle-active>Active</button><!--M_$1 #button/1--><button
+  id=toggle-open>Open</button><!--M_$1 #button/2--><button
+  id=swap-target>Swap</button><!--M_$1 #button/3-->
+<script>
+  ((e = document.documentElement) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"html\" did not match any element in the document."
+      );
+    if (e.classList.contains("app")) throw new Error(
+      "The class `app` is already present on `<portal=\"html\">`.");
+    if (e.classList.contains("is-active")) throw new Error(
+      "The class `is-active` is already present on `<portal=\"html\">`.");
+    e.classList.add("app", "is-active");
+    if (e.hasAttribute("data-mode")) throw new Error(
+      "The attribute `data-mode` is already set on `<portal=\"html\">`.");
+    e.setAttribute("data-mode", "on")
+  })();
+  ((e = document.body) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"body\" did not match any element in the document."
+      );
+    if (e.classList.contains("active")) throw new Error(
+      "The class `active` is already present on `<portal=\"body\">`.");
+    e.classList.add("active");
+    if (e.style.getPropertyValue("--root")) throw new Error(
+      "The style property `--root` is already set on `<portal=\"body\">`."
+      );
+    e.style.setProperty("--root", "1")
+  })();
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+      active: !0,
+      count: 1,
+      open: !1,
+      target: "body",
+      "ClosureScopes:count/10": new Set
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-csr-parity/template.marko_0 1"
+  ];
+  M._.w()
+</script>

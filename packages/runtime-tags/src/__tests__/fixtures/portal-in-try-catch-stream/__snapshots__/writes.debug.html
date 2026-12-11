@@ -1,0 +1,83 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main><!--M_[--><!--M_!^b-->
+    <script>
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("tentative")) throw new Error(
+          "The class `tentative` is already present on `<portal=\"body\">`."
+          );
+        e.classList.add("tentative");
+        if (e.style.getPropertyValue("color")) throw new Error(
+          "The style property `color` is already set on `<portal=\"body\">`."
+          );
+        e.style.setProperty("color", "red");
+        if (e.hasAttribute("data-state")) throw new Error(
+          "The attribute `data-state` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-state", "trying")
+      })();
+      WALKER_RUNTIME("M")("_");
+      M._.r = [_ => [2, {
+        "#CatchContent": _._[
+          "packages/runtime-tags/src/__tests__/fixtures/portal-in-try-catch-stream/template.marko_2*content"
+          ]
+      }]]
+    </script>
+
+    <!-- FLUSH -->
+
+    <!--M_!b-->
+    <p>Caught: boom</p><!--M_]1 #text/0 2-->
+  </main>
+  <t hidden M_=b></t>
+  <t hidden M_=c>
+    <div class=caught-banner>boom</div>
+  </t>
+  <script>
+    ((e = document.body) => (e.classList.remove("tentative"), e.style
+      .removeProperty("color"), e.removeAttribute("data-state")))();
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("caught")) throw new Error(
+        "The class `caught` is already present on `<portal=\"body\">`.");
+      e.classList.add("caught");
+      if (e.style.getPropertyValue("color")) throw new Error(
+        "The style property `color` is already set on `<portal=\"body\">`."
+        );
+      e.style.setProperty("color", "blue");
+      if (e.hasAttribute("data-state")) throw new Error(
+        "The attribute `data-state` is already set on `<portal=\"body\">`."
+        );
+      e.setAttribute("data-state", "error")
+    })();
+    REORDER_RUNTIME(M._);
+    ((s = document.currentScript, p = s, t) => {
+      for (; p.previousSibling?.tagName == "T";) p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.c = {
+        r: "",
+        c: Boolean
+      };
+    })();
+    M._.r.push(_ => [2, {
+      "#CatchContent": 0
+    }]);
+    M._.w()
+  </script>
+</body>
+
+</html>

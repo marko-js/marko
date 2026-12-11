@@ -24,7 +24,9 @@ import {
   type AsyncContent,
   Boundary,
   Chunk,
+  concatScripts,
   deferBranchStart,
+  flushBoundaryPortalUndo,
   getAsyncContent,
   type ScopeInternals,
   withAsyncContent,
@@ -688,6 +690,7 @@ export function tryBoundary(
       }
 
       const streamed = !chunk.catchRange;
+      const portalUndo = flushBoundaryPortalUndo(bodyBoundary, state);
       const catchChunk = chunk.fork(boundary, null);
       chunk.catchRange = null;
       if (!renderersAtSettle) catchChunk.render(clearTryRenderers, branchId);
@@ -701,6 +704,12 @@ export function tryBoundary(
       if (bodyEnd.consumed || !inOrder) catchChunk.reorderBranch = branchId;
 
       if (bodyEnd.consumed) {
+        if (portalUndo) {
+          catchChunk.portalUndo = concatScripts(
+            portalUndo,
+            catchChunk.portalUndo,
+          );
+        }
         catchChunk.reorderId = reorderId;
         state.reorder(catchChunk);
       } else {
@@ -725,8 +734,20 @@ export function tryBoundary(
           : inOrder
             ? ""
             : state.mark(Mark.Placeholder, reorderId) + endMarker;
-        cut.scripts = cut.effects = cut.lastEffect = "";
+        cut.scripts = cut.effects = cut.lastEffect = cut.portalUndo = "";
+        cut.portals = undefined;
+        cut.portalBodies = null;
         cut.placeholder = cut.reorderId = cut.catchRange = null;
+        if (portalUndo) {
+          if (!inOrder) {
+            reorder!.portalUndo = concatScripts(
+              portalUndo,
+              reorder!.portalUndo,
+            );
+          } else if (streamed) {
+            cut.portalUndo = portalUndo;
+          }
+        }
         cut.deferredReorder = reorder;
         if (inOrder) catchChunk.next = bodyNext;
       }

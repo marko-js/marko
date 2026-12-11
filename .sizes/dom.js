@@ -1,4 +1,4 @@
-// size: 29028 (min) 10482 (brotli)
+// size: 29185 (min) 10582 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2169,25 +2169,44 @@ function _portal_attr(scope, index, el, name, value) {
         (scope[accessor] = el)));
 }
 function attachPortalEventSlot(el, type, slot) {
-  let dispatcher = el[1 + type];
+  let key = 1 + type,
+    dispatcher = el[key];
   if (!dispatcher?.p) {
     let prev = dispatcher,
-      set = /* @__PURE__ */ new Set();
-    ((dispatcher = (ev, target) => {
-      prev?.(ev, target);
-      for (let s of set) s[2] && s[2](ev, target);
-    }),
-      (dispatcher.p = set),
-      _on(el, type, dispatcher));
+      set = /* @__PURE__ */ new Set(),
+      fn = (ev, target) => {
+        fn.n?.(ev, target);
+        for (let s of set) s[2] && s[2](ev, target);
+      };
+    ((fn.p = set),
+      (fn.n = prev),
+      Object.defineProperty(el, key, {
+        configurable: !0,
+        get: () => fn,
+        set(val) {
+          fn.n = val;
+        },
+      }),
+      _on(el, type, prev),
+      (dispatcher = fn));
   }
   dispatcher.p.add(slot);
+}
+function detachPortalEventSlot(slot) {
+  let [el, type] = slot,
+    key = 1 + type,
+    dispatcher = el[key];
+  if (dispatcher?.p && (dispatcher.p.delete(slot), !dispatcher.p.size)) {
+    let native = dispatcher.n;
+    (delete el[key], (el[key] = native || null));
+  }
 }
 function _portal_on(scope, index, el, type, handler) {
   let accessor = "S" + index,
     slot = scope[accessor];
   if (slot)
     (slot[0] !== el &&
-      (slot[0][1 + type]?.p?.delete(slot), (slot[0] = el), attachPortalEventSlot(el, type, slot)),
+      (detachPortalEventSlot(slot), (slot[0] = el), attachPortalEventSlot(el, type, slot)),
       (slot[2] = handler));
   else {
     let newSlot = [el, type, handler];
@@ -2195,7 +2214,7 @@ function _portal_on(scope, index, el, type, handler) {
       (scope[accessor] = newSlot),
       _portal_cleanup(scope, (s) => {
         let cur = s[accessor];
-        cur && cur[0][1 + cur[1]]?.p?.delete(cur);
+        cur && detachPortalEventSlot(cur);
       }));
   }
 }

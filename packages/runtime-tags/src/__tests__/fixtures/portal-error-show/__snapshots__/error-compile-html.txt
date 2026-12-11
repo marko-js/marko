@@ -1,0 +1,8 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/portal-error-show/template.marko:2:4
+      1 | <show=true>
+    > 2 |   <portal="body">
+        |    ^^^^^^ A [`<portal>` tag](https://markojs.com/docs/reference/core-tag#portal) with body content cannot be placed inside [`<show>`](https://markojs.com/docs/reference/core-tag#show). Use [`<if>`](https://markojs.com/docs/reference/core-tag#if) instead.
+      3 |     <div>nope</div>
+      4 |   </portal>
+      5 | </show>
