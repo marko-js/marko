@@ -351,17 +351,15 @@ export function getReasonsVersion() {
   return reasonsVersion;
 }
 
-// Exists as the single point of adding structural params: call sites roll
-// them up from their callees', so a new one revisits its callers.
-export function addStructuralParams(
+// Exists as the single point of adding structural or awaited params: call sites
+// roll them up from their callees', so a new one revisits its callers.
+export function addCallerParams(
   section: Section,
+  key: "structuralParams" | "awaitedParams",
   params: ParamReasonGroup,
 ) {
-  if (!bindingUtil.isSuperset(section.structuralParams, params)) {
+  if (!bindingUtil.isSuperset(section[key], params)) {
     revisitCallers(section);
-    section.structuralParams = bindingUtil.union(
-      section.structuralParams,
-      params,
-    );
+    section[key] = bindingUtil.union(section[key], params);
   }
 }

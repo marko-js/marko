@@ -15,7 +15,7 @@ import {
   type SortedOpt,
 } from "../optional";
 import {
-  addStructuralParams,
+  addCallerParams,
   getCallSiteSources,
   getSourcesForDerived,
   getSourcesForExpr,
@@ -468,7 +468,15 @@ export function calleeKeepsInput(
 // a caller passes them: a template's, or a `<define>` body's.
 export function recordStructuralParams(sources: Sources | undefined) {
   for (const [section, group] of getCallerParamGroups(sources?.param)) {
-    addStructuralParams(section, group);
+    addCallerParams(section, "structuralParams", group);
+  }
+}
+
+// The params an `<await>`'s promise derives from are awaited where a caller
+// passes them: a template's, or a `<define>` body's.
+export function recordAwaitedParams(sources: Sources | undefined) {
+  for (const [section, group] of getCallerParamGroups(sources?.param)) {
+    addCallerParams(section, "awaitedParams", group);
   }
 }
 

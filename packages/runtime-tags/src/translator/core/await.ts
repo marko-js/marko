@@ -21,9 +21,15 @@ import {
   hasStatefulBranchExpr,
   patchFillsSection,
   patchMayFillSection,
+  recordAwaitedParams,
 } from "../util/patch/structure";
 import { alwaysPairs, getExprRootGroupArgs } from "../util/patch/writers";
-import { setDerivedFrom, trackParamsReferences } from "../util/references";
+import { getSourcesForExpr } from "../util/reasons";
+import {
+  onFinalizeReferences,
+  setDerivedFrom,
+  trackParamsReferences,
+} from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import {
   absentArg,
@@ -93,13 +99,23 @@ export default {
 
     const bodySection = ensureBodySection(tagBody)!;
     bodySection.suppliedParams = 1;
-    // An await a patch may reach pairs its body through a `PatchChild` entry.
+    const valueExtra = (valueAttr.value.extra ??= {});
     if (isPatch()) {
+      // A caller passing the client's state for a param the promise derives from settles it.
+      onFinalizeReferences(() =>
+        recordAwaitedParams(getSourcesForExpr(valueExtra)),
+      );
+      // An await a patch may reach pairs its body through a `PatchChild` entry; one the client
+      // settles lands it where a patch creates its scope.
       onReasonsSettled(() => {
-        if (patchMayFillSection(section)) linkRuntimeFeature("patches/await");
+        if (patchMayFillSection(section)) {
+          linkRuntimeFeature("patches/await");
+          if (hasStatefulBranchExpr(bodySection)) {
+            linkRuntimeFeature("patches/await-client-settled");
+          }
+        }
       });
     }
-    const valueExtra = (valueAttr.value.extra ??= {});
 
     const paramsBinding = trackParamsReferences(tagBody, BindingType.derived);
 

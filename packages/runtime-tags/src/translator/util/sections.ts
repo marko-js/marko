@@ -27,7 +27,6 @@ import {
   type OneMany,
   type Opt,
   Sorted,
-  type SortedOpt,
   reduce,
   some,
 } from "./optional";
@@ -175,7 +174,10 @@ export interface Section {
   paramReasonGroups: ParamReasonGroups | undefined;
   /** Its params a branch expression derives from, here or in a child they are
    * passed to (structural params). */
-  structuralParams: SortedOpt<Binding> | undefined;
+  structuralParams: Sources["param"];
+  /** Its params an `<await>`'s promise derives from, here or in a child they are
+   * passed to (awaited params). */
+  awaitedParams: Sources["param"];
   returnValueExpr: t.NodeExtra | undefined;
   isHoistThrough: true | undefined;
   branchExpr: t.NodeExtra | undefined;
@@ -344,6 +346,7 @@ export function ensureBodySection(
       reason: undefined,
       paramReasonGroups: undefined,
       structuralParams: undefined,
+      awaitedParams: undefined,
       returnValueExpr: undefined,
       content: undefined,
       branchExpr: undefined,

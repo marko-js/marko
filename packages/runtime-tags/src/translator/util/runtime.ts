@@ -135,6 +135,7 @@ export const domPatchRuntimeFeatures = [
   "patches/attrs",
   "patches/attr-content",
   "patches/await",
+  "patches/await-client-settled",
   "patches/branch",
   "patches/catch",
   "patches/child",
