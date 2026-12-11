@@ -807,6 +807,18 @@ function createBindingsAndTrackReferences(
   }
 }
 
+function isRenderBodyRead(object: Binding, prop: string) {
+  const { canonical } = object;
+  return (
+    prop === "renderBody" &&
+    canonical.type === BindingType.param &&
+    canonical.aliasOf === canonical.section.params
+  );
+}
+
+const renderBodyError =
+  "`renderBody` is the Marko 5 (class API) name for body content, which the tags API passes as [`content`](https://markojs.com/docs/reference/language#tag-content): read `content` instead.";
+
 function getPatternKey(scope: t.Scope, prop: t.ObjectProperty) {
   if (!prop.computed && prop.key.type === "Identifier") return prop.key.name;
   if (prop.key.type === "StringLiteral") return prop.key.value;
@@ -893,6 +905,9 @@ function trackReference(
       break;
     }
     if (prop === undefined) break;
+    if (isRenderBodyRead(reference, prop)) {
+      throw root.parentPath!.buildCodeFrameError(renderBodyError);
+    }
 
     // A call passes the object it reads the function from as `this`, so a
     // rest's method reads the rest, not the value it is taken from.
