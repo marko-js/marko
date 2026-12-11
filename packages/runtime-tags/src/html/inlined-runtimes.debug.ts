@@ -17,8 +17,10 @@ export const WALKER_RUNTIME_CODE = /* js */ `((runtimeId) => (self[runtimeId] ||
     l: lookup,
     v: visits,
     x() {},
-    w(node, op, id) {
-      while ((node = walker.nextNode())) {
+    w(node, op, id, script = document.currentScript) {
+      // Stop at the calling script, where the parser is: a node another script
+      // appended lies past it, ahead of what streams in later.
+      while (node != script && (node = walker.nextNode())) {
         // Only reorder markers ("#", "!") are ever looked up, so only they are
         // kept: the lookup lives as long as the page, and every node marker
         // would otherwise stay referenced in it after resume consumed it.
@@ -37,10 +39,6 @@ export const WALKER_RUNTIME_CODE = /* js */ `((runtimeId) => (self[runtimeId] ||
           visits.push(node);
         }
       }
-
-      // Back to the script calling it, which is where the parser is: a node
-      // another script appended lies past it, ahead of what streams in later.
-      walker.currentNode = document.currentScript;
     },
   })
 , self[runtimeId]))`;

@@ -17,11 +17,10 @@
     l: a,
     v: d,
     x() {},
-    w(e, l, r) {
-      for (; e = n.nextNode();) t.x(l = (l = e.data) && !l.indexOf(f) && (
-          r = l.slice(s + 1), (l = l[s]) > "#" || (a[r] = e), l), r, e), l >
-        "#" && d.push(e);
-      n.currentNode = document.currentScript
+    w(e, l, r, c = document.currentScript) {
+      for (; e != c && (e = n.nextNode());) t.x(l = (l = e.data) && !l
+        .indexOf(f) && (r = l.slice(s + 1), (l = l[s]) > "#" || (a[r] =
+          e), l), r, e), l > "#" && d.push(e)
     }
   }, self[e]))("M")("_");
   M._.r = [_ => [2, {
