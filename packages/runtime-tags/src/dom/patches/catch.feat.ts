@@ -4,6 +4,7 @@ import {
   AccessorProp,
   type BranchScope,
   PatchKey,
+  RenderDataProp,
   RendererProp,
   type Scope,
   SignalKey,
@@ -14,16 +15,24 @@ import "./child.feat";
 import { renderCatch, setBranch } from "../control-flow";
 import { queueRender, runId } from "../queue";
 import { createAndSetupBranch } from "../renderer";
+import type { PatchResponse } from "../resume";
 import { destroyBranch } from "../scope";
 import {
   type Patcher,
   patchers,
   patchScope,
+  renderData,
   setupPatchers,
   withCreating,
 } from "./apply";
 import { getContent } from "./shells";
 
+declare module "../../common/types" {
+  interface BranchScope {
+    // A caught try's `@catch`: the response whose rendering inside it the try last ignored.
+    [AccessorProp.IgnoredResponse]: PatchResponse | undefined;
+  }
+}
 declare module "./apply" {
   interface PatchValues {
     // `0` where the server caught a rejection of a promise the page settles.
@@ -36,8 +45,9 @@ declare module "./apply" {
 patchers[PatchKey.Catch] = withBranches((scope, accessor, value) => {
   const link = AccessorPrefix.BranchScopes + accessor;
   const tryBranch = scope[link] as BranchScope;
-  // A caught try keeps the `@catch` it shows; one showing its body shows none for a
-  // rejection of a promise the page settles (`0`), so the URL loads.
+  // A caught try keeps the `@catch` it shows and ignores this response inside it, in its later
+  // flushes too; one showing its body shows none for a rejection of a promise the page settles
+  // (`0`), so the URL loads.
   if (tryBranch[AccessorProp.CatchContent]) {
     if (!value) {
       throw MARKO_DEBUG
@@ -73,6 +83,9 @@ patchers[PatchKey.Catch] = withBranches((scope, accessor, value) => {
         return scope[link];
       },
     );
+  } else {
+    tryBranch[AccessorProp.IgnoredResponse] =
+      renderData[RenderDataProp.PatchResponse];
   }
 });
 
@@ -99,8 +112,11 @@ patchers[PatchKey.Child] = (
     childDepth++;
     try {
       // A body the document still streams applies nothing once a client throw caught its `<try>`
-      // while it waited (its owner destroyed); the root scope has no closest branch.
+      // while it waited (its owner destroyed); the root scope has no closest branch. Nor does a
+      // later flush's settle inside a caught try that ignored its response.
       scope[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] === 0 ||
+        scope[link]?.[AccessorProp.IgnoredResponse] ===
+          renderData[RenderDataProp.PatchResponse] ||
         applyChild(scope, link, value);
     } catch (error) {
       if (

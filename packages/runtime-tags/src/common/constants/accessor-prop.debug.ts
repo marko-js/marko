@@ -13,6 +13,7 @@ export const Gen = "#Gen";
 export const DetachedAwait = "#DetachedAwait";
 export const EndNode = "#EndNode";
 export const Id = "#Id";
+export const IgnoredResponse = "#IgnoredResponse";
 export const Load = "#Load";
 export const LoopKey = "#LoopKey";
 export const LoopIndex = "#LoopIndex";
