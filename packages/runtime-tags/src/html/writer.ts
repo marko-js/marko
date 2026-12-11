@@ -1652,13 +1652,9 @@ function flushSerializer(boundary: Boundary, channel: Channel) {
       }
     }
 
-    // Won't fix: globals snapshot once at the first flush; serialized `$global`
-    // values assigned mid-render are dropped — call is unsupported by design.
-    if (!channel.readyId && !state.hasWrittenGlobals) {
-      state.hasWrittenGlobals = true;
-      const globals = getFilteredGlobals(state.$global);
-      // Globals become scope 0 so we can reference them as `_(0)`.
-      if (globals) flushes.push([0, globals, globals]);
+    if (!channel.readyId) {
+      const globals = takeGlobalScope(state);
+      if (globals) flushes.push(globals);
     }
 
     for (const key in writeScopes) {
@@ -1692,16 +1688,23 @@ function flushSerializer(boundary: Boundary, channel: Channel) {
 // Globals go out once, ahead of the first scopes or effects that may read them.
 function flushSerializerGlobals(boundary: Boundary) {
   const { state } = boundary;
-  if (state.hasWrittenGlobals) return;
-  state.hasWrittenGlobals = true;
-  const globals = getFilteredGlobals(state.$global);
+  const globals = takeGlobalScope(state);
   if (globals) {
     state.needsWalkerRuntime = true;
     state.resumes = concatSequence(
       state.resumes,
-      stringifyScopes(state.serializer, [[0, globals, globals]], boundary),
+      stringifyScopes(state.serializer, [globals], boundary),
     );
   }
+}
+
+// Scope 0 snapshots the globals once, even when the first flush selects none.
+// Assignments after that flush are unsupported.
+function takeGlobalScope(state: State): ScopeFlush | undefined {
+  if (state.hasWrittenGlobals) return;
+  state.hasWrittenGlobals = true;
+  const globals = getFilteredGlobals(state.$global);
+  if (globals) return [0, globals, globals];
 }
 
 // A batch waits for each lazy module around its channel: to load, or, for one
