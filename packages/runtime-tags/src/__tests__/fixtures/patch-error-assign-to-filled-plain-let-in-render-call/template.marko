@@ -1,0 +1,9 @@
+<let/mode="a"/>
+<if=input.show>
+  <let/count=0/>
+  <const/bump=() => {
+    count = 1;
+    return count;
+  }/>
+  <span>${mode === "a" && bump()}</span>
+</if>
