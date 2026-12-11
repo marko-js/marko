@@ -348,7 +348,7 @@ export function patch(
           : MARKO_DEBUG
             ? fail("a flush did not apply")
             : fail();
-      // On the token, for a created `<await>` body's pending patches, which may apply after it ended.
+      // On the token for a created `<await>` body's pending patches, which may apply after it ends.
       if (pendingPatchesEnabled) patchResponse[PatchResponseProp.Done] = done;
       const why = (_?: never) =>
         build

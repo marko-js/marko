@@ -829,7 +829,7 @@ function getShellSetupIds(section: Section) {
       const accessor = getScopeAccessor(branch!.tag.nodeBinding);
       if (branch!.kind === "await") {
         const entry: SetupEntry = [getPatchKey().AwaitBody + accessor, shellId];
-        // Created as its scope is: no entry it waits for lands it.
+        // A body only its value renders is created with its scope: no entry comes for it.
         if (rendersOnlyItsValue(body)) entry.push("1");
         ids.push(entry);
       } else {

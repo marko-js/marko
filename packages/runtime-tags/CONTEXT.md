@@ -407,8 +407,8 @@ that. A closure subscriber has one id: among the setup ids it runs its setup
 the setup envelope's `PatchKey.Subscribers` key with its id it resumes it
 (main's resume). After the composed scopes' ids, the content the scope always
 has leads its own as setup entries (`key=id…`, keyed and applied as a setup
-envelope's): each `<await>`'s body (`PatchKey.AwaitBody`, the shell its entry creates it
-from as it lands) and `<try>`
+envelope's): each `<await>`'s body (`PatchKey.AwaitBody`, its shell, created with the scope,
+or as its entry lands where the client settles it) and `<try>`
 (`PatchKey.TryBody`, its body's shell, `@catch` and `@placeholder`). Each such
 entry's first id names a shell, which ships wherever this one does. Entries by
 accessor do what the client setup does to the scope's elements: the page's
@@ -491,6 +491,12 @@ where it is declared or in a child it is passed to: state in the call site's
 expressions (those at the child's tag) hands that structure to the client at
 run time.
 _Avoid_: upstream of structure, selector
+
+**Awaited param**:
+A param an `<await>`'s promise derives from (`awaitedParams`), where it is declared or in a
+child it is passed to: a call passing state for it has the client settle that `<await>`, so a
+patch creating it links `patches/await-client-settled`.
+_Avoid_: promise param, client-settled param
 
 **Param-selected structure**:
 A branch around a section (inclusive), or content a call site passes, that a
@@ -585,15 +591,16 @@ An `<await>` whose promise the client settles: its own state, or one of a caller
 holding the client's bit. A patch render awaits the server's copy as a document render does,
 writes no pending entry, and renders the body with the copy's value, so only what the server
 owns there is written; the value itself is the client's, from its own promise. A live body
-pairs. In a scope a patch creates, the body is created from its shell as its entry lands,
-and a value the client settled first waits for it, counted on its `@placeholder`, as for a
-body the document streams. Its patches (`PendingPatches`, the latest response's) then wait
-for the client's value: `resolveAwait` sets the body up in that value's run, and they apply
-after it, as a render main parks in a pending body (`PendingRenders`), so its `<let>`s
-take their first value there. Its subscribers join its owners as the entry lands, so a later
-fill's render parks behind those patches; one its patches create joins as a resumed scope
-does where a later response applied since. Where a patch cannot apply there, the response
-that sent it fails, even after it ended, and the page loads it. A copy that rejects reaches the nearest
+pairs. In a scope a patch creates (`patches/await-client-settled`), the body is created from
+its shell as its entry lands, and a value the client settled first waits for it, counted on its
+`@placeholder`, as for a body the document streams; a body only its value renders is created
+with its scope. Its patches (`PendingPatches`, the latest response's) then wait for the client's
+value: `resolveAwait` sets the body up in that value's run, and they apply after it, as a
+render main parks while a value pends (`PendingRenders`), so its `<let>`s take their initial
+value there. Its subscribers join its owners as the entry lands, so a later fill's render
+parks behind those patches; one its patches create joins as a resumed scope does where a
+later response applied since. Where a patch cannot apply there, the response that sent it
+fails, even after it ended, and the page loads it. A copy that rejects reaches the nearest
 `<try>` with a `@catch`, whose entry is then `0`: a page that caught that try keeps its
 `@catch`, and any other rejects the patch and loads the document, since a page showing the
 body or awaiting its own promise has nothing of the copy's to render. With no such try the

@@ -86,16 +86,17 @@ patch, fill, structural param, shell).
   (`_shells`). A flush ships a shell the page's held-shell token
   lacks, once per response, with the shells its setup entries build from: the
   content every scope created from it has, an `<await>`'s body and a `<try>`.
-  A `<try>` builds with its scope; an `<await>` body is created detached by the
-  flush whose entry settles it, so that entry always finds a scope it created,
-  and until then the client's value waits (`_await_promise` defers it, as for a
-  body still streaming), counted on its `@placeholder`. One the patch fills sets
-  up as it lands; for one the client settles (`patches/await-client-settled`,
-  linked where a patch may create one), the patches wait in the body for
-  that value's run (`resolveAwait`), applying after its setup and params as a
-  render main parks there, as the latest response that sent them. One that
-  cannot apply then fails that response (its token's `done`), even after it
-  ended; a stopped response reports nothing.
+  A `<try>` and an `<await>` body build with their scope. Where a patch may
+  create an `<await>` the client settles (`patches/await-client-settled`), its
+  body is created detached by the flush whose entry settles it, so that entry
+  always finds a scope it created, and until then the client's value waits
+  (`_await_promise` defers it, as for a body still streaming), counted on its
+  `@placeholder`; one the patch fills is created at its pending entry, and one
+  only its value renders with its scope. For one the client settles, the
+  patches wait in the body for that value's run (`resolveAwait`), applying after
+  its setup and params as a render main parks there, as the latest response
+  that sent them. One that cannot apply then fails that response (its token's
+  `done`), even after it ended; a stopped response reports nothing.
 - **Pairing and rejection.** Branches, loops, boundaries and children pair
   on their resume markers; anything a matched build cannot pair throws,
   and the caller falls back to a full navigation. A flush that

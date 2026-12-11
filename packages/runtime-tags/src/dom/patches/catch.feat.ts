@@ -45,9 +45,8 @@ declare module "./apply" {
 patchers[PatchKey.Catch] = withBranches((scope, accessor, value) => {
   const link = AccessorPrefix.BranchScopes + accessor;
   const tryBranch = scope[link] as BranchScope;
-  // A caught try keeps the `@catch` it shows and ignores this response inside it, in its later
-  // flushes too; one showing its body shows none for a rejection of a promise the page settles
-  // (`0`), so the URL loads.
+  // A caught try keeps its `@catch` and ignores this response inside it, later flushes too; one
+  // showing its body shows none for a rejection of a promise the page settles (`0`): the URL loads.
   if (tryBranch[AccessorProp.CatchContent]) {
     if (!value) {
       throw MARKO_DEBUG
@@ -111,9 +110,8 @@ patchers[PatchKey.Child] = (
   (scope, link, value) => {
     childDepth++;
     try {
-      // A body the document still streams applies nothing once a client throw caught its `<try>`
-      // while it waited (its owner destroyed); the root scope has no closest branch. Nor does a
-      // later flush's settle inside a caught try that ignored its response.
+      // Nothing applies in a body a client throw caught while the document streamed it (no closest
+      // branch: the root), nor in a caught try that ignored this response (a later flush's settle).
       scope[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] === 0 ||
         scope[link]?.[AccessorProp.IgnoredResponse] ===
           renderData[RenderDataProp.PatchResponse] ||

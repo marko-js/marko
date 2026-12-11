@@ -76,8 +76,8 @@ export function _fill_let<T>(
 ) {
   const signal = fill(key, _let<T>(id, fn), id, fillFn);
   if (MARKO_DEBUG) {
-    // A pending body's fill is the first value until its scope's render sets it again in that run,
-    // as a later fill's parked render does: optimized builds take it too. Others still report.
+    // A fill pending patches apply is the initial value until its scope's render sets it again in
+    // that run, as a later fill's parked render does: optimized builds take it too.
     const valueAccessor = (id as string).slice(
       0,
       (id as string).lastIndexOf("/"),

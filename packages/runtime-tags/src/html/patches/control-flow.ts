@@ -547,8 +547,8 @@ export function _await<T>(
       }),
     );
   }
-  // A live scope rendered the body, and a created one's is the settle flush's to create
-  // (`key=id`). One always pairing outside creatable structure renders paired.
+  // A live scope rendered the body; a created one's setup built it (`key=id`), or this entry where
+  // `patches/await-client-settled` links. Always pairing outside creatable structure, it pairs.
   const elide = alwaysPairs && !creatable;
   // Setup applies only to a scope the flush creates: in a paired body the value
   // never changes, and only the body's own entries apply.

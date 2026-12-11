@@ -37,8 +37,8 @@ export function _fill_global(
   patchers[PatchKey.Global] = patchGlobal;
   const resumed = _resumed[id] as SignalFn | undefined;
   keyed && (signal = keyed(signal, keys));
-  // A scope subscribes on resume or by a setup id, after this id's effect runs; one the document resumes
-  // (Generation `1`) after a flush renders what it missed instead, which queues that effect.
+  // A scope subscribes on resume, after this id's effect runs; one the document resumes (Generation
+  // `1`) after a flush renders what it missed instead, which queues that effect.
   _resumed[id] = (scope: Scope) => {
     if (
       renderData &&

@@ -103,7 +103,7 @@ export default {
     bodySection.suppliedParams = 1;
     const valueExtra = (valueAttr.value.extra ??= {});
     if (isPatch()) {
-      // A caller passing the client's state for a param the promise derives from settles it.
+      // A caller passing the client's state for a param the promise derives from has it settle.
       onFinalizeReferences(() =>
         recordAwaitedParams(getSourcesForExpr(valueExtra)),
       );
@@ -247,7 +247,7 @@ export default {
   types: runtimeInfo.name + "/tags/await.d.marko",
 } as Tag;
 
-// A body only its value renders creates with its scope, so no entry of it is forced.
+// A body only its value renders is created with its scope, so the writer forces no entry for it.
 function withOwnValueOnly(groupArgs: t.Expression[], body: Section) {
   return rendersOnlyItsValue(body)
     ? [

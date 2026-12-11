@@ -108,7 +108,7 @@ function landBody(scope: Scope, accessor: string) {
   }
 }
 
-// A value the patch fills sets its body up as it is created, before its entry lands.
+// A value the patch fills has its body created at its pending entry, as without this feature.
 const pending = setupPatchers[PatchKey.Pending]!;
 setupPatchers[PatchKey.Pending] = patchers[PatchKey.Pending] = (
   scope,
