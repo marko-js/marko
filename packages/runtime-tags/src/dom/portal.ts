@@ -99,38 +99,35 @@ export function _portal_with(
 }
 
 export function _portal_cleanup(scope: Scope, fn: (scope: Scope) => void) {
+  const g = scope[AccessorProp.Global];
+  const render = (self as any)[g.runtimeId as string]?.[g.renderId as string];
   let phId: string | undefined;
-  for (
-    let b: BranchScope | undefined = (scope as BranchScope)[
-      AccessorProp.BranchAccessor
-    ]
-      ? (scope as BranchScope)
-      : scope[AccessorProp.ClosestBranch];
-    b;
-    b = b[AccessorProp.ParentBranch]
-  ) {
-    const ba = b[AccessorProp.BranchAccessor];
-    if (ba?.startsWith(AccessorProp.PlaceholderBranch)) {
-      phId = ba.slice(AccessorProp.PlaceholderBranch.length);
-      break;
+  if (render?.p) {
+    for (
+      let b: BranchScope | undefined = (scope as BranchScope)[
+        AccessorProp.BranchAccessor
+      ]
+        ? (scope as BranchScope)
+        : scope[AccessorProp.ClosestBranch];
+      b;
+      b = b[AccessorProp.ParentBranch]
+    ) {
+      const ba = b[AccessorProp.BranchAccessor];
+      if (ba?.startsWith(AccessorProp.PlaceholderBranch)) {
+        phId = ba.slice(AccessorProp.PlaceholderBranch.length);
+        break;
+      }
     }
   }
   if (phId) {
-    const g = scope[AccessorProp.Global];
-    const render = (self as any)[g.runtimeId as string]?.[g.renderId as string];
-    const dismissed = render && (render.d ||= {});
-    const prev = dismissed?.[phId];
-    if (prev === 1) return;
-    let active: 0 | 1 = 1;
+    const dismissed = (render.d ||= {});
+    const entry = dismissed[phId];
+    if (entry === 1) return;
+    const set = (entry || (dismissed[phId] = new Set())) as Set<() => void>;
     const run = (_?: Scope) => {
-      if (active) {
-        active = 0;
-        fn(scope);
-      }
+      if (set.delete(run)) fn(scope);
     };
-    if (dismissed) {
-      dismissed[phId] = prev ? (_?: never) => (prev(), run()) : run;
-    }
+    set.add(run);
     trackCleanup(scope, { delete: run });
   } else {
     trackCleanup(scope, { delete: fn });
@@ -517,9 +514,11 @@ export function _portal_on(
     const newSlot: PortalEventSlot = [el || null, type, handler];
     if (el) attachPortalEventSlot(el, type, newSlot);
     scope[accessor] = newSlot;
-    _portal_cleanup(scope, (s) => {
-      const cur = s[accessor] as PortalEventSlot | undefined;
-      if (cur) detachPortalEventSlot(cur);
+    trackCleanup(scope, {
+      delete(s) {
+        const cur = s[accessor] as PortalEventSlot | undefined;
+        if (cur) detachPortalEventSlot(cur);
+      },
     });
   }
 }

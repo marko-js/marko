@@ -61,7 +61,7 @@ export interface RenderData {
   // Await counter lookup
   p?: Record<string | number, AwaitCounter>;
   // Dismissed placeholder portal cleanups
-  d?: Record<string, 1 | (() => void)>;
+  d?: Record<string, 1 | Set<() => void>>;
 }
 type RegisteredFn<S extends Scope = Scope> = (scope: S) => void;
 type Resolve = (value?: unknown) => void;

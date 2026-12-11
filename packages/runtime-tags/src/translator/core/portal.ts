@@ -28,7 +28,13 @@ import { isCoreTagName } from "../util/is-core-tag";
 import { isOptimize } from "../util/marko-config";
 import { type Opt, push } from "../util/optional";
 import { addReasonExprs } from "../util/reasons";
-import { addRead, mergeReferences, setDerivedFrom } from "../util/references";
+import {
+  addRead,
+  dropNodes,
+  isReferenceHoisted,
+  mergeReferences,
+  setDerivedFrom,
+} from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import {
   callDebugRuntime,
@@ -77,6 +83,8 @@ const kHasStaticAttrs = Symbol("<portal> has static attrs");
 const kHasEvents = Symbol("<portal> has events");
 const kResumeBinding = Symbol("<portal> resume cleanup binding");
 const kTargetBinding = Symbol("<portal> target binding");
+const kTargetAlias = Symbol("<portal> target alias");
+const kBodyTargetExtra = Symbol("<portal> body target extra");
 const kTargetSlot = Symbol("<portal> target slot");
 const kMaskSlots = Symbol("<portal> mask slots");
 const kPortalSlot = Symbol("<portal> attr slot");
@@ -96,6 +104,8 @@ declare module "@marko/compiler/dist/types" {
     [kHasEvents]?: boolean;
     [kResumeBinding]?: Binding;
     [kTargetBinding]?: Binding;
+    [kTargetAlias]?: Binding;
+    [kBodyTargetExtra]?: t.NodeExtra;
     [kTargetSlot]?: number;
     [kMaskSlots]?: number[];
   }
@@ -407,20 +417,50 @@ export default {
       !staticTarget && hasBody && dynamicSharedNodes.length > 0;
     if (!staticTarget) {
       if (splitTarget) {
-        const targetBinding = (tagExtra[kTargetBinding] = createBinding(
-          generateUid("portal_target"),
-          BindingType.derived,
+        const valueAttrPath = tag
+          .get("attributes")
+          .find((a) => isValueAttr(a.node))!;
+        const valueBinding = t.isIdentifier(targetExpr)
+          ? tag.scope.getBinding(targetExpr.name)
+          : undefined;
+        const aliased =
+          valueBinding?.identifier.extra?.binding &&
+          valueBinding.identifier.extra.binding.type !== BindingType.constant &&
+          !valueBinding.identifier.extra.binding.aliasOf &&
+          valueBinding.identifier.extra.binding.section === section &&
+          !isReferenceHoisted(valueBinding.path, valueAttrPath.get("value"))
+            ? valueBinding.identifier.extra.binding
+            : undefined;
+        let targetRefBinding: Binding;
+        if (aliased) {
+          dropNodes(targetExpr);
+          tagExtra[kTargetAlias] = aliased;
+          targetRefBinding = aliased;
+        } else {
+          targetRefBinding = tagExtra[kTargetBinding] = createBinding(
+            generateUid("portal_target"),
+            BindingType.derived,
+            section,
+            undefined,
+            undefined,
+            undefined,
+            null,
+            true,
+          );
+          setDerivedFrom(targetRefBinding, targetExtra);
+          addSetupExpr(section, targetExpr);
+        }
+        const bodyTargetExtra = (tagExtra[kBodyTargetExtra] = {});
+        addRead(
+          bodyTargetExtra as any,
+          {},
+          bodyTargetExtra,
+          targetRefBinding,
           section,
           undefined,
-          undefined,
-          undefined,
-          null,
-          true,
-        ));
-        setDerivedFrom(targetBinding, targetExtra);
-        addSetupExpr(section, targetExpr);
+        );
         const mergedTag = mergeReferences(section, node, dynamicSharedNodes);
-        addRead(mergedTag, {}, mergedTag, targetBinding, section, undefined);
+        addRead(mergedTag, {}, mergedTag, targetRefBinding, section, undefined);
       } else {
         dynamicSharedNodes.unshift(targetExpr);
         mergeReferences(section, node, dynamicSharedNodes);
@@ -467,7 +507,7 @@ export default {
       if (!staticTarget) {
         addReasonExprs(
           ensureSlot(nodeBinding),
-          splitTarget ? targetExtra : tagExtra,
+          tagExtra[kBodyTargetExtra] || tagExtra,
         );
       }
     }
@@ -1097,6 +1137,8 @@ export default {
         } else {
           const elParam = t.identifier("el");
           const targetBinding = tagExtra[kTargetBinding];
+          const targetRefBinding = targetBinding || tagExtra[kTargetAlias];
+          const bodyTargetExtra = tagExtra[kBodyTargetExtra];
           const renderBody: t.Statement[] = [];
           let prevId: t.Identifier | undefined;
 
@@ -1108,24 +1150,27 @@ export default {
               targetSignal,
               t.cloneNode(targetExpr, true),
             );
-            if (bodySignal) {
-              targetSignal.render.push(
-                t.expressionStatement(
-                  callRuntime(
-                    "_portal_with",
+          }
+
+          if (targetRefBinding && bodySignal && bodyTargetExtra) {
+            addStatement(
+              "render",
+              section,
+              bodyTargetExtra,
+              callRuntime(
+                "_portal_with",
+                scopeIdentifier,
+                createScopeReadExpression(targetRefBinding),
+                t.arrowFunctionExpression(
+                  [elParam],
+                  t.callExpression(bodySignal.identifier, [
                     scopeIdentifier,
-                    createScopeReadExpression(targetBinding),
-                    t.arrowFunctionExpression(
-                      [elParam],
-                      t.callExpression(bodySignal.identifier, [
-                        scopeIdentifier,
-                        elParam,
-                      ]),
-                    ),
-                  ),
+                    elParam,
+                  ]),
                 ),
-              );
-            }
+              ),
+              true,
+            );
           }
 
           if (hasAttrs || hasEvents) {
@@ -1201,7 +1246,7 @@ export default {
             }
           }
 
-          if (bodySignal && !targetBinding) {
+          if (bodySignal && !targetRefBinding) {
             renderBody.push(
               t.expressionStatement(
                 t.callExpression(bodySignal.identifier, [
@@ -1220,8 +1265,8 @@ export default {
               callRuntime(
                 "_portal_with",
                 scopeIdentifier,
-                targetBinding
-                  ? createScopeReadExpression(targetBinding)
+                targetRefBinding
+                  ? createScopeReadExpression(targetRefBinding)
                   : t.cloneNode(targetExpr, true),
                 t.arrowFunctionExpression(
                   [elParam],

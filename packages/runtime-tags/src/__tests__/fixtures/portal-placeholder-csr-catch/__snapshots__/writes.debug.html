@@ -1,0 +1,53 @@
+<html lang=en>
+
+<head>
+  <title>x</title>
+</head>
+
+<body>
+  <main><!--M_[--><!--M_!^b--><!--M_!^3--><!--M_[--><button
+      id=on>toggle</button><!--M_$4 #button/0--><!--M_]4 #text/1--><!--M_]1 #PlaceholderBranch3 2--><!--M_!3--><!--M_!b--><!--M_]1 #text/0 3-->
+  </main>
+  <t hidden M_=3><!--M_#c--></t>
+  <script>
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    M._.r = [_ => [3, {
+        "#PlaceholderBranch": _(2)
+      }, {
+        on: !1
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-csr-catch/template.marko_2 4"
+    ];
+    M._.j[3] = _ => {
+      _.push("_placeholderDismiss 3")
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=c></t>
+  <t hidden M_=b><!--M_*3--><span>caught</span></t>
+  <script>
+    M._.j.b = _ => {
+      ((d = M._.d ||= {}, k = 3) => d[k] != 1 && (d[k]?.forEach(f => f()), d[
+        k] = 1))();
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("dark")) throw new Error(
+          "The class `dark` is already present on `<portal=\"body\">`.");
+        e.classList.add("dark");
+        if (e.hasAttribute("data-mode")) throw new Error(
+          "The attribute `data-mode` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-mode", "err")
+      })()
+    };
+    M._.w()
+  </script>
+</body>
+
+</html>

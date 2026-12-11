@@ -709,7 +709,9 @@ export function tryBoundary(
       // A throw in the catch reached the enclosing `<try>`, whose catch cut this one.
       if (boundary.aborted) return;
       // A reordered catch names the try's branch for the client to adopt it into.
-      if (bodyEnd.consumed || !inOrder) catchChunk.reorderBranch = branchId;
+      if (bodyEnd.consumed || !inOrder) {
+        catchChunk.reorderBranch = catchChunk.phBranchId = branchId;
+      }
 
       if (bodyEnd.consumed) {
         if (portalUndo) {

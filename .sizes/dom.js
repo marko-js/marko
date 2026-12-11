@@ -1,4 +1,4 @@
-// size: 29483 (min) 10777 (brotli)
+// size: 29493 (min) 10767 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2052,26 +2052,26 @@ function _portal_with(scope, target, fn, cacheSlot) {
       });
 }
 function _portal_cleanup(scope, fn) {
-  let phId;
-  for (let b = scope.C ? scope : scope.F; b; b = b.N) {
-    let ba = b.C;
-    if (ba?.startsWith("P")) {
-      phId = ba.slice(1);
-      break;
+  let g = scope.$,
+    render = self[g.runtimeId]?.[g.renderId],
+    phId;
+  if (render?.p)
+    for (let b = scope.C ? scope : scope.F; b; b = b.N) {
+      let ba = b.C;
+      if (ba?.startsWith("P")) {
+        phId = ba.slice(1);
+        break;
+      }
     }
-  }
   if (phId) {
-    let g = scope.$,
-      render = self[g.runtimeId]?.[g.renderId],
-      dismissed = render && (render.d ||= {}),
-      prev = dismissed?.[phId];
-    if (prev === 1) return;
-    let active = 1,
+    let dismissed = (render.d ||= {}),
+      entry = dismissed[phId];
+    if (entry === 1) return;
+    let set = entry || (dismissed[phId] = /* @__PURE__ */ new Set()),
       run = (_) => {
-        active && ((active = 0), fn(scope));
+        set.delete(run) && fn(scope);
       };
-    (dismissed && (dismissed[phId] = prev ? (_) => (prev(), run()) : run),
-      trackCleanup(scope, { delete: run }));
+    (set.add(run), trackCleanup(scope, { delete: run }));
   } else trackCleanup(scope, { delete: fn });
 }
 function _portal_class_item(scope, maskIndex, bit, el, names, value) {
@@ -2201,9 +2201,11 @@ function _portal_on(scope, index, el, type, handler) {
     let newSlot = [el || null, type, handler];
     (el && attachPortalEventSlot(el, type, newSlot),
       (scope[accessor] = newSlot),
-      _portal_cleanup(scope, (s) => {
-        let cur = s[accessor];
-        cur && detachPortalEventSlot(cur);
+      trackCleanup(scope, {
+        delete(s) {
+          let cur = s[accessor];
+          cur && detachPortalEventSlot(cur);
+        },
       }));
   }
 }

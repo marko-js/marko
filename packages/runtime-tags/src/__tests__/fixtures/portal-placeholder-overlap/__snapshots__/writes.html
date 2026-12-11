@@ -22,7 +22,8 @@
       d: 0
     }], "a0 4 a1 4"];
     M._.j[3] = _ => {
-      ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.(), d[3] = 1))();
+      ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.forEach(f => f()), d[3] = 1))
+      ();
       ((e = document.body) => (e.classList.remove("dark"), e.removeAttribute(
         "data-mode")))();
       _.push("_f 3")
@@ -41,8 +42,8 @@
       G: 3
     }]);
     M._.j.b = _ => {
-      ((d = M._.d ||= {}, k = M._.p.b.r) => d[k] != 1 && (d[k]?.(), d[k] = 1))
-      ();
+      ((d = M._.d ||= {}, k = M._.p.b.r) => d[k] != 1 && (d[k]?.forEach(f =>
+        f()), d[k] = 1))();
       ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
         "data-mode", "ready")))();
       _.push("a2 5")

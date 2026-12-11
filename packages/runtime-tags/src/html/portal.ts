@@ -382,9 +382,11 @@ export function _portal_resume(
   writeForUpdate?: unknown,
 ) {
   const { state } = $chunk.boundary;
-  const ph = getContext(kInPlaceholder) as { dyn: boolean } | undefined;
+  const ph = getContext(kInPlaceholder) as
+    | { branchId: number; dyn: boolean }
+    | undefined;
   const removable = ph
-    ? !!writeForUpdate
+    ? !!writeForUpdate || getContext(kBranchId) !== ph.branchId
     : isInResumedBranch() || !!state.embedState;
   let nonEmpty: PartialScope | undefined;
   if (scopeProps && hasWork) {
@@ -424,13 +426,17 @@ export function _portal_body(
   const portalChunk = new Chunk(boundary, null, chunk.context, chunk.channel);
   portalChunk.portalTarget = target as string;
   portalChunk.reorderBranch = (chunk.context?.[kBranchId] as number) || 0;
-  const inPlaceholder = !!chunk.context?.[kInPlaceholder];
+  const ph = chunk.context?.[kInPlaceholder] as
+    | { branchId: number; dyn: boolean }
+    | undefined;
+  const inPlaceholder = !!ph;
   if (inPlaceholder) state.captureContext(portalChunk);
 
   if (
     scopeId !== undefined &&
-    !inPlaceholder &&
-    (dynamicTarget || isInResumedBranch() || state.embedState)
+    (inPlaceholder
+      ? dynamicTarget || getContext(kBranchId) !== ph.branchId
+      : dynamicTarget || isInResumedBranch() || state.embedState)
   ) {
     ensureEmbedAnchor(state);
     const branchId = _scope_id();

@@ -1,0 +1,21 @@
+import { resolveAfter } from "../../utils/resolve";
+<html lang="en">
+  <head><title>x</title></head>
+  <body>
+    <main>
+      <div id="out"/>
+      <try>
+        <@placeholder>
+          <portal="body" onClick() {
+            const out = document.getElementById("out")!;
+            out.dataset.hits = String(+(out.dataset.hits || 0) + 1);
+          }/>
+          <span>loading</span>
+        </@placeholder>
+        <await|v|=resolveAfter("ready", 1)>
+          <span>${v}</span>
+        </await>
+      </try>
+    </main>
+  </body>
+</html>

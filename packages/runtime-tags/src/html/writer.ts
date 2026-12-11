@@ -1011,6 +1011,8 @@ export class Chunk {
   // The branch its reorder's content joins when its id does not name it: a
   // `@catch`'s try branch, or the branch around a hole in another reorder.
   public reorderBranch = 0;
+  // The try branch id of a `@catch` reorder replacing a `<try>` with a placeholder.
+  public phBranchId = 0;
   public deferredReady: Opt<Chunk> = null;
   // Effects held for the in-order content this chunk heads, in stream order, on
   // chunks of the boundary each came from, so a `@catch` drops only its own.
@@ -1188,7 +1190,7 @@ export class Chunk {
     const prevPortalBodies = this.portalBodies;
     this.portals = undefined;
     this.portalBodies = null;
-    const placeholderPortalCtx = { dyn: false };
+    const placeholderPortalCtx = { branchId: placeholderBranchId, dyn: false };
     const beforeBranch = deferBranchStart(this);
     if (
       this.render(() =>
@@ -1253,7 +1255,7 @@ export class Chunk {
     ) {
       const reorderAccess = toAccess(reorderId);
       const phDismiss = placeholderPortalCtx.dyn
-        ? `((d=${state.runtimePrefix}.d||={})=>d${reorderAccess}!=1&&(d${reorderAccess}?.(),d${reorderAccess}=1))()`
+        ? `((d=${state.runtimePrefix}.d||={})=>d${reorderAccess}!=1&&(d${reorderAccess}?.forEach(f=>f()),d${reorderAccess}=1))()`
         : "";
       body.portalUndo = concatScripts(
         body.portalUndo,
@@ -1626,7 +1628,8 @@ export class Chunk {
 
         const phGroup = state.placeholderPortals?.get(reorderedChunk);
         if (phGroup) state.placeholderPortals!.delete(reorderedChunk);
-        const { reorderId, reorderBranch, portalTarget } = reorderedChunk;
+        const { reorderId, reorderBranch, portalTarget, phBranchId } =
+          reorderedChunk;
         if (portalTarget) {
           const targetCode = portalTargetExpr(portalTarget);
           const idAccess = toAccess(reorderId!);
@@ -1665,6 +1668,7 @@ export class Chunk {
           recordFlushedPortalBody(cur.boundary, catchPortalUndoId);
         }
         reorderedChunk.reorderId = reorderedChunk.portalTarget = null;
+        reorderedChunk.phBranchId = 0;
 
         while (cur) {
           cur.markCatchRange();
@@ -1740,6 +1744,7 @@ export class Chunk {
             const holeBranch = cur.context?.[kBranchId] as number;
             cur.reorderBranch =
               holeBranch > rootBranch ? holeBranch : reorderBranch;
+            if (phBranchId) cur.phBranchId = phBranchId;
             // It queues itself once settled, or once its boundary aborts.
             (cur.boundary.pendingReorders ||= new Set()).add(cur);
             if (phGroup) {
@@ -1771,8 +1776,11 @@ export class Chunk {
           !portalTarget &&
           (reorderPortals || hasNestedPortalBodies)
         ) {
+          const keyExpr = phBranchId
+            ? phBranchId + ""
+            : `${runtimePrefix}.p${toAccess(reorderId!)}.r`;
           reorderScripts = concatScripts(
-            `((d=${runtimePrefix}.d||={},k=${runtimePrefix}.p${toAccess(reorderId!)}.r)=>d[k]!=1&&(d[k]?.(),d[k]=1))()`,
+            `((d=${runtimePrefix}.d||={},k=${keyExpr})=>d[k]!=1&&(d[k]?.forEach(f=>f()),d[k]=1))()`,
             reorderScripts,
           );
         }

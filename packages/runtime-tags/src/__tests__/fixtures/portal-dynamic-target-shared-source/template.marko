@@ -1,0 +1,14 @@
+<let/mode="a"/>
+<let/target="#a"/>
+<div id="a"/>
+<div id="b"/>
+<button id="swap" onClick() {
+  mode = mode === "a" ? "b" : "a";
+  target = target === "#a" ? "#b" : "#a";
+}>swap</button>
+<portal=`#${mode}` class=`in-${mode}` data-mode=mode>
+  <span class="tpl-body">${mode}</span>
+</portal>
+<portal=target data-t=target>
+  <span class="ident-body">${target}</span>
+</portal>
