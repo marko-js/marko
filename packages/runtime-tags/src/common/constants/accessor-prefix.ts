@@ -1,3 +1,8 @@
+// The shell a created scope's `<await>` body is created from, until its entry lands.
+export const AwaitShell = "P";
+// The `@placeholder` count a created scope's `<await>` holds until its body lands: `0` once
+// it landed.
+export const AwaitCount = "S";
 // A bound registration's function for its owner, and the run last binding it.
 export const BoundFn = "U";
 export const BranchScopes = "A";

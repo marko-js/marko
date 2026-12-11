@@ -1,3 +1,5 @@
+export const AwaitCount = "AwaitCount:";
+export const AwaitShell = "AwaitShell:";
 export const BoundFn = "BoundFn:";
 export const BranchScopes = "BranchScopes:";
 export const ClosureScopes = "ClosureScopes:";

@@ -1,8 +1,8 @@
 import { encodeAccessor } from "../../common/helpers";
 import {
-  type Accessor,
   AccessorPrefix,
   AccessorProp,
+  type AwaitCounter,
   type BranchScope,
   PatchKey,
   PatchPendingProp,
@@ -11,8 +11,18 @@ import {
   type Scope,
   SignalKey,
 } from "../../common/types";
-import { _await_promise, findTryWithPlaceholder } from "../control-flow";
-import { queueAsyncRender, queueEffect, queueRender } from "../queue";
+import { onAbort } from "../abort-signal";
+import {
+  _await_promise,
+  findTryWithPlaceholder,
+  startAwait,
+} from "../control-flow";
+import {
+  queueAsyncRender,
+  queueEffect,
+  queueLateRender,
+  queueRender,
+} from "../queue";
 import "./child.feat";
 // A row's await settling after its loop's flush, in any template below the
 // loop, re-links the row at its index.
@@ -80,8 +90,9 @@ setupPatchers[PatchKey.Pending] = patchers[PatchKey.Pending] = (
         deferred === scope[AccessorPrefix.Promise + accessor] && pend(),
     );
   }
-  // A body holding the submitted form holds its reset until its flush.
-  holdReset(scope, accessor);
+  // A body holding the submitted form holds its reset until its flush; a created scope's body is
+  // created as it lands.
+  if (scope[AccessorPrefix.BranchScopes + accessor]) holdReset(scope, accessor);
   // A settle deferred behind a pending body applies this patch too (pending again
   // settles twice), so a streamed value shows the earlier patch's until it lands.
   if (
@@ -92,26 +103,37 @@ setupPatchers[PatchKey.Pending] = patchers[PatchKey.Pending] = (
   }
 };
 
-// A created scope's setup builds each of its `<await>`s' bodies (`key=id`), before
-// its renders run any promise.
-installSetupEntry(PatchKey.AwaitBody, createAwaitBranch);
-
-// Mirrors `_await_content`: the body stays detached until its value settles.
-function createAwaitBranch(scope: Scope, accessor: Accessor, [id]: string[]) {
-  const link = AccessorPrefix.BranchScopes + accessor;
-  const renderer = getContent(id)!;
-  const pendingScopes = collectScopes(
-    (_?: never) =>
-      ((
-        (scope[link] = createBranch(
-          scope[AccessorProp.Global],
-          renderer,
-          scope,
-          (scope[accessor] as ChildNode).parentNode!,
-        )) as BranchScope
-      )[AccessorProp.DetachedAwait] = renderer),
+// A created scope's setup names each of its `<await>`s' bodies (`key=id`), created from that
+// shell as its entry lands: a value the client settles first waits for it, as for a streamed body.
+installSetupEntry(PatchKey.AwaitBody, (scope, accessor, [id]) => {
+  scope[AccessorPrefix.AwaitShell + accessor] = id;
+  queueRender(
+    scope,
+    countAwaitBody,
+    SignalKey.Unkeyed,
+    AccessorPrefix.AwaitCount + accessor,
   );
-  (scope[link] as BranchScope)[AccessorProp.PendingScopes] = pendingScopes;
+});
+
+// Until its body lands, the `<await>` counts on the `@placeholder` its scope's setup built,
+// once the run renders; a body that landed counts none.
+function countAwaitBody(scope: Scope, count: string) {
+  const tryBranch = findTryWithPlaceholder(scope);
+  if (tryBranch && scope[count] === undefined) {
+    const awaitCounter = (scope[count] = startAwait(scope, tryBranch)!);
+    // Destroyed before its body lands, it releases its count.
+    onAbort(
+      scope,
+      count,
+      (_?: never) =>
+        scope[count] && queueAsyncRender(tryBranch, releaseAwait, awaitCounter),
+    );
+  }
+}
+
+// Completes the count by the `c` it has as it runs: a waiting patch may have wrapped it.
+function releaseAwait(_: Scope, awaitCounter: AwaitCounter) {
+  awaitCounter.c();
 }
 
 // Runs `fn` in an effect once the reorder's walk links the body of the streaming
@@ -164,6 +186,8 @@ let stale: unknown;
 const applyChild = patchers[PatchKey.Child]!;
 patchers[PatchKey.Child] = (scope, link, value) => {
   const accessor = link.slice(AccessorPrefix.BranchScopes.length);
+  const shell = AccessorPrefix.AwaitShell + accessor;
+  const count = AccessorPrefix.AwaitCount + accessor;
   // A custom tag's child (no branch link) has nothing pending to settle.
   if (
     MARKO_DEBUG
@@ -171,63 +195,100 @@ patchers[PatchKey.Child] = (scope, link, value) => {
       : link[0] !== AccessorPrefix.BranchScopes
   ) {
     applyChild(scope, link, value);
-  } else if (!scope[link]) {
-    // An unlinked await still streams its body, which the patch waits for; a value
-    // the client deferred runs as it lands, and a rendered catch keeps the try.
-    (
-      scope[AccessorPrefix.Promise + accessor] as
-        | Partial<PatchPending>
-        | undefined
-    )?.[PatchPendingProp.Resolve]?.();
-    const render = renderData;
-    const response = render[RenderDataProp.PatchResponse]!;
-    const wait = flushWait;
-    const settle = wait();
-    // A flush applies outside a run's renders, so in that run's effects.
-    onStreamLanded(scope, (_?: never) =>
-      settle(
-        // This response stopped (a later one superseded it): settled as applied.
-        !response[PatchResponseProp.Stop] ||
-          !scope[link] ||
-          applyInFlush(wait, render, (_?: never) =>
-            patchers[PatchKey.Child]!(scope, link, value),
-          ),
-      ),
-    );
   } else {
-    const awaitBranch = scope[link] as BranchScope;
-    const renderer = awaitBranch[AccessorProp.DetachedAwait];
-    const pending = scope[AccessorPrefix.Promise + accessor] as
-      | Partial<PatchPending>
-      | undefined;
-    if (!renderer) {
-      applyChild(scope, link, value);
-      pending?.[PatchPendingProp.Resolve]?.();
-    } else if (pending?.[PatchPendingProp.Resolve]) {
-      // The patch settles the value: the body sets up now, and inserts as it settles.
-      awaitBranch[AccessorProp.PendingScopes]?.forEach(syncGen);
-      setupBranch(renderer, awaitBranch);
-      awaitBranch[AccessorProp.DetachedAwait] = setUp;
-      applyChild(scope, link, value);
-      pending[PatchPendingProp.Resolve]();
-    } else {
-      // The client settles the value: `resolveAwait` sets the body up in that value's run, and
-      // its patches apply after, as a render main parks while the value pends.
-      const response = renderData[RenderDataProp.PatchResponse]!;
-      const patches = awaitBranch[AccessorProp.PendingPatches];
-      // Its subscribers join now, so a later fill's render reaches it, parked behind these.
-      joinSubscribers(awaitBranch, (value as Scope)[PatchKey.Setup]);
-      if (patches?.[0] === response) {
-        patches[1].push(value);
-      } else {
-        // A later response's patches replace an earlier one's.
-        if (!patches) {
-          queueRender(awaitBranch, applyPendingPatches, SignalKey.SetupThrow, [
+    if (scope[shell]) {
+      // The body lands, detached as `_await_content` makes one, and a value the client
+      // deferred until then runs.
+      const renderer = getContent(scope[shell] as string)!;
+      const pendingScopes = collectScopes(
+        (_?: never) =>
+          ((scope[link] = createBranch(
+            scope[AccessorProp.Global],
+            renderer,
             scope,
-            link,
-          ]);
+            (scope[accessor] as ChildNode).parentNode!,
+          ))[AccessorProp.DetachedAwait] = renderer),
+      );
+      (scope[link] as BranchScope)[AccessorProp.PendingScopes] = pendingScopes;
+      // A value still pending parks the body's renders, as `awaitPromise` does a body's.
+      if (scope[AccessorPrefix.TryBranch + accessor]) {
+        (scope[link] as BranchScope)[AccessorProp.PendingRenders] = [];
+      }
+      scope[shell] = 0;
+      // Released late, as main's count completes, so an `<await>` the body starts in this
+      // run counts first.
+      if (scope[count]) {
+        queueLateRender(
+          findTryWithPlaceholder(scope)!,
+          releaseAwait,
+          scope[count] as AwaitCounter,
+        );
+      }
+      scope[count] = 0;
+      if (typeof scope[AccessorPrefix.Promise + accessor] === "function") {
+        (scope[AccessorPrefix.Promise + accessor] as () => void)();
+      }
+    }
+    if (!scope[link]) {
+      // An unlinked await still streams its body, which the patch waits for; a value
+      // the client deferred runs as it lands, and a rendered catch keeps the try.
+      (
+        scope[AccessorPrefix.Promise + accessor] as
+          | Partial<PatchPending>
+          | undefined
+      )?.[PatchPendingProp.Resolve]?.();
+      const render = renderData;
+      const response = render[RenderDataProp.PatchResponse]!;
+      const wait = flushWait;
+      const settle = wait();
+      // A flush applies outside a run's renders, so in that run's effects.
+      onStreamLanded(scope, (_?: never) =>
+        settle(
+          // This response stopped (a later one superseded it): settled as applied.
+          !response[PatchResponseProp.Stop] ||
+            !scope[link] ||
+            applyInFlush(wait, render, (_?: never) =>
+              patchers[PatchKey.Child]!(scope, link, value),
+            ),
+        ),
+      );
+    } else {
+      const awaitBranch = scope[link] as BranchScope;
+      const renderer = awaitBranch[AccessorProp.DetachedAwait];
+      const pending = scope[AccessorPrefix.Promise + accessor] as
+        | Partial<PatchPending>
+        | undefined;
+      if (!renderer) {
+        applyChild(scope, link, value);
+        pending?.[PatchPendingProp.Resolve]?.();
+      } else if (pending?.[PatchPendingProp.Resolve]) {
+        // The patch settles the value: the body sets up now, and inserts as it settles.
+        awaitBranch[AccessorProp.PendingScopes]?.forEach(syncGen);
+        setupBranch(renderer, awaitBranch);
+        awaitBranch[AccessorProp.DetachedAwait] = setUp;
+        applyChild(scope, link, value);
+        pending[PatchPendingProp.Resolve]();
+      } else {
+        // The client settles the value: `resolveAwait` sets the body up in that value's run, and
+        // its patches apply after, as a render main parks while the value pends.
+        const response = renderData[RenderDataProp.PatchResponse]!;
+        const patches = awaitBranch[AccessorProp.PendingPatches];
+        // Its subscribers join now, so a later fill's render reaches it, parked behind these.
+        joinSubscribers(awaitBranch, (value as Scope)[PatchKey.Setup]);
+        if (patches?.[0] === response) {
+          patches[1].push(value);
+        } else {
+          // A later response's patches replace an earlier one's.
+          if (!patches) {
+            queueRender(
+              awaitBranch,
+              applyPendingPatches,
+              SignalKey.SetupThrow,
+              [scope, link],
+            );
+          }
+          awaitBranch[AccessorProp.PendingPatches] = [response, [value]];
         }
-        awaitBranch[AccessorProp.PendingPatches] = [response, [value]];
       }
     }
   }

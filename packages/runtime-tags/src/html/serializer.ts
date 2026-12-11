@@ -2180,6 +2180,8 @@ function throwUnserializable(
 // Keep in sync with common/constants/accessor-prefix.debug.ts; the serializer
 // parity test walks every prefix.
 const accessorPrefixDescriptions: Record<string, string> = {
+  AwaitCount: "the await body count",
+  AwaitShell: "the await body shell",
   BoundFn: "the bound function",
   BranchScopes: "the branch scopes",
   ClosureScopes: "the closure scopes",

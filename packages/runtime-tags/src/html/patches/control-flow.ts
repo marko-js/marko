@@ -519,8 +519,16 @@ export function _await<T>(
           }) as Promise<T>)
         : promise,
       (value: T) => {
-        linkBranch(state, scopeId, accessor, _peek_scope_id());
-        (creatable ? content : pairedBranch<T, void>(content))(value);
+        const branchId = _peek_scope_id();
+        linkBranch(state, scopeId, accessor, branchId);
+        if (creatable) {
+          // A scope this flush creates has no body until this entry lands, so it is forced,
+          // for a body with no writes of its own too.
+          ensureScopePatch(state, branchId);
+          content(value);
+        } else {
+          pairedBranch<T, void>(content)(value);
+        }
       },
     );
     return;
@@ -538,7 +546,7 @@ export function _await<T>(
       }),
     );
   }
-  // Every scope has the body: a live one rendered it, a created one's shell built it
+  // A live scope rendered the body, and a created one's is the settle flush's to create
   // (`key=id`). One always pairing outside creatable structure renders paired.
   const elide = alwaysPairs && !creatable;
   // Setup applies only to a scope the flush creates: in a paired body the value
