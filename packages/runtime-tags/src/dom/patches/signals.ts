@@ -58,6 +58,11 @@ export function _fill_var_resume<T extends Signal<unknown>>(
   patchFills[id] = signal;
   return _var_resume(id, signal);
 }
+// Debug only: set while a created `<await>` body's pending patches apply (`_fill_let`).
+export let pendingFills: unknown;
+export function setPendingFills(on: unknown) {
+  pendingFills = on;
+}
 export function _fill_let<T>(
   key: string,
   id: EncodedAccessor,
@@ -66,8 +71,8 @@ export function _fill_let<T>(
 ) {
   const signal = fill(key, _let<T>(id, fn), id, fillFn);
   if (MARKO_DEBUG) {
-    // A fill is the first value until its scope's render sets it again in that run, as a later
-    // fill's render does in an `<await>` body its patches wait in: optimized builds take it too.
+    // A pending body's fill is the first value until its scope's render sets it again in that run,
+    // as a later fill's parked render does: optimized builds take it too. Others still report.
     const valueAccessor = (id as string).slice(
       0,
       (id as string).lastIndexOf("/"),
@@ -75,7 +80,7 @@ export function _fill_let<T>(
     const applyFill = patchFills[key];
     const filled = new WeakMap<Scope, number>();
     patchFills[key] = (scope, value) => {
-      filled.set(scope, runId);
+      if (pendingFills) filled.set(scope, runId);
       applyFill(scope, value);
     };
     return ((scope: Scope, value: T) => {

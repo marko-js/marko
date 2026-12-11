@@ -17,6 +17,7 @@ import { _resumed, type PatchResponse } from "../resume";
 import { patchers, type PatchValues, renderData, setupPatchers } from "./apply";
 import { createAwaitBranch } from "./await.feat";
 import { installSetupEntry } from "./setup-entry";
+import { setPendingFills } from "./signals";
 
 declare module "../../common/types" {
   interface BranchScope {
@@ -162,6 +163,7 @@ function applyPendingPatches(
   body[AccessorProp.PendingPatches] = undefined;
   renderData[RenderDataProp.PatchResponse] = response;
   stale = response !== latest;
+  if (MARKO_DEBUG) setPendingFills(1);
   try {
     for (const patch of patches) patchers[PatchKey.Child]!(scope, link, patch);
   } catch (error) {
@@ -171,6 +173,7 @@ function applyPendingPatches(
   } finally {
     renderData[RenderDataProp.PatchResponse] = latest;
     stale = 0;
+    if (MARKO_DEBUG) setPendingFills(0);
   }
 }
 
