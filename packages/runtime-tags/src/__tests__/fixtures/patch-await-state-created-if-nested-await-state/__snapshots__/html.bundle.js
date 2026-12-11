@@ -1,7 +1,11 @@
 // template.marko
 _shells({
 	a2: "a2;D ;<b> </b>",
-	a3: [[[["Pb", "a2"]]], ";D l%;<p> </p><!><!>"],
+	a3: [[[[
+		"Pb",
+		"a2",
+		"1"
+	]]], ";D l%;<p> </p><!><!>"],
 	a: "a !a4; D l%;<button> </button><!><!>",
 	a1: [[[["Pa", "a3"], "a6"]], ";b%;<!><!><!>"]
 });
@@ -21,7 +25,7 @@ var template_default = _template("a", (input) => {
 					const $scope3_id = _scope_id();
 					_html(`<b>${_text_mark($scope3_id, "a", y)}</b>`);
 					_scope($scope3_id, {});
-				}, 1, 1);
+				}, 1, 1, 0, 0, 0, 0, 1);
 				_patch_let($scope2_id, "a0", q);
 				_scope($scope2_id, {});
 			}, 1, 1);

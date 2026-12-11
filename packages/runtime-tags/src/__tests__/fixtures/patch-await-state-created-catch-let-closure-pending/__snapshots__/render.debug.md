@@ -82,7 +82,9 @@ document.querySelector("button.settle").click();
 ## Change
 ```
 INSERT: .inc
+UPDATE: .inc::text@0 "" => "L"
 UPDATE: .inc::text@2 "" => "settled"
+UPDATE: .inc::text@10 "" => "L"
 ```
 
 # Update

@@ -24,7 +24,11 @@ var keeper_default = _template("c", (input) => {
 });
 
 // tags/card.marko
-const $setup = [[["Pa", "b2"]]];
+const $setup = [[[
+	"Pa",
+	"b2",
+	"1"
+]]];
 _shells({
 	b2: "b2;b%;<!><!><!>",
 	b: [$setup, ";b%;<!><!><!>"]
@@ -40,7 +44,7 @@ var card_default = _template("b", (input) => {
 		_unfilled_if($scope0_reason, 2) && $cg__input_content && _patch_subscribe($scope1_id, "b0");
 		_patch_render($scope1_id, "b1", ((_filled_guard($scope0_reason, 2) ? " ^e" : "") + ($fg__input_p ? " c" : "")).slice(1), $scope0_reason, 0);
 		_write_if($scope0_reason, 0) && _subscribe($ui__input_content && $c__closures, _scope($scope1_id, { c: $wi__input_content && _unfilled_if($scope0_reason, 0) && x }), $cg__input_content && "b0", $wg__input_p__OR__input_content);
-	}, 1, 0, 1, 1, $scope0_reason, 1);
+	}, 1, 0, 1, 1, $scope0_reason, 1, 1);
 	_scope($scope0_id, {
 		e: _write_if($scope0_reason, 1) && $ui__input_p__OR__input_content && input.content,
 		f: $wi__input_content && $ui__input_p__OR__input_content && $c__closures

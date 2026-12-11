@@ -20,8 +20,10 @@
 ```
 ## Change
 ```
-INSERT: p
+REMOVE: b
+INSERT: p, b
 UPDATE: p::text " " => "a"
+UPDATE: #document-fragment > b::text " " => "a"
 ```
 
 # Update

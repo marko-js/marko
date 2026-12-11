@@ -6,7 +6,11 @@ const $setup = [[[
 ]], ["a7"]];
 _shells({
 	a2: "a2,<span>ok</span>",
-	a3: [[[["Pa", "a2"]]], ";b%;<!><!><!>"],
+	a3: [[[[
+		"Pa",
+		"a2",
+		"1"
+	]]], ";b%;<!><!><!>"],
 	a4: "a4",
 	a: [$setup, ";D%b D ;<main><!><button> </button></main>"],
 	a1: "a1;D ;<p> </p>"
@@ -24,7 +28,7 @@ var template_default = _template("a", (input) => {
 		_await($scope3_id, "a", input.promise, () => {
 			_scope_id();
 			_html("<span>ok</span>");
-		}, 1, 0, 0, 0, $scope0_reason, 1);
+		}, 1, 0, 0, 0, $scope0_reason, 1, 1);
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope3_id, "a6", 1);
 		$wi__input_promise && _subscribe(_unfilled_if($scope0_reason, 1) && $input_promise__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 1) && "a6", 0);
 		$wi__input_promise && _resume_branch($scope3_id);

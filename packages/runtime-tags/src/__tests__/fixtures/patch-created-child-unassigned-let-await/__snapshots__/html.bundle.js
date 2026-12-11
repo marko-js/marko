@@ -1,5 +1,9 @@
 // tags/card.marko
-const $setup = [[["Pa", "b1"]]];
+const $setup = [[[
+	"Pa",
+	"b1",
+	"1"
+]]];
 _shells({
 	b1: "b1;D ;<p> </p>",
 	b: [$setup, ";b%;<!><!><!>"]
@@ -12,7 +16,7 @@ var card_default = _template("b", (input) => {
 		const $scope1_id = _scope_id();
 		_html(`<p>${_text_mark($scope1_id, "a", x)}</p>`);
 		_scope($scope1_id, {});
-	}, 1, 1, 1);
+	}, 1, 1, 1, 0, 0, 0, 1);
 	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "b0", n);
 });
 

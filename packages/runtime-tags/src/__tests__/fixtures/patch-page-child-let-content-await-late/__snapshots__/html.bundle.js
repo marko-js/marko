@@ -1,7 +1,11 @@
 // tags/card.marko
 const $template = "<div><!></div><!><!>";
 const $walks = "D%l%c";
-const $setup$1 = [[["Pb", "b2"]]];
+const $setup$1 = [[[
+	"Pb",
+	"b2",
+	"1"
+]]];
 _shells({
 	b2: "b2 b0;D%;<section><!></section>",
 	b: [$setup$1, ";D%l%;<div><!></div><!><!>"]
@@ -20,7 +24,7 @@ var card_default = _template("b", (input) => {
 		_dynamic_tag($scope1_id, "a", _client_renders($scope0_reason, 0) ? 0 : c, {}, 8);
 		_html("</section>");
 		_subscribe($c__closures, _scope($scope1_id, {}), "b0");
-	}, 1, 0, 1, 0, 0, 0);
+	}, 1, 0, 1, 0, 0, 0, 1);
 	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "b1", c);
 	_scope($scope0_id, { g: $c__closures });
 });

@@ -11,7 +11,11 @@ var child_default = _template("b", (input) => {
 const $template = "<!><!><p> </p>";
 const $walks = "b%bD l";
 const $Child_withLoadAssets = withLoadAssets(() => child_default, "b", flush, "_b");
-const $setup$1 = [[["Pa", "c3"]]];
+const $setup$1 = [[[
+	"Pa",
+	"c3",
+	"1"
+]]];
 _shells({
 	c3: "c3;b%b%;<!><!><!><!>",
 	c: [$setup$1, ";b%bD ;<!><!><p> </p>"]
@@ -34,7 +38,7 @@ var pick_default = _template("c", (input) => {
 			d: $wi__input_label && $ui__input_promise__OR__input_label && x,
 			f: $wi__input_label && $ui__input_promise__OR__input_label && Tag
 		}), $cg__input_label && "c0", $wg__input_promise__OR__input_label);
-	}, 1, 0, 1, 1, $scope0_reason, 1);
+	}, 1, 0, 1, 1, $scope0_reason, 1, 1);
 	_html(`<p>${_text_mark($scope0_id, "b", input.label, _write_guard($scope0_reason, 2), $scope0_reason, 2)}</p>`);
 	_scope($scope0_id, {
 		f: _write_if($scope0_reason, 1) && $ui__input_promise__OR__input_label2 && input.label,

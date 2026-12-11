@@ -56,17 +56,20 @@ document.querySelector("button.settle").click();
 <button
   class="m"
 >
-   
+  settleda
 </button>
 <button
   class="m"
 >
-   
+  settledb
 </button>
 ```
 ## Change
 ```
-INSERT: button:nth-of-type(3), button:nth-of-type(4)
+INSERT: button:nth-of-type(3)
+UPDATE: button:nth-of-type(3)::text " " => "settleda"
+INSERT: button:nth-of-type(4)
+UPDATE: button:nth-of-type(4)::text " " => "settledb"
 ```
 
 # Update
@@ -87,15 +90,15 @@ document.querySelector("button.m").click();
 <button
   class="m"
 >
-  undefined!
+  settleda!
 </button>
 <button
   class="m"
 >
-   
+  settledb
 </button>
 ```
 ## Change
 ```
-UPDATE: button:nth-of-type(3)::text " " => "undefined!"
+UPDATE: button:nth-of-type(3)::text "settleda" => "settleda!"
 ```

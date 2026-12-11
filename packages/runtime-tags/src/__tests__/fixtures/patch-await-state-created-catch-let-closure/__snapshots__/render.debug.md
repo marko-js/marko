@@ -17,6 +17,7 @@
 ```
 REMOVE: p
 INSERT: .inc
+UPDATE: .inc::text@0 "" => "L"
 UPDATE: .inc::text@2 "" => "a"
 ```
 

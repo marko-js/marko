@@ -7,7 +7,11 @@ const $setup = [[[
 ]], ["a2"]];
 _shells({
 	a4: "a4;D ;<em> </em>",
-	a5: [[[["Pa", "a4"], "a0"]], ";b%;<!><!><!>"],
+	a5: [[[[
+		"Pa",
+		"a4",
+		"1"
+	], "a0"]], ";b%;<!><!><!>"],
 	a: [$setup, ";E l%b ;<main><h1> </h1><!><button>Next</button></main>"]
 });
 var template_default = _template("a", (input) => {
@@ -23,7 +27,7 @@ var template_default = _template("a", (input) => {
 			const $scope3_id = _scope_id();
 			_html(`<em>${_text_mark($scope3_id, "a", value)}</em>`);
 			_scope($scope3_id, {});
-		}, 1, 1, 1);
+		}, 1, 1, 1, 0, 0, 0, 1);
 		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0", 0);
 		_resume_branch($scope1_id);
 	}, () => {

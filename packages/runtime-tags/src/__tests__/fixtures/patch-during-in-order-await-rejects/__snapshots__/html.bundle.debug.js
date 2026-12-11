@@ -19,7 +19,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					const $scope4_id = _scope_id();
 					_html(`<i>${_text_mark($scope4_id, "#text/0", n, $wg__input_promise)}</i>`);
 					$wi__input_promise && _scope($scope4_id, {}, "__tests__/template.marko", "5:6");
-				}, $wg__input_promise, 1, 0, 0, $scope0_reason, 0);
+				}, $wg__input_promise, 1, 0, 0, $scope0_reason, 0, 1);
 				_client_guard($scope0_reason, 0) && _patch_render($scope2_id, "__tests__/template.marko_2_input_promise#0:4/subscribe");
 				_subscribe($wi__input_promise && $input_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "4:4"), "__tests__/template.marko_2_input_promise#0:4/subscribe", 0);
 				$wg__input_promise && _resume_branch($scope2_id);

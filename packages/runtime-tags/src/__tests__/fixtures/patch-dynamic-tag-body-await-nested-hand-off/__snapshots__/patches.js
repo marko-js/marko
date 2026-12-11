@@ -1,5 +1,5 @@
 // PATCH
-[`b Pa=b6;b%;<!><!><!>`, `b6 Pa=b5;b%;<!><!><!>`, `b5;b%;<!><!><!>`, `a0`, `c !c1; b%;<button class=toggle>toggle</button><!><!>`]
+[`b Pa=b6;b%;<!><!><!>`, `b6 Pa=b5=1;b%;<!><!><!>`, `b5;b%;<!><!><!>`, `a0`, `c !c1; b%;<button class=toggle>toggle</button><!><!>`]
 {
   fa: ["b", "a0"],
   cAa: {

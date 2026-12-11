@@ -14,7 +14,7 @@ var template_default = _template("a", (input) => {
 				_html(`<em>${_text_mark($scope2_id, "a", $global$1.brand + "km", $scope0_page)}</em>`);
 				_script($scope2_id, "a0", $scope0_page);
 				_scope($scope2_id, {});
-			}, $scope0_page, 1, 0, 0, $scope0_reason, 0);
+			}, $scope0_page, 1, 0, 0, $scope0_reason, 0, 1);
 			_client_guard($scope0_reason, 0) && _patch_render($scope1_id, "a1");
 			_scope($scope1_id, {});
 			return 0;

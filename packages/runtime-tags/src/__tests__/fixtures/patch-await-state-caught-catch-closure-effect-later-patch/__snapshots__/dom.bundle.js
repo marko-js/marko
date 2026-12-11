@@ -1,5 +1,8 @@
 // template.marko
-const $await_content__input_label__script = _script_patch("a0 ^^g", ($scope) => console.log("effect", $scope._._.g));
+const $await_content__input_label__script = _script_patch("a0 ^^g", ($scope) => {
+	globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+	console.log("effect", $scope._._.g);
+});
 const $await_content__input_label = /*@__PURE__*/ _closure_get(10, ($scope) => {
 	_text($scope.a, $scope._._.g);
 	$await_content__input_label__script($scope);

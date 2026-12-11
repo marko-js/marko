@@ -14,12 +14,16 @@
 >
   swap
 </button>
+<b>
+  inner:static
+</b>
 <p>
   a
 </p>
 ```
 ## Change
 ```
+INSERT: b
 INSERT: p
 UPDATE: p::text " " => "a"
 ```
@@ -34,6 +38,9 @@ document.querySelector("button.swap").click();
 >
   swap
 </button>
+<b>
+  inner:static
+</b>
 <p>
   swapped
 </p>

@@ -1,0 +1,32 @@
+<button class=open>pend</button><!--M_$1 #button/0--><button
+  class=settle-p>settle p</button><!--M_$1 #button/1--><button
+  class=settle-q>settle q</button><!--M_$1 #button/2--><!--M_]1 #text/3-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      p: (p => p = new Promise((f, r) => _.a = {
+        f,
+        r(e) {
+          p.catch(_ => 0);
+          r(e)
+        }
+      }))(),
+      q: (p => p = new Promise((f, r) => _.b = {
+        f,
+        r(e) {
+          p.catch(_ => 0);
+          r(e)
+        }
+      }))(),
+      d: (p => p = new Promise((f, r) => _.c = {
+        f,
+        r(e) {
+          p.catch(_ => 0);
+          r(e)
+        }
+      }))()
+    }], _ => (_.a.f("a"), 0), _ => (_.b.f("a"), 0), _ => (_.c.f("d"), 0),
+    "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-nested-held-sender/template.marko_0 1"
+  ];
+  M._.w()
+</script>

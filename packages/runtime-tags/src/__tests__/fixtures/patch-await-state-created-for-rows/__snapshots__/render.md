@@ -46,6 +46,7 @@ UPDATE: p::text@2 "0" => "1"
 ## Change
 ```
 INSERT: p:nth-of-type(2)
+UPDATE: p:nth-of-type(2)::text@0 "" => "b"
 UPDATE: p:nth-of-type(2)::text@2 "" => "1"
 ```
 

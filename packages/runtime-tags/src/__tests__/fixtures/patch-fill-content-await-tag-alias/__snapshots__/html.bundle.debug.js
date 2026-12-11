@@ -22,7 +22,11 @@ const $setup$1 = [
 ];
 _shells({
 	"__tests__/tags/inner.marko_2*content": "__tests__/tags/inner.marko_2*content;D ;<p> </p>",
-	"__tests__/tags/inner.marko_1*content": [[[["PatchAwaitBody:#text/0", "__tests__/tags/inner.marko_2*content"], "__tests__/tags/inner.marko_1_showSecond#0:6/subscribe"]], ";b%;<!><!><!>"],
+	"__tests__/tags/inner.marko_1*content": [[[[
+		"PatchAwaitBody:#text/0",
+		"__tests__/tags/inner.marko_2*content",
+		"1"
+	], "__tests__/tags/inner.marko_1_showSecond#0:6/subscribe"]], ";b%;<!><!><!>"],
 	"__tests__/tags/inner.marko": [$setup$1, `;${((_w0) => `D/${_w0}& l`)("D%l")};${((_w0) => `<main>${_w0}<button>toggle</button></main>`)($template$2)}`]
 });
 var inner_default = _template("__tests__/tags/inner.marko", (input) => {
@@ -42,7 +46,7 @@ var inner_default = _template("__tests__/tags/inner.marko", (input) => {
 			const $scope2_id = _scope_id();
 			_html(`<p>${_text_mark($scope2_id, "#text/0", value)}</p>`);
 			_scope($scope2_id, {}, "__tests__/tags/inner.marko", "4:6");
-		}, 1, 1);
+		}, 1, 1, 0, 0, 0, 0, 1);
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "__tests__/tags/inner.marko_1_input_second#0:4/subscribe", 1);
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope1_id, "__tests__/tags/inner.marko_1_input_first#0:5/subscribe", 1);
 		_patch_render($scope1_id, "__tests__/tags/inner.marko_1_input_second#0:4_input_first#0:5_showSecond#0:6/setup", ((_filled_guard($scope0_reason, 0) ? " ^input_second" : "") + (_filled_guard($scope0_reason, 1) ? " ^input_first" : "")).slice(1));

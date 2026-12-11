@@ -10,14 +10,14 @@
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "qkm",
       "PatchSetup:": {
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/tags/fmt-view.marko_0_input#2_$global_brand#4",
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/tags/fmt-view.marko_0_input#2_$global_brand#4": 0,
         "PatchWrite:input": {
           fn: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2/fmt")
         }
       }
     },
     "PatchSetup:": {
-      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2_$global_unit#0:6"
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2_$global_unit#0:6": 0
     }
   }
 }
@@ -34,14 +34,14 @@
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "qmi",
       "PatchSetup:": {
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/tags/fmt-view.marko_0_input#2_$global_brand#4",
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/tags/fmt-view.marko_0_input#2_$global_brand#4": 0,
         "PatchWrite:input": {
           fn: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2/fmt")
         }
       }
     },
     "PatchSetup:": {
-      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2_$global_unit#0:6"
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2_$global_unit#0:6": 0
     }
   }
 }
@@ -57,14 +57,14 @@
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "rft",
       "PatchSetup:": {
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/tags/fmt-view.marko_0_input#2_$global_brand#4",
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/tags/fmt-view.marko_0_input#2_$global_brand#4": 0,
         "PatchWrite:input": {
           fn: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2/fmt")
         }
       }
     },
     "PatchSetup:": {
-      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2_$global_unit#0:6"
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2_$global_unit#0:6": 0
     }
   }
 }

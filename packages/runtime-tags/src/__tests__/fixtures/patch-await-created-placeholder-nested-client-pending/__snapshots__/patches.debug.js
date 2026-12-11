@@ -12,7 +12,8 @@
           },
           "PatchSetupValues:": {
             "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-await-created-placeholder-nested-client-pending/tags/show-await.marko_1_n#5/fill": 1
-          }
+          },
+          "PatchChild:BranchScopes:#text/2": {}
         }
       }
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-await-created-placeholder-nested-client-pending/template.marko_2*shell"]

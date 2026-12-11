@@ -114,6 +114,7 @@ document.querySelector("button.settle-a").click();
 ## Change
 ```
 INSERT: i
+UPDATE: i::text@0 "" => "L"
 UPDATE: i::text@2 "" => "a"
 ```
 
@@ -174,6 +175,7 @@ document.querySelector("button.settle-b").click();
 ## Change
 ```
 INSERT: b
+UPDATE: b::text@0 "" => "M"
 UPDATE: b::text@2 "" => "b"
 ```
 ## Console

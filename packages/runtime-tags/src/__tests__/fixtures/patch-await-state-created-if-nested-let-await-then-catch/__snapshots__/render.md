@@ -67,6 +67,7 @@ document.querySelector("button.settle").click();
 ## Change
 ```
 INSERT: i
+UPDATE: i::text@0 "" => "L"
 UPDATE: i::text@2 "" => "settled"
 ```
 
@@ -93,5 +94,6 @@ UPDATE: i::text@2 "" => "settled"
 ```
 REMOVE: p
 INSERT: b
+UPDATE: b::text@0 "" => "M"
 UPDATE: b::text@2 "" => "settled"
 ```

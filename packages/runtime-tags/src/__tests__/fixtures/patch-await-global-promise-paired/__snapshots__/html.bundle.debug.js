@@ -1,7 +1,11 @@
 // template.marko
 const $template = "<button>set</button><!><!>";
 const $walks = " b%c";
-const $setup = [[["PatchAwaitBody:#text/1", "__tests__/template.marko_1*content"]], ["__tests__/template.marko_0"]];
+const $setup = [[[
+	"PatchAwaitBody:#text/1",
+	"__tests__/template.marko_1*content",
+	"1"
+]], ["__tests__/template.marko_0"]];
 _shells({
 	"__tests__/template.marko_1*content": "__tests__/template.marko_1*content __tests__/template.marko_1_count#0:6/subscribe;D ;<span> </span>",
 	"__tests__/template.marko": [$setup, "; b%;<button>set</button><!><!>"]
@@ -19,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`<span>${_text_mark($scope1_id, "#text/0", count + value)}</span>`);
 		_patch_render($scope1_id, "__tests__/template.marko_1_count#0:6_value#2/setup", _filled_guard((2 | $uf__input_n) << 1, 0) && "value");
 		_subscribe($count__closures, _scope($scope1_id, { value }, "__tests__/template.marko", "4:2", { value: "4:8" }), "__tests__/template.marko_1_count#0:6/subscribe");
-	}, 1, 0, 1, 0, (2 | $uf__input_n) << 1, 0);
+	}, 1, 0, 1, 0, (2 | $uf__input_n) << 1, 0, 1);
 	_fill_global_subscribe("__tests__/template.marko_0_input_n#4_$global_n#9", $scope0_id, _client_guard($scope0_reason, 0));
 	_script($scope0_id, "__tests__/template.marko_0");
 	_patch_let($scope0_id, "__tests__/template.marko_0_count#6/fill", count);

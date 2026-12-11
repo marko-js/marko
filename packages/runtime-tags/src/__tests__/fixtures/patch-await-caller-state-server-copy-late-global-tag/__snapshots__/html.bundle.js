@@ -10,7 +10,11 @@ var brand_default = _template("b", (input) => {
 // tags/show-await.marko
 const $template = "<!><!><!>";
 const tags = [brand_default];
-const $setup = [[["Pa", "c1"]]];
+const $setup = [[[
+	"Pa",
+	"c1",
+	"1"
+]]];
 _shells({
 	c1: "c1;b%;<!><!><!>",
 	c: [$setup, ";b%;<!><!><!>"]
@@ -24,7 +28,7 @@ var show_await_default = _template("c", (input) => {
 		_dynamic_tag($scope1_id, "a", _client_renders($scope0_reason, 0) ? 0 : x && $global$1.flag ? tags[0] : null, { label: x }, 1, 0, 0, $scope0_page || _write_guard($scope0_reason, 0), (2 | _updates_from($scope0_reason, 0)) << 1, 0);
 		_fill_global_subscribe("c0", $scope1_id, _client_guard($scope0_reason, 0));
 		_scope($scope1_id, { c: (_unfilled_if($scope0_reason, 0) || _unfilled_if()) && x });
-	}, 1, 0, 1, 0, $scope0_reason, 0);
+	}, 1, 0, 1, 0, $scope0_reason, 0, 1);
 });
 
 // template.marko

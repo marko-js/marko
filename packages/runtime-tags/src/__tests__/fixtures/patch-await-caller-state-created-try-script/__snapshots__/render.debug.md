@@ -2,16 +2,20 @@
 
 # Update `{"show":true,"promise":{}}`
 ```html
-<output />
+<output>
+  1 a
+</output>
 <button
   class="m"
 >
-   
+  a
 </button>
 ```
 ## Change
 ```
 INSERT: output, .m
+INSERT: output::text("1 a")
+UPDATE: .m::text " " => "a"
 ```
 
 # Update
@@ -20,16 +24,17 @@ document.querySelector("button.m").click();
 ```
 ```html
 <output>
-  1 undefined!
+  2 a!
 </output>
 <button
   class="m"
 >
-  undefined!
+  a!
 </button>
 ```
 ## Change
 ```
-INSERT: output::text("1 undefined!")
-UPDATE: .m::text " " => "undefined!"
+REMOVE: output::text("1 a")
+INSERT: output::text("2 a!")
+UPDATE: .m::text "a" => "a!"
 ```

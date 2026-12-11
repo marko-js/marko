@@ -10,7 +10,11 @@ var brand_default = _template("b", (input) => {
 // tags/show-await.marko
 const $template = "<!><!><!>";
 const tags = [brand_default];
-const $setup = [[["Pa", "c2"]]];
+const $setup = [[[
+	"Pa",
+	"c2",
+	"1"
+]]];
 _shells({
 	c2: "c2;b%;<!><!><!>",
 	c: [$setup, ";b%;<!><!><!>"]
@@ -26,7 +30,7 @@ var show_await_default = _template("c", (input) => {
 		_unfilled_if($scope0_reason, 2) && $cg__input_label && _patch_subscribe($scope1_id, "c0");
 		_patch_render($scope1_id, "c1", ((_filled_guard($scope0_reason, 2) ? " ^e" : "") + ($fg__input_promise ? " c" : "")).slice(1), $scope0_reason, 0);
 		_write_if($scope0_reason, 0) && _subscribe($ui__input_label && $input_label__closures, _scope($scope1_id, { c: $wi__input_label && _unfilled_if($scope0_reason, 0) && x }), $cg__input_label && "c0", $wg__input_promise__OR__input_label);
-	}, 1, 0, 1, 1, $scope0_reason, 1);
+	}, 1, 0, 1, 1, $scope0_reason, 1, 1);
 	_scope($scope0_id, {
 		e: _write_if($scope0_reason, 1) && $ui__input_promise__OR__input_label && input.label,
 		f: $wi__input_label && $ui__input_promise__OR__input_label && $input_label__closures

@@ -1,7 +1,11 @@
 // tags/card.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $setup$1 = [[["PatchAwaitBody:#text/0", "__tests__/tags/card.marko_1*content"]]];
+const $setup$1 = [[[
+	"PatchAwaitBody:#text/0",
+	"__tests__/tags/card.marko_1*content",
+	"1"
+]]];
 _shells({
 	"__tests__/tags/card.marko_1*content": "__tests__/tags/card.marko_1*content;D ;<p> </p>",
 	"__tests__/tags/card.marko": [$setup$1, ";b%;<!><!><!>"]
@@ -14,7 +18,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 		const $scope1_id = _scope_id();
 		_html(`<p>${_text_mark($scope1_id, "#text/0", x)}</p>`);
 		_scope($scope1_id, {}, "__tests__/tags/card.marko", "2:2");
-	}, 1, 1, 1);
+	}, 1, 1, 1, 0, 0, 0, 1);
 	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "__tests__/tags/card.marko_0_n#4/fill", n);
 });
 

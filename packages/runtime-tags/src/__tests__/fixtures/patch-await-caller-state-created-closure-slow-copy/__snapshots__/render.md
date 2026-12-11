@@ -25,18 +25,38 @@
   swap
 </button>
 <span>
-  :a
+  q0:a
 </span>
 ```
 ## Change
 ```
 INSERT: span
-UPDATE: span::text@1 "" => "a"
+UPDATE: span::text@0 "" => "q0"
+UPDATE: span::text@3 "" => "a"
 ```
 
 # Update
 ```js
 document.querySelector("button.q").click();
+```
+```html
+<button
+  class="q"
+>
+  q
+</button>
+<button
+  class="swap"
+>
+  swap
+</button>
+<span>
+  q1:a
+</span>
+```
+## Change
+```
+UPDATE: span::text@0 "q0" => "q1"
 ```
 
 # Update
@@ -55,10 +75,10 @@ document.querySelector("button.swap").click();
   swap
 </button>
 <span>
-  :swapped
+  q1:swapped
 </span>
 ```
 ## Change
 ```
-UPDATE: span::text@1 "a" => "swapped"
+UPDATE: span::text@3 "a" => "swapped"
 ```

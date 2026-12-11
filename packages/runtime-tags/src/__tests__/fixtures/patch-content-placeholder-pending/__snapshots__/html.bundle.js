@@ -8,7 +8,11 @@ const $setup$1 = [[[
 ]]];
 _shells({
 	b4: "b4,<span>done</span>",
-	b5: [[[["Pa", "b4"]]], ";b%;<!><!><!>"],
+	b5: [[[[
+		"Pa",
+		"b4",
+		"1"
+	]]], ";b%;<!><!><!>"],
 	b: [$setup$1, ";D%;<section><!></section>"]
 });
 var card_default = _template("b", (input) => {
@@ -23,7 +27,7 @@ var card_default = _template("b", (input) => {
 		_await($scope2_id, "a", input.promise, () => {
 			_scope_id();
 			_html("<span>done</span>");
-		}, 1, 0, 0, 0, $scope0_reason, 1);
+		}, 1, 0, 0, 0, $scope0_reason, 1, 1);
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope2_id, "b1", 1);
 		$wi__input_promise && _subscribe(_unfilled_if($scope0_reason, 1) && $input_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 1) && "b1", 0);
 		$wi__input_promise && _resume_branch($scope2_id);

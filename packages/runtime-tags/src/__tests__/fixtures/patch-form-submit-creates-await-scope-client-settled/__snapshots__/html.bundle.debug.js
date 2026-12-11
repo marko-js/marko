@@ -8,7 +8,11 @@ _shells({
 	"__tests__/template.marko": "__tests__/template.marko !;D l%;<form method=POST action=/main><input name=main></form><!><!>",
 	"__tests__/template.marko_1*shell": [[[
 		["PatchAwaitBody:#text/0", "__tests__/template.marko_2*content"],
-		["PatchAwaitBody:#text/1", "__tests__/template.marko_3*content"],
+		[
+			"PatchAwaitBody:#text/1",
+			"__tests__/template.marko_3*content",
+			"1"
+		],
 		"__tests__/template.marko_1_p#0:8/setup"
 	]], ";b%b%;<!><!><!><!>"]
 });
@@ -29,7 +33,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $scope3_id = _scope_id();
 				_html(`<b>${_text_mark($scope3_id, "#text/0", x)}</b>`);
 				_scope($scope3_id, {}, "__tests__/template.marko", "9:4");
-			}, 1, 1);
+			}, 1, 1, 0, 0, 0, 0, 1);
 			_client_guard($scope0_reason, 3) && _patch_render($scope1_id, "__tests__/template.marko_1_input_thread#0:7/setup");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2");
 			return 0;

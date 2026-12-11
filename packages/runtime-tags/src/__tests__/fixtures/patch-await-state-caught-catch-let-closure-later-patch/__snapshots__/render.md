@@ -87,8 +87,10 @@ document.querySelector("button.settle").click();
 ## Change
 ```
 INSERT: .edit, i
+UPDATE: .edit::text@0 "" => "M"
 UPDATE: .edit::text@0 "L" => "M"
 UPDATE: .edit::text@2 "" => "settled"
+UPDATE: i::text " " => "M"
 UPDATE: i::text "L" => "M"
 ```
 

@@ -5,7 +5,11 @@ const $setup = [[]];
 _shells({
 	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content,",
 	"__tests__/template.marko": "__tests__/template.marko;b%;<!><!><!>",
-	"__tests__/template.marko_1*shell": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_2*content"]]], ";b%;<!><!><!>"]
+	"__tests__/template.marko_1*shell": [[[[
+		"PatchAwaitBody:#text/0",
+		"__tests__/template.marko_2*content",
+		"1"
+	]]], ";b%;<!><!><!>"]
 });
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $cg__input_n = _client_guard($scope0_reason, 0), $wi__input_n = _write_if($scope0_reason, 0);
@@ -29,7 +33,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				t: "4:12"
 			}), $cg__input_n && "__tests__/template.marko_2_input_n#0:3/subscribe", 0);
 			_resume_branch($scope2_id);
-		}, 1, 0, 0, 0, 0, 0);
+		}, 1, 0, 0, 0, 0, 0, 1);
 		$wi__input_n && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2");
 	}, 0, $scope0_id, "#text/0", 1, 1, 1, 0, 0, "__tests__/template.marko_1*shell", 0, 0);
 	_scope($scope0_id, { "ClosureScopes:input_n/4": $wi__input_n && _unfilled_if($scope0_reason, 0) && $input_n__closures }, "__tests__/template.marko", 0);

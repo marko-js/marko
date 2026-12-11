@@ -33,6 +33,26 @@ UPDATE: p::text " " => "a"
 ```js
 document.querySelector("button.press").click();
 ```
+```html
+<button
+  class="swap"
+>
+  swap
+</button>
+<button
+  class="press"
+>
+  pressed:static
+</button>
+<p>
+  a
+</p>
+```
+## Change
+```
+REMOVE: .press::text("press")
+INSERT: .press::text("pressed:static")
+```
 
 # Update
 ```js
@@ -47,7 +67,7 @@ document.querySelector("button.swap").click();
 <button
   class="press"
 >
-  press
+  pressed:static
 </button>
 <p>
   swapped

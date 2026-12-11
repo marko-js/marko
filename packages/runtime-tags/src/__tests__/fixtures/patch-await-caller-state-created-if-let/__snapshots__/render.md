@@ -5,12 +5,13 @@
 <button
   class="m"
 >
-   
+  a
 </button>
 ```
 ## Change
 ```
 INSERT: .m
+UPDATE: .m::text " " => "a"
 ```
 
 # Update
@@ -21,10 +22,10 @@ document.querySelector("button.m").click();
 <button
   class="m"
 >
-  undefined!
+  a!
 </button>
 ```
 ## Change
 ```
-UPDATE: .m::text " " => "undefined!"
+UPDATE: .m::text "a" => "a!"
 ```

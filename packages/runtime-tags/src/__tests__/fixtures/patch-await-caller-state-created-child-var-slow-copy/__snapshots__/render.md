@@ -17,16 +17,18 @@
 <button
   class="count"
 >
-   
+  0
 </button>
 <em>
-  :a
+  0:a
 </em>
 ```
 ## Change
 ```
 INSERT: .count, em
-UPDATE: em::text@1 "" => "a"
+UPDATE: .count::text " " => "0"
+UPDATE: em::text@0 "" => "0"
+UPDATE: em::text@2 "" => "a"
 ```
 
 # Update
@@ -41,14 +43,17 @@ document.querySelector("button.count").click();
 </button>
 <button
   class="count"
-/>
+>
+  1
+</button>
 <em>
-  :a
+  1:a
 </em>
 ```
 ## Change
 ```
-UPDATE: .count::text " " => ""
+UPDATE: .count::text "0" => "1"
+UPDATE: em::text@0 "0" => "1"
 ```
 
 # Update
@@ -63,12 +68,14 @@ document.querySelector("button.swap").click();
 </button>
 <button
   class="count"
-/>
+>
+  1
+</button>
 <em>
-  :swapped
+  1:swapped
 </em>
 ```
 ## Change
 ```
-UPDATE: em::text@1 "a" => "swapped"
+UPDATE: em::text@2 "a" => "swapped"
 ```

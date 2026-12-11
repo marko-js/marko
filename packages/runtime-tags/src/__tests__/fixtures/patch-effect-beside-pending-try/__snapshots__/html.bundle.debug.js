@@ -33,7 +33,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					const $scope4_id = _scope_id();
 					_html(`<b>${_text_mark($scope4_id, "#text/0", v)}</b>`);
 					_scope($scope4_id, {}, "__tests__/template.marko", "9:10");
-				}, void 0, 1);
+				}, void 0, 1, 0, 0, 0, 0, 1);
 				_subscribe($p__closures, _scope($scope2_id, { "ClosureSignalIndex:p/15": 1 }, "__tests__/template.marko", "9:4"), "__tests__/template.marko_2_p#0:8/subscribe", 0);
 				return 0;
 			}

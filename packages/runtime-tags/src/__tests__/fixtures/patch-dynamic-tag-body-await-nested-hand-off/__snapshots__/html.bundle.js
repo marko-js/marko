@@ -27,7 +27,11 @@ var keeper_default = _template("c", (input) => {
 const $setup = [[["Pa", "b6"]]];
 _shells({
 	b5: "b5;b%;<!><!><!>",
-	b6: [[[["Pa", "b5"]]], ";b%;<!><!><!>"],
+	b6: [[[[
+		"Pa",
+		"b5",
+		"1"
+	]]], ";b%;<!><!><!>"],
 	b: [$setup, ";b%;<!><!><!>"]
 });
 var card_default = _template("b", (input) => {
@@ -48,7 +52,7 @@ var card_default = _template("b", (input) => {
 			_unfilled_if($scope0_reason, 0) && $cg__input_p__OR__input_content && _patch_subscribe($scope2_id, "b0");
 			_patch_render($scope2_id, "b1", ((_filled_guard($scope0_reason, 0) ? " ^e" : "") + ($fg__input_p ? " c" : "")).slice(1), $scope0_reason, 0);
 			$wi__input_p__OR__input_content && _subscribe($ui__input_p__OR__input_content && $await_content__c__closures, _scope($scope2_id, { c: $ui__input_p__OR__input_content && y }), $cg__input_p__OR__input_content && "b0", $wg__input_p__OR__input_content);
-		}, 1, 0, 1, 1, $scope0_reason, 1);
+		}, 1, 0, 1, 1, $scope0_reason, 1, 1);
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope1_id, "b2", 1);
 		_unfilled_if($scope0_reason, 2) && $cg__input_content && _patch_subscribe($scope1_id, "b3");
 		_patch_render($scope1_id, "b4", ((_filled_guard($scope0_reason, 2) ? " ^e" : "") + ($fg__input_p2 ? " c" : "")).slice(1), $scope0_reason, 0);

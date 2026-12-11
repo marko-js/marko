@@ -7,7 +7,7 @@
   "PatchCatch:#text/0": {
     "PatchText:#text/0": "qearly!",
     "PatchSetup:": {
-      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-error-const-in-created-catch/template.marko_2_$global_brand#0:10_message#4",
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-error-const-in-created-catch/template.marko_2_$global_brand#0:10_message#4": 0,
       "PatchWrite:message": "early!"
     }
   }
@@ -22,7 +22,7 @@
   "PatchCatch:#text/0": {
     "PatchText:#text/0": "rearly!",
     "PatchSetup:": {
-      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-error-const-in-created-catch/template.marko_2_$global_brand#0:10_message#4",
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-error-const-in-created-catch/template.marko_2_$global_brand#0:10_message#4": 0,
       "PatchWrite:message": "early!"
     }
   }

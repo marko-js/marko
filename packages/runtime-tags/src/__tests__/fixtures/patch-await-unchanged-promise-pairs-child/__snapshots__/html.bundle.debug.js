@@ -1,7 +1,11 @@
 // tags/shows-value.marko
 const $template$1 = "<button>set</button><!><!>";
 const $walks$1 = " b%c";
-const $setup$1 = [[["PatchAwaitBody:#text/1", "__tests__/tags/shows-value.marko_1*content"]], ["__tests__/tags/shows-value.marko_0"]];
+const $setup$1 = [[[
+	"PatchAwaitBody:#text/1",
+	"__tests__/tags/shows-value.marko_1*content",
+	"1"
+]], ["__tests__/tags/shows-value.marko_0"]];
 _shells({
 	"__tests__/tags/shows-value.marko_1*content": "__tests__/tags/shows-value.marko_1*content __tests__/tags/shows-value.marko_1_count#0:5/subscribe;D ;<span> </span>",
 	"__tests__/tags/shows-value.marko": [$setup$1, "; b%;<button>set</button><!><!>"]
@@ -18,7 +22,7 @@ var shows_value_default = _template("__tests__/tags/shows-value.marko", (input) 
 		_html(`<span>${_text_mark($scope1_id, "#text/0", count + value)}</span>`);
 		_patch_render($scope1_id, "__tests__/tags/shows-value.marko_1_count#0:5_value#2/setup", $fg__input_promise && "value");
 		_subscribe($count__closures, _scope($scope1_id, { value }, "__tests__/tags/shows-value.marko", "3:2", { value: "3:8" }), "__tests__/tags/shows-value.marko_1_count#0:5/subscribe");
-	}, 1, 0, 1, 0, $scope0_reason, 0);
+	}, 1, 0, 1, 0, $scope0_reason, 0, 1);
 	_script($scope0_id, "__tests__/tags/shows-value.marko_0");
 	_patch_let($scope0_id, "__tests__/tags/shows-value.marko_0_count#5/fill", count);
 	_scope($scope0_id, {

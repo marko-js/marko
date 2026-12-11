@@ -4,6 +4,9 @@
   "PatchBranch:#text/1": [{
     "PatchChild:#childScope/1": {
       "PatchPending:#text/0": 1
+    },
+    "PatchChild:#childScope/0": {
+      "PatchChild:BranchScopes:#text/0": {}
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-created-child-await-caller-state/template.marko_1*shell"]
 }

@@ -4,7 +4,7 @@
 }
 
 // PATCH
-[`packages/runtime-tags/src/__tests__/fixtures/patch-await-created-if-body-effect-stable/template.marko_1*shell PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-created-if-body-effect-stable/template.marko_2*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-created-if-body-effect-stable/template.marko_2*content !packages/runtime-tags/src/__tests__/fixtures/patch-await-created-if-body-effect-stable/template.marko_2_v#2; ;<div></div>`]
+[`packages/runtime-tags/src/__tests__/fixtures/patch-await-created-if-body-effect-stable/template.marko_1*shell PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-created-if-body-effect-stable/template.marko_2*content=1;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-created-if-body-effect-stable/template.marko_2*content !packages/runtime-tags/src/__tests__/fixtures/patch-await-created-if-body-effect-stable/template.marko_2_v#2; ;<div></div>`]
 {
   "PatchBranch:#text/0": [{
     "PatchSetup:": {

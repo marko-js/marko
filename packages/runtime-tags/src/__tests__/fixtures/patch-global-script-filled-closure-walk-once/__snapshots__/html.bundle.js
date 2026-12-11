@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 				_client_guard($scope0_reason, 0) && _patch_render($scope2_id, "a1");
 				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {}), "a1", 0);
 				_write_guard($scope0_reason, 0) && _resume_branch($scope2_id);
-			}, void 0, 1, 0, 0, 0, 0);
+			}, void 0, 1, 0, 0, 0, 0, 1);
 			_scope($scope1_id, {});
 			return 0;
 		}

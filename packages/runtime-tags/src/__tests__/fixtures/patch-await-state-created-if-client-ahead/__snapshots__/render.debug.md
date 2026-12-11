@@ -34,6 +34,7 @@ document.querySelector("button.open").click();
 ```
 INSERT: .child
 UPDATE: .child::text@0 "" => "b2"
+UPDATE: .child::text@3 "" => "0"
 ```
 ## Console
 ```

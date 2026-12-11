@@ -14,7 +14,11 @@ var brand_default = _template("__tests__/tags/brand.marko", (input) => {
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const tags = [brand_default];
-const $setup$1 = [[["PatchAwaitBody:#text/0", "__tests__/tags/show-await.marko_1*content"]]];
+const $setup$1 = [[[
+	"PatchAwaitBody:#text/0",
+	"__tests__/tags/show-await.marko_1*content",
+	"1"
+]]];
 _shells({
 	"__tests__/tags/show-await.marko_1*content": "__tests__/tags/show-await.marko_1*content;b%;<!><!><!>",
 	"__tests__/tags/show-await.marko": [$setup$1, ";b%;<!><!><!>"]
@@ -28,7 +32,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 		_dynamic_tag($scope1_id, "#text/0", _client_renders($scope0_reason, 0) ? 0 : x && $global$1.flag ? tags[0] : null, { label: x }, 1, 0, 0, $scope0_page || _write_guard($scope0_reason, 0), (2 | _updates_from($scope0_reason, 0)) << 1, 0);
 		_fill_global_subscribe("__tests__/tags/show-await.marko_1_$global_flag#0:8_x#2", $scope1_id, _client_guard($scope0_reason, 0));
 		_scope($scope1_id, { x: (_unfilled_if($scope0_reason, 0) || _unfilled_if()) && x }, "__tests__/tags/show-await.marko", "3:2", { x: "3:8" });
-	}, 1, 0, 1, 0, $scope0_reason, 0);
+	}, 1, 0, 1, 0, $scope0_reason, 0, 1);
 });
 
 // template.marko

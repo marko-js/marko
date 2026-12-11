@@ -11,7 +11,7 @@
         "PatchChild:BranchScopes:#text/1": {
           "PatchText:#text/0": "L1",
           "PatchSetup:": {
-            "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-let-tag-template-created/tags/show-label.marko_0_$global_label#4"
+            "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-let-tag-template-created/tags/show-label.marko_0_$global_label#4": 0
           }
         }
       }
@@ -32,7 +32,7 @@
         "PatchChild:BranchScopes:#text/1": {
           "PatchText:#text/0": "L2",
           "PatchSetup:": {
-            "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-let-tag-template-created/tags/show-label.marko_0_$global_label#4"
+            "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-let-tag-template-created/tags/show-label.marko_0_$global_label#4": 0
           }
         }
       }

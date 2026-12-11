@@ -17,22 +17,35 @@
 <button
   class="inc"
 >
-  :a
+  2:a
 </button>
 ```
 ## Change
 ```
 INSERT: .inc
-UPDATE: .inc::text@1 "" => "a"
+UPDATE: .inc::text@0 "" => "2"
+UPDATE: .inc::text@2 "" => "a"
 ```
 
 # Update
 ```js
 document.querySelector("button.inc").click();
 ```
-## Console
+```html
+<button
+  class="swap"
+>
+  swap
+</button>
+<button
+  class="inc"
+>
+  3:a
+</button>
 ```
-WARN "Text content of `NaN` renders as nothing; convert it to a string or number to render it."
+## Change
+```
+UPDATE: .inc::text@0 "2" => "3"
 ```
 
 # Update
@@ -48,10 +61,10 @@ document.querySelector("button.swap").click();
 <button
   class="inc"
 >
-  :swapped
+  3:swapped
 </button>
 ```
 ## Change
 ```
-UPDATE: .inc::text@1 "a" => "swapped"
+UPDATE: .inc::text@2 "a" => "swapped"
 ```

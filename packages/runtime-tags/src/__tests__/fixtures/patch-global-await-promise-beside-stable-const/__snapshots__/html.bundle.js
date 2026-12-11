@@ -13,7 +13,7 @@ var template_default = _template("a", (input) => {
 				const $scope2_id = _scope_id();
 				_html(`<em>${_text_mark($scope2_id, "a", v, $scope0_page)}</em>`);
 				_scope($scope2_id, {});
-			}, $scope0_page, 1);
+			}, $scope0_page, 1, 0, 0, 0, 0, 1);
 			_fill_global_subscribe("a0", $scope1_id);
 			_scope($scope1_id, { b: $scope0_page && unit });
 			return 0;

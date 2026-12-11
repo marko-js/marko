@@ -3,4 +3,13 @@
 {
   "PatchBranch:#text/1": [{}, "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-nested-await-slow-copy/template.marko_1*shell"]
 }
+{
+  "PatchChild:BranchScopes:#text/1": {
+    "PatchChild:#childScope/0": {
+      "PatchChild:BranchScopes:#text/0": {
+        "PatchChild:BranchScopes:#text/0": {}
+      }
+    }
+  }
+}
 ;CxY

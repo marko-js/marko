@@ -8,6 +8,13 @@
 ```
 
 # Update `{"show":true,"label":"b","promise":{"value":"server"}}`
+
+# Update
+```js
+
+```
+
+# Update `{"show":true,"label":"b","promise":{"value":"server"}}`
 ```html
 <button
   class="swap"
@@ -23,13 +30,6 @@
 INSERT: b
 UPDATE: b::text " " => "a!"
 ```
-
-# Update
-```js
-
-```
-
-# Update `{"show":true,"label":"b","promise":{"value":"server"}}`
 
 # Update
 ```js

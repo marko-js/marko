@@ -21,7 +21,11 @@ const $setup$1 = [
 ];
 _shells({
 	c7: "c7;D ;<p> </p>",
-	c4: [[[["Pa", "c7"], "c3"]], ";b%;<!><!><!>"],
+	c4: [[[[
+		"Pa",
+		"c7",
+		"1"
+	], "c3"]], ";b%;<!><!><!>"],
 	c: [$setup$1, `;${((_w0) => `D/${_w0}& l`)("D%l")};${((_w0) => `<main>${_w0}<button>toggle</button></main>`)($template$1)}`]
 });
 var inner_default = _template("c", (input) => {
@@ -41,7 +45,7 @@ var inner_default = _template("c", (input) => {
 			const $scope2_id = _scope_id();
 			_html(`<p>${_text_mark($scope2_id, "a", value)}</p>`);
 			_scope($scope2_id, {});
-		}, 1, 1);
+		}, 1, 1, 0, 0, 0, 0, 1);
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "c0", 1);
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope1_id, "c1", 1);
 		_patch_render($scope1_id, "c2", ((_filled_guard($scope0_reason, 0) ? " ^e" : "") + (_filled_guard($scope0_reason, 1) ? " ^f" : "")).slice(1));

@@ -32,7 +32,11 @@ var keeper_default = _template("__tests__/tags/keeper.marko", (input) => {
 // tags/card.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $setup$1 = [[["PatchAwaitBody:#text/0", "__tests__/tags/card.marko_1*content"]]];
+const $setup$1 = [[[
+	"PatchAwaitBody:#text/0",
+	"__tests__/tags/card.marko_1*content",
+	"1"
+]]];
 _shells({
 	"__tests__/tags/card.marko_1*content": "__tests__/tags/card.marko_1*content;b%;<!><!><!>",
 	"__tests__/tags/card.marko": [$setup$1, ";b%;<!><!><!>"]
@@ -57,7 +61,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			x: "2:8",
 			c: "3:10"
 		}), $cg__input_content && "__tests__/tags/card.marko_1_input_content#0:4/subscribe", $wg__input_p__OR__input_content);
-	}, 1, 0, 1, 1, $scope0_reason, 1);
+	}, 1, 0, 1, 1, $scope0_reason, 1, 1);
 	_scope($scope0_id, {
 		input_content: $wi__input_p && $ui__input_p__OR__input_content2 && input.content,
 		"ClosureScopes:input_content/5": _write_if($scope0_reason, 2) && $ui__input_p__OR__input_content2 && $input_content__closures

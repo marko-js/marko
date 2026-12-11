@@ -1,7 +1,11 @@
 // tags/panel.marko
 const $template = "<button>set</button><!><!>";
 const $walks = " b%c";
-const $setup$1 = [[["Pb", "b5"]], ["b3"]];
+const $setup$1 = [[[
+	"Pb",
+	"b5",
+	"1"
+]], ["b3"]];
 _shells({
 	b5: "b5 b1;D ;<span> </span>",
 	b: [$setup$1, "; b%;<button>set</button><!><!>"]
@@ -19,7 +23,7 @@ var panel_default = _template("b", (input) => {
 		_html(`<span>${_text_mark($scope1_id, "a", count + value)}</span>`);
 		_patch_render($scope1_id, "b0", _filled_guard((2 | $uf__input_n) << 1, 0) && "c");
 		_subscribe($count__closures, _scope($scope1_id, { c: value }), "b1");
-	}, 1, 0, 1, 0, (2 | $uf__input_n) << 1, 0);
+	}, 1, 0, 1, 0, (2 | $uf__input_n) << 1, 0, 1);
 	_fill_global_subscribe("b2", $scope0_id, _client_guard($scope0_reason, 0));
 	_script($scope0_id, "b3");
 	_patch_let($scope0_id, "b4", count);

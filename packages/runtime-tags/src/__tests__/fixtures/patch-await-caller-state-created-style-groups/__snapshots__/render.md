@@ -112,8 +112,9 @@ INSERT: #cM_0, #cM_1, #cM_2, #cM_3, #cM_4, #cM_5, #cM_6, #cM_7, #cM_8, #cM_9
 ## Change
 ```
 INSERT: .cM_a, p
-UPDATE: .cM_a::text ".cM_a~*{--M_b1:b\\};--M_b0:a;}" => ".cM_a~*{--M_b1:b\\};--M_b0:a;--M_b2:a;}"
-UPDATE: .cM_a::text ".cM_a~*{--M_b1:b\\};}" => ".cM_a~*{--M_b1:b\\};--M_b0:a;--M_b2:a;}"
+UPDATE: .cM_a::text ".cM_a~*{--M_b0:a;--M_b2:a;}" => ".cM_a~*{--M_b0:a;--M_b2:a;--M_b1:b\\};}"
+UPDATE: .cM_a::text ".cM_a~*{--M_b0:a;}" => ".cM_a~*{--M_b0:a;--M_b2:a;--M_b1:b\\};}"
+UPDATE: .cM_a::text ".cM_a~*{}" => ".cM_a~*{--M_b0:a;--M_b2:a;--M_b1:b\\};}"
 UPDATE: p::text " " => "a"
 ```
 
@@ -168,7 +169,7 @@ document.querySelector("button.swap").click();
 ```
 ## Change
 ```
-UPDATE: .cM_a::text ".cM_a~*{--M_b1:b\\};--M_b0:a;--M_b2:a;}" => ".cM_a~*{--M_b1:b\\};--M_b0:swapped;--M_b2:swapped;}"
-UPDATE: .cM_a::text ".cM_a~*{--M_b1:b\\};--M_b0:swapped;--M_b2:a;}" => ".cM_a~*{--M_b1:b\\};--M_b0:swapped;--M_b2:swapped;}"
+UPDATE: .cM_a::text ".cM_a~*{--M_b0:a;--M_b2:a;--M_b1:b\\};}" => ".cM_a~*{--M_b0:swapped;--M_b2:swapped;--M_b1:b\\};}"
+UPDATE: .cM_a::text ".cM_a~*{--M_b0:swapped;--M_b2:a;--M_b1:b\\};}" => ".cM_a~*{--M_b0:swapped;--M_b2:swapped;--M_b1:b\\};}"
 UPDATE: p::text "a" => "swapped"
 ```

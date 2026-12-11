@@ -24,6 +24,7 @@
 ```
 INSERT: .child
 UPDATE: .child::text@0 "" => "b0"
+UPDATE: .child::text@3 "" => "0"
 ```
 ## Console
 ```

@@ -17,7 +17,7 @@ var template_default = _template("a", (input) => {
 					const $scope4_id = _scope_id();
 					_html(`<em>${_text_mark($scope4_id, "a", v, $wg__input_p)}</em>`);
 					$wi__input_p && _scope($scope4_id, {});
-				}, $wg__input_p, 1, 0, 0, $scope0_reason, 1);
+				}, $wg__input_p, 1, 0, 0, $scope0_reason, 1, 1);
 				_client_guard($scope0_reason, 1) && _patch_render($scope3_id, "a1");
 				_subscribe($wi__input_p && $input_p__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }), "a1", 0);
 				$wg__input_p && _resume_branch($scope3_id);

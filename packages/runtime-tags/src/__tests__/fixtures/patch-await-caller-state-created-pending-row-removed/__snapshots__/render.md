@@ -65,8 +65,9 @@ document.querySelector("button.settle").click();
 ```
 ## Change
 ```
-INSERT: output, i, p
+INSERT: output, p
 INSERT: output::text("a")
+INSERT: i
 UPDATE: p::text " " => "settled"
 ```
 

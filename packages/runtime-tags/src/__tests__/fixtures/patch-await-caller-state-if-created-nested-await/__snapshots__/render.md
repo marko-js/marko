@@ -61,6 +61,7 @@ document.querySelector("button.settle").click();
 ## Change
 ```
 INSERT: p
+UPDATE: p::text@0 "" => "b"
 UPDATE: p::text@2 "" => "42"
 INSERT: em
 ```

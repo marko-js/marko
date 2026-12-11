@@ -46,7 +46,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_html(`<input${_attr("id", uid)}><label${_attr("for", uid)}>${_text_mark($scope3_id, "#text/2", v, $wg__input_p)}${_text_mark($scope3_id, "#text/3", input.label, $wg__input_label * 2)}</label>`);
 					_client_guard($scope0_reason, 2) && _patch_render($scope3_id, "__tests__/template.marko_3_input_label#0:5/subscribe");
 					_subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, {}, "__tests__/template.marko", "3:6"), "__tests__/template.marko_3_input_label#0:5/subscribe", $wg__input_p || $wg__input_label);
-				}, void 0, 1, 0, 0, $scope0_reason, 1);
+				}, void 0, 1, 0, 0, $scope0_reason, 1, 1);
 				_client_guard($scope0_reason, 1) && _patch_render($scope2_id, "__tests__/template.marko_2_input_p#0:4/subscribe");
 				_subscribe($wi__input_p && $input_p__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "2:4"), "__tests__/template.marko_2_input_p#0:4/subscribe", 0);
 				$wg__input_p && _resume_branch($scope2_id);

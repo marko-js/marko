@@ -7,7 +7,7 @@
   ka: {
     ta: "qearly",
     s: {
-      i: "a1",
+      Sa1: 0,
       wd: "early",
       de: "a0"
     }
@@ -23,7 +23,7 @@
   ka: {
     ta: "rearly",
     s: {
-      i: "a1",
+      Sa1: 0,
       wd: "early",
       de: "a0"
     }

@@ -1,7 +1,11 @@
 // template.marko
 _shells({
 	a4: "a4,done",
-	a5: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
+	a5: [[[[
+		"Pa",
+		"a4",
+		"1"
+	]]], ";b%;<!><!><!>"],
 	a2: "a2",
 	a: "a !a6; D l%;<button> </button><!><!>",
 	a3: [[[[
@@ -26,7 +30,7 @@ var template_default = _template("a", (input) => {
 				_await($scope3_id, "a", input.promise, () => {
 					_scope_id();
 					_html("done");
-				}, 1, 0, 0, 0, $scope0_reason, 3);
+				}, 1, 0, 0, 0, $scope0_reason, 3, 1);
 				_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope3_id, "a1", 1);
 				$wi__input_show__OR__input_promise && _subscribe(_unfilled_if($scope0_reason, 3) && $input_promise__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }), _client_guard($scope0_reason, 3) && "a1", 0);
 				$wi__input_show__OR__input_promise && _resume_branch($scope3_id);

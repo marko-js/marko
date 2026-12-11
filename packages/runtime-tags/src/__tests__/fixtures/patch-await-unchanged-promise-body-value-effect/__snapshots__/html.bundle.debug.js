@@ -2,7 +2,11 @@
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const p = Promise.resolve("v");
-const $setup = [[["PatchAwaitBody:#text/0", "__tests__/template.marko_1*content"]]];
+const $setup = [[[
+	"PatchAwaitBody:#text/0",
+	"__tests__/template.marko_1*content",
+	"1"
+]]];
 _shells({
 	"__tests__/template.marko_1*content": "__tests__/template.marko_1*content,",
 	"__tests__/template.marko": [$setup, ";b%;<!><!><!>"]
@@ -26,6 +30,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			twice: "3:10"
 		}), $cg__input_n && "__tests__/template.marko_1_input_n#0:3/subscribe", 0);
 		_resume_branch($scope1_id);
-	}, 1, 0, 1, 0, 0, 0);
+	}, 1, 0, 1, 0, 0, 0, 1);
 	_scope($scope0_id, { "ClosureScopes:input_n/4": _write_if($scope0_reason, 0) && _unfilled_if($scope0_reason, 0) && $input_n__closures }, "__tests__/template.marko", 0);
 }, 1);

@@ -7,7 +7,7 @@
   "PatchCatch:#text/0": {
     "PatchText:#text/0": "late",
     "PatchSetup:": {
-      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-loop-reads-global/template.marko_3_$global_label#0:15",
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-loop-reads-global/template.marko_3_$global_label#0:15": 0,
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-loop-reads-global/template.marko_1_input_n#0:3/subscribe": 0
     },
     "PatchLoop:#text/1": [{
@@ -31,7 +31,7 @@
   "PatchCatch:#text/0": {
     "PatchText:#text/0": "late",
     "PatchSetup:": {
-      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-loop-reads-global/template.marko_3_$global_label#0:15",
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-loop-reads-global/template.marko_3_$global_label#0:15": 0,
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-loop-reads-global/template.marko_1_input_n#0:3/subscribe": 0
     },
     "PatchLoop:#text/1": [{

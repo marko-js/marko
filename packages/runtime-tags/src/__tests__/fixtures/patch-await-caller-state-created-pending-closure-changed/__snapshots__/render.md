@@ -99,6 +99,7 @@ document.querySelector("button.settle").click();
 ## Change
 ```
 INSERT: p
+UPDATE: p::text@0 "" => "L"
 UPDATE: p::text@2 "" => "c0+"
 UPDATE: p::text@6 "" => "c0+"
 UPDATE: p::text@10 "" => "settled"

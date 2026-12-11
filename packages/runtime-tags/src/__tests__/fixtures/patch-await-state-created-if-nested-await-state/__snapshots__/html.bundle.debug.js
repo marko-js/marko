@@ -4,7 +4,11 @@ const $walks = " D l%c";
 const $setup = [[], ["__tests__/template.marko_0"]];
 _shells({
 	"__tests__/template.marko_3*content": "__tests__/template.marko_3*content;D ;<b> </b>",
-	"__tests__/template.marko_2*content": [[[["PatchAwaitBody:#text/1", "__tests__/template.marko_3*content"]]], ";D l%;<p> </p><!><!>"],
+	"__tests__/template.marko_2*content": [[[[
+		"PatchAwaitBody:#text/1",
+		"__tests__/template.marko_3*content",
+		"1"
+	]]], ";D l%;<p> </p><!><!>"],
 	"__tests__/template.marko": "__tests__/template.marko !__tests__/template.marko_0; D l%;<button> </button><!><!>",
 	"__tests__/template.marko_1*shell": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_2*content"], "__tests__/template.marko_1_n#0:6/setup"]], ";b%;<!><!><!>"]
 });
@@ -24,7 +28,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					const $scope3_id = _scope_id();
 					_html(`<b>${_text_mark($scope3_id, "#text/0", y)}</b>`);
 					_scope($scope3_id, {}, "__tests__/template.marko", "7:6");
-				}, 1, 1);
+				}, 1, 1, 0, 0, 0, 0, 1);
 				_patch_let($scope2_id, "__tests__/template.marko_2_q#4/fill", q);
 				_scope($scope2_id, {}, "__tests__/template.marko", "4:4");
 			}, 1, 1);

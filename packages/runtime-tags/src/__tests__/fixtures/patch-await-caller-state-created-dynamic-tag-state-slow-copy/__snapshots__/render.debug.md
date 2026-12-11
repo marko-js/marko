@@ -19,6 +19,11 @@
 >
   em
 </button>
+<b
+  class="named"
+>
+  named
+</b>
 <p>
   a
 </p>
@@ -26,6 +31,8 @@
 ## Change
 ```
 INSERT: .em, p
+INSERT: .named
+UPDATE: .named[class] null => "named"
 UPDATE: p::text " " => "a"
 ```
 
@@ -55,6 +62,7 @@ document.querySelector("button.em").click();
 ```
 ## Change
 ```
+REMOVE: .named
 INSERT: .named
 UPDATE: .named[class] null => "named"
 ```

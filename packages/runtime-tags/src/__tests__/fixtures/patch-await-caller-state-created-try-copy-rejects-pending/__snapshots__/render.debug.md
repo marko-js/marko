@@ -35,12 +35,6 @@ UPDATE: .settle[disabled] "" => null
 ```
 
 # Update `{"show":true,"label":"b","promise":{},"inner":{"value":{}}}`
-## Console
-```
-ERROR Error: The server caught a rejection of a promise this page settles, whose `@catch` the page does not show: the page loads the URL as a document instead.
-```
-
-## Patch rejected (navigate)
 
 # Update
 ```js
@@ -61,14 +55,16 @@ await new Promise((resolve) => setTimeout(resolve, 5));
 <p>
   b:settled
 </p>
-<b>
-  i
-</b>
 ```
 ## Change
 ```
 INSERT: p
+UPDATE: p::text@0 "" => "b"
 UPDATE: p::text@2 "" => "settled"
-INSERT: b
-UPDATE: b::text " " => "i"
 ```
+## Console
+```
+ERROR Error: The server caught a rejection of a promise this page settles, whose `@catch` the page does not show: the page loads the URL as a document instead.
+```
+
+## Patch rejected (navigate)

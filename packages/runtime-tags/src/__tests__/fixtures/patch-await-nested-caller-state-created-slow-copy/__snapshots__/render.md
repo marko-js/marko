@@ -15,7 +15,7 @@
   swap
 </button>
 <b>
-  a:
+  a:static
 </b>
 <p>
   outer
@@ -25,6 +25,7 @@
 ```
 INSERT: b
 UPDATE: b::text@0 "" => "a"
+UPDATE: b::text@2 "" => "static"
 INSERT: p
 ```
 
@@ -39,7 +40,7 @@ document.querySelector("button.swap").click();
   swap
 </button>
 <b>
-  swapped:
+  swapped:static
 </b>
 <p>
   outer

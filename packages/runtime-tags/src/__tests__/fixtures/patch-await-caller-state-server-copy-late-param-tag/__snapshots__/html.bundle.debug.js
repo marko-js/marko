@@ -14,7 +14,11 @@ var brand_default = _template("__tests__/tags/brand.marko", (input) => {
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const tags = [brand_default];
-const $setup$1 = [[["PatchAwaitBody:#text/0", "__tests__/tags/show-await.marko_1*content"]]];
+const $setup$1 = [[[
+	"PatchAwaitBody:#text/0",
+	"__tests__/tags/show-await.marko_1*content",
+	"1"
+]]];
 _shells({
 	"__tests__/tags/show-await.marko_1*content": "__tests__/tags/show-await.marko_1*content;b%;<!><!><!>",
 	"__tests__/tags/show-await.marko": [$setup$1, ";b%;<!><!><!>"]
@@ -30,7 +34,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 		_unfilled_if($scope0_reason, 2) && $cg__input_label && _patch_subscribe($scope1_id, "__tests__/tags/show-await.marko_1_input_label#0:4/subscribe");
 		_patch_render($scope1_id, "__tests__/tags/show-await.marko_1_input_label#0:4_x#2/setup", ((_filled_guard($scope0_reason, 2) ? " ^input_label" : "") + ($fg__input_promise ? " x" : "")).slice(1), $scope0_reason, 0);
 		_write_if($scope0_reason, 0) && _subscribe($ui__input_label && $input_label__closures, _scope($scope1_id, { x: $wi__input_label && _unfilled_if($scope0_reason, 0) && x }, "__tests__/tags/show-await.marko", "3:2", { x: "3:8" }), $cg__input_label && "__tests__/tags/show-await.marko_1_input_label#0:4/subscribe", $wg__input_promise__OR__input_label);
-	}, 1, 0, 1, 1, $scope0_reason, 1);
+	}, 1, 0, 1, 1, $scope0_reason, 1, 1);
 	_scope($scope0_id, {
 		input_label: _write_if($scope0_reason, 1) && $ui__input_promise__OR__input_label && input.label,
 		"ClosureScopes:input_label/5": $wi__input_label && $ui__input_promise__OR__input_label && $input_label__closures

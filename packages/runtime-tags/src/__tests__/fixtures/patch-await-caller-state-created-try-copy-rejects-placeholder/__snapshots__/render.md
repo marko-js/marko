@@ -55,33 +55,10 @@ UPDATE: .settle[disabled] "" => null
 INSERT: em
 ```
 
-## Patch rejected (navigate)
-
 # Update
 ```js
 document.querySelector("button.settle").click();
 await new Promise((resolve) => setTimeout(resolve, 5));
 ```
-```html
-<button
-  class="open"
->
-  pend
-</button>
-<button
-  class="settle"
->
-  settle
-</button>
-<p>
-  b:settled
-</p>
-<b>
-  i
-</b>
-```
-## Change
-```
-REMOVE: em
-INSERT: p, b
-```
+
+## Patch rejected (navigate)

@@ -7,7 +7,11 @@ const $setup = [[[
 ]], ["a5"]];
 _shells({
 	a7: "a7 a2;D ;<div id=done> </div>",
-	a8: [[[["Pa", "a7"]]], ";b%;<!><!><!>"],
+	a8: [[[[
+		"Pa",
+		"a7",
+		"1"
+	]]], ";b%;<!><!><!>"],
 	a: [$setup, "; D l%;<button> </button><!><!>"]
 });
 var template_default = _template("a", (input) => {
@@ -27,7 +31,7 @@ var template_default = _template("a", (input) => {
 			_unfilled_if($scope0_reason, 1) && $cg__input_label && _patch_subscribe($scope2_id, "a0");
 			_patch_render($scope2_id, "a1", _filled_guard($scope0_reason, 1) && "^^g");
 			_subscribe($n__closures, _subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope2_id, {}), $cg__input_label && "a0"), "a2");
-		}, 1, 0, 1, 0, $scope0_reason, 0);
+		}, 1, 0, 1, 0, $scope0_reason, 0, 1);
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "a3", 1);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 0) && "a3", 0);
 		_resume_branch($scope1_id);

@@ -6,7 +6,11 @@ _shells({
 	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content __tests__/template.marko_2_v#1:2/subscribe;D%c%;<b><!>:<!></b>",
 	"__tests__/template.marko": "__tests__/template.marko !__tests__/template.marko_0; b b b%;<button class=open>pend</button><button class=inc>inc</button><button class=settle>settle</button><!><!>",
 	"__tests__/template.marko_1*shell": [[[
-		["PatchAwaitBody:#text/0", "__tests__/template.marko_2*content"],
+		[
+			"PatchAwaitBody:#text/0",
+			"__tests__/template.marko_2*content",
+			"1"
+		],
 		"__tests__/template.marko_1_p#0:9/setup",
 		"__tests__/template.marko_1_n#0:11/setup"
 	]], ";b%;<!><!><!>"]
@@ -27,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $scope2_id = _scope_id();
 				_html(`<b>${_text_mark($scope2_id, "#text/0", v)}:${_text_mark($scope2_id, "#text/1", x, 2)}</b>`);
 				_subscribe($if_content__v__closures, _scope($scope2_id, {}, "__tests__/template.marko", "9:4"), "__tests__/template.marko_2_v#1:2/subscribe");
-			}, 1, 1);
+			}, 1, 1, 0, 0, 0, 0, 1);
 			_patch_render($scope1_id, "__tests__/template.marko_1_input_label#0:8_n#0:11/setup", _filled_guard($scope0_reason, 2) && "^input_label");
 			_scope($scope1_id, {
 				_: _scope_with_id($scope0_id),

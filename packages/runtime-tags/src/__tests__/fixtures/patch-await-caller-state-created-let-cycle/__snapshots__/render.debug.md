@@ -27,6 +27,7 @@
 ```
 INSERT: p, .log
 UPDATE: p::text@0 "" => "a"
+UPDATE: p::text@2 "" => "b"
 ```
 
 # Update

@@ -85,9 +85,13 @@ document.querySelector("button.settle").click();
 ## Change
 ```
 INSERT: b:nth-of-type(1)
+UPDATE: b:nth-of-type(1)::text@0 "" => "r1"
+UPDATE: b:nth-of-type(1)::text@3 "" => "M"
 UPDATE: b:nth-of-type(1)::text@3 "L" => "M"
 UPDATE: b:nth-of-type(1)::text@5 "" => "settled"
 INSERT: b:nth-of-type(2)
+UPDATE: b:nth-of-type(2)::text@0 "" => "r2"
+UPDATE: b:nth-of-type(2)::text@3 "" => "M"
 UPDATE: b:nth-of-type(2)::text@3 "L" => "M"
 UPDATE: b:nth-of-type(2)::text@5 "" => "settled"
 ```

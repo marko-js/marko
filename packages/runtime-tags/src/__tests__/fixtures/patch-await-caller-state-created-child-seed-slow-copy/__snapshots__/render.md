@@ -42,7 +42,7 @@ document.querySelector("button.press").click();
 <button
   class="press"
 >
-  pressed:undefined
+  pressed:static
 </button>
 <p>
   a
@@ -51,7 +51,7 @@ document.querySelector("button.press").click();
 ## Change
 ```
 REMOVE: .press::text("press")
-INSERT: .press::text("pressed:undefined")
+INSERT: .press::text("pressed:static")
 ```
 
 # Update
@@ -67,7 +67,7 @@ document.querySelector("button.swap").click();
 <button
   class="press"
 >
-  pressed:undefined
+  pressed:static
 </button>
 <p>
   swapped

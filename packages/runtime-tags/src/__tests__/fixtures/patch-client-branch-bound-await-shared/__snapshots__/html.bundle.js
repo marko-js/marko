@@ -51,7 +51,7 @@ var template_default = _template("a", (input) => {
 					_dynamic_tag($scope4_id, "a", _client_renders($scope0_reason, 2) ? 0 : input.tag, { content: Inner }, 8, 0, 0, $wg__input_tag);
 					_html(_text_mark($scope4_id, "b", v, $wg__input_p * 2));
 					_subscribe($wi__input_tag && $input_tag__closures, _scope($scope4_id, { Ci: $wi__input_tag && 1 }), "a3", $wg__input_tag || $wg__input_p);
-				}, void 0, 1, 0, 1, $scope0_reason, 3);
+				}, void 0, 1, 0, 1, $scope0_reason, 3, 1);
 				_client_guard($scope0_reason, 3) && _patch_render($scope2_id, "a4");
 				_subscribe($wi__input_p && $input_p__closures, _subscribe($wi__input_tag && $input_tag__closures, _scope($scope2_id, {
 					c: $wi__input_tag && Inner,

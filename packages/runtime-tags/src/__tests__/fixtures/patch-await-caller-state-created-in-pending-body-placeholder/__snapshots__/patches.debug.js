@@ -3,7 +3,11 @@
 {
   "PatchChild:BranchScopes:#text/2": {
     "PatchChild:BranchScopes:#text/0": {
-      "PatchBranch:#text/1": [{}, "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-in-pending-body-placeholder/template.marko_3*shell"]
+      "PatchBranch:#text/1": [{
+        "PatchChild:#childScope/0": {
+          "PatchChild:BranchScopes:#text/0": {}
+        }
+      }, "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-in-pending-body-placeholder/template.marko_3*shell"]
     }
   }
 }

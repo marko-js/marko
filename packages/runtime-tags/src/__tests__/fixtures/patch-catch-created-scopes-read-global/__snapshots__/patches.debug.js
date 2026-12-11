@@ -9,20 +9,21 @@
     "PatchChild:#childScope/3": {
       "PatchText:#text/0": "b",
       "PatchSetup:": {
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/tags/show-label.marko_0_$global_label#4"
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/tags/show-label.marko_0_$global_label#4": 0
       }
     },
     "PatchChild:#childScope/4": {
       "PatchSetup:": {
         "PatchText:#text/0": 1,
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_4_$global_label#0:16"
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_4_$global_label#0:16": 0
       },
       "PatchText:#text/1": "b"
     },
     "PatchBranch:#text/5": [{
       "PatchText:#text/0": "b",
       "PatchSetup:": {
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_5_$global_label#0:16 packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_2_$global_label#0:16",
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_5_$global_label#0:16": 0,
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_2_$global_label#0:16": 0,
         "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_2_input_n#0:4/subscribe": 0
       },
       "PatchLoop:#text/1": [{
@@ -57,20 +58,21 @@
     "PatchChild:#childScope/3": {
       "PatchText:#text/0": "c",
       "PatchSetup:": {
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/tags/show-label.marko_0_$global_label#4"
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/tags/show-label.marko_0_$global_label#4": 0
       }
     },
     "PatchChild:#childScope/4": {
       "PatchSetup:": {
         "PatchText:#text/0": 1,
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_4_$global_label#0:16"
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_4_$global_label#0:16": 0
       },
       "PatchText:#text/1": "c"
     },
     "PatchBranch:#text/5": [{
       "PatchText:#text/0": "c",
       "PatchSetup:": {
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_5_$global_label#0:16 packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_2_$global_label#0:16",
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_5_$global_label#0:16": 0,
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_2_$global_label#0:16": 0,
         "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_2_input_n#0:4/subscribe": 0
       },
       "PatchLoop:#text/1": [{

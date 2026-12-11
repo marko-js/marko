@@ -105,7 +105,9 @@ document.querySelector(selector).click();
 ## Change
 ```
 INSERT: i, u
+UPDATE: i::text@0 "" => "L?"
 UPDATE: i::text@3 "" => "settled"
+UPDATE: u::text " " => "L?"
 ```
 ## Console
 ```
@@ -179,12 +181,12 @@ document.querySelector(selector).click();
 ## Change
 ```
 INSERT: b
+UPDATE: b::text@0 "" => "M?"
 UPDATE: b::text@0 "L?" => "M?"
 UPDATE: b::text@3 "" => "inner"
 ```
 ## Console
 ```
-LOG "inner effect" "M?"
 LOG "inner effect" "M?"
 ```
 

@@ -1,7 +1,11 @@
 // tags/card.marko
 const $template$1 = "<div><!></div><!><!>";
 const $walks$1 = "D%l%c";
-const $setup$1 = [[["PatchAwaitBody:#text/1", "__tests__/tags/card.marko_1*content"]]];
+const $setup$1 = [[[
+	"PatchAwaitBody:#text/1",
+	"__tests__/tags/card.marko_1*content",
+	"1"
+]]];
 _shells({
 	"__tests__/tags/card.marko_1*content": "__tests__/tags/card.marko_1*content __tests__/tags/card.marko_1_c#0:5/subscribe;D%;<section><!></section>",
 	"__tests__/tags/card.marko": [$setup$1, ";D%l%;<div><!></div><!><!>"]
@@ -20,7 +24,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 		_dynamic_tag($scope1_id, "#text/0", _client_renders($scope0_reason, 0) ? 0 : c, {}, 8);
 		_html("</section>");
 		_subscribe($c__closures, _scope($scope1_id, {}, "__tests__/tags/card.marko", "5:2"), "__tests__/tags/card.marko_1_c#0:5/subscribe");
-	}, 1, 0, 1, 0, 0, 0);
+	}, 1, 0, 1, 0, 0, 0, 1);
 	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "__tests__/tags/card.marko_0_c#5/fill", c);
 	_scope($scope0_id, { "ClosureScopes:c/6": $c__closures }, "__tests__/tags/card.marko", 0);
 });

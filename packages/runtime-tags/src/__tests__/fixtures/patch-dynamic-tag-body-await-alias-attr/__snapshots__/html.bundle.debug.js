@@ -32,7 +32,11 @@ var keeper_default = _template("__tests__/tags/keeper.marko", (input) => {
 // tags/card.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $setup$1 = [[["PatchAwaitBody:#text/0", "__tests__/tags/card.marko_1*content"]]];
+const $setup$1 = [[[
+	"PatchAwaitBody:#text/0",
+	"__tests__/tags/card.marko_1*content",
+	"1"
+]]];
 _shells({
 	"__tests__/tags/card.marko_1*content": "__tests__/tags/card.marko_1*content;b%;<!><!><!>",
 	"__tests__/tags/card.marko": [$setup$1, ";b%;<!><!><!>"]
@@ -48,7 +52,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 		_unfilled_if($scope0_reason, 2) && $cg__input_content && _patch_subscribe($scope1_id, "__tests__/tags/card.marko_1_c#0:4/subscribe");
 		_patch_render($scope1_id, "__tests__/tags/card.marko_1_c#0:4_x#2/setup", ((_filled_guard($scope0_reason, 2) ? " ^c" : "") + ($fg__input_p ? " x" : "")).slice(1), $scope0_reason, 0);
 		_write_if($scope0_reason, 0) && _subscribe($ui__input_content && $c__closures, _scope($scope1_id, { x: $wi__input_content && _unfilled_if($scope0_reason, 0) && x }, "__tests__/tags/card.marko", "2:2", { x: "2:8" }), $cg__input_content && "__tests__/tags/card.marko_1_c#0:4/subscribe", $wg__input_p__OR__input_content);
-	}, 1, 0, 1, 1, $scope0_reason, 1);
+	}, 1, 0, 1, 1, $scope0_reason, 1, 1);
 	_scope($scope0_id, {
 		c: _write_if($scope0_reason, 1) && $ui__input_p__OR__input_content && input.content,
 		"ClosureScopes:c/5": $wi__input_content && $ui__input_p__OR__input_content && $c__closures

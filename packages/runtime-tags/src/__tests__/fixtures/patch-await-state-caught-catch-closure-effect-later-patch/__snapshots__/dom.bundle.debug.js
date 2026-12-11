@@ -11,7 +11,10 @@ const $try_content__setup = ($scope) => {
 	$try_content__input_fail($scope);
 };
 const $try_content__input_fail = /*@__PURE__*/ _closure_get("input_fail/11", $try_content__input_label__OR__input_fail, "__tests__/template.marko_3_input_fail#0:7/subscribe");
-const $await_content__input_label__script = _script_patch("__tests__/template.marko_2_input_label#0:6 ^^input_label", ($scope) => console.log("effect", $scope._._.input_label));
+const $await_content__input_label__script = _script_patch("__tests__/template.marko_2_input_label#0:6 ^^input_label", ($scope) => {
+	globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+	console.log("effect", $scope._._.input_label);
+});
 const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/10", ($scope) => {
 	_text($scope["#text/0"], $scope._._.input_label);
 	$await_content__input_label__script($scope);

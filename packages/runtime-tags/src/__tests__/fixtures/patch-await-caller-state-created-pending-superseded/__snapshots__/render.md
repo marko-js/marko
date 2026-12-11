@@ -67,6 +67,7 @@ document.querySelector("button.settle").click();
 ## Change
 ```
 INSERT: p
+UPDATE: p::text@0 "" => "next"
 UPDATE: p::text@5 "" => "settled"
 INSERT: b
 ```

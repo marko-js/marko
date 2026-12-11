@@ -5,7 +5,7 @@
 <button
   class="m"
 >
-   
+  a
 </button>
 <span>
   a
@@ -14,6 +14,7 @@
 ## Change
 ```
 INSERT: .m, span
+UPDATE: .m::text " " => "a"
 UPDATE: span::text " " => "a"
 ```
 
@@ -25,7 +26,7 @@ document.querySelector("button.m").click();
 <button
   class="m"
 >
-  undefined!
+  a!
 </button>
 <span>
   a
@@ -33,5 +34,5 @@ document.querySelector("button.m").click();
 ```
 ## Change
 ```
-UPDATE: .m::text " " => "undefined!"
+UPDATE: .m::text "a" => "a!"
 ```

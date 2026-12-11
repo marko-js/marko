@@ -15,7 +15,8 @@
     "PatchText:#text/0": "g1 early",
     "PatchPending:#text/1": 1,
     "PatchSetup:": {
-      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-global/template.marko_3_$global_label#0:10_err_message#4 packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-global/template.marko_3_$global_p#0:14",
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-global/template.marko_3_$global_label#0:10_err_message#4": 0,
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-global/template.marko_3_$global_p#0:14": 0,
       "PatchWrite:err_message": "early"
     },
     "PatchChild:BranchScopes:#text/1": {
@@ -26,7 +27,8 @@
     "PatchText:#text/0": "g1 late",
     "PatchPending:#text/1": 1,
     "PatchSetup:": {
-      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-global/template.marko_5_$global_label#0:10_err_message#4 packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-global/template.marko_5_$global_p#0:14",
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-global/template.marko_5_$global_label#0:10_err_message#4": 0,
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-global/template.marko_5_$global_p#0:14": 0,
       "PatchWrite:err_message": "late"
     },
     "PatchChild:BranchScopes:#text/1": {

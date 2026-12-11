@@ -2,7 +2,11 @@
 _shells({
 	a2: "a2 a0 a5;D ;<span> </span>",
 	a: "a !a3; bD l%;<button>set</button><p> </p><!><!>",
-	a1: [[[["Pa", "a2"]]], ";b%;<!><!><!>"]
+	a1: [[[[
+		"Pa",
+		"a2",
+		"1"
+	]]], ";b%;<!><!><!>"]
 });
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason();
@@ -17,7 +21,7 @@ var template_default = _template("a", (input) => {
 			_html(`<span>${_text_mark($scope2_id, "a", count + value)}</span>`);
 			_patch_write($scope2_id, "wc", value, 1);
 			_subscribe($count__closures, _scope($scope2_id, { c: value }), "a0");
-		}, 1, 0, 0, 0, 0, 0);
+		}, 1, 0, 0, 0, 0, 0, 1);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, 0, $scope0_id, "c", 1, 1, 1, 0, 0, "a1", 0, 0);
 	_script($scope0_id, "a3");

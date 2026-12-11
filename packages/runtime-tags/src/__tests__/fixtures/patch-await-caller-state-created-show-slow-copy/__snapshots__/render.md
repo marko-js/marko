@@ -14,15 +14,13 @@
 >
   swap
 </button>
-<i>
-  hidden
-</i>
 <p>
   a
 </p>
 ```
 ## Change
 ```
+REMOVE: i
 INSERT: i, p
 UPDATE: p::text " " => "a"
 ```
@@ -37,9 +35,6 @@ document.querySelector("button.swap").click();
 >
   swap
 </button>
-<i>
-  hidden
-</i>
 <p>
   swapped
 </p>

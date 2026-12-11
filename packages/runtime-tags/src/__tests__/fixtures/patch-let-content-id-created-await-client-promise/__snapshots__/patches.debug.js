@@ -18,7 +18,13 @@
   "PatchMarkedWrite:input_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-client-promise/template.marko_0_input_label#5/subscribers": "input_label"
 }
-(_.a.f("y"), 0)
+[{
+  "PatchChild:BranchScopes:#text/0": {
+    "PatchChild:#childScope/0": {
+      "PatchChild:BranchScopes:#text/1": {}
+    }
+  }
+}, _.a.f("y")][0]
 ;DRQ
 
 // PATCH holding DRQ
@@ -32,6 +38,7 @@
 {
   "PatchBranch:#text/0": [{
     "PatchChild:#childScope/0": {
+      "PatchChild:BranchScopes:#text/1": {},
       "PatchSetupValues:": {
         "PatchBindFill:packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-client-promise/tags/outer.marko_0_c#6/fill": "^packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-client-promise/template.marko_2*content",
         "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-client-promise/tags/outer.marko_0_p#7/fill": "z"
@@ -55,7 +62,8 @@
             r(e)
           }
         }))()
-      }
+      },
+      "PatchChild:BranchScopes:#text/1": {}
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-client-promise/template.marko_1*shell"],
   "PatchMarkedWrite:input_label": "e",
@@ -83,7 +91,8 @@
             r(e)
           }
         }))()
-      }
+      },
+      "PatchChild:BranchScopes:#text/1": {}
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-let-content-id-created-await-client-promise/template.marko_1*shell"],
   "PatchMarkedWrite:input_label": "g",

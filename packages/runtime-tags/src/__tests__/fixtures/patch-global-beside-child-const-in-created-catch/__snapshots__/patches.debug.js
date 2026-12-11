@@ -8,7 +8,7 @@
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "qkm",
       "PatchSetup:": {
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-child-const-in-created-catch/tags/unit-view.marko_0_unit#1_$global_brand#5",
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-child-const-in-created-catch/tags/unit-view.marko_0_unit#1_$global_brand#5": 0,
         "PatchWrite:unit": "km"
       }
     }
@@ -25,7 +25,7 @@
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "rkm",
       "PatchSetup:": {
-        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-child-const-in-created-catch/tags/unit-view.marko_0_unit#1_$global_brand#5",
+        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-child-const-in-created-catch/tags/unit-view.marko_0_unit#1_$global_brand#5": 0,
         "PatchWrite:unit": "km"
       }
     }

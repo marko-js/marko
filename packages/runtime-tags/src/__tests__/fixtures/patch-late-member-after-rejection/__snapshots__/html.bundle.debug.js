@@ -40,7 +40,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_html(`<span>${_text_mark($scope2_id, "#text/0", input.label, $wg__input_label)}</span>`);
 				_client_guard($scope0_reason, 2) && _patch_render($scope2_id, "__tests__/template.marko_2_input_label#0:7/subscribe");
 				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {}, "__tests__/template.marko", "13:4"), "__tests__/template.marko_2_input_label#0:7/subscribe", $wg__input_label);
-			}, void 0, 1, 0, 0, $scope0_reason, 1);
+			}, void 0, 1, 0, 0, $scope0_reason, 1, 1);
 			_client_guard($scope0_reason, 1) && _patch_render($scope1_id, "__tests__/template.marko_1_input_outer#0:6/setup");
 			_scope($scope1_id, {}, "__tests__/template.marko", "12:2");
 			return 0;

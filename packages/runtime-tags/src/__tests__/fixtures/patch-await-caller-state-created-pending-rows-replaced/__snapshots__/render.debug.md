@@ -70,14 +70,17 @@ document.querySelector("button.settle").click();
 ```
 ## Change
 ```
-INSERT: output, p:nth-of-type(1), p:nth-of-type(2), p:nth-of-type(3)
+INSERT: output
 INSERT: output::text("c")
 INSERT: output::text("cc")
 REMOVE: output::text("c")
 REMOVE: output::text("cc")
 INSERT: output::text("ccc")
+INSERT: p:nth-of-type(1)
 UPDATE: p:nth-of-type(1)::text@2 "" => "settled"
+INSERT: p:nth-of-type(2)
 UPDATE: p:nth-of-type(2)::text@2 "" => "settled"
+INSERT: p:nth-of-type(3)
 UPDATE: p:nth-of-type(3)::text@2 "" => "settled"
 ```
 

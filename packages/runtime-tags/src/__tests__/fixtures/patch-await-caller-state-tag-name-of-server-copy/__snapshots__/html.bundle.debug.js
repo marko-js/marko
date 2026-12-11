@@ -14,7 +14,11 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 const $template$1 = "<!><!><p> </p>";
 const $walks$1 = "b%bD l";
 const $Child_withLoadAssets = withLoadAssets(() => child_default, "__tests__/tags/child.marko", flush, "ready:__tests__/tags/child.marko");
-const $setup$1 = [[["PatchAwaitBody:#text/0", "__tests__/tags/pick.marko_1*content"]]];
+const $setup$1 = [[[
+	"PatchAwaitBody:#text/0",
+	"__tests__/tags/pick.marko_1*content",
+	"1"
+]]];
 _shells({
 	"__tests__/tags/pick.marko_1*content": "__tests__/tags/pick.marko_1*content;b%b%;<!><!><!><!>",
 	"__tests__/tags/pick.marko": [$setup$1, ";b%bD ;<!><!><p> </p>"]
@@ -40,7 +44,7 @@ var pick_default = _template("__tests__/tags/pick.marko", (input) => {
 			x: "3:8",
 			Tag: "5:10"
 		}), $cg__input_label && "__tests__/tags/pick.marko_1_input_label#0:5/subscribe", $wg__input_promise__OR__input_label);
-	}, 1, 0, 1, 1, $scope0_reason, 1);
+	}, 1, 0, 1, 1, $scope0_reason, 1, 1);
 	_html(`<p>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 2), $scope0_reason, 2)}</p>`);
 	_scope($scope0_id, {
 		input_label: _write_if($scope0_reason, 1) && $ui__input_promise__OR__input_label2 && input.label,

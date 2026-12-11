@@ -63,6 +63,7 @@ document.querySelector("button.settle").click();
 ## Change
 ```
 INSERT: p, output
+UPDATE: p::text@0 "" => "static"
 UPDATE: p::text@7 "" => "settled"
 INSERT: output::text("1 static")
 ```

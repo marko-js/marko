@@ -2,7 +2,11 @@
 _shells({
 	a2: "a2 !a0; ;<div></div>",
 	a: "a;b%;<!><!><!>",
-	a1: [[[["Pa", "a2"]]], ";b%;<!><!><!>"]
+	a1: [[[[
+		"Pa",
+		"a2",
+		"1"
+	]]], ";b%;<!><!><!>"]
 });
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason();
@@ -16,7 +20,7 @@ var template_default = _template("a", (input) => {
 				_script($scope2_id, "a0");
 				_patch_write($scope2_id, "wc", v, 1);
 				_scope($scope2_id, { c: v });
-			}, 1, 0, 0, 0, 0, 0);
+			}, 1, 0, 0, 0, 0, 0, 1);
 			_write_if($scope0_reason, 0) && _scope($scope1_id, {});
 			return 0;
 		}

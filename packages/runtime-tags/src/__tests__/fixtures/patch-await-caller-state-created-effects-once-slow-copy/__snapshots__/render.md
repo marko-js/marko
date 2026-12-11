@@ -15,12 +15,14 @@
   swap
 </button>
 <p>
-  :a
+  static:a
 </p>
 <output>
-  1 :a
+  1 static:a
 </output>
-<output />
+<output>
+  1 static
+</output>
 <output>
   1 a
 </output>
@@ -28,8 +30,10 @@
 ## Change
 ```
 INSERT: p, output:nth-of-type(1), output:nth-of-type(2), output:nth-of-type(3)
-UPDATE: p::text@1 "" => "a"
-INSERT: output:nth-of-type(1)::text("1 :a")
+UPDATE: p::text@0 "" => "static"
+UPDATE: p::text@7 "" => "a"
+INSERT: output:nth-of-type(1)::text("1 static:a")
+INSERT: output:nth-of-type(2)::text("1 static")
 INSERT: output:nth-of-type(3)::text("1 a")
 ```
 
@@ -44,19 +48,21 @@ document.querySelector("button.swap").click();
   swap
 </button>
 <p>
-  :swapped
+  static:swapped
 </p>
 <output>
-  1 :a
+  1 static:a
 </output>
-<output />
+<output>
+  1 static
+</output>
 <output>
   2 swapped
 </output>
 ```
 ## Change
 ```
-UPDATE: p::text@1 "a" => "swapped"
+UPDATE: p::text@7 "a" => "swapped"
 REMOVE: output:nth-of-type(3)::text("1 a")
 INSERT: output:nth-of-type(3)::text("2 swapped")
 ```

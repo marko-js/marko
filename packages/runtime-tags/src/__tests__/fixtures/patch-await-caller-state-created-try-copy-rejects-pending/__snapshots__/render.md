@@ -36,8 +36,6 @@ UPDATE: .settle[disabled] "" => null
 
 # Update `{"show":true,"label":"b","promise":{},"inner":{"value":{}}}`
 
-## Patch rejected (navigate)
-
 # Update
 ```js
 document.querySelector("button.settle").click();
@@ -57,14 +55,12 @@ await new Promise((resolve) => setTimeout(resolve, 5));
 <p>
   b:settled
 </p>
-<b>
-  i
-</b>
 ```
 ## Change
 ```
 INSERT: p
+UPDATE: p::text@0 "" => "b"
 UPDATE: p::text@2 "" => "settled"
-INSERT: b
-UPDATE: b::text " " => "i"
 ```
+
+## Patch rejected (navigate)

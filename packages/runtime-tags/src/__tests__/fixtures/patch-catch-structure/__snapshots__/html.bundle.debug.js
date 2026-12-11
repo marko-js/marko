@@ -8,7 +8,11 @@ const $setup = [[[
 ]], ["__tests__/template.marko_0"]];
 _shells({
 	"__tests__/template.marko_4*content": "__tests__/template.marko_4*content,<span>ok</span>",
-	"__tests__/template.marko_3*content": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_4*content"]]], ";b%;<!><!><!>"],
+	"__tests__/template.marko_3*content": [[[[
+		"PatchAwaitBody:#text/0",
+		"__tests__/template.marko_4*content",
+		"1"
+	]]], ";b%;<!><!><!>"],
 	"__tests__/template.marko_1*content": "__tests__/template.marko_1*content",
 	"__tests__/template.marko": [$setup, ";D%b D ;<main><!><button> </button></main>"],
 	"__tests__/template.marko_2*shell": "__tests__/template.marko_2*shell;D ;<p> </p>"
@@ -26,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_await($scope3_id, "#text/0", input.promise, () => {
 			const $scope4_id = _scope_id();
 			_html("<span>ok</span>");
-		}, 1, 0, 0, 0, $scope0_reason, 1);
+		}, 1, 0, 0, 0, $scope0_reason, 1, 1);
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope3_id, "__tests__/template.marko_3_input_promise#0:6/subscribe", 1);
 		$wi__input_promise && _subscribe(_unfilled_if($scope0_reason, 1) && $input_promise__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:4"), _client_guard($scope0_reason, 1) && "__tests__/template.marko_3_input_promise#0:6/subscribe", 0);
 		$wi__input_promise && _resume_branch($scope3_id);

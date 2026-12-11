@@ -60,6 +60,7 @@ document.querySelector(selector).click();
 ## Change
 ```
 INSERT: b
+UPDATE: b::text@0 "" => "M"
 UPDATE: b::text@2 "" => "settled"
 ```
 

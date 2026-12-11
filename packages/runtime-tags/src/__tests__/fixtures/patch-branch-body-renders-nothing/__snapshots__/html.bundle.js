@@ -1,13 +1,21 @@
 // template.marko
 const $setup = [[
-	["Pa", "a4"],
+	[
+		"Pa",
+		"a4",
+		"1"
+	],
 	[
 		"Tb",
 		"a3",
 		"",
 		"a0"
 	],
-	["Pd", "a2"]
+	[
+		"Pd",
+		"a2",
+		"1"
+	]
 ]];
 _shells({
 	a2: "a2,",
@@ -23,7 +31,7 @@ var template_default = _template("a", (input) => {
 	const $input_n__closures = /* @__PURE__ */ new Set();
 	_await($scope0_id, "a", input.p, (a) => {
 		_scope_id();
-	}, 1, 0, 0, 0, $scope0_reason, 0);
+	}, 1, 0, 0, 0, $scope0_reason, 0, 1);
 	_try($scope0_id, "b", () => {
 		_scope_reason();
 		_scope_id();
@@ -45,7 +53,7 @@ var template_default = _template("a", (input) => {
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope5_id, "a7", $cg__input_n);
 		_subscribe(_unfilled_if($scope0_reason, 1) && $input_n__closures, _scope($scope5_id, {}), $cg__input_n && "a7", 0);
 		_resume_branch($scope5_id);
-	}, 1, 0, 1, 0, $scope0_reason, 0);
+	}, 1, 0, 1, 0, $scope0_reason, 0, 1);
 	_scope($scope0_id, {
 		h: input.n,
 		i: _write_if($scope0_reason, 1) && $input_n__closures

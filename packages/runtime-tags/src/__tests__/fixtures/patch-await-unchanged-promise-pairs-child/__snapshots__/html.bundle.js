@@ -1,7 +1,11 @@
 // tags/shows-value.marko
 const $template = "<button>set</button><!><!>";
 const $walks = " b%c";
-const $setup$1 = [[["Pb", "b4"]], ["b2"]];
+const $setup$1 = [[[
+	"Pb",
+	"b4",
+	"1"
+]], ["b2"]];
 _shells({
 	b4: "b4 b1;D ;<span> </span>",
 	b: [$setup$1, "; b%;<button>set</button><!><!>"]
@@ -18,7 +22,7 @@ var shows_value_default = _template("b", (input) => {
 		_html(`<span>${_text_mark($scope1_id, "a", count + value)}</span>`);
 		_patch_render($scope1_id, "b0", $fg__input_promise && "c");
 		_subscribe($count__closures, _scope($scope1_id, { c: value }), "b1");
-	}, 1, 0, 1, 0, $scope0_reason, 0);
+	}, 1, 0, 1, 0, $scope0_reason, 0, 1);
 	_script($scope0_id, "b2");
 	_patch_let($scope0_id, "b3", count);
 	_scope($scope0_id, {

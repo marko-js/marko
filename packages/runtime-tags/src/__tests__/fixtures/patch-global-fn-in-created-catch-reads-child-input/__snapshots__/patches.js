@@ -8,7 +8,7 @@
     ca: {
       ta: "qkm",
       s: {
-        i: "b1",
+        Sb1: 0,
         wd: "km",
         de: "b0"
       }
@@ -26,7 +26,7 @@
     ca: {
       ta: "rkm",
       s: {
-        i: "b1",
+        Sb1: 0,
         wd: "km",
         de: "b0"
       }

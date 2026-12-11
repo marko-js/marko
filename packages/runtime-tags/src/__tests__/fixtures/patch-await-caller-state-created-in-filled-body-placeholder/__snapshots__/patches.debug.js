@@ -9,7 +9,11 @@
   "PatchChild:BranchScopes:#text/0": {
     "PatchChild:BranchScopes:#text/0": {
       "PatchText:#text/0": "b",
-      "PatchBranch:#text/1": [{}, "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-in-filled-body-placeholder/template.marko_3*shell"]
+      "PatchBranch:#text/1": [{
+        "PatchChild:#childScope/0": {
+          "PatchChild:BranchScopes:#text/0": {}
+        }
+      }, "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-created-in-filled-body-placeholder/template.marko_3*shell"]
     }
   }
 }

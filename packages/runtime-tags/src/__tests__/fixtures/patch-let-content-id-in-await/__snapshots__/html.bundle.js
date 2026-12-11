@@ -43,7 +43,7 @@ var template_default = _template("a", (input) => {
 					_html(`<input${_attr("id", uid)}><label${_attr("for", uid)}>${_text_mark($scope3_id, "c", v, $wg__input_p)}${_text_mark($scope3_id, "d", input.label, $wg__input_label * 2)}</label>`);
 					_client_guard($scope0_reason, 2) && _patch_render($scope3_id, "a0");
 					_subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, {}), "a0", $wg__input_p || $wg__input_label);
-				}, void 0, 1, 0, 0, $scope0_reason, 1);
+				}, void 0, 1, 0, 0, $scope0_reason, 1, 1);
 				_client_guard($scope0_reason, 1) && _patch_render($scope2_id, "a1");
 				_subscribe($wi__input_p && $input_p__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", 0);
 				$wg__input_p && _resume_branch($scope2_id);

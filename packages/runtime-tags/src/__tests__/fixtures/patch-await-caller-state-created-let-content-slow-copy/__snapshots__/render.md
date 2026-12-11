@@ -19,6 +19,9 @@
 >
   hide
 </button>
+<em>
+  static
+</em>
 <p>
   a
 </p>
@@ -26,12 +29,32 @@
 ## Change
 ```
 INSERT: .hide, p
+INSERT: em
 UPDATE: p::text " " => "a"
 ```
 
 # Update
 ```js
 document.querySelector("button.hide").click();
+```
+```html
+<button
+  class="swap"
+>
+  swap
+</button>
+<button
+  class="hide"
+>
+  hide
+</button>
+<p>
+  a
+</p>
+```
+## Change
+```
+REMOVE: em
 ```
 
 # Update

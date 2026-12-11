@@ -31,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 						const $scope6_id = _scope_id();
 						_html(`<i>${_text_mark($scope6_id, "#text/0", n, $wg__input_promise)}</i>`);
 						$wi__input_promise && _scope($scope6_id, {}, "__tests__/template.marko", "6:8");
-					}, $wg__input_promise, 1, 0, 0, $scope0_reason, 0);
+					}, $wg__input_promise, 1, 0, 0, $scope0_reason, 0, 1);
 					_client_guard($scope0_reason, 0) && _patch_render($scope3_id, "__tests__/template.marko_3_input_promise#0:4/subscribe");
 					_subscribe($wi__input_promise && $input_promise__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "5:6"), "__tests__/template.marko_3_input_promise#0:4/subscribe", 0);
 					$wg__input_promise && _resume_branch($scope3_id);

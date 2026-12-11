@@ -26,6 +26,7 @@ document.querySelector("button.open").click();
 ## Change
 ```
 INSERT: p
+UPDATE: p::text@0 "" => "b"
 UPDATE: p::text@2 "" => "1"
 ```
 
@@ -96,5 +97,6 @@ document.querySelector("button.open").click();
 ## Change
 ```
 INSERT: p
+UPDATE: p::text@0 "" => "e"
 UPDATE: p::text@2 "" => "3"
 ```

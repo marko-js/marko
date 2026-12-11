@@ -17,7 +17,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_html(`<em>${_text_mark($scope2_id, "#text/0", $global$1.brand + "km", $scope0_page)}</em>`);
 				_script($scope2_id, "__tests__/template.marko_2_$global_brand#0:11", $scope0_page);
 				_scope($scope2_id, {}, "__tests__/template.marko", "4:4");
-			}, $scope0_page, 1, 0, 0, $scope0_reason, 0);
+			}, $scope0_page, 1, 0, 0, $scope0_reason, 0, 1);
 			_client_guard($scope0_reason, 0) && _patch_render($scope1_id, "__tests__/template.marko_1_input_promise#0:4/setup");
 			_scope($scope1_id, {}, "__tests__/template.marko", "3:2");
 			return 0;

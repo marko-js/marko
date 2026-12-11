@@ -54,7 +54,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_dynamic_tag($scope4_id, "#text/0", _client_renders($scope0_reason, 2) ? 0 : input.tag, { content: Inner }, 8, 0, 0, $wg__input_tag);
 					_html(_text_mark($scope4_id, "#text/1", v, $wg__input_p * 2));
 					_subscribe($wi__input_tag && $input_tag__closures, _scope($scope4_id, { "ClosureSignalIndex:input_tag/8": $wi__input_tag && 1 }, "__tests__/template.marko", "5:6"), "__tests__/template.marko_4_input_tag#0:5/subscribe", $wg__input_tag || $wg__input_p);
-				}, void 0, 1, 0, 1, $scope0_reason, 3);
+				}, void 0, 1, 0, 1, $scope0_reason, 3, 1);
 				_client_guard($scope0_reason, 3) && _patch_render($scope2_id, "__tests__/template.marko_2_input_p#0:6/subscribe");
 				_subscribe($wi__input_p && $input_p__closures, _subscribe($wi__input_tag && $input_tag__closures, _scope($scope2_id, {
 					Inner: $wi__input_tag && Inner,

@@ -8,26 +8,13 @@
 ```
 
 # Update `{"show":true,"promise":{"value":"SECRET_server"}}`
-```html
-<button
-  class="swap"
->
-  swap
-</button>
-<p>
-  :a
-</p>
-```
-## Change
-```
-INSERT: p
-UPDATE: p::text@1 "" => "a"
-```
 
 # Update
 ```js
 document.querySelector("button.swap").click();
 ```
+
+# Update `{"show":true,"promise":{"value":"SECRET_server"}}`
 ```html
 <button
   class="swap"
@@ -35,12 +22,12 @@ document.querySelector("button.swap").click();
   swap
 </button>
 <p>
-  :swapped
+  static:swapped
 </p>
 ```
 ## Change
 ```
-UPDATE: p::text@1 "a" => "swapped"
+INSERT: p
+UPDATE: p::text@0 "" => "static"
+UPDATE: p::text@7 "" => "swapped"
 ```
-
-# Update `{"show":true,"promise":{"value":"SECRET_server"}}`

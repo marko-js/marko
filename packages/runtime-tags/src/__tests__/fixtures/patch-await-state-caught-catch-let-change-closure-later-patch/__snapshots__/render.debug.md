@@ -81,14 +81,17 @@ document.querySelector("button.settle").click();
   M:settled
 </button>
 <i>
-  L|none
+  M|none
 </i>
 ```
 ## Change
 ```
 INSERT: .edit, i
+UPDATE: .edit::text@0 "" => "M"
 UPDATE: .edit::text@0 "L" => "M"
 UPDATE: .edit::text@2 "" => "settled"
+UPDATE: i::text@0 "" => "M"
+UPDATE: i::text@0 "L" => "M"
 UPDATE: i::text@2 "" => "none"
 ```
 
@@ -113,10 +116,10 @@ document.querySelector("button.edit").click();
   M:settled
 </button>
 <i>
-  L|L!
+  M|M!
 </i>
 ```
 ## Change
 ```
-UPDATE: i::text@2 "none" => "L!"
+UPDATE: i::text@2 "none" => "M!"
 ```

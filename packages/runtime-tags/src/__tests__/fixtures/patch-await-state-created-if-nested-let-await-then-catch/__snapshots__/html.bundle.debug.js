@@ -14,7 +14,11 @@ _shells({
 	"__tests__/template.marko_5*content": "__tests__/template.marko_5*content;D ;<p> </p>",
 	"__tests__/template.marko_4*content": "__tests__/template.marko_4*content;D%c%;<b><!>:<!></b>",
 	"__tests__/template.marko_3*content": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_4*content"], "__tests__/template.marko_3_p#0:10/subscribe"]]],
-	"__tests__/template.marko_2*content": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_6*content"]]], ";b%;<!><!><!>"],
+	"__tests__/template.marko_2*content": [[[[
+		"PatchAwaitBody:#text/0",
+		"__tests__/template.marko_6*content",
+		"1"
+	]]], ";b%;<!><!><!>"],
 	"__tests__/template.marko": [$setup, "; b b%b%;<button class=open>pend</button><button class=settle>settle</button><!><!><!>"],
 	"__tests__/template.marko_1*shell": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_2*content"], "__tests__/template.marko_1_p#0:10/setup"]], ";b%;<!><!><!>"]
 });
@@ -38,7 +42,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					const $scope6_id = _scope_id();
 					_html(`<i>${_text_mark($scope6_id, "#text/0", y)}:${_text_mark($scope6_id, "#text/1", x, 2)}</i>`);
 					_subscribe($await_content__x__closures, _scope($scope6_id, {}, "__tests__/template.marko", "11:6"), "__tests__/template.marko_6_x#2:2/subscribe");
-				}, 1, 1);
+				}, 1, 1, 0, 0, 0, 0, 1);
 				_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope2_id, "__tests__/template.marko_2_input_label#0:8/subscribe", $cg__input_label);
 				_filled_guard($scope0_reason, 3) && _patch_let($scope2_id, "__tests__/template.marko_2_q#3/fill", q);
 				_subscribe(_unfilled_if($scope0_reason, 3) && $input_label__closures, _scope($scope2_id, { "ClosureScopes:x/15": $await_content__x__closures }, "__tests__/template.marko", "9:4"), $cg__input_label && "__tests__/template.marko_2_input_label#0:8/subscribe", 0);

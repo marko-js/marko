@@ -59,13 +59,16 @@ document.querySelector("button.settle").click();
 <button
   class="inc"
 >
-  L:M:settled
+  M:M:settled
 </button>
 ```
 ## Change
 ```
-INSERT: p, .inc
+INSERT: p
 UPDATE: p::text " " => "settled"
+INSERT: .inc
+UPDATE: .inc::text@0 "" => "M"
+UPDATE: .inc::text@2 "" => "M"
 UPDATE: .inc::text@4 "" => "settled"
 ```
 
@@ -90,10 +93,10 @@ document.querySelector("button.inc").click();
 <button
   class="inc"
 >
-  L!:M:settled
+  M!:M:settled
 </button>
 ```
 ## Change
 ```
-UPDATE: .inc::text@0 "L" => "L!"
+UPDATE: .inc::text@0 "M" => "M!"
 ```

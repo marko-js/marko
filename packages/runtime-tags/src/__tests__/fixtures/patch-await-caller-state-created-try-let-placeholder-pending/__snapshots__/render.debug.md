@@ -75,7 +75,7 @@ document.querySelector("button.settle").click();
 <button
   class="m"
 >
-   
+  settled
 </button>
 <span>
   settled
@@ -105,7 +105,7 @@ document.querySelector("button.m").click();
 <button
   class="m"
 >
-  undefined!
+  settled!
 </button>
 <span>
   settled
@@ -113,5 +113,5 @@ document.querySelector("button.m").click();
 ```
 ## Change
 ```
-UPDATE: .m::text " " => "undefined!"
+UPDATE: .m::text "settled" => "settled!"
 ```

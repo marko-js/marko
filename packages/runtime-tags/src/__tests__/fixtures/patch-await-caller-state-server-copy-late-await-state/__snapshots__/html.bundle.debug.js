@@ -4,7 +4,11 @@ const $walks$1 = "b%c";
 const $setup$1 = [[["PatchAwaitBody:#text/0", "__tests__/tags/show-await.marko_1*content"]]];
 _shells({
 	"__tests__/tags/show-await.marko_2*content": "__tests__/tags/show-await.marko_2*content;D ;<b> </b>",
-	"__tests__/tags/show-await.marko_1*content": [[[["PatchAwaitBody:#text/3", "__tests__/tags/show-await.marko_2*content"]], ["__tests__/tags/show-await.marko_1"]], ";D l D l%;<p> </p><button class=q> </button><!><!>"],
+	"__tests__/tags/show-await.marko_1*content": [[[[
+		"PatchAwaitBody:#text/3",
+		"__tests__/tags/show-await.marko_2*content",
+		"1"
+	]], ["__tests__/tags/show-await.marko_1"]], ";D l D l%;<p> </p><button class=q> </button><!><!>"],
 	"__tests__/tags/show-await.marko": [$setup$1, ";b%;<!><!><!>"]
 });
 var show_await_default = _template("__tests__/tags/show-await.marko", (input) => {
@@ -19,7 +23,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 			const $scope2_id = _scope_id();
 			_html(`<b>${_text_mark($scope2_id, "#text/0", y)}</b>`);
 			_scope($scope2_id, {}, "__tests__/tags/show-await.marko", "6:4");
-		}, 1, 1, 1);
+		}, 1, 1, 1, 0, 0, 0, 1);
 		_script($scope1_id, "__tests__/tags/show-await.marko_1");
 		_patch_let($scope1_id, "__tests__/tags/show-await.marko_1_n#6/fill", n);
 		_patch_let($scope1_id, "__tests__/tags/show-await.marko_1_q#7/fill", q);

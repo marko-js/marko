@@ -12,7 +12,11 @@ var wrap_default = _template("b", (input) => {
 // template.marko
 _shells({
 	a6: "a6 a0;D ;<p> </p>",
-	a7: [[[["Pa", "a6"]]], ";b%;<!><!><!>"],
+	a7: [[[[
+		"Pa",
+		"a6",
+		"1"
+	]]], ";b%;<!><!><!>"],
 	a4: [[[[
 		"Ta",
 		"a7",
@@ -45,7 +49,7 @@ var template_default = _template("a", (input) => {
 					const $scope4_id = _scope_id();
 					_html(`<p>${_text_mark($scope4_id, "a", n)}</p>`);
 					_subscribe($wrap_content__n__closures, _scope($scope4_id, {}), "a0");
-				}, 1, 0, 0, 0, 0, 0);
+				}, 1, 0, 0, 0, 0, 0, 1);
 				_scope($scope3_id, { _: _scope_with_id($scope2_id) });
 			}, () => {
 				_scope_reason();

@@ -14,15 +14,21 @@
 >
   swap
 </button>
-<label>
+<label
+  for="sM_-childScope0_0-i"
+>
   a
 </label>
-<input />
+<input
+  id="sM_-childScope0_0-i"
+/>
 ```
 ## Change
 ```
-INSERT: label, input
+INSERT: label, #sM_-childScope0_0-i
+UPDATE: label[for] null => "sM_-childScope0_0-i"
 UPDATE: label::text " " => "a"
+UPDATE: #sM_-childScope0_0-i[id] null => "sM_-childScope0_0-i"
 ```
 
 # Update
@@ -35,10 +41,14 @@ document.querySelector("button.swap").click();
 >
   swap
 </button>
-<label>
+<label
+  for="sM_-childScope0_0-i"
+>
   swapped
 </label>
-<input />
+<input
+  id="sM_-childScope0_0-i"
+/>
 ```
 ## Change
 ```

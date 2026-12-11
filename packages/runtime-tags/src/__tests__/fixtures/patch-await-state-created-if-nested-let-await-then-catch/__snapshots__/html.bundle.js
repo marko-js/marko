@@ -12,7 +12,11 @@ _shells({
 	a5: "a5;D ;<p> </p>",
 	a6: "a6;D%c%;<b><!>:<!></b>",
 	a7: [[[["Pa", "a6"], "a10"]]],
-	a8: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
+	a8: [[[[
+		"Pa",
+		"a4",
+		"1"
+	]]], ";b%;<!><!><!>"],
 	a: [$setup, "; b b%b%;<button class=open>pend</button><button class=settle>settle</button><!><!><!>"],
 	a3: [[[["Pa", "a8"], "a16"]], ";b%;<!><!><!>"]
 });
@@ -36,7 +40,7 @@ var template_default = _template("a", (input) => {
 					const $scope6_id = _scope_id();
 					_html(`<i>${_text_mark($scope6_id, "a", y)}:${_text_mark($scope6_id, "b", x, 2)}</i>`);
 					_subscribe($await_content__x__closures, _scope($scope6_id, {}), "a0");
-				}, 1, 1);
+				}, 1, 1, 0, 0, 0, 0, 1);
 				_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope2_id, "a1", $cg__input_label);
 				_filled_guard($scope0_reason, 3) && _patch_let($scope2_id, "a2", q);
 				_subscribe(_unfilled_if($scope0_reason, 3) && $input_label__closures, _scope($scope2_id, { p: $await_content__x__closures }), $cg__input_label && "a1", 0);

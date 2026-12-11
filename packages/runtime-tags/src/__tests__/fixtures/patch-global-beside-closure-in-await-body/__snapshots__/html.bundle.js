@@ -14,7 +14,7 @@ var template_default = _template("a", (input) => {
 				_html(`<em>${_text_mark($scope2_id, "a", $global$1.brand + unit + v, $scope0_page)}</em>`);
 				_fill_global_subscribe("a0", $scope2_id, 1);
 				_scope($scope2_id, { c: v });
-			}, $scope0_page, 1, 0, 0, 0, 0);
+			}, $scope0_page, 1, 0, 0, 0, 0, 1);
 			_scope($scope1_id, { b: $scope0_page && unit });
 			return 0;
 		}

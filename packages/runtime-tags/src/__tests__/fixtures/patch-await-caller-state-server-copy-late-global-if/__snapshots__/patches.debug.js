@@ -4,6 +4,10 @@
   "$global:": {
     flag: !0
   },
-  "PatchBranch:#text/1": [{}, "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-server-copy-late-global-if/template.marko_1*shell"]
+  "PatchBranch:#text/1": [{
+    "PatchChild:#childScope/0": {
+      "PatchChild:BranchScopes:#text/0": {}
+    }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-server-copy-late-global-if/template.marko_1*shell"]
 }
 ;CxI

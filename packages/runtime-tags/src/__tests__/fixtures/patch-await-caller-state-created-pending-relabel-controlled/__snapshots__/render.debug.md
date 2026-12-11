@@ -69,7 +69,6 @@ document.querySelector("button.settle").click();
 ## Change
 ```
 INSERT: .v, .c, p
-UPDATE: .v[value] "L" => "M"
 UPDATE: .v[value] null => "M"
 UPDATE: .c[checked] null => ""
 UPDATE: p::text " " => "settled"

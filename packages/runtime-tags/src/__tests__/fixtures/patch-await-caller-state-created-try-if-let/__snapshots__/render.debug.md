@@ -54,12 +54,13 @@ document.querySelector("button.settle").click();
 <button
   class="m"
 >
-   
+  settled
 </button>
 ```
 ## Change
 ```
 INSERT: .m
+UPDATE: .m::text " " => "settled"
 ```
 
 # Update
@@ -80,10 +81,10 @@ document.querySelector("button.m").click();
 <button
   class="m"
 >
-  undefined!
+  settled!
 </button>
 ```
 ## Change
 ```
-UPDATE: .m::text " " => "undefined!"
+UPDATE: .m::text "settled" => "settled!"
 ```

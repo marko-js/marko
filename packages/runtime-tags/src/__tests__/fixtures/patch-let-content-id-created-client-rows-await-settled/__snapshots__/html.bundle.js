@@ -30,7 +30,7 @@ var outer_default = _template("c", (input) => {
 			_patch_child_end();
 			_subscribe($for_content__entry__closures, _scope($scope2_id, { a: _existing_scope($childScope) }), "c0", 0);
 			_resume_branch($scope2_id);
-		}, void 0, 1, 0, 0, $scope0_reason, 1);
+		}, void 0, 1, 0, 0, $scope0_reason, 1, 1);
 		_client_guard($scope0_reason, 1) && _patch_render($scope1_id, "c1");
 		_scope($scope1_id, { i: $for_content__entry__closures });
 	}, 0, $scope0_id, "b");

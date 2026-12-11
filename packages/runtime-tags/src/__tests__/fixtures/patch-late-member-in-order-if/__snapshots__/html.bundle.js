@@ -14,7 +14,7 @@ var template_default = _template("a", (input) => {
 				_html(`<span>${_text_mark($scope2_id, "a", input.label, $wg__input_label)}</span>`);
 				_client_guard($scope0_reason, 1) && _patch_render($scope2_id, "a0");
 				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {}), "a0", $wg__input_label);
-			}, void 0, 1, 0, 0, $scope0_reason, 0);
+			}, void 0, 1, 0, 0, $scope0_reason, 0, 1);
 			_client_guard($scope0_reason, 0) && _patch_render($scope1_id, "a1");
 			_scope($scope1_id, {});
 			return 0;

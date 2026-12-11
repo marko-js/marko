@@ -4,7 +4,8 @@
   "PatchBranch:#text/1": [{
     "PatchChild:#childScope/0": {
       "PatchMarkedWrite:input_label": "b",
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-server-copy-late-client-if/tags/show-await.marko_0_input_label#4/subscribers": "input_label"
+      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-server-copy-late-client-if/tags/show-await.marko_0_input_label#4/subscribers": "input_label",
+      "PatchChild:BranchScopes:#text/0": {}
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-await-caller-state-server-copy-late-client-if/template.marko_1*shell"]
 }

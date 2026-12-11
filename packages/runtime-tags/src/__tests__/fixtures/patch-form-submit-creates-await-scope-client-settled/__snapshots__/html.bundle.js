@@ -5,7 +5,11 @@ _shells({
 	a: "a !;D l%;<form method=POST action=/main><input name=main></form><!><!>",
 	a1: [[[
 		["Pa", "a3"],
-		["Pb", "a2"],
+		[
+			"Pb",
+			"a2",
+			"1"
+		],
 		"a5"
 	]], ";b%b%;<!><!><!><!>"]
 });
@@ -26,7 +30,7 @@ var template_default = _template("a", (input) => {
 				const $scope3_id = _scope_id();
 				_html(`<b>${_text_mark($scope3_id, "a", x)}</b>`);
 				_scope($scope3_id, {});
-			}, 1, 1);
+			}, 1, 1, 0, 0, 0, 0, 1);
 			_client_guard($scope0_reason, 3) && _patch_render($scope1_id, "a0");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;

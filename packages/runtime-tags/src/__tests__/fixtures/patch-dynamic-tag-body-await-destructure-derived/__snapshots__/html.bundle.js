@@ -24,7 +24,11 @@ var keeper_default = _template("c", (input) => {
 });
 
 // tags/card.marko
-const $setup = [[["Pa", "b3"]]];
+const $setup = [[[
+	"Pa",
+	"b3",
+	"1"
+]]];
 _shells({
 	b3: "b3;b%;<!><!><!>",
 	b: [$setup, ";b%;<!><!><!>"]
@@ -46,7 +50,7 @@ var card_default = _template("b", (input) => {
 			c: $ui__input && x,
 			f: _write_if($scope0_reason, 1) && ($ui__input_p || $ui__input) && c
 		}), $cg__input && "b0", $wg__input);
-	}, 1, 0, 1, 1, $scope0_reason, 1);
+	}, 1, 0, 1, 1, $scope0_reason, 1, 1);
 	_scope($scope0_id, { e: $wi__input && _unfilled_if($scope0_reason, 0) && $input__closures });
 });
 

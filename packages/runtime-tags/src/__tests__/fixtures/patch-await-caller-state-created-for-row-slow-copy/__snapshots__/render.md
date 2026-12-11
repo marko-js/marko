@@ -21,13 +21,15 @@
   a:static:a
 </p>
 <p>
-  ::a
+  b:static:a
 </p>
 ```
 ## Change
 ```
 INSERT: p:nth-of-type(2)
-UPDATE: p:nth-of-type(2)::text@2 "" => "a"
+UPDATE: p:nth-of-type(2)::text@0 "" => "b"
+UPDATE: p:nth-of-type(2)::text@2 "" => "static"
+UPDATE: p:nth-of-type(2)::text@9 "" => "a"
 ```
 
 # Update
@@ -44,11 +46,11 @@ document.querySelector("button.swap").click();
   a:static:swapped
 </p>
 <p>
-  ::swapped
+  b:static:swapped
 </p>
 ```
 ## Change
 ```
 UPDATE: p:nth-of-type(1)::text@9 "a" => "swapped"
-UPDATE: p:nth-of-type(2)::text@2 "a" => "swapped"
+UPDATE: p:nth-of-type(2)::text@9 "a" => "swapped"
 ```

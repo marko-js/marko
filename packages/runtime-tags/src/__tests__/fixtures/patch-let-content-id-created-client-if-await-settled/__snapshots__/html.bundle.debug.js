@@ -34,7 +34,7 @@ var outer_default = _template("__tests__/tags/outer.marko", (input) => {
 				_patch_child_end();
 				_subscribe($c__closures, _scope($scope2_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/tags/outer.marko", "3:8"), "__tests__/tags/outer.marko_2_c#0:6/subscribe", 0);
 				_resume_branch($scope2_id);
-			}, void 0, 1, 0, 0, $scope0_reason, 1);
+			}, void 0, 1, 0, 0, $scope0_reason, 1, 1);
 			_client_guard($scope0_reason, 1) && _patch_render($scope1_id, "__tests__/tags/outer.marko_1_input_promise#0:5/setup");
 			_scope($scope1_id, {}, "__tests__/tags/outer.marko", "3:2");
 			return 0;

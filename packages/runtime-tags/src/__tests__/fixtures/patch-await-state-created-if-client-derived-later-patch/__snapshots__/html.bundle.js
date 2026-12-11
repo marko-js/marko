@@ -3,7 +3,11 @@ _shells({
 	a3: "a3 a0;D%c%;<b><!>:<!></b>",
 	a: "a !a4; b b b%;<button class=open>pend</button><button class=inc>inc</button><button class=settle>settle</button><!><!>",
 	a2: [[[
-		["Pa", "a3"],
+		[
+			"Pa",
+			"a3",
+			"1"
+		],
 		"a9",
 		"a10"
 	]], ";b%;<!><!><!>"]
@@ -24,7 +28,7 @@ var template_default = _template("a", (input) => {
 				const $scope2_id = _scope_id();
 				_html(`<b>${_text_mark($scope2_id, "a", v)}:${_text_mark($scope2_id, "b", x, 2)}</b>`);
 				_subscribe($if_content__v__closures, _scope($scope2_id, {}), "a0");
-			}, 1, 1);
+			}, 1, 1, 0, 0, 0, 0, 1);
 			_patch_render($scope1_id, "a1", _filled_guard($scope0_reason, 2) && "^i");
 			_scope($scope1_id, {
 				_: _scope_with_id($scope0_id),

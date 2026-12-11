@@ -3,7 +3,11 @@ const $template = "<!><!><!>";
 const $setup$1 = [[["Pa", "b4"]]];
 _shells({
 	b3: "b3;D ;<b> </b>",
-	b4: [[[["Pd", "b3"]], ["b0"]], ";D l D l%;<p> </p><button class=q> </button><!><!>"],
+	b4: [[[[
+		"Pd",
+		"b3",
+		"1"
+	]], ["b0"]], ";D l D l%;<p> </p><button class=q> </button><!><!>"],
 	b: [$setup$1, ";b%;<!><!><!>"]
 });
 var show_await_default = _template("b", (input) => {
@@ -18,7 +22,7 @@ var show_await_default = _template("b", (input) => {
 			const $scope2_id = _scope_id();
 			_html(`<b>${_text_mark($scope2_id, "a", y)}</b>`);
 			_scope($scope2_id, {});
-		}, 1, 1, 1);
+		}, 1, 1, 1, 0, 0, 0, 1);
 		_script($scope1_id, "b0");
 		_patch_let($scope1_id, "b1", n);
 		_patch_let($scope1_id, "b2", q);

@@ -5,17 +5,20 @@
 <button
   class="m"
 >
-   
+  va
 </button>
 <button
   class="m"
 >
-   
+  vb
 </button>
 ```
 ## Change
 ```
-INSERT: button:nth-of-type(1), button:nth-of-type(2)
+INSERT: button:nth-of-type(1)
+UPDATE: button:nth-of-type(1)::text " " => "va"
+INSERT: button:nth-of-type(2)
+UPDATE: button:nth-of-type(2)::text " " => "vb"
 ```
 
 # Update
@@ -26,15 +29,15 @@ document.querySelector("button.m").click();
 <button
   class="m"
 >
-  undefined!
+  va!
 </button>
 <button
   class="m"
 >
-   
+  vb
 </button>
 ```
 ## Change
 ```
-UPDATE: button:nth-of-type(1)::text " " => "undefined!"
+UPDATE: button:nth-of-type(1)::text "va" => "va!"
 ```
