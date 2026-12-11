@@ -25,6 +25,8 @@ describe("patch stream", () => {
       },
     } as unknown as Scope;
     patchers[PatchKey.Pending]!(scope, "a", 1);
+    // A retry must see the old wait detached even if it runs first.
+    bindRefWait!(scope, () => assert.equal(counter.l, 0), 1);
     let next = 0;
     for (let i = 0; i < 30000; i++) {
       bindRefWait!(scope, () => assert.equal(next++, i), 1);
@@ -34,6 +36,6 @@ describe("patch stream", () => {
     counter.c();
     await Promise.resolve();
     assert.equal(next, 30000);
-    assert.equal(counter.l, undefined);
+    assert.equal(counter.l, 0);
   });
 });

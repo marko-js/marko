@@ -131,17 +131,20 @@ function onStreamLanded(
     );
   }
   const awaitCounter = tryBranch?.[AccessorProp.AwaitCounter];
-  const queued = awaitCounter?.l;
-  if (queued) {
-    queued.push(fn);
+  if (awaitCounter?.l) {
+    awaitCounter.l.push(fn);
   } else if (!behind) {
     const complete = awaitCounter!.c;
     awaitCounter!.l = [fn];
     awaitCounter!.c = (_?: never) =>
       complete() ||
       queueAsyncRender(scope, queueEffect, (_: Scope) =>
-        // Clear the list before a bind walks again, as queuePendingEffects does.
-        awaitCounter!.l!.forEach((run) => run(), (awaitCounter!.l = undefined)),
+        // Clear before a bind walks again. Read the list here so the counter's
+        // completion callback keeps no reference to it after the drain.
+        (awaitCounter!.l as (() => void)[]).forEach(
+          (run) => run(),
+          (awaitCounter!.l = 0),
+        ),
       );
   }
 }

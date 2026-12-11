@@ -9,8 +9,8 @@
       "brotli": 1263
     },
     "show-await.mjs": {
-      "min": 1078,
-      "brotli": 602
+      "min": 1071,
+      "brotli": 597
     },
     "shared": {
       "min": 12308,
