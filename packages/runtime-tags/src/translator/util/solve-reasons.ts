@@ -51,12 +51,12 @@ import {
 import {
   ensureReasonGroups,
   forEachSection,
-  forEachSectionReverse,
   getDynamicClosureIndex,
   getRendererReason,
   isDynamicClosure,
   isSameOrAncestorSection,
   type Section,
+  solveCalls,
 } from "./sections";
 import { findSlot, ensureSlot, SlotKind } from "./slots";
 import {
@@ -85,12 +85,8 @@ export function solveReasons(
     forEachSection(addCallOwnerReasons);
     addRegisteredFnReasons();
   } while (reasonsVersion !== getReasonsVersion());
-  // No rule reads groups, so they form from settled reasons; a call visited before its
-  // body gains a group (from a later section, or recursive) maps it on the next pass.
-  do {
-    reasonsVersion = getReasonsVersion();
-    forEachSectionReverse(solveSectionReasons);
-  } while (reasonsVersion !== getReasonsVersion());
+  // Once slot reasons settle, only a call can gain work from another section.
+  solveCalls(solveSectionReasons);
   forEachSection(settleRenderer);
 }
 

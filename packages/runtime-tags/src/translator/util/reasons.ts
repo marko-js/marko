@@ -25,7 +25,6 @@ import {
 import {
   forEachAncestorSection,
   isSameOrAncestorSection,
-  type ParamReasonGroups,
   type Section,
   StructureKind,
   type StructureOp,
@@ -316,19 +315,8 @@ function addNodeReason(reasons: Reasons | undefined, op: StructureOp) {
   return reason ? sourcesUtil.add(reasons, reason) : reasons;
 }
 
-// Moves when a slot's reason gains a source or a section gains a param reason
-// group; both only grow, so a pass repeating until this holds settles.
+// Slot reasons only grow. A pass that adds no source settles them.
 let reasonsVersion = 0;
 export function getReasonsVersion() {
   return reasonsVersion;
-}
-
-// Exists as the single point of assigning param reason groups: call sites
-// map each group, so a new one moves the version too.
-export function setParamReasonGroups(
-  section: Section,
-  groups: ParamReasonGroups,
-) {
-  reasonsVersion++;
-  section.paramReasonGroups = groups;
 }
