@@ -37,6 +37,7 @@ import {
   getReasonsVersion,
   getSourcesForDerived,
   getSourcesForExpr,
+  getSourcesForReferencedBindings,
   type KnownExprs,
   mapParamReason,
   type Reason,
@@ -116,47 +117,66 @@ function addIntersectionReasons(
   section: Section,
   intersections: Intersection[] | undefined,
 ) {
-  if (intersections) {
-    for (const intersection of intersections) {
-      // Every pair merges even when a member is already read: that leaves its
-      // reason unchanged, and its owners may still need the pair.
-      for (let i = 0; i < intersection.length - 1; i++) {
-        for (let j = i + 1; j < intersection.length; j++) {
-          addIntersectionMemberReason(
-            section,
-            intersection[i],
-            intersection[j],
-          );
-          addIntersectionMemberReason(
-            section,
-            intersection[j],
-            intersection[i],
-          );
+  if (!intersections) return;
+  for (const intersection of intersections) {
+    const all = intersection.length > 2 && getDisjointSources(intersection);
+    if (all) {
+      // Every other source can change without recomputing this member.
+      for (const member of intersection) {
+        const own = member.sources!;
+        addMemberReason(
+          section,
+          member,
+          withSources(
+            all,
+            bindingUtil.difference(all.state, own.state),
+            bindingUtil.difference(all.param, own.param),
+          ),
+        );
+      }
+    } else {
+      for (const member of intersection) {
+        for (const partner of intersection) {
+          if (member === partner) continue;
+          if (
+            !isSupersetSources(member, partner) ||
+            hasReadIntermediate(member, partner, new Set())
+          ) {
+            addMemberReason(section, member, partner.sources);
+          }
         }
       }
     }
   }
 }
 
-function addIntersectionMemberReason(
+// A shared source or a property covered by its root makes the union smaller
+// than the sum. Those members need the individual recomputation checks.
+function getDisjointSources(intersection: Intersection) {
+  let count = 0;
+  for (const { sources } of intersection) {
+    if (!sources || sources.global || sources.always) return;
+    count += size(sources.state) + size(sources.param);
+  }
+  const all = getSourcesForReferencedBindings(intersection)!;
+  if (size(all.state) + size(all.param) === count) return all;
+}
+
+function addMemberReason(
   section: Section,
   member: Binding,
-  partner: Binding,
+  reason: Reason | undefined,
 ) {
-  if (
-    !isSupersetSources(member, partner) ||
-    hasReadIntermediate(member, partner, new Set())
-  ) {
-    // A member of an ancestor, even one always written, is read through the
-    // owner chain, so its partners' changes need that chain written.
+  if (reason) {
+    // Even an always written ancestor needs its owner chain.
     if (member.section !== section) {
       addOwnerReason(
         section,
         member.section,
-        mergeSources(member.sources, partner.sources),
+        mergeSources(member.sources, reason),
       );
     }
-    addReason(ensureSlot(member), partner.sources);
+    addReason(ensureSlot(member), reason);
   }
 }
 
