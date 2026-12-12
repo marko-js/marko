@@ -5,7 +5,7 @@ import {
   compareReferences,
   someUpToAliasRoot,
 } from "./bindings";
-import { every, Sorted, some, type SortedOpt } from "./optional";
+import { every, first, Sorted, some, type SortedOpt } from "./optional";
 
 export interface Sources {
   state: SortedOpt<Binding>;
@@ -121,11 +121,17 @@ function unionParamSources(a: Sources["param"], b: Sources["param"]) {
   const merged = bindingUtil.union(a, b);
   // Every param list is already filtered, so an input returned as is needs none.
   if (merged === a || merged === b) return merged;
+  // Properties of the same parent cannot cover each other.
+  if (every(merged, hasParent, first(merged!).aliasOf)) return merged;
   // A side that covers the other loses nothing, so the union returns it.
   return bindingUtil.union(
     bindingUtil.filter(a, isUncoveredAlias, b),
     bindingUtil.filter(b, isUncoveredAlias, a),
   );
+}
+
+function hasParent(binding: Binding, parent: Binding | undefined) {
+  return binding.aliasOf === parent;
 }
 
 // Its alias root is not one of `params`.
