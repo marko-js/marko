@@ -1,0 +1,19 @@
+// PATCH
+[`packages/runtime-tags/src/__tests__/fixtures/patch-define-content-known-templates-direct/tags/b.marko;D%;<div><!></div>`, `packages/runtime-tags/src/__tests__/fixtures/patch-define-content-known-templates-direct/tags/host.marko_1*content !packages/runtime-tags/src/__tests__/fixtures/patch-define-content-known-templates-direct/tags/host.marko_1; D ;<button> </button>`, `packages/runtime-tags/src/__tests__/fixtures/patch-define-content-known-templates-direct/template.marko_1*shell;b/b/b%c&b&b;<!><!><!><!><!><!><!>`]
+{
+  "PatchBranch:#text/0": [{
+    "PatchChild:#childScope/0": {
+      "PatchChild:#childScope/0": {
+        "PatchDynamicTag:#text/0": "packages/runtime-tags/src/__tests__/fixtures/patch-define-content-known-templates-direct/tags/b.marko",
+        "PatchChild:BranchScopes:#text/0": {
+          "PatchDynamicTag:#text/0": "^^^packages/runtime-tags/src/__tests__/fixtures/patch-define-content-known-templates-direct/tags/host.marko_1*content",
+          "PatchChild:BranchScopes:#text/0": {
+            "PatchText:#text/1": "b"
+          }
+        }
+      },
+      "PatchMarkedWrite:input_label": "b"
+    }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-define-content-known-templates-direct/template.marko_1*shell"]
+}
+;D0o

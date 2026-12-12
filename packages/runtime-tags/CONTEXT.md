@@ -774,8 +774,10 @@ down from the page root (loop items by index), walked once its flush applied
 streams walks behind the entries waiting there. Content resolves to its
 renderer. Both ride `patches/bind`, which the module
 registering a scope-bound value imports, and a module links where content with
-no client renderer, built from the shell a patch ships, lands as more than a dynamic
-tag's name (`landsRetained`).
+no client renderer, built from the shell a patch ships, reaches a retained input.
+A dynamic tag naming known templates can keep the content's closures for a
+client render even when those templates only use the content as a tag name.
+In that case the patch needs no bind for it.
 _Avoid_: bind table, bind source, bind 0
 
 **Patch-keyed node**:

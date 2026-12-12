@@ -520,6 +520,24 @@ export function landsRetainedAsInput(extra: t.NodeExtra) {
   );
 }
 
+// A dynamic tag merges its reads, but each original attribute still names
+// the inputs it sets. A known template can render the content directly
+// without handing it to a retained input. Keep its client closures either way.
+export function needsContentBind(read: ReferencedExtra, binding: Binding) {
+  if (!read.retained) return false;
+  return "tagNameTemplates" in read && read.tagNameTemplates
+    ? !every(binding.reads?.get(read), isNameOrUnretainedInput)
+    : !isNamedBy(read, binding);
+}
+
+function isNameOrUnretainedInput({ extra }: Read) {
+  const root = extra.exprRoot;
+  return (
+    !!root?.tagName ||
+    (!!root?.derives && !(exprReaders(root).lands & LANDS_RETAINED_INPUT))
+  );
+}
+
 // Whether the value reaches, or is, the initial value of an uncontrolled `<let>`
 // that client code reads after resume.
 export function landsInitialValue(extra: t.NodeExtra) {
