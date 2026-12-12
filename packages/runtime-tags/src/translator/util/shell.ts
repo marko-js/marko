@@ -82,7 +82,7 @@ import {
   getSignals,
 } from "./signals";
 import { findSlot, SlotKind } from "./slots";
-import { isNamedBy, someContentRead } from "./solve-reasons";
+import { isNamedBy, needsContentBind, someContentRead } from "./solve-reasons";
 import { type Sources } from "./sources";
 import {
   createAnalysisRecord,
@@ -140,9 +140,13 @@ export function linkPatchFills() {
         linkRuntimeFeature("patches/write");
       }
     });
-    // Content with no client renderer that a tag takes as more than its name: a patch creating
-    // that tag sends it as a bind reference built from the content's shell (`_content`'s `0`).
-    if (section.landsRetained && !section.rendererReason) {
+    // A patch sends content without a client renderer as a bind reference
+    // built from its shell when a retained input can receive it.
+    if (
+      section.landsRetained &&
+      !section.rendererReason &&
+      someContentRead(section, needsContentBind)
+    ) {
       linkRuntimeFeature("patches/bind");
     }
     forEach(section.bindings, recordClientBranchContents);
