@@ -41,6 +41,7 @@ import {
   getReasonsVersion,
   getSourcesForDerived,
   getSourcesForExpr,
+  getSourcesForReferencedBindings,
   isGuardedReason,
   type KnownExprs,
   mapParamReason,
@@ -138,43 +139,52 @@ function addIntersectionReasons(
   section: Section,
   intersections: Intersection[] | undefined,
 ) {
-  if (intersections) {
-    for (const intersection of intersections) {
-      // Every pair merges even when a member is already read: that leaves its
-      // reason unchanged, and its owners may still need the pair.
-      for (let i = 0; i < intersection.length - 1; i++) {
-        for (let j = i + 1; j < intersection.length; j++) {
-          addIntersectionMemberReason(
-            section,
-            intersection[i],
-            intersection[j],
-          );
-          addIntersectionMemberReason(
-            section,
-            intersection[j],
-            intersection[i],
-          );
+  if (!intersections) return;
+  for (const intersection of intersections) {
+    const all = intersection.length > 2 && getDisjointSources(intersection);
+    if (all) {
+      // Every other source can change without recomputing this member.
+      for (const member of intersection) {
+        const own = member.sources!;
+        addMemberReason(
+          section,
+          member,
+          withSources(
+            all,
+            bindingUtil.difference(all.state, own.state),
+            bindingUtil.difference(all.param, own.param),
+          ),
+        );
+      }
+    } else {
+      for (const member of intersection) {
+        for (const partner of intersection) {
+          if (member === partner) continue;
+          if (
+            !isSupersetSources(member, partner) ||
+            hasReadIntermediate(member, partner, new Set())
+          ) {
+            addMemberReason(section, member, partner.sources);
+          } else if (partner.sources?.global) {
+            // A changed key re-runs the intersection wherever the client holds the member.
+            addMemberReason(section, member, withGlobal(member.sources, true));
+          }
         }
       }
     }
   }
 }
 
-function addIntersectionMemberReason(
-  section: Section,
-  member: Binding,
-  partner: Binding,
-) {
-  // A partner a changed `$global` key refreshes re-runs the intersection wherever the
-  // client holds the member, so the member's own sources say where, beside the key's.
-  addMemberReason(
-    section,
-    member,
-    !isSupersetSources(member, partner) ||
-      hasReadIntermediate(member, partner, new Set())
-      ? partner.sources
-      : partner.sources?.global && withGlobal(member.sources, true),
-  );
+// A shared source or a property covered by its root makes the union smaller
+// than the sum. Those members need the individual recomputation checks.
+function getDisjointSources(intersection: Intersection) {
+  let count = 0;
+  for (const { sources } of intersection) {
+    if (!sources || sources.global || sources.always) return;
+    count += size(sources.state) + size(sources.param);
+  }
+  const all = getSourcesForReferencedBindings(intersection)!;
+  if (size(all.state) + size(all.param) === count) return all;
 }
 
 // A changed `$global` key re-runs what reads it wherever the client holds the values it reads,

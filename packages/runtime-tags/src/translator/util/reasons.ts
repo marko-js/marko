@@ -2,6 +2,7 @@ import { types as t } from "@marko/compiler";
 
 import {
   type Binding,
+  type Intersection,
   bindingUtil,
   getDeepestPropertyAlias,
   isOwnBinding,
@@ -9,6 +10,7 @@ import {
   propertiesUtil,
   type ReferencedBindings,
 } from "./bindings";
+import { isTranslate } from "./get-compile-stage";
 import {
   concat,
   forEach,
@@ -42,6 +44,7 @@ import {
   sourcesUtil,
   withSources,
 } from "./sources";
+import { createAnalysisFlag, createOutputMap } from "./state";
 import { getWriteReason } from "./write-guard";
 
 // Alternatives any one of which leads to a read (a chain's branches, a
@@ -148,8 +151,26 @@ export function getSourcesForExprs(exprs: Opt<t.NodeExtra>) {
   return reduce(exprs, mergeExprSources);
 }
 
+// Sources settle before reasons. Each member of a wide intersection asks for
+// the same union, including while deciding which partners a patch fills.
+export const bindingSourcesSettled = createAnalysisFlag();
+const intersectionSources = createOutputMap<Intersection, Sources | null>();
+
 export function getSourcesForReferencedBindings(bindings: ReferencedBindings) {
+  if (!Array.isArray(bindings)) return bindings?.sources;
+  if (bindings.length === 2)
+    return mergeSources(bindings[0].sources, bindings[1].sources);
+  if (isTranslate() || bindingSourcesSettled.enabled()) {
+    return (
+      intersectionSources.ensure(bindings, mergeIntersectionSources) ??
+      undefined
+    );
+  }
   return reduce(bindings, mergeBindingSources);
+}
+
+function mergeIntersectionSources(intersection: Intersection) {
+  return reduce(intersection, mergeBindingSources) ?? null;
 }
 
 // The sources of the call site's expressions for a set of its child's params.

@@ -42,6 +42,7 @@ import {
   addReasonExprs,
   addReason,
   applyReasonExprs,
+  bindingSourcesSettled,
   getSourcesForExpr,
   getSourcesForReferencedBindings,
   getStateSurvivingCall,
@@ -106,6 +107,7 @@ export function finalizeReferences() {
   resolveReads(intersectionsBySection);
   forEachSection(finalizeContentDerives);
   resolveBindings();
+  bindingSourcesSettled.enable();
   forEachSection(settleCallSiteSources);
   for (const finalize of referenceFinalizers) {
     finalize();
