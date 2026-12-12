@@ -1,5 +1,16 @@
 # @marko/runtime-tags
 
+## 6.5.7
+
+### Patch Changes
+
+- [#4821](https://github.com/marko-js/marko/pull/4821) [`048e719`](https://github.com/marko-js/marko/commit/048e719297188a80e4a6988dea2d00a19d484fb8) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Stop inline SSR walker at document.currentScript instead of walking past it and rewinding
+
+- [#4819](https://github.com/marko-js/marko/pull/4819) [`477a020`](https://github.com/marko-js/marko/commit/477a020f8c63972d29abf065392a8919e01993b1) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Report a compile error when a Tags API template reads `renderBody`, the Marko 5 name for body content, instead of `content`.
+
+- [#4816](https://github.com/marko-js/marko/pull/4816) [`f417960`](https://github.com/marko-js/marko/commit/f417960bd0683e08aa6deb8c926aa0c3522041d0) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Stop registering a function a template only calls for its result, and serializing what it reads for that function alone.
+  A tag variable read before its declaration only from inside its own content no longer makes the `<if>` or `<for>` holding it write its branch scopes on every server render.
+
 ## 6.5.6
 
 ### Patch Changes

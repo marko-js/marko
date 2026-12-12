@@ -1,5 +1,12 @@
 # Change Log
 
+## 5.43.6
+
+### Patch Changes
+
+- Updated dependencies [[`048e719`](https://github.com/marko-js/marko/commit/048e719297188a80e4a6988dea2d00a19d484fb8), [`477a020`](https://github.com/marko-js/marko/commit/477a020f8c63972d29abf065392a8919e01993b1), [`f417960`](https://github.com/marko-js/marko/commit/f417960bd0683e08aa6deb8c926aa0c3522041d0)]:
+  - @marko/runtime-tags@6.5.7
+
 ## 5.43.5
 
 ### Patch Changes
