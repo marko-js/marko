@@ -48,7 +48,12 @@ import {
 import { isPatchKeyedSlot, onReasonsSettled } from "./patch/decisions";
 import { nextIdSite } from "./patch/id-sites";
 import { linkNamesBodyOwner } from "./patch/refresh";
-import { calleeKeepsInput, patchFillsSection } from "./patch/structure";
+import {
+  calleeKeepsInput,
+  hasStructuralParam,
+  patchFillsSection,
+  recordStructuralParams,
+} from "./patch/structure";
 import {
   buildGroupMaskExpr,
   getCallerGroupBit,
@@ -657,8 +662,13 @@ export function addKnownTagReasons(section: Section) {
     const { childSection } = tagExtra;
     if (knownExprs && childSection.paramReasonGroups) {
       for (const group of childSection.paramReasonGroups) {
-        // Sources settle before solving, so a group maps once: a later pass
-        // only meets the groups it added.
+        // A group already mapped to a slot can become structural later.
+        if (isPatch() && hasStructuralParam(group)) {
+          recordStructuralParams(
+            getPassedSources(mapParamReasonToExpr(knownExprs, group)),
+          );
+        }
+        // The sources of the slot itself are already settled.
         if (!findSlot(childScopeBinding, SlotKind.ParamGroup, section, group)) {
           addReason(
             ensureSlot(childScopeBinding, SlotKind.ParamGroup, section, group),

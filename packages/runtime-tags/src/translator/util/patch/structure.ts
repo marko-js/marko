@@ -4,11 +4,7 @@ import { types as t } from "@marko/compiler";
 
 import { type Binding, bindingUtil } from "../bindings";
 import { createPassMemo } from "../cyclic-memo";
-import {
-  getParamGroupSources,
-  type KnownTagExtra,
-  someCallPasses,
-} from "../known-tag";
+import { type KnownTagExtra, someCallPasses } from "../known-tag";
 import { isPatch } from "../marko-config";
 import {
   every,
@@ -466,19 +462,6 @@ export function calleeKeepsInput(
   if (!patchFillsSection(section)) return false;
   const sources = expr && getSourcesForExpr(expr);
   return !sources?.state && hasParamOrGlobalSource(sources);
-}
-
-// The params a patch template's known children make structural: a param passed
-// to a child's structural param makes this template's params so too.
-export function recordKnownTagPatchFacts(section: Section) {
-  if (section.knownTags)
-    for (const tagExtra of section.knownTags) {
-      const groups = getParamGroupSources(tagExtra);
-      if (groups)
-        for (const { params, sources } of groups) {
-          if (hasStructuralParam(params)) recordStructuralParams(sources);
-        }
-    }
 }
 
 // The params a branch or loop expression derives from are structural where

@@ -33,7 +33,7 @@ import {
   some,
 } from "./optional";
 import { ensurePatchReasonGroups } from "./patch/refresh";
-import { mayRenderOnClient, recordKnownTagPatchFacts } from "./patch/structure";
+import { mayRenderOnClient } from "./patch/structure";
 import {
   addOwnerReason,
   addReason,
@@ -58,13 +58,13 @@ import {
 import {
   ensureReasonGroups,
   forEachSection,
-  forEachSectionReverse,
   getDynamicClosureIndex,
   getRendererReason,
   isContentRender,
   isDynamicClosure,
   isSameOrAncestorSection,
   type Section,
+  solveCalls,
 } from "./sections";
 import { findSlot, ensureSlot, SlotKind } from "./slots";
 import {
@@ -96,14 +96,8 @@ export function solveReasons(
     forEachSection(addCallOwnerReasons);
     addRegisteredFnReasons();
   } while (reasonsVersion !== getReasonsVersion());
-  // No rule reads groups, so they form from settled reasons; a call visited before its
-  // body gains a group (from a later section, or recursive) maps it on the next pass.
-  do {
-    reasonsVersion = getReasonsVersion();
-    forEachSectionReverse((section) =>
-      solveSectionReasons(section, intersectionsBySection),
-    );
-  } while (reasonsVersion !== getReasonsVersion());
+  // Once slot reasons settle, only a call can gain work from another section.
+  solveCalls((section) => solveSectionReasons(section, intersectionsBySection));
   forEachSection(settleRenderer);
 }
 
@@ -122,7 +116,6 @@ function solveSectionReasons(
   intersectionsBySection: Map<Section, Intersection[]>,
 ) {
   addKnownTagReasons(section);
-  if (isPatch()) recordKnownTagPatchFacts(section);
   let { reason } = section;
   for (const slot of section.slots) {
     reason = mergeSources(reason, slot.reason);

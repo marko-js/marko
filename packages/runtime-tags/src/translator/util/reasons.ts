@@ -28,7 +28,7 @@ import {
   forEachAncestorSection,
   isSameOrAncestorSection,
   type ParamReasonGroup,
-  type ParamReasonGroups,
+  revisitCallers,
   type Section,
   StructureKind,
   type StructureOp,
@@ -345,31 +345,20 @@ function addNodeReason(reasons: Reasons | undefined, op: StructureOp) {
   return reason ? sourcesUtil.add(reasons, reason) : reasons;
 }
 
-// Moves when a slot's reason or a section's param reason groups or structural
-// params grow; all only grow, so a pass repeating until this holds settles.
+// Slot reasons only grow. A pass that adds no source settles them.
 let reasonsVersion = 0;
 export function getReasonsVersion() {
   return reasonsVersion;
 }
 
-// Exists as the single point of assigning param reason groups: call sites
-// map each group, so a new one moves the version too.
-export function setParamReasonGroups(
-  section: Section,
-  groups: ParamReasonGroups,
-) {
-  reasonsVersion++;
-  section.paramReasonGroups = groups;
-}
-
 // Exists as the single point of adding structural params: call sites roll
-// them up from their callees', so a new one moves the version too.
+// them up from their callees', so revisit them on change.
 export function addStructuralParams(
   section: Section,
   params: ParamReasonGroup,
 ) {
   if (!bindingUtil.isSuperset(section.structuralParams, params)) {
-    reasonsVersion++;
+    revisitCallers(section);
     section.structuralParams = bindingUtil.union(
       section.structuralParams,
       params,

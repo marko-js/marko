@@ -23,6 +23,7 @@ import {
   addSorted,
   find,
   findIndexSorted,
+  forEach,
   type OneMany,
   type Opt,
   Sorted,
@@ -37,7 +38,6 @@ import {
   mapBodyParams,
   mapParamReason,
   type Reason,
-  setParamReasonGroups,
 } from "./reasons";
 import { type ReferencedExtra } from "./references";
 import type { ParamEntries } from "./shell";
@@ -45,6 +45,7 @@ import { type Slot } from "./slots";
 import { getContentSites, getReasonForBinding } from "./solve-reasons";
 import { ALWAYS, mergeSources, type Sources } from "./sources";
 import {
+  createAnalysisSet,
   createOutputSectionRecord,
   createOutputSectionValue,
   type States,
@@ -550,6 +551,32 @@ export function forEachAncestorSection<A>(
   for (let cur = from; cur !== to && cur.parent; cur = cur.parent) fn(cur, arg);
 }
 
+// Only local calls appear in renderedBy. A call to another template
+// already sees that template's settled groups.
+const pendingCallers = createAnalysisSet<Section>();
+
+export function revisitCallers(body: Section) {
+  forEach(body.renderedBy, scheduleCaller);
+}
+
+function scheduleCaller(call: KnownTagExtra) {
+  pendingCallers.add(call.childScopeBinding.section);
+}
+
+// Visit every section once, then just the callers of bodies whose groups
+// or patch entries grew. A Set visits additions in order, so remove each
+// caller before visiting it to let a recursive call schedule itself again.
+export function solveCalls(
+  visit: (section: Section) => void,
+  each = forEachSectionReverse,
+) {
+  each(visit);
+  for (const section of pendingCallers) {
+    pendingCallers.delete(section);
+    visit(section);
+  }
+}
+
 export function forEachSectionReverse(fn: (section: Section) => void) {
   const { sections } = getProgram().node.extra;
   for (let i = sections!.length; i--;) {
@@ -1011,7 +1038,10 @@ function ensureParamReasonGroup(section: Section, group: ParamReasonGroup) {
   const groups: ParamReasonGroups = paramReasonGroups
     ? addSorted(compareReferences, paramReasonGroups, group)
     : [group];
-  if (groups !== paramReasonGroups) setParamReasonGroups(section, groups);
+  if (groups !== paramReasonGroups) {
+    section.paramReasonGroups = groups;
+    revisitCallers(section);
+  }
 }
 
 export function getParamReasonGroupIndex(
