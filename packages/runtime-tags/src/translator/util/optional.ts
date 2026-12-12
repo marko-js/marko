@@ -167,25 +167,10 @@ export class Sorted<T> {
     if (!Array.isArray(b)) return this.findIndex(a, b) !== -1;
     const long = a.length < b.length ? b : a;
     const short = long === a ? b : a;
-    if (isMuchLonger(long, short)) {
-      for (let i = 0, j = 0; i < short.length && j < long.length; i++) {
-        const found = findIndexSortedFrom(
-          this.compare,
-          long,
-          j,
-          short[i],
-          short.length - i,
-        );
-        if (found >= 0) return true;
-        j = ~found;
-      }
-    } else {
-      for (let i = 0, j = 0; i < a.length && j < b.length;) {
-        const delta = this.compare(a[i], b[j]);
-        if (!delta) return true;
-        if (delta < 0) i++;
-        else j++;
-      }
+    for (let i = 0, j = 0; i < short.length && j < long.length; i++) {
+      const found = findIndexSortedFrom(this.compare, long, j, short, i);
+      if (found >= 0) return true;
+      j = ~found;
     }
     return false;
   }
@@ -226,24 +211,8 @@ export class Sorted<T> {
       return false;
     }
 
-    if (!isMuchLonger(superset, subset)) {
-      let i = 0;
-      for (let j = 0; i < subset.length && j < superset.length; j++) {
-        const delta = this.compare(superset[j], subset[i]);
-        if (delta > 0) return false;
-        if (delta === 0) i++;
-      }
-      return i === subset.length;
-    }
-
     for (let i = 0, j = 0; i < subset.length; i++) {
-      const found = findIndexSortedFrom(
-        this.compare,
-        superset,
-        j,
-        subset[i],
-        subset.length - i,
-      );
+      const found = findIndexSortedFrom(this.compare, superset, j, subset, i);
       if (found < 0) return false;
       j = found + 1;
     }
@@ -611,15 +580,26 @@ function gallop<T, K>(
   return pos;
 }
 
-// The index from `start` of the item equal to `item`, or `~` the index it would
-// take, galloping as `gallop` does but stopping at an equal item.
+// Find items[index] from start, or return ~ its insertion point. Advance
+// through comparable lists together. Search ahead only for a sparse walk.
 function findIndexSortedFrom<T>(
   compare: Compare<T>,
   data: T[],
   start: number,
-  item: T,
-  left: number,
+  items: T[],
+  index: number,
 ) {
+  const item = items[index];
+  if (!isMuchLonger(data, items)) {
+    for (; start < data.length; start++) {
+      const delta = compare(data[start], item);
+      if (delta === 0) return start;
+      if (delta > 0) break;
+    }
+    return ~start;
+  }
+
+  const left = items.length - index;
   let pos = start;
   let max = start;
   // With `left` items to find, the next is about `rest / left` on: galloping costs
@@ -670,7 +650,7 @@ function differenceSorted<T>(compare: Compare<T>, a: Many<T>, b: Many<T>) {
     let kept: T[] | undefined;
     let from = 0;
     for (let j = 0, i = 0; j < b.length && i < a.length; j++) {
-      const found = findIndexSortedFrom(compare, a, i, b[j], b.length - j);
+      const found = findIndexSortedFrom(compare, a, i, b, j);
       if (found >= 0) {
         if (kept) {
           while (from < found) kept.push(a[from++]);
@@ -687,103 +667,35 @@ function differenceSorted<T>(compare: Compare<T>, a: Many<T>, b: Many<T>) {
     return kept;
   }
   let result: Opt<T>;
-  if (isMuchLonger(b, a)) {
-    for (let i = 0, j = 0; i < a.length; i++) {
-      const found = findIndexSortedFrom(compare, b, j, a[i], a.length - i);
-      if (found < 0) result = push(result, a[i]);
-      j = found < 0 ? ~found : found + 1;
-    }
-  } else {
-    for (let i = 0, j = 0; i < a.length; i++) {
-      let delta = -1;
-      while (j < b.length && (delta = compare(b[j], a[i])) < 0) j++;
-      if (delta) result = push(result, a[i]);
-    }
+  for (let i = 0, j = 0; i < a.length; i++) {
+    const found = findIndexSortedFrom(compare, b, j, a, i);
+    if (found < 0) result = push(result, a[i]);
+    j = found < 0 ? ~found : found + 1;
   }
   return size(result) === a.length ? a : result;
 }
 
-// Walks the shorter and searches the longer when it is much longer, copying the
-// longer's items between; `a`'s item wins a tie, and a side holding the other is
-// the union itself.
+// Copy from the longer list only when the shorter adds an item or replaces
+// an equal one (a wins ties). A side holding the other is the union itself.
 function unionSorted<T>(compare: Compare<T>, a: Many<T>, b: Many<T>): Many<T> {
   const long = a.length < b.length ? b : a;
   const short = long === a ? b : a;
-  if (!isMuchLonger(long, short)) return unionSortedRepeatable(compare, a, b);
-  const result = [] as unknown as Many<T>;
+  let result: Many<T> | undefined;
   let from = 0;
-  let holdsShort = true;
-
+  let copied = 0;
   for (let i = 0; i < short.length; i++) {
-    const item = short[i];
-    const found = findIndexSortedFrom(
-      compare,
-      long,
-      from,
-      item,
-      short.length - i,
-    );
-    holdsShort &&= found >= 0 && (long === a || long[found] === item);
+    const found = findIndexSortedFrom(compare, long, from, short, i);
     const end = found < 0 ? ~found : found;
-    while (from < end) result.push(long[from++]);
-    if (found >= 0) {
-      result.push(long === a ? long[from] : item);
-      from++;
-    } else {
-      result.push(item);
-    }
+    from = found < 0 ? end : end + 1;
+    if (found >= 0 && (long === a || long[end] === short[i])) continue;
+
+    if (!result) result = long.slice(0, end) as Many<T>;
+    else while (copied < end) result.push(long[copied++]);
+    result.push(short[i]);
+    copied = from;
   }
-
-  while (from < long.length) result.push(long[from++]);
-
-  return holdsShort ? long : result;
-}
-
-function unionSortedRepeatable<T>(
-  compare: Compare<T>,
-  a: Many<T>,
-  b: Many<T>,
-): Many<T> {
-  const aLen = a.length;
-  const bLen = b.length;
-  const result = [] as unknown as Many<T>;
-  let aIndex = 0;
-  let bIndex = 0;
-  let aOnly = false;
-  let bOnly = false;
-
-  while (aIndex < aLen && bIndex < bLen) {
-    const aValue = a[aIndex];
-    const bValue = b[bIndex];
-    const delta = compare(aValue, bValue);
-    if (delta === 0) {
-      aOnly ||= aValue !== bValue;
-      aIndex++;
-      bIndex++;
-      result.push(aValue);
-    } else if (delta < 0) {
-      aOnly = true;
-      aIndex++;
-      result.push(aValue);
-    } else {
-      bOnly = true;
-      bIndex++;
-      result.push(bValue);
-    }
-  }
-
-  // A side holding the other is the union itself; `a`'s item wins a tie.
-  if (!bOnly && bIndex === bLen) return a;
-  if (!aOnly && aIndex === aLen) return b;
-
-  while (aIndex < aLen) {
-    result.push(a[aIndex++]);
-  }
-
-  while (bIndex < bLen) {
-    result.push(b[bIndex++]);
-  }
-
+  if (!result) return long;
+  while (copied < long.length) result.push(long[copied++]);
   return result;
 }
 
