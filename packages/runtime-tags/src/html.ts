@@ -53,6 +53,7 @@ export {
 } from "./html/control-flow";
 export { _content, _content_resume, _dynamic_tag } from "./html/dynamic-tag";
 export {
+  _portal_anchor,
   _portal_attr,
   _portal_body,
   _portal_class,

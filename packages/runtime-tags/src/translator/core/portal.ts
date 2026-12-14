@@ -216,7 +216,9 @@ function collectPortalEntries(
       const dec = getDecomposableItems(tag, attr.name, attr.value);
       if (dec) {
         for (const part of dec.staticParts) {
-          staticAttrs.push({ kind: attr.name, key: part });
+          const key =
+            attr.name === "class" ? part.trim().replace(/\s+/g, " ") : part;
+          if (key) staticAttrs.push({ kind: attr.name, key });
         }
         let bitIdx = attrExtra?.[kDecomposedMaskStart] ?? 0;
         for (const item of dec.items) {
@@ -723,6 +725,15 @@ export default {
           );
         }
 
+        if (
+          hasEvents &&
+          !hasAttrs &&
+          !hasBody &&
+          staticTarget &&
+          !getProgram().node.extra.page
+        ) {
+          statements.push(t.expressionStatement(callRuntime("_portal_anchor")));
+        }
         if (hasBody) {
           writeHTMLResumeStatements(tag);
           const nodeBinding = tagExtra.nodeBinding!;

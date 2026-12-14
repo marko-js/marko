@@ -382,6 +382,7 @@ export function _portal_resume(
   writeForUpdate?: unknown,
 ) {
   const { state } = $chunk.boundary;
+  _portal_anchor(state);
   const ph = getContext(kInPlaceholder) as
     | { branchId: number; dyn: boolean }
     | undefined;
@@ -395,7 +396,6 @@ export function _portal_resume(
     }
   }
   if (removable && registryId && (hasWork || writeForUpdate)) {
-    ensureEmbedAnchor(state);
     if (ph) ph.dyn = true;
     if (nonEmpty) _scope(scopeId, nonEmpty);
     _resume_branch(scopeId);
@@ -438,7 +438,7 @@ export function _portal_body(
       ? dynamicTarget || getContext(kBranchId) !== ph.branchId
       : dynamicTarget || isInResumedBranch() || state.embedState)
   ) {
-    ensureEmbedAnchor(state);
+    _portal_anchor(state);
     const branchId = _scope_id();
     portalChunk.render(() =>
       withContext(kInPortalBody, true, () => {
@@ -460,7 +460,7 @@ export function _portal_body(
   chunk.portalBodies = push(chunk.portalBodies, portalChunk);
 }
 
-function ensureEmbedAnchor(state: typeof $chunk.boundary.state) {
+export function _portal_anchor(state = $chunk.boundary.state) {
   if (state.embedState === 1 && !getContext(kInPortalBody)) {
     state.embedState = 2;
     state.needsWalkerRuntime = true;

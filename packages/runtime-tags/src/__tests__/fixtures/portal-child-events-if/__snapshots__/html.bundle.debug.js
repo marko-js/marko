@@ -2,6 +2,7 @@
 var child_default = _template("__tests__/tags/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
+	_portal_anchor();
 	_script($scope0_id, "__tests__/tags/child.marko_0_input_onHit#2", 0);
 	_scope($scope0_id, { input_onHit: input.onHit }, "__tests__/tags/child.marko", 0, { input_onHit: ["input.onHit"] });
 	_resume_branch($scope0_id);

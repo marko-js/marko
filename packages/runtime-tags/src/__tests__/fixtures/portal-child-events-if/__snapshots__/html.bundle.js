@@ -2,6 +2,7 @@
 var child_default = _template("b", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
+	_portal_anchor();
 	_script($scope0_id, "b1", 0);
 	_scope($scope0_id, { c: input.onHit });
 	_resume_branch($scope0_id);

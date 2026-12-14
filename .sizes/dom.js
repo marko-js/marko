@@ -1,4 +1,4 @@
-// size: 29532 (min) 10775 (brotli)
+// size: 29279 (min) 10681 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -31,6 +31,7 @@ let runRender = (render) => {
 let catchEnabled;
 let abortsEnabled;
 let subscriptionsEnabled;
+let additionalHandlers;
 let delegate = (type, handler) =>
   (handler[1 + type] ||= (document.addEventListener(type, handler, !0), 1 + type));
 let parsers = {};
@@ -529,11 +530,26 @@ function push(opt, item) {
 function _on(element, type, handler) {
   element[delegate(type, handleDelegated)] = handler || null;
 }
+function setEventTarget(slot, element) {
+  let [prev, type] = slot;
+  if (prev !== element) {
+    let key = 2 + type;
+    (prev && prev[key].delete(slot),
+      (slot[0] = element) &&
+        ((additionalHandlers = 1),
+        delegate(type, handleDelegated),
+        (element[key] ||= /* @__PURE__ */ new Set()).add(slot)));
+  }
+}
 function handleDelegated(ev) {
   let target = !rendering && ev.target;
-  for (; target;)
-    (target[1 + ev.type]?.(ev, target),
-      (target = ev.bubbles && !ev.cancelBubble && target.parentNode));
+  for (; target;) {
+    if ((target[1 + ev.type]?.(ev, target), additionalHandlers)) {
+      let slots = target[2 + ev.type];
+      if (slots) for (let slot of slots) slot[2] && slot[2](ev, target);
+    }
+    target = ev.bubbles && !ev.cancelBubble && target.parentNode;
+  }
 }
 function parseHTML(html, ns) {
   let parser = (parsers[ns] ||= document.createElementNS(ns, "template"));
@@ -2151,65 +2167,24 @@ function _portal_attr(scope, maskIndex, bit, el, name, value) {
     ? mask & bit && (el.removeAttribute(name), (scope[accessor] = mask & ~bit))
     : (_attr(el, name, value), (scope[accessor] = mask | bit));
 }
-function attachPortalEventSlot(el, type, slot) {
-  let key = 1 + type,
-    dispatcher = el[key];
-  if (!dispatcher?.p) {
-    let prev = dispatcher,
-      set = /* @__PURE__ */ new Set(),
-      fn = (ev, target) => {
-        fn.n?.(ev, target);
-        for (let s of set) s[2] && s[2](ev, target);
-      };
-    ((fn.p = set),
-      (fn.n = prev),
-      Object.defineProperty(el, key, {
-        configurable: !0,
-        get: () => fn,
-        set(val) {
-          fn.n = val;
-        },
-      }),
-      _on(el, type, prev),
-      (dispatcher = fn));
-  }
-  dispatcher.p.add(slot);
-}
-function detachPortalEventSlot(slot) {
-  let [el, type] = slot;
-  if (!el) return;
-  let key = 1 + type,
-    dispatcher = el[key];
-  if (dispatcher?.p && (dispatcher.p.delete(slot), !dispatcher.p.size)) {
-    let native = dispatcher.n;
-    (delete el[key], (el[key] = native || null));
-  }
-}
 function _portal_on(scope, index, el, type, handler) {
   let accessor = "S" + index,
     slot = scope[accessor];
-  if (slot)
-    (el &&
-      slot[0] !== el &&
-      (detachPortalEventSlot(slot), (slot[0] = el), attachPortalEventSlot(el, type, slot)),
-      (slot[2] = handler));
+  if (slot) slot[2] = handler;
   else {
-    let newSlot = [el || null, type, handler];
-    (el && attachPortalEventSlot(el, type, newSlot),
-      (scope[accessor] = newSlot),
+    let event = [void 0, type, handler];
+    ((scope[accessor] = slot = event),
       trackCleanup(scope, {
-        delete(s) {
-          let cur = s[accessor];
-          cur && detachPortalEventSlot(cur);
+        delete() {
+          setEventTarget(event);
         },
       }));
   }
+  el && setEventTarget(slot, el);
 }
 function _portal_on_move(scope, index, el) {
   let slot = scope["S" + index];
-  slot &&
-    slot[0] !== el &&
-    (detachPortalEventSlot(slot), (slot[0] = el), attachPortalEventSlot(el, slot[1], slot));
+  slot && setEventTarget(slot, el);
 }
 function _portal_move(scope, accessor, el) {
   let branch = scope[accessor];

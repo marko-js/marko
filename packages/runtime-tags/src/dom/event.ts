@@ -21,6 +21,27 @@ export function _on<
   (element as any)[delegate(type, handleDelegated)] = handler || null;
 }
 
+export type EventSlot = [
+  target: Element | undefined,
+  type: string,
+  handler: ((ev: Event, target: Element) => void) | false | null | undefined,
+];
+
+let additionalHandlers: 1 | undefined;
+
+export function setEventTarget(slot: EventSlot, element?: Element) {
+  const [prev, type] = slot;
+  if (prev !== element) {
+    const key = 2 + type;
+    if (prev) (prev as any)[key].delete(slot);
+    if ((slot[0] = element)) {
+      additionalHandlers = 1;
+      delegate(type, handleDelegated);
+      ((element as any)[key] ||= new Set()).add(slot);
+    }
+  }
+}
+
 // Deliberately a single document-level listener (bundle size): ShadowRoot events
 // retarget to the host and never reach handlers; shadow trees aren't a supported target.
 export const delegate = (type: string, handler: EventListener) =>
@@ -45,6 +66,14 @@ function handleDelegated(ev: GlobalEventHandlersEventMap[EventNames]) {
 
   while (target) {
     (target as any)[1 + ev.type]?.(ev, target);
+    if (additionalHandlers) {
+      const slots = (target as any)[2 + ev.type] as Set<EventSlot> | undefined;
+      if (slots) {
+        for (const slot of slots) {
+          if (slot[2]) slot[2](ev, target as Element);
+        }
+      }
+    }
     target = ev.bubbles && !ev.cancelBubble && target.parentNode;
   }
 

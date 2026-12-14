@@ -22,6 +22,7 @@ let runRender = (render) => {
   render.c(render.b, render.d);
 };
 let catchEnabled;
+let additionalHandlers;
 let delegate = (type, handler) =>
   (handler[1 + type] ||= (document.addEventListener(type, handler, !0), 1 + type));
 let parsers = {};
@@ -97,9 +98,10 @@ function _on(element, type, handler) {
 }
 function handleDelegated(ev) {
   let target = !rendering && ev.target;
-  for (; target;)
-    (target[1 + ev.type]?.(ev, target),
-      (target = ev.bubbles && !ev.cancelBubble && target.parentNode));
+  for (; target;) {
+    if ((target[1 + ev.type]?.(ev, target), additionalHandlers));
+    target = ev.bubbles && !ev.cancelBubble && target.parentNode;
+  }
 }
 function parseHTML(html, ns) {
   let parser = (parsers[ns] ||= document.createElementNS(ns, "template"));

@@ -30,7 +30,7 @@ import {
   normalizeAttrValue,
   removeChildNodes,
 } from "./dom";
-import { _on } from "./event";
+import { type EventSlot, setEventTarget } from "./event";
 import { prepareEffects, queueEffect, rendering, runEffects } from "./queue";
 import { _content, createAndSetupBranch, type SetupFn } from "./renderer";
 import { insertBranchBefore } from "./scope";
@@ -56,7 +56,10 @@ export function _portal_query(target: unknown): Element | null {
 export function _portal_resolve(
   val: Element | string | undefined,
 ): Element | null | undefined {
-  return typeof val === "string" ? _portal_query(val) : val;
+  if (typeof val !== "string") return val;
+  const el = _portal_query(val);
+  if (MARKO_DEBUG) assertPortalElement(val, el);
+  return el;
 }
 
 export function _portal_with(
@@ -429,107 +432,38 @@ export function _portal_attr(
   }
 }
 
-type PortalEventHandler = (ev: Event, target: Element) => void;
-type PortalEventSlot = [
-  el: Element | null,
-  type: string,
-  handler: PortalEventHandler | false | null | undefined,
-];
-type PortalEventDispatcher = ((ev: Event, target: Element) => void) & {
-  p?: Set<PortalEventSlot>;
-  n?: PortalEventHandler | null;
-};
-
-function attachPortalEventSlot(
-  el: Element,
-  type: string,
-  slot: PortalEventSlot,
-) {
-  const key = 1 + type;
-  let dispatcher = (el as any)[key] as PortalEventDispatcher | undefined;
-  if (!dispatcher?.p) {
-    const prev = dispatcher;
-    const set = new Set<PortalEventSlot>();
-    const fn: PortalEventDispatcher = (ev, target) => {
-      fn.n?.(ev, target);
-      for (const s of set) {
-        if (s[2]) s[2](ev, target);
-      }
-    };
-    fn.p = set;
-    fn.n = prev;
-    Object.defineProperty(el, key, {
-      configurable: true,
-      get: () => fn,
-      set(val) {
-        fn.n = val;
-      },
-    });
-    _on(el, type as any, prev as any);
-    dispatcher = fn;
-  }
-  dispatcher.p!.add(slot);
-}
-
-function detachPortalEventSlot(slot: PortalEventSlot) {
-  const [el, type] = slot;
-  if (!el) return;
-  const key = 1 + type;
-  const dispatcher = (el as any)[key] as PortalEventDispatcher | undefined;
-  if (dispatcher?.p) {
-    dispatcher.p.delete(slot);
-    if (!dispatcher.p.size) {
-      const native = dispatcher.n;
-      delete (el as any)[key];
-      (el as any)[key] = native || null;
-    }
-  }
-}
-
 export function _portal_on(
   scope: Scope,
   index: number,
-  el: Element | null | undefined,
+  el: Element | undefined,
   type: string,
-  handler: PortalEventHandler | false | null | undefined,
+  handler: EventSlot[2],
 ) {
-  const accessor = AccessorPrefix.Portal + index;
   if (MARKO_DEBUG) {
     assertHandlerIsFunction(
       "on" + type[0].toUpperCase() + type.slice(1),
       handler,
     );
   }
-  const slot = scope[accessor] as PortalEventSlot | undefined;
+  const accessor = AccessorPrefix.Portal + index;
+  let slot = scope[accessor] as EventSlot | undefined;
   if (slot) {
-    if (el && slot[0] !== el) {
-      detachPortalEventSlot(slot);
-      slot[0] = el;
-      attachPortalEventSlot(el, type, slot);
-    }
     slot[2] = handler;
   } else {
-    const newSlot: PortalEventSlot = [el || null, type, handler];
-    if (el) attachPortalEventSlot(el, type, newSlot);
-    scope[accessor] = newSlot;
+    const event: EventSlot = [undefined, type, handler];
+    scope[accessor] = slot = event;
     trackCleanup(scope, {
-      delete(s) {
-        const cur = s[accessor] as PortalEventSlot | undefined;
-        if (cur) detachPortalEventSlot(cur);
+      delete() {
+        setEventTarget(event);
       },
     });
   }
+  if (el) setEventTarget(slot, el);
 }
 
 export function _portal_on_move(scope: Scope, index: number, el: Element) {
-  const slot = scope[AccessorPrefix.Portal + index] as
-    | PortalEventSlot
-    | undefined;
-  if (slot && slot[0] !== el) {
-    detachPortalEventSlot(slot);
-    slot[0] = el;
-    attachPortalEventSlot(el, slot[1], slot);
-  }
+  const slot = scope[AccessorPrefix.Portal + index] as EventSlot | undefined;
+  if (slot) setEventTarget(slot, el);
 }
 
 export const portalBranchCleanup = {

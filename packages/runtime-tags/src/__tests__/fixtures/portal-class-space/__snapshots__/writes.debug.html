@@ -1,0 +1,13 @@
+<div id=a></div>
+<script>
+  ((e = document.getElementById("a")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#a\" did not match any element in the document."
+      );
+    if (e.classList.contains("foo")) throw new Error(
+      "The class `foo` is already present on `<portal=\"#a\">`.");
+    if (e.classList.contains("bar")) throw new Error(
+      "The class `bar` is already present on `<portal=\"#a\">`.");
+    e.classList.add("foo", "bar")
+  })()
+</script>

@@ -1,0 +1,4 @@
+static function handler(){ console.log("native") }
+static handler.p=true;
+<div id="a" onClick=handler/>
+<portal="#a" onClick(){ console.log("portal") }/>
