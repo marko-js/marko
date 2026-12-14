@@ -8,8 +8,7 @@
   ka: {
     ta: "qkm",
     s: {
-      Sa1: 0,
-      Sa2: 0,
+      i: "a1 a2",
       wb: "km",
       dc: "a0"
     }
@@ -26,8 +25,7 @@
   ka: {
     ta: "qmi",
     s: {
-      Sa1: 0,
-      Sa2: 0,
+      i: "a1 a2",
       wb: "mi",
       dc: "a0"
     }
@@ -43,8 +41,7 @@
   ka: {
     ta: "rmi",
     s: {
-      Sa1: 0,
-      Sa2: 0,
+      i: "a1 a2",
       wb: "mi",
       dc: "a0"
     }
@@ -71,8 +68,7 @@
   ka: {
     ta: "sft",
     s: {
-      Sa1: 0,
-      Sa2: 0,
+      i: "a1 a2",
       wb: "ft",
       dc: "a0"
     }

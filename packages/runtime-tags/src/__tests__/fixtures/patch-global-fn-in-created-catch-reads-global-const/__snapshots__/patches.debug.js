@@ -8,8 +8,7 @@
   "PatchCatch:#text/0": {
     "PatchText:#text/0": "qkm",
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_unit#0:6": 0,
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_brand#0:9_fmt#2": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_unit#0:6 packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_brand#0:9_fmt#2",
       "PatchWrite:unit": "km",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2/fmt"
     }
@@ -26,8 +25,7 @@
   "PatchCatch:#text/0": {
     "PatchText:#text/0": "qmi",
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_unit#0:6": 0,
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_brand#0:9_fmt#2": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_unit#0:6 packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_brand#0:9_fmt#2",
       "PatchWrite:unit": "mi",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2/fmt"
     }
@@ -43,8 +41,7 @@
   "PatchCatch:#text/0": {
     "PatchText:#text/0": "rmi",
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_unit#0:6": 0,
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_brand#0:9_fmt#2": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_unit#0:6 packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_brand#0:9_fmt#2",
       "PatchWrite:unit": "mi",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2/fmt"
     }
@@ -71,8 +68,7 @@
   "PatchCatch:#text/0": {
     "PatchText:#text/0": "sft",
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_unit#0:6": 0,
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_brand#0:9_fmt#2": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_unit#0:6 packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2_$global_brand#0:9_fmt#2",
       "PatchWrite:unit": "ft",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2/fmt"
     }

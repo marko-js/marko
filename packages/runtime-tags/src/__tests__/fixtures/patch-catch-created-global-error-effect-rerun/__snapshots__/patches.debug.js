@@ -8,7 +8,7 @@
     "PatchMarkedWrite:err": new Error("x"),
     "PatchText:#text/0": "g1",
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-error-effect-rerun/template.marko_2_$global_label#0:8": 0
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-error-effect-rerun/template.marko_2_$global_label#0:8"
     }
   }
 }
@@ -23,7 +23,7 @@
     "PatchMarkedWrite:err": new Error("x"),
     "PatchText:#text/0": "g2",
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-error-effect-rerun/template.marko_2_$global_label#0:8": 0
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-error-effect-rerun/template.marko_2_$global_label#0:8"
     }
   }
 }

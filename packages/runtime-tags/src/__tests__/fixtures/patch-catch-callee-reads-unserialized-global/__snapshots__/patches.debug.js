@@ -5,7 +5,7 @@
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "g2",
       "PatchSetup:": {
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-callee-reads-unserialized-global/tags/global-label.marko_0_$global_label#4": 0
+        "PatchRender:": _.a = "packages/runtime-tags/src/__tests__/fixtures/patch-catch-callee-reads-unserialized-global/tags/global-label.marko_0_$global_label#4"
       }
     }
   },
@@ -13,7 +13,7 @@
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "g2",
       "PatchSetup:": {
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-callee-reads-unserialized-global/template.marko_7_$global_label#0:7": 0
+        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-callee-reads-unserialized-global/template.marko_7_$global_label#0:7"
       }
     }
   },
@@ -21,7 +21,7 @@
     "PatchBranch:#text/0": [{
       "PatchText:#text/0": "g2",
       "PatchSetup:": {
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-callee-reads-unserialized-global/template.marko_10_$global_label#0:7": 0
+        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-callee-reads-unserialized-global/template.marko_10_$global_label#0:7"
       }
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-callee-reads-unserialized-global/template.marko_10*shell"],
     "PatchSetup:": {
@@ -33,7 +33,7 @@
     "PatchChild:BranchScopes:#text/0": {
       "PatchText:#text/0": "g2",
       "PatchSetup:": {
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-callee-reads-unserialized-global/tags/global-label.marko_0_$global_label#4": 0
+        "PatchRender:": _.a
       }
     },
     "PatchSetup:": {

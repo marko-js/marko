@@ -11,7 +11,7 @@
           test: /x/g,
           content: _._["packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/template.marko_2/cursor"]
         },
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/tags/code-block.marko_0_input_cursor#3_$global_theme#8": 0,
+        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/tags/code-block.marko_0_input_cursor#3_$global_theme#8",
         "PatchWrite:input_text": "axbx"
       },
       "PatchBranch:#text/0": [{
@@ -34,7 +34,7 @@
           test: /x/g,
           content: _._["packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/template.marko_2/cursor"]
         },
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/tags/code-block.marko_0_input_cursor#3_$global_theme#8": 0,
+        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/tags/code-block.marko_0_input_cursor#3_$global_theme#8",
         "PatchWrite:input_text": "axbx"
       },
       "PatchBranch:#text/0": [{

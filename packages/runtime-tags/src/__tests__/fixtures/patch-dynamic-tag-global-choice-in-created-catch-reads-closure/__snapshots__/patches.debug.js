@@ -12,7 +12,7 @@
       "PatchDynamicTag:#text/1": "^^packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_4*content"
     },
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_2_$global_p#0:16_Wrap#5": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_2_$global_p#0:16_Wrap#5",
       "PatchWrite:Wrap": {
         content: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_3*content", 1)
       }
@@ -30,7 +30,7 @@
     "PatchMarkedWrite:label": "early!",
     "PatchDynamicTag:#text/0": [">p", "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_4*content"],
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_2_$global_p#0:16_Wrap#5": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_2_$global_p#0:16_Wrap#5",
       "PatchWrite:Wrap": {
         content: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_3*content", 1)
       }
@@ -51,7 +51,7 @@
       "PatchDynamicTag:#text/1": "^^packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_4*content"
     },
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_2_$global_p#0:16_Wrap#5": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_2_$global_p#0:16_Wrap#5",
       "PatchWrite:Wrap": {
         content: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_3*content", 1)
       }

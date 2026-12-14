@@ -11,7 +11,7 @@
           test: /x/g,
           content: _._.a0
         },
-        Sb5: 0,
+        i: "b5",
         wf: "axbx"
       },
       ba: [{
@@ -34,7 +34,7 @@
           test: /x/g,
           content: _._.a0
         },
-        Sb5: 0,
+        i: "b5",
         wf: "axbx"
       },
       ba: [{

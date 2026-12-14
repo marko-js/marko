@@ -1,0 +1,50 @@
+<script async type=module src="outer.marko.load.mjs"></script><button
+  class=open>pend</button><!--M_$1 #button/0--><button disabled
+  class=settle>settle</button><!--M_$1 #button/1--><b>first<!--M_$2 #text/1-->:first</b><!--M_$2 #b/0--><!--M_[-->
+<p>a<!--M_$4 #text/0--></p><!--M_]3 #text/0 4-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.b = {
+    "ready:packages/runtime-tags/src/__tests__/fixtures/patch-await-state-caught-catch-lazy-shared-let/outer.marko": [
+      _ => [3, {
+        input_p: (p => p = new Promise((f, r) => _.a = {
+          f,
+          r(e) {
+            p.catch(_ => 0);
+            r(e)
+          }
+        }))(),
+        input_fail: !1,
+        input_label: "a",
+        "ClosureScopes:input_label/8": new Set,
+        "ClosureScopes:input_fail/7": new Set,
+        "ClosureScopes:input_p/6": new Set
+      }, {
+        _: _(3),
+        "ClosureSignalIndex:input_fail/7": 1,
+        "ClosureSignalIndex:input_label/8": 1,
+        "#CatchContent": _._[
+          "packages/runtime-tags/src/__tests__/fixtures/patch-await-state-caught-catch-lazy-shared-let/outer.marko_1*content"
+          ]
+      }]
+    ]
+  };
+  M._.r = [_ => [1, {
+      "#childScope/2": _(2),
+      "#childScope/4": _(3)
+    }, {
+      draft: "first"
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-await-state-caught-catch-lazy-shared-let/child.marko_0_draft#7 2 packages/runtime-tags/src/__tests__/fixtures/patch-await-state-caught-catch-lazy-shared-let/child.marko_0 2 packages/runtime-tags/src/__tests__/fixtures/patch-await-state-caught-catch-lazy-shared-let/template.marko_0 1"
+  ];
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<script>
+  M._.b[
+    "ready:packages/runtime-tags/src/__tests__/fixtures/patch-await-state-caught-catch-lazy-shared-let/outer.marko"
+    ].push(_ => (_.a.f("a"), 0));
+  M._.w()
+</script>

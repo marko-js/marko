@@ -698,9 +698,9 @@ export function _fill_global_subscribe(
     // The scope subscribes on resume, as a late closure subscriber does.
     _script(scopeId, id);
   } else if (!unfilled) {
-    // A patch writes in unpatched structure only where it creates it (a `@catch`, which no later
-    // patch pairs): a filled read joins its readers as a closure subscriber does, an unfilled one renders.
-    ensurePatchSetup(state, scopeId)[PatchKey.Subscribers + id] = 0;
+    // A patch writes in unpatched structure only where it creates it (a `@catch`, which no
+    // later patch pairs): a filled read subscribes by a setup id, an unfilled one as it renders.
+    addSetupId(state, scopeId, id);
   }
 }
 

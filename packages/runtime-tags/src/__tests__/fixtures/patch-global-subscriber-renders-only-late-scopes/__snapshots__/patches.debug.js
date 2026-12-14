@@ -13,7 +13,7 @@
           "PatchText:#text/0": "b",
           "PatchText:#text/1": "B",
           "PatchSetup:": {
-            "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-subscriber-renders-only-late-scopes/tags/show-label.marko_0_$global_label#4": 0
+            "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-subscriber-renders-only-late-scopes/tags/show-label.marko_0_$global_label#4"
           }
         }
       }
@@ -36,7 +36,7 @@
           "PatchText:#text/0": "c",
           "PatchText:#text/1": "C",
           "PatchSetup:": {
-            "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-subscriber-renders-only-late-scopes/tags/show-label.marko_0_$global_label#4": 0
+            "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-subscriber-renders-only-late-scopes/tags/show-label.marko_0_$global_label#4"
           }
         }
       }

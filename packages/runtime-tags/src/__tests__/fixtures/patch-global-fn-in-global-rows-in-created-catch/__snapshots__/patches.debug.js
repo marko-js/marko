@@ -13,7 +13,7 @@
       "PatchChild:#childScope/0": {
         "PatchText:#text/0": "qkm",
         "PatchSetup:": {
-          "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/tags/fmt-view.marko_0_input#2_$global_brand#4": 0,
+          "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/tags/fmt-view.marko_0_input#2_$global_brand#4",
           "PatchWrite:input": {
             fn: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt")
           }
@@ -21,7 +21,7 @@
       }
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_3*shell"],
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2_$global_list#0:10": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2_$global_list#0:10",
       "PatchWrite:unit": "km",
       "PatchBind:fmt": _.a
     }
@@ -38,12 +38,12 @@
     list: [0, 1]
   },
   "PatchCatch:#text/0": {
-    "PatchBind:fmt": _.a = "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt",
+    "PatchBind:fmt": _.b = "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt",
     "PatchLoop:#text/0": [{
       "PatchChild:#childScope/0": {
         "PatchText:#text/0": "qkm",
         "PatchSetup:": {
-          "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/tags/fmt-view.marko_0_input#2_$global_brand#4": 0,
+          "PatchRender:": _.a = "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/tags/fmt-view.marko_0_input#2_$global_brand#4",
           "PatchWrite:input": {
             fn: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt")
           }
@@ -53,7 +53,7 @@
       "PatchChild:#childScope/0": {
         "PatchText:#text/0": "qkm",
         "PatchSetup:": {
-          "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/tags/fmt-view.marko_0_input#2_$global_brand#4": 0,
+          "PatchRender:": _.a,
           "PatchWrite:input": {
             fn: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt")
           }
@@ -61,9 +61,9 @@
       }
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_3*shell"],
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2_$global_list#0:10": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2_$global_list#0:10",
       "PatchWrite:unit": "km",
-      "PatchBind:fmt": _.a
+      "PatchBind:fmt": _.b
     }
   }
 }
@@ -77,12 +77,12 @@
     list: [0, 1]
   },
   "PatchCatch:#text/0": {
-    "PatchBind:fmt": _.a = "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt",
+    "PatchBind:fmt": _.b = "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt",
     "PatchLoop:#text/0": [{
       "PatchChild:#childScope/0": {
         "PatchText:#text/0": "rkm",
         "PatchSetup:": {
-          "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/tags/fmt-view.marko_0_input#2_$global_brand#4": 0,
+          "PatchRender:": _.a = "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/tags/fmt-view.marko_0_input#2_$global_brand#4",
           "PatchWrite:input": {
             fn: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt")
           }
@@ -92,7 +92,7 @@
       "PatchChild:#childScope/0": {
         "PatchText:#text/0": "rkm",
         "PatchSetup:": {
-          "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/tags/fmt-view.marko_0_input#2_$global_brand#4": 0,
+          "PatchRender:": _.a,
           "PatchWrite:input": {
             fn: _(["BranchScopes:#text/0"], "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt")
           }
@@ -100,9 +100,9 @@
       }
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_3*shell"],
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2_$global_list#0:10": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2_$global_list#0:10",
       "PatchWrite:unit": "km",
-      "PatchBind:fmt": _.a
+      "PatchBind:fmt": _.b
     }
   }
 }
@@ -118,7 +118,7 @@
   "PatchCatch:#text/0": {
     "PatchLoop:#text/0": [],
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2_$global_list#0:10": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2_$global_list#0:10",
       "PatchWrite:unit": "km",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt"
     }

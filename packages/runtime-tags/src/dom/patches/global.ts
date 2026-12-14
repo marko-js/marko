@@ -3,16 +3,15 @@ import { toArray } from "../../common/opt";
 import {
   AccessorPrefix,
   AccessorProp,
-  ClosureSubscriberProp,
   type EncodedAccessor,
   PatchKey,
   type Scope,
 } from "../../common/types";
-import { queueAsyncRender, queueEffect, queueRender } from "../queue";
+import { queueAsyncRender, queueEffect, queueRender, runId } from "../queue";
 import { _resumed } from "../resume";
 import { type SignalFn, subscribeToScopeSet } from "../signals";
-import { patchers, renderData, setupPatchers } from "./apply";
-import { _filled_id, joinCreated } from "./signals";
+import { patchers, renderData, pendingPatchesEnabled } from "./apply";
+import { _filled_id, pendingSince } from "./signals";
 
 declare module "./apply" {
   interface PatchValues {
@@ -22,7 +21,14 @@ declare module "./apply" {
 
 // Signals reading `$global`, by id, with the keys each reads (`""`: the whole object;
 // a `0` ends each member where one is nested).
-const globalSignals: Record<string, [SignalFn, (string | 0)[]]> = {};
+const globalSignals: Record<
+  string,
+  [
+    SignalFn,
+    (string | 0)[],
+    WeakMap<Scope[typeof AccessorProp.Global], number>?,
+  ]
+> = {};
 // The scopes subscribed to each signal, by its id, from every render on the page.
 const globalScopes: Record<string, Set<Scope> | undefined> = {};
 
@@ -37,12 +43,15 @@ export function _fill_global(
   patchers[PatchKey.Global] = patchGlobal;
   const resumed = _resumed[id] as SignalFn | undefined;
   keyed && (signal = keyed(signal, keys));
-  // A scope subscribes on resume, after this id's effect runs; one the document resumes (Generation
-  // `1`) after a flush renders what it missed instead, which queues that effect.
+  // A scope subscribes on resume or by a setup id, after this id's effect runs; one the document resumes
+  // (Generation `1`) after a flush renders what it missed instead, which queues that effect.
   _resumed[id] = (scope: Scope) => {
     if (
       renderData &&
-      scope[AccessorProp.Gen] === 1 &&
+      (scope[AccessorProp.Gen] === 1 ||
+        (pendingSince &&
+          (globalSignals[id][2]?.get(scope[AccessorProp.Global]) || 0) >
+            pendingSince)) &&
       !globalScopes[id]?.has(scope)
     ) {
       queueAsyncRender(scope, signal);
@@ -51,11 +60,6 @@ export function _fill_global(
     }
     subscribeToScopeSet(globalScopes, id, scope);
   };
-  // A scope a flush creates joins as a closure subscriber does (`PatchKey.Subscribers`).
-  (_resumed[id] as { [ClosureSubscriberProp.Join]?: (scope: Scope) => void })[
-    ClosureSubscriberProp.Join
-  ] = (scope) => subscribeToScopeSet(globalScopes, id, scope);
-  setupPatchers[PatchKey.Subscribers] = joinCreated;
   return (globalSignals[id] = [
     (scope: Scope) => {
       signal(scope);
@@ -183,6 +187,12 @@ function patchGlobal(
           )
         : globalSignals[id][1].some((key) => changed.includes(key as string))
     ) {
+      // A subscriber created after the change only catches up with its own render.
+      if (pendingPatchesEnabled)
+        (globalSignals[id][2] ||= new WeakMap()).set(
+          live[AccessorProp.Global],
+          runId,
+        );
       // Only this render's scopes: another's reads its own `$global`.
       globalScopes[id]?.forEach(
         (scope) =>

@@ -15,8 +15,7 @@
     ta: "g1 early",
     pb: 1,
     s: {
-      Sa0: 0,
-      Sa1: 0,
+      i: "a0 a1",
       we: "early"
     },
     cAb: {
@@ -27,8 +26,7 @@
     ta: "g1 late",
     pb: 1,
     s: {
-      Sa4: 0,
-      Sa5: 0,
+      i: "a4 a5",
       we: "late"
     },
     cAb: {

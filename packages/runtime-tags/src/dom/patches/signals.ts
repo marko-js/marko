@@ -10,6 +10,7 @@ import {
   PatchKey,
   ReservedId,
   type Scope,
+  SignalKey,
 } from "../../common/types";
 import { queueRender, runId } from "../queue";
 import { _resumed, _var_resume } from "../resume";
@@ -63,11 +64,12 @@ export function _fill_var_resume<T extends Signal<unknown>>(
   patchFills[id] = signal;
   return _var_resume(id, signal);
 }
-// Debug only: set while a created `<await>` body's pending patches apply (`_fill_let`).
-export let pendingFills: unknown;
-export function setPendingFills(on: unknown) {
-  pendingFills = on;
+// While applying a superseded response, the run that received the waiting body.
+export let pendingSince = 0;
+export function setPendingSince(value: number) {
+  pendingSince = value;
 }
+
 export function _fill_let<T>(
   key: string,
   id: EncodedAccessor,
@@ -75,28 +77,18 @@ export function _fill_let<T>(
   fillFn?: SignalFn | 0,
 ) {
   const signal = fill(key, _let<T>(id, fn), id, fillFn);
-  if (MARKO_DEBUG) {
-    // A fill pending patches apply is the initial value until its scope's render sets it again in
-    // that run, as a later fill's parked render does: optimized builds take it too.
-    const valueAccessor = (id as string).slice(
-      0,
-      (id as string).lastIndexOf("/"),
-    );
-    const applyFill = patchFills[key];
-    const filled = new WeakMap<Scope, number>();
-    patchFills[key] = (scope, value) => {
-      if (pendingFills) filled.set(scope, runId);
-      applyFill(scope, value);
-    };
-    return ((scope: Scope, value: T) => {
-      if (scope[AccessorProp.Gen] === runId && filled.get(scope) === runId) {
-        scope[valueAccessor] = value;
-        fn?.(scope);
-        return value;
-      }
-      return signal(scope, value);
-    }) as typeof signal;
+  // Give a live owner the first write. The default must still precede children reading this let.
+  const applyFill = patchFills[key];
+  function initialize(scope: Scope, value: unknown) {
+    const accessor = MARKO_DEBUG
+      ? (id as string).slice(0, (id as string).lastIndexOf("/"))
+      : decodeAccessor(id as number);
+    if (!(accessor in scope)) applyFill(scope, value);
   }
+  patchFills[key] = (scope, value) =>
+    pendingSince
+      ? queueRender(scope, initialize, SignalKey.InitialValue, value)
+      : applyFill(scope, value);
   return signal;
 }
 // A fill is the controller's value, never an assignment the handler takes. As its scope first
@@ -228,6 +220,12 @@ export function _closure_get(
   // A created scope holds its flush's values, so its setup envelope's subscriber joins the owner's
   // set without main's resume, which renders what changed since the document's HTML.
   registered[ClosureSubscriberProp.Join] = (scope: Scope) => {
+    if (pendingSince) {
+      // Only a nested scope can have missed the early join and its owner's later renders.
+      if (!(closureSignal[ClosureSignalProp.SignalIndexAccessor] in scope))
+        closureSignal(scope, 1);
+      return;
+    }
     scope[closureSignal[ClosureSignalProp.SignalIndexAccessor]] =
       closureSignal[ClosureSignalProp.Index];
     subscribeToScopeSet(
@@ -244,7 +242,7 @@ export function _closure_get(
   return closureSignal;
 }
 
-export const joinCreated = (scope: Scope, id: string) =>
+const joinCreated = (scope: Scope, id: string) =>
   (_resumed[id] as CreatedSubscriber)[ClosureSubscriberProp.Join](scope);
 type CreatedSubscriber = {
   _: ReturnType<typeof _base_closure_get>;

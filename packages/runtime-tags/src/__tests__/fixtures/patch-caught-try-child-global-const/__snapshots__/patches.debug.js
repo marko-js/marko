@@ -18,7 +18,7 @@
         }
       }, 1],
       "PatchSetup:": {
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-child-global-const/tags/show-label.marko_0_$global_data#5": 0
+        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-child-global-const/tags/show-label.marko_0_$global_data#5"
       }
     }
   }
@@ -44,7 +44,7 @@
         }
       }, 1],
       "PatchSetup:": {
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-child-global-const/tags/show-label.marko_0_$global_data#5": 0
+        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-child-global-const/tags/show-label.marko_0_$global_data#5"
       }
     }
   }

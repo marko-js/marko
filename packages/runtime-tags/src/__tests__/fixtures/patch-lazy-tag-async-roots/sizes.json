@@ -9,12 +9,12 @@
       "brotli": 2188
     },
     "child.mjs": {
-      "min": 972,
-      "brotli": 520
+      "min": 1006,
+      "brotli": 534
     },
     "shared": {
-      "min": 8482,
-      "brotli": 3890
+      "min": 8503,
+      "brotli": 3914
     }
   },
   "html": {

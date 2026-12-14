@@ -5,7 +5,7 @@
     "PatchChild:BranchScopes:#text/0": {
       "PatchText:#text/0": "L",
       "PatchSetup:": {
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-await-state-caught-catch-held-global-unserialized-later-patch/template.marko_3_$global_label#0:16": 0
+        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-await-state-caught-catch-held-global-unserialized-later-patch/template.marko_3_$global_label#0:16"
       }
     }
   }
@@ -18,7 +18,7 @@
     "PatchChild:BranchScopes:#text/0": {
       "PatchText:#text/0": "M",
       "PatchSetup:": {
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-await-state-caught-catch-held-global-unserialized-later-patch/template.marko_3_$global_label#0:16": 0
+        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-await-state-caught-catch-held-global-unserialized-later-patch/template.marko_3_$global_label#0:16"
       }
     }
   }

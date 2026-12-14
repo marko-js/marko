@@ -8,7 +8,7 @@
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "qkm",
       "PatchSetup:": {
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/tags/panel.marko_0_fmt#4_$global_brand#6": 0,
+        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/tags/panel.marko_0_fmt#4_$global_brand#6",
         "PatchWrite:input_unit": "km",
         "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/tags/panel.marko_0/fmt"
       }
@@ -26,7 +26,7 @@
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "rkm",
       "PatchSetup:": {
-        "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/tags/panel.marko_0_fmt#4_$global_brand#6": 0,
+        "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/tags/panel.marko_0_fmt#4_$global_brand#6",
         "PatchWrite:input_unit": "km",
         "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/tags/panel.marko_0/fmt"
       }

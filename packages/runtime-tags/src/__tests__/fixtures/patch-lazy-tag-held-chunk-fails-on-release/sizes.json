@@ -13,8 +13,8 @@
       "brotli": 442
     },
     "badge.mjs": {
-      "min": 1248,
-      "brotli": 650
+      "min": 1282,
+      "brotli": 664
     },
     "child.mjs": {
       "min": 216,

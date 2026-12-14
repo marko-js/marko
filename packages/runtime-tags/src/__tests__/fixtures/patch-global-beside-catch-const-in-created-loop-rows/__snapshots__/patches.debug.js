@@ -6,7 +6,7 @@
   },
   "PatchCatch:#text/0": {
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-const-in-created-loop-rows/template.marko_3_$global_brand#0:12_unit#2:1": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-const-in-created-loop-rows/template.marko_3_$global_brand#0:12_unit#2:1",
       "PatchWrite:unit": "km"
     },
     "PatchLoop:#text/0": [{
@@ -25,7 +25,7 @@
   },
   "PatchCatch:#text/0": {
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-const-in-created-loop-rows/template.marko_3_$global_brand#0:12_unit#2:1": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-const-in-created-loop-rows/template.marko_3_$global_brand#0:12_unit#2:1",
       "PatchWrite:unit": "km"
     },
     "PatchLoop:#text/0": [{
@@ -43,7 +43,7 @@
   },
   "PatchCatch:#text/0": {
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-const-in-created-loop-rows/template.marko_3_$global_brand#0:12_unit#2:1": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-const-in-created-loop-rows/template.marko_3_$global_brand#0:12_unit#2:1",
       "PatchWrite:unit": "km"
     },
     "PatchLoop:#text/0": [{

@@ -8,7 +8,7 @@
     xc: new Error("x"),
     ta: "g1",
     s: {
-      Sa1: 0
+      i: "a1"
     }
   }
 }
@@ -23,7 +23,7 @@
     xc: new Error("x"),
     ta: "g2",
     s: {
-      Sa1: 0
+      i: "a1"
     }
   }
 }

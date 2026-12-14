@@ -31,7 +31,7 @@
       }
     },
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_1_$global_label#0:11": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_1_$global_label#0:11",
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_1_input_v#0:3/subscribe": 0,
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_1_input_show#0:4/subscribe": 0,
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_1_input_items#0:5/subscribe": 0
@@ -86,7 +86,7 @@
       }
     },
     "PatchSetup:": {
-      "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_1_$global_label#0:11": 0,
+      "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_1_$global_label#0:11",
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_1_input_v#0:3/subscribe": 0,
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_1_input_show#0:4/subscribe": 0,
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_1_input_items#0:5/subscribe": 0

@@ -16,8 +16,13 @@ import {
   findTryWithPlaceholder,
   startAwait,
 } from "../control-flow";
-import { queueAsyncRender, queueLateRender, queueRender } from "../queue";
-import { _resumed, type PatchResponse } from "../resume";
+import {
+  queueAsyncRender,
+  queueLateRender,
+  queueRender,
+  runId,
+} from "../queue";
+import type { PatchResponse } from "../resume";
 import {
   enablePendingPatches,
   patchers,
@@ -27,14 +32,14 @@ import {
 } from "./apply";
 import { createAwaitBranch } from "./await.feat";
 import { installSetupEntry } from "./setup-entry";
-import { setPendingFills } from "./signals";
+import { pendingSince, setPendingSince } from "./signals";
 
 declare module "../../common/types" {
   interface BranchScope {
-    // A created body whose value the client settles, until that value sets it up: the
-    // response its patches came from, and the patches.
+    // A created body whose value the client settles, until that value sets it up: its
+    // response, patches and the run that received them.
     [AccessorProp.PendingPatches]:
-      | [PatchResponse, PatchValues[typeof PatchKey.Child][]]
+      | [PatchResponse, PatchValues[typeof PatchKey.Child][], number]
       | undefined;
   }
 }
@@ -119,9 +124,6 @@ setupPatchers[PatchKey.Pending] = patchers[PatchKey.Pending] = (
   pending(scope, accessor, value);
 };
 
-// Whether the pending patches applying are not their page's latest response's: a body they
-// create then joins its owners as a resumed scope does, rendering what changed since.
-let stale: unknown;
 const applyChild = patchers[PatchKey.Child]!;
 patchers[PatchKey.Child] = (scope, link, value) => {
   const accessor = link.slice(AccessorPrefix.BranchScopes.length);
@@ -158,7 +160,11 @@ patchers[PatchKey.Child] = (scope, link, value) => {
           link,
         ]);
       }
-      awaitBranch[AccessorProp.PendingPatches] = [response, [value]];
+      awaitBranch[AccessorProp.PendingPatches] = [
+        response,
+        [value],
+        pendingSince || runId,
+      ];
     }
   } else {
     applyChild(scope, link, value);
@@ -171,12 +177,11 @@ function applyPendingPatches(
   body: BranchScope,
   [scope, link]: [Scope, string],
 ) {
-  const [response, patches] = body[AccessorProp.PendingPatches]!;
+  const [response, patches, received] = body[AccessorProp.PendingPatches]!;
   const latest = renderData[RenderDataProp.PatchResponse];
   body[AccessorProp.PendingPatches] = undefined;
   renderData[RenderDataProp.PatchResponse] = response;
-  stale = response !== latest;
-  if (MARKO_DEBUG) setPendingFills(1);
+  setPendingSince(response !== latest ? received : 0);
   try {
     for (const patch of patches) patchers[PatchKey.Child]!(scope, link, patch);
   } catch (error) {
@@ -185,13 +190,11 @@ function applyPendingPatches(
     if (MARKO_DEBUG) console.error(error);
   } finally {
     renderData[RenderDataProp.PatchResponse] = latest;
-    stale = 0;
-    if (MARKO_DEBUG) setPendingFills(0);
+    setPendingSince(0);
   }
 }
 
-// A body's subscribers join its owners' sets as its patches wait: as a created scope's (`Join`)
-// where those are the latest response's, else as a resumed scope's (`_resumed`).
+// Join before the body settles so its owners can queue later renders.
 function joinSubscribers(body: BranchScope, setup: Scope | undefined) {
   for (const key in setup) {
     if (
@@ -199,9 +202,11 @@ function joinSubscribers(body: BranchScope, setup: Scope | undefined) {
         ? key.startsWith(PatchKey.Subscribers)
         : key[0] === PatchKey.Subscribers
     ) {
-      const id = key.slice(PatchKey.Subscribers.length);
-      if (stale) (_resumed[id] as (scope: Scope) => void)(body);
-      else setupPatchers[PatchKey.Subscribers]!(body, id, "");
+      setupPatchers[PatchKey.Subscribers]!(
+        body,
+        key.slice(PatchKey.Subscribers.length),
+        "",
+      );
     }
   }
 }

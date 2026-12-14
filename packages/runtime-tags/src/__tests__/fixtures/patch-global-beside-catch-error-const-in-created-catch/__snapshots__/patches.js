@@ -7,7 +7,7 @@
   ka: {
     ta: "qearly!",
     s: {
-      Sa0: 0,
+      i: "a0",
       we: "early!"
     }
   }
@@ -22,7 +22,7 @@
   ka: {
     ta: "rearly!",
     s: {
-      Sa0: 0,
+      i: "a0",
       we: "early!"
     }
   }
