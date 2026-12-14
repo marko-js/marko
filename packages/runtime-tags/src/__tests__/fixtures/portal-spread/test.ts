@@ -9,6 +9,9 @@ function toggle(document: Document) {
 function check(className: string) {
   return (document: Document) => {
     const el = document.getElementById("a")!;
+    const partial = document.getElementById("partial")!;
+    assert.equal(partial.dataset.other, "yes");
+    assert.equal(partial.className, "keep");
     assert.equal(el.dataset.mode, "extra");
     assert.equal(el.className, className);
     assert.equal(el.style.getPropertyValue("--x"), "1");

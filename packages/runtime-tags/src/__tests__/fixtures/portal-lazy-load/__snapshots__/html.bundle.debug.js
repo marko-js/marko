@@ -4,6 +4,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_n__closures = new Set();
 	_portal_class("body", "lazy-open");
+	_portal_style_item("body", "--child", "1");
 	const $portal_mask = _portal_attr("body", "data-n", input.n);
 	_portal_resume($scope0_id, "__tests__/child.marko_0_#portal_resume#0/portal", 1, { "Portal:0": $portal_mask }, $wg__input_n);
 	_portal_body("body", () => {
@@ -21,13 +22,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let n = 1;
 	let show = true;
+	_portal_class("body", "root");
+	_portal_style_item("body", "--base", "1");
+	_portal_attr("body", "data-root", "yes");
 	_if(() => {
 		if (show) {
 			const $scope1_id = _scope_id();
 			_set_scope_reason(2);
 			const $childScope = _peek_scope_id();
 			$Child_withLoadAssets({ n });
-			_scope($scope1_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", "4:2");
+			_scope($scope1_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", "5:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/0");

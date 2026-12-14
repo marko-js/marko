@@ -62,7 +62,18 @@ document.getElementById(id).click();
 ```
 ## Change
 ```
-UPDATE: body[class] "lazy-open" => ""
+UPDATE: body[class] "root lazy-open" => "root"
 UPDATE: body[data-n] "2" => null
+UPDATE: body[style] "--base: 1; --child: 1;" => "--base: 1;"
 REMOVE: div
+```
+
+# Update
+```js
+assert.ok(body.classList.contains("root"));
+assert.ok(!body.classList.contains("lazy-open"));
+assert.equal(body.dataset.root, "yes");
+assert.equal(body.dataset.n, undefined);
+assert.equal(body.style.getPropertyValue("--base"), "1");
+assert.equal(body.style.getPropertyValue("--child"), "");
 ```

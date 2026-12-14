@@ -46,9 +46,22 @@
     if (!e) throw new Error(
       "The `<portal>` target \"body\" did not match any element in the document."
       );
+    if (e.classList.contains("root")) throw new Error(
+      "The class `root` is already present on `<portal=\"body\">`.");
     if (e.classList.contains("lazy-open")) throw new Error(
       "The class `lazy-open` is already present on `<portal=\"body\">`.");
-    e.classList.add("lazy-open");
+    e.classList.add("root", "lazy-open");
+    if (e.style.getPropertyValue("--base")) throw new Error(
+      "The style property `--base` is already set on `<portal=\"body\">`."
+      );
+    e.style.setProperty("--base", "1");
+    if (e.style.getPropertyValue("--child")) throw new Error(
+      "The style property `--child` is already set on `<portal=\"body\">`."
+      );
+    e.style.setProperty("--child", "1");
+    if (e.hasAttribute("data-root")) throw new Error(
+      "The attribute `data-root` is already set on `<portal=\"body\">`.");
+    e.setAttribute("data-root", "yes");
     if (e.hasAttribute("data-n")) throw new Error(
       "The attribute `data-n` is already set on `<portal=\"body\">`.");
     e.setAttribute("data-n", "1")

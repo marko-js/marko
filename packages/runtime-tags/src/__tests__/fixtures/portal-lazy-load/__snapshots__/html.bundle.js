@@ -4,6 +4,7 @@ var child_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_n__closures = /* @__PURE__ */ new Set();
 	_portal_class("body", "lazy-open");
+	_portal_style_item("body", "--child", "1");
 	const $portal_mask = _portal_attr("body", "data-n", input.n);
 	_portal_resume($scope0_id, "a0", 1, { "S0": $portal_mask }, $wg__input_n);
 	_portal_body("body", () => {
@@ -21,6 +22,9 @@ var template_default = _template("b", (input) => {
 	const $scope0_id = _scope_id();
 	let n = 1;
 	let show = true;
+	_portal_class("body", "root");
+	_portal_style_item("body", "--base", "1");
+	_portal_attr("body", "data-root", "yes");
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
@@ -34,7 +38,7 @@ var template_default = _template("b", (input) => {
 	_html(`<button id=inc>+</button>${_el_mark($scope0_id, "b")}<button id=toggle>Toggle</button>${_el_mark($scope0_id, "c")}`);
 	_script($scope0_id, "b0");
 	_scope($scope0_id, {
-		d: n,
-		e: show
+		e: n,
+		f: show
 	});
 }, 1);

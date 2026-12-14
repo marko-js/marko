@@ -1,6 +1,6 @@
 // template.marko
-const $template = "<html lang=en><head><title>x</title></head><body></body></html>";
-const $walks = "b";
+const $template = "";
+const $walks = "";
 function $portal_cleanup($scope) {
 	const el = document.body;
 	el.classList.remove("dup");
@@ -17,4 +17,4 @@ function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_class_add(document.body, "dup");
 }
-var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b", $setup);
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", "", "", $setup);

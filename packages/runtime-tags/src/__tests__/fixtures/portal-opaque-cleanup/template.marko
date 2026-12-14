@@ -1,0 +1,7 @@
+<let/open=true/>
+<let/style="color:red;--x:1"/>
+<button id="toggle" onClick() { open = !open }>toggle</button>
+<button id="update" onClick() { style = "color:blue;--x:1" }>update</button>
+<if=open>
+  <portal="body" class={ "one two": open } style=style/>
+</if>

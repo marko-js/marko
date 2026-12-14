@@ -1,11 +1,15 @@
 <button id=go>go</button><!--M_$1 #button/0-->
-<div id=a title=blue class=light style=color:red></div><!--M_$1 #div/1-->
+<div id=a title=blue class=light style=color:red></div><!--M_$1 #div/1--><input
+  value=test id=partial title=hint><!--M_$1 #input/2-->
 <script>
   WALKER_RUNTIME("M")("_");
   M._.r = [_ => [1, {
+      "ControlledHandler:#input/2": _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/portal-spread/template.marko_0/valueChange"
+        ),
       open: !0
     }],
-    "packages/runtime-tags/src/__tests__/fixtures/portal-spread/template.marko_0_open#3 1 packages/runtime-tags/src/__tests__/fixtures/portal-spread/template.marko_0 1"
+    "packages/runtime-tags/src/__tests__/fixtures/portal-spread/template.marko_0_open#5 1 packages/runtime-tags/src/__tests__/fixtures/portal-spread/template.marko_0 1"
   ];
   ((e = document.getElementById("a")) => {
     if (!e) throw new Error(
@@ -23,6 +27,20 @@
     if (e.hasAttribute("data-mode")) throw new Error(
       "The attribute `data-mode` is already set on `<portal=\"#a\">`.");
     e.setAttribute("data-mode", "extra")
+  })();
+  ((e = document.getElementById("partial")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#partial\" did not match any element in the document."
+      );
+    e["0c"] ||= Array.from(e.classList);
+    e["0a"] ||= new Set(e.getAttributeNames());
+    if (e.classList.contains("keep")) throw new Error(
+      "The class `keep` is already present on `<portal=\"#partial\">`.");
+    e.classList.add("keep");
+    if (e.hasAttribute("data-other")) throw new Error(
+      "The attribute `data-other` is already set on `<portal=\"#partial\">`."
+      );
+    e.setAttribute("data-other", "yes")
   })();
   M._.w()
 </script>

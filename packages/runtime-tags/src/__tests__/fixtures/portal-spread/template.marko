@@ -1,4 +1,7 @@
 <let/open=true/>
 <button id="go" onClick() { open = !open }>go</button>
-<div id="a" ...(open ? { title: "blue", class: "light", style: "color:red" } : { title: "red" })/>
+<div id="a" ...(open ? { title: "blue", class: "light", style: "color:red" } : {})/>
 <portal="#a" data-mode="extra" class="extra" style="--x:1!important"/>
+<let/value="test"/>
+<input id="partial" ...(open ? { title: "hint" } : {}) value:=value/>
+<portal="#partial" data-other="yes" class="keep"/>

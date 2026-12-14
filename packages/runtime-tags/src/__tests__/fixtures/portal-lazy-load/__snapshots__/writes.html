@@ -17,8 +17,8 @@
   };
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
-    d: 1,
-    e: !0
+    e: 1,
+    f: !0
   }, {
     b: _(3)
   }], "b0 1"];
@@ -33,8 +33,9 @@
     for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
     m(document.body, "b", 2);
   })();
-  ((e = document.body) => (e.classList.add("lazy-open"), e.setAttribute(
-    "data-n", "1")))();
+  ((e = document.body) => (e.classList.add("root", "lazy-open"), e.style
+    .setProperty("--base", "1"), e.style.setProperty("--child", "1"), e
+    .setAttribute("data-root", "yes"), e.setAttribute("data-n", "1")))();
   M._.b._a.push(1);
   M._.j.b = _ => {
     (b => b.splice(b.indexOf(1), 1, "a1 5 _p 4"))(M._.b._a)

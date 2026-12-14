@@ -4,6 +4,7 @@ const $walks = "";
 function $portal_cleanup($scope) {
 	const el = document.body;
 	el.classList.remove("lazy-open");
+	el.style.removeProperty("--child");
 	if ($scope["Portal:0"] & 1) el.removeAttribute("data-n");
 }
 _script("__tests__/child.marko_0_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
@@ -15,6 +16,7 @@ function $setup($scope) {
 		_portal_claim(document.body);
 		_portal_cleanup($scope, $portal_cleanup);
 		_debug_portal_class_add(document.body, "lazy-open");
+		_portal_style_add(document.body, "--child", "1");
 		$portal($scope, document.body);
 	});
 }
@@ -29,6 +31,12 @@ var child_default = /*@__PURE__*/ _template("__tests__/child.marko", "", "", $se
 // template.marko
 const $template = "<!><!><button id=inc>+</button><button id=toggle>Toggle</button>";
 const $walks = "b%b b b";
+function $portal_cleanup($scope) {
+	const el = document.body;
+	el.classList.remove("root");
+	el.style.removeProperty("--base");
+	el.removeAttribute("data-root");
+}
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 let $load_Child_tag_input_n = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_n.mjs"));
 const $if_content__n = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $load_Child_tag_input_n($scope["#childScope/1"], $scope._.n));
@@ -36,9 +44,9 @@ const $if_content__setup = ($scope) => {
 	$if_content__n._($scope);
 	$load_Child_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 };
-const $n = /*@__PURE__*/ _let("n/3", $if_content__n);
+const $n = /*@__PURE__*/ _let("n/4", $if_content__n);
 const $if = /*@__PURE__*/ _if("#text/0", "<!><!><!>", "b%/&", $if_content__setup);
-const $show = /*@__PURE__*/ _let("show/4", ($scope) => $if($scope, $scope.show ? 0 : 1));
+const $show = /*@__PURE__*/ _let("show/5", ($scope) => $if($scope, $scope.show ? 0 : 1));
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$n($scope, +$scope.n + 1);
@@ -48,6 +56,11 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	});
 });
 function $setup($scope) {
+	_portal_claim(document.body);
+	_portal_cleanup($scope, $portal_cleanup);
+	_debug_portal_class_add(document.body, "root");
+	_portal_style_add(document.body, "--base", "1");
+	_debug_portal_attr_add(document.body, "data-root", "yes");
 	$n($scope, 1);
 	$show($scope, true);
 	$setup__script($scope);
