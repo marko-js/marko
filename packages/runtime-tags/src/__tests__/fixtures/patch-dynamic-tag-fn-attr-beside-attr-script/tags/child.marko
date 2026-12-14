@@ -1,0 +1,9 @@
+<p>${input.y}</p>
+<pre/log/>
+<script>
+  const el = log();
+  const f = input.fn;
+  el.textContent = f();
+  console.log((el.f === f ? "same:" : "new:") + f());
+  el.f = f;
+</script>

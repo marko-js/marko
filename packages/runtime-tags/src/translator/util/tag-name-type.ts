@@ -141,6 +141,11 @@ export default function analyzeTagNameType(tag: t.NodePath<t.MarkoTag>) {
   return extra[kTagNameDynamic] ? TagNameType.DynamicTag : extra.tagNameType!;
 }
 
+// A tag rendered by its name's value, whose expression its name and inputs share.
+export function isDynamicTagExtra(extra: t.NodeExtra) {
+  return !!(extra as t.MarkoTagExtra)[kTagNameDynamic];
+}
+
 /** A native element by its name alone: the tag lookup's verdict on a string, or
  * a template literal without expressions. Loads no template, so pre-analyze may ask. */
 export function isStaticNativeTag(tag: t.NodePath<t.MarkoTag>) {

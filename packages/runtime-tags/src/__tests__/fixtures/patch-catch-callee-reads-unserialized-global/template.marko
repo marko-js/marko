@@ -1,0 +1,22 @@
+import GlobalLabel from "./tags/global-label.marko";
+import OtherLabel from "./tags/other-label.marko";
+static function boom(): never {
+  throw new Error("boom");
+}
+<define/Label><s>${$global.label}</s></define>
+<try>
+  <p>${input.fail ? boom() : "ok"}</p>
+  <@catch><global-label/></@catch>
+</try>
+<try>
+  <p>${input.fail ? boom() : "ok"}</p>
+  <@catch><Label/></@catch>
+</try>
+<try>
+  <p>${input.fail ? boom() : "ok"}</p>
+  <@catch><if=input.fail><b>${$global.label}</b></if></@catch>
+</try>
+<try>
+  <p>${input.fail ? boom() : "ok"}</p>
+  <@catch><${input.other ? OtherLabel : GlobalLabel}/></@catch>
+</try>

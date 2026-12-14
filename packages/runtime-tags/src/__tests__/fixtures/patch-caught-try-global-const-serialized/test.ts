@@ -1,0 +1,12 @@
+import type { TestConfig } from "../../main.test";
+
+const g = (fail: boolean, label: string) => ({
+  $global: { fail, label, serializedGlobals: ["label"] },
+});
+
+// A caught `<try>`'s `@catch` reads a `<const>` of a `$global` key the page serializes: patches
+// changing the key update it.
+export const config: TestConfig = {
+  patches: true,
+  steps: [g(true, "a"), g(true, "b"), g(true, "c")],
+};

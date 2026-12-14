@@ -15,9 +15,11 @@ import {
   type BranchScope,
   type EncodedAccessor,
   NodeType,
+  RenderDataProp,
   ResumeSymbol,
   type Scope,
 } from "../common/types";
+import type { FlushDone } from "./patches/apply";
 import { runEffects } from "./queue";
 import { setParentBranch } from "./renderer";
 import { destroyScope } from "./scope";
@@ -29,7 +31,7 @@ type ResumeFn = (ctx: SerializeContext) => 0 | (Scope | number)[];
 type ResumeData = (string | number | Record<string, number> | ResumeFn)[] & {
   n?: number;
 };
-interface SerializeContext {
+export interface SerializeContext {
   (data: number | (Scope | number)[], registryId?: string): unknown;
   _: Record<string, unknown>;
 }
@@ -60,18 +62,54 @@ export interface RenderData {
   j?: never;
   // Await counter lookup
   p?: Record<string | number, AwaitCounter>;
+  // The server build a patch page's document named (`setPatchBuild`).
+  [RenderDataProp.PatchBuild]?: string;
+  // The server's account of what this render holds: the opaque token its
+  // last patch response ended with, sent with the next request.
+  [RenderDataProp.HeldShells]?: string;
+  // Its last patch response, which the next one stops: what it left waiting
+  // never applies once it stopped.
+  [RenderDataProp.PatchResponse]?: PatchResponse;
 }
+// A patch response's token, which its change marks hold: it holds the response's
+// stop until it stops, which empties every slot.
+export type PatchResponse = [
+  stop?: () => void,
+  // The form a submit sent, until it resets.
+  form?: HTMLFormElement | 0,
+  // What holds that reset: unset until the main stream's content applies, the
+  // pending `<await>` body holding the form, or `0` once the form's content applied.
+  held?: BranchScope | 0,
+  // Its waiting flushes (`patches/ready`), each its ready ids and text, in order,
+  // then the apply and the done they run by.
+  waiting?: [readyIds: string[], flush: string][],
+  apply?: (flush: string, done: FlushDone) => void,
+  done?: FlushDone,
+];
 type RegisteredFn<S extends Scope = Scope> = (scope: S) => void;
 type Resolve = (value?: unknown) => void;
 
 export const _resumed: Record<string, unknown> = {};
-let curRenders: Renders;
+
+// Written only by the bind features that compare a function's identity: resume
+// records what it revives per owner, for a plain-id bind to resolve through.
+export let boundFnRevive:
+  | undefined
+  | ((registryId: string, owner: Scope) => unknown);
+export function installBoundFnRevive(
+  revive: NonNullable<typeof boundFnRevive>,
+) {
+  boundFnRevive = revive;
+}
+export let curRenders: Renders;
 let embedRenders:
   | undefined
   | Map<Text, [renderId: string, scopes: Record<string | number, Scope>]>;
 // Each ready id's load entry ran (1, tested by identity), or the load triggers waiting on it.
 // Only `ready()` and `onReady()` assign it, so apps without lazy tags fold its users.
 let readyIds: undefined | Record<string, 1 | Resolve[]>;
+let patchReady: undefined | (() => void);
+let patchReadyFailed: undefined | ((readyId: string) => void);
 // Lazy load support latch, set by `lazy.feat`, which an entry reaching lazy
 // tags imports ahead of resume; other pages fold it and the retention away.
 let lazyEnabled: undefined | 1;
@@ -87,16 +125,30 @@ export function ready(readyId: string) {
   for (const renderId in curRenders) {
     runResumeEffects(curRenders[renderId]);
   }
+  patchReady?.();
 }
 
-// A lazy module that never arrives leaves its channel's resume data pending;
-// its load entry, which runs once, reports it in debug builds only.
+export function installReady(
+  onReady: () => void,
+  onFail: (readyId: string) => void,
+) {
+  patchReady = onReady;
+  patchReadyFailed = onFail;
+}
+
+// A lazy module that never arrives leaves its channel's resume data pending; its load
+// entry, which runs once, reports it in debug builds, and to a patch page's waiting flushes.
 export function readyFailed(readyId: string) {
   if (MARKO_DEBUG) {
     console.error(
       `The lazy module for "${readyId}" failed to load; its server-rendered content cannot become interactive.`,
     );
   }
+  patchReadyFailed?.(readyId);
+}
+
+export function isReady(readyId: string) {
+  return readyIds?.[readyId] === 1;
 }
 
 // Whether the load entry of `readyId` ran; until it does, `ready()` resolves it.
@@ -213,7 +265,9 @@ export function init(runtimeId = DEFAULT_RUNTIME_ID) {
         ) =>
           typeof data === "number"
             ? registryId
-              ? (_resumed[registryId] as RegisteredFn)(getScope(data))
+              ? boundFnRevive
+                ? boundFnRevive(registryId, getScope(data))
+                : (_resumed[registryId] as RegisteredFn)(getScope(data))
               : getScope(data)
             : applyScopes(data)) as SerializeContext;
         const createVisitBranches = (
@@ -593,6 +647,11 @@ export function _el(accessor: EncodedAccessor) {
 
 export function _el_resume(id: string, accessor: EncodedAccessor) {
   return (_resumed[id] = _el(accessor));
+}
+
+// Registers a function by reference: it stays registered only while code that ships reads it.
+export function _register<T>(id: string, factory: T) {
+  return (_resumed[id] = factory);
 }
 
 // A native dynamic tag's variable resumes off its parent's node visit, which

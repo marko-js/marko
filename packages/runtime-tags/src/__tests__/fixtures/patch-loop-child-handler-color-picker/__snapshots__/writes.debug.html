@@ -1,0 +1,56 @@
+<div class=color-picker>
+  <div class=color-picker-header style=background-color:navy>
+    <p>navy<!--M_$3 #text/1--></p>
+  </div><!--M_$3 #div/0-->
+  <div class=color-picker-footer>
+    <div class=color-picker-selection-container><!--M_[--><button type=button
+        class=color-picker-selection aria-label=navy
+        style=background-color:navy></button><!--M_$6 #button/0--><!--M_[5--><button
+        type=button class=color-picker-selection aria-label=crimson
+        style=background-color:crimson></button><!--M_$8 #button/0--><!--M_[7--><button
+        type=button class=color-picker-selection aria-label=tomato
+        style=background-color:tomato></button><!--M_$10 #button/0--><!--M_]4 #text/0 9--><input
+        aria-label="Hex value" placeholder="Hex value"><!--M_$4 #input/1-->
+    </div>
+  </div>
+</div>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      "#childScope/0": _(2)
+    }, {
+      "#childScope/0": _(3),
+      "#childScope/1": _(4)
+    }, 1, {
+      input_colorChange: _(2,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-child-handler-color-picker/tags/color-picker/index.marko_0/colorChange"
+        )
+    }, {
+      color: "navy",
+      _: _(4),
+      "#childScope/0": _(6)
+    }, {
+      input_onSelect: _(5,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-child-handler-color-picker/tags/color-picker-footer/index.marko_1/onSelect"
+        )
+    }, {
+      color: "crimson",
+      _: _(4),
+      "#childScope/0": _(8)
+    }, {
+      input_onSelect: _(7,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-child-handler-color-picker/tags/color-picker-footer/index.marko_1/onSelect"
+        )
+    }, {
+      color: "tomato",
+      _: _(4),
+      "#childScope/0": _(10)
+    }, {
+      input_onSelect: _(9,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-loop-child-handler-color-picker/tags/color-picker-footer/index.marko_1/onSelect"
+        )
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-loop-child-handler-color-picker/tags/color-picker-selection/index.marko_0_input_onSelect#4 6 8 10 packages/runtime-tags/src/__tests__/fixtures/patch-loop-child-handler-color-picker/tags/color-picker-footer/index.marko_0 4"
+  ];
+  M._.w()
+</script>

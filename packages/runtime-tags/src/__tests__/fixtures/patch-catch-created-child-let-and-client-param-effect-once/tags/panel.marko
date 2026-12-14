@@ -1,0 +1,9 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<try>
+  <p>${input.error ? boom(input.error) : "ok"}</p>
+  <@catch|err|>
+    <my-tag v=input.label/>
+  </@catch>
+</try>

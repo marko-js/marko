@@ -1,0 +1,19 @@
+// tags/child.marko
+const $for_content__input_b__OR__item = /*@__PURE__*/ _or(3, ($scope) => _text($scope.a, $scope._.f + $scope.c), "b1");
+const $for_content__input_b = /*@__PURE__*/ _for_closure(1, $for_content__input_b__OR__item, "b4", 8);
+const $for_content__setup = $for_content__input_b;
+const $for_content__$params = /* @__PURE__ */ _const(2, $for_content__input_b__OR__item);
+const $if_content__input_b = /*@__PURE__*/ _if_closure(0, 0, ($scope) => _text($scope.a, $scope._.f), "b0");
+const $if = /*@__PURE__*/ _if(0, "<i> </i>", "D ", $if_content__input_b);
+const $open = /*@__PURE__*/ _fill_let("b5", 7, ($scope) => $if($scope, $scope.h ? 0 : 1));
+const $setup__script$1 = _script("b3", ($scope) => _on($scope.c, "click", function() {
+	$open($scope, !$scope.h);
+}));
+const $for = /*@__PURE__*/ _for_of_unkeyed(1, "<p> </p>", "D ", $for_content__setup, $for_content__$params);
+const $input_items = ($scope, input_items) => $for($scope, [input_items]);
+
+// template.marko
+const $list = /*@__PURE__*/ _fill_let("a1", 5, ($scope) => $input_items($scope.a, $scope.f));
+const $setup__script = _script("a0", ($scope) => _on($scope.b, "click", function() {
+	$list($scope, $scope.f.concat("r"));
+}));

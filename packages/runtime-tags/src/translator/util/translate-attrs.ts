@@ -26,9 +26,14 @@ import {
   getSectionForBody,
   type Section,
 } from "./sections";
+import { shipsContentShell } from "./shell";
 import { getContentClosureValues, getResumeRegistryId } from "./signals";
 import { getLiteralName, toObjectProperty } from "./to-property-name";
-import { getScopeReasonStatement } from "./write-guard";
+import {
+  getReasonSection,
+  getScopeReasonStatement,
+  scopePageIdentifier,
+} from "./write-guard";
 
 type ContentKey = "renderBody" | "content";
 
@@ -370,6 +375,8 @@ function buildContent(body: t.NodePath<t.MarkoTagBody>) {
         getScopeReasonStatement(bodySection),
       );
 
+      // Content with no client renderer whose shell a patch ships passes `0`: a
+      // patch render registers it by that shell.
       return callRuntime(
         serialized ? "_content_resume" : "_content",
         t.stringLiteral(getResumeRegistryId(bodySection, "content")),
@@ -382,7 +389,9 @@ function buildContent(body: t.NodePath<t.MarkoTagBody>) {
             getAttributeTagParent(body.parentPath as t.NodePath<t.MarkoTag>),
           ),
         ),
-        serialized && getRegisteredLocals(bodySection),
+        serialized
+          ? getRegisteredLocals(bodySection)
+          : shipsContentShell(bodySection) && t.numericLiteral(0),
       );
     } else {
       // Nothing reads content whose renderer is elided, so it has no property.
@@ -406,12 +415,21 @@ function getRegisteredLocals(bodySection: Section) {
   const contentClosureValues = getContentClosureValues(bodySection);
   const localClosureValues = getLocalClosureValues(bodySection);
   if (contentClosureValues || localClosureValues) {
+    const locals = localClosureValues ? [localClosureValues] : [];
+    const values = t.arrayExpression([
+      ...locals,
+      ...(contentClosureValues?.levels || []),
+    ]);
+    // A patch render writes each closure the client reads, so it sends none.
     return t.arrowFunctionExpression(
       contentClosureValues ? [contentClosureValues.scope] : [],
-      t.arrayExpression([
-        ...(localClosureValues ? [localClosureValues] : []),
-        ...(contentClosureValues?.levels || []),
-      ]),
+      contentClosureValues?.written
+        ? t.conditionalExpression(
+            scopePageIdentifier(getReasonSection(bodySection.parent!)),
+            values,
+            t.arrayExpression(locals),
+          )
+        : values,
     );
   }
 }

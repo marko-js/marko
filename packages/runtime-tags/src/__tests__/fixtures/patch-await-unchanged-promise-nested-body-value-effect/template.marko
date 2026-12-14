@@ -1,0 +1,8 @@
+static const p = Promise.resolve("v");
+static const q = Promise.resolve("w");
+<await|v|=p>
+  <await|w|=q>
+    <const/twice=input.n * 2/>
+    <script>console.log("effect", v, w, twice)</script>
+  </await>
+</await>

@@ -1,0 +1,11 @@
+<let/error=undefined/>
+<text-area error=error>
+  <@actions>
+    <link-button href=input.href>
+      <@icon>
+        <i>x</i>
+      </@icon>
+    </link-button>
+  </@actions>
+</text-area>
+<button.toggle onClick() { error = error ? undefined : "bad" }>toggle</button>

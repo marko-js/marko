@@ -1,0 +1,11 @@
+<let/p=input.promise/>
+<button onClick() { p = new Promise(() => {}); }>hang</button>
+<try>
+  <@catch>
+    <em>caught</em>
+  </@catch>
+  <await|x|=p>
+    <p>${x}:${input.label}</p>
+  </await>
+</try>
+<b>${input.label}</b>

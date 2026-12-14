@@ -1,0 +1,12 @@
+<let/error=undefined/>
+<text-area error=error>
+  <@actions>
+    <icon-button>
+      <@icon>
+        <icon/>
+      </@icon>
+    </icon-button>
+  </@actions>
+</text-area>
+<button.toggle onClick() { error = error ? undefined : "bad" }>toggle</button>
+<p>${input.title}</p>

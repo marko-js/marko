@@ -1,0 +1,15 @@
+<div>
+  <label>${input.label}</label>
+  <textarea/$el value:=input.value onKeyDown=input.onKeyDown/>
+  <script>
+    const el = $el();
+    if (el.hasAttribute("autofocus")) el.focus();
+  </script>
+  <if=input.actions || input.error>
+    <div class="actions">
+      <if=input.error><span>${input.error}</span></if>
+      <${input.actions}/>
+    </div>
+  </if>
+</div>
+<return=$el>

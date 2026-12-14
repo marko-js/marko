@@ -9,6 +9,10 @@ export function isOutputHTML() {
   return getMarkoOpts().output === "html";
 }
 
+export function isPatch() {
+  return getMarkoOpts().patches;
+}
+
 export function isOutputDOM() {
   return getMarkoOpts().output === "dom";
 }
@@ -21,6 +25,8 @@ export function isOptimize() {
   return getMarkoOpts().optimize;
 }
 
+// An optimized id is `_` and a template id (a letter or `$` first): a flush
+// that waits for the module leads with the template id (`dom/patches/ready`).
 export function getReadyId(
   { filename }: t.BabelFile | TemplateFile = getFile(),
 ) {

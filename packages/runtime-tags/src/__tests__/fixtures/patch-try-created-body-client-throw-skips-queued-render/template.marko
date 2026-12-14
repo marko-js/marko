@@ -1,0 +1,13 @@
+static function log(message: string) {
+  console.log(`render ${message}`);
+  return message;
+}
+<if=input.show>
+  <let/outerOn=true/>
+  <button onClick() { outerOn = !outerOn }>outer</button>
+  <try>
+    <thrower/>
+    <span>${log(`in body ${outerOn}`)}</span>
+    <@catch|err|><b>${(err as Error).message}</b></@catch>
+  </try>
+</if>

@@ -1,0 +1,6 @@
+<let/open=true/>
+<if=open>
+  <const/unit=$global.unit/>
+  <for|i| of=[1, 2]><em>${unit}</em></for>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

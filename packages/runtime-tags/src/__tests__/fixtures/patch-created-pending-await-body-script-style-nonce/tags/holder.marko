@@ -1,0 +1,11 @@
+<if=input.show>
+  <try>
+    <@placeholder>loading</@placeholder>
+    <await|value|=input.promise>
+      <html-script>window.fromPending = 1</html-script>
+      <html-style>.x { color: red }</html-style>
+      <html-style ...input.attrs>.y { color: blue }</html-style>
+      <p>${value}</p>
+    </await>
+  </try>
+</if>

@@ -1,0 +1,12 @@
+<const/on=true/>
+<if=input.show>
+  <let/flip=input.start/>
+  <const/x=flip ? "X" : "x"/>
+  <const/n=flip/>
+  <const/Y=x + n/>
+  <if=on>
+    <i>${x}</i>
+    <b>${Y}</b>
+  </if>
+  <button onClick() { flip = false }>flip</button>
+</if>

@@ -1,0 +1,8 @@
+<if=input.show>
+  <await|value|=input.promise>
+    <html-script>window.fromAwait = 1</html-script>
+    <html-style>.x { color: red }</html-style>
+    <html-style ...input.attrs>.y { color: blue }</html-style>
+    <p>${value}</p>
+  </await>
+</if>

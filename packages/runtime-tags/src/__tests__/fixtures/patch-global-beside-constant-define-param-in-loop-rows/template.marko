@@ -1,0 +1,8 @@
+<let/open=true/>
+<define/Row|{ unit }|>
+  <em>${$global.brand + unit}</em>
+</define>
+<if=open>
+  <for|i| of=[1, 2]><Row unit="km"/></for>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

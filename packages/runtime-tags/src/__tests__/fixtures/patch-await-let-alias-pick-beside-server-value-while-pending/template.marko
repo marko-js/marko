@@ -1,0 +1,21 @@
+<const/on=true/>
+<try>
+  <section>
+    <if=input.show>
+      <await|o|=input.o>
+        <let/obj=o/>
+        <const/{ k, v }=obj/>
+        <const/m=v ? k : "x"/>
+        <const/a=input.a + ""/>
+        <const/out=m + a/>
+        <if=on>
+          <b>${out}</b>
+        </if>
+        <button onClick() { obj = { k: "K", v: false } }>flip</button>
+      </await>
+    </if>
+  </section>
+  <@placeholder>
+    <em>loading</em>
+  </@placeholder>
+</try>

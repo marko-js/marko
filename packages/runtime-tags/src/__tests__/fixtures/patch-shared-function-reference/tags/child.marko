@@ -1,0 +1,6 @@
+<script>
+  if (input.read !== input.api.read) {
+    throw new Error("Expected both references to read to match");
+  }
+  console.log(input.read());
+</script>

@@ -1,0 +1,53 @@
+# Render `{"show":false,"n":1,"$global":{"suffix":"a","serializedGlobals":["suffix"]}}`
+
+# Update `{"show":true,"n":1,"$global":{"suffix":"b","serializedGlobals":["suffix"]}}`
+```html
+<p>
+  1b
+</p>
+<button>
+  inc
+</button>
+```
+## Change
+```
+INSERT: p, button
+UPDATE: p::text " " => "1b"
+```
+
+# Update assertParagraphText
+
+# Update `{"show":true,"n":5,"$global":{"suffix":"c","serializedGlobals":["suffix"]}}`
+```html
+<p>
+  5c
+</p>
+<button>
+  inc
+</button>
+```
+## Change
+```
+UPDATE: p::text "1b" => "5c"
+```
+
+# Update assertParagraphText
+
+# Update
+```js
+document.querySelector("button").click();
+```
+```html
+<p>
+  6c
+</p>
+<button>
+  inc
+</button>
+```
+## Change
+```
+UPDATE: p::text "5c" => "6c"
+```
+
+# Update assertParagraphText

@@ -1,0 +1,26 @@
+// tags/my-for.marko
+const $template$1 = "<!><!><!>";
+const $walks$1 = "b%c";
+const $setup$1 = ($_) => {};
+const $for_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", 0, 0, 1);
+const $for_content__input_content = /*@__PURE__*/ _for_closure("#text/0", ($scope) => $for_content__dynamicTag($scope, $scope._.input_content, ($_) => [$scope["#LoopKey"]]), "__tests__/tags/my-for.marko_1_input_content#0:4/setup", 5);
+const $for_content__setup = $for_content__input_content;
+const $for = /*@__PURE__*/ _for_to_unkeyed("#text/0", "<!><!><!>", "b%", $for_content__setup);
+const $input_to = ($scope, input_to) => $for($scope, [input_to]);
+const $input = ($scope, input) => {
+	$input_to($scope, input.to);
+	$input_content($scope, input.content);
+};
+const $input_content = /*@__PURE__*/ _const("input_content", $for_content__input_content);
+var my_for_default = /*@__PURE__*/ _template("__tests__/tags/my-for.marko", $template$1, "b%c", 0, $input);
+
+// template.marko
+const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
+const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
+const $myfor_content__$params = ($scope, $params2) => _text($scope["#text/0"], $params2[0]);
+const $myfor_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", " ", " ", 0, $myfor_content__$params);
+function $setup($scope) {
+	$input_content($scope["#childScope/0"], $myfor_content($scope));
+	$input_to($scope["#childScope/0"], 5);
+}
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

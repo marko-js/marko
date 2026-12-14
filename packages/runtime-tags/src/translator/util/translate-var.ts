@@ -17,8 +17,9 @@ import {
   getRestKeyName,
   isRestReadByKey,
 } from "./get-declared-binding-expression";
-import { isOptimize } from "./marko-config";
+import { isOptimize, isPatch } from "./marko-config";
 import { some, type SortedOpt, toArray } from "./optional";
+import { pushDeclarationWrites } from "./patch/writers";
 import { insertStatementBefore } from "./replace-with-statements";
 import { importRuntime } from "./runtime";
 import { getSection, type Section } from "./sections";
@@ -72,13 +73,13 @@ export default function translateVar(
 
   addImplicitPatternKeys(tag.get("var"));
 
-  const declaration = t.variableDeclaration(kind, [
-    t.variableDeclarator(tagVar, initialValue),
-  ]);
   if (statements) {
-    statements.push(declaration);
+    statements.push(
+      t.variableDeclaration(kind, [t.variableDeclarator(tagVar, initialValue)]),
+    );
+    if (isPatch()) pushPatchWrites(statements, tagVar, varBinding);
   } else {
-    insertStatementBefore(tag, declaration);
+    insertDeclaration(tag, kind, tagVar, initialValue, varBinding);
   }
 }
 
@@ -153,6 +154,38 @@ export function addImplicitPatternKeys(pattern: t.NodePath<any>) {
   });
 }
 
+function insertDeclaration(
+  target: t.NodePath,
+  kind: "let" | "const",
+  id: t.LVal,
+  init: t.Expression,
+  binding?: Binding,
+) {
+  insertStatementBefore(
+    target,
+    t.variableDeclaration(kind, [t.variableDeclarator(id, init)]),
+  );
+  if (isPatch()) {
+    const writes: t.Statement[] = [];
+    pushPatchWrites(writes, id, binding);
+    for (const write of writes) insertStatementBefore(target, write);
+  }
+}
+
+// The patch writes a declaration's values make once they exist.
+function pushPatchWrites(
+  statements: t.Statement[],
+  id: t.LVal,
+  binding: Binding | undefined,
+) {
+  if (binding) pushDeclarationWrites(statements, binding);
+  forEachIdentifier(id, (name) => {
+    if (name.extra?.binding && name.extra.binding !== binding) {
+      pushDeclarationWrites(statements, name.extra.binding);
+    }
+  });
+}
+
 export function isTagVarAssigned(tag: t.NodePath<t.MarkoTag>) {
   return !!(
     tag.node.var!.type === "Identifier" &&
@@ -223,16 +256,13 @@ function translateAliasInSection(
 ) {
   const aliased = alias.aliasOf!;
   const value = getDeclaredBindingExpression(aliased);
-  insertStatementBefore(
+  insertDeclaration(
     getSectionTarget(tag, alias.section),
-    t.variableDeclaration(kind, [
-      t.variableDeclarator(
-        id,
-        alias.property === undefined
-          ? value
-          : toMemberExpression(value, alias.property, aliased.nullable),
-      ),
-    ]),
+    kind,
+    id,
+    alias.property === undefined
+      ? value
+      : toMemberExpression(value, alias.property, aliased.nullable),
   );
 }
 
@@ -255,14 +285,11 @@ function translateRest(
     inPlace = false;
   }
   const value = getDeclaredBindingExpression(from, inPlace);
-  insertStatementBefore(
+  insertDeclaration(
     target,
-    t.variableDeclaration(kind, [
-      t.variableDeclarator(
-        getRestPattern(rest, id, from, false),
-        inPlace ? value : withRestFallback(rest, from, value),
-      ),
-    ]),
+    kind,
+    getRestPattern(rest, id, from, false),
+    inPlace ? value : withRestFallback(rest, from, value),
   );
 }
 

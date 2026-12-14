@@ -1,0 +1,10 @@
+static function boom(): never {
+  throw new Error("boom");
+}
+<try>
+  <p>${input.fail ? boom() : "ok"}</p>
+  <@catch>
+    <b/el>caught</b>
+    <script>el().title = String($global.label)</script>
+  </@catch>
+</try>

@@ -1,0 +1,6 @@
+<let/open=true/>
+<if=open>
+  <const/unit="km"/>
+  <fmt-view fmt(b: string) { return b + unit; }/>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

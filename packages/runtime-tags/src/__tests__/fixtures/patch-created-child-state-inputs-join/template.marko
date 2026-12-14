@@ -1,0 +1,9 @@
+<if=input.error>
+  <let/q="q"/>
+  <let/r="r"/>
+  <button.q onClick() { q += "!" }>${q}</button>
+  <child a=q b=r/>
+</if>
+<else>
+  <p>ok</p>
+</else>

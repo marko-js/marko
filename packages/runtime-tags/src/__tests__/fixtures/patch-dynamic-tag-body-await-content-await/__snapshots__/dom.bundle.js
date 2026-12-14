@@ -1,0 +1,40 @@
+// tags/card.marko
+const $template = "<button class=toggle>toggle</button><!><!>";
+const $walks = " b%c";
+const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(0);
+const $if_content__input_content = /*@__PURE__*/ _if_closure(1, 0, ($scope) => $if_content__dynamicTag($scope, $scope._.e), "b0");
+const $if = /*@__PURE__*/ _if(1, "<!><!><!>", "b%", $if_content__input_content);
+const $open = /*@__PURE__*/ _fill_let("b2", 5, ($scope) => $if($scope, $scope.f ? 0 : 1));
+const $setup__script = _script("b1", ($scope) => _on($scope.a, "click", function() {
+	$open($scope, !$scope.f);
+}));
+function $setup($scope) {
+	$open($scope, true);
+	$setup__script($scope);
+}
+const $input = ($scope, input) => $input_content($scope, input.content);
+const $input_content = /*@__PURE__*/ _const(4, $if_content__input_content);
+var card_default = /*@__PURE__*/ _template("b", $template, $walks, $setup, $input);
+
+// template.marko
+const $inputinnerCardsection_content__input_note = /*@__PURE__*/ _closure_get(11, ($scope) => _text($scope.a, $scope._._._._.h), "a1", ($scope) => $scope._._._._, "a10", 0);
+const $inputinnerCardsection_content__setup = ($scope) => {
+	$inputinnerCardsection_content__input_note($scope);
+	$inputinnerCardsection_content__w($scope);
+};
+const $inputinnerCardsection_content__w = /*@__PURE__*/ _closure_get(12, ($scope) => _text($scope.b, $scope._.c), "a2", 0, "a4", 0);
+const $inputinnerCardsection_content = /*@__PURE__*/ _content$1("a0", "<em><!> <!></em>", "D%c%", $inputinnerCardsection_content__setup);
+_content_closures_resume($inputinnerCardsection_content);
+const $await_content2__dynamicTag = /*@__PURE__*/ _dynamic_tag(0, $inputinnerCardsection_content);
+const $await_content2__input_inner = /*@__PURE__*/ _closure_get(10, ($scope) => $await_content2__dynamicTag($scope, $scope._._._.g ? card_default : "section"), "a3", ($scope) => $scope._._._, "a9", 0);
+const $await_content2__setup = $await_content2__input_inner;
+const $await_content2__$params = /* @__PURE__ */ _const(2, /* @__PURE__ */ _closure($inputinnerCardsection_content__w));
+const $await_content2 = /*@__PURE__*/ _await_content(0, "<!><!><!>", "b%", $await_content2__setup);
+const $inputouterCarddiv_content__await_promise = /*@__PURE__*/ _await_promise(0, $await_content2__$params);
+const $inputouterCarddiv_content__input_w = /*@__PURE__*/ _closure_get(9, ($scope) => $inputouterCarddiv_content__await_promise($scope, $scope._._.f), "a6", ($scope) => $scope._._, "a8", 0);
+const $inputouterCarddiv_content__setup = ($scope) => {
+	$inputouterCarddiv_content__input_w($scope);
+	$await_content2($scope);
+};
+const $inputouterCarddiv_content = /*@__PURE__*/ _content$1("a5", "<!><!><!>", "b%", $inputouterCarddiv_content__setup);
+_content_closures_resume($inputouterCarddiv_content);

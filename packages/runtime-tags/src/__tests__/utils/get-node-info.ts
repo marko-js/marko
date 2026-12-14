@@ -1,4 +1,4 @@
-export function getNodePath(node: Node) {
+export function getNodePath(node: Node, runtimeId?: string) {
   const body = node.ownerDocument?.body;
   if (node === body) return node.nodeName.toLowerCase();
 
@@ -22,7 +22,10 @@ export function getNodePath(node: Node) {
             found = true;
           } else if (isText(child)) {
             hasOtherText = true;
-            if (!found) offset += child.length;
+            if (!found)
+              offset += runtimeId
+                ? normalizeStructuralIds(child.data, runtimeId).length
+                : child.length;
           }
         }
       }
@@ -102,11 +105,15 @@ function getUniqueName(el: HTMLElement) {
 }
 
 // Nodes under their parent, without their position among its children.
-export function getNodeSelector(nodes: Node[], parent: Node): string {
+export function getNodeSelector(
+  nodes: Node[],
+  parent: Node,
+  runtimeId?: string,
+): string {
   const names = nodes.map(getNodeName);
   if (parent === parent.ownerDocument?.body) return names.join(", ");
   const rhs = names.length === 1 ? names[0] : `:is(${names.join(", ")})`;
-  const parentPath = getNodePath(parent);
+  const parentPath = getNodePath(parent, runtimeId);
   return nodes.length === 1 && isText(nodes[0])
     ? parentPath + rhs
     : `${parentPath} > ${rhs}`;
@@ -183,3 +190,34 @@ function isComment(node: Node): node is Comment {
 function isEmptyTextNode(node: Node): node is Text {
   return isText(node) && !node.nodeValue;
 }
+
+// Structural ids differ by build (optimized `s<rid>…<declaration>`, debug `s<rid>-<key>-<accessor>_<site>-<name>`):
+// each is numbered by first appearance, so a duplicate stays visible.
+export function normalizeStructuralIds(
+  value: string,
+  runtimeId = "M",
+  withRenderIds?: boolean,
+  debug?: boolean,
+) {
+  const structural = String.raw`\bs${runtimeId}[\w-]*[A-Z_-][\w-]*`;
+  const seen = new Map<string, number>();
+  return value.replace(
+    new RegExp(
+      withRenderIds
+        ? structural + String.raw`|\b[cs]${runtimeId}_[0-9a-z]+\b`
+        : structural,
+      "g",
+    ),
+    (match) => {
+      // A debug site's accessor only labels it, and exclusive branches share sites.
+      const id = debug ? match.replace(debugSiteLabel, "-@") : match;
+      let n = seen.get(id);
+      if (n === undefined) seen.set(id, (n = seen.size));
+      return "M_" + n;
+    },
+  );
+}
+
+// A debug call site's accessor label, between `-` and `_<site>-`; a declaration
+// is last, numbered (`-<n>`) where its template repeats it.
+const debugSiteLabel = /-[A-Za-z][A-Za-z0-9]*_(?=\d+-(?!\d+$))/g;

@@ -1,0 +1,24 @@
+<let<null | { read(): string }>/held=null/>
+<let/shown="none"/>
+<try>
+  <await|data|=input.data>
+    <if=data.first>
+      <const/text="first:" + data.label/>
+      <child
+        actions={ read: () => text }
+        label=data.label
+        hold(actions: { read(): string }) { held = actions }
+      />
+    </if>
+    <else>
+      <const/text="second:" + data.label/>
+      <child
+        actions={ read: () => text }
+        label=data.label
+        hold(actions: { read(): string }) { held = actions }
+      />
+    </else>
+  </await>
+  <@placeholder><em>loading</em></@placeholder>
+</try>
+<button.call onClick() { shown = held!.read() }>${shown}</button>

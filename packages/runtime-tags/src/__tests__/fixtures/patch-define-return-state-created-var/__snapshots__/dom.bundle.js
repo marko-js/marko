@@ -1,0 +1,7 @@
+// template.marko
+const $if_content__value = _var_resume("a2", ($scope, value) => _text($scope.c, value));
+const $Thing_content__n = /*@__PURE__*/ _closure_get(6, ($scope) => _return($scope, $scope._.f), "a1");
+const $n = /*@__PURE__*/ _fill_let("a5", 5, /* @__PURE__ */ _closure($Thing_content__n));
+const $setup__script = _script("a4", ($scope) => _on($scope.b, "click", function() {
+	$n($scope, +$scope.f + 1);
+}));
