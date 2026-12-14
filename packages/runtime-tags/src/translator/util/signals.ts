@@ -49,6 +49,7 @@ import {
   isAssignedBindingExtra,
   isPureExpr,
   isRegisteredFnExtra,
+  isScopeBoundFn,
   type RegisteredFnExtra,
 } from "./references";
 import {
@@ -1283,7 +1284,7 @@ export function writeRegisteredFns() {
   for (const { node, extra } of registeredFns) {
     const { name, referencesScope } = extra;
     let fn: t.Statement;
-    if (referencesScope || extra.referencedLocalBindingsInFunction) {
+    if (isScopeBoundFn(extra)) {
       let params: (t.Identifier | t.Pattern)[];
       let prologue: t.Statement[] | undefined;
       if (extra.referencedLocalBindingsInFunction) {
@@ -1916,7 +1917,7 @@ function registerFnExpression(node: t.Function) {
     const id = extra.name;
     const referencesScope = extra.referencesScope;
     const referencedLocals = extra.referencedLocalBindingsInFunction;
-    if (isOutputHTML() && (referencesScope || referencedLocals)) {
+    if (isOutputHTML() && isScopeBoundFn(extra)) {
       // Reading this render's scope or locals, it registers where it is created.
       const fn = simplifyFunction(node) as
         | t.FunctionExpression
