@@ -6,12 +6,12 @@
     },
     "template.marko.page.mjs": {
       "min": 2020,
-      "brotli": 1051
+      "brotli": 1050
     },
     "route-pg.mjs": {
       "total": {
-        "min": 2762,
-        "brotli": 1303
+        "min": 2785,
+        "brotli": 1310
       },
       "files": {
         "tags/tab-editor.marko": 288,
@@ -19,8 +19,8 @@
       }
     },
     "shared": {
-      "min": 7702,
-      "brotli": 3665
+      "min": 7721,
+      "brotli": 3674
     }
   },
   "html": {
