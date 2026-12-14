@@ -6,3 +6,5 @@
     <span>modal</span>
   </portal>
 </if>
+<aside id="first"/><aside id="second"/>
+<portal="aside:not(.taken)" class="taken" onClick(e, el) { el.setAttribute("data-hit","yes") }/>

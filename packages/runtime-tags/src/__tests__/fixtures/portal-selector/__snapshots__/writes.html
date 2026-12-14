@@ -1,13 +1,15 @@
 <button id=go>go</button><!--M_$1 a-->
 <div id=a></div>
 <div id=b></div><!--M_[--><!--M_]1 b 2-->
+<aside id=first></aside>
+<aside id=second></aside>
 <t hidden M_=b><!--M_[--><span>modal</span><!--M_]2 b 3--></t>
 <script>
   WALKER_RUNTIME("M")("_");
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
-    c: !0
-  }], "a1 2 a2 2 a3 1"];
+    d: !0
+  }], "a2 2 a3 2 a4 1"];
   ((t0 = document.querySelector("div:not(.taken)")) => {
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
@@ -24,7 +26,12 @@
     ((e = t0) => (e["0c"] ||= Array.from(e.classList), e.classList.add(
       "taken"), (M._.r ||= []).push(_ => [2, {
       "S1": ["div:not(.taken)", e]
-    }])))()
+    }])))();
+    ((e = document.querySelector("aside:not(.taken)")) => (e["0c"] ||= Array
+      .from(e.classList), e.classList.add("taken"), (M._.r ||= []).push(
+        _ => [1, {
+          "S1": ["aside:not(.taken)", e]
+        }])))()
   })();
   M._.j.b = _ => {
     _.push("_p 3")

@@ -16,6 +16,13 @@
 <div
   id="b"
 />
+<aside
+  class="taken"
+  id="first"
+/>
+<aside
+  id="second"
+/>
 ```
 
 # Update
@@ -24,6 +31,7 @@ const a = document.getElementById("a");
 assert.equal(a.textContent, "modal");
 assert.ok(a.classList.contains("taken"));
 a.click();
+document.getElementById("first").click();
 ```
 ```html
 <button
@@ -43,15 +51,25 @@ a.click();
 <div
   id="b"
 />
+<aside
+  class="taken"
+  data-hit="yes"
+  id="first"
+/>
+<aside
+  id="second"
+/>
 ```
 ## Change
 ```
 UPDATE: #a[data-hit] null => "yes"
+UPDATE: #first[data-hit] null => "yes"
 ```
 
 # Update
 ```js
 assert.equal(document.getElementById("a").dataset.hit, "yes");
+assert.equal(document.getElementById("first").dataset.hit, "yes");
 document.getElementById("go").click();
 ```
 ```html
@@ -67,6 +85,14 @@ document.getElementById("go").click();
 />
 <div
   id="b"
+/>
+<aside
+  class="taken"
+  data-hit="yes"
+  id="first"
+/>
+<aside
+  id="second"
 />
 ```
 ## Change

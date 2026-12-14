@@ -498,7 +498,10 @@ export default {
       tagExtra[kTargetSlot] = portalSlotCounter.next(section.name);
     }
 
-    if (hasAttrs || (!staticTarget && hasEvents)) {
+    if (
+      hasAttrs ||
+      (hasEvents && !isFastTarget && (hasBody || !staticTarget))
+    ) {
       const resumeBinding = (tagExtra[kResumeBinding] = createBinding(
         "#portal_resume",
         BindingType.dom,
@@ -670,12 +673,12 @@ export default {
         }
 
         const removable = canUnmount(section);
+        // A static selector can stop matching after the portal's own
+        // writes. Hand the element that received them to its handlers.
+        const captureEvents = hasEvents && tagExtra[kTargetSlot] !== undefined;
         const resumeBinding = tagExtra[kResumeBinding];
         const updateReason = resumeBinding && getWriteReason(resumeBinding);
-        if (
-          resumeBinding &&
-          (removable || updateReason || (!staticTarget && hasEvents))
-        ) {
+        if (resumeBinding && (removable || updateReason || captureEvents)) {
           const portalPrefix = getAccessorPrefix().Portal;
           const scopeProps: t.ObjectProperty[] = [];
           const workTerms: t.Expression[] = [];
@@ -705,18 +708,17 @@ export default {
           }
 
           const hasWorkExpr =
-            hasStaticAttrs || (!staticTarget && hasEvents)
+            hasStaticAttrs || captureEvents
               ? t.numericLiteral(1)
               : workTerms.reduce((acc, cur) =>
                   t.logicalExpression("||", acc, cur),
                 );
 
-          const updateGuard =
-            !staticTarget && hasEvents
-              ? t.numericLiteral(1)
-              : updateReason
-                ? getWriteGuard(section, updateReason, false)
-                : undefined;
+          const updateGuard = captureEvents
+            ? t.numericLiteral(1)
+            : updateReason
+              ? getWriteGuard(section, updateReason, false)
+              : undefined;
 
           const registryArg =
             removable && hasAttrs
