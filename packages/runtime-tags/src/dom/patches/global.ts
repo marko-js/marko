@@ -5,13 +5,14 @@ import {
   AccessorProp,
   type EncodedAccessor,
   PatchKey,
+  RenderDataProp,
   type Scope,
 } from "../../common/types";
 import { queueAsyncRender, queueEffect, queueRender } from "../queue";
-import { _resumed } from "../resume";
+import { _resumed, type PatchResponse } from "../resume";
 import { type SignalFn, subscribeToScopeSet } from "../signals";
 import { patchers, renderData } from "./apply";
-import { _filled_id } from "./signals";
+import { _filled_id, filledReferences } from "./signals";
 
 declare module "./apply" {
   interface PatchValues {
@@ -149,6 +150,52 @@ export function _fill_global_path_script_patch(
   return _fill_global_path_script(_filled_id(key), fn, ...keys);
 }
 
+// A patch can bind a function again in a later flush of the same response.
+let changedKeys: WeakMap<PatchResponse, string[]> | undefined;
+// A bound function compares its global keys alongside the values its owner holds.
+export function _bind_global(
+  key: string,
+  factory: (owner: Scope) => unknown,
+  ...keys: string[]
+) {
+  patchers[PatchKey.Global] = patchGlobal;
+  changedKeys ||= new WeakMap();
+  const id = key.includes(" ") ? _filled_id(key) : key;
+  _resumed[id] = factory;
+  const reads = filledReferences[id];
+  filledReferences[id] = (
+    owner,
+    response = renderData[RenderDataProp.PatchResponse],
+  ) =>
+    reads?.(owner, response) ||
+    changedKeys!.get(response!)?.some((key) => keys.includes(key));
+}
+
+let boundPaths:
+  | ((changed: string[], held: unknown, next: unknown) => void)[]
+  | undefined;
+export function _bind_global_path(
+  key: string,
+  factory: (owner: Scope) => unknown,
+  ...keys: (string | 0)[]
+) {
+  patchers[PatchKey.Global] = patchGlobal;
+  const id = key.includes(" ") ? _filled_id(key) : key;
+  _resumed[id] = factory;
+  const reads = filledReferences[id];
+  const refreshed = new WeakSet<PatchResponse>();
+  keys.push(0);
+  (boundPaths ||= []).push((changed, held, next) => {
+    if (membersChanged(keys, changed, held, next)) {
+      refreshed.add(renderData[RenderDataProp.PatchResponse]!);
+    }
+  });
+  filledReferences[id] = (
+    owner,
+    response = renderData[RenderDataProp.PatchResponse],
+  ) => reads?.(owner, response) || refreshed.has(response!);
+}
+
 // Each signal reading a member the patch changes re-runs once per live scope, then
 // the globals land; a later (calling) signal sorts first within a scope (`order`).
 function patchGlobal(
@@ -165,6 +212,7 @@ function patchGlobal(
   }
   // A whole-object read (`""`) re-runs on any change.
   if (changed.length) changed.push("");
+  changedKeys?.set(renderData[RenderDataProp.PatchResponse]!, changed);
   for (const id in globalSignals) {
     order--;
     if (
@@ -186,6 +234,9 @@ function patchGlobal(
       );
     }
   }
+  if (boundPaths)
+    for (const compare of boundPaths)
+      compare(changed, live[AccessorProp.Global], value);
   Object.assign(live[AccessorProp.Global], value);
 }
 

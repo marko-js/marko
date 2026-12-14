@@ -1469,11 +1469,18 @@ export function getConstantBindingsInFunction(extra: t.FunctionExtra) {
   return extra[kConstantBindings];
 }
 
+// A tag's attributes share an expression. Each function reads only its own members.
+export function getGlobalReadsInFunction(extra: t.FunctionExtra) {
+  return isPatch() ? extra[kGlobalReads] : undefined;
+}
+
 export function setResolvedFunctionReads(
   extra: t.FunctionExtra,
   referencedBindings: ReferencedBindings,
   constantBindings: ReferencedBindings,
+  globalBindings: ReferencedBindings,
 ) {
+  extra[kGlobalReads] = globalBindings;
   extra[kReferencedBindingsInFunction] = referencedBindings;
   extra[kConstantBindings] = constantBindings;
   // A constant, like a referenced binding, is read from the scope that holds it.

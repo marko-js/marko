@@ -29,7 +29,7 @@ const $input_text = /*@__PURE__*/ _const(5, ($scope) => {
 const $highlight = ($scope) => function(text) {
 	return text.replace($scope.d.test, (m) => `<b class=${$scope.$.theme}>${$scope.d.content((s) => s)}</b>`);
 };
-_bind_resume("b0 d", $highlight);
+_bind_global("b0 d", $highlight, "theme");
 
 // template.marko
 const $catch_content__setup = ($scope) => {

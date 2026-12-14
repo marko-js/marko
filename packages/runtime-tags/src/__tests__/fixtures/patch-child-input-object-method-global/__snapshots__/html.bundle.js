@@ -36,9 +36,9 @@ var code_block_default = _template("b", (input) => {
 	_filled_guard((2 | $uf__input_cursor) << 1, 0) && $cg__input_text_length && _patch_render($scope0_id, "b9", "h");
 	_scope($scope0_id, {
 		d: ($ui__input_cursor__OR__input_text || _unfilled_if()) && input.cursor,
-		f: ($scope0_page && _unfilled_if() || _write_if($scope0_reason, 1)) && ($ui__input_cursor__OR__input_text || _unfilled_if()) && input.text,
+		f: ($ui__input_cursor__OR__input_text || _unfilled_if()) && input.text,
 		h: _write_if($scope0_reason, 2) && $ui__input_cursor__OR__input_text && highlight
-	}) || ($fg__input_text && (_unfilled_if($scope0_reason, 1) || _unfilled_if()) && _patch_write($scope0_id, "xf", input.text, !_server_guard($scope0_reason, 2)), _filled_guard((2 | $uf__input_cursor) << 1, 0) && _unfilled_if($scope0_reason, 2) && _patch_write($scope0_id, "xh", highlight, !_server_guard((2 | $uf__input_cursor) << 1, 0)));
+	}) || ($fg__input_text && ($ui__input_cursor__OR__input_text || _unfilled_if()) && _patch_write($scope0_id, "xf", input.text, !_server_guard($scope0_reason, 2)), _filled_guard((2 | $uf__input_cursor) << 1, 0) && _unfilled_if($scope0_reason, 2) && _patch_write($scope0_id, "xh", highlight, !_server_guard((2 | $uf__input_cursor) << 1, 0)));
 });
 
 // template.marko

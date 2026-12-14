@@ -86,6 +86,7 @@ import {
   getReferencedBindingsInFunction,
   getCanonicalExpr,
   getGlobalReads,
+  getGlobalReadsInFunction,
   getGlobalSignalReads,
   hasResumableAssignment,
   hasResumableWriter,
@@ -684,7 +685,7 @@ const getGlobalSignals = createOutputMemo((section: Section) => {
 // consumer's retention decides if a member has a reader.
 function wrapGlobalSignals(signal: Signal, value: t.Expression): t.Expression {
   const id = t.stringLiteral(getSignalRegistryId(signal));
-  const { path, args } = getGlobalMembers(signal);
+  const { path, args } = getGlobalMembers(signal.globalReads);
   const renderId = getGlobalRenderId(signal);
   const rows =
     subscribesLoopOwner(signal.section) &&
@@ -739,11 +740,11 @@ function subscribesLoopOwner(section: Section) {
 
 // The `$global` members a signal reads by their keys (`""`: the whole object), a `0`
 // between them where one is nested (`path`); a read below another is covered by it.
-function getGlobalMembers(signal: Signal) {
+function getGlobalMembers(globalReads: ReferencedBindings) {
   const members: string[][] = [];
-  forEach(signal.globalReads, (read) => {
+  forEach(globalReads, (read) => {
     for (let above = read.aliasOf; above; above = above.aliasOf) {
-      if (bindingUtil.has(signal.globalReads, above)) return;
+      if (bindingUtil.has(globalReads, above)) return;
     }
     const keys = getPropertyPath(read, getProgram().node.extra.globalBinding!);
     members.push(Array.isArray(keys) ? keys : [keys ?? ""]);
@@ -1616,7 +1617,8 @@ export function writeSignals(section: Section) {
       );
       // An effect reading `$global` runs once per run however many reach it, and
       // its registration carries the members whose change re-runs it.
-      const members = signal.globalReads && getGlobalMembers(signal);
+      const members =
+        signal.globalReads && getGlobalMembers(signal.globalReads);
       // A script that is its signal's only work, and reads other values too, registers keyed.
       const renderId = members && onlyEffect && getGlobalRenderId(signal);
       effectDeclarator = t.variableDeclarator(
@@ -1916,6 +1918,26 @@ export function writeRegisteredFns() {
       if (isGlobalOnlyRead(extra.section, extra.reason)) continue;
       // A function with filled references a patch binds records what resume revives of it.
       reads = isPatch() && getFnReads(extra);
+      const globals = getGlobalReadsInFunction(extra);
+      if (
+        globals &&
+        extra.referencesScope &&
+        !extra.referencedLocalBindingsInFunction &&
+        comparesBoundFn(extra)
+      ) {
+        const { args, path } = getGlobalMembers(globals);
+        statements.push(
+          t.expressionStatement(
+            callRuntime(
+              path ? "_bind_global_path" : "_bind_global",
+              t.stringLiteral(extra.registryId + (reads ? " " + reads : "")),
+              t.identifier(extra.name),
+              ...args,
+            ),
+          ),
+        );
+        continue;
+      }
     }
     statements.push(
       reads

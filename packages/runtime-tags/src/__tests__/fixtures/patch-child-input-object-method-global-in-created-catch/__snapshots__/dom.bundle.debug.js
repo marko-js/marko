@@ -35,7 +35,7 @@ const $input_text = /*@__PURE__*/ _const("input_text", ($scope) => {
 const $highlight = ($scope) => function(text) {
 	return text.replace($scope.input_cursor.test, (m) => `<b class=${_debug_global_read($scope.$global, "theme")}>${$scope.input_cursor.content((s) => s)}</b>`);
 };
-_bind_resume("__tests__/tags/code-block.marko_0/highlight input_cursor", $highlight);
+_bind_global("__tests__/tags/code-block.marko_0/highlight input_cursor", $highlight, "theme");
 var code_block_default = /*@__PURE__*/ _template("__tests__/tags/code-block.marko", $template$1, "b%c", 0, $input$1);
 
 // template.marko

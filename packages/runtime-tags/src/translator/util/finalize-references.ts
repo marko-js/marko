@@ -66,6 +66,7 @@ import {
   referenceFinalizers,
   getValueReferences,
   isPureExpr,
+  isScopeBoundFn,
   isReferencedExtra,
   setResolvedFunctionReads,
   setNameRead,
@@ -221,6 +222,8 @@ function resolveReads(intersectionsBySection: Map<Section, Intersection[]>) {
   }
 }
 
+export const scopeBoundValues = createAnalysisSet<t.NodeExtra>();
+
 // Each function the expression holds reads what it resolves to when invoked.
 // Apart from `resolveReads`, whose hot loop then stays optimized.
 function resolveFunctionReads(
@@ -235,7 +238,11 @@ function resolveFunctionReads(
       const fnBindings =
         fn === expr
           ? exprBindings
-          : resolveReferencedBindingsInFunction(allBindings, fnReads);
+          : resolveReferencedBindingsInFunction(
+              allBindings,
+              fnReads,
+              exprBindings.globalBindings,
+            );
       // The function itself still reads lazy bindings when invoked.
       setResolvedFunctionReads(
         fn,
@@ -246,7 +253,9 @@ function resolveFunctionReads(
             )
           : fnBindings.referencedBindings,
         fnBindings.constantBindings,
+        fnBindings.globalBindings,
       );
+      if (isPatch() && isScopeBoundFn(fn)) scopeBoundValues.add(expr);
     }
   }
 }
@@ -891,9 +900,11 @@ function pruneDerived(expr: t.NodeExtra) {
 function resolveReferencedBindingsInFunction(
   refs: SortedOneMany<Binding>,
   reads: Opt<Read>,
+  globals: ReferencedBindings,
 ) {
   let referencedBindings: ReferencedBindings;
   let constantBindings: ReferencedBindings;
+  let globalBindings: ReferencedBindings;
 
   // Every closest reference is one of `refs`, so filtering keeps the order.
   const closest = new Set<Binding>();
@@ -904,10 +915,11 @@ function resolveReferencedBindingsInFunction(
       if (bindingUtil.has(refs, binding)) {
         constantBindings = bindingUtil.add(constantBindings, binding);
       }
-    } else if (
-      binding.type !== BindingType.dom &&
-      binding.type !== BindingType.global
-    ) {
+    } else if (binding.type === BindingType.global) {
+      if (bindingUtil.has(globals, binding)) {
+        globalBindings = bindingUtil.add(globalBindings, binding);
+      }
+    } else if (binding.type !== BindingType.dom) {
       closest.add(holder);
     }
   });
@@ -915,7 +927,7 @@ function resolveReferencedBindingsInFunction(
     referencedBindings = bindingUtil.filter(refs, (ref) => closest.has(ref));
   }
 
-  return { referencedBindings, constantBindings };
+  return { referencedBindings, constantBindings, globalBindings };
 }
 
 // The nearest of a binding and its ancestors holding a read of the expression.

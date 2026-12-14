@@ -37,13 +37,13 @@ var code_block_default = _template("__tests__/tags/code-block.marko", (input) =>
 	_filled_guard((2 | $uf__input_cursor) << 1, 0) && $cg__input_text_length && _patch_render($scope0_id, "__tests__/tags/code-block.marko_2_highlight#0:7/setup", "highlight");
 	_scope($scope0_id, {
 		input_cursor: ($ui__input_cursor__OR__input_text || _unfilled_if()) && input.cursor,
-		input_text: ($scope0_page && _unfilled_if() || _write_if($scope0_reason, 1)) && ($ui__input_cursor__OR__input_text || _unfilled_if()) && input.text,
+		input_text: ($ui__input_cursor__OR__input_text || _unfilled_if()) && input.text,
 		highlight: _write_if($scope0_reason, 2) && $ui__input_cursor__OR__input_text && highlight
 	}, "__tests__/tags/code-block.marko", 0, {
 		input_cursor: ["input.cursor"],
 		input_text: ["input.text"],
 		highlight: "1:8"
-	}) || ($fg__input_text && (_unfilled_if($scope0_reason, 1) || _unfilled_if()) && _patch_write($scope0_id, "PatchMarkedWrite:input_text", input.text, !_server_guard($scope0_reason, 2)), _filled_guard((2 | $uf__input_cursor) << 1, 0) && _unfilled_if($scope0_reason, 2) && _patch_write($scope0_id, "PatchMarkedWrite:highlight", highlight, !_server_guard((2 | $uf__input_cursor) << 1, 0)));
+	}) || ($fg__input_text && ($ui__input_cursor__OR__input_text || _unfilled_if()) && _patch_write($scope0_id, "PatchMarkedWrite:input_text", input.text, !_server_guard($scope0_reason, 2)), _filled_guard((2 | $uf__input_cursor) << 1, 0) && _unfilled_if($scope0_reason, 2) && _patch_write($scope0_id, "PatchMarkedWrite:highlight", highlight, !_server_guard((2 | $uf__input_cursor) << 1, 0)));
 });
 
 // template.marko

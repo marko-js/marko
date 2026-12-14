@@ -17,6 +17,7 @@ import {
   someReadOf,
   someDerivedRead,
   someReadIn,
+  getAliasRoot,
 } from "../bindings";
 import { createOutputMemo, createPassMemo } from "../cyclic-memo";
 import { isLazyRead, readsValuesOnResume } from "../finalize-references";
@@ -1155,12 +1156,12 @@ export function someFnValue(
     (expr) =>
       test(expr) ||
       some(getReferencedBindings(expr), (ref) =>
-        someFnValueOf(ref.canonical, test, seen),
+        someFnValueOf(getAliasRoot(ref), test, seen),
       ),
   );
 }
 
-function someFnValueOf(
+export function someFnValueOf(
   binding: Binding,
   test: (expr: t.NodeExtra) => boolean,
   seen = new Set<Binding>(),

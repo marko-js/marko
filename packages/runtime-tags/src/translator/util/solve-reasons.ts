@@ -6,6 +6,7 @@ import {
   type Intersection,
   type ParamBinding,
   bindingUtil,
+  getAliasRoot,
   isDirectAlias,
   isIndexProperty,
   propertiesUtil,
@@ -16,6 +17,7 @@ import {
   createPathKeys,
   resetPassMemos,
 } from "./cyclic-memo";
+import { scopeBoundValues } from "./finalize-references";
 import { addKnownTagReasons, type KnownTagExtra } from "./known-tag";
 import { isPatch } from "./marko-config";
 import { addFunctionReasons, referencesByFn } from "./module-registrations";
@@ -32,7 +34,7 @@ import {
   size,
   some,
 } from "./optional";
-import { ensurePatchReasonGroups } from "./patch/refresh";
+import { ensurePatchReasonGroups, someFnValueOf } from "./patch/refresh";
 import { mayRenderOnClient } from "./patch/structure";
 import {
   addOwnerReason,
@@ -55,6 +57,7 @@ import {
   getReferencedBindings,
   getReferencedBindingsInFunction,
   getBindingsDerivedFrom,
+  getCanonicalExpr,
 } from "./references";
 import {
   ensureReasonGroups,
@@ -80,6 +83,10 @@ import {
   withSources,
 } from "./sources";
 import { getSectionWriteReason, getSlotWriteReason } from "./write-guard";
+
+function holdsBoundFn(expr: t.NodeExtra) {
+  return scopeBoundValues.has(getCanonicalExpr(expr));
+}
 
 export function solveReasons(
   intersectionsBySection: Map<Section, Intersection[]>,
@@ -164,7 +171,17 @@ function addIntersectionReasons(
             !isSupersetSources(member, partner) ||
             hasReadIntermediate(member, partner, new Set())
           ) {
-            addMemberReason(section, member, partner.sources);
+            // When a patch rebinds a function that reads a global, its call also needs the
+            // argument where the client supplies it.
+            addMemberReason(
+              section,
+              member,
+              partner.sources?.global &&
+                isPatch() &&
+                someFnValueOf(getAliasRoot(partner), holdsBoundFn)
+                ? mergeSources(member.sources, partner.sources)
+                : partner.sources,
+            );
           } else if (partner.sources?.global) {
             // A partner a changed `$global` key refreshes re-runs the intersection wherever the
             // client holds the member, so the member's own sources say where, beside the key's.
