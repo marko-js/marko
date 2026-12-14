@@ -1,0 +1,14 @@
+<h1>a<!--M_$1 a--></h1>
+<script>
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.n = "b";
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<!--M_[-->
+<p>ok</p><!--M_]1 b 2-->
+<script>
+  M._.w(1)
+</script>

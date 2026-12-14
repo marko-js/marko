@@ -1,0 +1,12 @@
+<let/read="none"/>
+<if=globalThis.__PATCH_HOIST_REJECTS__><b>${input.rows.length}</b></if>
+<else><i>${input.rows.length}</i></else>
+<for|row| of=input.rows by="id">
+  <wrap>
+    <for|item| of=row.items by="id">
+      <const/label=() => row.id + ":" + item.label/>
+      <span>${item.label}</span>
+    </for>
+  </wrap>
+</for>
+<button onClick() { read = [...label].join(",") }>${read}</button>

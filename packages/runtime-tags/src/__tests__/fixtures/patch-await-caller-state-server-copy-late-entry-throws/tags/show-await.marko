@@ -1,0 +1,7 @@
+<await|x|=input.promise>
+  <try>
+    <b>${JSON.parse(input.json).v}</b>
+    <@catch|err|><em>${err.name} ${input.label}</em><if=err><i>${err.message}</i></if></@catch>
+  </try>
+  <p>${x}</p>
+</await>

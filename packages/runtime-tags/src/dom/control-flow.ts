@@ -59,6 +59,12 @@ import {
 import { type Signal, subscribeToScopeSet } from "./signals";
 import { getDebugKey } from "./walker";
 
+// The patch feature supplies the value that waits for a server flush.
+let pendingPatchValue: object | undefined;
+export function setPendingPatchValue(pending: object) {
+  pendingPatchValue = pending;
+}
+
 export function _await_promise(
   nodeAccessor: EncodedAccessor,
   params?: Signal<unknown>,
@@ -85,6 +91,13 @@ export function _await_promise(
         scope[nodeAccessor] as ChildNode,
       );
       referenceNode.remove();
+    } else if (pendingPatchValue) {
+      // A patch can create rows even in an already mounted body. Initialize
+      // those rows on settle without treating their live siblings as new.
+      awaitBranch[AccessorProp.PendingScopes]?.forEach(
+        syncGen,
+        (awaitBranch[AccessorProp.PendingScopes] = undefined),
+      );
     }
     params?.(awaitBranch, value);
     return awaitBranch;
@@ -93,19 +106,55 @@ export function _await_promise(
     // A newer value supersedes one deferred until the branch exists.
     if (!isPromise(scope[promiseAccessor])) scope[promiseAccessor] = 0;
     let awaitBranch = scope[branchAccessor] as BranchScope;
-    // A pending value holds a placeholder, so it needs no branch to start, and
-    // a value after one settles through the count that one holds.
+    // A patch may have walked the anchor before the body arrives. Hold any
+    // placeholder even for a plain value, and otherwise defer that value as is.
+    const waitingForBody =
+      pendingPatchValue && !awaitBranch && scope[nodeAccessor];
     const tryBranch: BranchScope | undefined =
       scope[tryAccessor] ||
-      (isPromise(promise) && findTryWithPlaceholder(scope)) ||
+      ((waitingForBody || isPromise(promise)) &&
+        findTryWithPlaceholder(scope)) ||
       awaitBranch;
     if (!tryBranch) {
-      // Resume adopts the streamed branch as its `@placeholder` completes, which
-      // runs the deferred latest value.
-      const deferred = (scope[promiseAccessor] = (_?: Scope) =>
-        deferred === scope[promiseAccessor] && awaitPromise(scope, promise));
+      // If the value arrives first, queue the render so the nearest @catch
+      // can handle errors thrown by the await body.
+      const deferred = (scope[promiseAccessor] = (render?: Scope) =>
+        deferred === scope[promiseAccessor] &&
+        (waitingForBody && !render && !isPromise(promise)
+          ? queueRender(scope, deferred, SignalKey.Unkeyed)
+          : awaitPromise(scope, promise)));
+      let settle: undefined | ((value: unknown) => void);
+      let fail: undefined | ((error: unknown) => void);
       const awaitCounter =
         findTryWithPlaceholder(scope)?.[AccessorProp.AwaitCounter];
+      // A rejection can show the catch before the body arrives. Once the body
+      // exists, its await counter holds the effects until the value settles.
+      if (
+        waitingForBody &&
+        promise !== pendingPatchValue &&
+        isPromise(promise)
+      ) {
+        promise.then(
+          (value) => (settle ? settle(value) : (promise = value)),
+          (error) =>
+            fail
+              ? fail(error)
+              : queueLateRender(scope, (_) => {
+                  if (deferred === scope[promiseAccessor]) {
+                    scope[promiseAccessor] = 0;
+                    renderCatch(scope, error);
+                  }
+                }),
+        );
+        promise = {
+          then(onValue: typeof settle, onError: typeof fail) {
+            settle = onValue;
+            fail = onError;
+            return promise;
+          },
+        };
+      }
+      // Resume adopts the streamed branch when its placeholder completes.
       if (awaitCounter?.i) {
         const complete = awaitCounter.c;
         awaitCounter.c = (_?: never) =>
@@ -115,8 +164,8 @@ export function _await_promise(
     }
 
     if (!isPromise(promise)) {
-      // After a pending value, it settles through that value's placeholder.
-      return scope[tryAccessor]
+      // Settle through the placeholder count if the body or a prior value waits.
+      return waitingForBody || scope[tryAccessor]
         ? awaitPromise(scope, Promise.resolve(promise))
         : resolveAwait(scope, scope[nodeAccessor] as ChildNode, promise);
     }
@@ -183,12 +232,18 @@ export function _await_promise(
           scope[promiseAccessor] = 0;
 
           if (!scope[branchAccessor]) {
-            // The value waits for its branch to stream in; complete so
-            // `@placeholder` ends.
-            scope[tryAccessor] = 0;
-            awaitPromise(scope, data);
-            awaitCounter!.c();
-            run();
+            // A patch has already walked the anchor. Keep the placeholder
+            // counted until the body arrives or the await is removed.
+            if (pendingPatchValue && referenceNode) {
+              scope[promiseAccessor] = (_?: never) => awaitPromise(scope, data);
+            } else {
+              // The value waits for its branch to stream in; complete so
+              // `@placeholder` ends.
+              scope[tryAccessor] = 0;
+              awaitPromise(scope, data);
+              awaitCounter!.c();
+              run();
+            }
           } else {
             // Queued late, so a value any render of this flush makes pending
             // supersedes this one and settles through the count it holds.
@@ -893,7 +948,7 @@ export function setBranch<T>(
   }
 }
 
-const loop = /*@__PURE__*/ withBranches(
+export const loop = /*@__PURE__*/ withBranches(
   <T extends unknown[] = unknown[]>(
     forEach: (
       value: T,
@@ -1039,7 +1094,7 @@ const loop = /*@__PURE__*/ withBranches(
           return;
         }
 
-        // Unreachable for an unkeyed loop: its kept branches never move.
+        // Unreachable for an unkeyed loop: its paired branches never move.
         reorder!(newScopes, start, newEnd, parentNode, afterReference);
       };
     },
@@ -1091,7 +1146,7 @@ export const _for_until_unkeyed = /*@__PURE__*/ loop<
   [until: number, from?: number, step?: number]
 >(([until, from, step], cb) => forUntil(until, from, step, (v) => cb(v, v)));
 
-function reorderKeyed(
+export function reorderKeyed(
   newScopes: BranchScope[],
   start: number,
   newEnd: number,

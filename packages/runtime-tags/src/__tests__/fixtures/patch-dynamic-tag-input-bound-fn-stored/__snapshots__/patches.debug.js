@@ -1,0 +1,11 @@
+// PATCH
+`packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-input-bound-fn-stored/template.marko_1*content`
+{
+  "PatchMarkedWrite:input_title": "b",
+  "PatchDynamicTag:#text/0": "^packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-input-bound-fn-stored/template.marko_1*content",
+  "PatchChild:BranchScopes:#text/0": {
+    "PatchBind:fn": "^packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-input-bound-fn-stored/template.marko_0/fn",
+    "PatchEffect:": "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-input-bound-fn-stored/template.marko_1_fn#4"
+  }
+}
+;BAE

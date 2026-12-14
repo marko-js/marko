@@ -1,0 +1,9 @@
+<wrap>
+  <await|page|=input.page>
+    <h2>${page}</h2>
+    <try>
+      <await|value|=input.promise><em>${value}</em></await>
+      <@catch|error|><p>${error.message}</p></@catch>
+    </try>
+  </await>
+</wrap>

@@ -1,0 +1,13 @@
+<let/attempt=1/>
+<button onClick() { attempt++ }>retry ${attempt}</button>
+<try>
+  <@placeholder>Loading</@placeholder>
+  <await|v|=input.promise>
+    <em>${v} ${input.msg}</em>
+  </await>
+  <await|w|=(attempt === 1 ? input.second : Promise.reject(new Error("nope")))>
+    <p>${w}</p>
+  </await>
+  <@catch|err|><b>${err.message}</b></@catch>
+</try>
+<output>${input.msg}</output>

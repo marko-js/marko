@@ -1,0 +1,12 @@
+// tags/code-block.marko
+const $input_text__OR__format = /*@__PURE__*/ _or(9, ($scope) => _html($scope, $scope.i.highlight($scope.f), "a"), "b2");
+const $input_text = /*@__PURE__*/ _const(5, $input_text__OR__format);
+const $highlight = _bind_global("b0 d", ($scope) => function(text) {
+	return text.replace($scope.d, (m) => `<b class=${$scope.$.theme}>${m}</b>`);
+}, "theme");
+
+// template.marko
+const $text = /*@__PURE__*/ _fill_let("a1", 2, ($scope) => $input_text($scope.b, $scope.c));
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
+	$text($scope, "xa");
+}));

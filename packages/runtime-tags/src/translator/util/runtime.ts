@@ -8,13 +8,14 @@ import {
   isOptimize,
   isOutputDOM,
   isOutputHTML,
+  isPatch,
 } from "./marko-config";
 import type features from "./runtime-features.generated";
 import runtimeInfo from "./runtime-info";
 import { createOutputSet } from "./state";
 
-type DOMExports = typeof import("../../dom");
-type HTMLExports = typeof import("../../html");
+type DOMExports = typeof import("../../dom/patch");
+type HTMLExports = typeof import("../../html/patch");
 export type DOMRuntimeHelpers = Exclude<keyof DOMExports, DebugRuntimeHelpers>;
 export type HTMLRuntimeHelpers = Exclude<
   keyof HTMLExports,
@@ -33,13 +34,21 @@ type RuntimeArgs = Array<
 
 // Pure despite registering into `_resumed` (`_template`, `_closure_get`): that
 // matters only for a value a serialized register id keeps in the module graph.
-const pureDOMFunctions = new Set<string>([
+const patchPureDOMFunctions = new Set<string>([
   "_await_promise",
+  "_var_from_global",
+  "_fill_global_for",
+  "_fill_global",
+  "_fill_global_path_for",
+  "_fill_global_path",
+  "_fill_let",
+  "_fill_let_change",
   "_await_content",
   "_if",
   "_if_closure",
   "_show",
   "_try",
+  "_try_resume",
   "_dynamic_tag",
   "_dynamic_tag_content",
   "_content",
@@ -61,7 +70,6 @@ const pureDOMFunctions = new Set<string>([
   "_for_until_unkeyed",
   "_hoist",
   "_el",
-  "_let",
   "_let_change",
   "_const",
   "_load_signal",
@@ -72,7 +80,13 @@ const pureDOMFunctions = new Set<string>([
   "_load_event_trigger",
   "_load_idle_trigger",
   "_load_media_trigger",
+  "_register",
 ] satisfies (DOMRuntimeHelpers | DebugRuntimeHelpers)[]);
+
+// A patch build keeps an uncontrolled `<let>`'s signal, as a handler assigning it would.
+const pureDOMFunctions = new Set<string>(patchPureDOMFunctions).add(
+  "_let" satisfies DOMRuntimeHelpers,
+);
 
 export function importRuntime(name: RuntimeHelpers) {
   return importHelper(name);
@@ -102,6 +116,20 @@ export function dynamicImport(
 }
 
 export type DOMRuntimeFeature = (typeof features.dom)[number];
+
+declare module "@marko/compiler/dist/types" {
+  export interface ProgramExtra {
+    /** Client runtime features the template links from analyze. */
+    runtimeFeatures?: Set<DOMRuntimeFeature>;
+  }
+}
+
+// Links a client runtime feature from analyze: the page entry imports it
+// when the template's module never loads, and that module imports it too.
+export function linkRuntimeFeature(feature: DOMRuntimeFeature) {
+  (getProgram().node.extra.runtimeFeatures ??= new Set()).add(feature);
+}
+
 const importedFeatures = createOutputSet<DOMRuntimeFeature>();
 export function importRuntimeFeature(feature: DOMRuntimeFeature) {
   assertTranslate("importRuntimeFeature", feature);
@@ -121,23 +149,39 @@ export function importRuntimeFeature(feature: DOMRuntimeFeature) {
 export function getRuntimeFeatureImport(feature: DOMRuntimeFeature) {
   return t.importDeclaration(
     [],
-    t.stringLiteral(`${getRuntimePath("dom")}/${feature}.feat`),
+    t.stringLiteral(getRuntimeFeaturePath(feature)),
   );
+}
+
+export function getRuntimeFeaturePath(feature: DOMRuntimeFeature) {
+  return `${(getMarkoOpts().optimize ? runtimePaths : debugRuntimePaths).dom}/${feature}.feat`;
 }
 
 // Built once, so the import lookup on every helper call hashes no new string.
 const runtimePaths = {
   dom: `${runtimeInfo.name}/dom`,
   html: `${runtimeInfo.name}/html`,
+  domPatch: `${runtimeInfo.name}/dom/patch`,
+  htmlPatch: `${runtimeInfo.name}/html/patch`,
 };
 const debugRuntimePaths = {
   dom: `${runtimeInfo.name}/debug/dom`,
   html: `${runtimeInfo.name}/debug/html`,
+  domPatch: `${runtimeInfo.name}/debug/dom/patch`,
+  htmlPatch: `${runtimeInfo.name}/debug/html/patch`,
 };
 
+// A patch build's templates take each runtime's patch entry, whose helpers of main's
+// names take what a patch adds.
 export function getRuntimePath(output: string) {
   return (getMarkoOpts().optimize ? runtimePaths : debugRuntimePaths)[
-    output === "html" ? "html" : "dom"
+    output === "html"
+      ? isPatch()
+        ? "htmlPatch"
+        : "html"
+      : isPatch()
+        ? "domPatch"
+        : "dom"
   ];
 }
 
@@ -156,7 +200,10 @@ function callHelper(
     importHelper(name),
     trimFalsyArgs(args),
   );
-  if (isOutputDOM() && pureDOMFunctions.has(name)) {
+  if (
+    isOutputDOM() &&
+    (isPatch() ? patchPureDOMFunctions : pureDOMFunctions).has(name)
+  ) {
     return t.addComment(callExpression, "leading", "@__PURE__");
   }
   return callExpression;

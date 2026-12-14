@@ -1,0 +1,5 @@
+<const/go=() => { document.getElementById("out").textContent = "v:" + input.title }/>
+<for|f| of=[go]>
+  <let/held=f/>
+  <button class="call" onClick() { held() }>call</button>
+</for>

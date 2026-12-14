@@ -1,0 +1,23 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<try>
+  <p>${input.failA ? boom("a") : "ok"}</p>
+  <@catch>
+    <i>${input.label}</i>
+  </@catch>
+</try>
+<if=input.show>
+  <try>
+    <p>${input.failB ? boom("b") : "ok"}</p>
+    <@catch>
+      <let/q=input.label/>
+      <button.q onClick() { q += "!" }>${q}</button>
+      <em>${input.label}</em>
+      <script>
+        globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+        console.log("effect", q);
+      </script>
+    </@catch>
+  </try>
+</if>

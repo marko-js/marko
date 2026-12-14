@@ -1,0 +1,12 @@
+<let/q="label"/>
+<button.rename onClick() { q += "!" }>rename</button>
+<define/Box|{ v }: { v: string }|>
+  <let/n=0/>
+  <button.inc onClick() { n++ }>${v + n}</button>
+  <if=v>
+    <i>${q}</i>
+  </if>
+</define>
+<for|row| of=input.rows>
+  <Box v=q/>
+</for>

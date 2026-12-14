@@ -1,0 +1,14 @@
+<let/open=true/>
+<if=open>
+  <text-area
+    error=input.error
+    onKeyDown() {
+      $send().click();
+    }
+  >
+    <@actions>
+      <button/$send>send</button>
+    </@actions>
+  </text-area>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

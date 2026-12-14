@@ -1,0 +1,8 @@
+<let/value=input.promise/>
+<let/settle/>
+<button.open onClick() { value = new Promise(resolve => { settle = resolve; }); }>wait</button>
+<button.replace onClick() { value = 111; }>replace</button>
+<button.settle onClick() { settle(42); }>settle</button>
+<if=input.show>
+  <show-await promise=value/>
+</if>

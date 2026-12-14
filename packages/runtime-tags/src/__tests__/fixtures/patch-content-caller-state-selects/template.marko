@@ -1,0 +1,14 @@
+<let/error=input.error/>
+<text-area
+  error=error
+  onKeyDown() {
+    $send().click();
+  }
+>
+  <@actions>
+    <button/$send onClick() { error = error ? undefined : "bad" }>
+      send
+    </button>
+  </@actions>
+</text-area>
+<p>${input.title}</p>

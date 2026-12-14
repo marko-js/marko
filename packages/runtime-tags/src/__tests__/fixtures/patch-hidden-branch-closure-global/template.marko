@@ -1,0 +1,8 @@
+<define/Panel|{ label, suffix }|>
+  <if=$global.show>
+    <let/open=true/>
+    <button onClick() { open = !open }>toggle</button>
+    <if=open><span>${label}${suffix}</span></if>
+  </if>
+</define>
+<Panel label=input.label suffix="!"/>

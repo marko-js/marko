@@ -1,0 +1,21 @@
+import { rejectAfter } from "../../utils/resolve";
+
+<let/p=input.promise/>
+<button onClick() { p = rejectAfter(new Error("client")); }>fail</button>
+<try>
+  <@catch>
+    <em>caught</em>
+  </@catch>
+  <await|x|=p>
+    <p>${x}:${input.label}</p>
+  </await>
+</try>
+<b>${input.label}</b>
+<try>
+  <@catch>
+    <i>server caught</i>
+  </@catch>
+  <await|x|=input.promise>
+    <s>${x}</s>
+  </await>
+</try>

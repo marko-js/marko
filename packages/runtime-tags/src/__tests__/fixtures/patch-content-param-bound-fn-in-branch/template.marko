@@ -1,0 +1,9 @@
+<output id="out"></output>
+<wrap|{ fn }| title=input.title>
+  <if=fn>
+    <button/btn class="call">call</button>
+    <script>
+      btn().onclick = fn;
+    </script>
+  </if>
+</wrap>

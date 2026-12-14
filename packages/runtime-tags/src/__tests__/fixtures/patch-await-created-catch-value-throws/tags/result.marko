@@ -1,0 +1,11 @@
+static function show(value) {
+  if (!value) throw new Error("missing result");
+  return value;
+}
+
+<try>
+  <await|item|=input.promise>
+    <p>${show(item)}</p>
+  </await>
+  <@catch|error|>caught ${error.message}</@catch>
+</try>

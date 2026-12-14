@@ -1,0 +1,9 @@
+<let/n=1/>
+<define/Thing>
+  <return=n/>
+</define>
+<for|item| of=input.items>
+  <Thing/value/>
+  <span>${item}:${value}</span>
+</for>
+<button onClick() { n++ }>${n}</button>

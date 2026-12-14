@@ -1,0 +1,10 @@
+<output id="out"></output>
+<wrap|{ fn, promise }| title=input.title promise=input.promise>
+  <try>
+    <await|value|=promise>
+      <p>${value}</p>
+      <sink fn=fn/>
+    </await>
+    <@placeholder>loading</@placeholder>
+  </try>
+</wrap>

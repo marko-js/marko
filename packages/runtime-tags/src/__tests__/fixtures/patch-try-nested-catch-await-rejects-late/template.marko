@@ -1,0 +1,15 @@
+<main>
+  <try>
+    <try>
+      <await|value|=input.value>
+        <em>${value}</em>
+      </await>
+      <@catch>
+        <await|detail|=input.detail>
+          <b>${detail}</b>
+        </await>
+      </@catch>
+    </try>
+    <@catch|err|><span>${err.message}</span></@catch>
+  </try>
+</main>

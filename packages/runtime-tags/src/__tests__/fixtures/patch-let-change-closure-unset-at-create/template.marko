@@ -1,0 +1,9 @@
+<let/on=false/>
+<let/lastA=0/>
+<const/handler=on ? (n: number) => { lastA = n } : undefined/>
+<button.on onClick() { on = true }>on</button>
+<p>A ${lastA}</p>
+<if=input.show>
+  <let/count=0 valueChange=handler/>
+  <button.inc onClick() { count++ }>${count}</button>
+</if>

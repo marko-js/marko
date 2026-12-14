@@ -1,0 +1,5 @@
+static function fail(label: string): never {
+  throw new Error("boom " + label);
+}
+<let/clicked=false/>
+<button onClick() { clicked = true }>${clicked ? fail(input.label) : input.label}</button>

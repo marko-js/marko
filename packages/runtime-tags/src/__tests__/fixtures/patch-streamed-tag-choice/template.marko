@@ -1,0 +1,10 @@
+import Label from "./tags/label.marko";
+import Empty from "./tags/empty.marko";
+
+<${input.show ? Label : Empty} value=input.title/>
+<try>
+  <await|message|=input.message>
+    <${input.show ? Label : Empty} value=message/>
+  </await>
+  <@placeholder>loading</@placeholder>
+</try>

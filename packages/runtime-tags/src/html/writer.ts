@@ -724,6 +724,13 @@ export class State implements Channel {
     return pending ? html : html + this.trailerHTML;
   }
 
+  walkScript(singleFlush: boolean, pending: number) {
+    // An entry that arrives later finds this completed render in init.
+    return singleFlush
+      ? this.$global.runtimeId + '.$?.("' + this.$global.renderId + '")()'
+      : this.runtimePrefix + RuntimeKey.Walk + (pending ? "()" : "(1)");
+  }
+
   // How a flush's resume data joins what its channel holds.
   addResumes(channel: Channel, resumes: string) {
     channel.resumes = concatSequence(channel.resumes, resumes);
@@ -1561,14 +1568,7 @@ export class Chunk {
     // Even a final chunk with no effects must release an earlier walk.
     const pending = ownsStream ? boundary.count : 1;
     if (needsWalk || (!pending && state.hasWalkerRuntime)) {
-      scripts = concatScripts(
-        scripts,
-        // A completed render can register and resume in one call once all
-        // its data is written. An entry that arrives later finds it in init.
-        singleFlush
-          ? state.$global.runtimeId + '.$?.("' + state.$global.renderId + '")()'
-          : runtimePrefix + RuntimeKey.Walk + (pending ? "()" : "(1)"),
-      );
+      scripts = concatScripts(scripts, state.walkScript(singleFlush, pending));
     }
 
     this.html = html;

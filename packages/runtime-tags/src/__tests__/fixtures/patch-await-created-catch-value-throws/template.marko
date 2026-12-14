@@ -1,0 +1,5 @@
+<let/value=input.promise/>
+<button onClick() { value = Promise.resolve(null); }>clear</button>
+<if=input.show>
+  <result promise=value/>
+</if>

@@ -1,3 +1,4 @@
+export const BoundFn = "BoundFn:";
 export const BranchScopes = "BranchScopes:";
 export const ClosureScopes = "ClosureScopes:";
 export const ClosureSignalIndex = "ClosureSignalIndex:";
@@ -9,9 +10,11 @@ export const ControlledValue = "ControlledValue:";
 export const DynamicHTMLLastChild = "DynamicHTMLLastChild:";
 export const DynamicHTMLValue = "DynamicHTMLValue:";
 export const EventAttributes = "EventAttributes:";
+export const GlobalScript = "GlobalScript:";
 export const IdFallback = "IdFallback:";
 export const KeyedScopes = "KeyedScopes:";
 export const Lifecycle = "Lifecycle:";
+export const PatchChanged = "PatchChanged:";
 export const Promise = "Promise:";
 export const TagVariableChange = "TagVariableChange:";
 export const TryBranch = "TryBranch:";

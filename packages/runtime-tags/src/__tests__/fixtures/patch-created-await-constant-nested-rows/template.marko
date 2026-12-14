@@ -1,0 +1,12 @@
+import { resolveAfter } from "../../utils/resolve";
+<if=input.show>
+  <let/count=1/>
+  <button onClick() { count = 5 }>set</button>
+  <for|i| of=[1, 2]>
+    <await|v|=resolveAfter(i, 1)>
+      <await|w|=resolveAfter(i * 10, 2)>
+        <span>${count + v + w}</span>
+      </await>
+    </await>
+  </for>
+</if>

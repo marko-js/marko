@@ -1,0 +1,22 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<let/count=0/>
+<button onClick() { count++ }>${count}</button>
+<try>
+  <section>
+    <try>
+      <await=input.promise>
+        <div id="done">${input.msg} done</div>
+        <if=input.show>
+          <let/open=true/>
+          <if=open><p>${boom("late")}</p></if>
+        </if>
+      </await>
+      <@catch|err|><p>${(err as Error).message}</p></@catch>
+    </try>
+  </section>
+  <@placeholder>
+    <em>loading</em>
+  </@placeholder>
+</try>

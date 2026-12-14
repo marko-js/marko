@@ -1,0 +1,21 @@
+import type { TestConfig } from "../../main.test";
+
+const error = (id: string) =>
+  new Error("SHOWN_message" + id, { cause: { dsn: "SECRET_dsn" + id } });
+
+const click = (container: Document) => {
+  container.querySelector("button")!.click();
+};
+
+// A child in the catch receives the latest error, outer state and parameter.
+export const config: TestConfig = {
+  patches: true,
+  steps: [
+    { label: "a" },
+    { error: error("1"), label: "b" },
+    { error: error("2"), label: "c" },
+    click,
+    { error: error("3"), label: "e" },
+    { label: "d" },
+  ],
+};

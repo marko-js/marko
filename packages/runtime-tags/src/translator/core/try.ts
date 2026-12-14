@@ -4,6 +4,7 @@ import {
   assertNoParams,
   assertNoVar,
   type Tag,
+  getProgram,
 } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
@@ -11,10 +12,18 @@ import type { Falsy } from "../../common/types";
 import { assertHasBody, coreTagLink } from "../util/assert";
 import { initBranchSection } from "../util/branch-tag";
 import { getTagName } from "../util/get-tag-name";
+import { isPatch } from "../util/marko-config";
 import { analyzeAttributeTags } from "../util/nested-attribute-tags";
+import { onReasonsSettled } from "../util/patch/decisions";
+import { patchMayFillSection } from "../util/patch/structure";
 import { mergeTagReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import { absentArg, callRuntime, importRuntimeFeature } from "../util/runtime";
+import {
+  absentArg,
+  callRuntime,
+  importRuntimeFeature,
+  linkRuntimeFeature,
+} from "../util/runtime";
 import runtimeInfo from "../util/runtime-info";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import {
@@ -26,11 +35,17 @@ import {
   getSectionForBody,
   mayMergeWithText,
   type ControlFlowTagExtra,
+  type TryBranch,
 } from "../util/sections";
 import {
+  getTryCatchId,
+  getTryPlaceholderId,
+  registersShellMarkup,
+} from "../util/shell";
+import {
   addValue,
-  getResumeRegistryId,
   getSignal,
+  getResumeRegistryId,
   trimEmptyArgs,
   writeHTMLResumeStatements,
 } from "../util/signals";
@@ -125,12 +140,29 @@ export default {
       initBranchSection(ensureBodySection(tag.get("body"))!, tagExtra, {
         kind: "try",
         tag: tagExtra,
+        catch: undefined,
+        placeholder: undefined,
       });
+      if (isPatch()) {
+        // A patch build loads the module registering every `@catch` and `@placeholder`.
+        getProgram().node.extra.isInteractive = true;
+        // A `<try>` a patch may reach applies its body through `patches/try`, and
+        // creates its `@catch` from its shell through `patches/catch`.
+        onReasonsSettled(() => {
+          if (patchMayFillSection(section)) {
+            linkRuntimeFeature("patches/try");
+            if (attrTags["@catch"]) linkRuntimeFeature("patches/catch");
+          }
+        });
+      }
     },
     // Its `@catch` section exists once its attribute tags are analyzed.
     exit(tag) {
-      const { catchSection } = getTryParts(tag);
+      const { catchTag, catchSection, placeholderSection } = getTryParts(tag);
+      const branch = getSectionForBody(tag.get("body"))!.branch as TryBranch;
+      if (catchTag) branch.catch = catchSection || null;
       if (catchSection) catchSection.suppliedParams = 1;
+      branch.placeholder = placeholderSection;
     },
   },
   translate: translateByTarget({
@@ -141,6 +173,7 @@ export default {
       exit(tag) {
         const section = getSection(tag);
         const tagBody = tag.get("body");
+        const bodySection = getSectionForBody(tagBody)!;
         const nodeBinding = tag.node.extra!.nodeBinding!;
         const { catchTag, catchSection, placeholderTag, placeholderSection } =
           getTryParts(tag);
@@ -157,16 +190,13 @@ export default {
               ? buildContent(catchTag.get("body"))
               : t.arrowFunctionExpression([], t.blockStatement([]))),
           (placeholderSection &&
-            t.stringLiteral(
-              getResumeRegistryId(placeholderSection, "content"),
-            )) ||
+            t.stringLiteral(getTryPlaceholderId(bodySection)!)) ||
             absentArg(0),
-          catchTag &&
-            t.stringLiteral(
-              catchSection
-                ? getResumeRegistryId(catchSection, "content")
-                : getResumeRegistryId(section, nodeBinding, "catch"),
-            ),
+          catchTag && t.stringLiteral(getTryCatchId(bodySection)!),
+          isPatch() &&
+            catchTag &&
+            t.stringLiteral(getResumeRegistryId(bodySection, "content")),
+          catchTag && registersShellMarkup(bodySection) && t.numericLiteral(1),
         ];
 
         replaceWithStatements(tag, [
@@ -182,9 +212,7 @@ export default {
         const { catchTag, catchSection, placeholderSection } = getTryParts(tag);
         // An empty `@catch` still catches, so it has an empty renderer of its own.
         const emptyCatchId =
-          catchTag &&
-          !catchSection &&
-          getResumeRegistryId(section, nodeBinding, "catch");
+          catchTag && !catchSection && getTryCatchId(bodySection);
         const signal = getSignal(section, nodeBinding, "try");
 
         signal.build = () => {
@@ -199,14 +227,22 @@ export default {
               t.variableDeclaration("const", [
                 t.variableDeclarator(
                   catchContent,
-                  callRuntime("_content", t.stringLiteral(emptyCatchId)),
+                  // A try a patch creates looks its empty catch up by id.
+                  callRuntime(
+                    isPatch() ? "_content_resume" : "_content",
+                    t.stringLiteral(emptyCatchId),
+                  ),
                 ),
               ]),
             );
           }
           const [template, walks, setup] = branchRendererArgs.get(bodySection);
+          const register = registersShellMarkup(bodySection);
           return callRuntime(
-            "_try",
+            register ? "_try_resume" : "_try",
+            ...(register
+              ? [t.stringLiteral(getResumeRegistryId(bodySection, "content"))]
+              : []),
             getScopeAccessorLiteral(nodeBinding, true),
             ...trimEmptyArgs([
               template,

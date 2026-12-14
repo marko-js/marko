@@ -1,0 +1,14 @@
+<define/A><b>A</b></define>
+<define/B><i>B</i></define>
+<for|item| of=input.items by="id">
+  <for|ch| of=item.id.split("")><u>${ch}</u></for>
+  <${item.id < "b" ? A : B}/>
+  <pick content=(item.id < "b" ? A : B)/>
+  <if=item.id === "a"><s>first</s></if>
+  <define/Box>
+    <let/v=item.id/>
+    <return=v valueChange(x) { v = item.id + x }/>
+  </define>
+  <Box/box/>
+  <button.box onClick() { box = "+" }>${box}</button>
+</for>

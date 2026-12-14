@@ -1,0 +1,11 @@
+<if=input.show>
+  <try>
+    <@placeholder>loading</@placeholder>
+    <await|value|=input.promise>
+      <style>
+        .zPending { color: ${input.tint}; }
+      </style>
+      <p class="zPending">${value}</p>
+    </await>
+  </try>
+</if>

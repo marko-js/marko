@@ -38,21 +38,32 @@ const testUtilChunkName = "test-utils";
 // (chunk file names for those follow the module graph and would churn).
 const sharedChunkKey = "shared";
 const runtimeEntryRe =
-  /^@marko\/runtime-tags\/(?:debug\/)?(dom|html)(?:\/([^/]+)\.feat)?$/;
+  /^@marko\/runtime-tags\/(?:debug\/)?(dom|html)(?:\/(.+)\.feat|\/(patch))?$/;
 const featExt = ".feat.ts";
 interface Diagnostic {
   type: string;
   label: string;
 }
 
+// A fixture's templates, and for a patch build the server's build and the
+// headers of the patches it answers.
+type ServerModule<T> = Record<keyof T, Template> &
+  Partial<
+    Pick<
+      typeof import("../../html/patch"),
+      "patchResponseHeaders" | "setPatchBuild"
+    >
+  >;
+
 export async function createServerRunner<T extends Record<string, string>>(
   cwd: string,
   entries: T,
   config: compiler.Config,
   interop?: boolean,
+  outName = config.optimize ? "optimize" : "debug",
 ): Promise<{
   assets: string;
-  runServer(): Promise<Record<keyof T, Template>>;
+  runServer(): Promise<ServerModule<T>>;
   disposeServer(): void;
   clientRunner?: (
     ctx: any,
@@ -63,7 +74,7 @@ export async function createServerRunner<T extends Record<string, string>>(
   diagnostics: { id: string; items: Diagnostic[] }[];
 }> {
   const optimize = !!config.optimize;
-  const out = path.join(cwd, "dist", optimize ? "optimize" : "debug");
+  const out = path.join(cwd, "dist", outName);
   const htmlOut = path.join(out, "html");
   const domOut = path.join(out, "dom");
   const entryNames = Object.keys(entries);
@@ -80,6 +91,7 @@ export async function createServerRunner<T extends Record<string, string>>(
     config,
     htmlOut,
     domOut,
+    outName === "plain",
   );
   const domResult = await builds.domBuilt;
   const htmlResult = await builds.htmlBuilt;
@@ -102,14 +114,14 @@ export async function createServerRunner<T extends Record<string, string>>(
         )
     : undefined;
 
-  let server: Promise<Record<keyof T, Template>> | undefined;
+  let server: Promise<ServerModule<T>> | undefined;
   return {
     assets: domOut,
     // Memoized so server module state lives across a fixture's renders, as on
     // a real server; disposed by the fixture teardown because mocha's suite
     // graph can retain this runner for the whole run.
     runServer: () =>
-      (server ||= importEvictable<Record<keyof T, Template>>(
+      (server ||= importEvictable<ServerModule<T>>(
         path.join(htmlOut, "main.mjs"),
       )),
     disposeServer: () => {
@@ -140,6 +152,7 @@ function createBuilds(
   config: compiler.Config,
   htmlOut: string,
   domOut: string,
+  oracle: boolean,
 ) {
   const virtual = virtualPlugin(cwd);
   const domEntry = entryPlugin();
@@ -175,7 +188,7 @@ function createBuilds(
       virtual.plugin,
       domEntry.plugin,
       styledLoadsPlugin(styledLoads),
-      !optimize && externalRuntimePlugin(false),
+      !optimize && externalRuntimePlugin(false, oracle),
       optimize && remapDebugPlugin(),
       optimize && interop && remapDistPlugin(),
       markoPlugin({ ...compileOpts, output: "dom" }),
@@ -211,6 +224,10 @@ export function run() { _run(); Object.values(___componentLookup).forEach((c) =>
             return isPage
               ? code +
                   `\nimport { run as _run } from "@marko/runtime-tags/dom"\n${
+                    compileOpts.patches
+                      ? `import { patch as _patch } from "@marko/runtime-tags/dom/patch"\nglobalThis.patch=_patch;\n`
+                      : ""
+                  }${
                     interop
                       ? `import { ___componentLookup } from "marko/src/node_modules/@internal/components-util"\nglobalThis.run=()=>{ _run(); Object.values(___componentLookup).forEach((c) => c.update())}`
                       : `globalThis.run=_run`
@@ -243,7 +260,10 @@ export function run() { _run(); Object.values(___componentLookup).forEach((c) =>
             (name) =>
               `export { default as ${name} } from "${entries[name] + pageExt}";`,
           )
-          .join("\n"),
+          .join("\n") +
+          (config.patches
+            ? `\nexport { patchResponseHeaders, setPatchBuild } from "@marko/runtime-tags/html/patch";`
+            : ""),
       ),
     },
     platform: "node",
@@ -476,7 +496,7 @@ function virtualPlugin(cwd: string): {
 
 // Only the optimize dom bundle is measured, so every other build links one
 // shared runtime instead of re-emitting it into each fixture.
-function externalRuntimePlugin(optimize: boolean): Plugin {
+function externalRuntimePlugin(optimize: boolean, oracle = false): Plugin {
   return {
     name: "external-runtime",
     resolveId: {
@@ -484,13 +504,22 @@ function externalRuntimePlugin(optimize: boolean): Plugin {
       async handler(id) {
         // The import's own kind wins over the bundle's, so an html bundle can
         // link dom `*.feat` assets.
-        const [, importKind, feature] = runtimeEntryRe.exec(id)!;
+        const [, importKind, feature, patch] = runtimeEntryRe.exec(id)!;
         const dir = await prebuiltRuntime(
           importKind as "dom" | "html",
           optimize,
         );
         return {
-          id: path.join(dir, feature ? `${feature}.feat.mjs` : "runtime.mjs"),
+          id: path.join(
+            dir,
+            feature
+              ? `${feature}.feat.mjs`
+              : patch
+                ? "patch.mjs"
+                : oracle && importKind === "dom"
+                  ? "oracle.mjs"
+                  : "runtime.mjs",
+          ),
           external: true,
         };
       },
@@ -528,10 +557,18 @@ async function buildRuntime(kind: "dom" | "html", optimize: boolean) {
   const input: Record<string, string> = {
     runtime: path.join(srcDir, `${kind}.ts`),
   };
-  for (const file of fs.readdirSync(path.join(srcDir, kind))) {
-    if (file.endsWith(featExt)) {
-      input[file.slice(0, -3)] = path.join(srcDir, kind, file);
-    }
+  if (!optimize && kind === "dom")
+    input.oracle = path.join(import.meta.dirname, "oracle.ts");
+  // A patch build's entry shares its runtime's chunk.
+  input.patch = path.join(srcDir, kind, "patch.ts");
+  for (const file of fs.globSync(`**/*${featExt}`, {
+    cwd: path.join(srcDir, kind),
+  })) {
+    input[file.slice(0, -3).replaceAll(path.sep, "/")] = path.join(
+      srcDir,
+      kind,
+      file,
+    );
   }
   const tmp = `${dir}.${process.pid}`;
   await build({
@@ -561,7 +598,9 @@ async function buildRuntime(kind: "dom" | "html", optimize: boolean) {
 let sourceKey: string | undefined;
 function runtimeSourceKey() {
   if (!sourceKey) {
-    const hash = createHash("sha1").update(rolldownVersion);
+    const hash = createHash("sha1")
+      .update(rolldownVersion)
+      .update(fs.readFileSync(path.join(import.meta.dirname, "oracle.ts")));
     const srcDir = path.join(import.meta.dirname, "../..");
     // Pruned rather than filtered: workers sweep and rename under
     // `__tests__/dist` concurrently, and a walk into it can hit ENOENT.
@@ -709,5 +748,14 @@ function stripModuleCode(code: string | null) {
       )
       .replace(/\n{2,}/g, "\n")
       .trim()
+  );
+}
+
+export async function getOracle(context: object) {
+  const file = path.join(await prebuiltRuntime("dom", false), "oracle.mjs");
+  return importWithContext<typeof import("./oracle")>(
+    file,
+    { browser: true },
+    context,
   );
 }

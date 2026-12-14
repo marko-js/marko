@@ -1,0 +1,8 @@
+<if=input.show>
+  <let/tag="div"/>
+  <button onClick() { tag = tag === "div" ? "section" : "div" }>swap</button>
+  <${tag}>
+    <html-script>window.fromTag = (window.fromTag || 0) + 1</html-script>
+    <p>${input.label}</p>
+  </>
+</if>

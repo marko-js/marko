@@ -6,6 +6,7 @@ import {
 } from "../common/helpers";
 import {
   DEFAULT_RUNTIME_ID,
+  ROOT_SCOPE_ID,
   DYNAMIC_TAG_VAR_REGISTER_ID,
 } from "../common/meta";
 import { forEach, type Opt, push } from "../common/opt";
@@ -17,8 +18,10 @@ import {
   type EncodedAccessor,
   NodeType,
   ResumeSymbol,
+  RenderDataProp,
   type Scope,
 } from "../common/types";
+import type { FlushDone } from "./patches/apply";
 import { catchEnabled, runEffects } from "./queue";
 import { setParentBranch } from "./renderer";
 import { destroyScope } from "./scope";
@@ -30,7 +33,7 @@ type ResumeFn = (ctx: SerializeContext) => 0 | (Scope | number)[];
 type ResumeData = (string | Record<string, number> | ResumeFn)[] & {
   n?: number;
 };
-interface SerializeContext {
+export interface SerializeContext {
   (data: number | (Scope | number)[], registryId?: string): unknown;
   _: Record<string, unknown>;
 }
@@ -64,7 +67,37 @@ export interface RenderData {
   j?: unknown;
   // Await counter lookup
   p?: Record<string | number, AwaitCounter> | null;
+  // Patches start at the live root after the document drops its scope lookup.
+  [RenderDataProp.PatchRoot]?: Scope;
+  // The server build a patch page's document named (`setPatchBuild`).
+  [RenderDataProp.PatchBuild]?: string;
+  // The server's account of what this render holds: the opaque token its
+  // last patch response ended with, sent with the next request.
+  [RenderDataProp.HeldShells]?: string;
+  // Its last patch response, which the next one stops: what it left waiting
+  // never applies once it stopped.
+  [RenderDataProp.PatchResponse]?: PatchResponse;
+  // Shared by the functions the document revived and those the latest patch bound.
+  [RenderDataProp.Globals]?: [
+    document: Record<string, unknown>,
+    current: Record<string, unknown>,
+  ];
 }
+// A patch response's token, which its change marks hold: it holds the response's
+// stop until it stops, which empties every slot.
+export type PatchResponse = [
+  stop?: () => void,
+  // The form a submit sent, until it resets.
+  form?: HTMLFormElement | 0,
+  // What holds that reset: unset until the main stream's content applies, the
+  // pending `<await>` body holding the form, or `0` once the form's content applied.
+  held?: BranchScope | 0,
+  // Its waiting flushes (`patches/ready`), each its ready ids and text, in order,
+  // then the apply and the done they run by.
+  waiting?: [readyIds: string[], flush: string][],
+  apply?: (flush: string, done: FlushDone) => void,
+  done?: FlushDone,
+];
 type RegisteredFn<S extends Scope = Scope> = (scope: S) => void;
 type Embed = [
   renderId: string,
@@ -74,11 +107,23 @@ type Embed = [
 type Resolve = (value?: unknown) => void;
 
 export const _resumed: Record<string, unknown> = {};
-let curRenders: Renders & { $: (renderId: string) => () => void };
+// Written only by the bind features that compare a function's identity: resume
+// records what it revives per owner, for a plain-id bind to resolve through.
+export let boundFnRevive:
+  | undefined
+  | ((registryId: string, owner: Scope) => unknown);
+export function installBoundFnRevive(
+  revive: NonNullable<typeof boundFnRevive>,
+) {
+  boundFnRevive = revive;
+}
+export let curRenders: Renders & { $: (renderId: string) => () => void };
 let embedRenders: undefined | Map<Text, Embed>;
 // Each ready id's load entry ran (1, tested by identity), or the load triggers waiting on it.
 // Only lazy entries and embeds need this registry.
 export const readyIds: Record<string, 1 | Resolve[]> = {};
+let patchReady: undefined | (() => void);
+let patchReadyFailed: undefined | ((readyId: string) => void);
 let lazyEnabled: undefined | 1;
 
 // Rescans every render's ready channels: there is one per lazy module and a
@@ -88,16 +133,26 @@ export function ready(readyId: string) {
   (readyIds[readyId] as Resolve[] | undefined)?.forEach((resolve) => resolve());
   readyIds[readyId] = 1;
   for (const id in curRenders) curRenders[id].m?.();
+  patchReady?.();
 }
 
-// A lazy module that never arrives leaves its channel's resume data pending;
-// its load entry, which runs once, reports it in debug builds only.
+export function installReady(
+  onReady: () => void,
+  onFail: (readyId: string) => void,
+) {
+  patchReady = onReady;
+  patchReadyFailed = onFail;
+}
+
+// A lazy module that never arrives leaves its channel's resume data pending; its load
+// entry, which runs once, reports it in debug builds, and to a patch page's waiting flushes.
 export function readyFailed(readyId: string) {
   if (MARKO_DEBUG) {
     console.error(
       `The lazy module for "${readyId}" failed to load; its server-rendered content cannot become interactive.`,
     );
   }
+  patchReadyFailed?.(readyId);
 }
 
 export function withLazy() {
@@ -113,6 +168,12 @@ export const initEmbedded = /* @__PURE__ */ ((_?: never) => {
     init(runtimeId, 1);
   };
 })();
+
+let patchRoot: undefined | 1;
+export function withPatchRoot() {
+  patchRoot = 1;
+  return init;
+}
 
 // Server-rendered content stays inert until this consumes its resume data; the
 // page entry a bundler integration builds calls it, and a custom one must too.
@@ -201,7 +262,9 @@ export function init(runtimeId = DEFAULT_RUNTIME_ID, embed?: 1) {
     ) => {
       if (!Array.isArray(partials)) {
         return registryId
-          ? (_resumed[registryId] as RegisteredFn)(getScope(partials))
+          ? boundFnRevive
+            ? boundFnRevive(registryId, getScope(partials))
+            : (_resumed[registryId] as RegisteredFn)(getScope(partials))
           : getScope(partials);
       }
       let scopeId = 0;
@@ -411,6 +474,8 @@ export function init(runtimeId = DEFAULT_RUNTIME_ID, embed?: 1) {
     let embedAnchor: Text | undefined;
     const resume = (effects: unknown[]) => {
       if (render.r) processResumes(render.r, effects);
+      if (patchRoot && render[RenderDataProp.PatchBuild])
+        render[RenderDataProp.PatchRoot] ||= getScope(ROOT_SCOPE_ID);
 
       let retained = 0;
       let waiting;
@@ -542,6 +607,11 @@ export function getRegisteredWithScope<T = unknown>(
   id: string,
 ) {
   return (scope ? (_resumed[id] as RegisteredFn)(scope) : _resumed[id]) as T;
+}
+
+// A function stays registered only while shipped code references it.
+export function _register<T>(id: string, factory: T) {
+  return (_resumed[id] = factory);
 }
 
 export function _var_resume<T extends Signal<unknown>>(

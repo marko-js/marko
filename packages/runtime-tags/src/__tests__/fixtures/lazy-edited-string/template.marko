@@ -1,0 +1,5 @@
+import Child from "./child.marko" with { load: "render" }
+
+<let/first=input.name/>
+<button onClick() { first += "?" }>${first}</button>
+<Child name=input.name/>

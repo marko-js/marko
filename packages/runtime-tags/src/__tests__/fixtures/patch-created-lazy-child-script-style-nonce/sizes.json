@@ -1,0 +1,24 @@
+{
+  "dom": {
+    "lazy.marko.load.mjs": {
+      "min": 87,
+      "brotli": 79
+    },
+    "template.marko.page.mjs": {
+      "min": 2252,
+      "brotli": 1169
+    },
+    "shared": {
+      "min": 7418,
+      "brotli": 3535
+    }
+  },
+  "html": {
+    "min": 295,
+    "brotli": 222
+  },
+  "patch": {
+    "min": 197,
+    "brotli": 138
+  }
+}

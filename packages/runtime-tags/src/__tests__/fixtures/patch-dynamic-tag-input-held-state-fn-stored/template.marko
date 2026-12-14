@@ -1,0 +1,11 @@
+<output id="out"></output>
+<let/count=0/>
+<define/Show|{ fn }|>
+  <button/btn>call</button>
+  <script>
+    btn().onclick = fn;
+  </script>
+</define>
+<const/inc=() => { count++; document.getElementById("out").textContent = "v:" + count }/>
+<${input.on ? Show : null} fn=inc/>
+<p>${input.title}</p>

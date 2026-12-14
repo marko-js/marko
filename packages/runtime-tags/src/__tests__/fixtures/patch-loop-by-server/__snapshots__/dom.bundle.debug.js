@@ -1,0 +1,17 @@
+// template.marko
+const $template = "<main><ul></ul><button>+</button></main>";
+const $walks = "D b l";
+const $for_content__$params = ($scope, entry) => _text($scope["#text/0"], entry);
+const $for = /*@__PURE__*/ _for_of("#ul/0", "<li> </li>", "D ", 0, $for_content__$params);
+const $input_key__OR__items = /*@__PURE__*/ _or(6, ($scope) => $for($scope, [$scope.items, $scope.input_key]), "__tests__/template.marko_0_input_key#4_items#5/setup");
+const $items = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_items#5/fill", "items/5", $input_key__OR__items);
+const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+	$items($scope, [...$scope.items, "b"]);
+}));
+function $setup($scope) {
+	$items($scope, ["a"]);
+	$setup__script($scope);
+}
+const $input_key = /*@__PURE__*/ _const("input_key", $input_key__OR__items);
+const $input = ($scope, input) => $input_key($scope, input.key);
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

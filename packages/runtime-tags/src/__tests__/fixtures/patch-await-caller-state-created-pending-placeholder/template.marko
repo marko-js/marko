@@ -1,0 +1,8 @@
+<let/count=0/>
+<let/p=input.promise/>
+<let/resolve/>
+<button.open onClick() { p = new Promise((r) => { resolve = r; }); }>pend</button>
+<button.settle disabled=!resolve onClick() { resolve("settled" + ++count); }>settle</button>
+<if=input.show>
+  <show-await promise=p flag=input.flag/>
+</if>

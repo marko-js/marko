@@ -1,0 +1,10 @@
+static function lookup(value: string) {
+  if (!value) throw new Error("missing");
+  return "from-server-" + value;
+}
+<let/count=0/>
+<button onClick() { count++ }>${count}</button>
+<try>
+  <article data-origin="from-shell"><strong>${lookup(input.value)}</strong></article>
+  <@catch|e|><p>${e.message}</p></@catch>
+</try>

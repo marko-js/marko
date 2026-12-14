@@ -14,9 +14,23 @@ import {
 } from "../util/assert";
 import { BindingType } from "../util/bindings";
 import { initBranchSection } from "../util/branch-tag";
+import { isPatch } from "../util/marko-config";
+import { onReasonsSettled } from "../util/patch/decisions";
+import { awaitMayRenderClientBranch } from "../util/patch/refresh";
+import {
+  hasStatefulBranchExpr,
+  patchFillsSection,
+  patchMayFillSection,
+} from "../util/patch/structure";
+import { alwaysPairs, getExprRootGroupArgs } from "../util/patch/writers";
 import { setDerivedFrom, trackParamsReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import { callRuntime, importRuntimeFeature } from "../util/runtime";
+import {
+  absentArg,
+  callRuntime,
+  importRuntimeFeature,
+  linkRuntimeFeature,
+} from "../util/runtime";
 import runtimeInfo from "../util/runtime-info";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import { scopeIdentifier } from "../util/scope-read";
@@ -79,6 +93,12 @@ export default {
 
     const bodySection = ensureBodySection(tagBody)!;
     bodySection.suppliedParams = 1;
+    // An await a patch may reach pairs its body through a `PatchChild` entry.
+    if (isPatch()) {
+      onReasonsSettled(() => {
+        if (patchMayFillSection(section)) linkRuntimeFeature("patches/await");
+      });
+    }
     const valueExtra = (valueAttr.value.extra ??= {});
 
     const paramsBinding = trackParamsReferences(tagBody, BindingType.derived);
@@ -111,23 +131,50 @@ export default {
         const tagBody = tag.get("body");
         const section = getSection(tag);
         const bodySection = getSectionForBody(tagBody)!;
+        const patches = isPatch();
+        // The client always settles a promise of its own state, as one a caller passes where
+        // its group holds the client's bit: a patch awaits its copy and writes no pending entry.
+        const clientSettles = patches && hasStatefulBranchExpr(bodySection);
         writeHTMLResumeStatements(tag);
 
-        replaceWithStatements(tag, [
-          t.expressionStatement(
-            callRuntime(
+        const scopeId = getScopeIdIdentifier(section);
+        const accessor = getScopeAccessorLiteral(nodeBinding);
+        const content = t.arrowFunctionExpression(
+          node.body.params,
+          toOnlyExpressionOrBlock(node.body.body),
+        );
+        // A patch page always marks a patchable boundary: the
+        // flush pairs its body through the resumed branch link.
+        const markerGuard = patchFillsSection(section)
+          ? t.numericLiteral(1)
+          : getWriteGuard(section, bodySection.reason, true);
+        const awaitCall = patches
+          ? callRuntime(
               "_await",
-              getScopeIdIdentifier(section),
-              getScopeAccessorLiteral(nodeBinding),
+              scopeId,
+              accessor,
               valueAttr.value,
-              t.arrowFunctionExpression(
-                node.body.params,
-                toOnlyExpressionOrBlock(node.body.body),
-              ),
-              getWriteGuard(section, bodySection.reason, true),
-            ),
-          ),
-        ]);
+              content,
+              markerGuard,
+              clientSettles ? t.numericLiteral(1) : absentArg(0),
+              // An always-pairing body renders paired outside structure a flush may create.
+              alwaysPairs(bodySection) ? t.numericLiteral(1) : absentArg(0),
+              // Pending, its body may yet keep content made before it.
+              awaitMayRenderClientBranch(bodySection)
+                ? t.numericLiteral(1)
+                : absentArg(0),
+              // A promise no patch changes is the live page's to settle.
+              ...getExprRootGroupArgs(section, bodySection.branchExpr!),
+            )
+          : callRuntime(
+              "_await",
+              scopeId,
+              accessor,
+              valueAttr.value,
+              content,
+              markerGuard,
+            );
+        replaceWithStatements(tag, [t.expressionStatement(awaitCall)]);
       },
     },
     dom: {

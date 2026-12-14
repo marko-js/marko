@@ -1,0 +1,12 @@
+<let/note=input.note/>
+<form method="POST" action="/main">
+  <input name="main" value=input.main/>
+</form>
+<await|thread|=input.thread>
+  <form method="POST" action="/reply">
+    <input name="reply" value=thread/>
+    <input name="note" value:=note/>
+  </form>
+  <static-form/>
+</await>
+<step-note step=input.step/>

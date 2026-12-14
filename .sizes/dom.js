@@ -1,4 +1,18 @@
-// size: 25738 (min) 9645 (brotli)
+// size: 25775 (min) 9640 (brotli)
+// packages/runtime-tags/dist/dom.mjs
+let empty = [];
+let rest = Symbol();
+function attrTag(attrs) {
+  return ((attrs[Symbol.iterator] = attrTagIterator), (attrs[rest] = empty), attrs);
+}
+function attrTags(first, attrs) {
+  return first
+    ? (first[rest] === empty ? (first[rest] = [attrs]) : first[rest].push(attrs), first)
+    : attrTag(attrs);
+}
+function* attrTagIterator() {
+  (yield this, yield* this[rest]);
+}
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -1054,6 +1068,9 @@ function init(runtimeId = "M", embed) {
     );
   }
 }
+function _register(id, factory) {
+  return (_resumed[id] = factory);
+}
 function _var_resume(id, signal) {
   return ((_resumed[id] = (scope) => (value) => signal(scope, value)), signal);
 }
@@ -1712,7 +1729,7 @@ function _await_promise(nodeAccessor, params) {
           (isPromise(promise) && findTryWithPlaceholder(scope)) ||
           awaitBranch;
       if (!tryBranch) {
-        let deferred = (scope[promiseAccessor] = (_) =>
+        let deferred = (scope[promiseAccessor] = (render) =>
             deferred === scope[promiseAccessor] && awaitPromise(scope, promise)),
           awaitCounter = findTryWithPlaceholder(scope)?.O;
         if (awaitCounter?.i) {
@@ -1955,24 +1972,11 @@ function byFirstArg(name) {
   return name;
 }
 // packages/runtime-tags/dist/dom.mjs
-let empty = [];
-let rest = Symbol();
 let _template = (id, template, walks, setup, inputSignal) => {
   let renderer = _content(id, template, walks, setup, inputSignal)();
   return ((renderer.mount = mount), (renderer._ = renderer), (_resumed[id] = renderer));
 };
 let noop = (_) => 0;
-function attrTag(attrs) {
-  return ((attrs[Symbol.iterator] = attrTagIterator), (attrs[rest] = empty), attrs);
-}
-function attrTags(first, attrs) {
-  return first
-    ? (first[rest] === empty ? (first[rest] = [attrs]) : first[rest].push(attrs), first)
-    : attrTag(attrs);
-}
-function* attrTagIterator() {
-  (yield this, yield* this[rest]);
-}
 function mount(input = {}, reference, position) {
   let branch,
     parentNode = reference,

@@ -1,0 +1,7 @@
+<await|x|=input.promise>
+  <for|row| of=input.rows>
+    <b>${row}</b>
+    <script>document.querySelector("output")!.textContent += row</script>
+  </for>
+  <p>${x}</p>
+</await>
