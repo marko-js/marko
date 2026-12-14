@@ -1,11 +1,11 @@
 // template.marko
 const $template = "<button>t</button><!><!>";
 const $walks = " b%c";
-const $if_content__input_label__$global_user = /*@__PURE__*/ _fill_global_path("__tests__/template.marko_1_input_label#0:4_$global_user#0:8", ($scope) => _text($scope["#text/0"], _debug_global_read($scope.$global, "user").name + $scope._.input_label), 1, "user", "name");
-const $if_content__input_label__$global_user_name__script = _fill_global_path_script_patch("__tests__/template.marko_1_input_label#0:4_$global_user_name#0:9 ^input_label", ($scope) => {
+const $if_content__input_label__$global_user = /*@__PURE__*/ _fill_global("__tests__/template.marko_1_input_label#0:4_$global_user#0:8", ($scope) => _text($scope["#text/0"], _debug_global_read($scope.$global, "user").name + $scope._.input_label), 1, "user", "name", _global_path);
+const $if_content__input_label__$global_user_name__script = _fill_global_script_patch("__tests__/template.marko_1_input_label#0:4_$global_user_name#0:9 ^input_label", ($scope) => {
 	globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
 	console.log("effect", _debug_global_read($scope.$global, "user").name, $scope._.input_label);
-}, 2, "user", "name");
+}, 2, "user", "name", _global_path);
 const $if_content__input_label__$global_user_name = $if_content__input_label__$global_user_name__script;
 const $if_content__input_label = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => {
 	$if_content__input_label__$global_user($scope);

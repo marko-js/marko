@@ -5,7 +5,7 @@ const $try_content__filters_label = /*@__PURE__*/ _closure_get(3, ($scope) => _t
 const $try_content__setup = $try_content__filters_label;
 const $filters = ($scope, filters) => $filters_label($scope, filters?.label);
 const $filters_label = /*@__PURE__*/ _const(2, /* @__PURE__ */ _closure($try_content__filters_label));
-const $setup__$global_data = /*@__PURE__*/ _fill_global_path("b2", ($scope) => $filters($scope, $scope.$.data.filters), "data", "filters");
+const $setup__$global_data = /*@__PURE__*/ _fill_global("b2", ($scope) => $filters($scope, $scope.$.data.filters), "data", "filters", _global_path);
 const $try = /*@__PURE__*/ _try(0, "<span><button> </button></span>", "E ", $try_content__setup, 0, $catch_content);
 function $setup($scope) {
 	$try($scope);

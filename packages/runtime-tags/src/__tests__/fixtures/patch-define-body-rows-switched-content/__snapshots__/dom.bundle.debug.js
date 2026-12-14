@@ -67,7 +67,7 @@ const $filters_on__closure = /*@__PURE__*/ _closure($A_content__filters_on, $B_c
 const $filters_on = /*@__PURE__*/ _const("filters_on", $filters_on__closure);
 const $filters_b__closure = /*@__PURE__*/ _closure($Body_content__filters_b);
 const $filters_b = /*@__PURE__*/ _const("filters_b", $filters_b__closure);
-const $setup__$global_data = /*@__PURE__*/ _fill_global_path("__tests__/template.marko_0_$global_data#6", ($scope) => $filters($scope, $scope.$global.data.filters), "data", "filters");
+const $setup__$global_data = /*@__PURE__*/ _fill_global("__tests__/template.marko_0_$global_data#6", ($scope) => $filters($scope, $scope.$global.data.filters), "data", "filters", _global_path);
 const $A = /*@__PURE__*/ _const("A");
 const $B = /*@__PURE__*/ _const("B");
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/0", $Body_content__template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Body_content__walks), $for_content__setup);

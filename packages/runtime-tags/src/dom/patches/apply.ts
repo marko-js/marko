@@ -403,7 +403,29 @@ export function patch(
 
 let warnedRefusedFlush = false;
 
-function assignGlobals(live: Scope, _key: string, value: object) {
+let boundGlobals: 1 | undefined;
+export function trackBoundGlobals() {
+  boundGlobals = 1;
+}
+
+export function assignGlobals(
+  live: Scope,
+  _key: string,
+  value: Record<string, unknown>,
+) {
+  // A lazy module can revive a document function after a patch changed its globals.
+  if (waitFlush || boundGlobals) {
+    const global = live[AccessorProp.Global];
+    for (const key in value) {
+      if (global[key] !== value[key]) {
+        renderData[RenderDataProp.Globals] = [
+          renderData[RenderDataProp.Globals]?.[0] || Object.assign({}, global),
+          Object.assign({}, global, value),
+        ];
+        break;
+      }
+    }
+  }
   Object.assign(live[AccessorProp.Global], value);
 }
 

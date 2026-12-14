@@ -70,6 +70,11 @@ export interface RenderData {
   // Its last patch response, which the next one stops: what it left waiting
   // never applies once it stopped.
   [RenderDataProp.PatchResponse]?: PatchResponse;
+  // Shared by the functions the document revived and those the latest patch bound.
+  [RenderDataProp.Globals]?: [
+    document: Record<string, unknown>,
+    current: Record<string, unknown>,
+  ];
 }
 // A patch response's token, which its change marks hold: it holds the response's
 // stop until it stops, which empties every slot.

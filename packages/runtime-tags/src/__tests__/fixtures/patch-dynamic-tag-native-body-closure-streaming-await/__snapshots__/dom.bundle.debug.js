@@ -57,7 +57,7 @@ const $filters = /*@__PURE__*/ _const("filters", ($scope) => {
 });
 const $filters_on__closure = /*@__PURE__*/ _closure($fold_content__filters_on);
 const $filters_on = /*@__PURE__*/ _const("filters_on", $filters_on__closure);
-const $setup__$global_data = /*@__PURE__*/ _fill_global_path("__tests__/template.marko_0_$global_data#6", ($scope) => $filters($scope, $scope.$global.data.filters), "data", "filters");
+const $setup__$global_data = /*@__PURE__*/ _fill_global("__tests__/template.marko_0_$global_data#6", ($scope) => $filters($scope, $scope.$global.data.filters), "data", "filters", _global_path);
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content__setup, $placeholder_content);
 function $setup($scope) {
 	$try($scope);

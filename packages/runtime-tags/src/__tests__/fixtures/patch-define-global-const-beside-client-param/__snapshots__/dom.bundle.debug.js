@@ -20,7 +20,7 @@ const $Row_content__$temp = ($scope, $temp) => $Row_content__tag_input_x($scope,
 const $filters = ($scope, filters) => $filters_label($scope, filters?.label);
 const $filters_label__closure = /*@__PURE__*/ _closure($try_content__filters_label);
 const $filters_label = /*@__PURE__*/ _const("filters_label", $filters_label__closure);
-const $setup__$global_data = /*@__PURE__*/ _fill_global_path("__tests__/template.marko_0_$global_data#5", ($scope) => $filters($scope, $scope.$global.data.filters), "data", "filters");
+const $setup__$global_data = /*@__PURE__*/ _fill_global("__tests__/template.marko_0_$global_data#5", ($scope) => $filters($scope, $scope.$global.data.filters), "data", "filters", _global_path);
 const $x = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_x#4/fill", "x/4", ($scope) => $Row_content__tag_input_x($scope["#childScope/0"], $scope.x));
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$x($scope, $scope.x + "!");

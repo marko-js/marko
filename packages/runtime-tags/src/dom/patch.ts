@@ -14,13 +14,9 @@ export { _var_resume as _var_from_global } from "./resume";
 // Patch-only.
 export {
   _bind_global,
-  _bind_global_path,
+  _global_path,
   _fill_global,
   _fill_global_for,
-  _fill_global_path,
-  _fill_global_path_for,
-  _fill_global_path_script,
-  _fill_global_path_script_patch,
   _fill_global_script,
   _fill_global_script_patch,
 } from "./patches/global";

@@ -1,0 +1,46 @@
+<button>edit</button><!--M_$1 #button/0--><!--M_[--><!--M_[-->
+<div><!--M_&-->a<b class=light>x</b>b<b class=light>x</b><!--M_'5 #text/0-->
+</div><!--M_]3 #text/0 4--><!--M_]1 #text/1 3-->
+<script>
+  ((h, d, l = $ => {
+    d || (d = new Range().createContextualFragment(h), d.querySelectorAll(
+      "script").forEach(s => s.onerror = () => console.error(
+      `The lazy module for "ready:packages/runtime-tags/src/__tests__/fixtures/patch-global-bound-function-lazy/lazy.marko" failed to load; its server-rendered content cannot become interactive.`
+      )), document.head.append(d))
+  }) => (e => e?.addEventListener("click", l, {
+    once: 1
+  }))(document.querySelector("body") || (console.warn(
+    "A lazy load trigger could not find an element matching \"body\". The module was loaded immediately."
+    ), l())))(
+    `\x3Cscript async type=module src="lazy.marko.load.mjs">\x3C/script>`);
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.b = {
+    "ready:packages/runtime-tags/src/__tests__/fixtures/patch-global-bound-function-lazy/lazy.marko": [
+      _ => [5, {
+        input_match: /x/g,
+        input_text: "axbx",
+        highlight: _(5,
+          "packages/runtime-tags/src/__tests__/fixtures/patch-global-bound-function-lazy/lazy.marko_0/highlight"
+          )
+      }]
+    ]
+  };
+  M._.r = [_ => [0, {
+      user: {
+        theme: "light",
+        name: "a"
+      }
+    }, {
+      "ClosureScopes:text/7": new Set([_(4)])
+    }, 1, {
+      _: _(1),
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/patch-global-bound-function-lazy/template.marko_3*content"
+        ]
+    }, {
+      "#childScope/1": _(5)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-global-bound-function-lazy/template.marko_0 1"
+  ];
+  M._.w()
+</script>

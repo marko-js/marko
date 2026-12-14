@@ -11,10 +11,10 @@ const $open = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_open#8/fill", 
 	$if($scope, $scope.open ? 0 : 1);
 	$for($scope, [$scope.open ? 1 : 0]);
 });
-const $setup__$global_o_x__script = _fill_global_path_script("__tests__/template.marko_0_$global_o_x#19", ($scope) => {
+const $setup__$global_o_x__script = _fill_global_script("__tests__/template.marko_0_$global_o_x#19", ($scope) => {
 	_debug_el_read($scope["#div/4"]).textContent = $scope.$global.o.x;
 	_debug_el_read($scope["#div/4"]).dataset.runs = String(+(_debug_el_read($scope["#div/4"]).dataset.runs || 0) + 1);
-}, "o", "x");
+}, "o", "x", _global_path);
 const $setup__$global_o_x = $setup__$global_o_x__script;
 const $setup__$global_cspNonce__script = _fill_global_script("__tests__/template.marko_0_$global_cspNonce#20", ($scope) => {
 	_debug_el_read($scope["#div/5"]).textContent = $scope.$global.cspNonce;
@@ -30,10 +30,10 @@ const $setup__$global__script = _fill_global_script("__tests__/template.marko_0_
 const $setup__$global = $setup__$global__script;
 const $setup__$global_a__OR__$global_c__script = _fill_global_script("__tests__/template.marko_0_$global_a#7_$global_c#8", ($scope) => _debug_el_read($scope["#div/3"]).textContent = $scope.$global.a + $scope.$global.c, "a", "c");
 const $setup__$global_a__OR__$global_c = $setup__$global_a__OR__$global_c__script;
-const $setup__$global_o_x__OR__$global_cspNonce__script = _fill_global_path_script("__tests__/template.marko_0_$global_o_x#19_$global_cspNonce#20", ($scope) => {
+const $setup__$global_o_x__OR__$global_cspNonce__script = _fill_global_script("__tests__/template.marko_0_$global_o_x#19_$global_cspNonce#20", ($scope) => {
 	_debug_el_read($scope["#div/7"]).textContent = $scope.$global.cspNonce + $scope.$global.o.x;
 	_debug_el_read($scope["#div/7"]).dataset.runs = String(+(_debug_el_read($scope["#div/7"]).dataset.runs || 0) + 1);
-}, "o", "x", 0, "cspNonce");
+}, "o", "x", 0, "cspNonce", _global_path);
 const $setup__$global_o_x__OR__$global_cspNonce = $setup__$global_o_x__OR__$global_cspNonce__script;
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);

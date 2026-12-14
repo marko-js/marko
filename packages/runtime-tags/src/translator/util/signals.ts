@@ -685,19 +685,13 @@ const getGlobalSignals = createOutputMemo((section: Section) => {
 // consumer's retention decides if a member has a reader.
 function wrapGlobalSignals(signal: Signal, value: t.Expression): t.Expression {
   const id = t.stringLiteral(getSignalRegistryId(signal));
-  const { path, args } = getGlobalMembers(signal.globalReads);
+  const args = getGlobalMembers(signal.globalReads);
   const renderId = getGlobalRenderId(signal);
   const rows =
     subscribesLoopOwner(signal.section) &&
     getGlobalSignals(signal.section).has(id.value);
   return callRuntime(
-    rows
-      ? path
-        ? "_fill_global_path_for"
-        : "_fill_global_for"
-      : path
-        ? "_fill_global_path"
-        : "_fill_global",
+    rows ? "_fill_global_for" : "_fill_global",
     id,
     ...(rows
       ? [getScopeAccessorLiteral(signal.section.branch!.tag.nodeBinding, true)]
@@ -755,7 +749,8 @@ function getGlobalMembers(globalReads: ReferencedBindings) {
     if (path && args.length) args.push(t.numericLiteral(0));
     for (const key of keys) args.push(t.stringLiteral(key));
   }
-  return { path, args };
+  if (path) args.push(importRuntime("_global_path"));
+  return args;
 }
 
 function isNestedMember(keys: string[]) {
@@ -1625,17 +1620,11 @@ export function writeSignals(section: Section) {
         effectIdentifier,
         members
           ? callRuntime(
-              members.path
-                ? reads
-                  ? "_fill_global_path_script_patch"
-                  : "_fill_global_path_script"
-                : reads
-                  ? "_fill_global_script_patch"
-                  : "_fill_global_script",
+              reads ? "_fill_global_script_patch" : "_fill_global_script",
               key,
               effectFn,
               ...(renderId ? [renderId] : []),
-              ...members.args,
+              ...members,
             )
           : callRuntime(reads ? "_script_patch" : "_script", key, effectFn),
       );
@@ -1925,11 +1914,11 @@ export function writeRegisteredFns() {
         !extra.referencedLocalBindingsInFunction &&
         comparesBoundFn(extra)
       ) {
-        const { args, path } = getGlobalMembers(globals);
+        const args = getGlobalMembers(globals);
         statements.push(
           t.expressionStatement(
             callRuntime(
-              path ? "_bind_global_path" : "_bind_global",
+              "_bind_global",
               t.stringLiteral(extra.registryId + (reads ? " " + reads : "")),
               t.identifier(extra.name),
               ...args,

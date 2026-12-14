@@ -1,0 +1,10 @@
+import Lazy from "./lazy.marko"
+
+<let/text="axbx"/>
+<button onClick() { text = "xa"; }>edit</button>
+<try>
+  <await=input.pending>
+    <Lazy text=text match=/x/g/>
+  </await>
+  <@placeholder>waiting</@placeholder>
+</try>

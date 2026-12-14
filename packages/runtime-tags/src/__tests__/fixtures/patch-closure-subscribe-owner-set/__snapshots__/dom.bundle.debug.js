@@ -79,7 +79,7 @@ const $p = /*@__PURE__*/ _const("p", ($scope) => {
 const $proj__closure = /*@__PURE__*/ _closure($for_content2__proj);
 const $proj = /*@__PURE__*/ _const("proj", $proj__closure);
 const $p_owned = /*@__PURE__*/ _const("p_owned", $for_content__p_owned);
-const $setup__$global_data = /*@__PURE__*/ _fill_global_path("__tests__/shop.marko_0_$global_data#6", ($scope) => $p($scope, $scope.$global.data.player), "data", "player");
+const $setup__$global_data = /*@__PURE__*/ _fill_global("__tests__/shop.marko_0_$global_data#6", ($scope) => $p($scope, $scope.$global.data.player), "data", "player", _global_path);
 const $now__closure = /*@__PURE__*/ _closure($for_content2__now);
 const $now = /*@__PURE__*/ _fill_let("__tests__/shop.marko_0_now#8/fill", "now/8", ($scope) => {
 	_text($scope["#text/1"], $scope.now);

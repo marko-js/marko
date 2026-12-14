@@ -9,9 +9,14 @@ import {
   type Scope,
 } from "../../common/types";
 import { queueAsyncRender, queueEffect, queueRender } from "../queue";
-import { _resumed, type PatchResponse } from "../resume";
+import { _resumed } from "../resume";
 import { type SignalFn, subscribeToScopeSet } from "../signals";
-import { patchers, renderData } from "./apply";
+import {
+  assignGlobals,
+  patchers,
+  renderData,
+  trackBoundGlobals,
+} from "./apply";
 import { _filled_id, filledReferences } from "./signals";
 
 declare module "./apply" {
@@ -104,34 +109,13 @@ export function _fill_global_script(
   );
 }
 
-// Registrations with a nested member, each member ending in `0`: only a page
-// with one checks paths, and only on such registrations.
-export function _fill_global_path(
-  id: string,
-  signal: SignalFn,
-  ...keys: GlobalKeys
-): SignalFn {
-  changesMember = membersChanged;
-  return _fill_global(id, signal, ...keys, 0);
-}
-export function _fill_global_path_for(
-  id: string,
-  ownerLoopNodeAccessor: EncodedAccessor,
-  signal: SignalFn,
-  ...keys: GlobalKeys
-): SignalFn {
-  changesMember = membersChanged;
-  return _fill_global_for(id, ownerLoopNodeAccessor, signal, ...keys, 0);
-}
-export function _fill_global_path_script(
-  id: string,
-  fn: (scope: Scope) => void,
-  ...keys: GlobalKeys
-) {
-  changesMember = membersChanged;
-  return _fill_global_script(id, fn, ...keys, 0);
-}
+// The last path separator also links the member comparison for a nested read.
 let changesMember: typeof membersChanged | undefined;
+export const _global_path = /*@__PURE__*/ enableGlobalPaths();
+function enableGlobalPaths() {
+  changesMember = membersChanged;
+  return 0 as const;
+}
 
 // The scripts above for one with filled references too (`patches/effect`), keyed as
 // `_script_patch`'s.
@@ -142,89 +126,42 @@ export function _fill_global_script_patch(
 ) {
   return _fill_global_script(_filled_id(key), fn, ...keys);
 }
-export function _fill_global_path_script_patch(
-  key: string,
-  fn: (scope: Scope) => void,
-  ...keys: GlobalKeys
-) {
-  return _fill_global_path_script(_filled_id(key), fn, ...keys);
-}
 
-// A patch can bind a function again in a later flush of the same response.
-let changedKeys: WeakMap<PatchResponse, string[]> | undefined;
-// A bound function compares its global keys alongside the values its owner holds.
+// Functions compare the same members as signals, even in a later flush.
 export function _bind_global(
-  key: string,
-  factory: (owner: Scope) => unknown,
-  ...keys: string[]
-) {
-  patchers[PatchKey.Global] = patchGlobal;
-  changedKeys ||= new WeakMap();
-  const id = key.includes(" ") ? _filled_id(key) : key;
-  _resumed[id] = factory;
-  const reads = filledReferences[id];
-  filledReferences[id] = (
-    owner,
-    response = renderData[RenderDataProp.PatchResponse],
-  ) =>
-    reads?.(owner, response) ||
-    changedKeys!.get(response!)?.some((key) => keys.includes(key));
-}
-
-let boundPaths:
-  | ((changed: string[], held: unknown, next: unknown) => void)[]
-  | undefined;
-export function _bind_global_path(
   key: string,
   factory: (owner: Scope) => unknown,
   ...keys: (string | 0)[]
 ) {
-  patchers[PatchKey.Global] = patchGlobal;
+  trackBoundGlobals();
   const id = key.includes(" ") ? _filled_id(key) : key;
-  _resumed[id] = factory;
   const reads = filledReferences[id];
-  const refreshed = new WeakSet<PatchResponse>();
-  keys.push(0);
-  (boundPaths ||= []).push((changed, held, next) => {
-    if (membersChanged(keys, changed, held, next)) {
-      refreshed.add(renderData[RenderDataProp.PatchResponse]!);
-    }
-  });
-  filledReferences[id] = (
-    owner,
-    response = renderData[RenderDataProp.PatchResponse],
-  ) => reads?.(owner, response) || refreshed.has(response!);
+  const slot = AccessorPrefix.BoundFn + id;
+  _resumed[id] = (owner: Scope) => {
+    // A patch reserves the slot before calling the factory. Resume sets it afterwards.
+    if (owner[slot]) owner[slot][2] = renderData[RenderDataProp.Globals]?.[1];
+    return factory(owner);
+  };
+  filledReferences[id] = (owner, response) => {
+    const held = renderData[RenderDataProp.Globals];
+    return (
+      reads?.(owner, response) ||
+      (held && globalsChanged(keys, owner[slot][2] || held[0], held[1]))
+    );
+  };
 }
 
-// Each signal reading a member the patch changes re-runs once per live scope, then
-// the globals land; a later (calling) signal sorts first within a scope (`order`).
+// Later signals run first within each scope, ahead of the signals they call.
 function patchGlobal(
   live: Scope,
   _accessor: string,
   value: Record<string, unknown>,
   order = 0,
 ) {
-  const changed: string[] = [];
-  for (const key in value) {
-    if (live[AccessorProp.Global][key] !== value[key]) {
-      changed.push(key);
-    }
-  }
-  // A whole-object read (`""`) re-runs on any change.
-  if (changed.length) changed.push("");
-  changedKeys?.set(renderData[RenderDataProp.PatchResponse]!, changed);
+  const global = live[AccessorProp.Global];
   for (const id in globalSignals) {
     order--;
-    if (
-      changesMember && globalSignals[id][1].includes(0)
-        ? changesMember(
-            globalSignals[id][1],
-            changed,
-            live[AccessorProp.Global],
-            value,
-          )
-        : globalSignals[id][1].some((key) => changed.includes(key as string))
-    ) {
+    if (globalsChanged(globalSignals[id][1], global, value)) {
       // Only this render's scopes: another's reads its own `$global`.
       globalScopes[id]?.forEach(
         (scope) =>
@@ -234,29 +171,39 @@ function patchGlobal(
       );
     }
   }
-  if (boundPaths)
-    for (const compare of boundPaths)
-      compare(changed, live[AccessorProp.Global], value);
-  Object.assign(live[AccessorProp.Global], value);
+  assignGlobals(live, _accessor, value);
+}
+
+function globalsChanged(
+  keys: (string | 0)[],
+  held: Record<string, unknown>,
+  next: Record<string, unknown>,
+) {
+  return changesMember && keys.includes(0)
+    ? changesMember(keys, held, next)
+    : keys.some((key) =>
+        key
+          ? key in next && held[key] !== next[key]
+          : Object.keys(next).some((key) => held[key] !== next[key]),
+      );
 }
 
 // A path registration's members: one changes where its key changed and the value
 // at its path differs.
 function membersChanged(
   keys: (string | 0)[],
-  changed: string[],
-  held: unknown,
-  next: unknown,
+  held: Record<string, unknown>,
+  next: Record<string, unknown>,
 ) {
-  let heldValue = held;
-  let nextValue = next;
+  let heldValue: unknown = held;
+  let nextValue: unknown = next;
   let first: string | undefined;
   for (const key of keys) {
     if (key !== 0) {
       first ??= key;
       heldValue = (heldValue as Record<string, unknown> | undefined)?.[key];
       nextValue = (nextValue as Record<string, unknown> | undefined)?.[key];
-    } else if (changed.includes(first!) && heldValue !== nextValue) {
+    } else if (first! in next && heldValue !== nextValue) {
       return 1;
     } else {
       heldValue = held;

@@ -1,6 +1,6 @@
 // tags/path-child.marko
 const $template = "<p> </p>";
-const $setup__$global_o = /*@__PURE__*/ _fill_global_path("b0", ($scope) => _text($scope.a, $scope.$.o.x), "o", "x");
+const $setup__$global_o = /*@__PURE__*/ _fill_global("b0", ($scope) => _text($scope.a, $scope.$.o.x), "o", "x", _global_path);
 const $setup = $setup__$global_o;
 
 // template.marko
