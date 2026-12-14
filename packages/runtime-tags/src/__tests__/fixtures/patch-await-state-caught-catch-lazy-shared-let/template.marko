@@ -1,0 +1,8 @@
+import Outer from "./outer.marko" with { load: "render" }
+import Child from "./child.marko"
+<let/p=input.promise/>
+<let/resolve/>
+<button.open onClick() { p = new Promise((r) => { resolve = r; }); }>pend</button>
+<button.settle disabled=!resolve onClick() { resolve("settled"); }>settle</button>
+<Child x="first" label="first"/>
+<Outer p=p fail=input.fail label=input.label/>

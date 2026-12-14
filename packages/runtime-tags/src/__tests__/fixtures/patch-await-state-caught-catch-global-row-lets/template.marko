@@ -1,0 +1,19 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<let/p=input.promise/>
+<let/resolve/>
+<button.open onClick() { p = new Promise((r) => { resolve = r; }); }>pend</button>
+<button.settle disabled=!resolve onClick() { resolve("settled"); }>settle</button>
+<try>
+  <p>${input.fail ? boom("x") : "ok"}</p>
+  <@catch|err|>
+    <await|x|=p>
+      <for|row| of=[1, 2]>
+        <let/draft=$global.label/>
+        <b data-row=row onClick() { draft += "!"; }>${draft}:${x}</b>
+        <script>globalThis.effectRuns = (globalThis.effectRuns || 0) + 1; console.log(draft);</script>
+      </for>
+    </await>
+  </@catch>
+</try>
