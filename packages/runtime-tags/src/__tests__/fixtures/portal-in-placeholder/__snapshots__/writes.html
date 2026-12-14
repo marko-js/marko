@@ -7,9 +7,9 @@
 <body>
   <main><!--M_[--><!--M_!^3--><span>placeholder</span><!--M_!3--><!--M_]1 a 3-->
   </main>
-  <t hidden M_=3><!--M_#d--></t>
-  <t hidden M_=c><!--M_!^b-->
-    <div class=loading-banner>Loading...</div><!--M_!b-->
+  <t hidden M_=3><!--M_#e--></t>
+  <t hidden M_=d><!--M_!^c-->
+    <div class=loading-banner>Loading...</div><!--M_!c-->
   </t>
   <script>
     WALKER_RUNTIME("M")("_");
@@ -21,15 +21,22 @@
     }, t) => {
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
       t = document.body;
-      M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.c = f(2);
+      M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.d = f(2);
     })();
     ((e = document.body) => (e.classList.add("is-loading"), e.style.setProperty(
-      "--phase", "0"), e.setAttribute("data-status", "loading")))();
+      "--phase", "0"), e.setAttribute("data-status", "loading"), ((M._.d ||=
+    {}).b ||= []).push(() => {
+      e.classList.remove("is-loading");
+      e.style.removeProperty("--phase");
+      e.removeAttribute("data-status")
+    })))();
     M._.j[3] = _ => {
-      ((e = document.body) => (e.classList.remove("is-loading"), e.style
-        .removeProperty("--phase"), e.removeAttribute("data-status")))();
-      ((a = M._.l["^b"], b = M._.l.b, d = document.createElement("t"), n) => {
+      ((u = M._.d ||= {}) => {
+        u.b?.forEach(f => f());
+        u.b = null;
+      })();
+      ((a = M._.l["^c"], b = M._.l.c, d = document.createElement("t"), n) => {
         for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
         b && d.append(b)
       })()
@@ -39,8 +46,8 @@
 
   <!-- FLUSH -->
 
-  <t hidden M_=d><span>Loaded</span></t>
-  <t hidden M_=e><!--M_[-->
+  <t hidden M_=e><span>Loaded</span></t>
+  <t hidden M_=f><!--M_[-->
     <div class=loaded-banner>Loaded</div><!--M_]6 c 7-->
   </t>
   <script>
@@ -51,21 +58,21 @@
     }, t) => {
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
       t = document.body;
-      M._.l.e = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.e = f(3);
+      M._.l.f = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.f = f(3);
     })();
     M._.r = [_ => [3, {
       Q: _._.a2
     }, 2, {
       G: 3
     }]];
-    M._.j.d = _ => {
+    M._.j.e = _ => {
       ((e = document.body) => (e.classList.add("is-loaded"), e.style
         .setProperty("--phase", "1"), e.setAttribute("data-status", "ready")
         ))();
       _.push("a1 6")
     };
-    M._.j.e = _ => {
+    M._.j.f = _ => {
       _.push("_p 7")
     };
     M._.w()

@@ -1,5 +1,5 @@
 <!--M_[--><!--M_!^3--><!--M_!3--><!--M_]1 #text/0 3-->
-<t hidden M_=3><!--M_#b--></t>
+<t hidden M_=3><!--M_#c--></t>
 <script>
   WALKER_RUNTIME("M")("_");
   REORDER_RUNTIME(M._);
@@ -14,10 +14,16 @@
       );
     if (e.hasAttribute("data-mode")) throw new Error(
       "The attribute `data-mode` is already set on `<portal=\"body\">`.");
-    e.setAttribute("data-mode", "loading")
+    e.setAttribute("data-mode", "loading");
+    ((M._.d ||= {}).b ||= []).push(() => {
+      e.removeAttribute("data-mode")
+    })
   })();
   M._.j[3] = _ => {
-    document.body.removeAttribute("data-mode");
+    ((u = M._.d ||= {}) => {
+      u.b?.forEach(f => f());
+      u.b = null;
+    })();
     ((e = document.body) => {
       if (!e) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
@@ -36,7 +42,7 @@
 
 <!-- FLUSH -->
 
-<t hidden M_=b><span>done</span></t>
+<t hidden M_=c><span>done</span></t>
 <script>
   M._.w()
 </script>

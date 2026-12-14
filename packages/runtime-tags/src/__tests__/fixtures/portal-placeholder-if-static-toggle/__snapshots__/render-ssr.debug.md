@@ -84,7 +84,6 @@ INSERT: .ph-body
 ## Change
 ```
 UPDATE: body[class] "" => "dark"
-UPDATE: body[class] "" => "dark"
 UPDATE: body[class] "dark" => "dark"
 UPDATE: body[data-mode] "ph" => "ready"
 UPDATE: body[data-mode] null => "ready"

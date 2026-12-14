@@ -8,44 +8,70 @@
   <main><!--M_[--><!--M_!^3--><span>outer-ph</span><!--M_!3--><!--M_]1 a 3-->
   </main>
   <t hidden M_=3>
-    <!--M_[--><!--M_!^5--><span>inner-ph</span><!--M_!5--><!--M_]3 a 5--><!--M_#b-->
+    <!--M_[--><!--M_!^5--><!--M_[--><span>inner-ph</span><!--M_]3 P5 4--><!--M_!5--><!--M_]3 a 5--><!--M_#d-->
   </t>
-  <t hidden M_=5><!--M_#c--></t>
+  <t hidden M_=5><!--M_#e--></t>
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
+    M._.r = [_ => [5, {
+      P: _(4)
+    }, 1, {
+      G: 4
+    }]];
     ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
-      "data-mode", "outer-ph")))();
+      "data-mode", "outer-ph"), ((M._.d ||= {}).b ||= []).push(() => {
+      e.classList.remove("dark");
+      e.removeAttribute("data-mode")
+    })))();
     M._.j[3] = _ => {
-      ((e = document.body) => (e.classList.remove("dark"), e.removeAttribute(
-        "data-mode")))();
+      ((u = M._.d ||= {}) => {
+        u.b?.forEach(f => f());
+        u.b = null;
+      })();
       ((e = document.body) => (e.classList.add("inner-ph"), e.setAttribute(
-        "data-mode", "inner-ph")))()
+        "data-mode", "inner-ph"), ((M._.d ||= {})[7] ||= []).push(() => {
+        e.classList.remove("inner-ph");
+        e.removeAttribute("data-mode")
+      })))();
+      _.push("a1 7")
     };
     M._.j[5] = _ => {
       ((p = M._.p[3], c, f = _ => {
-        ((e = document.body) => (e.classList.remove("inner-ph"), e
-          .removeAttribute("data-mode")))()
+        ((u = M._.d ||= {}) => {
+          u["P5"]?.forEach(f => f());
+          u["P5"] = null;
+          u[7]?.forEach(f => f());
+          u[7] = null;
+        })()
       }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())()
+      f())();
+      _.push("_f 5")
     };
     M._.w()
   </script>
 
   <!-- FLUSH -->
 
-  <t hidden M_=c><span class=inner>inner</span></t>
+  <t hidden M_=e><span class=inner>inner</span></t>
   <script>
-    M._.r = [_ => [5, {
+    M._.p[5].a = !M._.l[5].isConnected;
+    M._.r.push(_ => [5, {
       Q: _._.a3
     }, 2, {
       S0: 1,
       G: 5
-    }]];
-    M._.j.c = _ => {
+    }]);
+    M._.j.e = _ => {
       ((p = M._.p[3], c, f = _ => {
-        ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
-          "data-mode", "inner")))()
+        ((u = M._.d ||= {}) => {
+          u["P5"]?.forEach(f => f());
+          u["P5"] = null;
+        })();
+        if (!M._.p[5].a) {
+          ((e = document.body) => (e.classList.add("dark"), e
+            .setAttribute("data-mode", "inner")))()
+        }
       }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
       f())();
       _.push("a2 8")
@@ -55,7 +81,7 @@
 
   <!-- FLUSH -->
 
-  <t hidden M_=b><span class=outer>outer</span></t>
+  <t hidden M_=d><span class=outer>outer</span></t>
   <script>
     M._.r.push(_ => [3, {
       Q: _._.a4

@@ -7,16 +7,22 @@
 <body>
   <main><!--M_[--><!--M_!^3--><span>loading</span><!--M_!3--><!--M_]1 a 3-->
   </main>
-  <t hidden M_=3><!--M_#b--></t>
+  <t hidden M_=3><!--M_#c--></t>
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
     M._.r = [_ => [3, {
       Q: _._.a2
     }]];
-    document.body.classList.add("loading");
+    ((e = document.body) => (e.classList.add("loading"), ((M._.d ||= {}).b ||=
+    []).push(() => {
+      e.classList.remove("loading")
+    })))();
     M._.j[3] = _ => {
-      document.body.classList.remove("loading");
+      ((u = M._.d ||= {}) => {
+        u.b?.forEach(f => f());
+        u.b = null;
+      })();
       document.body.classList.add("modal-open");
       _.push("a1 3")
     };
@@ -25,8 +31,8 @@
 
   <!-- FLUSH -->
 
-  <t hidden M_=b><span>done</span></t>
-  <t hidden M_=c><!--M_[-->
+  <t hidden M_=c><span>done</span></t>
+  <t hidden M_=d><!--M_[-->
     <div class=pb>early</div><!--M_]3 c 4-->
   </t>
   <script>
@@ -37,10 +43,10 @@
     }, t) => {
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
       t = document.body;
-      M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.c = f(3);
+      M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.d = f(3);
     })();
-    M._.j.c = _ => {
+    M._.j.d = _ => {
       _.push("_p 4")
     };
     M._.w()

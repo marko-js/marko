@@ -8,7 +8,7 @@
   <main><!--M_[--><!--M_!^3--><!--M_[--><button
       id=flip>0<!--M_$4 b--></button><!--M_$4 a--><!--M_]1 P3 2--><!--M_!3--><!--M_]1 a 3-->
   </main>
-  <t hidden M_=3><!--M_#b--></t>
+  <t hidden M_=3><!--M_#c--></t>
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
@@ -19,11 +19,17 @@
       G: 2,
       d: 0
     }], "a0 4 a1 4"];
-    document.body.classList.add("even");
+    ((e = document.body) => (e.classList.add("even"), ((M._.d ||= {})[4] ||= [])
+      .push(() => {
+        e.classList.remove("even")
+      })))();
     M._.j[3] = _ => {
-      ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.forEach(f => f()), d[3] = 1))
-      ();
-      document.body.classList.remove("even");
+      ((u = M._.d ||= {}) => {
+        u["P3"]?.forEach(f => f());
+        u["P3"] = null;
+        u[4]?.forEach(f => f());
+        u[4] = null;
+      })();
       _.push("_f 3")
     };
     M._.w()
@@ -31,7 +37,7 @@
 
   <!-- FLUSH -->
 
-  <t hidden M_=b><span>done</span></t>
+  <t hidden M_=c><span>done</span></t>
   <script>
     M._.r.push(_ => [3, {
       Q: _._.a2

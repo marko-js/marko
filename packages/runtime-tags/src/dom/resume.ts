@@ -60,8 +60,8 @@ export interface RenderData {
   j?: never;
   // Await counter lookup
   p?: Record<string | number, AwaitCounter>;
-  // Dismissed placeholder portal cleanups
-  d?: Record<string, 1 | Set<() => void>>;
+  // Inline undo lists become live cleanup sets at resume. Null means dismissed.
+  d?: Record<string, null | (() => void)[] | Set<() => void>>;
 }
 type RegisteredFn<S extends Scope = Scope> = (scope: S) => void;
 type Resolve = (value?: unknown) => void;

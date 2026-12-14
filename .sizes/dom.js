@@ -1,4 +1,4 @@
-// size: 29027 (min) 10678 (brotli)
+// size: 29077 (min) 10733 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2082,20 +2082,20 @@ function _portal_with(scope, target, fn, slot, detach) {
 function _portal_cleanup(scope, fn) {
   let g = scope.$,
     render = self[g.runtimeId]?.[g.renderId],
-    phId;
-  if (render?.p)
+    id = scope.L + "",
+    owners = render?.d;
+  if (owners?.[id] === void 0 && ((owners = void 0), render?.p))
     for (let b = scope.C ? scope : scope.F; b; b = b.N) {
       let ba = b.C;
       if (ba?.startsWith("P")) {
-        phId = ba.slice(1);
+        ((id = ba), (owners = render.d ||= {}));
         break;
       }
     }
-  if (phId) {
-    let dismissed = (render.d ||= {}),
-      entry = dismissed[phId];
-    if (entry === 1) return;
-    let set = entry || (dismissed[phId] = /* @__PURE__ */ new Set()),
+  if (owners) {
+    let entry = owners[id];
+    if (entry === null) return;
+    let set = entry instanceof Set ? entry : (owners[id] = /* @__PURE__ */ new Set()),
       run = (_) => {
         set.delete(run) && fn(scope);
       };

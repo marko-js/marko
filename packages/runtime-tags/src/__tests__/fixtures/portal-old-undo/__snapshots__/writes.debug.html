@@ -1,0 +1,54 @@
+<button id=go>go</button><!--M_$1 #button/0--><button
+  id=two>take</button><!--M_$1 #button/1--><!--M_[--><!--M_!^3--><!--M_[--><!--M_[--><!--M_]4 #text/0 5--><!--M_]1 #PlaceholderBranch3 2--><!--M_!3--><!--M_]1 #text/2 3--><!--M_]1 #text/3-->
+<t hidden M_=3><!--M_#c--></t>
+<script>
+  WALKER_RUNTIME("M")("_");
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [1, {
+      open: !0,
+      "ClosureScopes:open/6": new Set
+    }], _ => [3, {
+      "#PlaceholderBranch": _(2)
+    }, {
+      _: _(1)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-old-undo/template.marko_3_#portal_resume#0/portal 5 packages/runtime-tags/src/__tests__/fixtures/portal-old-undo/template.marko_1_open#0:4/subscribe 4 packages/runtime-tags/src/__tests__/fixtures/portal-old-undo/template.marko_0 1"
+  ];
+  ((e = document.body) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"body\" did not match any element in the document."
+      );
+    if (e.classList.contains("busy")) throw new Error(
+      "The class `busy` is already present on `<portal=\"body\">`.");
+    e.classList.add("busy");
+    if (e.hasAttribute("data-mode")) throw new Error(
+      "The attribute `data-mode` is already set on `<portal=\"body\">`.");
+    e.setAttribute("data-mode", "loading");
+    ((M._.d ||= {})[5] ||= []).push(() => {
+      e.classList.remove("busy");
+      e.removeAttribute("data-mode")
+    })
+  })();
+  M._.j[3] = _ => {
+    ((u = M._.d ||= {}) => {
+      u["#PlaceholderBranch3"]?.forEach(f => f());
+      u["#PlaceholderBranch3"] = null;
+      u[5]?.forEach(f => f());
+      u[5] = null;
+    })();
+    _.push("_placeholderDismiss 3")
+  };
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=c><span>done</span></t>
+<script>
+  M._.r.push(_ => [3, {
+    "#PlaceholderContent": _._[
+      "packages/runtime-tags/src/__tests__/fixtures/portal-old-undo/template.marko_1*content"
+      ]
+  }]);
+  M._.w()
+</script>

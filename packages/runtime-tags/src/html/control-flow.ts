@@ -30,6 +30,7 @@ import {
   exitShowContext,
   flushBoundaryPortalUndo,
   getAsyncContent,
+  isInResumedBranch,
   type ScopeInternals,
   withAsyncContent,
   withBranchId,
@@ -567,6 +568,7 @@ export function _try(
 ) {
   // The placeholder's branch id precedes the body's so the walker parents it
   // to the try's enclosing branch (a sibling of the try), as CSR does.
+  const removable = isInResumedBranch() || !!$chunk.boundary.state.embedState;
   const placeholderBranchId = placeholderContent ? _scope_id() : 0;
   const branchId = _peek_scope_id();
   const chunk = $chunk;
@@ -591,6 +593,7 @@ export function _try(
             branchId,
             scopeId,
             placeholderBranchId,
+            removable,
           )
       : content,
     catchContent,
@@ -617,6 +620,7 @@ function tryPlaceholder(
   branchId: number,
   scopeId: number,
   placeholderBranchId: number,
+  removable: boolean,
 ) {
   const chunk = $chunk;
   const { boundary } = chunk;
@@ -635,6 +639,7 @@ function tryPlaceholder(
     branchId,
     scopeId,
     placeholderBranchId,
+    removable,
   };
 }
 

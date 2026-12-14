@@ -903,6 +903,7 @@ interface PendingTry {
   boundary: Boundary;
   i: number;
   stateful: boolean;
+  removable: boolean;
   hasDeferredOps?: boolean;
   phBodies?: Chunk[];
   bodyPortals?: Chunk[];
@@ -929,7 +930,7 @@ export class Boundary {
   // In a `<try>` body with a `@catch`, which may remove what streamed of it.
   public withinCatch = false;
   public pendingTry?: PendingTry;
-  public flushedPortals?: Map<string, PortalOps>;
+  public flushedPortals?: Set<string>;
   public flushedPortalBodies?: string[];
   constructor(state: State, signal?: AbortSignal, parent?: Boundary) {
     this.state = state;
@@ -1013,6 +1014,8 @@ export class Chunk {
   public async = false;
   public consumed = false;
   public reorderId: string | null = null;
+  declare portalGuard?: string;
+  declare portalEntry?: PortalOps;
   declare portalWalk?: boolean;
   public portalTarget: string | null = null;
   public portalUndo = "";
@@ -1042,6 +1045,7 @@ export class Chunk {
     scopeId: number;
     // Reserved ahead of the body for the placeholder's own branch.
     placeholderBranchId: number;
+    removable: boolean;
   } | null = null;
   public boundary: Boundary;
   public next: Chunk | null;
@@ -1202,7 +1206,11 @@ export class Chunk {
     const prevPortalBodies = this.portalBodies;
     this.portals = undefined;
     this.portalBodies = null;
-    const placeholderPortalCtx = { branchId: placeholderBranchId, dyn: false };
+    const placeholderPortalCtx = {
+      branchId: placeholderBranchId,
+      dyn: false,
+      removable: placeholder.removable,
+    };
     const beforeBranch = deferBranchStart(this);
     if (
       this.render(() =>
@@ -1262,22 +1270,17 @@ export class Chunk {
       placeholderUndoPortals ||
       placeholderBodyIds
     ) {
-      const reorderAccess = toAccess(reorderId);
-      const phDismiss = placeholderPortalCtx.dyn
-        ? `((d=${state.runtimePrefix}.d||={})=>d${reorderAccess}!=1&&(d${reorderAccess}?.forEach(f=>f()),d${reorderAccess}=1))()`
-        : "";
       body.portalUndo = concatScripts(
         body.portalUndo,
         concatScripts(
-          phDismiss,
-          concatScripts(
-            placeholderUndoPortals
-              ? serializePortalUndo(placeholderUndoPortals)
-              : "",
-            placeholderBodyIds
-              ? serializePortalBodyUndo(state.runtimePrefix, placeholderBodyIds)
-              : "",
+          serializePortalUndo(
+            placeholderUndoPortals,
+            state.runtimePrefix,
+            placeholderPortalCtx.dyn ? reorderId : undefined,
           ),
+          placeholderBodyIds
+            ? serializePortalBodyUndo(state.runtimePrefix, placeholderBodyIds)
+            : "",
         ),
       );
     }
@@ -1289,6 +1292,7 @@ export class Chunk {
       boundary: body.boundary,
       i: 1,
       stateful,
+      removable: placeholder.removable,
       phBodies: trackedBodies,
     };
     body.ownTry = body.boundary.pendingTry = pendingTry;
@@ -1637,7 +1641,10 @@ export class Chunk {
         const { reorderId, reorderBranch, portalTarget, phBranchId, ownTry } =
           reorderedChunk;
         if (portalTarget) {
-          const targetCode = portalTargetExpr(portalTarget);
+          const targetCode =
+            (reorderedChunk.portalGuard
+              ? reorderedChunk.portalGuard + '?document.createElement("t"):'
+              : "") + portalTargetExpr(portalTarget);
           const idAccess = toAccess(reorderId!);
           const branchVal = reorderBranch ? reorderBranch + "" : '""';
           const check = MARKO_DEBUG
@@ -1772,6 +1779,20 @@ export class Chunk {
         }
 
         const ownDone = ownTry ? !--ownTry.i : true;
+        // A removed branch parks its local markers off-document. Read the
+        // destination before the walker replaces it, and park external ranges
+        // with it if the owner disappeared while the response was in flight.
+        let cancelled = "";
+        if (ownTry?.removable) {
+          const key = toAccess(ownTry.id);
+          cancelled = runtimePrefix + ".p" + key + ".a";
+          if (ownDone && reorderId !== ownTry.id) {
+            scripts = concatScripts(
+              scripts,
+              `${cancelled}=!${runtimePrefix}.l${key}.isConnected`,
+            );
+          }
+        }
         if (ownTry && ownDone) {
           if (ownTry.phBodies) {
             for (const b of ownTry.phBodies) b.portalTarget = "";
@@ -1800,6 +1821,7 @@ export class Chunk {
             for (const nestedPortal of toArray(collectedPortalBodies)) {
               if (nestedPortal.portalTarget && !nestedPortal.boundary.aborted) {
                 hasNestedPortalBodies = true;
+                if (cancelled) nestedPortal.portalGuard = cancelled;
                 nestedPortal.reorderId = state.nextReorderId();
                 state.writeReorders.push(nestedPortal);
               }
@@ -1810,16 +1832,17 @@ export class Chunk {
         let portalScripts = reorderPortals
           ? serializePortalOps(reorderPortals, runtimePrefix)
           : "";
+        if (portalScripts && cancelled)
+          portalScripts = `if(!${cancelled}){${portalScripts}}`;
         if (reorderPortalUndo) {
           portalScripts = concatScripts(reorderPortalUndo, portalScripts);
         }
         if (!portalTarget && (reorderPortals || hasNestedPortalBodies)) {
           let dismissScripts = "";
           const addDismiss = (id: string) => {
-            const acc = toAccess(id);
             dismissScripts = concatScripts(
               dismissScripts,
-              `((d=${runtimePrefix}.d||={})=>d${acc}!=1&&(d${acc}?.forEach(f=>f()),d${acc}=1))()`,
+              serializePortalUndo(undefined, runtimePrefix, id),
             );
           };
           for (const t of enclosingTries) {
@@ -2285,7 +2308,7 @@ function recordFlushedPortalBody(boundary: Boundary, id: string) {
 
 export function flushBoundaryPortalUndo(boundary: Boundary, state: State) {
   const attrUndo = boundary.flushedPortals
-    ? serializePortalUndo(boundary.flushedPortals)
+    ? serializePortalUndo(boundary.flushedPortals, state.runtimePrefix)
     : "";
   const bodyUndo = boundary.flushedPortalBodies
     ? serializePortalBodyUndo(state.runtimePrefix, boundary.flushedPortalBodies)

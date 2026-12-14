@@ -38,8 +38,10 @@
       "#ClosestBranchId": 3
     }]);
     M._.j.b = _ => {
-      ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.forEach(f => f()), d[3] = 1))
-      ();
+      ((u = M._.d ||= {}) => {
+        u["#PlaceholderBranch3"]?.forEach(f => f());
+        u["#PlaceholderBranch3"] = null;
+      })();
       ((e = document.body) => {
         if (!e) throw new Error(
           "The `<portal>` target \"body\" did not match any element in the document."

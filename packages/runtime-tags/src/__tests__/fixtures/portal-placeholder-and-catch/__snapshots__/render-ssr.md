@@ -28,7 +28,6 @@
 ## Change
 ```
 UPDATE: body[class] "" => "errored"
-UPDATE: body[class] "" => "errored"
 UPDATE: body[class] "loading" => "errored"
 UPDATE: body[data-phase] "loading" => "error"
 UPDATE: body[data-phase] null => "error"

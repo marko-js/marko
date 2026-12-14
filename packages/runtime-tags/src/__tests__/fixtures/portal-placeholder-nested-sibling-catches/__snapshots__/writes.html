@@ -8,23 +8,28 @@
   <main><!--M_[--><!--M_!^3--><span>outer-ph</span><!--M_!3--><!--M_]1 a 3-->
   </main>
   <t hidden M_=3>
-    <!--M_[--><!--M_!^b--><!--M_#d--><!--M_!b--><!--M_]3 a 4--><!--M_[--><!--M_!^c--><!--M_#e--><!--M_!c--><!--M_]3 b 5--><!--M_#f-->
+    <!--M_[--><!--M_!^b--><!--M_#e--><!--M_!b--><!--M_]3 a 4--><!--M_[--><!--M_!^c--><!--M_#f--><!--M_!c--><!--M_]3 b 5--><!--M_#g-->
   </t>
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
     ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
-      "data-mode", "outer-ph")))();
+      "data-mode", "outer-ph"), ((M._.d ||= {}).d ||= []).push(() => {
+      e.classList.remove("dark");
+      e.removeAttribute("data-mode")
+    })))();
     M._.j[3] = _ => {
-      ((e = document.body) => (e.classList.remove("dark"), e.removeAttribute(
-        "data-mode")))()
+      ((u = M._.d ||= {}) => {
+        u.d?.forEach(f => f());
+        u.d = null;
+      })()
     };
     M._.w()
   </script>
 
   <!-- FLUSH -->
 
-  <t hidden M_=d><!--M_*4--></t>
+  <t hidden M_=e><!--M_*4--></t>
   <t hidden M_=b><!--M_*4--><span class=c1>c1</span></t>
   <script>
     M._.r = [_ => [7, {
@@ -42,7 +47,7 @@
 
   <!-- FLUSH -->
 
-  <t hidden M_=e><!--M_*5--></t>
+  <t hidden M_=f><!--M_*5--></t>
   <t hidden M_=c><!--M_*5--><span class=c2>c2</span></t>
   <script>
     M._.r.push(_ => [8, {
@@ -61,7 +66,7 @@
 
   <!-- FLUSH -->
 
-  <t hidden M_=f><span class=outer>outer</span></t>
+  <t hidden M_=g><span class=outer>outer</span></t>
   <script>
     M._.r.push(_ => [3, {
       Q: _._.a5

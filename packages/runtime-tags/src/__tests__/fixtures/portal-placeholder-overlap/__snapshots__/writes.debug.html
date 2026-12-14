@@ -8,7 +8,7 @@
   <main><!--M_[--><!--M_!^3--><!--M_[--><button
       id=flip>0<!--M_$4 #text/1--></button><!--M_$4 #button/0--><!--M_]1 #PlaceholderBranch3 2--><!--M_!3--><!--M_]1 #text/0 3-->
   </main>
-  <t hidden M_=3><!--M_#b--></t>
+  <t hidden M_=3><!--M_#c--></t>
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
@@ -31,13 +31,19 @@
       if (e.hasAttribute("data-mode")) throw new Error(
         "The attribute `data-mode` is already set on `<portal=\"body\">`."
         );
-      e.setAttribute("data-mode", "even")
+      e.setAttribute("data-mode", "even");
+      ((M._.d ||= {})[4] ||= []).push(() => {
+        e.classList.remove("dark");
+        e.removeAttribute("data-mode")
+      })
     })();
     M._.j[3] = _ => {
-      ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.forEach(f => f()), d[3] = 1))
-      ();
-      ((e = document.body) => (e.classList.remove("dark"), e.removeAttribute(
-        "data-mode")))();
+      ((u = M._.d ||= {}) => {
+        u["#PlaceholderBranch3"]?.forEach(f => f());
+        u["#PlaceholderBranch3"] = null;
+        u[4]?.forEach(f => f());
+        u[4] = null;
+      })();
       _.push("_placeholderDismiss 3")
     };
     M._.w()
@@ -45,7 +51,7 @@
 
   <!-- FLUSH -->
 
-  <t hidden M_=b><span>ready</span></t>
+  <t hidden M_=c><span>ready</span></t>
   <script>
     M._.r.push(_ => [3, {
       "#PlaceholderContent": _._[
@@ -55,9 +61,11 @@
       "Portal:0": 1,
       "#ClosestBranchId": 3
     }]);
-    M._.j.b = _ => {
-      ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.forEach(f => f()), d[3] = 1))
-      ();
+    M._.j.c = _ => {
+      ((u = M._.d ||= {}) => {
+        u["#PlaceholderBranch3"]?.forEach(f => f());
+        u["#PlaceholderBranch3"] = null;
+      })();
       ((e = document.body) => {
         if (!e) throw new Error(
           "The `<portal>` target \"body\" did not match any element in the document."

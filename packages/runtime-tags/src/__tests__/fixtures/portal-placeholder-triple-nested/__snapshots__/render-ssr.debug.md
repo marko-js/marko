@@ -56,16 +56,11 @@ INSERT: t > span:nth-of-type(2)::text("m2")
 ## Change
 ```
 UPDATE: body[class] "" => ""
-UPDATE: body[class] "" => ""
 UPDATE: body[class] "t1" => ""
 UPDATE: body[class] "t2" => ""
-UPDATE: body[class] "t3" => ""
-UPDATE: body[data-mode] "t1" => "done"
-UPDATE: body[data-mode] "t2" => "done"
-UPDATE: body[data-mode] "t3" => "done"
-UPDATE: body[data-mode] null => "done"
-UPDATE: body[data-mode] null => "done"
-UPDATE: body[data-mode] null => "done"
+UPDATE: body[data-mode] "t1" => null
+UPDATE: body[data-mode] "t2" => null
+UPDATE: body[data-mode] null => null
 REMOVE: main > span
 INSERT: .t3, .t2, .t1
 INSERT: .t1::text("m1")

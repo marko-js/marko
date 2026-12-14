@@ -41,6 +41,7 @@ import {
   runEffects,
 } from "./queue";
 import { _content, createBranch, setupBranch, type SetupFn } from "./renderer";
+import type { RenderData } from "./resume";
 import { insertBranchBefore } from "./scope";
 
 function query(target: unknown): Element | null {
@@ -129,30 +130,39 @@ export function _portal_with(
 
 export function _portal_cleanup(scope: Scope, fn: (scope: Scope) => void) {
   const g = scope[AccessorProp.Global];
-  const render = (self as any)[g.runtimeId as string]?.[g.renderId as string];
-  let phId: string | undefined;
-  if (render?.p) {
-    for (
-      let b: BranchScope | undefined = (scope as BranchScope)[
-        AccessorProp.BranchAccessor
-      ]
-        ? (scope as BranchScope)
-        : scope[AccessorProp.ClosestBranch];
-      b;
-      b = b[AccessorProp.ParentBranch]
-    ) {
-      const ba = b[AccessorProp.BranchAccessor];
-      if (ba?.startsWith(AccessorProp.PlaceholderBranch)) {
-        phId = ba.slice(AccessorProp.PlaceholderBranch.length);
-        break;
+  const render = (self as any)[g.runtimeId as string]?.[
+    g.renderId as string
+  ] as RenderData | undefined;
+  // Adopt this owner's inline undo on resume. The stream and branch
+  // teardown now consume the same once-only callbacks.
+  let id = scope[AccessorProp.Id] + "";
+  let owners = render?.d;
+  if (owners?.[id] === undefined) {
+    owners = undefined;
+    if (render?.p) {
+      for (
+        let b: BranchScope | undefined = (scope as BranchScope)[
+          AccessorProp.BranchAccessor
+        ]
+          ? (scope as BranchScope)
+          : scope[AccessorProp.ClosestBranch];
+        b;
+        b = b[AccessorProp.ParentBranch]
+      ) {
+        const ba = b[AccessorProp.BranchAccessor];
+        if (ba?.startsWith(AccessorProp.PlaceholderBranch)) {
+          id = ba;
+          owners = render.d ||= {};
+          break;
+        }
       }
     }
   }
-  if (phId) {
-    const dismissed = (render.d ||= {});
-    const entry = dismissed[phId];
-    if (entry === 1) return;
-    const set = (entry || (dismissed[phId] = new Set())) as Set<() => void>;
+  if (owners) {
+    const entry = owners[id];
+    if (entry === null) return;
+    const set: Set<() => void> =
+      entry instanceof Set ? entry : (owners[id] = new Set());
     const run = (_?: Scope) => {
       if (set.delete(run)) fn(scope);
     };

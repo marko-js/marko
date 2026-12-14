@@ -15,7 +15,7 @@ import {
 } from "../common/helpers";
 import { PORTAL_BRANCH_REGISTER_ID } from "../common/meta";
 import { concat, push } from "../common/opt";
-import { type Accessor, ResumeSymbol } from "../common/types";
+import { type Accessor, AccessorProp, ResumeSymbol } from "../common/types";
 import { _escape_script } from "./content";
 import { toAccess } from "./serializer";
 import {
@@ -39,6 +39,8 @@ import {
 export interface PortalOps {
   target: string;
   refs?: string;
+  owner?: string;
+  undo?: boolean;
   classes?: string[];
   styles?: [prop: string, val: string][];
   attrs?: [name: string, val: string][];
@@ -65,6 +67,15 @@ export function portalTargetExpr(target: string) {
 
 function getOps(target: string): PortalOps {
   const map = ($chunk.portals ||= new Map());
+  // A streamed owner must be independently dismissible. A scope can own
+  // several portals but their lifetime ends together.
+  if ($chunk.boundary.withinCatch || getContext(kInPlaceholder)) {
+    if ($chunk.portalEntry) return $chunk.portalEntry;
+    const owner = $chunk.boundary.state.nextReorderId();
+    const entry = ($chunk.portalEntry = { target, owner });
+    map.set("\0" + owner, entry);
+    return entry;
+  }
   let ops = map.get(target);
   if (!ops) {
     ops = { target };
@@ -178,6 +189,22 @@ export function serializePortalOps(
       }
     }
 
+    if (ops.undo) {
+      const undo: string[] = [];
+      if (ops.classes)
+        undo.push(
+          `e.classList.remove(${ops.classes.map(quoteScriptString).join(",")})`,
+        );
+      if (ops.styles)
+        for (const [prop] of ops.styles)
+          undo.push(`e.style.removeProperty(${quoteScriptString(prop)})`);
+      if (ops.attrs)
+        for (const [attr] of ops.attrs)
+          undo.push(`e.removeAttribute(${quoteScriptString(attr)})`);
+      stmts.push(
+        `((${runtimePrefix}.d||={})${toAccess(ops.owner!)}||=[]).push(()=>{${undo.join(";")}})`,
+      );
+    }
     if (ops.refs)
       stmts.push(`(${runtimePrefix}.r||=[]).push(${ops.refs.slice(1)})`);
     if (!stmts.length) continue;
@@ -198,72 +225,37 @@ export function serializePortalOps(
 }
 
 export function mergePortalUndo(
-  dest: Map<string, PortalOps> | undefined,
+  dest: Set<string> | undefined,
   src: Map<string, PortalOps> | undefined,
-): Map<string, PortalOps> | undefined {
-  if (!src) return dest;
-  dest ||= new Map();
-  for (const [target, srcOps] of src) {
-    let destOps = dest.get(target);
-    if (!destOps) {
-      destOps = { target };
-      dest.set(target, destOps);
-    }
-    if (srcOps.classes) {
-      const classes = (destOps.classes ||= []);
-      for (const c of srcOps.classes) {
-        if (!classes.includes(c)) classes.push(c);
+) {
+  if (src)
+    for (const ops of src.values()) {
+      if (ops.owner && (ops.classes || ops.styles || ops.attrs)) {
+        ops.undo = true;
+        (dest ||= new Set()).add(ops.owner);
       }
     }
-    if (srcOps.styles) {
-      const styles = (destOps.styles ||= []);
-      for (const entry of srcOps.styles) {
-        if (!styles.some(([p]) => p === entry[0])) styles.push(entry);
-      }
-    }
-    if (srcOps.attrs) {
-      const attrs = (destOps.attrs ||= []);
-      for (const entry of srcOps.attrs) {
-        if (!attrs.some(([a]) => a === entry[0])) attrs.push(entry);
-      }
-    }
-  }
   return dest;
 }
 
-export function serializePortalUndo(map: Map<string, PortalOps>): string {
+export function serializePortalUndo(
+  ids: Set<string> | undefined,
+  runtimePrefix: string,
+  placeholder?: string,
+) {
   let result = "";
-  for (const ops of map.values()) {
-    const stmts: string[] = [];
-    const targetCode = portalTargetExpr(ops.target);
-
-    if (ops.classes?.length) {
-      stmts.push(
-        `e.classList.remove(${ops.classes.map(quoteScriptString).join(",")})`,
-      );
-    }
-
-    if (ops.styles?.length) {
-      for (const [prop] of ops.styles) {
-        stmts.push(`e.style.removeProperty(${quoteScriptString(prop)})`);
-      }
-    }
-
-    if (ops.attrs?.length) {
-      for (const [name] of ops.attrs) {
-        stmts.push(`e.removeAttribute(${quoteScriptString(name)})`);
-      }
-    }
-
-    if (!stmts.length) continue;
-
-    const snippet =
-      stmts.length === 1
-        ? targetCode + stmts[0].slice(1)
-        : `((e=${targetCode})=>(${stmts.join(",")}))()`;
-    result = result ? result + ";" + snippet : snippet;
+  if (placeholder) {
+    const key = toAccess(
+      quoteScriptString(AccessorProp.PlaceholderBranch + placeholder),
+    );
+    result += `u${key}?.forEach(f=>f());u${key}=null;`;
   }
-  return result;
+  if (ids)
+    for (const id of ids) {
+      const key = toAccess(id);
+      result += `u${key}?.forEach(f=>f());u${key}=null;`;
+    }
+  return result && `((u=${runtimePrefix}.d||={})=>{${result}})()`;
 }
 
 export function serializePortalBodyUndo(
@@ -392,10 +384,10 @@ export function _portal_resume(
   const { state } = $chunk.boundary;
   _portal_anchor(state);
   const ph = getContext(kInPlaceholder) as
-    | { branchId: number; dyn: boolean }
+    | { branchId: number; dyn: boolean; removable: boolean }
     | undefined;
   const removable = ph
-    ? !!writeForUpdate || getContext(kBranchId) !== ph.branchId
+    ? ph.removable || !!writeForUpdate || getContext(kBranchId) !== ph.branchId
     : isInResumedBranch() || !!state.embedState;
   let nonEmpty: PartialScope | undefined;
   if (scopeProps && hasWork) {
@@ -413,7 +405,10 @@ export function _portal_resume(
       } else if (scopeProps[k]) (nonEmpty ||= {})[k] = scopeProps[k];
     }
   }
+  const entry = $chunk.portalEntry;
+  $chunk.portalEntry = undefined;
   if (removable && registryId && (hasWork || writeForUpdate)) {
+    if (entry) entry.owner = scopeId + "";
     if (ph) ph.dyn = true;
     if (nonEmpty) _scope(scopeId, nonEmpty);
     _resume_branch(scopeId);
@@ -445,7 +440,7 @@ export function _portal_body(
   portalChunk.portalTarget = target as string;
   portalChunk.reorderBranch = (chunk.context?.[kBranchId] as number) || 0;
   const ph = chunk.context?.[kInPlaceholder] as
-    | { branchId: number; dyn: boolean }
+    | { branchId: number; dyn: boolean; removable: boolean }
     | undefined;
   const inPlaceholder = !!ph;
   if (inPlaceholder) state.captureContext(portalChunk);
@@ -453,7 +448,7 @@ export function _portal_body(
   if (
     scopeId !== undefined &&
     (inPlaceholder
-      ? dynamicTarget || getContext(kBranchId) !== ph.branchId
+      ? ph.removable || dynamicTarget || getContext(kBranchId) !== ph.branchId
       : dynamicTarget || isInResumedBranch() || state.embedState)
   ) {
     _portal_anchor(state);

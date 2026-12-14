@@ -40,7 +40,6 @@ UPDATE: #flip::text "0" => "1"
 ## Change
 ```
 UPDATE: body[class] "" => "dark"
-UPDATE: body[class] "" => "dark"
 UPDATE: body[class] "dark flipped" => "dark"
 UPDATE: body[class] "flipped" => "dark"
 UPDATE: body[data-mode] "odd" => "ready"

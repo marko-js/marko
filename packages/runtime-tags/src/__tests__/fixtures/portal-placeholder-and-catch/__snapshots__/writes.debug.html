@@ -8,9 +8,9 @@
   <main>
     <!--M_[--><!--M_!^b--><!--M_!^3--><span>loading</span><!--M_!3--><!--M_!b--><!--M_]1 #text/0 3-->
   </main>
-  <t hidden M_=3><!--M_#e--></t>
-  <t hidden M_=d><!--M_!^c-->
-    <div class=ph-banner>Loading...</div><!--M_!c-->
+  <t hidden M_=3><!--M_#f--></t>
+  <t hidden M_=e><!--M_!^d-->
+    <div class=ph-banner>Loading...</div><!--M_!d-->
   </t>
   <script>
     WALKER_RUNTIME("M")("_");
@@ -25,8 +25,8 @@
       if (!t) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
         );
-      M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.d = f(2);
+      M._.l.e = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.e = f(2);
     })();
     ((e = document.body) => {
       if (!e) throw new Error(
@@ -38,12 +38,18 @@
       if (e.hasAttribute("data-phase")) throw new Error(
         "The attribute `data-phase` is already set on `<portal=\"body\">`."
         );
-      e.setAttribute("data-phase", "loading")
+      e.setAttribute("data-phase", "loading");
+      ((M._.d ||= {}).c ||= []).push(() => {
+        e.classList.remove("loading");
+        e.removeAttribute("data-phase")
+      })
     })();
     M._.j[3] = _ => {
-      ((e = document.body) => (e.classList.remove("loading"), e
-        .removeAttribute("data-phase")))();
-      ((a = M._.l["^c"], b = M._.l.c, d = document.createElement("t"), n) => {
+      ((u = M._.d ||= {}) => {
+        u.c?.forEach(f => f());
+        u.c = null;
+      })();
+      ((a = M._.l["^d"], b = M._.l.d, d = document.createElement("t"), n) => {
         for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
         b && d.append(b)
       })()
@@ -53,9 +59,9 @@
 
   <!-- FLUSH -->
 
-  <t hidden M_=e></t>
+  <t hidden M_=f></t>
   <t hidden M_=b><!--M_*3--><span>error: fail</span></t>
-  <t hidden M_=f>
+  <t hidden M_=g>
     <div class=err-banner>fail</div>
   </t>
   <script>
@@ -69,12 +75,14 @@
       if (!t) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
         );
-      M._.l.f = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.f = f("");
+      M._.l.g = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.g = f("");
     })();
     M._.j.b = _ => {
-      ((e = document.body) => (e.classList.remove("loading"), e
-        .removeAttribute("data-phase")))();
+      ((u = M._.d ||= {}) => {
+        u.c?.forEach(f => f());
+        u.c = null;
+      })();
       ((e = document.body) => {
         if (!e) throw new Error(
           "The `<portal>` target \"body\" did not match any element in the document."

@@ -5,7 +5,7 @@
 </head>
 
 <body>
-  <main><!--M_[--><!--M_!^b-->
+  <main><!--M_[--><!--M_!^c-->
     <script>
       WALKER_RUNTIME("M")("_");
       M._.r = [_ => [2, {
@@ -28,22 +28,29 @@
         if (e.hasAttribute("data-state")) throw new Error(
           "The attribute `data-state` is already set on `<portal=\"body\">`."
           );
-        e.setAttribute("data-state", "trying")
+        e.setAttribute("data-state", "trying");
+        ((M._.d ||= {})[2] ||= []).push(() => {
+          e.classList.remove("tentative");
+          e.style.removeProperty("color");
+          e.removeAttribute("data-state")
+        })
       })()
     </script>
 
     <!-- FLUSH -->
 
-    <!--M_!b-->
+    <!--M_!c-->
     <p>Caught: boom</p><!--M_]1 #text/0 2-->
   </main>
-  <t hidden M_=b></t>
-  <t hidden M_=c>
+  <t hidden M_=c></t>
+  <t hidden M_=d>
     <div class=caught-banner>boom</div>
   </t>
   <script>
-    ((e = document.body) => (e.classList.remove("tentative"), e.style
-      .removeProperty("color"), e.removeAttribute("data-state")))();
+    ((u = M._.d ||= {}) => {
+      u[2]?.forEach(f => f());
+      u[2] = null;
+    })();
     REORDER_RUNTIME(M._);
     ((s = document.currentScript, p = s, f = (r, o) => o = {
       i: 1,
@@ -55,8 +62,8 @@
       if (!t) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
         );
-      M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.c = f("");
+      M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.d = f("");
     })();
     M._.r.push(_ => [2, {
       "#CatchContent": 0

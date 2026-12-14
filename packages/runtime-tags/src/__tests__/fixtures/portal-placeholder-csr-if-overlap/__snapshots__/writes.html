@@ -34,8 +34,10 @@
       G: 3
     }]);
     M._.j.b = _ => {
-      ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.forEach(f => f()), d[3] = 1))
-      ();
+      ((u = M._.d ||= {}) => {
+        u["P3"]?.forEach(f => f());
+        u["P3"] = null;
+      })();
       ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
         "data-mode", "ready")))();
       _.push("a2 5")

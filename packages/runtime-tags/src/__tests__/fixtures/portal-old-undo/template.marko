@@ -1,0 +1,12 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/open=true/>
+<button id="go" onClick(){ open = !open }>go</button>
+<let/other=false/>
+<button id="two" onClick(){ other = true }>take</button>
+<try>
+  <@placeholder>
+    <if=open><portal="body" class="busy" data-mode="loading"/></if>
+  </@placeholder>
+  <await|v|=resolveAfter("done", 1)><span>${v}</span></await>
+</try>
+<if=other><portal="body" class="busy" data-mode="other"/></if>

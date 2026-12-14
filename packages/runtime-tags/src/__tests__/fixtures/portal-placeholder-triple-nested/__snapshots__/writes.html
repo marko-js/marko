@@ -8,59 +8,108 @@
   <main><!--M_[--><!--M_!^3--><span>t1-ph</span><!--M_!3--><!--M_]1 a 3-->
   </main>
   <t hidden M_=3>
-    <!--M_[--><!--M_!^5--><span>t2-ph</span><!--M_!5--><!--M_]3 a 5--><!--M_#b-->
+    <!--M_[--><!--M_!^5--><!--M_[--><span>t2-ph</span><!--M_]3 P5 4--><!--M_!5--><!--M_]3 a 5--><!--M_#e-->
   </t>
   <t hidden M_=5>
-    <!--M_[--><!--M_!^7--><span>t3-ph</span><!--M_!7--><!--M_]5 a 7--><!--M_#c-->
+    <!--M_[--><!--M_!^7--><!--M_[--><span>t3-ph</span><!--M_]5 P7 6--><!--M_!7--><!--M_]5 a 7--><!--M_#f-->
   </t>
-  <t hidden M_=7><!--M_#d--></t>
+  <t hidden M_=7><!--M_#g--></t>
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
+    M._.r = [_ => [5, {
+      P: _(4)
+    }, 1, {
+      P: _(6)
+    }, 1, {
+      G: 4
+    }, {
+      G: 6
+    }]];
     ((e = document.body) => (e.classList.add("t1"), e.setAttribute("data-mode",
-      "t1")))();
+      "t1"), ((M._.d ||= {}).b ||= []).push(() => {
+      e.classList.remove("t1");
+      e.removeAttribute("data-mode")
+    })))();
     M._.j[3] = _ => {
-      ((e = document.body) => (e.classList.remove("t1"), e.removeAttribute(
-        "data-mode")))();
+      ((u = M._.d ||= {}) => {
+        u.b?.forEach(f => f());
+        u.b = null;
+      })();
       ((e = document.body) => (e.classList.add("t2"), e.setAttribute(
-        "data-mode", "t2")))()
+        "data-mode", "t2"), ((M._.d ||= {})[9] ||= []).push(() => {
+        e.classList.remove("t2");
+        e.removeAttribute("data-mode")
+      })))();
+      _.push("a1 9")
     };
     M._.j[5] = _ => {
       ((p = M._.p[3], c, f = _ => {
-        ((e = document.body) => (e.classList.remove("t2"), e
-          .removeAttribute("data-mode")))();
-        ((e = document.body) => (e.classList.add("t3"), e.setAttribute(
-          "data-mode", "t3")))()
+        ((u = M._.d ||= {}) => {
+          u["P5"]?.forEach(f => f());
+          u["P5"] = null;
+        })();
+        ((u = M._.d ||= {}) => {
+          u["P5"]?.forEach(f => f());
+          u["P5"] = null;
+          u[9]?.forEach(f => f());
+          u[9] = null;
+        })();
+        if (!M._.p[5].a) {
+          ((e = document.body) => (e.classList.add("t3"), e.setAttribute(
+            "data-mode", "t3"), ((M._.d ||= {})[10] ||= []).push(
+        () => {
+            e.classList.remove("t3");
+            e.removeAttribute("data-mode")
+          })))()
+        }
       }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())()
+      f())();
+      _.push("a2 10 _f 5")
     };
     M._.j[7] = _ => {
       ((p = M._.p[5], c, f = _ => {
         ((p = M._.p[3], c, f = _ => {
-            ((e = document.body) => (e.classList.remove("t3"), e
-              .removeAttribute("data-mode")))()
+            ((u = M._.d ||= {}) => {
+              u["P7"]?.forEach(f => f());
+              u["P7"] = null;
+              u[10]?.forEach(f => f());
+              u[10] = null;
+            })()
           }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p
           ?.a || f())()
       }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())()
+      f())();
+      _.push("_f 7")
     };
     M._.w()
   </script>
 
   <!-- FLUSH -->
 
-  <t hidden M_=d><span class=t3>done</span></t>
+  <t hidden M_=g><span class=t3>done</span></t>
   <script>
-    M._.r = [_ => [7, {
+    M._.p[7].a = !M._.l[7].isConnected;
+    M._.r.push(_ => [7, {
       Q: _._.a4
     }, 3, {
       S0: 1,
       G: 7
-    }]];
-    M._.j.d = _ => {
+    }]);
+    M._.j.g = _ => {
       ((p = M._.p[5], c, f = _ => {
         ((p = M._.p[3], c, f = _ => {
-            document.body.setAttribute("data-mode", "done")
+            ((u = M._.d ||= {}) => {
+              u["P5"]?.forEach(f => f());
+              u["P5"] = null;
+            })();
+            ((u = M._.d ||= {}) => {
+              u["P7"]?.forEach(f => f());
+              u["P7"] = null;
+            })();
+            if (!M._.p[7].a) {
+              document.body.setAttribute("data-mode", "done")
+            }
           }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p
           ?.a || f())()
       }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
@@ -72,8 +121,9 @@
 
   <!-- FLUSH -->
 
-  <t hidden M_=c><span class=t2>m2</span></t>
+  <t hidden M_=f><span class=t2>m2</span></t>
   <script>
+    M._.p[5].a = !M._.l[5].isConnected;
     M._.r.push(_ => [5, {
       Q: _._.a5
     }]);
@@ -82,7 +132,7 @@
 
   <!-- FLUSH -->
 
-  <t hidden M_=b><span class=t1>m1</span></t>
+  <t hidden M_=e><span class=t1>m1</span></t>
   <script>
     M._.r.push(_ => [3, {
       Q: _._.a6

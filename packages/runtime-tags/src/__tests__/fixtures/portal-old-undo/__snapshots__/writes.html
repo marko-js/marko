@@ -1,0 +1,40 @@
+<button id=go>go</button><!--M_$1 a--><button
+  id=two>take</button><!--M_$1 b--><!--M_[--><!--M_!^3--><!--M_[--><!--M_[--><!--M_]4 a 5--><!--M_]1 P3 2--><!--M_!3--><!--M_]1 c 3--><!--M_]1 d-->
+<t hidden M_=3><!--M_#c--></t>
+<script>
+  WALKER_RUNTIME("M")("_");
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [1, {
+    e: !0,
+    g: new Set
+  }], _ => [3, {
+    P: _(2)
+  }, {
+    _: _(1)
+  }], "a0 5 a1 4 a4 1"];
+  ((e = document.body) => (e.classList.add("busy"), e.setAttribute("data-mode",
+    "loading"), ((M._.d ||= {})[5] ||= []).push(() => {
+    e.classList.remove("busy");
+    e.removeAttribute("data-mode")
+  })))();
+  M._.j[3] = _ => {
+    ((u = M._.d ||= {}) => {
+      u["P3"]?.forEach(f => f());
+      u["P3"] = null;
+      u[5]?.forEach(f => f());
+      u[5] = null;
+    })();
+    _.push("_f 3")
+  };
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=c><span>done</span></t>
+<script>
+  M._.r.push(_ => [3, {
+    Q: _._.a2
+  }]);
+  M._.w()
+</script>
