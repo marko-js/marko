@@ -138,8 +138,11 @@ export function _bind_global(
   const reads = filledReferences[id];
   const slot = AccessorPrefix.BoundFn + id;
   _resumed[id] = (owner: Scope) => {
-    // A patch reserves the slot before calling the factory. Resume sets it afterwards.
-    if (owner[slot]) owner[slot][2] = renderData[RenderDataProp.Globals]?.[1];
+    // Only the first bind reserves an empty slot. Calling through an object
+    // can also run this factory while the bound function still needs an update.
+    if (owner[slot] && !owner[slot][1]) {
+      owner[slot][2] = renderData[RenderDataProp.Globals]?.[1];
+    }
     return factory(owner);
   };
   filledReferences[id] = (owner, response) => {
