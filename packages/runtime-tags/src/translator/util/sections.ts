@@ -555,15 +555,22 @@ export function forEachAncestorSection<A>(
 // already sees that template's settled groups.
 const pendingCallers = createAnalysisSet<Section>();
 
-export function scheduleCaller(call: KnownTagExtra) {
+export function revisitCallers(body: Section) {
+  forEach(body.renderedBy, scheduleCaller);
+}
+
+function scheduleCaller(call: KnownTagExtra) {
   pendingCallers.add(call.childScopeBinding.section);
 }
 
-// Each section contributes its own groups once. As groups grow, revisit
-// only their callers. A Set visits additions in order, so remove each
+// Visit every section once, then just the callers of bodies whose groups
+// or patch entries grew. A Set visits additions in order, so remove each
 // caller before visiting it to let a recursive call schedule itself again.
-export function solveCalls(visit: (section: Section) => void) {
-  forEachSectionReverse(visit);
+export function solveCalls(
+  visit: (section: Section) => void,
+  each = forEachSectionReverse,
+) {
+  each(visit);
   for (const section of pendingCallers) {
     pendingCallers.delete(section);
     visit(section);
@@ -1033,7 +1040,7 @@ function ensureParamReasonGroup(section: Section, group: ParamReasonGroup) {
     : [group];
   if (groups !== paramReasonGroups) {
     section.paramReasonGroups = groups;
-    forEach(section.renderedBy, scheduleCaller);
+    revisitCallers(section);
   }
 }
 

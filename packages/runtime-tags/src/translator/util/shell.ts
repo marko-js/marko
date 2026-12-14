@@ -62,15 +62,19 @@ import {
 } from "./scope-accessor";
 import { isSectionRendererElided } from "./section-renderer";
 import {
+  forEachParamGroup,
   forEachSection,
   forEachSectionReverse,
   getCallerParamGroups,
   getCallerParamGroupsAt,
+  isCallerParam,
   isHoistedThrough,
   isOptionalBranch,
   type ParamReasonGroup,
+  revisitCallers,
   type Section,
   sectionUtil,
+  solveCalls,
   StructureKind,
   type StructureOp,
   type TryBranch,
@@ -155,60 +159,12 @@ export function linkPatchFills() {
 // Once param entries are recorded (`linkPatchFills`), each call links the
 // patchers its known child's params need; its callers link what it forwards.
 export function linkKnownTagPatchEntries() {
-  let grew: boolean;
-  do {
-    grew = false;
-    forEachSection((section) => {
-      if (!patchFillsSection(section)) return;
-      if (section.knownTags)
-        for (const tagExtra of section.knownTags) {
-          const groups = getParamGroupSources(tagExtra);
-          if (!groups) continue;
-          const child = getParamEntries(tagExtra.childSection);
-          for (const fill of child.fills) {
-            grew = linkParamFill(tagExtra.knownExprs!, fill) || grew;
-          }
-          for (const { params, sources, exprs } of groups) {
-            const written = bindingUtil.intersects(params, child.written);
-            const marked = bindingUtil.intersects(params, child.marked);
-            const bound = bindingUtil.intersects(params, child.bound);
-            if (!(written || marked || bound)) continue;
-            const forwarded = getCallerParamGroups(sources?.param);
-            for (const [caller, group] of forwarded) {
-              if (written) grew = rollUp(caller, "written", group) || grew;
-              if (marked) grew = rollUp(caller, "marked", group) || grew;
-              if (bound) grew = rollUp(caller, "bound", group) || grew;
-            }
-            // Content or a function it passes a fill carries ships as a bind.
-            if (
-              bound &&
-              (mayHoldScopeBoundFn(exprs) ||
-                passesBoundContent(tagExtra, params))
-            ) {
-              linkRuntimeFeature("patches/bind");
-            }
-            // A value the call passes of its own, no param of its own in it.
-            if ((written || marked) && !forwarded.length) {
-              linkRuntimeFeature(
-                marked ? "patches/marked-write" : "patches/write",
-              );
-            }
-            // A bound value a marked slot takes keeps its identity record.
-            if (
-              marked &&
-              (mayHoldScopeBoundFn(exprs) ||
-                passesBoundContent(tagExtra, params))
-            ) {
-              linkRuntimeFeature("patches/marked-bind");
-            }
-          }
-        }
-    });
-  } while (grew);
+  solveCalls(linkSectionEntries, forEachSection);
   // A patched entry is a page (a build contract: debug builds refuse an embedded
   // render's patch), and no call links its own input.
-  const root = getParamEntries(getProgram().node.extra.section!);
-  if (getProgram().node.extra.page) {
+  const { page, section } = getProgram().node.extra;
+  const root = section!.paramEntries;
+  if (page && root) {
     for (const fill of root.fills) {
       if (fill.client === true) {
         linkRuntimeFeature("patches/render");
@@ -216,6 +172,41 @@ export function linkKnownTagPatchEntries() {
     }
     if (root.written) linkRuntimeFeature("patches/write");
     if (root.marked) linkRuntimeFeature("patches/marked-write");
+  }
+}
+
+function linkSectionEntries(section: Section) {
+  if (!section.knownTags || !patchFillsSection(section)) return;
+  for (const tagExtra of section.knownTags) {
+    const child = tagExtra.childSection.paramEntries;
+    if (!child) continue;
+    const groups = getParamGroupSources(tagExtra);
+    if (!groups) continue;
+    for (const fill of child.fills) {
+      linkParamFill(tagExtra.knownExprs!, fill);
+    }
+    for (const { params, sources, exprs } of groups) {
+      const written = bindingUtil.intersects(params, child.written);
+      const marked = bindingUtil.intersects(params, child.marked);
+      const bound = bindingUtil.intersects(params, child.bound);
+      if (!(written || marked || bound)) continue;
+      const forwarded = getCallerParamGroups(sources?.param);
+      for (const [caller, group] of forwarded) {
+        if (written) rollUp(caller, "written", group);
+        if (marked) rollUp(caller, "marked", group);
+        if (bound) rollUp(caller, "bound", group);
+      }
+      const binds =
+        (bound || marked) &&
+        (mayHoldScopeBoundFn(exprs) || passesBoundContent(tagExtra, params));
+      if (bound && binds) linkRuntimeFeature("patches/bind");
+      // A value the call passes of its own, no param of its own in it.
+      if ((written || marked) && !forwarded.length) {
+        linkRuntimeFeature(marked ? "patches/marked-write" : "patches/write");
+      }
+      // A bound value a marked slot takes keeps its identity record.
+      if (marked && binds) linkRuntimeFeature("patches/marked-bind");
+    }
   }
 }
 
@@ -390,40 +381,31 @@ function linkParamFill(knownExprs: KnownExprs, fill: ParamFill) {
   const own = getPassedSources(mapParamReasonToExpr(knownExprs, fill.params));
   // Its own group the call's client state sets: `_filled_guard` is 0, so it
   // never ships.
-  if (own?.state) return false;
+  if (own?.state) return;
   const client =
     fill.client === true ||
     getPassedSources(mapParamReasonToExpr(knownExprs, fill.client));
-  const clientState = client === true || !!client?.state;
-  const clientGroups = clientState ? [] : getCallerParamGroups(client?.param);
-  if (!clientState && !clientGroups.length) return false;
+  const clientParams =
+    client === true ||
+    !!client?.state ||
+    bindingUtil.filter(client?.param, isCallerParam);
+  if (!clientParams) return;
+
   const ownGroups = getCallerParamGroups(own?.param);
-  if (!ownGroups.length && clientState) {
+  if (ownGroups.length) {
+    for (const [caller, params] of ownGroups) {
+      addParamFill(caller, { params, client: clientParams });
+    }
+  } else if (clientParams === true) {
     linkRuntimeFeature("patches/render");
-    return false;
+  } else {
+    // A constant or $global has no params of its own. Only the client groups roll up.
+    forEachParamGroup(clientParams, addClientFill);
   }
-  let grew = false;
-  // Its own params roll up with the client ones. The call's own value ($global,
-  // a constant) has none: its client ones roll up alone, to their callers.
-  for (const [caller, params] of ownGroups.length ? ownGroups : clientGroups) {
-    const clientParams = !ownGroups.length
-      ? params
-      : clientState ||
-        clientGroups.reduce<Sources["param"]>(unionGroup, undefined)!;
-    grew =
-      addParamFill(caller, {
-        params: ownGroups.length ? params : undefined,
-        client: clientParams,
-      }) || grew;
-  }
-  return grew;
 }
 
-function unionGroup(
-  all: Sources["param"],
-  [, group]: ReturnType<typeof getCallerParamGroups>[number],
-) {
-  return bindingUtil.union(all, group);
+function addClientFill(caller: Section, client: ParamReasonGroup) {
+  addParamFill(caller, { params: undefined, client });
 }
 
 function rollUp(
@@ -432,9 +414,9 @@ function rollUp(
   params: ParamReasonGroup,
 ) {
   const entries = getParamEntries(section);
-  if (bindingUtil.isSuperset(entries[key], params)) return false;
+  if (bindingUtil.isSuperset(entries[key], params)) return;
   entries[key] = bindingUtil.union(entries[key], params);
-  return true;
+  revisitCallers(section);
 }
 
 // What a patch fills into a section's scopes by its params, here or in a child
@@ -467,19 +449,17 @@ function getParamEntries(section: Section) {
 // Each fill once.
 function addParamFill(section: Section, fill: ParamFill) {
   const { fills } = getParamEntries(section);
-  if (
-    fills.some(
-      ({ params, client }) =>
-        !compareReferences(params, fill.params) &&
-        (client === true
-          ? fill.client === true
-          : fill.client !== true && !compareReferences(client, fill.client)),
+  for (const { params, client } of fills) {
+    if (
+      !compareReferences(params, fill.params) &&
+      (client === true || fill.client === true
+        ? client === fill.client
+        : !compareReferences(client, fill.client))
     )
-  ) {
-    return false;
+      return;
   }
   fills.push(fill);
-  return true;
+  revisitCallers(section);
 }
 
 // A dynamic tag whose templates the page registers: the client code that

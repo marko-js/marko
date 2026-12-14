@@ -33,7 +33,7 @@ import {
   some,
 } from "./optional";
 import { ensurePatchReasonGroups } from "./patch/refresh";
-import { mayRenderOnClient, recordKnownTagPatchFacts } from "./patch/structure";
+import { mayRenderOnClient } from "./patch/structure";
 import {
   addOwnerReason,
   addReason,
@@ -117,7 +117,6 @@ function solveSectionReasons(
   intersectionsBySection: Map<Section, Intersection[]>,
 ) {
   addKnownTagReasons(section);
-  if (isPatch()) recordKnownTagPatchFacts(section);
   let { reason } = section;
   for (const slot of section.slots) {
     reason = mergeSources(reason, slot.reason);
