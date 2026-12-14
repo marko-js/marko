@@ -22,6 +22,7 @@ import {
   addSorted,
   find,
   findIndexSorted,
+  forEach,
   type OneMany,
   type Opt,
   Sorted,
@@ -34,12 +35,12 @@ import {
   mapBodyParams,
   mapParamReason,
   type Reason,
-  setParamReasonGroups,
 } from "./reasons";
 import { type Slot } from "./slots";
 import { getContentSites, getReasonForBinding } from "./solve-reasons";
 import { ALWAYS, mergeSources, type Sources } from "./sources";
 import {
+  createAnalysisSet,
   createOutputSectionRecord,
   createOutputSectionValue,
   type States,
@@ -469,6 +470,25 @@ export function forEachAncestorSection<A>(
   for (let cur = from; cur !== to && cur.parent; cur = cur.parent) fn(cur, arg);
 }
 
+// Only local calls appear in renderedBy. A call to another template
+// already sees that template's settled groups.
+const pendingCallers = createAnalysisSet<Section>();
+
+function scheduleCaller(call: KnownTagExtra) {
+  pendingCallers.add(call.childScopeBinding.section);
+}
+
+// Each section contributes its own groups once. As groups grow, revisit
+// only their callers. A Set visits additions in order, so remove each
+// caller before visiting it to let a recursive call schedule itself again.
+export function solveCalls(visit: (section: Section) => void) {
+  forEachSectionReverse(visit);
+  for (const section of pendingCallers) {
+    pendingCallers.delete(section);
+    visit(section);
+  }
+}
+
 export function forEachSectionReverse(fn: (section: Section) => void) {
   const { sections } = getProgram().node.extra;
   for (let i = sections!.length; i--;) {
@@ -876,7 +896,10 @@ function ensureParamReasonGroup(section: Section, group: ParamReasonGroup) {
   const groups: ParamReasonGroups = paramReasonGroups
     ? addSorted(compareReferences, paramReasonGroups, group)
     : [group];
-  if (groups !== paramReasonGroups) setParamReasonGroups(section, groups);
+  if (groups !== paramReasonGroups) {
+    section.paramReasonGroups = groups;
+    forEach(section.renderedBy, scheduleCaller);
+  }
 }
 
 export function getParamReasonGroupIndex(
