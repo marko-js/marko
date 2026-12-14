@@ -22,12 +22,12 @@
       }],
       "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target/template.marko_0 1"
     ];
-    ((t0 = document.getElementById("a")) => {
+    {
+      let $0 = document.getElementById("a");
       ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
         if (!t) throw new Error("The `<portal>` target " + JSON.stringify(
           k) + " did not match any element in the document.");
-        d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p :
-        null);
+        d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
         d.p[i] = o = {
           i: 1,
           r,
@@ -35,10 +35,10 @@
         }
       }) => {
         for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-          .previousSibling;
-        m(t0, "b", "", "#a");
+        .previousSibling;
+        m($0, "b", "", "#a");
       })();
-      ((e = t0) => {
+      ((e = $0) => {
         if (!e) throw new Error(
           "The `<portal>` target \"#a\" did not match any element in the document."
           );
@@ -54,7 +54,7 @@
           "Portal:0": ["#a", e]
         }])
       })()
-    })();
+    };
     M._.j.b = _ => {
       _.push(
         "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target/template.marko_1 3"

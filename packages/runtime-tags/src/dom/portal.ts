@@ -101,44 +101,52 @@ export function _portal_resolve(val?: Target) {
   return val?.[1];
 }
 
+// A selector may point into a template about to mount. Retry after
+// insertion, using the usual render queue for any nested setup.
+export function _portal_place(
+  scope: Scope,
+  target: string,
+  fn: (el: Element, fresh: boolean) => void,
+  key?: string,
+) {
+  function apply(mounted = false) {
+    const entry = key && (scope[key] as Target | undefined);
+    const el = entry ? entry[1] : query(target);
+    if (!el && !mounted && rendering) {
+      queueEffect(scope, () => {
+        if (scope[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] !== 0)
+          runEffects(prepareEffects(() => apply(true)));
+      });
+    } else {
+      if (MARKO_DEBUG) assertPortalElement(target, el);
+      if (key && !entry) {
+        _portal_claim(el!);
+        scope[key] = [target, el!];
+      }
+      fn(el!, !entry);
+    }
+  }
+  if (rendering) _portal_commit(scope, apply);
+  else apply();
+}
+
+// A branch already carries its current location. Only attributes and
+// handlers need to keep the actual match between updates.
 export function _portal_with(
   scope: Scope,
   target: string,
   fn: (el: Element, fresh: boolean) => void,
-  slot?: number,
+  slot: number,
   detach?: (scope: Scope, el: Element) => void,
 ) {
-  const key = AccessorPrefix.Portal + slot!;
+  const key = AccessorPrefix.Portal + slot;
   const prev = scope[key] as Target | undefined;
   if (prev && prev[0] !== target) {
     if (detach) detach(scope, prev[1]);
     scope[key] = undefined;
   }
 
-  function apply() {
-    const entry = scope[key] as Target | undefined;
-    const el = entry?.[1] || query(target);
-    if (!el && rendering) {
-      // The selector can point into the template about to mount.
-      queueEffect(scope, () => {
-        if (scope[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] !== 0) {
-          const cached = scope[key] as Target | undefined;
-          const resolved = cached?.[1] || query(target);
-          runEffects(prepareEffects(() => attach(resolved, cached)));
-        }
-      });
-    } else attach(el, entry);
-  }
-  function attach(el: Element | null, entry?: Target) {
-    if (MARKO_DEBUG) assertPortalElement(target, el);
-    if (!entry && slot !== undefined) {
-      _portal_claim(el!);
-      scope[key] = [target, el!];
-    }
-    fn(el!, !entry);
-  }
-  if (rendering) _portal_commit(scope, apply);
-  else apply();
+  _portal_place(scope, target, fn, key);
 }
 
 export function _portal_cleanup(scope: Scope, fn: (scope: Scope) => void) {

@@ -30,7 +30,7 @@ const $if_content__setup = ($scope) => {
 		_debug_portal_attr_add(document.body, "data-mode", "ph");
 		_debug_portal_class_add(document.body, "dark");
 	});
-	_portal_with($scope, "#slot", (el) => $if_content__portal($scope, el));
+	_portal_place($scope, "#slot", (el) => $if_content__portal($scope, el));
 };
 const $if_content__portal = /*@__PURE__*/ _portal("<span class=ph-body>spinner</span>");
 const $placeholder_content__if = /*@__PURE__*/ _if("#text/1", 0, 0, $if_content__setup);

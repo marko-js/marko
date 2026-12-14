@@ -12,7 +12,8 @@
   M._.r = [_ => [1, {
     e: !0
   }], "a0 1"];
-  ((t0 = document.getElementById("a")) => {
+  {
+    let $0 = document.getElementById("a");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
@@ -21,16 +22,15 @@
         c: _ => --o.i
       }
     }) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-      .previousSibling;
-      m(t0, "b", 2);
-      m(t0, "c", 3);
-      m(t0, "d", 2);
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m($0, "b", 2);
+      m($0, "c", 3);
+      m($0, "d", 2);
       m(document.body, "e", "");
       m(document.body, "f", "");
       m(document.body, "g", "");
     })()
-  })();
+  };
   M._.j.b = _ => {
     _.push("_p 3")
   };

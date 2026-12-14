@@ -22,12 +22,12 @@
       }],
       "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-if-static-toggle/template.marko_3_#portal_resume#0/portal 5 packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-if-static-toggle/template.marko_2 4"
     ];
-    ((t0 = document.getElementById("slot")) => {
+    {
+      let $0 = document.getElementById("slot");
       ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
         if (!t) throw new Error("The `<portal>` target " + JSON.stringify(
           k) + " did not match any element in the document.");
-        d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p :
-        null);
+        d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
         d.p[i] = o = {
           i: 1,
           r,
@@ -35,8 +35,8 @@
         }
       }) => {
         for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-          .previousSibling;
-        m(t0, "d", 5, "#slot");
+        .previousSibling;
+        m($0, "d", 5, "#slot");
       })();
       ((e = document.body) => {
         if (!e) throw new Error(
@@ -54,7 +54,7 @@
           e.removeAttribute("data-mode")
         })
       })()
-    })();
+    };
     M._.j[3] = _ => {
       ((u = M._.d ||= {}) => {
         u["#PlaceholderBranch3"]?.forEach(f => f());

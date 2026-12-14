@@ -12,8 +12,8 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($sc
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {
-	_portal_with($scope, "#a", (el) => $portal($scope, el));
-	_portal_with($scope, "#list", (el) => $portal2($scope, el));
+	_portal_place($scope, "#a", (el) => $portal($scope, el));
+	_portal_place($scope, "#list", (el) => $portal2($scope, el));
 	$open($scope, true);
 	$setup__script($scope);
 }

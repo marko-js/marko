@@ -55,7 +55,7 @@ const $if_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup3);
 };
 const $if_content__$portal_target = /*@__PURE__*/ _const("$portal_target", ($scope) => {
-	_portal_with($scope, $scope.$portal_target, (el) => _portal_move($scope, "BranchScopes:#portal/1", el));
+	_portal_place($scope, $scope.$portal_target, (el) => _portal_move($scope, "BranchScopes:#portal/1", el));
 	$if_content__count__OR__$portal_target($scope);
 });
 const $if_content__target = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__$portal_target($scope, $scope._.target));

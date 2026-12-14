@@ -209,23 +209,23 @@ export function collectPortalBodies(chunk: Chunk, state: State) {
   }
 }
 
-// Resolve a selector once for all moves and writes in a flush. Keeping
-// matches in script parameters avoids globals and persistent DOM references.
+// Resolve each selector before the first mutation. Block-local names
+// cannot collide with runtime ids and do not count toward a parameter limit.
 export class PortalTargets {
   seeds = "";
-  args = "";
+  locals = "";
   selectors?: Map<string, string>;
 
   target(selector: string) {
-    const direct = portalTargetExpr(selector);
     if (selector === "body" || selector === "html" || selector === "head")
-      return direct;
+      return portalTargetExpr(selector);
     const selectors = (this.selectors ||= new Map());
     let name = selectors.get(selector);
     if (!name) {
-      name = "t" + selectors.size;
+      name = "$" + selectors.size;
       selectors.set(selector, name);
-      this.args += (this.args && ",") + name + "=" + direct;
+      this.locals +=
+        (this.locals && ",") + name + "=" + portalTargetExpr(selector);
     }
     return name;
   }
@@ -251,7 +251,7 @@ export class PortalTargets {
         moves,
         serializePortalOps(ops, state, this.selectors),
       );
-    return this.args ? `((${this.args})=>{${moves}})()` : moves;
+    return this.locals ? `{let ${this.locals};${moves}}` : moves;
   }
 }
 
@@ -406,6 +406,10 @@ export function writeStaticPortals(
   }
   const count = targets.length;
   if (count) html += "</t>";
+  // Consecutive bodies can share a very large wrapper. Moving one node
+  // at a time avoids the engine's call argument limit on childNodes.
+  const move =
+    "for(;p.firstChild;)t.insertBefore(p.firstChild,t===s.parentNode?p:null);p.remove()";
   if (count === 1) {
     const target = targets[0];
     const check = MARKO_DEBUG
@@ -413,7 +417,7 @@ export function writeStaticPortals(
       : "";
     scripts = concatScripts(
       scripts,
-      `((s=document.currentScript,p=s.previousSibling,t=${bindings.target(target)})=>{${check}t===s.parentNode?p.replaceWith(...p.childNodes):(t.append(...p.childNodes),p.remove())})()`,
+      `((s=document.currentScript,p=s.previousSibling,t=${bindings.target(target)})=>{${check}${move}})()`,
     );
   } else if (count) {
     let calls = "";
@@ -427,7 +431,7 @@ export function writeStaticPortals(
       : "";
     scripts = concatScripts(
       scripts,
-      `((s=document.currentScript,p=s,i=${count},m=(t${MARKO_DEBUG ? ",k" : ""},q=p.nextSibling)=>{${check}t===s.parentNode?p.replaceWith(...p.childNodes):(t.append(...p.childNodes),p.remove());p=q})=>{for(;i--;)p=p.previousSibling;${calls}})()`,
+      `((s=document.currentScript,p=s,i=${count},m=(t${MARKO_DEBUG ? ",k" : ""},q=p.nextSibling)=>{${check}${move};p=q})=>{for(;i--;)p=p.previousSibling;${calls}})()`,
     );
   }
   return { html, scripts };

@@ -1,4 +1,4 @@
-// size: 29332 (min) 10817 (brotli)
+// size: 29313 (min) 10815 (brotli)
 function _portal_claim(element) {}
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
@@ -2071,27 +2071,23 @@ function commit(scope, fn) {
 function _portal_resolve(val) {
   return val?.[1];
 }
+function _portal_place(scope, target, fn, key) {
+  function apply(mounted = !1) {
+    let entry = key && scope[key],
+      el = entry ? entry[1] : query(target);
+    !el && !mounted && rendering
+      ? queueEffect(scope, () => {
+          scope.F?.H !== 0 && runEffects(prepareEffects(() => apply(!0)));
+        })
+      : (key && !entry && (scope[key] = [target, el]), fn(el, !entry));
+  }
+  rendering ? _portal_commit(scope, apply) : apply();
+}
 function _portal_with(scope, target, fn, slot, detach) {
   let key = "S" + slot,
     prev = scope[key];
-  prev && prev[0] !== target && (detach && detach(scope, prev[1]), (scope[key] = void 0));
-  function apply() {
-    let entry = scope[key],
-      el = entry?.[1] || query(target);
-    !el && rendering
-      ? queueEffect(scope, () => {
-          if (scope.F?.H !== 0) {
-            let cached = scope[key],
-              resolved = cached?.[1] || query(target);
-            runEffects(prepareEffects(() => attach(resolved, cached)));
-          }
-        })
-      : attach(el, entry);
-  }
-  function attach(el, entry) {
-    (!entry && slot !== void 0 && (scope[key] = [target, el]), fn(el, !entry));
-  }
-  rendering ? _portal_commit(scope, apply) : apply();
+  (prev && prev[0] !== target && (detach && detach(scope, prev[1]), (scope[key] = void 0)),
+    _portal_place(scope, target, fn, key));
 }
 function _portal_cleanup(scope, fn) {
   let g = scope.$,

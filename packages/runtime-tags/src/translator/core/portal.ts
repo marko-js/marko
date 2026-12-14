@@ -1016,7 +1016,7 @@ export default {
           ) =>
             !fastTarget
               ? callRuntime(
-                  "_portal_with",
+                  targetSlot === undefined ? "_portal_place" : "_portal_with",
                   scopeIdentifier,
                   t.stringLiteral(staticTarget),
                   t.arrowFunctionExpression([elParam], body),
@@ -1121,7 +1121,7 @@ export default {
               section,
               bodyTargetExtra,
               callRuntime(
-                "_portal_with",
+                "_portal_place",
                 scopeIdentifier,
                 createScopeReadExpression(targetRefBinding),
                 t.arrowFunctionExpression([elParam], moveBody),
@@ -1177,7 +1177,7 @@ export default {
               section,
               tagExtra,
               callRuntime(
-                "_portal_with",
+                targetSlot === undefined ? "_portal_place" : "_portal_with",
                 scopeIdentifier,
                 targetRefBinding
                   ? createScopeReadExpression(targetRefBinding)

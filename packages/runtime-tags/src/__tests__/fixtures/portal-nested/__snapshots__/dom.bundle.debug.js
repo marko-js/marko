@@ -4,11 +4,11 @@ const $walks = "b%b b";
 const $portal_content4__portal = /*@__PURE__*/ _portal("<em>two</em>");
 const $portal_content4__setup = ($scope) => $portal_content4__portal($scope, document.body);
 const $portal_content__portal = /*@__PURE__*/ _portal("<span>two</span>");
-const $portal_content__setup = ($scope) => _portal_with($scope, "#a", (el) => $portal_content__portal($scope, el));
+const $portal_content__setup = ($scope) => _portal_place($scope, "#a", (el) => $portal_content__portal($scope, el));
 const $if_content__portal = /*@__PURE__*/ _portal("<span>one</span>", 0, $portal_content__setup);
 const $if_content__setup = ($scope) => {
-	_portal_with($scope, "#a", (el) => $if_content__portal($scope, el));
-	_portal_with($scope, "#a", (el) => $if_content__portal2($scope, el));
+	_portal_place($scope, "#a", (el) => $if_content__portal($scope, el));
+	_portal_place($scope, "#a", (el) => $if_content__portal2($scope, el));
 };
 const $if_content__portal2 = /*@__PURE__*/ _portal("<span>three</span>");
 const $if = /*@__PURE__*/ _if("#text/0", 0, 0, $if_content__setup);

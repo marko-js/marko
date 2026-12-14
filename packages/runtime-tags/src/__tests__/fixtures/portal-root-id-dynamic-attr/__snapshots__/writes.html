@@ -13,12 +13,14 @@
       f: !1,
       g: "#sM_1"
     }], "a0 1"];
-    ((t0 = document.getElementById("sM_1")) => {
-      ((s = document.currentScript, p = s.previousSibling, t = t0) => {
-        t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-          .childNodes), p.remove())
+    {
+      let $0 = document.getElementById("sM_1");
+      ((s = document.currentScript, p = s.previousSibling, t = $0) => {
+        for (; p.firstChild;) t.insertBefore(p.firstChild, t === s
+          .parentNode ? p : null);
+        p.remove()
       })()
-    })();
+    };
     M._.w()
   </script>
 </body>

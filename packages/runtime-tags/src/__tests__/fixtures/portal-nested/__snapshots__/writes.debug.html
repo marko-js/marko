@@ -14,10 +14,11 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/portal-nested/template.marko_0 1"
   ];
-  ((t0 = document.getElementById("a")) => {
+  {
+    let $0 = document.getElementById("a");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
-      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(
-        k) + " did not match any element in the document.");
+      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+        " did not match any element in the document.");
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
         i: 1,
@@ -25,16 +26,15 @@
         c: _ => --o.i
       }
     }) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-      .previousSibling;
-      m(t0, "b", 2, "#a");
-      m(t0, "c", 3, "#a");
-      m(t0, "d", 2, "#a");
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m($0, "b", 2, "#a");
+      m($0, "c", 3, "#a");
+      m($0, "d", 2, "#a");
       m(document.body, "e", "", "body");
       m(document.body, "f", "", "body");
       m(document.body, "g", "", "body");
     })()
-  })();
+  };
   M._.j.b = _ => {
     _.push("_portalBranch 3")
   };

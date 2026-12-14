@@ -22,10 +22,11 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target-shared-source/template.marko_0 1"
   ];
-  ((t0 = document.getElementById("a")) => {
+  {
+    let $0 = document.getElementById("a");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
-      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(
-        k) + " did not match any element in the document.");
+      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+        " did not match any element in the document.");
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
         i: 1,
@@ -33,12 +34,11 @@
         c: _ => --o.i
       }
     }) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-      .previousSibling;
-      m(t0, "b", "", "#a");
-      m(t0, "c", "", "#a");
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m($0, "b", "", "#a");
+      m($0, "c", "", "#a");
     })();
-    ((e = t0) => {
+    ((e = $0) => {
       if (!e) throw new Error(
         "The `<portal>` target \"#a\" did not match any element in the document."
         );
@@ -47,8 +47,7 @@
         "The class `in-a` is already present on `<portal=\"#a\">`.");
       e.classList.add("in-a");
       if (e.hasAttribute("data-mode")) throw new Error(
-        "The attribute `data-mode` is already set on `<portal=\"#a\">`."
-        );
+        "The attribute `data-mode` is already set on `<portal=\"#a\">`.");
       e.setAttribute("data-mode", "a");
       if (e.hasAttribute("data-t")) throw new Error(
         "The attribute `data-t` is already set on `<portal=\"#a\">`.");
@@ -59,6 +58,6 @@
         "Portal:4": ["#a", e]
       }])
     })()
-  })();
+  };
   M._.w()
 </script>

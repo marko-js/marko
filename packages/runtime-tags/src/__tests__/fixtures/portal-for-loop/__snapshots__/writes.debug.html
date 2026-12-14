@@ -34,10 +34,11 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/portal-for-loop/template.marko_1_#portal_resume#0/portal 2 5 packages/runtime-tags/src/__tests__/fixtures/portal-for-loop/template.marko_0 1"
   ];
-  ((t0 = document.getElementById("list")) => {
+  {
+    let $0 = document.getElementById("list");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
-      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(
-        k) + " did not match any element in the document.");
+      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+        " did not match any element in the document.");
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
         i: 1,
@@ -45,22 +46,19 @@
         c: _ => --o.i
       }
     }) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-      .previousSibling;
-      m(t0, "b", 2, "#list");
-      m(t0, "c", 5, "#list");
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m($0, "b", 2, "#list");
+      m($0, "c", 5, "#list");
     })();
-    ((e = t0) => {
+    ((e = $0) => {
       if (!e) throw new Error(
         "The `<portal>` target \"#list\" did not match any element in the document."
         );
       e["0c"] ||= Array.from(e.classList);
       if (e.classList.contains("item-1")) throw new Error(
-        "The class `item-1` is already present on `<portal=\"#list\">`."
-        );
+        "The class `item-1` is already present on `<portal=\"#list\">`.");
       if (e.classList.contains("item-2")) throw new Error(
-        "The class `item-2` is already present on `<portal=\"#list\">`."
-        );
+        "The class `item-2` is already present on `<portal=\"#list\">`.");
       e.classList.add("item-1", "item-2");
       if (e.hasAttribute("data-first")) throw new Error(
         "The attribute `data-first` is already set on `<portal=\"#list\">`."
@@ -72,7 +70,7 @@
         "Portal:2": ["#list", e]
       }])
     })()
-  })();
+  };
   M._.j.b = _ => {
     _.push("_portalBranch 3")
   };

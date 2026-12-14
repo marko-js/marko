@@ -34,7 +34,7 @@ const $if_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup3);
 };
 const $if_content__$portal_target = /*@__PURE__*/ _const(2, ($scope) => {
-	_portal_with($scope, $scope.c, (el) => _portal_move($scope, "Ab", el));
+	_portal_place($scope, $scope.c, (el) => _portal_move($scope, "Ab", el));
 	$if_content__count__OR__$portal_target($scope);
 });
 const $if_content__target = /*@__PURE__*/ _if_closure(0, 0, ($scope) => $if_content__$portal_target($scope, $scope._.j));

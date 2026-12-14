@@ -31,7 +31,8 @@
   }, 1, {
     _: _(5)
   }], "a0 2 5 a2 1"];
-  ((t0 = document.getElementById("list")) => {
+  {
+    let $0 = document.getElementById("list");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
@@ -40,19 +41,18 @@
         c: _ => --o.i
       }
     }) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-      .previousSibling;
-      m(t0, "b", 2);
-      m(t0, "c", 5);
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m($0, "b", 2);
+      m($0, "c", 5);
     })();
-    ((e = t0) => (e["0c"] ||= Array.from(e.classList), e.classList.add(
-      "item-1", "item-2"), e.setAttribute("data-first", "yes"), (M._.r ||=
-      []).push(_ => [2, {
-      "S2": ["#list", e]
-    }], _ => [5, {
-      "S2": ["#list", e]
-    }])))()
-  })();
+    ((e = $0) => (e["0c"] ||= Array.from(e.classList), e.classList.add("item-1",
+      "item-2"), e.setAttribute("data-first", "yes"), (M._.r ||= []).push(
+      _ => [2, {
+        "S2": ["#list", e]
+      }], _ => [5, {
+        "S2": ["#list", e]
+      }])))()
+  };
   M._.j.b = _ => {
     _.push("_p 3")
   };

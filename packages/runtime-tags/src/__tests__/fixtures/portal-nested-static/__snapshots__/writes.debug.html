@@ -19,8 +19,9 @@
     .nextSibling) => {
       if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
         " did not match any element in the document.");
-      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-        .childNodes), p.remove());
+      for (; p.firstChild;) t.insertBefore(p.firstChild, t === s
+        .parentNode ? p : null);
+      p.remove();
       p = q
     }) => {
       for (; i--;) p = p.previousSibling;

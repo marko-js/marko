@@ -9,10 +9,11 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/portal-move-content/template.marko_0 1"
   ];
-  ((t0 = document.getElementById("a")) => {
+  {
+    let $0 = document.getElementById("a");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
-      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(
-        k) + " did not match any element in the document.");
+      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+        " did not match any element in the document.");
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
         i: 1,
@@ -20,10 +21,9 @@
         c: _ => --o.i
       }
     }) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-      .previousSibling;
-      m(t0, "b", "", "#a");
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m($0, "b", "", "#a");
     })()
-  })();
+  };
   M._.w()
 </script>

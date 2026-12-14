@@ -14,8 +14,9 @@
   </t>
   <script>
     ((s = document.currentScript, p = s.previousSibling, t = document.body) => {
-      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-        .childNodes), p.remove())
+      for (; p.firstChild;) t.insertBefore(p.firstChild, t === s.parentNode ?
+        p : null);
+      p.remove()
     })();
     document.body.classList.add("has-banner")
   </script>

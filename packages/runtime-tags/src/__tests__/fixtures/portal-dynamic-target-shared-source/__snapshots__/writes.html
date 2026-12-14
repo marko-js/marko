@@ -20,7 +20,8 @@
   }, 1, {
     _: _(1)
   }], "a2 1"];
-  ((t0 = document.getElementById("a")) => {
+  {
+    let $0 = document.getElementById("a");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
@@ -29,18 +30,17 @@
         c: _ => --o.i
       }
     }) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-      .previousSibling;
-      m(t0, "b", "");
-      m(t0, "c", "");
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m($0, "b", "");
+      m($0, "c", "");
     })();
-    ((e = t0) => (e["0c"] ||= Array.from(e.classList), e.classList.add(
-      "in-a"), e.setAttribute("data-mode", "a"), e.setAttribute("data-t",
-        "#a"), (M._.r ||= []).push(_ => [1, {
+    ((e = $0) => (e["0c"] ||= Array.from(e.classList), e.classList.add("in-a"),
+      e.setAttribute("data-mode", "a"), e.setAttribute("data-t", "#a"), (M._
+        .r ||= []).push(_ => [1, {
         "S2": ["#a", e]
       }], _ => [1, {
         "S4": ["#a", e]
       }])))()
-  })();
+  };
   M._.w()
 </script>

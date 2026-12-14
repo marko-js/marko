@@ -101,6 +101,7 @@ export {
   _portal_move,
   _portal_on,
   _portal_on_move,
+  _portal_place,
   _portal_resolve,
   _portal_style,
   _portal_style_add,

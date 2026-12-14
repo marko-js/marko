@@ -32,7 +32,7 @@ const $portal_content2__target = /*@__PURE__*/ _closure_get("target/9", ($scope)
 const $portal_content2__setup = $portal_content2__target;
 const $portal_content__mode = /*@__PURE__*/ _closure_get("mode/8", ($scope) => _text($scope["#text/0"], $scope._.mode), 0, "__tests__/template.marko_1_mode#0:5/subscribe");
 const $portal_content__setup = $portal_content__mode;
-const $portal_target2 = /*@__PURE__*/ _const("$portal_target", ($scope) => _portal_with($scope, $scope.$portal_target, (el) => _portal_move($scope, "BranchScopes:#portal/2", el)));
+const $portal_target2 = /*@__PURE__*/ _const("$portal_target", ($scope) => _portal_place($scope, $scope.$portal_target, (el) => _portal_move($scope, "BranchScopes:#portal/2", el)));
 const $mode__OR__$portal_target = ($scope) => _portal_with($scope, $scope.$portal_target, (el) => {
 	_portal_attr($scope, 1, 1, el, "data-mode", $scope.mode);
 	_portal_class($scope, 0, el, `in-${$scope.mode}`);
@@ -45,7 +45,7 @@ const $mode = /*@__PURE__*/ _let("mode/5", ($scope) => {
 });
 const $target__closure = /*@__PURE__*/ _closure($portal_content2__target);
 const $target = /*@__PURE__*/ _let("target/6", ($scope) => {
-	_portal_with($scope, $scope.target, (el) => _portal_move($scope, "BranchScopes:#portal/4", el));
+	_portal_place($scope, $scope.target, (el) => _portal_move($scope, "BranchScopes:#portal/4", el));
 	_portal_with($scope, $scope.target, (el) => _portal_attr($scope, 3, 1, el, "data-t", $scope.target), 4, $portal_detach2);
 	$target__closure($scope);
 });

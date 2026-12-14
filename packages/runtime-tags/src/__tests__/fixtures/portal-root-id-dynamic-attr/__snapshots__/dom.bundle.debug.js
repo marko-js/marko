@@ -16,7 +16,7 @@ function $portal_cleanup($scope) {
 }
 const $open__OR__$portal_target = /*@__PURE__*/ _or(7, ($scope) => _portal_with($scope, $scope.$portal_target, (el) => _portal_class_item($scope, 0, 1, el, "open", $scope.open), 1, $portal_detach));
 const $portal_target2 = /*@__PURE__*/ _const("$portal_target", ($scope) => {
-	_portal_with($scope, $scope.$portal_target, (el) => _portal_move($scope, "BranchScopes:#portal/3", el));
+	_portal_place($scope, $scope.$portal_target, (el) => _portal_move($scope, "BranchScopes:#portal/3", el));
 	$open__OR__$portal_target($scope);
 });
 const $slotId = ($scope, slotId) => {

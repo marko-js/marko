@@ -19,10 +19,10 @@
     }, 1, {
       _: _(1)
     }], "a2 1"];
-    ((t0 = document.getElementById("a")) => {
+    {
+      let $0 = document.getElementById("a");
       ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
-        d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p :
-        null);
+        d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
         d.p[i] = o = {
           i: 1,
           r,
@@ -30,15 +30,15 @@
         }
       }) => {
         for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-          .previousSibling;
-        m(t0, "b", "");
+        .previousSibling;
+        m($0, "b", "");
       })();
-      ((e = t0) => (e["0c"] ||= Array.from(e.classList), e.classList.add(
-          "active"), e.setAttribute("data-slot", "yes"), (M._.r ||= [])
-        .push(_ => [1, {
+      ((e = $0) => (e["0c"] ||= Array.from(e.classList), e.classList.add(
+        "active"), e.setAttribute("data-slot", "yes"), (M._.r ||= []).push(
+        _ => [1, {
           "S0": ["#a", e]
         }])))()
-    })();
+    };
     M._.j.b = _ => {
       _.push("a0 3")
     };

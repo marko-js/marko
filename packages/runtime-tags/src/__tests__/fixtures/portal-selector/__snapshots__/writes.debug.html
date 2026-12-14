@@ -12,10 +12,11 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/portal-selector/template.marko_1_#portal_resume#0/portal 2 packages/runtime-tags/src/__tests__/fixtures/portal-selector/template.marko_1 2 packages/runtime-tags/src/__tests__/fixtures/portal-selector/template.marko_0 1"
   ];
-  ((t0 = document.querySelector("div:not(.taken)")) => {
+  {
+    let $0 = document.querySelector("div:not(.taken)");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
-      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(
-        k) + " did not match any element in the document.");
+      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+        " did not match any element in the document.");
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
         i: 1,
@@ -23,11 +24,10 @@
         c: _ => --o.i
       }
     }) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-      .previousSibling;
-      m(t0, "b", 2, "div:not(.taken)");
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m($0, "b", 2, "div:not(.taken)");
     })();
-    ((e = t0) => {
+    ((e = $0) => {
       if (!e) throw new Error(
         "The `<portal>` target \"div:not(.taken)\" did not match any element in the document."
         );
@@ -53,7 +53,7 @@
         "Portal:1": ["aside:not(.taken)", e]
       }])
     })()
-  })();
+  };
   M._.j.b = _ => {
     _.push("_portalBranch 3")
   };

@@ -10,7 +10,8 @@
   M._.r = [_ => [1, {
     d: !0
   }], "a2 2 a3 2 a4 1"];
-  ((t0 = document.querySelector("div:not(.taken)")) => {
+  {
+    let $0 = document.querySelector("div:not(.taken)");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
@@ -19,20 +20,20 @@
         c: _ => --o.i
       }
     }) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
-      .previousSibling;
-      m(t0, "b", 2);
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m($0, "b", 2);
     })();
-    ((e = t0) => (e["0c"] ||= Array.from(e.classList), e.classList.add(
-      "taken"), (M._.r ||= []).push(_ => [2, {
-      "S1": ["div:not(.taken)", e]
-    }])))();
+    ((e = $0) => (e["0c"] ||= Array.from(e.classList), e.classList.add("taken"),
+      (M._.r ||= []).push(_ => [2, {
+        "S1": ["div:not(.taken)", e]
+      }])))();
     ((e = document.querySelector("aside:not(.taken)")) => (e["0c"] ||= Array
-      .from(e.classList), e.classList.add("taken"), (M._.r ||= []).push(
-        _ => [1, {
+      .from(e.classList), e.classList.add("taken"), (M._.r ||= []).push(_ => [
+        1, {
           "S1": ["aside:not(.taken)", e]
-        }])))()
-  })();
+        }
+      ])))()
+  };
   M._.j.b = _ => {
     _.push("_p 3")
   };

@@ -8,15 +8,17 @@
   <div id=sM_1></div>
   <t hidden><span class=teleported>Static</span></t>
   <script>
-    ((t0 = document.getElementById("sM_1")) => {
-      ((s = document.currentScript, p = s.previousSibling, t = t0) => {
+    {
+      let $0 = document.getElementById("sM_1");
+      ((s = document.currentScript, p = s.previousSibling, t = $0) => {
         if (!t) throw new Error(
           "The `<portal>` target \"#sM_1\" did not match any element in the document."
           );
-        t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-          .childNodes), p.remove())
+        for (; p.firstChild;) t.insertBefore(p.firstChild, t === s
+          .parentNode ? p : null);
+        p.remove()
       })()
-    })()
+    }
   </script>
 </body>
 

@@ -11,18 +11,19 @@
   M._.r = [_ => [1, {
     f: !0
   }], "a0 1"];
-  ((t0 = document.getElementById("a"), t1 = document.getElementById(
-  "list")) => {
-    ((s = document.currentScript, p = s, i = 2, m = (t, q = p
-    .nextSibling) => {
-      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-        .childNodes), p.remove());
+  {
+    let $0 = document.getElementById("a"),
+      $1 = document.getElementById("list");
+    ((s = document.currentScript, p = s, i = 2, m = (t, q = p.nextSibling) => {
+      for (; p.firstChild;) t.insertBefore(p.firstChild, t === s
+        .parentNode ? p : null);
+      p.remove();
       p = q
     }) => {
       for (; i--;) p = p.previousSibling;
-      m(t0);
-      m(t1);
+      m($0);
+      m($1);
     })()
-  })();
+  };
   M._.w()
 </script>
