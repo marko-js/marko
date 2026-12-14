@@ -4,7 +4,7 @@
   style="display:block"
 />
 <div
-  style="backgroundImage:url(/tile.svg?size=2&tone=light);fontFamily:\"Helvetica Neue\", sans-serif;margin:0"
+  style="background-image:url(/tile.svg?size=2&tone=light);font-family:\"Helvetica Neue\", sans-serif;margin:0"
 />
 <div
   style="display:block"
@@ -24,7 +24,7 @@ document.querySelector("button").click();
   style="color:green;display:block"
 />
 <div
-  style="backgroundImage:url(\"/tile.svg?size=2&tone=light\");color:green;fontFamily:Helvetica Neue, sans-serif;margin:0px"
+  style="background-image:url(\"/tile.svg?size=2&tone=light\");color:green;font-family:Helvetica Neue, sans-serif;margin:0px"
 />
 <div
   style="display:block"
@@ -50,7 +50,7 @@ document.querySelector("button").click();
   style="display:block"
 />
 <div
-  style="backgroundImage:url(\"/tile.svg?size=2&tone=light\");fontFamily:Helvetica Neue, sans-serif;margin:0px"
+  style="background-image:url(\"/tile.svg?size=2&tone=light\");font-family:Helvetica Neue, sans-serif;margin:0px"
 />
 <div
   style="display:block"

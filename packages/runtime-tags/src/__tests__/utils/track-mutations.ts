@@ -146,6 +146,9 @@ function cloneAndSanitize(body: Document["body"]) {
   return clone;
 }
 
+const styleDeclReg =
+  /(?:\\.|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\([^)]*\)|[^;])+/g;
+
 function normalizeTree(source: Node, target: Node, ignoredNodes: ChildNode[]) {
   if (nodeInfo.isIgnoredNode(target)) {
     ignoredNodes.push(target);
@@ -156,18 +159,10 @@ function normalizeTree(source: Node, target: Node, ignoredNodes: ChildNode[]) {
     if (style) {
       target.setAttribute(
         "style",
-        style
-          .split(";")
-          .map((decl) => decl.trim())
+        Array.from(style.matchAll(styleDeclReg), ([decl]) =>
+          decl.trim().replace(/\s*:\s*/, ":"),
+        )
           .filter((decl) => decl !== "")
-          .map((decl) => {
-            const [property, value] = decl.split(":");
-            return `${property
-              .trim()
-              .replace(/-([a-z])/g, (_, letter) =>
-                letter.toUpperCase(),
-              )}:${value.trim()}`;
-          })
           .sort()
           .join(";"),
       );

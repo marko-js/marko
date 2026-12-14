@@ -140,16 +140,21 @@ describe("runtime-tags/common/helpers", () => {
       assert.match(calls[0], /`padding-top`/);
     });
 
-    it("adds the leading dash for the lowercase ms prefix", () => {
-      const calls = captureWarns(() => styleValue({ msFlexAlign: "center" }));
+    it("adds the leading dash for a lowercase vendor prefix", () => {
+      const calls = captureWarns(() => {
+        styleValue({ msFlexAlign: "center" });
+        styleValue({ webkitLineClamp: 2 });
+      });
       assert.match(calls[0], /`-ms-flex-align`/);
+      assert.match(calls[1], /`-webkit-line-clamp`/);
     });
 
-    it("does not warn for kebab keys, custom properties, or plain names", () => {
+    it("does not warn for kebab keys, custom properties, or case-insensitive plain names", () => {
       const calls = captureWarns(() => {
         styleValue({ "background-color": "red" });
         styleValue({ "--fooBar": "1px" });
         styleValue({ color: "red" });
+        styleValue({ Color: "red", COLOR: "red" });
       });
       assert.equal(calls.length, 0);
     });

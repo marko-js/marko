@@ -1,0 +1,27 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-attr-style-camel-case-key/template.marko:3:34
+      1 | static const colorName = "color";
+      2 |
+    > 3 | <div style={ color: input.color, backgroundColor: input.color }/>
+        |                                  ^^^^^^^^^^^^^^^ `backgroundColor` is not a CSS property name, [`style=`](https://markojs.com/docs/reference/native-tag#style) keys are written as-is. Use `"background-color"`.
+      4 | <div style=["display:block", [input.show && "margin:0", { "fontSize": input.size }]]/>
+      5 | <div style={ ...input.style, WebkitTransform: "scale(2)" }/>
+      6 |
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-attr-style-camel-case-key/template.marko:4:59
+      2 |
+      3 | <div style={ color: input.color, backgroundColor: input.color }/>
+    > 4 | <div style=["display:block", [input.show && "margin:0", { "fontSize": input.size }]]/>
+        |                                                           ^^^^^^^^^^ `fontSize` is not a CSS property name, [`style=`](https://markojs.com/docs/reference/native-tag#style) keys are written as-is. Use `"font-size"`.
+      5 | <div style={ ...input.style, WebkitTransform: "scale(2)" }/>
+      6 |
+      7 | <div style={ "background-color": input.color, "--brandColor": input.brand, Color: input.color }/>
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-attr-style-camel-case-key/template.marko:5:30
+      3 | <div style={ color: input.color, backgroundColor: input.color }/>
+      4 | <div style=["display:block", [input.show && "margin:0", { "fontSize": input.size }]]/>
+    > 5 | <div style={ ...input.style, WebkitTransform: "scale(2)" }/>
+        |                              ^^^^^^^^^^^^^^^ `WebkitTransform` is not a CSS property name, [`style=`](https://markojs.com/docs/reference/native-tag#style) keys are written as-is. Use `"-webkit-transform"`.
+      6 |
+      7 | <div style={ "background-color": input.color, "--brandColor": input.brand, Color: input.color }/>
+      8 | <div style={ [colorName]: input.color }/>
