@@ -415,16 +415,10 @@ export function assignGlobals(
 ) {
   // A lazy module can revive a document function after a patch changed its globals.
   if (waitFlush || boundGlobals) {
-    const global = live[AccessorProp.Global];
-    for (const key in value) {
-      if (global[key] !== value[key]) {
-        renderData[RenderDataProp.Globals] = [
-          renderData[RenderDataProp.Globals]?.[0] || Object.assign({}, global),
-          Object.assign({}, global, value),
-        ];
-        break;
-      }
-    }
+    renderData[RenderDataProp.Globals] = [
+      renderData[RenderDataProp.Globals]?.[0] ||
+        Object.assign({}, live[AccessorProp.Global]),
+    ];
   }
   Object.assign(live[AccessorProp.Global], value);
 }

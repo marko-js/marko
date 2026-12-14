@@ -139,14 +139,24 @@ export function _bind_global(
   const slot = AccessorPrefix.BoundFn + id;
   _resumed[id] = (owner: Scope) => {
     // A patch reserves the slot before calling the factory. Resume sets it afterwards.
-    if (owner[slot]) owner[slot][2] = renderData[RenderDataProp.Globals]?.[1];
+    const globals = renderData?.[RenderDataProp.Globals];
+    if (owner[slot] && globals)
+      owner[slot][2] = globals[1] ||= Object.assign(
+        {},
+        owner[AccessorProp.Global],
+      );
     return factory(owner);
   };
   filledReferences[id] = (owner, response) => {
     const held = renderData[RenderDataProp.Globals];
     return (
       reads?.(owner, response) ||
-      (held && globalsChanged(keys, owner[slot][2] || held[0], held[1]))
+      (held &&
+        globalsChanged(
+          keys,
+          owner[slot][2] || held[0],
+          owner[AccessorProp.Global],
+        ))
     );
   };
 }
