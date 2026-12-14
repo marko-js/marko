@@ -146,6 +146,10 @@ function cloneAndSanitize(body: Document["body"]) {
   return clone;
 }
 
+// A declaration runs to the next `;` outside a string, `(…)` or escape.
+const styleDeclReg =
+  /(?:\\.|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\([^)]*\)|[^;])+/g;
+
 function normalizeTree(source: Node, target: Node, ignoredNodes: ChildNode[]) {
   if (nodeInfo.isIgnoredNode(target)) {
     ignoredNodes.push(target);
@@ -156,14 +160,10 @@ function normalizeTree(source: Node, target: Node, ignoredNodes: ChildNode[]) {
     if (style) {
       target.setAttribute(
         "style",
-        style
-          .split(";")
-          .map((decl) => decl.trim())
+        Array.from(style.matchAll(styleDeclReg), ([decl]) =>
+          decl.trim().replace(/\s*:\s*/, ":"),
+        )
           .filter((decl) => decl !== "")
-          .map((decl) => {
-            const colon = decl.indexOf(":");
-            return `${decl.slice(0, colon).trim()}:${decl.slice(colon + 1).trim()}`;
-          })
           .sort()
           .join(";"),
       );

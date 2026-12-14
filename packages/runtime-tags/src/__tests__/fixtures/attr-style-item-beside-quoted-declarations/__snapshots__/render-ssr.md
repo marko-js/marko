@@ -1,7 +1,7 @@
 # Render
 ```html
 <div
-  style="color:red';content:'a"
+  style="content:'a;color:red'"
 />
 <div
   style="background:url(data:image/png;color:x)"

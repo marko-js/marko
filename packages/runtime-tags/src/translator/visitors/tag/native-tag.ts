@@ -2088,7 +2088,6 @@ function addDelimitedAttrObject(
   }
 }
 
-// A `style` object key is written as-is, so a camelCased DOM style name is invalid CSS.
 function assertKebabStyleKey(
   tag: t.NodePath<t.MarkoTag>,
   prop: t.ObjectExpression["properties"][number],

@@ -1,7 +1,7 @@
 # Render
 ```html
 <div
-  style="color:red';content:'a"
+  style="content:'a;color:red'"
 />
 <div
   style="background:url(data:image/png;color:x)"
@@ -20,10 +20,10 @@
 # Update `{"tint":"green"}`
 ```html
 <div
-  style="color:green;color:red\";content:\"a"
+  style="color:green;content:\"a;color:red\""
 />
 <div
-  style="background:url(\"data:image/png;color:green;color:x\")"
+  style="background:url(\"data:image/png;color:x\");color:green"
 />
 <div
   style="--note:a\\;color:b;color:green"
