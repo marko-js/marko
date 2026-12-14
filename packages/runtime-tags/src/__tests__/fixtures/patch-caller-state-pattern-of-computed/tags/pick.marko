@@ -1,0 +1,5 @@
+import Lazy from "./lazy.marko" with { load: "render" }
+
+<const/{ tag, label }=({ tag: input.n % 2 ? "b" : Lazy, label: "n" + input.n })/>
+<${tag}>${label.toUpperCase()}</>
+<p>${input.title}</p>

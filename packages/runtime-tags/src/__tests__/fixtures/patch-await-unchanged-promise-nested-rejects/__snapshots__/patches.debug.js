@@ -1,0 +1,9 @@
+// PATCH
+`packages/runtime-tags/src/__tests__/fixtures/patch-await-unchanged-promise-nested-rejects/template.marko_3*content`
+{
+  "PatchChild:BranchScopes:#text/0": {
+    "PatchChild:BranchScopes:#text/0": 0,
+    "PatchCatch:#text/0": {}
+  }
+}
+;CgM

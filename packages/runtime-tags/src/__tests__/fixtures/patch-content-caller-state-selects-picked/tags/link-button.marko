@@ -1,0 +1,9 @@
+<const/{ icon, ...rest }=input>
+<a ...rest>
+  <if=icon>
+    <${icon.content}/>
+  </if>
+  <else>
+    <${input.content}/>
+  </else>
+</a>

@@ -1,0 +1,7 @@
+<await|x|=input.promise>
+  <p>${input.label}</p>
+  <try>
+    <i>${x}</i>
+    <@catch|err|>${err.message}</@catch>
+  </try>
+</await>

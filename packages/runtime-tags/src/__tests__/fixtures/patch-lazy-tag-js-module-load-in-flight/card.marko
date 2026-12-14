@@ -1,0 +1,10 @@
+import Lazy from "./lazy.marko" with { load: "render" }
+import Note from "./note.marko" with { load: "render" }
+
+<section>
+  <h2>${input.label}</h2>
+  <if=input.show>
+    <Lazy/>
+    <Note/>
+  </if>
+</section>

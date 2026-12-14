@@ -1,0 +1,10 @@
+import PageOne from "./page-one.marko" with { load: "render" }
+import PageTwo from "./page-two.marko" with { load: "render" }
+
+<header><h1>${input.label}</h1></header>
+<if=input.page<=0>
+  <PageOne label=input.label/>
+</if>
+<else>
+  <PageTwo label=input.label start=input.start/>
+</else>

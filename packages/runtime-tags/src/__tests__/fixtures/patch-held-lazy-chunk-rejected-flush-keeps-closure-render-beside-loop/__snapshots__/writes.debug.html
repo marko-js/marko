@@ -1,0 +1,27 @@
+<script async type=module src="child.marko.load.mjs"></script>
+<button>+</button><!--M_$1 #button/0-->
+<div>
+  <!--M_[--><b>0<!--M_$3 #text/0--></b><i>a<!--M_$3 #text/1--></i><!--M_]2 #text/0 3-->
+</div>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.b = {
+    "ready:packages/runtime-tags/src/__tests__/fixtures/patch-held-lazy-chunk-rejected-flush-keeps-closure-render-beside-loop/child.marko": [
+      _ => [2, {
+        "ConditionalRenderer:#text/0": "packages/runtime-tags/src/__tests__/fixtures/patch-held-lazy-chunk-rejected-flush-keeps-closure-render-beside-loop/template.marko_1*content 1"
+      }, {
+        _: _(1)
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/patch-held-lazy-chunk-rejected-flush-keeps-closure-render-beside-loop/template.marko_1_count#0:6/subscribe 3"
+    ]
+  };
+  M._.r = [_ => [1, {
+      count: 0,
+      tick: 0,
+      "ClosureScopes:count/9": new Set,
+      "#childScope/2": _(2)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-held-lazy-chunk-rejected-flush-keeps-closure-render-beside-loop/template.marko_0 1 packages/runtime-tags/src/__tests__/fixtures/patch-held-lazy-chunk-rejected-flush-keeps-closure-render-beside-loop/template.marko_0_tick#7 1"
+  ];
+  M._.w()
+</script>

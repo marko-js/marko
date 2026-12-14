@@ -1,0 +1,10 @@
+<const/{ icon, label, ...rest }=input>
+<button/$el ...rest aria-label=label>
+  <if=icon>
+    <${icon.content}/>
+  </if>
+  <else>
+    <${input.content}/>
+  </else>
+</button>
+<return=$el>

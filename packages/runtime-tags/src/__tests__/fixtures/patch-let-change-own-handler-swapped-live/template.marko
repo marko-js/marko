@@ -1,0 +1,9 @@
+<let/last=0/>
+<p>Last ${last}</p>
+<if=input.show>
+  <let/handler=(next: number) => { last = next }/>
+  <let/count=0 valueChange=handler/>
+  <button.swap onClick() { handler = (next: number) => { last = -next } }>swap</button>
+  <button.inc onClick() { count++ }>${count}</button>
+</if>
+<span>${input.title}</span>

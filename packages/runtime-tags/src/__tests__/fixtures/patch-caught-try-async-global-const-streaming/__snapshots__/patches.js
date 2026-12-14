@@ -1,0 +1,35 @@
+// PATCH
+{
+  cAa: [{
+    pa: 1
+  }, 1],
+  xf: "b",
+  Sa5: "f"
+}
+`a3`
+{
+  ka: {
+    ta: "b",
+    s: {
+      Sa0: 0
+    }
+  }
+}
+;CAE
+
+// PATCH holding CAE
+{
+  cAa: [{
+    pa: 1
+  }, 1],
+  xf: "c",
+  Sa5: "f"
+}
+{
+  ka: {
+    ta: "c",
+    s: {
+      Sa0: 0
+    }
+  }
+}

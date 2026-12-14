@@ -1,0 +1,1 @@
+Unable to serialize "fmt" in packages/runtime-tags/src/__tests__/fixtures/patch-define-stateful-branch-module-arg/template.marko:3:17. Values referenced in the browser must be serializable.

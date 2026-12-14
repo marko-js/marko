@@ -1,0 +1,14 @@
+<let/n=1/>
+<define/Thing>
+  <return=n/>
+</define>
+<if=input.a>
+  <Thing/x/>
+  <if=input.b>
+    <Thing/y/>
+    <Thing/z/>
+    <span.in>${x}:${y}:${z}</span>
+  </if>
+  <span.out>${x}</span>
+</if>
+<button onClick() { n++ }>${n}</button>

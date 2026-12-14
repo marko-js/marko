@@ -1,0 +1,19 @@
+<let/on=input.on>
+<let/sort=input.sort>
+<let/size=input.size>
+<let/seen="">
+<form>
+  <check-box name="on" checked:=on/>
+  <pick-list name="sort" value:=sort>
+    <option value="new">New</option>
+    <option value="old">Old</option>
+    <option value="top">Top</option>
+  </pick-list>
+  <for|value| of=["s", "m", "l"]>
+    <radio-button name="size" value=value checkedValue:=size/>
+  </for>
+  <text-field name="plain" value=input.plain/>
+  <text-field name="shown" value=sort/>
+  <text-field name="heard" value=input.plain valueChange=(next) => { seen = next; }/>
+</form>
+<p>${String(on)} ${sort} ${size} ${seen}</p>

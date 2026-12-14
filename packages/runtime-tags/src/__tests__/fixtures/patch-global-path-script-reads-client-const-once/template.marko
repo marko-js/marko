@@ -1,0 +1,10 @@
+<let/count=0/>
+<button onClick() { count++ }>add</button>
+<const/text=input.label + count/>
+<let/open=true/>
+<if=open>
+  <script>
+    globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+    console.log("effect", $global.user.name, text);
+  </script>
+</if>

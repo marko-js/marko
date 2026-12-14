@@ -1,0 +1,6 @@
+<define/Item>
+  <button onClick() { console.log(input.label) }>${input.label}</button>
+</define>
+<let/first=false/>
+<button id="toggle" onClick() { first = !first }>toggle</button>
+<wrap first=first content=Item/>

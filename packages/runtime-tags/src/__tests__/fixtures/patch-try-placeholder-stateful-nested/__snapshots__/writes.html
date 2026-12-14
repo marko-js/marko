@@ -1,0 +1,67 @@
+<button>clicks <!>
+    0<!--M_$1 b--></button><!--M_$1 a--><!--M_[--><!--M_!^3--><!--M_[--><span>outer
+  placeholder</span><!--M_]1 P3 2--><!--M_!3--><!--M_]1 c 3-->
+<t hidden M_=3><!--M_#b--></t>
+<script>
+  WALKER_RUNTIME("M")("_").n = "b";
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [1, {
+    d: 0,
+    e: new Set
+  }, 1, {
+    _: _(1),
+    Q: _._.a3
+  }], _ => [3, {
+    P: _(2)
+  }, 1, {
+    d: "outer placeholder",
+    G: 2
+  }], "b0 5 a4 1"];
+  M._.j[3] = _ => {
+    _.push("_f 3")
+  };
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=b><!--M_[-->
+  <p>outer <!>0<!--M_$6 b--></p><!--M_[--><!--M_!^8--><!--M_[--><span>inner
+    placeholder</span><!--M_]6 P8 7--><!--M_!8--><!--M_]6 c 8--><!--M_]3 a 6-->
+</t>
+<t hidden M_=8><!--M_#c--></t>
+<script>
+  M._.r.push(_ => [8, {
+    _: _(6),
+    Q: _._.a1
+  }], _ => [8, {
+    P: _(7)
+  }, 1, {
+    G: 7,
+    d: "inner placeholder"
+  }]);
+  M._.j.b = _ => {
+    _.push("b0 10 a2 6")
+  };
+  M._.j[8] = _ => {
+    _.push("_f 8")
+  };
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=c><!--M_[--><span>inner 0<!--M_$12 a--></span><!--M_]8 a 11--></t>
+<script>
+  M._.r.push(_ => [11, {
+    c: "inner",
+    a: _(12),
+    Ce: 1
+  }, {
+    d: "inner 0"
+  }]);
+  M._.j.c = _ => {
+    _.push("b0 12 a0 11")
+  };
+  M._.w()
+</script>

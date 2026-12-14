@@ -1,0 +1,11 @@
+<let/open=true/>
+<if=open>
+  <const/unit="km"/>
+  <if=$global.brand === "q">
+    <em>${"q" + unit}</em>
+  </if>
+  <else>
+    <em>${"other " + unit}</em>
+  </else>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

@@ -1,0 +1,9 @@
+<for|item| of=input.items by="id">
+  <style>
+    .zFor { color: ${input.tint}; }
+  </style>
+  <html-script>window.fromFor = 1</html-script>
+  <html-style>.x { color: red }</html-style>
+  <div class="zFor"/>
+  <p>${item.id}</p>
+</for>

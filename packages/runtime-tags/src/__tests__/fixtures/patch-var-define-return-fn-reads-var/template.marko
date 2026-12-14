@@ -1,0 +1,6 @@
+<define/A|{ calc }|>
+  <return=calc/>
+</define>
+<let/s=0/>
+<A/v calc() { return s + (typeof v) }/>
+<button onClick() { s++; console.log(v()) }>${input.label}</button>

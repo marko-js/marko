@@ -1,0 +1,14 @@
+<form method=post><input value="Post 1" name=title><!--M_$1 #input/0--><input
+    value=a name=tags><!--M_$1 #input/1--></form>
+<h1>Post 1<!--M_$1 #text/2--></h1><a href=/posts/2>Next</a><!--M_$1 #a/3-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      "ControlledHandler:#input/0": _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-form-link-bound-kept/template.marko_0/valueChange"
+        )
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-form-link-bound-kept/template.marko_0 1"
+  ];
+  M._.w()
+</script>

@@ -1,0 +1,8 @@
+<div>
+  <if=input.error>
+    <${input.actions}/>
+  </if>
+  <if=input.depth>
+    <tree depth=input.depth - 1 error=input.open actions=input.actions/>
+  </if>
+</div>

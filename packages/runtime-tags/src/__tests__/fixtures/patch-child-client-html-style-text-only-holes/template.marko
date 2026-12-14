@@ -1,0 +1,10 @@
+<let/n=0/>
+<main>
+  <panel
+    label=input.label
+    html=`<b>${n}</b>`
+    color=(n ? "red" : "blue")
+    note=`n${n}`
+  />
+  <button onClick() { n++ }>+</button>
+</main>

@@ -1,0 +1,11 @@
+<await|shown|=input.shown>
+  <p>${shown}</p>
+</await>
+<form method="POST" action="/save">
+  <input name="text" value=input.text/>
+</form>
+<if=input.created>
+  <await|created|=input.created>
+    <p>${created}</p>
+  </await>
+</if>

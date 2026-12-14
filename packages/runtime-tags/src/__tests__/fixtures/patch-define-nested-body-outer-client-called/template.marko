@@ -1,0 +1,8 @@
+<define/Outer>
+  <define/Inner><p>${input.label}</p></define>
+  <Inner/>
+</define>
+<let/open=false/>
+<button onClick() { open = !open }>toggle</button>
+<if=open><Outer/></if>
+<span>${input.label}</span>

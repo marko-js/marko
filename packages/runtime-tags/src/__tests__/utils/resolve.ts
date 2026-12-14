@@ -47,6 +47,12 @@ export function after(id: number): Wait {
   );
 }
 
+// Settles once every shared promise made so far has (each waits on the one
+// before); unlike `wait`, it makes none of its own.
+export function waitForPendingPromises() {
+  return state.promises.get(state.promises.size);
+}
+
 export type FlushType = "stream" | "raf" | "idle" | "visible" | "media";
 export type Flush = { flushType: FlushType };
 
@@ -75,13 +81,26 @@ export const destroy = Object.assign(() => {}, {
   destroy: true,
 });
 
-export type Throws = ReturnType<typeof throws>;
-export function throws(fn: (...args: any[]) => void) {
-  return Object.assign(fn, { throws: true });
+// A step whose error is the point: a function, or a navigation (a patch) whose
+// render throws after it applied.
+export type Throws = ((...args: any[]) => void) & { throws: true };
+export function throws<T extends ((...args: any[]) => void) | Navigate>(
+  step: T,
+) {
+  return Object.assign(step, { throws: true as const });
+}
+
+// Lands the lazy load scripts a fixture's `hold_load` kept in flight.
+export type Release = typeof release;
+export const release = Object.assign(async () => {}, { release: true });
+
+export function isRelease(value: any): value is Release {
+  return typeof value === "function" && value.release;
 }
 
 // A step that is no page action (an assertion, a probe, instrumentation): the
-// log names it by its function's name instead of printing its body.
+// log names it by its function's name instead of printing its body, and later
+// patches still compare with a fresh render.
 export type Named = ReturnType<typeof named>;
 export function named(fn: (document: Document) => unknown) {
   return Object.assign(fn, { named: true });
@@ -100,7 +119,30 @@ export function isDestroy(value: any): value is Destroy {
 }
 
 export function isThrows(value: any): value is Throws {
-  return typeof value === "function" && value.throws;
+  return !!value?.throws;
+}
+
+// A function input is built as the step runs, so a promise it creates
+// (`resolveAfter`) starts pending at that render rather than at setup.
+// `betweenFlushes` returning `"abandon"` aborts the response there, and
+// `"supersede"` stops sending it, leaving it to the next `patch()`.
+export type Navigate = {
+  navigateInput: Record<string, unknown> | (() => Record<string, unknown>);
+  betweenFlushes?: (document: Document) => unknown;
+  /** Clicks or submits: the navigation starts in that dispatch, as a router's. */
+  from?: (document: Document) => unknown;
+};
+export function navigate(
+  input: Navigate["navigateInput"],
+  betweenFlushes?: (document: Document) => unknown,
+  from?: (document: Document) => unknown,
+): Navigate {
+  return { navigateInput: input, betweenFlushes, from };
+}
+export function isNavigate(value: any): value is Navigate {
+  return (
+    typeof value === "object" && value !== null && "navigateInput" in value
+  );
 }
 
 export function isNamed(value: any): value is Named {

@@ -1,0 +1,12 @@
+<let/count=1/>
+<rows count=count>
+  <@row>
+    <button onClick() { count = count > 1 ? 1 : 2 }>row</button>
+  </@row>
+</rows>
+<wrap open=(count > 1)>
+  <@actions>
+    <em>${input.title}</em>
+  </@actions>
+</wrap>
+<p>${input.title}</p>

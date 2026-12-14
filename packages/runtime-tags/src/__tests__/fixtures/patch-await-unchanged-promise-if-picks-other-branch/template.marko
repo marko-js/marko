@@ -1,0 +1,8 @@
+import { resolveAfter } from "../../utils/resolve";
+<main class=input.title>
+  <await|value|=resolveAfter(1, 1)>
+    <if=globalThis.__PATCH_AWAIT_BRANCH_SHOWN__>
+      <b>${value}${input.title}</b>
+    </if>
+  </await>
+</main>

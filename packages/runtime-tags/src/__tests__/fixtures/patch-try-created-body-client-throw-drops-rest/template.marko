@@ -1,0 +1,7 @@
+<if=input.show>
+  <try>
+    <thrower/>
+    <later/>
+    <@catch|err|><b>${(err as Error).message}</b></@catch>
+  </try>
+</if>
