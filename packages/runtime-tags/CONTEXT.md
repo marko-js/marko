@@ -80,8 +80,8 @@ _Avoid_: upstream, selection (a keyed `<for>` row selector aside)
 **Optional branch**:
 A branch section its branch expression's value can leave unrendered: an `<if>` body, or
 a `<for>` body (rendered once per item). An `<await>`, `<try>`, or `<portal>` body renders
-for every value its branch expression takes (a `<portal>` teleports its range into the
-target element and removes it on teardown; an error in `<try>` renders catch content instead).
+for every value its branch expression takes. Changing a `<portal>` target moves
+the existing range. An error in `<try>` renders the catch content instead.
 _Avoid_: reselected, conditional branch
 
 **Catch content**:

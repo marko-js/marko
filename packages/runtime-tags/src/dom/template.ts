@@ -12,7 +12,7 @@ import { prepareEffects, runEffects } from "./queue";
 import { _content, createBranch, type Renderer } from "./renderer";
 import { _resumed } from "./resume";
 import { insertBranchBefore, removeAndDestroyBranch } from "./scope";
-import { sharedChildren } from "./shared";
+import { sharedMount } from "./shared-mount";
 import { _var_change, type Signal } from "./signals";
 
 export const _template = (
@@ -105,7 +105,7 @@ function mount(
   let curValue: unknown;
   // Setup may append portal children to the mount parent. Keep the
   // original insertion point so those children follow the app as on SSR.
-  const last = sharedChildren && !nextSibling && parentNode.lastChild;
+  const last = sharedMount && !nextSibling && parentNode.lastChild;
   const args = this[RendererProp.Params];
   const effects = prepareEffects((_?: never) => {
     branch = createBranch(
@@ -121,7 +121,7 @@ function mount(
     args?.(branch, input);
   });
 
-  if (sharedChildren && !nextSibling)
+  if (sharedMount && !nextSibling)
     nextSibling = last ? last.nextSibling : parentNode.firstChild;
   insertBranchBefore(branch, parentNode, nextSibling);
   runEffects(effects);

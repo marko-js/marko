@@ -84,7 +84,12 @@ Marko 6 = HTML superset, not JSX and not Marko 4/5 syntax. `.marko` files are co
 </if>
 ```
 
-`<portal=selector>` sets classes, styles, attributes, event handlers, and/or appends body content onto an existing element matched by a CSS selector string (no element refs, no `...spread`, no controllable `*Change` attrs, no body on `"html"`, and no body inside `<show>`; attrs-only portals inside `<show>` stay active while hidden, so use `<if>` when teardown is desired). On SSR it flushes into Marko's trailing `<script>` without FOUC (0 B client JS when static); client teardown cleans up attributes, events, and teleported nodes synchronously. Multiple portals stack additively (`class`/`style` error in dev only on overlapping tokens/properties; `on*` events overlap freely; other attrs error on conflicting live values).
+`<portal=selector>` applies attributes and handlers to the first element matching a non-empty CSS selector. It appends its body after the element's existing children. Changing the selector moves the same nodes. Removing the portal removes its contributions. Use `<if>` for teardown.
+
+- Several portals can share an element. They can listen for the same event. In development, overlapping class names, style properties, or other active attributes report an error.
+- The target must exist when Marko applies the portal. Element references, spreads, and controllable `*Change` attributes are unsupported.
+- A portal targeting `"html"` or nested in `<show>` can only apply attributes and handlers. These stay active while hidden.
+- Server rendering uses Marko's trailing script. A permanent static portal needs no additional client bundle code. Interactive or removable portals resume the work needed for updates and cleanup.
 
 ## Async (`<await>`)
 
