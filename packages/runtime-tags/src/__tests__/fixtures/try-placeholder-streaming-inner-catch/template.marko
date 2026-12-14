@@ -1,0 +1,11 @@
+import { rejectAfter, resolveAfter } from "../../utils/resolve";
+
+<let/value=resolveAfter("document", 1)/>
+<button onClick() { value = rejectAfter(new Error("client"), 2) }>reject</button>
+<try>
+  <try>
+    <await|text|=value>${text}</await>
+    <@catch|error|>caught ${error.message}</@catch>
+  </try>
+  <@placeholder>loading</@placeholder>
+</try>
