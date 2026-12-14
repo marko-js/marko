@@ -10,7 +10,6 @@ import {
   PatchKey,
   ReservedId,
   type Scope,
-  SignalKey,
 } from "../../common/types";
 import { queueRender, runId } from "../queue";
 import { _resumed, _var_resume } from "../resume";
@@ -29,7 +28,7 @@ import {
   type SignalFn,
 } from "../signals";
 import {
-  pendingPatchesEnabled,
+  pendingPatchScopes,
   readChanged,
   patchFills,
   setupPatchers,
@@ -43,6 +42,7 @@ function fill<T extends Signal<any>>(
   id: EncodedAccessor,
   fillFn: SignalFn | 0 | undefined,
 ) {
+  fillIds[key] = id;
   patchFills[key] =
     fillFn == null
       ? signal
@@ -70,26 +70,15 @@ export function setPendingSince(value: number) {
   pendingSince = value;
 }
 
+// Each `<let>`'s id by its fill key, which only `patches/await-client-settled` reads.
+export const fillIds: Record<string, EncodedAccessor> = {};
 export function _fill_let<T>(
   key: string,
   id: EncodedAccessor,
   fn?: SignalFn,
   fillFn?: SignalFn | 0,
 ) {
-  const signal = fill(key, _let<T>(id, fn), id, fillFn);
-  // Give a live owner the first write. The default must still precede children reading this let.
-  const applyFill = patchFills[key];
-  function initialize(scope: Scope, value: unknown) {
-    const accessor = MARKO_DEBUG
-      ? (id as string).slice(0, (id as string).lastIndexOf("/"))
-      : decodeAccessor(id as number);
-    if (!(accessor in scope)) applyFill(scope, value);
-  }
-  patchFills[key] = (scope, value) =>
-    pendingSince
-      ? queueRender(scope, initialize, SignalKey.InitialValue, value)
-      : applyFill(scope, value);
-  return signal;
+  return fill(key, _let<T>(id, fn), id, fillFn);
 }
 // A fill is the controller's value, never an assignment the handler takes. As its scope first
 // renders, its controller sets the handler, and a value a later fill's render brings.
@@ -119,7 +108,7 @@ export function _fill_let_change<T>(
           }
           controlled!.add(scope);
         }
-        if (!pendingPatchesEnabled || scope[valueAccessor] === value) {
+        if (!pendingPatchScopes || scope[valueAccessor] === value) {
           return (scope[valueChangeAccessor] = valueChange);
         }
       }
@@ -183,10 +172,17 @@ export function _or(
         : decodeAccessor(scopeIdAccessor as number)
       : AccessorProp.Id
   ) as Accessor;
-  // Queued in the same order as the intersection's own renders.
-  _resumed[setupId] = (scope: Scope) =>
-    queueRender(scope, fn, id, 0, scope[scopeIdKey]);
-  return _base_or(id, fn, defaultPending as number, scopeIdAccessor);
+  const render = (_resumed[setupId] = (scope: Scope) =>
+    queueRender(scope, fn, id, 0, scope[scopeIdKey]));
+  const signal = _base_or(id, fn, defaultPending as number, scopeIdAccessor);
+  // A waiting subscriber receives only changed members. Queue once as for a live scope,
+  // since counting every member would wait forever for the unchanged ones.
+  return (scope, value) =>
+    pendingPatchScopes &&
+    scope[AccessorProp.Gen] === runId &&
+    pendingPatchScopes.has(scope)
+      ? render(scope)
+      : signal(scope, value);
 }
 
 // Closure positions an owner's entry runs by id over its subscribed scopes, as main's
@@ -221,6 +217,7 @@ export function _closure_get(
   // set without main's resume, which renders what changed since the document's HTML.
   registered[ClosureSubscriberProp.Join] = (scope: Scope) => {
     if (pendingSince) {
+      pendingPatchScopes!.add(scope);
       // Only a nested scope can have missed the early join and its owner's later renders.
       if (!(closureSignal[ClosureSignalProp.SignalIndexAccessor] in scope))
         closureSignal(scope, 1);

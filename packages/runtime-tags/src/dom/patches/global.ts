@@ -10,7 +10,7 @@ import {
 import { queueAsyncRender, queueEffect, queueRender, runId } from "../queue";
 import { _resumed } from "../resume";
 import { type SignalFn, subscribeToScopeSet } from "../signals";
-import { patchers, renderData, pendingPatchesEnabled } from "./apply";
+import { patchers, renderData, pendingPatchScopes } from "./apply";
 import { _filled_id, pendingSince } from "./signals";
 
 declare module "./apply" {
@@ -188,7 +188,7 @@ function patchGlobal(
         : globalSignals[id][1].some((key) => changed.includes(key as string))
     ) {
       // A subscriber created after the change only catches up with its own render.
-      if (pendingPatchesEnabled)
+      if (pendingPatchScopes)
         (globalSignals[id][2] ||= new WeakMap()).set(
           live[AccessorProp.Global],
           runId,

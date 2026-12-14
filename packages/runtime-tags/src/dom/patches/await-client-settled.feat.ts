@@ -1,3 +1,4 @@
+import { decodeAccessor } from "../../common/helpers";
 import {
   AccessorPrefix,
   AccessorProp,
@@ -31,8 +32,9 @@ import {
   setupPatchers,
 } from "./apply";
 import { createAwaitBranch } from "./await.feat";
+import "./fill.feat";
 import { installSetupEntry } from "./setup-entry";
-import { pendingSince, setPendingSince } from "./signals";
+import { fillIds, pendingSince, setPendingSince } from "./signals";
 
 declare module "../../common/types" {
   interface BranchScope {
@@ -123,6 +125,39 @@ setupPatchers[PatchKey.Pending] = patchers[PatchKey.Pending] = (
   landBody(scope, accessor);
   pending(scope, accessor, value);
 };
+
+// A superseded response's default waits for what a live owner writes, at the `<let>`'s own order.
+const applyFill = patchers[PatchKey.Fill]!;
+setupPatchers[PatchKey.Fill] = patchers[PatchKey.Fill] = (
+  scope,
+  key,
+  value,
+) => {
+  const id = pendingSince ? fillIds[key] : undefined;
+  if (id !== undefined) {
+    queueRender(
+      scope,
+      initialize,
+      (MARKO_DEBUG
+        ? +(id as string).slice((id as string).lastIndexOf("/") + 1)
+        : (id as number)) - 0.5,
+      [key, value] as [string, unknown],
+    );
+  } else {
+    applyFill(scope, key, value);
+  }
+};
+function initialize(scope: Scope, [key, value]: [string, unknown]) {
+  const id = fillIds[key];
+  if (
+    !(
+      (MARKO_DEBUG
+        ? (id as string).slice(0, (id as string).lastIndexOf("/"))
+        : decodeAccessor(id as number)) in scope
+    )
+  )
+    applyFill(scope, key, value);
+}
 
 const applyChild = patchers[PatchKey.Child]!;
 patchers[PatchKey.Child] = (scope, link, value) => {

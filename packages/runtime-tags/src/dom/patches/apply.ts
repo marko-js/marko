@@ -43,10 +43,10 @@ export const patchers: { [K in PatchKind]?: Patcher<K> } = {};
 // The patchers of a setup envelope (`PatchKey.Setup`), which applies only to a
 // scope its flush created.
 export const setupPatchers: typeof patchers = {};
-// Set by `patches/await-client-settled`: unset, what only its pending patches need folds away.
-export let pendingPatchesEnabled: undefined | 1;
+// Scopes catching up with a later patch. Without client-settled bodies this set and its reads fold away.
+export let pendingPatchScopes: WeakSet<Scope> | undefined;
 export function enablePendingPatches() {
-  pendingPatchesEnabled = 1;
+  pendingPatchScopes = new WeakSet();
 }
 // Installed where a template renders a `<form>` (`patches/form-reset`); declared
 // ahead of every read, so a bundle without it drops all it gates, in any chunk.
@@ -349,7 +349,7 @@ export function patch(
             ? fail("a flush did not apply")
             : fail();
       // On the token for a created `<await>` body's pending patches, which may apply after it ends.
-      if (pendingPatchesEnabled) patchResponse[PatchResponseProp.Done] = done;
+      if (pendingPatchScopes) patchResponse[PatchResponseProp.Done] = done;
       const why = (_?: never) =>
         build
           ? response.status === 412

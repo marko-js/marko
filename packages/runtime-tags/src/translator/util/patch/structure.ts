@@ -362,7 +362,9 @@ export const rendersOnlyItsValue = createPassMemo(
   (body: Section) =>
     !body.children.length &&
     !some(body.bindings, isLetBinding) &&
-    !hasPatchKeyedNodes(body),
+    !hasPatchKeyedNodes(body) &&
+    (hasStatefulBranchExpr(body) ||
+      !!getSourcesForExpr(body.branchExpr!)?.param),
   false,
 );
 

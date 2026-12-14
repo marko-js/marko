@@ -7,7 +7,7 @@ import {
 import "./write.feat";
 import { pendingEffects, queueEffect, runId } from "../queue";
 import { _resumed } from "../resume";
-import { patchers, pendingPatchesEnabled, renderData } from "./apply";
+import { patchers, pendingPatchScopes, renderData } from "./apply";
 import "./marked-write.feat";
 import { filledReferences } from "./signals";
 
@@ -25,18 +25,14 @@ patchers[PatchKey.QueuedEffect] = (scope, _, ids) =>
   patchEffects(scope, _, ids, 1);
 
 // A live scope's are checked as effects run against the batch, so each runs at most once per patch,
-// and a created scope's where a later render may queue them too (`pendingPatchesEnabled`).
+// and a created scope's where a later render may queue them too (`pendingPatchScopes`).
 function patchEffects(scope: Scope, _: string, ids: string, queued?: 1) {
   const response = renderData[RenderDataProp.PatchResponse];
   for (let end = ids.length, start; ~end; end = start) {
     const id = ids.slice((start = ids.lastIndexOf(" ", end - 1)) + 1, end);
     const fn = _resumed[id] as (scope: Scope) => void;
-    if (
-      scope[AccessorProp.Gen] !== runId ||
-      (pendingPatchesEnabled && !queued)
-    ) {
-      const created =
-        pendingPatchesEnabled && scope[AccessorProp.Gen] === runId;
+    if (scope[AccessorProp.Gen] !== runId || (pendingPatchScopes && !queued)) {
+      const created = pendingPatchScopes && scope[AccessorProp.Gen] === runId;
       const batch = pendingEffects as unknown[] & {
         [QueuedEffects]?: Map<unknown, Set<unknown>>;
       };
