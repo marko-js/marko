@@ -146,7 +146,6 @@ function cloneAndSanitize(body: Document["body"]) {
   return clone;
 }
 
-// A declaration runs to the next `;` outside a string, `(…)` or escape.
 const styleDeclReg =
   /(?:\\.|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\([^)]*\)|[^;])+/g;
 

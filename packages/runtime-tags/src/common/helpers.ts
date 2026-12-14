@@ -87,8 +87,6 @@ export function stringifyStyleEntry(name: string, value: unknown) {
     : "";
 }
 
-// The CSS property a camelCased DOM style name (`backgroundColor`, `WebkitTransform`)
-// stands for; property names are case-insensitive, so only a lower-to-upper hump counts.
 export function getKebabStyleKey(name: string) {
   if (!name.includes("-") && /[a-z][A-Z]/.test(name)) {
     return name
