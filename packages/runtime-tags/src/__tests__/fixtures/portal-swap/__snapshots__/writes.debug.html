@@ -1,0 +1,33 @@
+<div id=a></div>
+<div id=b></div><button id=go>go</button><!--M_$1 #button/0-->
+<script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+      target: "#a"
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-swap/template.marko_0 1"
+  ];
+  ((e = document.getElementById("a")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#a\" did not match any element in the document."
+      );
+    if (e.hasAttribute("data-mode")) throw new Error(
+      "The attribute `data-mode` is already set on `<portal=\"#a\">`.");
+    e.setAttribute("data-mode", "first");
+    (M._.r ||= []).push(_ => [1, {
+      "Portal:0": ["#a", e]
+    }])
+  })();
+  ((e = document.getElementById("b")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#b\" did not match any element in the document."
+      );
+    if (e.hasAttribute("data-mode")) throw new Error(
+      "The attribute `data-mode` is already set on `<portal=\"#b\">`.");
+    e.setAttribute("data-mode", "second");
+    (M._.r ||= []).push(_ => [1, {
+      "Portal:1": ["#b", e]
+    }])
+  })();
+  M._.w()
+</script>

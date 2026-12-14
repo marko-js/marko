@@ -9,7 +9,7 @@ var template_default = _template("a", (input) => {
 	_portal_resume($scope0_id, 0, 1, {
 		"S2": $portal_target,
 		"S1": $portal_mask
-	}, 1);
+	}, 1, "S2");
 	_html(`<output>${_text_mark($scope0_id, "a", hits)}</output>`);
 	_script($scope0_id, "a1");
 	_scope($scope0_id, {

@@ -1,4 +1,4 @@
-// size: 29279 (min) 10681 (brotli)
+// size: 29027 (min) 10678 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2017,6 +2017,7 @@ function byFirstArg(name) {
   return name;
 }
 // packages/runtime-tags/dist/dom.mjs
+let order = 2e9;
 let portalBranchCleanup = {
   delete(branch) {
     removeChildNodes(branch.S, branch.K);
@@ -2025,13 +2026,15 @@ let portalBranchCleanup = {
 let _portal = /*@__PURE__*/ withBranches(function (template, walks, setup) {
   let renderer = _content("", template, walks, setup)();
   return (scope, el) => {
-    let branch = createAndSetupBranch(scope.$, renderer, scope, el);
+    let branch = createBranch(scope.$, renderer, scope, el);
     return (
-      insertBranchBefore(branch, el, null), trackCleanup(branch, portalBranchCleanup), branch
+      insertBranchBefore(branch, el, null),
+      trackCleanup(branch, portalBranchCleanup),
+      setupBranch(renderer, branch)
     );
   };
 });
-function _portal_query(target) {
+function query(target) {
   switch (target) {
     case "html":
       return document.documentElement;
@@ -2045,23 +2048,36 @@ function _portal_query(target) {
         : document.querySelector(target);
   }
 }
-function _portal_resolve(val) {
-  return typeof val == "string" ? _portal_query(val) : val;
+function _portal_commit(scope, fn) {
+  queueRender(scope, commit, -1, fn, ++order);
 }
-function _portal_with(scope, target, fn, cacheSlot) {
-  let cached = cacheSlot === void 0 ? void 0 : scope["S" + cacheSlot],
-    el = cached || _portal_query(target);
-  el
-    ? (cacheSlot !== void 0 && !cached && (scope["S" + cacheSlot] = el), fn(el))
-    : rendering &&
-      queueEffect(scope, (s) => {
-        if (s.F?.H !== 0) {
-          let resolved =
-            (cacheSlot === void 0 ? void 0 : s["S" + cacheSlot]) || _portal_query(target);
-          (cacheSlot !== void 0 && (s["S" + cacheSlot] = resolved),
-            runEffects(prepareEffects((_) => fn(resolved))));
-        }
-      });
+function commit(scope, fn) {
+  fn();
+}
+function _portal_resolve(val) {
+  return val?.[1];
+}
+function _portal_with(scope, target, fn, slot, detach) {
+  let key = "S" + slot,
+    prev = scope[key];
+  prev && prev[0] !== target && (detach && detach(scope, prev[1]), (scope[key] = void 0));
+  function apply() {
+    let entry = scope[key],
+      el = entry?.[1] || query(target);
+    !el && rendering
+      ? queueEffect(scope, () => {
+          if (scope.F?.H !== 0) {
+            let cached = scope[key],
+              resolved = cached?.[1] || query(target);
+            runEffects(prepareEffects(() => attach(resolved, cached)));
+          }
+        })
+      : attach(el, entry);
+  }
+  function attach(el, entry) {
+    (!entry && slot !== void 0 && (scope[key] = [target, el]), fn(el, !entry));
+  }
+  rendering ? _portal_commit(scope, apply) : apply();
 }
 function _portal_cleanup(scope, fn) {
   let g = scope.$,
@@ -2093,28 +2109,22 @@ function _portal_class_item(scope, maskIndex, bit, el, names, value) {
     ? mask & bit || (_attr_class_names(el, names, 1), (scope[accessor] = mask | bit))
     : mask & bit && (_attr_class_names(el, names, 0), (scope[accessor] = mask & ~bit));
 }
-function _portal_class(scope, index, el, value, prevTarget) {
+function _portal_class(scope, index, el, value) {
   let accessor = "S" + index,
     str = toDelimitedString(value, " ", stringifyClassEntry),
     next = str ? str.split(/\s+/).filter(Boolean) : [],
-    rawPrev = scope[accessor];
-  if (rawPrev !== void 0) {
-    let prevEl = typeof rawPrev == "string" ? prevTarget || el : rawPrev[0],
-      prevTokens = typeof rawPrev == "string" ? (rawPrev ? rawPrev.split(" ") : []) : rawPrev[1];
-    if (prevEl !== el) {
-      for (let c of prevTokens) prevEl.classList.remove(c);
-      for (let c of next) el.classList.add(c);
-    } else {
-      for (let c of prevTokens) next.includes(c) || el.classList.remove(c);
-      for (let c of next) prevTokens.includes(c) || el.classList.add(c);
-    }
-  } else for (let c of next) el.classList.add(c);
-  scope[accessor] = [el, next];
+    raw = scope[accessor],
+    prev = typeof raw == "string" ? raw.split(" ") : raw;
+  if (prev) for (let c of prev) next.includes(c) || el.classList.remove(c);
+  for (let c of next) prev?.includes(c) || el.classList.add(c);
+  scope[accessor] = next;
 }
 function _portal_class_cleanup(scope, index, el) {
-  let cur = scope["S" + index];
-  if (typeof cur == "string") cur && el && _attr_class_names(el, cur, 0);
-  else if (cur) for (let c of cur[1]) cur[0].classList.remove(c);
+  let accessor = "S" + index,
+    cur = scope[accessor];
+  if (typeof cur == "string") _attr_class_names(el, cur, 0);
+  else if (cur) for (let c of cur) el.classList.remove(c);
+  scope[accessor] = void 0;
 }
 function setStyleProp(el, prop, rawVal) {
   IMPORTANT_REG.test(rawVal)
@@ -2134,31 +2144,22 @@ function _portal_style_item(scope, maskIndex, bit, el, prop, value) {
     ? (setStyleProp(el, prop, value + ""), (scope[accessor] = mask | bit))
     : mask & bit && (el.style.removeProperty(prop), (scope[accessor] = mask & ~bit));
 }
-function _portal_style(scope, index, el, value, prevTarget) {
+function _portal_style(scope, index, el, value) {
   let accessor = "S" + index,
     str = toDelimitedString(value, ";", stringifyStyleEntry),
     next = new Map(str ? parseStyleDecls(str) : void 0),
-    rawPrev = scope[accessor];
-  if (rawPrev !== void 0) {
-    let prevEl = typeof rawPrev == "string" ? prevTarget || el : rawPrev[0],
-      prevMap =
-        typeof rawPrev == "string"
-          ? new Map(rawPrev ? parseStyleDecls(rawPrev) : void 0)
-          : rawPrev[1];
-    if (prevEl !== el) {
-      for (let prop of prevMap.keys()) prevEl.style.removeProperty(prop);
-      for (let [prop, val] of next) setStyleProp(el, prop, val);
-    } else {
-      for (let prop of prevMap.keys()) next.has(prop) || el.style.removeProperty(prop);
-      for (let [prop, val] of next) prevMap.get(prop) !== val && setStyleProp(el, prop, val);
-    }
-  } else for (let [prop, val] of next) setStyleProp(el, prop, val);
-  scope[accessor] = [el, next];
+    raw = scope[accessor],
+    prev = typeof raw == "string" ? new Map(parseStyleDecls(raw)) : raw;
+  if (prev) for (let prop of prev.keys()) next.has(prop) || el.style.removeProperty(prop);
+  for (let [prop, val] of next) prev?.get(prop) !== val && setStyleProp(el, prop, val);
+  scope[accessor] = next;
 }
 function _portal_style_cleanup(scope, index, el) {
-  let cur = scope["S" + index];
-  if (typeof cur == "string") cur && el && _portal_style_remove(el, cur);
-  else if (cur) for (let prop of cur[1].keys()) cur[0].style.removeProperty(prop);
+  let accessor = "S" + index,
+    cur = scope[accessor];
+  if (typeof cur == "string") _portal_style_remove(el, cur);
+  else if (cur) for (let prop of cur.keys()) el.style.removeProperty(prop);
+  scope[accessor] = void 0;
 }
 function _portal_attr(scope, maskIndex, bit, el, name, value) {
   let accessor = "S" + maskIndex,

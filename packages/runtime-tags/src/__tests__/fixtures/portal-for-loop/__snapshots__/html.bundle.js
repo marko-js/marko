@@ -16,9 +16,10 @@ var template_default = _template("a", (input) => {
 		const $portal_mask = _portal_attr("#list", "data-first", item.id === 1 && "yes");
 		const $portal_class = _portal_class("#list", `item-${item.id}`);
 		_portal_resume($scope1_id, "a0", $portal_mask || $portal_class, {
+			"S2": "#list",
 			"S1": $portal_mask,
 			"S0": $portal_class
-		});
+		}, 0, "S2");
 		_portal_body("#list", () => {
 			const $scope2_id = _scope_id();
 			_html(`<div class=row>${_text_mark($scope2_id, "a", item.name)}</div>`);

@@ -5,24 +5,17 @@
 </head>
 
 <body><button>0<!--M_$1 b--></button><!--M_$1 a-->
-  <t hidden M_=b><span>Static</span></t>
+  <t hidden><span>Static</span></t>
   <script>
-    document.body.classList.add("ready");
     WALKER_RUNTIME("M")("_");
-    REORDER_RUNTIME(M._);
-    ((s = document.currentScript, p = s, f = (r, o) => o = {
-      i: 1,
-      r,
-      c: _ => --o.i
-    }, t) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      t = document.body;
-      M._.l.b = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.b = f("");
+    ((s = document.currentScript, p = s.previousSibling, t = document.body) => {
+      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+        .childNodes), p.remove())
     })();
     M._.r = [_ => [1, {
       e: 0
     }], "a0 1"];
+    document.body.classList.add("ready");
     M._.w()
   </script>
 </body>

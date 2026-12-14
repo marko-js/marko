@@ -13,6 +13,8 @@
   </t>
   <t hidden M_=5><!--M_#c--></t>
   <script>
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
     ((e = document.body) => {
       if (!e) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
@@ -25,8 +27,6 @@
         );
       e.setAttribute("data-mode", "outer-ph")
     })();
-    WALKER_RUNTIME("M")("_");
-    REORDER_RUNTIME(M._);
     M._.j[3] = _ => {
       ((e = document.body) => (e.classList.remove("dark"), e.removeAttribute(
         "data-mode")))();

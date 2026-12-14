@@ -10,6 +10,13 @@
   </main>
   <t hidden M_=3><!--M_#b--></t>
   <script>
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    M._.r = [_ => [3, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-sibling-body/template.marko_2*content"
+        ]
+    }]];
     ((e = document.body) => {
       if (!e) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
@@ -18,13 +25,6 @@
         "The class `loading` is already present on `<portal=\"body\">`.");
       e.classList.add("loading")
     })();
-    WALKER_RUNTIME("M")("_");
-    REORDER_RUNTIME(M._);
-    M._.r = [_ => [3, {
-      "#PlaceholderContent": _._[
-        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-sibling-body/template.marko_2*content"
-        ]
-    }]];
     M._.j[3] = _ => {
       document.body.classList.remove("loading");
       ((e = document.body) => {

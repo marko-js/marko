@@ -10,13 +10,13 @@ function $portal_cleanup($scope) {
 }
 _script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $if_content__on = /*@__PURE__*/ _if_closure(0, 0, ($scope) => {
-	_portal_class_item($scope, 0, 1, document.body, "x", $scope._.e);
-	_portal_attr($scope, 0, 2, document.body, "data-x", $scope._.e && "yes");
-	_portal_style_item($scope, 0, 4, document.body, "--y", $scope._.e && "1");
+	_portal_commit($scope, () => _portal_class_item($scope, 0, 1, document.body, "x", $scope._.e));
+	_portal_commit($scope, () => _portal_attr($scope, 0, 2, document.body, "data-x", $scope._.e && "yes"));
+	_portal_commit($scope, () => _portal_style_item($scope, 0, 4, document.body, "--y", $scope._.e && "1"));
 });
 const $if_content__setup = ($scope) => {
 	$if_content__on._($scope);
-	_portal_cleanup($scope, $portal_cleanup);
+	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup));
 };
 const $if = /*@__PURE__*/ _if(0, 0, 0, $if_content__setup);
 const $show = /*@__PURE__*/ _let(3, ($scope) => $if($scope, $scope.d ? 0 : 1));

@@ -16,9 +16,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $portal_mask = _portal_attr("#list", "data-first", item.id === 1 && "yes");
 		const $portal_class = _portal_class("#list", `item-${item.id}`);
 		_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal", $portal_mask || $portal_class, {
+			"Portal:2": "#list",
 			"Portal:1": $portal_mask,
 			"Portal:0": $portal_class
-		});
+		}, 0, "Portal:2");
 		_portal_body("#list", () => {
 			const $scope2_id = _scope_id();
 			_html(`<div class=row>${_text_mark($scope2_id, "#text/0", item.name)}</div>`);

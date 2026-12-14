@@ -1013,6 +1013,7 @@ export class Chunk {
   public async = false;
   public consumed = false;
   public reorderId: string | null = null;
+  declare portalWalk?: boolean;
   public portalTarget: string | null = null;
   public portalUndo = "";
   public portals: Map<string, PortalOps> | undefined = undefined;
@@ -1571,10 +1572,6 @@ export class Chunk {
       scripts = concatScripts(this.portalUndo, scripts);
       this.portalUndo = "";
     }
-    if (this.portals) {
-      scripts = concatScripts(scripts, serializePortalOps(this.portals));
-      this.portals = undefined;
-    }
 
     let staticPortals: Chunk[] | null = null;
     const pendingPortalBodies = takePortalBodies(this, state);
@@ -1586,11 +1583,7 @@ export class Chunk {
         );
       } else {
         const useReorder =
-          state.needsWalkerRuntime ||
-          !!state.writeReorders ||
-          !!effects ||
-          !!readyResumeScripts ||
-          hasPortalResumeOrAsync(pendingPortalBodies);
+          !!state.writeReorders || hasPortalResumeOrAsync(pendingPortalBodies);
         if (useReorder) {
           for (const portalChunk of toArray(pendingPortalBodies)) {
             if (portalChunk.portalTarget && !portalChunk.boundary.aborted) {
@@ -1815,7 +1808,7 @@ export class Chunk {
         }
 
         let portalScripts = reorderPortals
-          ? serializePortalOps(reorderPortals)
+          ? serializePortalOps(reorderPortals, runtimePrefix)
           : "";
         if (reorderPortalUndo) {
           portalScripts = concatScripts(reorderPortalUndo, portalScripts);
@@ -1929,13 +1922,20 @@ export class Chunk {
             cur.portalBodies = null;
           }
         }
-        html += "<t hidden>" + bodyHTML + "</t>";
-        targets.push(portalChunk.portalTarget!);
+        if (targets[targets.length - 1] !== portalChunk.portalTarget) {
+          html += targets.length ? "</t><t hidden>" : "<t hidden>";
+          targets.push(portalChunk.portalTarget);
+        }
+        html += bodyHTML;
       }
       if (staticPortalsOps) {
-        scripts = concatScripts(scripts, serializePortalOps(staticPortalsOps));
+        scripts = concatScripts(
+          scripts,
+          serializePortalOps(staticPortalsOps, runtimePrefix),
+        );
       }
       const count = targets.length;
+      if (count) html += "</t>";
       if (count === 1) {
         const target = targets[0];
         const check = MARKO_DEBUG
@@ -1966,6 +1966,15 @@ export class Chunk {
     // so one opens even with nothing to resume yet.
     if (state.resumes || (needsResumeArray && !state.hasWrittenResume)) {
       scripts = concatScripts(scripts, state.resumeScript(state.resumes));
+    }
+
+    // Seed body anchors before attributes can invalidate their selectors.
+    if (this.portals) {
+      scripts = concatScripts(
+        scripts,
+        serializePortalOps(this.portals, runtimePrefix),
+      );
+      this.portals = undefined;
     }
 
     // Reordered scripts follow the resume data they push after.
@@ -2237,6 +2246,7 @@ function hasPortalResumeOrAsync(portals: Opt<Chunk>): boolean {
     if (portalChunk.boundary.withinCatch) return true;
     for (let cur: Chunk | null = portalChunk; cur; cur = cur.next) {
       if (
+        cur.portalWalk ||
         cur.async ||
         cur.effects ||
         cur.scripts ||

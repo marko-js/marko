@@ -13,16 +13,16 @@ function $portal_cleanup$1($scope) {
 }
 _script("__tests__/tags/child.marko_0_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup$1));
 function $setup$1($scope) {
-	_portal_cleanup($scope, $portal_cleanup$1);
+	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup$1));
 }
 const $input_on__OR__input_other = /*@__PURE__*/ _or(5, ($scope) => {
-	_portal_class_item($scope, 0, 1, document.body, "on", $scope.input_on);
-	_portal_class_item($scope, 0, 2, document.body, "other", $scope.input_other);
+	_portal_commit($scope, () => _portal_class_item($scope, 0, 1, document.body, "on", $scope.input_on));
+	_portal_commit($scope, () => _portal_class_item($scope, 0, 2, document.body, "other", $scope.input_other));
 });
 const $input_on = /*@__PURE__*/ _const("input_on", $input_on__OR__input_other);
 const $input_other = /*@__PURE__*/ _const("input_other", $input_on__OR__input_other);
-const $input_x = ($scope, input_x) => _portal_attr($scope, 0, 4, document.body, "data-x", input_x);
-const $input_z = ($scope, input_z) => _portal_style_item($scope, 0, 8, document.body, "--z", input_z);
+const $input_x = ($scope, input_x) => _portal_commit($scope, () => _portal_attr($scope, 0, 4, document.body, "data-x", input_x));
+const $input_z = ($scope, input_z) => _portal_commit($scope, () => _portal_style_item($scope, 0, 8, document.body, "--z", input_z));
 const $input = ($scope, input) => {
 	$input_on($scope, input.on);
 	$input_other($scope, input.other);

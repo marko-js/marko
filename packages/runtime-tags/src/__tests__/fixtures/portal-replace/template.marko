@@ -1,0 +1,8 @@
+<let/open=true/>
+<button id="go" onClick(){ open = !open }>go</button>
+<if=open>
+  <portal="body" class="foo" data-mode="open"/>
+</if>
+<else>
+  <portal="body" class="foo" data-mode="closed"/>
+</else>

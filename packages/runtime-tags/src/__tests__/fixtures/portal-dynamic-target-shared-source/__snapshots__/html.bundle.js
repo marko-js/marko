@@ -14,7 +14,7 @@ var template_default = _template("a", (input) => {
 		"S2": $portal_target,
 		"S1": $portal_mask,
 		"S0": $portal_class
-	}, 1);
+	}, 1, "S2");
 	_portal_body($portal_target, () => {
 		const $scope1_id = _scope_id();
 		_html(`<span class=tpl-body>${_text_mark($scope1_id, "a", mode)}</span>`);
@@ -25,7 +25,7 @@ var template_default = _template("a", (input) => {
 	_portal_resume($scope0_id, 0, $portal_mask2, {
 		"S4": $portal_target2,
 		"S3": $portal_mask2
-	}, 1);
+	}, 1, "S4");
 	_portal_body($portal_target2, () => {
 		const $scope2_id = _scope_id();
 		_html(`<span class=ident-body>${_text_mark($scope2_id, "a", target)}</span>`);

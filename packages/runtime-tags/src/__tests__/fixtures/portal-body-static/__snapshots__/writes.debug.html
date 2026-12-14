@@ -13,6 +13,13 @@
     <div class=banner>Hello</div>
   </t>
   <script>
+    ((s = document.currentScript, p = s.previousSibling, t = document.body) => {
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+        .childNodes), p.remove())
+    })();
     ((e = document.body) => {
       if (!e) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
@@ -21,13 +28,6 @@
         "The class `has-banner` is already present on `<portal=\"body\">`."
         );
       e.classList.add("has-banner")
-    })();
-    ((s = document.currentScript, p = s.previousSibling, t = document.body) => {
-      if (!t) throw new Error(
-        "The `<portal>` target \"body\" did not match any element in the document."
-        );
-      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-        .childNodes), p.remove())
     })()
   </script>
 </body>

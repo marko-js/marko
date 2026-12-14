@@ -13,8 +13,6 @@
     <div class=ph-banner>Loading...</div><!--M_!c-->
   </t>
   <script>
-    ((e = document.body) => (e.classList.add("loading"), e.setAttribute(
-      "data-phase", "loading")))();
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
     ((s = document.currentScript, p = s, f = (r, o) => o = {
@@ -27,6 +25,8 @@
       M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       M._.p.d = f(2);
     })();
+    ((e = document.body) => (e.classList.add("loading"), e.setAttribute(
+      "data-phase", "loading")))();
     M._.j[3] = _ => {
       ((e = document.body) => (e.classList.remove("loading"), e
         .removeAttribute("data-phase")))();

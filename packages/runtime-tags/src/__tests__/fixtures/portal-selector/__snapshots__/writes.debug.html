@@ -1,0 +1,42 @@
+<button id=go>go</button><!--M_$1 #button/0-->
+<div id=a></div>
+<div id=b></div><!--M_[--><!--M_]1 #text/1 2-->
+<t hidden M_=b><!--M_[--><span>modal</span><!--M_]2 #portal/1 3--></t>
+<script>
+  WALKER_RUNTIME("M")("_");
+  REORDER_RUNTIME(M._);
+  ((s = document.currentScript, p = s, f = (r, o) => o = {
+    i: 1,
+    r,
+    c: _ => --o.i
+  }, t) => {
+    for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+    t = document.querySelector("div:not(.taken)");
+    if (!t) throw new Error(
+      "The `<portal>` target \"div:not(.taken)\" did not match any element in the document."
+      );
+    M._.l.b = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+    M._.p.b = f(2);
+  })();
+  M._.r = [_ => [1, {
+      open: !0
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-selector/template.marko_1_#portal_resume#0/portal 2 packages/runtime-tags/src/__tests__/fixtures/portal-selector/template.marko_1 2 packages/runtime-tags/src/__tests__/fixtures/portal-selector/template.marko_0 1"
+  ];
+  ((e = document.querySelector("div:not(.taken)")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"div:not(.taken)\" did not match any element in the document."
+      );
+    if (e.classList.contains("taken")) throw new Error(
+      "The class `taken` is already present on `<portal=\"div:not(.taken)\">`."
+      );
+    e.classList.add("taken");
+    (M._.r ||= []).push(_ => [2, {
+      "Portal:1": ["div:not(.taken)", e]
+    }])
+  })();
+  M._.j.b = _ => {
+    _.push("_portalBranch 3")
+  };
+  M._.w()
+</script>

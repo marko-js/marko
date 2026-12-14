@@ -10,7 +10,7 @@ var template_default = _template("a", (input) => {
 	_portal_resume($scope0_id, 0, $portal_mask, {
 		"S1": $portal_target,
 		"S0": $portal_mask
-	}, 1);
+	}, 1, "S1");
 	_portal_body($portal_target, () => {
 		_scope_id();
 		_html("<span class=teleported>Static</span>");

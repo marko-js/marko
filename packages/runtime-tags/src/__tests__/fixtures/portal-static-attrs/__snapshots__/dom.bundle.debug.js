@@ -9,7 +9,7 @@ function $portal_cleanup($scope) {
 function $portal_cleanup2($scope) {
 	const el = document.body;
 	el.classList.remove("a");
-	_portal_style_remove(el, "--x:10px");
+	el.style.removeProperty("--x:10px");
 	el.removeAttribute("data-page");
 }
 function $portal_cleanup3($scope) {

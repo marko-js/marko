@@ -16,15 +16,6 @@
   </t>
   <t hidden M_=4><!--M_#d--></t>
   <script>
-    ((e = document.body) => {
-      if (!e) throw new Error(
-        "The `<portal>` target \"body\" did not match any element in the document."
-        );
-      if (e.classList.contains("from-main")) throw new Error(
-        "The class `from-main` is already present on `<portal=\"body\">`."
-        );
-      e.classList.add("from-main")
-    })();
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
     ((s = document.currentScript, p = s, f = (r, o) => o = {
@@ -46,6 +37,15 @@
     }, {
       _: _(1)
     }]];
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("from-main")) throw new Error(
+        "The class `from-main` is already present on `<portal=\"body\">`."
+        );
+      e.classList.add("from-main")
+    })();
     M._.j.b = _ => {
       _.push(
         "packages/runtime-tags/src/__tests__/fixtures/portal-body-streaming/template.marko_1 2"

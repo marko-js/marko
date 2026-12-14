@@ -12,15 +12,15 @@ function $portal_cleanup($scope) {
 _script("__tests__/template.marko_2_#portal_resume#2/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $placeholder_content__n = /*@__PURE__*/ _let("n/3", ($scope) => {
-	_portal_class_item($scope, 0, 1, document.body, "even", !($scope.n % 2));
-	_portal_class_item($scope, 0, 2, document.body, "odd", $scope.n % 2);
+	_portal_commit($scope, () => _portal_class_item($scope, 0, 1, document.body, "even", !($scope.n % 2)));
+	_portal_commit($scope, () => _portal_class_item($scope, 0, 2, document.body, "odd", $scope.n % 2));
 	_text($scope["#text/1"], $scope.n);
 });
 const $placeholder_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
 	$placeholder_content__n($scope, +$scope.n + 1);
 }));
 const $placeholder_content__setup = ($scope) => {
-	_portal_cleanup($scope, $portal_cleanup);
+	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup));
 	$placeholder_content__n($scope, 0);
 	$placeholder_content__setup__script($scope);
 };

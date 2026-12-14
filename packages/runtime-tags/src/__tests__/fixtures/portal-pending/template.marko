@@ -1,0 +1,6 @@
+import { resolveAfter } from "../../utils/resolve";
+<try>
+  <@placeholder><portal="body" data-mode="loading"/></@placeholder>
+  <portal="body" data-mode="ready"/>
+  <await|v|=resolveAfter("done", 1)><span>${v}</span></await>
+</try>

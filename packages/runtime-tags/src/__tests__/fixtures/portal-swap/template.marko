@@ -1,0 +1,5 @@
+<let/target="#a"/>
+<div id="a"/><div id="b"/>
+<button id="go" onClick(){ target = target === "#a" ? "#b" : "#a" }>go</button>
+<portal=target data-mode="first"/>
+<portal=(target==="#a"?"#b":"#a") data-mode="second"/>

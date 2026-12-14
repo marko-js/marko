@@ -9,7 +9,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_portal_resume($scope0_id, 0, 1, {
 		"Portal:2": $portal_target,
 		"Portal:1": $portal_mask
-	}, 1);
+	}, 1, "Portal:2");
 	_html(`<output>${_text_mark($scope0_id, "#text/0", hits)}</output>`);
 	_script($scope0_id, "__tests__/template.marko_0_hits#8");
 	_scope($scope0_id, {

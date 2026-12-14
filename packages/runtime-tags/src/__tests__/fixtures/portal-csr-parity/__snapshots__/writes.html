@@ -3,10 +3,6 @@
   id=toggle-open>Open</button><!--M_$1 c--><button
   id=swap-target>Swap</button><!--M_$1 d-->
 <script>
-  ((e = document.documentElement) => (e.classList.add("app", "is-active"), e
-    .setAttribute("data-mode", "on")))();
-  ((e = document.body) => (e.classList.add("active"), e.style.setProperty(
-    "--root", "1")))();
   WALKER_RUNTIME("M")("_");
   M._.r = [_ => [1, {
     S0: 3,
@@ -17,5 +13,9 @@
     j: "body",
     k: new Set
   }], "a3 1"];
+  ((e = document.documentElement) => (e.classList.add("app", "is-active"), e
+    .setAttribute("data-mode", "on")))();
+  ((e = document.body) => (e.classList.add("active"), e.style.setProperty(
+    "--root", "1")))();
   M._.w()
 </script>

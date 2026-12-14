@@ -5,8 +5,6 @@
 <t hidden M_=c><!--M_[--><span
     class=ident-body>#a<!--M_$5 a--></span><!--M_]1 e 4--></t>
 <script>
-  ((e = document.getElementById("a")) => (e.classList.add("in-a"), e
-    .setAttribute("data-mode", "a"), e.setAttribute("data-t", "#a")))();
   WALKER_RUNTIME("M")("_");
   REORDER_RUNTIME(M._);
   ((s = document.currentScript, p = s, f = (r, o) => o = {
@@ -23,10 +21,8 @@
     M._.p.c = f("");
   })();
   M._.r = [_ => [1, {
-    S2: "#a",
     S1: 1,
     S0: "in-a",
-    S4: "#a",
     S3: 1,
     f: "a",
     g: "#a",
@@ -37,6 +33,13 @@
   }, 1, {
     _: _(1)
   }], "a2 1"];
+  ((e = document.getElementById("a")) => (e.classList.add("in-a"), e
+    .setAttribute("data-mode", "a"), e.setAttribute("data-t", "#a"), (M._
+      .r ||= []).push(_ => [1, {
+      "S2": ["#a", e]
+    }], _ => [1, {
+      "S4": ["#a", e]
+    }])))();
   M._.j.b = _ => {
     _.push("_p 2")
   };

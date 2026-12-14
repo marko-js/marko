@@ -10,7 +10,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_portal_resume($scope0_id, 0, $portal_mask, {
 		"Portal:1": $portal_target,
 		"Portal:0": $portal_mask
-	}, 1);
+	}, 1, "Portal:1");
 	_portal_body($portal_target, () => {
 		const $scope1_id = _scope_id();
 		_html("<span class=teleported>Static</span>");

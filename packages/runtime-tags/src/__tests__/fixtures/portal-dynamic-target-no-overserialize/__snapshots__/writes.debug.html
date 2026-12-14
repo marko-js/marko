@@ -1,5 +1,12 @@
 <button id=a>A</button><output>0<!--M_$1 #text/0--></output>
 <script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+      "Portal:1": 3,
+      hits: 0
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target-no-overserialize/template.marko_0_hits#8 1"
+  ];
   ((e = document.getElementById("a")) => {
     if (!e) throw new Error(
       "The `<portal>` target \"#a\" did not match any element in the document."
@@ -9,15 +16,10 @@
     e.classList.add("on");
     if (e.hasAttribute("data-big")) throw new Error(
       "The attribute `data-big` is already set on `<portal=\"#a\">`.");
-    e.setAttribute("data-big", "{\"payload\":\"large\"}")
+    e.setAttribute("data-big", "{\"payload\":\"large\"}");
+    (M._.r ||= []).push(_ => [1, {
+      "Portal:2": ["#a", e]
+    }])
   })();
-  WALKER_RUNTIME("M")("_");
-  M._.r = [_ => [1, {
-      "Portal:2": "#a",
-      "Portal:1": 3,
-      hits: 0
-    }],
-    "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target-no-overserialize/template.marko_0_hits#8 1"
-  ];
   M._.w()
 </script>

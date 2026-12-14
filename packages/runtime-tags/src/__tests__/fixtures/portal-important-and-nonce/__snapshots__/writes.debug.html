@@ -8,6 +8,15 @@
   <div class=target-box></div><button
     id=toggle>Toggle</button><!--M_$1 #button/0-->
   <script nonce=abc123>
+    WALKER_RUNTIME("M")("_");
+    M._.r = [_ => [0, {
+        cspNonce: "abc123"
+      }, {
+        "Portal:0": 1,
+        important: !0
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-important-and-nonce/template.marko_0 1"
+    ];
     ((e = document.querySelector(".target-box")) => {
       if (!e) throw new Error(
         "The `<portal>` target \".target-box\" did not match any element in the document."
@@ -19,17 +28,11 @@
       if (e.style.getPropertyValue("color")) throw new Error(
         "The style property `color` is already set on `<portal=\".target-box\">`."
         );
-      e.style.setProperty("color", "red", "important")
+      e.style.setProperty("color", "red", "important");
+      (M._.r ||= []).push(_ => [1, {
+        "Portal:1": [".target-box", e]
+      }])
     })();
-    WALKER_RUNTIME("M")("_");
-    M._.r = [_ => [0, {
-        cspNonce: "abc123"
-      }, {
-        "Portal:0": 1,
-        important: !0
-      }],
-      "packages/runtime-tags/src/__tests__/fixtures/portal-important-and-nonce/template.marko_0 1"
-    ];
     M._.w()
   </script>
 </body>

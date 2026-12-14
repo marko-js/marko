@@ -21,7 +21,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal", $portal_mask3, {
 				"Portal:1": $portal_target,
 				"Portal:0": $portal_mask3
-			}, 1);
+			}, 1, "Portal:1");
 			_portal_body($portal_target, () => {
 				const $scope2_id = _scope_id();
 				_html(`<div class=modal><span class=val>${_text_mark($scope2_id, "#text/0", count)}</span><button id=inc>Inc</button>${_el_mark($scope2_id, "#button/1")}</div>`);

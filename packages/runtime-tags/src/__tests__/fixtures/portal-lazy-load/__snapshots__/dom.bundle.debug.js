@@ -11,13 +11,15 @@ const $portal_content__input_n = /*@__PURE__*/ _closure_get("input_n/5", ($scope
 const $portal_content__setup = $portal_content__input_n;
 const $portal = /*@__PURE__*/ _portal("<div class=lazy-modal>Lazy <!></div>", "Db%", $portal_content__setup);
 function $setup($scope) {
-	_portal_cleanup($scope, $portal_cleanup);
-	_debug_portal_class_add(document.body, "lazy-open");
-	$portal($scope, document.body);
+	_portal_commit($scope, () => {
+		_portal_cleanup($scope, $portal_cleanup);
+		_debug_portal_class_add(document.body, "lazy-open");
+		$portal($scope, document.body);
+	});
 }
 const $input_n__closure = /*@__PURE__*/ _closure($portal_content__input_n);
 const $input_n = /*@__PURE__*/ _const("input_n", ($scope) => {
-	_portal_attr($scope, 0, 1, document.body, "data-n", $scope.input_n);
+	_portal_commit($scope, () => _portal_attr($scope, 0, 1, document.body, "data-n", $scope.input_n));
 	$input_n__closure($scope);
 });
 const $input = ($scope, input) => $input_n($scope, input.n);

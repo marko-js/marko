@@ -7,8 +7,6 @@
   <div class=row>Two<!--M_$7 a--></div><!--M_]5 b 6-->
 </t>
 <script>
-  ((e = document.getElementById("list")) => (e.classList.add("item-1",
-    "item-2"), e.setAttribute("data-first", "yes")))();
   WALKER_RUNTIME("M")("_");
   REORDER_RUNTIME(M._);
   ((s = document.currentScript, p = s, f = (r, o) => o = {
@@ -46,6 +44,14 @@
   }, 1, {
     _: _(5)
   }], "a0 2 5 a2 1"];
+  ((e = document.getElementById("list")) => (e.classList.add("item-1",
+    "item-2"), e.setAttribute("data-first", "yes"), (M._.r ||= []).push(_ => [
+      2, {
+        "S2": ["#list", e]
+      }
+    ], _ => [5, {
+      "S2": ["#list", e]
+    }])))();
   M._.j.b = _ => {
     _.push("_p 3")
   };

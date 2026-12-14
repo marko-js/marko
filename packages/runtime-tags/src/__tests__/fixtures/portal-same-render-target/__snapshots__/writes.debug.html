@@ -3,14 +3,6 @@
 <t hidden M_=b><!--M_[--><span
     class=inner>Teleported</span><!--M_]2 #portal/1 3--></t>
 <script>
-  ((e = document.getElementById("sM_1")) => {
-    if (!e) throw new Error(
-      "The `<portal>` target \"#sM_1\" did not match any element in the document."
-      );
-    if (e.classList.contains("ready")) throw new Error(
-      "The class `ready` is already present on `<portal=\"#sM_1\">`.");
-    e.classList.add("ready")
-  })();
   WALKER_RUNTIME("M")("_");
   REORDER_RUNTIME(M._);
   ((s = document.currentScript, p = s, f = (r, o) => o = {
@@ -29,11 +21,20 @@
   M._.r = [_ => [1, {
       slotId: "sM_1",
       show: !0
-    }, {
-      "Portal:0": "#sM_1"
     }],
     "packages/runtime-tags/src/__tests__/fixtures/portal-same-render-target/template.marko_1_#portal_resume#0/portal 2 packages/runtime-tags/src/__tests__/fixtures/portal-same-render-target/template.marko_0 1"
   ];
+  ((e = document.getElementById("sM_1")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#sM_1\" did not match any element in the document."
+      );
+    if (e.classList.contains("ready")) throw new Error(
+      "The class `ready` is already present on `<portal=\"#sM_1\">`.");
+    e.classList.add("ready");
+    (M._.r ||= []).push(_ => [2, {
+      "Portal:0": ["#sM_1", e]
+    }])
+  })();
   M._.j.b = _ => {
     _.push("_portalBranch 3")
   };

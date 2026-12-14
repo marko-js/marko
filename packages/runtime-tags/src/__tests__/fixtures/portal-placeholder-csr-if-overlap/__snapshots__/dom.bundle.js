@@ -11,11 +11,11 @@ function $portal_cleanup2($scope) {
 	if ($scope.S0 & 1) el.removeAttribute("data-mode");
 }
 _script("a2", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
-const $if_content__setup = ($scope) => {
+const $if_content__setup = ($scope) => _portal_commit($scope, () => {
 	_portal_cleanup($scope, $portal_cleanup);
 	_attr(document.body, "data-mode", "ph");
 	_attr_class_names(document.body, "dark", 1);
-};
+});
 const $placeholder_content__if = /*@__PURE__*/ _if(1, 0, 0, $if_content__setup);
 const $placeholder_content__on = /*@__PURE__*/ _let(2, ($scope) => $placeholder_content__if($scope, $scope.c ? 0 : 1));
 const $placeholder_content__setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {

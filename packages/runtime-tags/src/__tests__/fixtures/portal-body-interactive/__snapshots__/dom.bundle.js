@@ -12,11 +12,11 @@ const $portal_content__setup = ($scope) => {
 	$portal_content__setup__script($scope);
 };
 const $if_content__portal = /*@__PURE__*/ _portal("<div class=modal><button class=inc> </button></div>", "D D ", $portal_content__setup);
-const $if_content__setup = ($scope) => {
+const $if_content__setup = ($scope) => _portal_commit($scope, () => {
 	_portal_cleanup($scope, $portal_cleanup);
 	_attr_class_names(document.body, "modal-open", 1);
 	$if_content__portal($scope, document.body);
-};
+});
 const $if = /*@__PURE__*/ _if(1, 0, 0, $if_content__setup);
 const $open = /*@__PURE__*/ _let(2, ($scope) => $if($scope, $scope.c ? 0 : 1));
 const $count = /*@__PURE__*/ _let(3, /* @__PURE__ */ _closure($portal_content__count));

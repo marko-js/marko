@@ -4,7 +4,7 @@ const $walks = "DbE%b%n";
 const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $placeholder_content__portal = /*@__PURE__*/ _portal("<div class=spinner>Loading</div>");
-const $placeholder_content__setup = ($scope) => $placeholder_content__portal($scope, document.body);
+const $placeholder_content__setup = ($scope) => _portal_commit($scope, () => $placeholder_content__portal($scope, document.body));
 const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "<span>loading</span>", 0, $placeholder_content__setup);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<span> </span>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);

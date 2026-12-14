@@ -12,13 +12,13 @@ function $portal_cleanup($scope) {
 }
 _script("__tests__/template.marko_1_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $if_content__on = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => {
-	_portal_class_item($scope, 0, 1, document.body, "x", $scope._.on);
-	_portal_attr($scope, 0, 2, document.body, "data-x", $scope._.on && "yes");
-	_portal_style_item($scope, 0, 4, document.body, "--y", $scope._.on && "1");
+	_portal_commit($scope, () => _portal_class_item($scope, 0, 1, document.body, "x", $scope._.on));
+	_portal_commit($scope, () => _portal_attr($scope, 0, 2, document.body, "data-x", $scope._.on && "yes"));
+	_portal_commit($scope, () => _portal_style_item($scope, 0, 4, document.body, "--y", $scope._.on && "1"));
 });
 const $if_content__setup = ($scope) => {
 	$if_content__on._($scope);
-	_portal_cleanup($scope, $portal_cleanup);
+	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup));
 };
 const $if = /*@__PURE__*/ _if("#text/0", 0, 0, $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/3", ($scope) => $if($scope, $scope.show ? 0 : 1));

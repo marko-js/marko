@@ -12,9 +12,11 @@ function $portal_cleanup2($scope) {
 }
 _script("a2", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $if_content__setup = ($scope) => {
-	_portal_cleanup($scope, $portal_cleanup);
-	_attr(document.body, "data-mode", "ph");
-	_attr_class_names(document.body, "dark", 1);
+	_portal_commit($scope, () => {
+		_portal_cleanup($scope, $portal_cleanup);
+		_attr(document.body, "data-mode", "ph");
+		_attr_class_names(document.body, "dark", 1);
+	});
 	_portal_with($scope, "#slot", (el) => $if_content__portal($scope, el));
 };
 const $if_content__portal = /*@__PURE__*/ _portal("<span class=ph-body>spinner</span>");

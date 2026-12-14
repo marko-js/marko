@@ -7,12 +7,12 @@ function $portal_detach($scope, el) {
 		if ($mask & 1) el.removeAttribute("data-mode");
 		$scope["Portal:1"] = 0;
 	}
+	_portal_class_cleanup($scope, 0, el);
 }
 function $portal_cleanup($scope) {
 	const el = _portal_resolve($scope["Portal:2"]);
 	if (el) {
 		$portal_detach($scope, el);
-		_portal_class_cleanup($scope, 0, el);
 	}
 }
 function $portal_detach2($scope, el) {
@@ -34,14 +34,9 @@ const $portal_content__mode = /*@__PURE__*/ _closure_get("mode/8", ($scope) => _
 const $portal_content__setup = $portal_content__mode;
 const $portal_target2 = /*@__PURE__*/ _const("$portal_target", ($scope) => _portal_with($scope, $scope.$portal_target, (el) => _portal_move($scope, "BranchScopes:#portal/2", el)));
 const $mode__OR__$portal_target = ($scope) => _portal_with($scope, $scope.$portal_target, (el) => {
-	const $prev = _portal_resolve($scope["Portal:2"]);
-	if ($prev !== el) {
-		if ($prev) $portal_detach($scope, $prev);
-		$scope["Portal:2"] = el;
-	}
 	_portal_attr($scope, 1, 1, el, "data-mode", $scope.mode);
-	_portal_class($scope, 0, el, `in-${$scope.mode}`, $prev);
-});
+	_portal_class($scope, 0, el, `in-${$scope.mode}`);
+}, 2, $portal_detach);
 const $mode__closure = /*@__PURE__*/ _closure($portal_content__mode);
 const $mode = /*@__PURE__*/ _let("mode/5", ($scope) => {
 	$portal_target2($scope, `#${$scope.mode}`);
@@ -51,14 +46,7 @@ const $mode = /*@__PURE__*/ _let("mode/5", ($scope) => {
 const $target__closure = /*@__PURE__*/ _closure($portal_content2__target);
 const $target = /*@__PURE__*/ _let("target/6", ($scope) => {
 	_portal_with($scope, $scope.target, (el) => _portal_move($scope, "BranchScopes:#portal/4", el));
-	_portal_with($scope, $scope.target, (el) => {
-		const $prev2 = _portal_resolve($scope["Portal:4"]);
-		if ($prev2 !== el) {
-			if ($prev2) $portal_detach2($scope, $prev2);
-			$scope["Portal:4"] = el;
-		}
-		_portal_attr($scope, 3, 1, el, "data-t", $scope.target);
-	});
+	_portal_with($scope, $scope.target, (el) => _portal_attr($scope, 3, 1, el, "data-t", $scope.target), 4, $portal_detach2);
 	$target__closure($scope);
 });
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {

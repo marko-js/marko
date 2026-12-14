@@ -10,8 +10,6 @@
   <t hidden M_=b><!--M_[--><button
       class=inc>0<!--M_$3 b--></button><!--M_$3 a--><!--M_]1 c 2--></t>
   <script>
-    ((e = document.getElementById("a")) => (e.classList.add("active"), e
-      .setAttribute("data-slot", "yes")))();
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
     ((s = document.currentScript, p = s, f = (r, o) => o = {
@@ -25,13 +23,16 @@
       M._.p.b = f("");
     })();
     M._.r = [_ => [1, {
-      S0: "#a",
       d: "#a",
       e: 0,
       f: new Set([_(3)])
     }, 1, {
       _: _(1)
     }], "a2 1"];
+    ((e = document.getElementById("a")) => (e.classList.add("active"), e
+      .setAttribute("data-slot", "yes"), (M._.r ||= []).push(_ => [1, {
+        "S0": ["#a", e]
+      }])))();
     M._.j.b = _ => {
       _.push("a0 3 _p 2")
     };

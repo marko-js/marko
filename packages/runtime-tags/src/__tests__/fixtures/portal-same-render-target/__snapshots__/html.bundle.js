@@ -10,7 +10,7 @@ var template_default = _template("a", (input) => {
 			const $scope1_id = _scope_id();
 			const $portal_target = `#${slotId}`;
 			_portal_class($portal_target, "ready");
-			_portal_resume($scope1_id, "a0", 1, { "S0": $portal_target });
+			_portal_resume($scope1_id, "a0", 1, { "S0": $portal_target }, 0, "S0");
 			_portal_body($portal_target, () => {
 				_scope_id();
 				_html("<span class=inner>Teleported</span>");

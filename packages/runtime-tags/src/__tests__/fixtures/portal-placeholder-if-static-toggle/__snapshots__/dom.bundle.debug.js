@@ -13,19 +13,21 @@ function $portal_cleanup2($scope) {
 	if ($scope["Portal:0"] & 1) el.removeAttribute("data-mode");
 }
 _script("__tests__/template.marko_5_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
-const $await_content__setup = ($scope) => {
+const $await_content__setup = ($scope) => _portal_commit($scope, () => {
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_class_add(document.body, "dark");
-};
+});
 const $await_content__v = ($scope, v) => {
-	_portal_attr($scope, 0, 1, document.body, "data-mode", v);
+	_portal_commit($scope, () => _portal_attr($scope, 0, 1, document.body, "data-mode", v));
 	_text($scope["#text/0"], v);
 };
 const $await_content__$params = $await_content__v;
 const $if_content__setup = ($scope) => {
-	_portal_cleanup($scope, $portal_cleanup);
-	_debug_portal_attr_add(document.body, "data-mode", "ph");
-	_debug_portal_class_add(document.body, "dark");
+	_portal_commit($scope, () => {
+		_portal_cleanup($scope, $portal_cleanup);
+		_debug_portal_attr_add(document.body, "data-mode", "ph");
+		_debug_portal_class_add(document.body, "dark");
+	});
 	_portal_with($scope, "#slot", (el) => $if_content__portal($scope, el));
 };
 const $if_content__portal = /*@__PURE__*/ _portal("<span class=ph-body>spinner</span>");

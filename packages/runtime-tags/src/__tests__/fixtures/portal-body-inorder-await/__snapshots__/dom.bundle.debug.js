@@ -9,7 +9,7 @@ const $portal_content__setup = ($scope) => {
 	$portal_content__await_promise($scope, resolveAfter("loaded", 1));
 };
 const $if_content__portal = /*@__PURE__*/ _portal("<div class=modal><!></div>", "D%", $portal_content__setup);
-const $if_content__setup = ($scope) => $if_content__portal($scope, document.body);
+const $if_content__setup = ($scope) => _portal_commit($scope, () => $if_content__portal($scope, document.body));
 const $if = /*@__PURE__*/ _if("#text/0", 0, 0, $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/2", ($scope) => $if($scope, $scope.open ? 0 : 1));
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {

@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		"Portal:2": $portal_target,
 		"Portal:1": $portal_mask,
 		"Portal:0": $portal_class
-	}, 1);
+	}, 1, "Portal:2");
 	_portal_body($portal_target, () => {
 		const $scope1_id = _scope_id();
 		_html(`<span class=tpl-body>${_text_mark($scope1_id, "#text/0", mode)}</span>`);
@@ -25,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_portal_resume($scope0_id, 0, $portal_mask2, {
 		"Portal:4": $portal_target2,
 		"Portal:3": $portal_mask2
-	}, 1);
+	}, 1, "Portal:4");
 	_portal_body($portal_target2, () => {
 		const $scope2_id = _scope_id();
 		_html(`<span class=ident-body>${_text_mark($scope2_id, "#text/0", target)}</span>`);

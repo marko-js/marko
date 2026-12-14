@@ -3,11 +3,11 @@ const $template = "";
 const $walks = "";
 function $portal_cleanup($scope) {
 	const el = document.body;
-	_portal_style_remove(el, "color: red");
+	el.style.removeProperty("color: red");
 }
 function $portal_cleanup2($scope) {
 	const el = document.body;
-	_portal_style_remove(el, "color: blue");
+	el.style.removeProperty("color: blue");
 }
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);

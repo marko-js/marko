@@ -21,6 +21,7 @@ import {
   AccessorProp,
   type BranchScope,
   type Scope,
+  SignalKey,
 } from "../common/types";
 import { trackCleanup } from "./abort-signal";
 import {
@@ -31,11 +32,18 @@ import {
   removeChildNodes,
 } from "./dom";
 import { type EventSlot, setEventTarget } from "./event";
-import { prepareEffects, queueEffect, rendering, runEffects } from "./queue";
-import { _content, createAndSetupBranch, type SetupFn } from "./renderer";
+import {
+  catchEnabled,
+  prepareEffects,
+  queueEffect,
+  queueRender,
+  rendering,
+  runEffects,
+} from "./queue";
+import { _content, createBranch, setupBranch, type SetupFn } from "./renderer";
 import { insertBranchBefore } from "./scope";
 
-export function _portal_query(target: unknown): Element | null {
+function query(target: unknown): Element | null {
   if (MARKO_DEBUG) {
     assertValidPortalTarget(target);
   }
@@ -53,50 +61,70 @@ export function _portal_query(target: unknown): Element | null {
   }
 }
 
-export function _portal_resolve(
-  val: Element | string | undefined,
-): Element | null | undefined {
-  if (typeof val !== "string") return val;
-  const el = _portal_query(val);
-  if (MARKO_DEBUG) assertPortalElement(val, el);
-  return el;
+// Release outgoing writes during render. New owners commit in enqueue order
+// after branch replacement, keyed moves and await completion, before effects.
+let order = 2e9;
+export function _portal_commit(scope: Scope, fn: () => void) {
+  queueRender(scope, commit, SignalKey.Unkeyed, fn, ++order);
+}
+
+function commit(scope: Scope, fn: () => void) {
+  if (catchEnabled) {
+    for (
+      let b = scope[AccessorProp.ClosestBranch];
+      b;
+      b = b[AccessorProp.ParentBranch]
+    ) {
+      if (b[AccessorProp.AwaitCounter]?.i) {
+        // Let the same try that holds local effects release external writes.
+        queueEffect(scope, () => runEffects(prepareEffects(fn)));
+        return;
+      }
+    }
+  }
+  fn();
+}
+
+type Target = [selector: string, element: Element];
+export function _portal_resolve(val?: Target) {
+  return val?.[1];
 }
 
 export function _portal_with(
   scope: Scope,
-  target: unknown,
-  fn: (el: Element) => void,
-  cacheSlot?: number,
+  target: string,
+  fn: (el: Element, fresh: boolean) => void,
+  slot?: number,
+  detach?: (scope: Scope, el: Element) => void,
 ) {
-  const cached =
-    cacheSlot !== undefined
-      ? (scope[AccessorPrefix.Portal + cacheSlot] as Element | undefined)
-      : undefined;
-  const el = cached || _portal_query(target);
-  if (el) {
-    if (cacheSlot !== undefined && !cached) {
-      scope[AccessorPrefix.Portal + cacheSlot] = el;
-    }
-    fn(el);
-  } else if (rendering) {
-    queueEffect(scope, (s) => {
-      if (s[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] !== 0) {
-        const resolved =
-          (cacheSlot !== undefined
-            ? (s[AccessorPrefix.Portal + cacheSlot] as Element | undefined)
-            : undefined) || _portal_query(target);
-        if (MARKO_DEBUG) {
-          assertPortalElement(target as string, resolved);
-        }
-        if (cacheSlot !== undefined) {
-          s[AccessorPrefix.Portal + cacheSlot] = resolved;
-        }
-        runEffects(prepareEffects((_?: never) => fn(resolved!)));
-      }
-    });
-  } else if (MARKO_DEBUG) {
-    assertPortalElement(target as string, el);
+  const key = AccessorPrefix.Portal + slot!;
+  const prev = scope[key] as Target | undefined;
+  if (prev && prev[0] !== target) {
+    if (detach) detach(scope, prev[1]);
+    scope[key] = undefined;
   }
+
+  function apply() {
+    const entry = scope[key] as Target | undefined;
+    const el = entry?.[1] || query(target);
+    if (!el && rendering) {
+      // The selector can point into the template about to mount.
+      queueEffect(scope, () => {
+        if (scope[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] !== 0) {
+          const cached = scope[key] as Target | undefined;
+          const resolved = cached?.[1] || query(target);
+          runEffects(prepareEffects(() => attach(resolved, cached)));
+        }
+      });
+    } else attach(el, entry);
+  }
+  function attach(el: Element | null, entry?: Target) {
+    if (MARKO_DEBUG) assertPortalElement(target, el);
+    if (!entry && slot !== undefined) scope[key] = [target, el!];
+    fn(el!, !entry);
+  }
+  if (rendering) _portal_commit(scope, apply);
+  else apply();
 }
 
 export function _portal_cleanup(scope: Scope, fn: (scope: Scope) => void) {
@@ -182,79 +210,35 @@ export function _portal_class(
   index: number,
   el: Element,
   value: unknown,
-  prevTarget?: Element | null,
 ) {
+  if (MARKO_DEBUG) assertUniqueClassNames(value);
   const accessor = AccessorPrefix.Portal + index;
-  if (MARKO_DEBUG) {
-    assertUniqueClassNames(value);
-  }
   const str = toDelimitedString(value, " ", stringifyClassEntry);
   const next = str ? str.split(/\s+/).filter(Boolean) : [];
-  const rawPrev = scope[accessor] as string | [Element, string[]] | undefined;
-  if (rawPrev !== undefined) {
-    const prevEl = typeof rawPrev === "string" ? prevTarget || el : rawPrev[0];
-    const prevTokens =
-      typeof rawPrev === "string"
-        ? rawPrev
-          ? rawPrev.split(" ")
-          : []
-        : rawPrev[1];
-    if (prevEl !== el) {
-      for (const c of prevTokens) prevEl.classList.remove(c);
-      for (const c of next) {
-        if (MARKO_DEBUG && el.classList.contains(c)) {
-          throw new Error(
-            `The class \`${c}\` is already present on the \`<portal>\` target.`,
-          );
-        }
-        el.classList.add(c);
-      }
-    } else {
-      for (const c of prevTokens) {
-        if (!next.includes(c)) el.classList.remove(c);
-      }
-      for (const c of next) {
-        if (!prevTokens.includes(c)) {
-          if (MARKO_DEBUG && el.classList.contains(c)) {
-            throw new Error(
-              `The class \`${c}\` is already present on the \`<portal>\` target.`,
-            );
-          }
-          el.classList.add(c);
-        }
-      }
-    }
-  } else {
-    for (const c of next) {
-      if (
-        MARKO_DEBUG &&
-        scope[AccessorProp.Gen] !== 1 &&
-        el.classList.contains(c)
-      ) {
-        throw new Error(
-          `The class \`${c}\` is already present on the \`<portal>\` target.`,
-        );
-      }
+  const raw = scope[accessor] as string | string[] | undefined;
+  const prev = typeof raw === "string" ? raw.split(" ") : raw;
+  if (prev) {
+    for (const c of prev) if (!next.includes(c)) el.classList.remove(c);
+  }
+  for (const c of next) {
+    if (!prev?.includes(c)) {
+      if (MARKO_DEBUG) checkClassOverlap(el, c);
       el.classList.add(c);
     }
   }
-  scope[accessor] = [el, next];
+  scope[accessor] = next;
 }
 
 export function _portal_class_cleanup(
   scope: Scope,
   index: number,
-  el?: Element | null,
+  el: Element,
 ) {
-  const cur = scope[AccessorPrefix.Portal + index] as
-    | string
-    | [Element, string[]]
-    | undefined;
-  if (typeof cur === "string") {
-    if (cur && el) _attr_class_names(el, cur, 0);
-  } else if (cur) {
-    for (const c of cur[1]) cur[0].classList.remove(c);
-  }
+  const accessor = AccessorPrefix.Portal + index;
+  const cur = scope[accessor] as string | string[] | undefined;
+  if (typeof cur === "string") _attr_class_names(el, cur, 0);
+  else if (cur) for (const c of cur) el.classList.remove(c);
+  scope[accessor] = undefined;
 }
 
 function setStyleProp(el: HTMLElement, prop: string, rawVal: string) {
@@ -311,84 +295,38 @@ export function _portal_style(
   index: number,
   el: HTMLElement,
   value: unknown,
-  prevTarget?: HTMLElement | null,
 ) {
+  if (MARKO_DEBUG) assertUniqueStyleProperties(value);
   const accessor = AccessorPrefix.Portal + index;
-  if (MARKO_DEBUG) {
-    assertUniqueStyleProperties(value);
-  }
   const str = toDelimitedString(value, ";", stringifyStyleEntry);
   const next = new Map<string, string>(str ? parseStyleDecls(str) : undefined);
-  const rawPrev = scope[accessor] as
-    | string
-    | [HTMLElement, Map<string, string>]
-    | undefined;
-  if (rawPrev !== undefined) {
-    const prevEl = typeof rawPrev === "string" ? prevTarget || el : rawPrev[0];
-    const prevMap =
-      typeof rawPrev === "string"
-        ? new Map<string, string>(
-            rawPrev ? parseStyleDecls(rawPrev) : undefined,
-          )
-        : rawPrev[1];
-    if (prevEl !== el) {
-      for (const prop of prevMap.keys()) prevEl.style.removeProperty(prop);
-      for (const [prop, val] of next) {
-        if (MARKO_DEBUG && el.style.getPropertyValue(prop)) {
-          throw new Error(
-            `The style property \`${prop}\` is already set on the \`<portal>\` target.`,
-          );
-        }
-        setStyleProp(el, prop, val);
-      }
-    } else {
-      for (const prop of prevMap.keys()) {
-        if (!next.has(prop)) el.style.removeProperty(prop);
-      }
-      for (const [prop, val] of next) {
-        if (
-          MARKO_DEBUG &&
-          !prevMap.has(prop) &&
-          el.style.getPropertyValue(prop)
-        ) {
-          throw new Error(
-            `The style property \`${prop}\` is already set on the \`<portal>\` target.`,
-          );
-        }
-        if (prevMap.get(prop) !== val) setStyleProp(el, prop, val);
-      }
-    }
-  } else {
-    for (const [prop, val] of next) {
-      if (
-        MARKO_DEBUG &&
-        scope[AccessorProp.Gen] !== 1 &&
-        el.style.getPropertyValue(prop)
-      ) {
-        throw new Error(
-          `The style property \`${prop}\` is already set on the \`<portal>\` target.`,
-        );
-      }
-      setStyleProp(el, prop, val);
-    }
+  const raw = scope[accessor] as string | Map<string, string> | undefined;
+  const prev = typeof raw === "string" ? new Map(parseStyleDecls(raw)) : raw;
+  if (prev) {
+    for (const prop of prev.keys())
+      if (!next.has(prop)) el.style.removeProperty(prop);
   }
-  scope[accessor] = [el, next];
+  for (const [prop, val] of next) {
+    if (MARKO_DEBUG && !prev?.has(prop) && el.style.getPropertyValue(prop)) {
+      throw new Error(
+        `The style property \`${prop}\` is already set on the \`<portal>\` target.`,
+      );
+    }
+    if (prev?.get(prop) !== val) setStyleProp(el, prop, val);
+  }
+  scope[accessor] = next;
 }
 
 export function _portal_style_cleanup(
   scope: Scope,
   index: number,
-  el?: HTMLElement | null,
+  el: HTMLElement,
 ) {
-  const cur = scope[AccessorPrefix.Portal + index] as
-    | string
-    | [HTMLElement, Map<string, string>]
-    | undefined;
-  if (typeof cur === "string") {
-    if (cur && el) _portal_style_remove(el, cur);
-  } else if (cur) {
-    for (const prop of cur[1].keys()) cur[0].style.removeProperty(prop);
-  }
+  const accessor = AccessorPrefix.Portal + index;
+  const cur = scope[accessor] as string | Map<string, string> | undefined;
+  if (typeof cur === "string") _portal_style_remove(el, cur);
+  else if (cur) for (const prop of cur.keys()) el.style.removeProperty(prop);
+  scope[accessor] = undefined;
 }
 
 export function _debug_portal_attr_add(
@@ -483,7 +421,7 @@ export const _portal = /*@__PURE__*/ withBranches(function _portal(
   const renderer = _content("", template, walks, setup)();
   return (scope: Scope, el: Element) => {
     if (MARKO_DEBUG) assertPortalBodyTarget(el);
-    const branch = createAndSetupBranch(
+    const branch = createBranch(
       scope[AccessorProp.Global],
       renderer,
       scope,
@@ -491,7 +429,7 @@ export const _portal = /*@__PURE__*/ withBranches(function _portal(
     );
     insertBranchBefore(branch, el, null);
     trackCleanup(branch, portalBranchCleanup);
-    return branch;
+    return setupBranch(renderer, branch);
   };
 });
 

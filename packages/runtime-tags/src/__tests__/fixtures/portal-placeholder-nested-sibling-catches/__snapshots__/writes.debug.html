@@ -12,6 +12,8 @@
     <!--M_[--><!--M_!^b--><!--M_#d--><!--M_!b--><!--M_]3 #text/0 4--><!--M_[--><!--M_!^c--><!--M_#e--><!--M_!c--><!--M_]3 #text/1 5--><!--M_#f-->
   </t>
   <script>
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
     ((e = document.body) => {
       if (!e) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
@@ -24,8 +26,6 @@
         );
       e.setAttribute("data-mode", "outer-ph")
     })();
-    WALKER_RUNTIME("M")("_");
-    REORDER_RUNTIME(M._);
     M._.j[3] = _ => {
       ((e = document.body) => (e.classList.remove("dark"), e.removeAttribute(
         "data-mode")))()

@@ -13,18 +13,6 @@
   <t hidden M_=c><!--M_!^b--><!--M_[--><span
       class=ph-body>spinner</span><!--M_]5 #portal/1 6--><!--M_!b--></t>
   <script>
-    ((e = document.body) => {
-      if (!e) throw new Error(
-        "The `<portal>` target \"body\" did not match any element in the document."
-        );
-      if (e.classList.contains("dark")) throw new Error(
-        "The class `dark` is already present on `<portal=\"body\">`.");
-      e.classList.add("dark");
-      if (e.hasAttribute("data-mode")) throw new Error(
-        "The attribute `data-mode` is already set on `<portal=\"body\">`."
-        );
-      e.setAttribute("data-mode", "ph")
-    })();
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
     ((s = document.currentScript, p = s, f = (r, o) => o = {
@@ -47,6 +35,18 @@
       }],
       "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-if-static-toggle/template.marko_3_#portal_resume#0/portal 5 packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-if-static-toggle/template.marko_2 4"
     ];
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("dark")) throw new Error(
+        "The class `dark` is already present on `<portal=\"body\">`.");
+      e.classList.add("dark");
+      if (e.hasAttribute("data-mode")) throw new Error(
+        "The attribute `data-mode` is already set on `<portal=\"body\">`."
+        );
+      e.setAttribute("data-mode", "ph")
+    })();
     M._.j[3] = _ => {
       ((d = M._.d ||= {}) => d[3] != 1 && (d[3]?.forEach(f => f()), d[3] = 1))
       ();

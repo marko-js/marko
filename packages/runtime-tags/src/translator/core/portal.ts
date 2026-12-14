@@ -469,7 +469,7 @@ export default {
         const mergedTag = mergeReferences(section, node, dynamicSharedNodes);
         addRead(mergedTag, {}, mergedTag, targetRefBinding, section, undefined);
       } else {
-        dynamicSharedNodes.unshift(targetExpr);
+        dynamicSharedNodes.push(targetExpr);
         mergeReferences(section, node, dynamicSharedNodes);
       }
       if (hasAttrs || hasEvents) {
@@ -662,7 +662,7 @@ export default {
           const scopeProps: t.ObjectProperty[] = [];
           const workTerms: t.Expression[] = [];
 
-          if (!staticTarget && tagExtra[kTargetSlot] !== undefined) {
+          if (tagExtra[kTargetSlot] !== undefined) {
             scopeProps.push(
               t.objectProperty(
                 t.stringLiteral(portalPrefix + tagExtra[kTargetSlot]),
@@ -719,6 +719,9 @@ export default {
                     ? t.objectExpression(scopeProps)
                     : undefined,
                   updateGuard,
+                  tagExtra[kTargetSlot] !== undefined
+                    ? t.stringLiteral(portalPrefix + tagExtra[kTargetSlot])
+                    : undefined,
                 ]),
               ),
             ),
@@ -836,7 +839,7 @@ export default {
           ) => {
             const stmts: t.Statement[] = [];
             for (const st of staticAttrs) {
-              stmts.push(buildStaticRemoveStmt(elId, st));
+              stmts.push(buildRemoveStmt(elId, st));
             }
             for (const slot of maskSlots) {
               const itemsInSlot = decomposed.filter((d) => d.maskSlot === slot);
@@ -848,7 +851,7 @@ export default {
                       portalSlotMember(scopeIdentifier, slot),
                       t.numericLiteral(itemsInSlot[0].bit),
                     ),
-                    buildDecomposedRemoveStmt(elId, itemsInSlot[0]),
+                    buildRemoveStmt(elId, itemsInSlot[0]),
                   ),
                 );
               } else {
@@ -862,7 +865,7 @@ export default {
                         maskId,
                         t.numericLiteral(item.bit),
                       ),
-                      buildDecomposedRemoveStmt(elId, item),
+                      buildRemoveStmt(elId, item),
                     ),
                   );
                 }
@@ -891,110 +894,59 @@ export default {
             return stmts;
           };
 
-          cleanupFnId = generateUidIdentifier("portal_cleanup");
-          const elParam = t.identifier("el");
-
-          if (!staticTarget) {
-            if (staticAttrs.length || decomposed.length) {
-              detachFnId = generateUidIdentifier("portal_detach");
-              getProgram().node.body.push(
-                t.functionDeclaration(
-                  detachFnId,
-                  [scopeIdentifier, elParam],
-                  t.blockStatement(buildMaskCleanupStmts(elParam, true)),
+          const el = t.identifier("el");
+          const cleanup = buildMaskCleanupStmts(el, !staticTarget);
+          for (const op of opaque) {
+            cleanup.push(
+              t.expressionStatement(
+                callRuntime(
+                  op.kind === "class"
+                    ? "_portal_class_cleanup"
+                    : "_portal_style_cleanup",
+                  scopeIdentifier,
+                  t.numericLiteral(op.slot),
+                  el,
                 ),
-              );
-            }
-            const cleanupBody: t.Statement[] = [
-              t.variableDeclaration("const", [
-                t.variableDeclarator(
-                  elParam,
-                  callRuntime(
-                    "_portal_resolve",
-                    portalSlotMember(scopeIdentifier, targetSlot!),
-                  ),
-                ),
-              ]),
-            ];
-            const inner: t.Statement[] = [];
-            if (detachFnId) {
-              inner.push(
-                t.expressionStatement(
-                  t.callExpression(detachFnId, [scopeIdentifier, elParam]),
-                ),
-              );
-            }
-            for (const op of opaque) {
-              inner.push(
-                t.expressionStatement(
-                  callRuntime(
-                    op.kind === "class"
-                      ? "_portal_class_cleanup"
-                      : "_portal_style_cleanup",
-                    scopeIdentifier,
-                    t.numericLiteral(op.slot),
-                    elParam,
-                  ),
-                ),
-              );
-            }
-            cleanupBody.push(t.ifStatement(elParam, t.blockStatement(inner)));
-            getProgram().node.body.push(
-              t.functionDeclaration(
-                cleanupFnId,
-                [scopeIdentifier],
-                t.blockStatement(cleanupBody),
-              ),
-            );
-          } else {
-            const cleanupBody: t.Statement[] = [];
-            const targetLookup =
-              fastTarget ??
-              t.logicalExpression(
-                "||",
-                portalSlotMember(scopeIdentifier, targetSlot!),
-                callRuntime("_portal_query", t.stringLiteral(staticTarget)),
-              );
-            cleanupBody.push(
-              t.variableDeclaration("const", [
-                t.variableDeclarator(elParam, t.cloneNode(targetLookup, true)),
-              ]),
-            );
-            const inner = buildMaskCleanupStmts(elParam, false);
-            for (const op of opaque) {
-              inner.push(
-                t.expressionStatement(
-                  callRuntime(
-                    op.kind === "class"
-                      ? "_portal_class_cleanup"
-                      : "_portal_style_cleanup",
-                    scopeIdentifier,
-                    t.numericLiteral(op.slot),
-                    elParam,
-                  ),
-                ),
-              );
-            }
-            if (fastTarget) {
-              cleanupBody.push(...inner);
-            } else {
-              cleanupBody.push(t.ifStatement(elParam, t.blockStatement(inner)));
-            }
-            getProgram().node.body.push(
-              t.functionDeclaration(
-                cleanupFnId,
-                [scopeIdentifier],
-                t.blockStatement(cleanupBody),
               ),
             );
           }
-
-          addStatement(
-            "render",
-            section,
-            undefined,
-            callRuntime("_portal_cleanup", scopeIdentifier, cleanupFnId),
-            true,
+          cleanupFnId = generateUidIdentifier("portal_cleanup");
+          if (!staticTarget) {
+            detachFnId = generateUidIdentifier("portal_detach");
+            getProgram().node.body.push(
+              t.functionDeclaration(
+                detachFnId,
+                [scopeIdentifier, el],
+                t.blockStatement(cleanup),
+              ),
+            );
+          }
+          const target =
+            fastTarget ||
+            callRuntime(
+              "_portal_resolve",
+              portalSlotMember(scopeIdentifier, targetSlot!),
+            );
+          const remove = detachFnId
+            ? [
+                t.expressionStatement(
+                  t.callExpression(detachFnId, [scopeIdentifier, el]),
+                ),
+              ]
+            : cleanup;
+          getProgram().node.body.push(
+            t.functionDeclaration(
+              cleanupFnId,
+              [scopeIdentifier],
+              t.blockStatement([
+                t.variableDeclaration("const", [
+                  t.variableDeclarator(el, target),
+                ]),
+                ...(fastTarget
+                  ? remove
+                  : [t.ifStatement(el, t.blockStatement(remove))]),
+              ]),
+            ),
           );
 
           if (removable) {
@@ -1021,176 +973,112 @@ export default {
             );
           }
         }
+        const elParam = t.identifier("el");
+        const setup: t.Statement[] = [];
+        if (cleanupFnId) {
+          setup.push(
+            t.expressionStatement(
+              callRuntime("_portal_cleanup", scopeIdentifier, cleanupFnId),
+            ),
+          );
+        }
+
         if (staticTarget) {
-          if (fastTarget) {
-            for (const st of staticAttrs) {
+          const el = fastTarget || elParam;
+          const apply = (
+            body: t.Expression | t.BlockStatement,
+            effect = false,
+          ) =>
+            !fastTarget
+              ? callRuntime(
+                  "_portal_with",
+                  scopeIdentifier,
+                  t.stringLiteral(staticTarget),
+                  t.arrowFunctionExpression([elParam], body),
+                  targetSlot !== undefined
+                    ? t.numericLiteral(targetSlot)
+                    : undefined,
+                )
+              : removable && !effect
+                ? callRuntime(
+                    "_portal_commit",
+                    scopeIdentifier,
+                    t.arrowFunctionExpression([], body),
+                  )
+                : body;
+          for (const st of staticAttrs) setup.push(buildStaticAddStmt(el, st));
+          if (bodySignal) {
+            setup.push(
+              t.expressionStatement(
+                t.callExpression(bodySignal.identifier, [scopeIdentifier, el]),
+              ),
+            );
+          }
+          if (setup.length) {
+            if (fastTarget && !removable) {
+              addStatement("render", section, undefined, setup, true);
+            } else {
               addStatement(
                 "render",
                 section,
                 undefined,
-                buildStaticAddStmt(t.cloneNode(fastTarget, true), st),
+                apply(toOnlyExpressionOrBlock(setup)),
                 true,
               );
             }
-            for (const item of decomposed) {
-              addStatement(
-                "render",
-                section,
-                item.attrExtra,
-                buildDecomposedApplyStmt(t.cloneNode(fastTarget, true), item),
-                true,
-              );
-            }
-            for (const op of opaque) {
-              addStatement(
-                "render",
-                section,
-                op.attrExtra,
+          }
+          for (const item of decomposed) {
+            addStatement(
+              "render",
+              section,
+              item.attrExtra,
+              apply(buildDecomposedApplyExpr(el, item)),
+              true,
+            );
+          }
+          for (const op of opaque) {
+            addStatement(
+              "render",
+              section,
+              op.attrExtra,
+              apply(
                 callRuntime(
                   op.kind === "class" ? "_portal_class" : "_portal_style",
                   scopeIdentifier,
                   t.numericLiteral(op.slot),
-                  t.cloneNode(fastTarget, true),
+                  el,
                   op.value,
                 ),
-                true,
-              );
-            }
-            for (const ev of events) {
-              addStatement(
-                "effect",
-                section,
-                ev.attrExtra,
+              ),
+              true,
+            );
+          }
+          for (const ev of events) {
+            addStatement(
+              "effect",
+              section,
+              ev.attrExtra,
+              apply(
                 callRuntime(
                   "_portal_on",
                   scopeIdentifier,
                   t.numericLiteral(ev.slot),
-                  t.cloneNode(fastTarget, true),
+                  el,
                   t.stringLiteral(ev.type),
                   ev.value,
                 ),
-              );
-            }
-            if (bodySignal) {
-              addValue(
-                section,
-                undefined,
-                bodySignal,
-                t.cloneNode(fastTarget, true),
-              );
-            }
-          } else {
-            const elParam = t.identifier("el");
-            const cacheSlotArg =
-              targetSlot !== undefined
-                ? t.numericLiteral(targetSlot)
-                : undefined;
-            const setupInWith: t.Statement[] = [];
-            for (const st of staticAttrs) {
-              setupInWith.push(buildStaticAddStmt(elParam, st));
-            }
-            if (bodySignal) {
-              setupInWith.push(
-                t.expressionStatement(
-                  t.callExpression(bodySignal.identifier, [
-                    scopeIdentifier,
-                    elParam,
-                  ]),
-                ),
-              );
-            }
-            if (setupInWith.length) {
-              addStatement(
-                "render",
-                section,
-                undefined,
-                callRuntime(
-                  "_portal_with",
-                  scopeIdentifier,
-                  t.stringLiteral(staticTarget),
-                  t.arrowFunctionExpression(
-                    [elParam],
-                    toOnlyExpressionOrBlock(setupInWith),
-                  ),
-                  cacheSlotArg,
-                ),
                 true,
-              );
-            }
-            for (const item of decomposed) {
-              addStatement(
-                "render",
-                section,
-                item.attrExtra,
-                callRuntime(
-                  "_portal_with",
-                  scopeIdentifier,
-                  t.stringLiteral(staticTarget),
-                  t.arrowFunctionExpression(
-                    [elParam],
-                    buildDecomposedApplyExpr(elParam, item),
-                  ),
-                  cacheSlotArg,
-                ),
-                true,
-              );
-            }
-            for (const op of opaque) {
-              addStatement(
-                "render",
-                section,
-                op.attrExtra,
-                callRuntime(
-                  "_portal_with",
-                  scopeIdentifier,
-                  t.stringLiteral(staticTarget),
-                  t.arrowFunctionExpression(
-                    [elParam],
-                    callRuntime(
-                      op.kind === "class" ? "_portal_class" : "_portal_style",
-                      scopeIdentifier,
-                      t.numericLiteral(op.slot),
-                      elParam,
-                      op.value,
-                    ),
-                  ),
-                  cacheSlotArg,
-                ),
-                true,
-              );
-            }
-            for (const ev of events) {
-              addStatement(
-                "effect",
-                section,
-                ev.attrExtra,
-                callRuntime(
-                  "_portal_with",
-                  scopeIdentifier,
-                  t.stringLiteral(staticTarget),
-                  t.arrowFunctionExpression(
-                    [elParam],
-                    callRuntime(
-                      "_portal_on",
-                      scopeIdentifier,
-                      t.numericLiteral(ev.slot),
-                      elParam,
-                      t.stringLiteral(ev.type),
-                      ev.value,
-                    ),
-                  ),
-                  cacheSlotArg,
-                ),
-              );
-            }
+              ),
+            );
           }
         } else {
-          const elParam = t.identifier("el");
+          if (setup.length)
+            addStatement("render", section, undefined, setup, true);
           const targetBinding = tagExtra[kTargetBinding];
           const targetRefBinding = targetBinding || tagExtra[kTargetAlias];
           const bodyTargetExtra = tagExtra[kBodyTargetExtra];
           const renderBody: t.Statement[] = [];
-          let prevId: t.Identifier | undefined;
+          const fresh = t.identifier("fresh");
 
           if (targetBinding) {
             const targetSignal = initValue(targetBinding);
@@ -1218,38 +1106,7 @@ export default {
           }
 
           if (hasAttrs || hasEvents) {
-            prevId = generateUidIdentifier("prev");
-            renderBody.push(
-              t.variableDeclaration("const", [
-                t.variableDeclarator(
-                  prevId,
-                  callRuntime(
-                    "_portal_resolve",
-                    portalSlotMember(scopeIdentifier, targetSlot!),
-                  ),
-                ),
-              ]),
-            );
             const swapBody: t.Statement[] = [];
-            if (detachFnId) {
-              swapBody.push(
-                t.ifStatement(
-                  prevId,
-                  t.expressionStatement(
-                    t.callExpression(detachFnId, [scopeIdentifier, prevId]),
-                  ),
-                ),
-              );
-            }
-            swapBody.push(
-              t.expressionStatement(
-                t.assignmentExpression(
-                  "=",
-                  portalSlotMember(scopeIdentifier, targetSlot!),
-                  elParam,
-                ),
-              ),
-            );
             for (const st of staticAttrs) {
               swapBody.push(buildStaticAddStmt(elParam, st));
             }
@@ -1265,12 +1122,8 @@ export default {
                 ),
               );
             }
-            renderBody.push(
-              t.ifStatement(
-                t.binaryExpression("!==", prevId, elParam),
-                t.blockStatement(swapBody),
-              ),
-            );
+            if (swapBody.length)
+              renderBody.push(t.ifStatement(fresh, t.blockStatement(swapBody)));
             for (const item of decomposed) {
               renderBody.push(buildDecomposedApplyStmt(elParam, item));
             }
@@ -1283,7 +1136,6 @@ export default {
                     t.numericLiteral(op.slot),
                     elParam,
                     op.value,
-                    prevId,
                   ),
                 ),
               );
@@ -1306,9 +1158,15 @@ export default {
                   ? createScopeReadExpression(targetRefBinding)
                   : t.cloneNode(targetExpr, true),
                 t.arrowFunctionExpression(
-                  [elParam],
+                  staticAttrs.length || events.length
+                    ? [elParam, fresh]
+                    : [elParam],
                   toOnlyExpressionOrBlock(renderBody),
                 ),
+                targetSlot !== undefined
+                  ? t.numericLiteral(targetSlot)
+                  : undefined,
+                detachFnId,
               ),
               true,
             );
@@ -1372,37 +1230,6 @@ function buildStaticAddStmt(el: t.Expression, st: StaticAttrEntry) {
   );
 }
 
-function buildStaticRemoveStmt(el: t.Expression, st: StaticAttrEntry) {
-  if (st.kind === "class") {
-    return t.expressionStatement(
-      /\s/.test(st.key)
-        ? callRuntime(
-            "_attr_class_names",
-            el,
-            t.stringLiteral(st.key),
-            t.numericLiteral(0),
-          )
-        : t.callExpression(
-            t.memberExpression(
-              t.memberExpression(el, t.identifier("classList")),
-              t.identifier("remove"),
-            ),
-            [t.stringLiteral(st.key)],
-          ),
-    );
-  }
-  if (st.kind === "style") {
-    return t.expressionStatement(
-      callRuntime("_portal_style_remove", el, t.stringLiteral(st.key)),
-    );
-  }
-  return t.expressionStatement(
-    t.callExpression(t.memberExpression(el, t.identifier("removeAttribute")), [
-      t.stringLiteral(st.key),
-    ]),
-  );
-}
-
 function buildDecomposedApplyExpr(el: t.Expression, item: DecomposedItem) {
   return callRuntime(
     item.kind === "class"
@@ -1423,7 +1250,10 @@ function buildDecomposedApplyStmt(el: t.Expression, item: DecomposedItem) {
   return t.expressionStatement(buildDecomposedApplyExpr(el, item));
 }
 
-function buildDecomposedRemoveStmt(el: t.Expression, item: DecomposedItem) {
+function buildRemoveStmt(
+  el: t.Expression,
+  item: DecomposedItem | StaticAttrEntry,
+) {
   if (item.kind === "class") {
     return t.expressionStatement(
       /\s/.test(item.key)

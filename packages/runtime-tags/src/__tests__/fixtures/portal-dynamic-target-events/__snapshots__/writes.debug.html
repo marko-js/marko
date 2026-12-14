@@ -3,11 +3,18 @@
 <script>
   WALKER_RUNTIME("M")("_");
   M._.r = [_ => [1, {
-      "Portal:1": "#a",
       target: "#a",
       hits: 0
     }],
     "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target-events/template.marko_0_hits#4 1 packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target-events/template.marko_0 1"
   ];
+  ((e = document.getElementById("a")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#a\" did not match any element in the document."
+      );
+    (M._.r ||= []).push(_ => [1, {
+      "Portal:1": ["#a", e]
+    }])
+  })();
   M._.w()
 </script>

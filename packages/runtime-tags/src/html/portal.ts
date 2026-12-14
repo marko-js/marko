@@ -14,7 +14,7 @@ import {
   toDelimitedString,
 } from "../common/helpers";
 import { PORTAL_BRANCH_REGISTER_ID } from "../common/meta";
-import { push } from "../common/opt";
+import { concat, push } from "../common/opt";
 import { type Accessor, ResumeSymbol } from "../common/types";
 import { _escape_script } from "./content";
 import { toAccess } from "./serializer";
@@ -38,6 +38,7 @@ import {
 
 export interface PortalOps {
   target: string;
+  refs?: string;
   classes?: string[];
   styles?: [prop: string, val: string][];
   attrs?: [name: string, val: string][];
@@ -83,6 +84,7 @@ export function mergePortalMaps(
     if (!destOps) {
       dest.set(target, srcOps);
     } else {
+      if (srcOps.refs) destOps.refs = (destOps.refs || "") + srcOps.refs;
       if (srcOps.classes) {
         if (MARKO_DEBUG && destOps.classes) {
           for (const c of srcOps.classes) {
@@ -124,7 +126,10 @@ export function mergePortalMaps(
   return dest;
 }
 
-export function serializePortalOps(map: Map<string, PortalOps>): string {
+export function serializePortalOps(
+  map: Map<string, PortalOps>,
+  runtimePrefix: string,
+): string {
   let result = "";
   for (const ops of map.values()) {
     const stmts: string[] = [];
@@ -173,13 +178,15 @@ export function serializePortalOps(map: Map<string, PortalOps>): string {
       }
     }
 
+    if (ops.refs)
+      stmts.push(`(${runtimePrefix}.r||=[]).push(${ops.refs.slice(1)})`);
     if (!stmts.length) continue;
 
     let snippet: string;
     if (MARKO_DEBUG) {
       const check = `if(!e)throw new Error(${quoteScriptString(`The \`<portal>\` target ${JSON.stringify(ops.target)} did not match any element in the document.`)});`;
       snippet = `((e=${targetCode})=>{${check}${stmts.join(";")}})()`;
-    } else if (stmts.length === 1) {
+    } else if (!ops.refs && stmts.length === 1) {
       snippet = targetCode + stmts[0].slice(1);
     } else {
       snippet = `((e=${targetCode})=>(${stmts.join(",")}))()`;
@@ -380,6 +387,7 @@ export function _portal_resume(
   hasWork: unknown,
   scopeProps?: PartialScope,
   writeForUpdate?: unknown,
+  targetKey?: string,
 ) {
   const { state } = $chunk.boundary;
   _portal_anchor(state);
@@ -392,7 +400,17 @@ export function _portal_resume(
   let nonEmpty: PartialScope | undefined;
   if (scopeProps && hasWork) {
     for (const k in scopeProps) {
-      if (scopeProps[k]) (nonEmpty ||= {})[k] = scopeProps[k];
+      if (k === targetKey && ((removable && registryId) || writeForUpdate)) {
+        const selector = scopeProps[k] as string;
+        if (MARKO_DEBUG) assertValidPortalTarget(selector);
+        // Capture the match before applying anything that can invalidate it.
+        // A scope payload closes over the element, even if JS loads much later.
+        const ops = getOps(selector);
+        ops.refs =
+          (ops.refs || "") +
+          `,_=>[${scopeId},{${quoteScriptString(k)}:[${quoteScriptString(selector)},e]}]`;
+        state.needsWalkerRuntime = true;
+      } else if (scopeProps[k]) (nonEmpty ||= {})[k] = scopeProps[k];
     }
   }
   if (removable && registryId && (hasWork || writeForUpdate)) {
@@ -454,10 +472,24 @@ export function _portal_body(
       }),
     );
   } else {
-    portalChunk.render(() => withContext(kInPortalBody, true, content));
+    // Only markers produced inside this body require the walker. An unrelated
+    // interactive sibling must not promote inert content to a streaming hole.
+    const needsWalker = state.needsWalkerRuntime;
+    state.needsWalkerRuntime = false;
+    try {
+      portalChunk.render(() => withContext(kInPortalBody, true, content));
+    } finally {
+      if (state.needsWalkerRuntime) portalChunk.portalWalk = true;
+      else state.needsWalkerRuntime = needsWalker;
+    }
   }
 
   chunk.portalBodies = push(chunk.portalBodies, portalChunk);
+  // A synchronous nested portal appends immediately after its parent.
+  if (portalChunk.portalBodies) {
+    chunk.portalBodies = concat(chunk.portalBodies, portalChunk.portalBodies);
+    portalChunk.portalBodies = null;
+  }
 }
 
 export function _portal_anchor(state = $chunk.boundary.state) {

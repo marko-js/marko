@@ -1,6 +1,6 @@
 // template.marko
 function $portal_cleanup($scope) {
-	const el = $scope.S2 || _portal_query("#list");
+	const el = _portal_resolve($scope.S2);
 	if (el) {
 		if ($scope.S1 & 1) el.removeAttribute("data-first");
 		_portal_class_cleanup($scope, 0, el);
@@ -10,8 +10,10 @@ _script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $portal_content__item_name = /*@__PURE__*/ _closure_get(6, ($scope) => _text($scope.a, $scope._.f), 0, "a1");
 const $for_content__portal = /*@__PURE__*/ _portal("<div class=row> </div>", "D ", $portal_content__item_name);
 const $for_content__setup = ($scope) => {
-	_portal_cleanup($scope, $portal_cleanup);
-	_portal_with($scope, "#list", (el) => $for_content__portal($scope, el), 2);
+	_portal_with($scope, "#list", (el) => {
+		_portal_cleanup($scope, $portal_cleanup);
+		$for_content__portal($scope, el);
+	}, 2);
 	_portal_with($scope, "#list", (el) => _portal_attr($scope, 1, 1, el, "data-first", $scope.M === 1 && "yes"), 2);
 	_portal_with($scope, "#list", (el) => _portal_class($scope, 0, el, `item-${$scope.M}`), 2);
 };

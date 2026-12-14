@@ -13,6 +13,21 @@
     <div class=loading-banner>Loading...</div><!--M_!b-->
   </t>
   <script>
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    ((s = document.currentScript, p = s, f = (r, o) => o = {
+      i: 1,
+      r,
+      c: _ => --o.i
+    }, t) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.c = f(2);
+    })();
     ((e = document.body) => {
       if (!e) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
@@ -29,21 +44,6 @@
         "The attribute `data-status` is already set on `<portal=\"body\">`."
         );
       e.setAttribute("data-status", "loading")
-    })();
-    WALKER_RUNTIME("M")("_");
-    REORDER_RUNTIME(M._);
-    ((s = document.currentScript, p = s, f = (r, o) => o = {
-      i: 1,
-      r,
-      c: _ => --o.i
-    }, t) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      t = document.body;
-      if (!t) throw new Error(
-        "The `<portal>` target \"body\" did not match any element in the document."
-        );
-      M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.c = f(2);
     })();
     M._.j[3] = _ => {
       ((e = document.body) => (e.classList.remove("is-loading"), e.style

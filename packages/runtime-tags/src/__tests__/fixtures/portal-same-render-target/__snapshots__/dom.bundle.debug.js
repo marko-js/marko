@@ -11,15 +11,12 @@ function $portal_cleanup($scope) {
 	}
 }
 _script("__tests__/template.marko_1_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
-const $if_content__slotId = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => _portal_with($scope, `#${$scope._.slotId}`, (el) => {
-	const $prev = _portal_resolve($scope["Portal:0"]);
-	if ($prev !== el) {
-		if ($prev) $portal_detach($scope, $prev);
-		$scope["Portal:0"] = el;
+const $if_content__slotId = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => _portal_with($scope, `#${$scope._.slotId}`, (el, fresh) => {
+	if (fresh) {
 		_debug_portal_class_add(el, "ready");
 	}
 	_portal_move($scope, "BranchScopes:#portal/1", el);
-}));
+}, 0, $portal_detach));
 const $if_content__setup = ($scope) => {
 	$if_content__slotId._($scope);
 	$scope["BranchScopes:#portal/1"] = $if_content__portal;

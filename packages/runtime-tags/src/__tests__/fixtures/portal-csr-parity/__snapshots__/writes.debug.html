@@ -3,6 +3,18 @@
   id=toggle-open>Open</button><!--M_$1 #button/2--><button
   id=swap-target>Swap</button><!--M_$1 #button/3-->
 <script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+      "Portal:0": 3,
+      "Portal:1": 3,
+      active: !0,
+      count: 1,
+      open: !1,
+      target: "body",
+      "ClosureScopes:count/10": new Set
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-csr-parity/template.marko_0 1"
+  ];
   ((e = document.documentElement) => {
     if (!e) throw new Error(
       "The `<portal>` target \"html\" did not match any element in the document."
@@ -28,17 +40,5 @@
       );
     e.style.setProperty("--root", "1")
   })();
-  WALKER_RUNTIME("M")("_");
-  M._.r = [_ => [1, {
-      "Portal:0": 3,
-      "Portal:1": 3,
-      active: !0,
-      count: 1,
-      open: !1,
-      target: "body",
-      "ClosureScopes:count/10": new Set
-    }],
-    "packages/runtime-tags/src/__tests__/fixtures/portal-csr-parity/template.marko_0 1"
-  ];
   M._.w()
 </script>

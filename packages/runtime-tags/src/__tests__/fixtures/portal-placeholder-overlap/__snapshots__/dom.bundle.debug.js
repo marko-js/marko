@@ -17,26 +17,28 @@ function $portal_cleanup2($scope) {
 	if ($scope["Portal:0"] & 1) el.removeAttribute("data-mode");
 }
 _script("__tests__/template.marko_3_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
-const $await_content__setup = ($scope) => {
+const $await_content__setup = ($scope) => _portal_commit($scope, () => {
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_class_add(document.body, "dark");
-};
+});
 const $await_content__v = ($scope, v) => {
-	_portal_attr($scope, 0, 1, document.body, "data-mode", v);
+	_portal_commit($scope, () => _portal_attr($scope, 0, 1, document.body, "data-mode", v));
 	_text($scope["#text/0"], v);
 };
 const $await_content__$params = $await_content__v;
 const $placeholder_content__n = /*@__PURE__*/ _let("n/3", ($scope) => {
-	_portal_attr($scope, 0, 1, document.body, "data-mode", $scope.n % 2 ? "odd" : "even");
-	_portal_class_item($scope, 0, 2, document.body, "flipped", !!($scope.n % 2));
+	_portal_commit($scope, () => _portal_attr($scope, 0, 1, document.body, "data-mode", $scope.n % 2 ? "odd" : "even"));
+	_portal_commit($scope, () => _portal_class_item($scope, 0, 2, document.body, "flipped", !!($scope.n % 2)));
 	_text($scope["#text/1"], $scope.n);
 });
 const $placeholder_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
 	$placeholder_content__n($scope, +$scope.n + 1);
 }));
 const $placeholder_content__setup = ($scope) => {
-	_portal_cleanup($scope, $portal_cleanup);
-	_debug_portal_class_add(document.body, "dark");
+	_portal_commit($scope, () => {
+		_portal_cleanup($scope, $portal_cleanup);
+		_debug_portal_class_add(document.body, "dark");
+	});
 	$placeholder_content__n($scope, 0);
 	$placeholder_content__setup__script($scope);
 };

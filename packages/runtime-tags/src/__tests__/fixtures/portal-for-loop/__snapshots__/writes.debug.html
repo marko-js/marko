@@ -8,20 +8,6 @@
   <div class=row>Two<!--M_$7 #text/0--></div><!--M_]5 #portal/1 6-->
 </t>
 <script>
-  ((e = document.getElementById("list")) => {
-    if (!e) throw new Error(
-      "The `<portal>` target \"#list\" did not match any element in the document."
-      );
-    if (e.classList.contains("item-1")) throw new Error(
-      "The class `item-1` is already present on `<portal=\"#list\">`.");
-    if (e.classList.contains("item-2")) throw new Error(
-      "The class `item-2` is already present on `<portal=\"#list\">`.");
-    e.classList.add("item-1", "item-2");
-    if (e.hasAttribute("data-first")) throw new Error(
-      "The attribute `data-first` is already set on `<portal=\"#list\">`."
-      );
-    e.setAttribute("data-first", "yes")
-  })();
   WALKER_RUNTIME("M")("_");
   REORDER_RUNTIME(M._);
   ((s = document.currentScript, p = s, f = (r, o) => o = {
@@ -67,6 +53,25 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/portal-for-loop/template.marko_1_#portal_resume#0/portal 2 5 packages/runtime-tags/src/__tests__/fixtures/portal-for-loop/template.marko_0 1"
   ];
+  ((e = document.getElementById("list")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#list\" did not match any element in the document."
+      );
+    if (e.classList.contains("item-1")) throw new Error(
+      "The class `item-1` is already present on `<portal=\"#list\">`.");
+    if (e.classList.contains("item-2")) throw new Error(
+      "The class `item-2` is already present on `<portal=\"#list\">`.");
+    e.classList.add("item-1", "item-2");
+    if (e.hasAttribute("data-first")) throw new Error(
+      "The attribute `data-first` is already set on `<portal=\"#list\">`."
+      );
+    e.setAttribute("data-first", "yes");
+    (M._.r ||= []).push(_ => [2, {
+      "Portal:2": ["#list", e]
+    }], _ => [5, {
+      "Portal:2": ["#list", e]
+    }])
+  })();
   M._.j.b = _ => {
     _.push("_portalBranch 3")
   };

@@ -20,11 +20,11 @@ const $try_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/1"]);
 };
 const $try = /*@__PURE__*/ _try("#text/0", /*@__PURE__*/ ((_w0) => `<!><!>${_w0}<!><!>`)($template$1), /*@__PURE__*/ ((_w0) => `b%b/${_w0}&%c`)("b%c"), $try_content__setup, 0, $catch_content);
-const $portal = /*@__PURE__*/ _portal("<div class=ok>ok</div>");
 function $setup($scope) {
-	$try($scope);
 	$portal($scope, document.body);
+	$try($scope);
 }
+const $portal = /*@__PURE__*/ _portal("<div class=ok>ok</div>");
 const $input = ($scope, input) => $input_show($scope, input.show);
 const $input_show__closure = /*@__PURE__*/ _closure($try_content__input_show);
 const $input_show = /*@__PURE__*/ _const("input_show", $input_show__closure);

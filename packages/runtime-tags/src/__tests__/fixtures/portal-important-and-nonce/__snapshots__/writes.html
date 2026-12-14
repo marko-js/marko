@@ -7,8 +7,6 @@
 <body>
   <div class=target-box></div><button id=toggle>Toggle</button><!--M_$1 a-->
   <script nonce=abc123>
-    ((e = document.querySelector(".target-box")) => (e.style.setProperty("--x",
-      "10px"), e.style.setProperty("color", "red", "important")))();
     WALKER_RUNTIME("M")("_");
     M._.r = [_ => [0, {
       cspNonce: "abc123"
@@ -16,6 +14,11 @@
       S0: 1,
       c: !0
     }], "a0 1"];
+    ((e = document.querySelector(".target-box")) => (e.style.setProperty("--x",
+      "10px"), e.style.setProperty("color", "red", "important"), (M._.r ||=
+      []).push(_ => [1, {
+      "S1": [".target-box", e]
+    }])))();
     M._.w()
   </script>
 </body>

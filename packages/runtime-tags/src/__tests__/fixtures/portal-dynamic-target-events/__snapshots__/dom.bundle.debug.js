@@ -1,13 +1,11 @@
 // template.marko
 const $template = "<button id=a>A</button><button id=b>B</button><button id=swap>Swap</button><output> </output>";
 const $walks = "c bD l";
-const $target = /*@__PURE__*/ _let("target/3", ($scope) => _portal_with($scope, $scope.target, (el) => {
-	const $prev = _portal_resolve($scope["Portal:1"]);
-	if ($prev !== el) {
-		$scope["Portal:1"] = el;
+const $target = /*@__PURE__*/ _let("target/3", ($scope) => _portal_with($scope, $scope.target, (el, fresh) => {
+	if (fresh) {
 		_portal_on_move($scope, 0, el);
 	}
-}));
+}, 1));
 const $hits__script = _script("__tests__/template.marko_0_hits#4", ($scope) => _portal_on($scope, 0, _portal_resolve($scope["Portal:1"]), "click", function() {
 	$hits($scope, +$scope.hits + 1);
 }));

@@ -7,13 +7,12 @@
 <body>
   <main><!--M_[--><!--M_!^b-->
     <script>
-      ((e = document.body) => (e.classList.add("tentative"), e.style
-        .setProperty("color", "red"), e.setAttribute("data-state", "trying")))
-      ();
       WALKER_RUNTIME("M")("_");
       M._.r = [_ => [2, {
         E: _._.a3
-      }]]
+      }]];
+      ((e = document.body) => (e.classList.add("tentative"), e.style
+        .setProperty("color", "red"), e.setAttribute("data-state", "trying")))()
     </script>
 
     <!-- FLUSH -->
@@ -28,8 +27,6 @@
   <script>
     ((e = document.body) => (e.classList.remove("tentative"), e.style
       .removeProperty("color"), e.removeAttribute("data-state")))();
-    ((e = document.body) => (e.classList.add("caught"), e.style.setProperty(
-      "color", "blue"), e.setAttribute("data-state", "error")))();
     REORDER_RUNTIME(M._);
     ((s = document.currentScript, p = s, f = (r, o) => o = {
       i: 1,
@@ -44,6 +41,8 @@
     M._.r.push(_ => [2, {
       E: 0
     }]);
+    ((e = document.body) => (e.classList.add("caught"), e.style.setProperty(
+      "color", "blue"), e.setAttribute("data-state", "error")))();
     M._.w()
   </script>
 </body>

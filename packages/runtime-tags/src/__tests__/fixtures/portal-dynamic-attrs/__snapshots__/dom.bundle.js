@@ -8,12 +8,14 @@ function $portal_cleanup3($scope) {
 	_portal_class_cleanup($scope, 0, el);
 }
 _script("a1", ($scope) => _portal_cleanup($scope, $portal_cleanup3));
-const $if_content__cls = /*@__PURE__*/ _if_closure(0, 0, ($scope) => _portal_class($scope, 0, document.body, $scope._.h));
+const $if_content__cls = /*@__PURE__*/ _if_closure(0, 0, ($scope) => _portal_commit($scope, () => _portal_class($scope, 0, document.body, $scope._.h)));
 const $if_content__setup = ($scope) => {
 	$if_content__cls._($scope);
-	_portal_cleanup($scope, $portal_cleanup2);
-	_attr_class_names(document.body, "modal-open", 1);
-	_portal_cleanup($scope, $portal_cleanup3);
+	_portal_commit($scope, () => {
+		_portal_cleanup($scope, $portal_cleanup2);
+		_attr_class_names(document.body, "modal-open", 1);
+	});
+	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup3));
 };
 const $if = /*@__PURE__*/ _if(0, 0, 0, $if_content__setup);
 const $open = /*@__PURE__*/ _let(5, ($scope) => {

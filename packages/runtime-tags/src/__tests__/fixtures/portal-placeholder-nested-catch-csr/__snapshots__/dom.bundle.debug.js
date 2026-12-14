@@ -15,11 +15,11 @@ function $portal_cleanup2($scope) {
 _script("__tests__/template.marko_5_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
-const $catch_content__setup = ($scope) => {
+const $catch_content__setup = ($scope) => _portal_commit($scope, () => {
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_attr_add(document.body, "data-mode", "inner");
 	_debug_portal_class_add(document.body, "dark");
-};
+});
 const $catch_content = _content_resume("__tests__/template.marko_5*content", "<span class=caught>inner-caught</span>", 0, $catch_content__setup);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<span> </span>", "D ");
 const $try_content2__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
@@ -27,11 +27,11 @@ const $try_content2__setup = ($scope) => {
 	$await_content($scope);
 	$try_content2__await_promise($scope, rejectAfter(new Error("boom"), 1));
 };
-const $if_content__setup = ($scope) => {
+const $if_content__setup = ($scope) => _portal_commit($scope, () => {
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_attr_add(document.body, "data-mode", "outer-ph");
 	_debug_portal_class_add(document.body, "dark");
-};
+});
 const $placeholder_content__if = /*@__PURE__*/ _if("#text/1", 0, 0, $if_content__setup);
 const $placeholder_content__on = /*@__PURE__*/ _let("on/2", ($scope) => $placeholder_content__if($scope, $scope.on ? 0 : 1));
 const $placeholder_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {

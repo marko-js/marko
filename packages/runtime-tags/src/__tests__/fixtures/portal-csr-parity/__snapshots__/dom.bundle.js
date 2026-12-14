@@ -22,15 +22,10 @@ const $portal_content__setup = ($scope) => {
 	$portal_content__setup__script($scope);
 };
 const $if_content__count__OR__$portal_target = /*@__PURE__*/ _or(3, ($scope) => _portal_with($scope, $scope.c, (el) => {
-	const $prev = _portal_resolve($scope.S1);
-	if ($prev !== el) {
-		if ($prev) $portal_detach($scope, $prev);
-		$scope.S1 = el;
-	}
 	_portal_class_item($scope, 0, 1, el, "highlight", $scope._.h > 1);
 	_portal_style_item($scope, 0, 2, el, "--count", $scope._.h);
 	_portal_attr($scope, 0, 4, el, "data-count", $scope._.h);
-}));
+}, 1, $portal_detach));
 const $if_content__count = /*@__PURE__*/ _if_closure(0, 0, $if_content__count__OR__$portal_target);
 const $if_content__setup = ($scope) => {
 	$if_content__count._($scope);

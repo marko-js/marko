@@ -2,7 +2,7 @@
 const $template = "<div id=list></div><!><button id=add>Add</button><button id=drop>Drop</button>";
 const $walks = "b%b b b";
 function $portal_cleanup($scope) {
-	const el = $scope["Portal:2"] || _portal_query("#list");
+	const el = _portal_resolve($scope["Portal:2"]);
 	if (el) {
 		if ($scope["Portal:1"] & 1) el.removeAttribute("data-first");
 		_portal_class_cleanup($scope, 0, el);
@@ -13,8 +13,10 @@ const $portal_content__item_name = /*@__PURE__*/ _closure_get("item_name/6", ($s
 const $portal_content__setup = $portal_content__item_name;
 const $for_content__portal = /*@__PURE__*/ _portal("<div class=row> </div>", "D ", $portal_content__setup);
 const $for_content__setup = ($scope) => {
-	_portal_cleanup($scope, $portal_cleanup);
-	_portal_with($scope, "#list", (el) => $for_content__portal($scope, el), 2);
+	_portal_with($scope, "#list", (el) => {
+		_portal_cleanup($scope, $portal_cleanup);
+		$for_content__portal($scope, el);
+	}, 2);
 	_portal_with($scope, "#list", (el) => _portal_attr($scope, 1, 1, el, "data-first", $scope["#LoopKey"] === 1 && "yes"), 2);
 	_portal_with($scope, "#list", (el) => _portal_class($scope, 0, el, `item-${$scope["#LoopKey"]}`), 2);
 };

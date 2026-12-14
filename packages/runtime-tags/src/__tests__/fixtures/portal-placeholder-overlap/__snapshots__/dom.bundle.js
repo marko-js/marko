@@ -16,16 +16,18 @@ function $portal_cleanup2($scope) {
 }
 _script("a2", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $placeholder_content__n = /*@__PURE__*/ _let(3, ($scope) => {
-	_portal_attr($scope, 0, 1, document.body, "data-mode", $scope.d % 2 ? "odd" : "even");
-	_portal_class_item($scope, 0, 2, document.body, "flipped", !!($scope.d % 2));
+	_portal_commit($scope, () => _portal_attr($scope, 0, 1, document.body, "data-mode", $scope.d % 2 ? "odd" : "even"));
+	_portal_commit($scope, () => _portal_class_item($scope, 0, 2, document.body, "flipped", !!($scope.d % 2)));
 	_text($scope.b, $scope.d);
 });
 const $placeholder_content__setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
 	$placeholder_content__n($scope, +$scope.d + 1);
 }));
 const $placeholder_content__setup = ($scope) => {
-	_portal_cleanup($scope, $portal_cleanup);
-	_attr_class_names(document.body, "dark", 1);
+	_portal_commit($scope, () => {
+		_portal_cleanup($scope, $portal_cleanup);
+		_attr_class_names(document.body, "dark", 1);
+	});
 	$placeholder_content__n($scope, 0);
 	$placeholder_content__setup__script($scope);
 };

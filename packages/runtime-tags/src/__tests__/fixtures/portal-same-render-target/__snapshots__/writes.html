@@ -2,7 +2,6 @@
   id=toggle>Toggle</button><!--M_$1 c-->
 <t hidden M_=b><!--M_[--><span class=inner>Teleported</span><!--M_]2 b 3--></t>
 <script>
-  document.getElementById("sM_1").classList.add("ready");
   WALKER_RUNTIME("M")("_");
   REORDER_RUNTIME(M._);
   ((s = document.currentScript, p = s, f = (r, o) => o = {
@@ -18,9 +17,11 @@
   M._.r = [_ => [1, {
     d: "sM_1",
     e: !0
-  }, {
-    S0: "#sM_1"
   }], "a0 2 a1 1"];
+  ((e = document.getElementById("sM_1")) => (e.classList.add("ready"), (M._
+    .r ||= []).push(_ => [2, {
+    "S0": ["#sM_1", e]
+  }])))();
   M._.j.b = _ => {
     _.push("_p 3")
   };

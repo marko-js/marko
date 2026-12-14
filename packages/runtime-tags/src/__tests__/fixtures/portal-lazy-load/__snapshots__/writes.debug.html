@@ -7,17 +7,6 @@
   <!--M_]3 #portal/1 4-->
 </t>
 <script>
-  ((e = document.body) => {
-    if (!e) throw new Error(
-      "The `<portal>` target \"body\" did not match any element in the document."
-      );
-    if (e.classList.contains("lazy-open")) throw new Error(
-      "The class `lazy-open` is already present on `<portal=\"body\">`.");
-    e.classList.add("lazy-open");
-    if (e.hasAttribute("data-n")) throw new Error(
-      "The attribute `data-n` is already set on `<portal=\"body\">`.");
-    e.setAttribute("data-n", "1")
-  })();
   WALKER_RUNTIME("M")("_");
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/child.marko": [
@@ -53,6 +42,17 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/template.marko_0 1"
   ];
+  ((e = document.body) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"body\" did not match any element in the document."
+      );
+    if (e.classList.contains("lazy-open")) throw new Error(
+      "The class `lazy-open` is already present on `<portal=\"body\">`.");
+    e.classList.add("lazy-open");
+    if (e.hasAttribute("data-n")) throw new Error(
+      "The attribute `data-n` is already set on `<portal=\"body\">`.");
+    e.setAttribute("data-n", "1")
+  })();
   M._.b[
     "ready:packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/child.marko"
     ].push(1);

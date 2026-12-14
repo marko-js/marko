@@ -9,7 +9,7 @@ var template_default = _template("a", (input) => {
 	const $portal_target = target;
 	_portal_class($portal_target, "active");
 	_portal_attr($portal_target, "data-slot", "yes");
-	_portal_resume($scope0_id, 0, 1, { "S0": $portal_target }, 1);
+	_portal_resume($scope0_id, 0, 1, { "S0": $portal_target }, 1, "S0");
 	_portal_body($portal_target, () => {
 		const $scope1_id = _scope_id();
 		_html(`<button class=inc>${_text_mark($scope1_id, "b", count)}</button>${_el_mark($scope1_id, "a")}`);

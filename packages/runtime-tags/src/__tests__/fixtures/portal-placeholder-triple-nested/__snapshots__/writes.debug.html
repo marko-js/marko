@@ -15,6 +15,8 @@
   </t>
   <t hidden M_=7><!--M_#d--></t>
   <script>
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
     ((e = document.body) => {
       if (!e) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
@@ -27,8 +29,6 @@
         );
       e.setAttribute("data-mode", "t1")
     })();
-    WALKER_RUNTIME("M")("_");
-    REORDER_RUNTIME(M._);
     M._.j[3] = _ => {
       ((e = document.body) => (e.classList.remove("t1"), e.removeAttribute(
         "data-mode")))();

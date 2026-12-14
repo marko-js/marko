@@ -12,8 +12,6 @@
     <div class=loading-banner>Loading...</div><!--M_!b-->
   </t>
   <script>
-    ((e = document.body) => (e.classList.add("is-loading"), e.style.setProperty(
-      "--phase", "0"), e.setAttribute("data-status", "loading")))();
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
     ((s = document.currentScript, p = s, f = (r, o) => o = {
@@ -26,6 +24,8 @@
       M._.l.c = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       M._.p.c = f(2);
     })();
+    ((e = document.body) => (e.classList.add("is-loading"), e.style.setProperty(
+      "--phase", "0"), e.setAttribute("data-status", "loading")))();
     M._.j[3] = _ => {
       ((e = document.body) => (e.classList.remove("is-loading"), e.style
         .removeProperty("--phase"), e.removeAttribute("data-status")))();

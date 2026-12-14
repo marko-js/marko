@@ -1,0 +1,8 @@
+<let/open=true/>
+<button id="go" onClick(){ open = !open }>go</button>
+<div id="a"/><div id="b"/>
+<if=open>
+  <portal="div:not(.taken)" class="taken" onClick(e, el) { el.setAttribute("data-hit","yes") }>
+    <span>modal</span>
+  </portal>
+</if>

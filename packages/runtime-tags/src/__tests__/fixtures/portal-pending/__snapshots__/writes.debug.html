@@ -1,0 +1,42 @@
+<!--M_[--><!--M_!^3--><!--M_!3--><!--M_]1 #text/0 3-->
+<t hidden M_=3><!--M_#b--></t>
+<script>
+  WALKER_RUNTIME("M")("_");
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [3, {
+    "#PlaceholderContent": _._[
+      "packages/runtime-tags/src/__tests__/fixtures/portal-pending/template.marko_2*content"
+      ]
+  }]];
+  ((e = document.body) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"body\" did not match any element in the document."
+      );
+    if (e.hasAttribute("data-mode")) throw new Error(
+      "The attribute `data-mode` is already set on `<portal=\"body\">`.");
+    e.setAttribute("data-mode", "loading")
+  })();
+  M._.j[3] = _ => {
+    document.body.removeAttribute("data-mode");
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.hasAttribute("data-mode")) throw new Error(
+        "The attribute `data-mode` is already set on `<portal=\"body\">`."
+        );
+      e.setAttribute("data-mode", "ready")
+    })();
+    _.push(
+      "packages/runtime-tags/src/__tests__/fixtures/portal-pending/template.marko_1_#portal_resume#1/portal 3"
+      )
+  };
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=b><span>done</span></t>
+<script>
+  M._.w()
+</script>
