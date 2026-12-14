@@ -36,7 +36,7 @@ INSERT: ::text("waiting")
 
 # Update `{"$global":{"user":{"theme":"dark","name":"a"},"serializedGlobals":["user"]},"pending":{"value":"done"}}`
 
-# Update `{"$global":{"user":{"theme":"dark","name":"b"},"serializedGlobals":["user"]},"pending":{"value":"done"}}`
+# Update `{"$global":{"user":{"theme":"dark","name":"b"},"locale":"en","serializedGlobals":["locale"]},"pending":{"value":"done"}}`
 ```html
 <button>
   edit

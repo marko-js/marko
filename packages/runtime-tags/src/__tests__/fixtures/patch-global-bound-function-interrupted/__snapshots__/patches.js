@@ -14,10 +14,7 @@
 // PATCH
 {
   $: {
-    user: {
-      theme: "dark",
-      name: "b"
-    }
+    locale: "en"
   },
   cAb: {
     pa: 1

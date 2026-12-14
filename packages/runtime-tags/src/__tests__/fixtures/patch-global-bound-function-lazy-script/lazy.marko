@@ -1,0 +1,5 @@
+<const/theme() { return $global.theme; }/>
+<script>
+  globalThis.themeRuns = (globalThis.themeRuns || 0) + 1;
+  console.log(theme());
+</script>

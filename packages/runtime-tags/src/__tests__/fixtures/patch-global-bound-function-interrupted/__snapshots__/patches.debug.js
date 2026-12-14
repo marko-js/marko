@@ -14,10 +14,7 @@
 // PATCH
 {
   "$global:": {
-    user: {
-      theme: "dark",
-      name: "b"
-    }
+    locale: "en"
   },
   "PatchChild:BranchScopes:#text/1": {
     "PatchPending:#text/0": 1

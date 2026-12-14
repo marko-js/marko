@@ -1,0 +1,31 @@
+<i>1<!--M_$1 #text/2--></i>
+<script>
+  ((h, d, l = $ => {
+    d || (d = new Range().createContextualFragment(h), d.querySelectorAll(
+      "script").forEach(s => s.onerror = () => console.error(
+      `The lazy module for "ready:packages/runtime-tags/src/__tests__/fixtures/patch-global-bound-function-lazy-script/lazy.marko" failed to load; its server-rendered content cannot become interactive.`
+      )), document.head.append(d))
+  }) => (e => e?.addEventListener("click", l, {
+    once: 1
+  }))(document.querySelector("body") || (console.warn(
+    "A lazy load trigger could not find an element matching \"body\". The module was loaded immediately."
+    ), l())))(
+    `\x3Cscript async type=module src="lazy.marko.load.mjs">\x3C/script>`);
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.b = {
+    "ready:packages/runtime-tags/src/__tests__/fixtures/patch-global-bound-function-lazy-script/lazy.marko": [
+      _ => [2, {
+        theme: _(2,
+          "packages/runtime-tags/src/__tests__/fixtures/patch-global-bound-function-lazy-script/lazy.marko_0/theme"
+          )
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/patch-global-bound-function-lazy-script/lazy.marko_0_theme#0 2"
+    ]
+  };
+  M._.r = [_ => [0, {
+    theme: "light"
+  }, {
+    "#childScope/1": _(2)
+  }]];
+  M._.w()
+</script>

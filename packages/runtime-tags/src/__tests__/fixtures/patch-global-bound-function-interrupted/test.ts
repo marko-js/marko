@@ -17,7 +17,13 @@ export const config: TestConfig = {
       () => "supersede",
     ),
     navigate(() => ({
-      ...page("dark", "b"),
+      // This patch sends only the locale. The body still needs the theme
+      // from the navigation it replaced.
+      $global: {
+        user: { theme: "dark", name: "b" },
+        locale: "en",
+        serializedGlobals: ["locale"],
+      },
       pending: resolveAfter("done", 20),
     })),
     wait,
