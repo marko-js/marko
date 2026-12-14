@@ -1,4 +1,4 @@
-// size: 29115 (min) 10727 (brotli)
+// size: 29332 (min) 10817 (brotli)
 function _portal_claim(element) {}
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
@@ -2018,7 +2018,8 @@ function byFirstArg(name) {
   return name;
 }
 // packages/runtime-tags/dist/dom.mjs
-let order = 2e9;
+let order = 0;
+let committing;
 let portalBranchCleanup = {
   delete(branch) {
     removeChildNodes(branch.S, branch.K);
@@ -2028,12 +2029,21 @@ let _portal = /*@__PURE__*/ withBranches(function (template, walks, setup) {
   let renderer = _content("", template, walks, setup)();
   return (scope, el) => {
     let branch = createBranch(scope.$, renderer, scope, el);
-    return (
-      insertBranchBefore(branch, el, null),
-      trackCleanup(branch, portalBranchCleanup),
-      setupBranch(renderer, branch)
-    );
+    (insertBranchBefore(branch, el, null), trackCleanup(branch, portalBranchCleanup));
+    let prev = committing;
+    committing = 1;
+    try {
+      return setupBranch(renderer, branch);
+    } finally {
+      committing = prev;
+    }
   };
+});
+let _portal_move = /*@__PURE__*/ withBranches(function (scope, accessor, el) {
+  let branch = scope[accessor];
+  typeof branch == "function"
+    ? (scope[accessor] = branch(scope, el))
+    : branch.S.parentNode !== el && insertChildNodes(el, null, branch.S, branch.K);
 });
 function query(target) {
   switch (target) {
@@ -2050,7 +2060,10 @@ function query(target) {
   }
 }
 function _portal_commit(scope, fn) {
-  queueRender(scope, commit, -1, fn, ++order);
+  committing ? commit(scope, fn) : queueRender(scope, commit, -1, fn, 2e9 + ++order);
+}
+function acquire(scope, write) {
+  queueRender(scope, write, -1, void 0, 3e9 + ++order);
 }
 function commit(scope, fn) {
   fn();
@@ -2107,7 +2120,10 @@ function _portal_class_item(scope, maskIndex, bit, el, names, value) {
   let accessor = "S" + maskIndex,
     mask = scope[accessor] || 0;
   value
-    ? mask & bit || (_attr_class_names(el, names, 1), (scope[accessor] = mask | bit))
+    ? mask & bit ||
+      acquire(scope, () => {
+        (_attr_class_names(el, names, 1), (scope[accessor] = scope[accessor] | bit));
+      })
     : mask & bit && (_attr_class_names(el, names, 0), (scope[accessor] = mask & ~bit));
 }
 function _portal_class(scope, index, el, value) {
@@ -2117,7 +2133,11 @@ function _portal_class(scope, index, el, value) {
     raw = scope[accessor],
     prev = typeof raw == "string" ? raw.split(" ") : raw;
   if (prev) for (let c of prev) next.includes(c) || el.classList.remove(c);
-  for (let c of next) prev?.includes(c) || el.classList.add(c);
+  for (let c of next)
+    prev?.includes(c) ||
+      acquire(scope, () => {
+        el.classList.add(c);
+      });
   scope[accessor] = next;
 }
 function _portal_class_cleanup(scope, index, el) {
@@ -2133,7 +2153,10 @@ function setStyleProp(el, prop, rawVal) {
     : el.style.setProperty(prop, rawVal);
 }
 function _portal_style_add(el, decls) {
-  for (let [prop, val] of parseStyleDecls(decls)) setStyleProp(el, prop, val);
+  for (let [prop, val] of parseStyleDecls(decls)) addStyle(el, prop, val);
+}
+function addStyle(el, prop, val) {
+  setStyleProp(el, prop, val);
 }
 function _portal_style_remove(el, decls) {
   for (let [prop] of parseStyleDecls(decls)) el.style.removeProperty(prop);
@@ -2142,7 +2165,11 @@ function _portal_style_item(scope, maskIndex, bit, el, prop, value) {
   let accessor = "S" + maskIndex,
     mask = scope[accessor] || 0;
   value || value === 0
-    ? (mask & bit, setStyleProp(el, prop, value + ""), (scope[accessor] = mask | bit))
+    ? mask & bit
+      ? setStyleProp(el, prop, value + "")
+      : acquire(scope, () => {
+          (addStyle(el, prop, value + ""), (scope[accessor] = scope[accessor] | bit));
+        })
     : mask & bit && (el.style.removeProperty(prop), (scope[accessor] = mask & ~bit));
 }
 function _portal_style(scope, index, el, value) {
@@ -2153,7 +2180,9 @@ function _portal_style(scope, index, el, value) {
     prev = typeof raw == "string" ? new Map(parseStyleDecls(raw)) : raw;
   if (prev) for (let prop of prev.keys()) next.has(prop) || el.style.removeProperty(prop);
   for (let [prop, val] of next)
-    (prev?.has(prop), prev?.get(prop) !== val && setStyleProp(el, prop, val));
+    prev?.has(prop)
+      ? prev.get(prop) !== val && setStyleProp(el, prop, val)
+      : acquire(scope, () => addStyle(el, prop, val));
   scope[accessor] = next;
 }
 function _portal_style_cleanup(scope, index, el) {
@@ -2168,7 +2197,11 @@ function _portal_attr(scope, maskIndex, bit, el, name, value) {
     mask = scope[accessor] || 0;
   normalizeAttrValue(value) == null
     ? mask & bit && (el.removeAttribute(name), (scope[accessor] = mask & ~bit))
-    : (mask & bit, _attr(el, name, value), (scope[accessor] = mask | bit));
+    : mask & bit
+      ? _attr(el, name, value)
+      : acquire(scope, () => {
+          (_attr(el, name, value), (scope[accessor] = scope[accessor] | bit));
+        });
 }
 function _portal_on(scope, index, el, type, handler) {
   let accessor = "S" + index,
@@ -2188,12 +2221,6 @@ function _portal_on(scope, index, el, type, handler) {
 function _portal_on_move(scope, index, el) {
   let slot = scope["S" + index];
   slot && setEventTarget(slot, el);
-}
-function _portal_move(scope, accessor, el) {
-  let branch = scope[accessor];
-  typeof branch == "function"
-    ? (scope[accessor] = branch(scope, el))
-    : branch.S.parentNode !== el && insertChildNodes(el, null, branch.S, branch.K);
 }
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];

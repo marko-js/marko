@@ -489,12 +489,10 @@ export const _portal_body = /*@__PURE__*/ withPortals(function _portal_body(
   const inPlaceholder = !!ph;
   if (inPlaceholder) state.captureContext(portalChunk);
 
-  if (
-    scopeId !== undefined &&
-    (inPlaceholder
-      ? ph.removable || dynamicTarget || getContext(kBranchId) !== ph.branchId
-      : dynamicTarget || isInResumedBranch() || state.embedState)
-  ) {
+  const removable = ph
+    ? ph.removable || getContext(kBranchId) !== ph.branchId
+    : isInResumedBranch() || state.embedState;
+  if (scopeId !== undefined && (dynamicTarget || removable)) {
     _portal_anchor(state);
     const branchId = _scope_id();
     portalChunk.render(() =>
@@ -507,7 +505,8 @@ export const _portal_body = /*@__PURE__*/ withPortals(function _portal_body(
             scopeId + " " + accessor + " " + branchId,
           ),
         );
-        _script(branchId, PORTAL_BRANCH_REGISTER_ID);
+        if (removable) _script(branchId, PORTAL_BRANCH_REGISTER_ID);
+        else portalChunk.portalWalk = state.needsWalkerRuntime = true;
       }),
     );
   } else {

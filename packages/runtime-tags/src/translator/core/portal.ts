@@ -177,8 +177,9 @@ function canUnmount(section: Section) {
   // Static if/for bodies render inline, without even a branch on the wire.
   while (
     section.parent &&
-    isOptionalBranch(section) &&
-    !getBranchWriteReason(section)
+    ((isOptionalBranch(section) && !getBranchWriteReason(section)) ||
+      (section.branch?.kind === "portal" &&
+        !getWriteReason(section.branch.tag.nodeBinding)))
   ) {
     section = section.parent;
   }
@@ -799,7 +800,8 @@ export default {
         const { staticAttrs, decomposed, opaque, events } =
           collectPortalEntries(tag, valueAttr, maskSlots);
         const fastTarget = getFastTargetExpr(staticTarget);
-        if (hasBody || hasAttrs) importRuntimeFeature("shared");
+        if (hasBody) importRuntimeFeature("shared-children");
+        if (hasAttrs) importRuntimeFeature("shared");
 
         const removable = canUnmount(section);
         let bodySignal: ReturnType<typeof getSignal> | undefined;
@@ -809,8 +811,7 @@ export default {
           const bodySection = getSectionForBody(tag.get("body"))!;
           bodySignal = getSignal(section, nodeBinding, "portal");
           bodySignal.build = () => {
-            if (removable || getWriteReason(nodeBinding))
-              importRuntimeFeature("portal");
+            if (removable) importRuntimeFeature("portal");
             const [template, walks, setup] =
               branchRendererArgs.get(bodySection);
             return callRuntime(

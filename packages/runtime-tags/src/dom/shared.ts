@@ -5,6 +5,11 @@ export function enableSharedTargets() {
   sharedTargets = 1;
 }
 
+export let sharedChildren: 1 | undefined;
+export function enableSharedChildren() {
+  sharedChildren = 1;
+}
+
 // The first external write snapshots just the names the native tag owns.
 // The same three expandos are seeded by the server's trailing script.
 export interface SharedElement extends HTMLElement {

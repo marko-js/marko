@@ -1,0 +1,46 @@
+<button id=go>toggle</button><!--M_$1 #button/0-->
+<div id=target></div>
+<script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+      "Portal:1": 7,
+      "Portal:5": "enabled",
+      "Portal:6": "--mode:off",
+      open: !1
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-handoff/template.marko_0 1"
+  ];
+  ((e = document.body) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"body\" did not match any element in the document."
+      );
+    if (e.classList.contains("active")) throw new Error(
+      "The class `active` is already present on `<portal=\"body\">`.");
+    e.classList.add("active");
+    if (e.style.getPropertyValue("--flag")) throw new Error(
+      "The style property `--flag` is already set on `<portal=\"body\">`."
+      );
+    e.style.setProperty("--flag", "2");
+    if (e.hasAttribute("data-mode")) throw new Error(
+      "The attribute `data-mode` is already set on `<portal=\"body\">`.");
+    e.setAttribute("data-mode", "second")
+  })();
+  ((e = document.getElementById("target")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#target\" did not match any element in the document."
+      );
+    e["0c"] ||= Array.from(e.classList);
+    e["0s"] ||= Array.from(e.style);
+    if (e.classList.contains("enabled")) throw new Error(
+      "The class `enabled` is already present on `<portal=\"#target\">`.");
+    e.classList.add("enabled");
+    if (e.style.getPropertyValue("--mode")) throw new Error(
+      "The style property `--mode` is already set on `<portal=\"#target\">`."
+      );
+    e.style.setProperty("--mode", "off");
+    (M._.r ||= []).push(_ => [1, {
+      "Portal:7": ["#target", e]
+    }])
+  })();
+  M._.w()
+</script>

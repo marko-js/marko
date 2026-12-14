@@ -117,6 +117,7 @@ export const domRuntimeFeatures = [
   "placeholder",
   "portal",
   "shared",
+  "shared-children",
 ] as const;
 export type DOMRuntimeFeature = (typeof domRuntimeFeatures)[number];
 const importedFeatures = createOutputSet<DOMRuntimeFeature>();

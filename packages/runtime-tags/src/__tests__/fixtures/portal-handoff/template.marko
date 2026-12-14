@@ -1,0 +1,7 @@
+<let/open=false/>
+<button id="go" onClick() { open = !open }>toggle</button>
+<portal="body" class={ active: open } style={ "--flag": open && 1 } data-mode=(open && "first")/>
+<portal="body" class={ active: !open } style={ "--flag": !open && 2 } data-mode=(!open && "second")/>
+<div id="target"/>
+<portal="#target" class=(open ? "enabled" : "") style=(open ? "--mode:on" : "")/>
+<portal="#target" class=(open ? "" : "enabled") style=(open ? "" : "--mode:off")/>

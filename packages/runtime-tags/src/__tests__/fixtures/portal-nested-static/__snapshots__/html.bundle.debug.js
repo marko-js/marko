@@ -9,7 +9,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_portal_body("head", () => {
 			const $scope2_id = _scope_id();
 			_html("<meta name=portal-meta content=1>");
-		}, $scope1_id, "#portal/0");
+		});
 		_html("<p>inner</p></div>");
 	});
 	_html("</main>"), _trailers("</body></html>");

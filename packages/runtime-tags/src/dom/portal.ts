@@ -65,9 +65,18 @@ function query(target: unknown): Element | null {
 
 // Release outgoing writes during render. New owners commit in enqueue order
 // after branch replacement, keyed moves and await completion, before effects.
-let order = 2e9;
+let order = 0;
+let committing: 1 | undefined;
 export function _portal_commit(scope: Scope, fn: () => void) {
-  queueRender(scope, commit, SignalKey.Unkeyed, fn, ++order);
+  // A newly mounted portal owns its nested portals before its next sibling.
+  if (committing) commit(scope, fn);
+  else queueRender(scope, commit, SignalKey.Unkeyed, fn, 2e9 + ++order);
+}
+
+// A conditional name may change hands without either portal unmounting.
+// Release inactive names during the update and acquire new ones last.
+function acquire(scope: Scope, write: () => void) {
+  queueRender(scope, write, SignalKey.Unkeyed, undefined, 3e9 + ++order);
 }
 
 function commit(scope: Scope, fn: () => void) {
@@ -207,12 +216,12 @@ export function _portal_class_item(
   const mask = (scope[accessor] as number) || 0;
   if (value) {
     if (!(mask & bit)) {
-      if (MARKO_DEBUG) {
-        checkClassOverlap(el, names);
-      }
-      _portal_claim(el);
-      _attr_class_names(el, names, 1);
-      scope[accessor] = mask | bit;
+      acquire(scope, () => {
+        if (MARKO_DEBUG) checkClassOverlap(el, names);
+        _portal_claim(el);
+        _attr_class_names(el, names, 1);
+        scope[accessor] = (scope[accessor] as number) | bit;
+      });
     }
   } else if (mask & bit) {
     _attr_class_names(el, names, 0);
@@ -237,9 +246,11 @@ export function _portal_class(
   }
   for (const c of next) {
     if (!prev?.includes(c)) {
-      if (MARKO_DEBUG) checkClassOverlap(el, c);
-      _portal_claim(el);
-      el.classList.add(c);
+      acquire(scope, () => {
+        if (MARKO_DEBUG) checkClassOverlap(el, c);
+        _portal_claim(el);
+        el.classList.add(c);
+      });
     }
   }
   scope[accessor] = next;
@@ -266,14 +277,17 @@ function setStyleProp(el: HTMLElement, prop: string, rawVal: string) {
 }
 
 export function _portal_style_add(el: HTMLElement, decls: string) {
-  for (const [prop, val] of parseStyleDecls(decls)) {
-    if (MARKO_DEBUG && el.style.getPropertyValue(prop)) {
-      throw new Error(
-        `The style property \`${prop}\` is already set on the \`<portal>\` target.`,
-      );
-    }
-    setStyleProp(el, prop, val);
+  for (const [prop, val] of parseStyleDecls(decls)) addStyle(el, prop, val);
+}
+
+function addStyle(el: HTMLElement, prop: string, val: string) {
+  _portal_claim(el);
+  if (MARKO_DEBUG && el.style.getPropertyValue(prop)) {
+    throw new Error(
+      `The style property \`${prop}\` is already set on the \`<portal>\` target.`,
+    );
   }
+  setStyleProp(el, prop, val);
 }
 
 export function _portal_style_remove(el: HTMLElement, decls: string) {
@@ -293,14 +307,12 @@ export function _portal_style_item(
   const accessor = AccessorPrefix.Portal + maskIndex;
   const mask = (scope[accessor] as number) || 0;
   if (value || value === 0) {
-    if (MARKO_DEBUG && !(mask & bit) && el.style.getPropertyValue(prop)) {
-      throw new Error(
-        `The style property \`${prop}\` is already set on the \`<portal>\` target.`,
-      );
-    }
-    if (!(mask & bit)) _portal_claim(el);
-    setStyleProp(el, prop, value + "");
-    scope[accessor] = mask | bit;
+    if (mask & bit) setStyleProp(el, prop, value + "");
+    else
+      acquire(scope, () => {
+        addStyle(el, prop, value + "");
+        scope[accessor] = (scope[accessor] as number) | bit;
+      });
   } else if (mask & bit) {
     el.style.removeProperty(prop);
     scope[accessor] = mask & ~bit;
@@ -324,13 +336,8 @@ export function _portal_style(
       if (!next.has(prop)) el.style.removeProperty(prop);
   }
   for (const [prop, val] of next) {
-    if (MARKO_DEBUG && !prev?.has(prop) && el.style.getPropertyValue(prop)) {
-      throw new Error(
-        `The style property \`${prop}\` is already set on the \`<portal>\` target.`,
-      );
-    }
-    if (!prev?.has(prop)) _portal_claim(el);
-    if (prev?.get(prop) !== val) setStyleProp(el, prop, val);
+    if (!prev?.has(prop)) acquire(scope, () => addStyle(el, prop, val));
+    else if (prev.get(prop) !== val) setStyleProp(el, prop, val);
   }
   scope[accessor] = next;
 }
@@ -375,14 +382,14 @@ export function _portal_attr(
   const accessor = AccessorPrefix.Portal + maskIndex;
   const mask = (scope[accessor] as number) || 0;
   if (normalizeAttrValue(value) != null) {
-    if (MARKO_DEBUG && !(mask & bit) && el.hasAttribute(name)) {
-      throw new Error(
-        `The attribute \`${name}\` is already set on the \`<portal>\` target.`,
-      );
-    }
-    if (!(mask & bit)) _portal_claim(el);
-    _attr(el, name, value);
-    scope[accessor] = mask | bit;
+    if (mask & bit) _attr(el, name, value);
+    else
+      acquire(scope, () => {
+        _portal_claim(el);
+        if (MARKO_DEBUG) _debug_portal_attr_add(el, name, value);
+        else _attr(el, name, value);
+        scope[accessor] = (scope[accessor] as number) | bit;
+      });
   } else if (mask & bit) {
     el.removeAttribute(name);
     scope[accessor] = mask & ~bit;
@@ -448,11 +455,21 @@ export const _portal = /*@__PURE__*/ withBranches(function _portal(
     );
     insertBranchBefore(branch, el, null);
     trackCleanup(branch, portalBranchCleanup);
-    return setupBranch(renderer, branch);
+    const prev = committing;
+    committing = 1;
+    try {
+      return setupBranch(renderer, branch);
+    } finally {
+      committing = prev;
+    }
   };
 });
 
-export function _portal_move(scope: Scope, accessor: string, el: Element) {
+export const _portal_move = /*@__PURE__*/ withBranches(function _portal_move(
+  scope: Scope,
+  accessor: string,
+  el: Element,
+) {
   // Fresh setup supplies the renderer. Resume already put the branch here.
   const branch = scope[accessor] as BranchScope | ReturnType<typeof _portal>;
   if (typeof branch === "function") {
@@ -466,7 +483,7 @@ export function _portal_move(scope: Scope, accessor: string, el: Element) {
       branch[AccessorProp.EndNode],
     );
   }
-}
+});
 
 function assertPortalBodyTarget(el: Element) {
   if (el === document.documentElement) {

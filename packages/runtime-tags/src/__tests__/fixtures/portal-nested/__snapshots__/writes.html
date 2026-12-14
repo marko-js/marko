@@ -1,10 +1,44 @@
-<div id=a></div>
-<t hidden><span>one</span><span>two</span><span>three</span></t>
+<div id=a></div><!--M_[--><!--M_]1 a 2--><button
+  id=go>toggle</button><!--M_$1 b-->
+<t hidden M_=b><!--M_[--><span>one</span><!--M_]2 a 3--></t>
+<t hidden M_=c><!--M_[--><span>two</span><!--M_]4 a 5--></t>
+<t hidden M_=d><!--M_[--><span>three</span><!--M_]2 b 7--></t>
+<t hidden M_=e><em>one</em></t>
+<t hidden M_=f><em>two</em></t>
+<t hidden M_=g><em>three</em></t>
 <script>
+  WALKER_RUNTIME("M")("_");
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [1, {
+    e: !0
+  }], "a0 1"];
   ((t0 = document.getElementById("a")) => {
-    ((s = document.currentScript, p = s.previousSibling, t = t0) => {
-      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-        .childNodes), p.remove())
+    ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
+      d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      d.p[i] = o = {
+        i: 1,
+        r,
+        c: _ => --o.i
+      }
+    }) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
+      .previousSibling;
+      m(t0, "b", 2);
+      m(t0, "c", 3);
+      m(t0, "d", 2);
+      m(document.body, "e", "");
+      m(document.body, "f", "");
+      m(document.body, "g", "");
     })()
-  })()
+  })();
+  M._.j.b = _ => {
+    _.push("_p 3")
+  };
+  M._.j.c = _ => {
+    _.push("_p 5")
+  };
+  M._.j.d = _ => {
+    _.push("_p 7")
+  };
+  M._.w()
 </script>

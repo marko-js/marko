@@ -1,0 +1,20 @@
+<button id=go>toggle</button><!--M_$1 a-->
+<div id=target></div>
+<script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+    S1: 7,
+    S5: "enabled",
+    S6: "--mode:off",
+    f: !1
+  }], "a0 1"];
+  ((e = document.body) => (e.classList.add("active"), e.style.setProperty(
+    "--flag", "2"), e.setAttribute("data-mode", "second")))();
+  ((e = document.getElementById("target")) => (e["0c"] ||= Array.from(e
+      .classList), e["0s"] ||= Array.from(e.style), e.classList.add(
+    "enabled"), e.style.setProperty("--mode", "off"), (M._.r ||= []).push(
+      _ => [1, {
+        "S7": ["#target", e]
+      }])))();
+  M._.w()
+</script>

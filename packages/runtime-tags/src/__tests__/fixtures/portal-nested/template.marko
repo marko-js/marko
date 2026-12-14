@@ -1,6 +1,15 @@
+<let/open=true/>
 <div id="a"/>
-<portal="#a">
-  <span>one</span>
-  <portal="#a"><span>two</span></portal>
+<if=open>
+  <portal="#a">
+    <span>one</span>
+    <portal="#a"><span>two</span></portal>
+  </portal>
+  <portal="#a"><span>three</span></portal>
+</if>
+<button id="go" onClick() { open = !open }>toggle</button>
+<portal="body">
+  <em>one</em>
+  <portal="body"><em>two</em></portal>
 </portal>
-<portal="#a"><span>three</span></portal>
+<portal="body"><em>three</em></portal>
