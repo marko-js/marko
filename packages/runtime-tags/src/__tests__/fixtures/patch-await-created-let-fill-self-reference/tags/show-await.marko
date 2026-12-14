@@ -1,0 +1,7 @@
+<await|x|=input.promise>
+  <let/b=x/>
+  <let/a={ v: b, self: () => a }/>
+  <let/seen=""/>
+  <p>${b}|${input.label}|${seen}</p>
+  <button.log onClick() { seen = `${a.v} ${a.self() === a}`; }>log</button>
+</await>

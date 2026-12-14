@@ -1,0 +1,8 @@
+// PATCH
+`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-connects-with-values/template.marko_2*content`
+{
+  "PatchCatch:#text/0": {
+    "PatchText:#text/0": "boom"
+  }
+}
+;BgI

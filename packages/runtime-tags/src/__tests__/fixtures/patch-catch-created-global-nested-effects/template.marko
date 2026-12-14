@@ -1,0 +1,23 @@
+static function boom(): never {
+  throw new Error("boom");
+}
+<try>
+  <p>${input.fail ? boom() : input.msg}</p>
+  <@catch>
+    <const/w=input.v * 10/>
+    <b>${$global.label}</b>
+    <script>console.log("catch", input.v)</script>
+    <if=input.show>
+      <i>${w}</i>
+      <script>console.log("if", input.v)</script>
+    </if>
+    <for|x| of=input.items>
+      <u>${x}</u>
+      <script>console.log("for", x, input.v)</script>
+    </for>
+    <wrap>
+      <s>${w}</s>
+      <script>console.log("content", input.v)</script>
+    </wrap>
+  </@catch>
+</try>

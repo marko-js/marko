@@ -1,0 +1,10 @@
+<let/n=1/>
+<define/Thing>
+  <return=n valueChange(v) { n = n + v }/>
+</define>
+<if=input.show>
+  <Thing/value/>
+  <span>${value}</span>
+  <button.set onClick() { value = 10 }>set</button>
+</if>
+<button.inc onClick() { n++ }>${n}</button>

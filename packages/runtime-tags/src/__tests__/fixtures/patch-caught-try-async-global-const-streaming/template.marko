@@ -1,0 +1,6 @@
+<const/filters=$global.data.filters>
+<try>
+  <await|v|=input.promise><p>${v}</p></await>
+  <@placeholder><i>wait</i></@placeholder>
+  <@catch><div><button>${filters.label}</button></div></@catch>
+</try>

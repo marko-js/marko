@@ -1,0 +1,10 @@
+// template.marko
+_shells({ a: "a !a1;D lD lD ;<form method=post><input name=title></form><h1> </h1><p> </p>" });
+var template_default = _template("a", (input) => {
+	const $scope0_reason = _scope_reason(), $cg__input_post_title = _client_guard($scope0_reason, 0);
+	const $scope0_id = _scope_id();
+	let title = input.post.title;
+	_html(`<form method=post><input${_attr_input_value($scope0_id, "a", title, _resume_scoped((_new_title) => title = _new_title, "a0", $scope0_id), 3, $cg__input_post_title << 1, 0)} name=title>${_el_mark($scope0_id, "a")}</form><h1>${_text_mark($scope0_id, "b", title, 1, $cg__input_post_title << 1, 0)}</h1><p>${_text_mark($scope0_id, "c", input.post.title, _write_guard($scope0_reason, 0), $scope0_reason, 0)}</p>`);
+	_script($scope0_id, "a1");
+	_scope($scope0_id, {});
+}, 1);

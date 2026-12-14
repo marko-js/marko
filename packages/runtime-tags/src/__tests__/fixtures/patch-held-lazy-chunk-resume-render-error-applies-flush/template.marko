@@ -1,0 +1,13 @@
+import Child from "./child.marko" with { load: "render" }
+
+static function check(count: number) {
+  if (count === 1) throw new Error("count is 1");
+  return count;
+}
+
+<let/count=0/>
+<button onClick() { count++ }>+</button>
+<Child>
+  <b>${check(count)}</b>
+  <i>${input.label}</i>
+</Child>

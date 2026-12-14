@@ -1,0 +1,8 @@
+export interface Input {
+  color: string;
+}
+<div class=input.color/>
+<script>
+  console.log("mounted", input.color);
+  $signal.onabort = () => console.log("destroyed", input.color);
+</script>

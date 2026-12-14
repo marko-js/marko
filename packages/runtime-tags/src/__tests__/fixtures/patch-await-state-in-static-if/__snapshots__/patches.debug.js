@@ -1,0 +1,8 @@
+// PATCH
+{
+  "PatchBranch:#text/0": [{
+    "PatchChild:BranchScopes:#text/0": {
+      "PatchText:#text/1": "b"
+    }
+  }]
+}

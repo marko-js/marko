@@ -1,0 +1,7 @@
+<const/fn=(n) => (n > 0 ? fn(n - 1) + input.step : 0)/>
+<pre/log/>
+<script>
+  const el = log();
+  el.textContent += (el.fn === fn ? "same:" : "new:") + fn(2) + ";";
+  el.fn = fn;
+</script>

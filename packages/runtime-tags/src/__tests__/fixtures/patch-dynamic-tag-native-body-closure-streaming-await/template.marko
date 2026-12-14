@@ -1,0 +1,12 @@
+<const/filters=$global.data.filters>
+<try>
+  <await|v|=input.promise>
+    <if=!filters><p>none</p></if>
+    <else>
+      <fold>
+        <button onClick() { document.body.dataset.out = JSON.stringify({ ...filters, on: !filters.on, v }) }>${filters.on}</button>
+      </fold>
+    </else>
+  </await>
+  <@placeholder>loading</@placeholder>
+</try>

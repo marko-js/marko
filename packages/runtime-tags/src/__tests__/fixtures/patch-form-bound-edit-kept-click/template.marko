@@ -1,0 +1,10 @@
+<let/editing=false/>
+<if=editing>
+  <let/title=input.post.title/>
+  <form method="post">
+    <input name="title" value:=title/>
+  </form>
+  <h1>${title}</h1>
+</if>
+<p>${input.post.title}</p>
+<button.open onClick() { editing = true; }>Edit</button>

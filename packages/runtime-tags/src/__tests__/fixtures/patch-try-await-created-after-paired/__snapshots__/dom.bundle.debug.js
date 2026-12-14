@@ -1,0 +1,29 @@
+// template.marko
+const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><!>`)($template$1);
+const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&%c`)("b%c");
+const $if_content__setup = ($scope) => $setup$1($scope["#childScope/0"]);
+function $setup($scope) {
+	$setup$1($scope["#childScope/0"]);
+}
+const $if = /*@__PURE__*/ _if("#text/1", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c"), $if_content__setup);
+const $input_show = ($scope, input_show) => $if($scope, input_show ? 0 : 1);
+const $input = ($scope, input) => $input_show($scope, input.show);
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);
+
+// tags/catcher.marko
+const $template = "<!><!><!>";
+const $walks = "b%c";
+const $await_content__setup__$global_label = /*@__PURE__*/ _fill_global("__tests__/tags/catcher.marko_3_$global_label#0:9", ($scope) => _text($scope["#text/0"], $scope.$global.label), "label");
+const $await_content__setup = $await_content__setup__$global_label;
+const $await_content__$params = ($scope, v) => _text($scope["#text/1"], v);
+const $catch_content = _content_resume("__tests__/tags/catcher.marko_2*content", "<s>caught</s>");
+const $await_content = /*@__PURE__*/ _await_content("#text/0", "<em><!> <!></em>", "D%c%", $await_content__setup);
+const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
+const $try_content__setup__$global_value = /*@__PURE__*/ _fill_global("__tests__/tags/catcher.marko_1_$global_value#0:7", ($scope) => $try_content__await_promise($scope, $scope.$global.value), "value");
+const $try_content__setup = ($scope) => {
+	$await_content($scope);
+	$try_content__setup__$global_value($scope);
+};
+const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content__setup, 0, $catch_content);
+const $setup = $try;
+var catcher_default = /*@__PURE__*/ _template("__tests__/tags/catcher.marko", $template, "b%c", $setup);

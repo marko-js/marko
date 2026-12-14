@@ -1,0 +1,16 @@
+{
+  "dom": {
+    "template.marko.page.mjs": {
+      "min": 11971,
+      "brotli": 5108
+    }
+  },
+  "html": {
+    "min": 422,
+    "brotli": 281
+  },
+  "patch": {
+    "min": 193,
+    "brotli": 112
+  }
+}

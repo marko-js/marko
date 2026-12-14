@@ -1,0 +1,10 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<try>
+  <if=input.show>
+    <let/content=input.content/>
+    <if=content><p>${boom("bound fill")}</p></if>
+  </if>
+  <@catch|err|><b>${(err as Error).message}</b></@catch>
+</try>

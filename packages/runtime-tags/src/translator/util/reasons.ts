@@ -20,11 +20,15 @@ import {
 import {
   isReferencedExtra,
   getCanonicalExpr,
+  getGlobalReads,
   getReferencedBindings,
+  getReferencedBindingsInFunction,
 } from "./references";
 import {
   forEachAncestorSection,
   isSameOrAncestorSection,
+  type ParamReasonGroup,
+  revisitCallers,
   type Section,
   StructureKind,
   type StructureOp,
@@ -32,6 +36,7 @@ import {
 import { ensureSectionSlot, ensureSlot, type Slot, SlotKind } from "./slots";
 import {
   ALWAYS,
+  globalSources,
   mergeSources,
   type Sources,
   sourcesUtil,
@@ -59,6 +64,12 @@ export function addReason(slot: Slot, reason: undefined | false | Reason) {
   }
 }
 
+// A read by work a changed `$global` key re-runs.
+export function addRerunReason(slot: Slot, reason: Reason) {
+  if (reason.global) slot.globalRerun = true;
+  addReason(slot, reason);
+}
+
 export function addAlwaysReason(binding: Binding) {
   addReason(ensureSlot(binding), ALWAYS);
 }
@@ -75,8 +86,9 @@ export function addOwnerReason(
   if (reason) forEachAncestorSection(from, to, addOwnerSlotReason, reason);
 }
 
+// Client code reads `$global` from its object, never through an owner link.
 function addOwnerSlotReason(section: Section, reason: Reason) {
-  addReason(ensureSectionSlot(section, SlotKind.Owner), reason);
+  addRerunReason(ensureSectionSlot(section, SlotKind.Owner), reason);
 }
 
 // A reason as `section` guards it: a param of a `<define>` body it cannot
@@ -122,9 +134,14 @@ export function isStateReason(reason: undefined | Reason): reason is Sources {
 
 export function getSourcesForExpr(expr: t.NodeExtra) {
   const root = getCanonicalExpr(expr);
-  return isReferencedExtra(root)
-    ? getSourcesForReferencedBindings(getReferencedBindings(root))
-    : undefined;
+  if (isReferencedExtra(root)) {
+    const sources = getSourcesForReferencedBindings(
+      getReferencedBindings(root),
+    );
+    return getGlobalReads(root)
+      ? mergeSources(globalSources, sources)
+      : sources;
+  }
 }
 
 export function getSourcesForExprs(exprs: Opt<t.NodeExtra>) {
@@ -141,6 +158,12 @@ export function getCallSiteSources(
   params: Opt<ParamBinding>,
 ) {
   return reduce(params, mergeCallSiteSources, undefined, exprs);
+}
+
+// The sources of a call site's expressions, plus what a function among them reads when invoked:
+// where a group updates from, not what makes the function anew.
+export function getPassedSources(exprs: Opt<t.NodeExtra>) {
+  return reduce(exprs, mergePassedSources);
 }
 
 // What reruns the call site expressions passing content to the bindings that
@@ -179,6 +202,13 @@ function mergeCallSiteSources(
   return mergeSources(
     sources,
     getSourcesForExprs(mapParamBindingToExpr(exprs, param)),
+  );
+}
+
+function mergePassedSources(sources: Sources | undefined, expr: t.NodeExtra) {
+  return mergeSources(
+    mergeExprSources(sources, expr),
+    getSourcesForReferencedBindings(getReferencedBindingsInFunction(expr)),
   );
 }
 
@@ -319,4 +349,19 @@ function addNodeReason(reasons: Reasons | undefined, op: StructureOp) {
 let reasonsVersion = 0;
 export function getReasonsVersion() {
   return reasonsVersion;
+}
+
+// Exists as the single point of adding structural params: call sites roll
+// them up from their callees', so a new one revisits its callers.
+export function addStructuralParams(
+  section: Section,
+  params: ParamReasonGroup,
+) {
+  if (!bindingUtil.isSuperset(section.structuralParams, params)) {
+    revisitCallers(section);
+    section.structuralParams = bindingUtil.union(
+      section.structuralParams,
+      params,
+    );
+  }
 }

@@ -1,0 +1,7 @@
+import Inner from "./inner.marko" with { load: "render" }
+
+<let/n=0/>
+<section>
+  <button.outer onClick() { n++ }>${n}</button>
+  <Inner label=input.label n=n/>
+</section>

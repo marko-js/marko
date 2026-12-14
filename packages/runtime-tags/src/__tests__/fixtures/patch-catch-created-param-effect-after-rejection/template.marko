@@ -1,0 +1,12 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<let/label="label"/>
+<button.rename onClick() { label += "!" }>rename</button>
+<if=input.fail>
+  <let/open=true/>
+  <if=open>
+    <p>${boom("client")}</p>
+  </if>
+</if>
+<panel label=label error=input.error/>

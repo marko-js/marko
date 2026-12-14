@@ -1,0 +1,27 @@
+<!--M_]1 #text/0--><button>t</button><!--M_$1 #button/1--><!--M_[-->
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+    input_outer: (p => p = new Promise((f, r) => _.a = {
+      f,
+      r(e) {
+        p.catch(_ => 0);
+        r(e)
+      }
+    }))(),
+    input_label: "a",
+    open: !0,
+    "ClosureScopes:input_label/10": new Set
+  }]];
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<!--M_[--><span>a<!--M_$3 #text/0--></span><!--M_]2 #text/0 3--><!--M_]1 #text/2 2-->
+<script>
+  M._.r.push(_ => (_.a.f(1), 0),
+    "packages/runtime-tags/src/__tests__/fixtures/patch-late-member-after-rejection/template.marko_2_input_label#0:7/subscribe 3 packages/runtime-tags/src/__tests__/fixtures/patch-late-member-after-rejection/template.marko_0 1"
+    );
+  M._.w()
+</script>

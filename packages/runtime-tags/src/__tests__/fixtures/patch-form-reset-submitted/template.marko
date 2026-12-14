@@ -1,0 +1,21 @@
+<let/text=input.text/>
+<let/agree=input.agree/>
+<let/size=input.size/>
+<let/color=input.color/>
+<form method="POST" action="/save">
+  <input name="plain" value=input.plain/>
+  <text-field name="wrapped" value=input.wrapped/>
+  <choice-fields agree=input.agree size=input.size color=input.color/>
+  <input name="text" value:=text/>
+  <input type="checkbox" name="agree" checked:=agree/>
+  <input type="radio" name="size" value="s" checkedValue:=size/>
+  <input type="radio" name="size" value="m" checkedValue:=size/>
+  <select name="color" value:=color>
+    <option value="red">red</option>
+    <option value="blue">blue</option>
+  </select>
+  <button>save</button>
+  <button type="reset">reset</button>
+</form>
+<a href="/other">other</a>
+<p>${text} ${agree} ${size} ${color}</p>

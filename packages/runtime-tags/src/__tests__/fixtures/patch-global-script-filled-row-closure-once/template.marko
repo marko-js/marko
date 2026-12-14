@@ -1,0 +1,8 @@
+<let/count=2/>
+<button onClick() { count++ }>add</button>
+<for|i| until=count>
+  <script>
+    globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+    console.log("effect", i, $global.brand, input.label);
+  </script>
+</for>

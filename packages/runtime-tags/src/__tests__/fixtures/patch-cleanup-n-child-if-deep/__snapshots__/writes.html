@@ -1,0 +1,37 @@
+<button id=outer>Toggle Outer</button><!--M_$1 a--><button id=middle>Toggle
+  Middle</button><!--M_$1 b--><button id=inner>Toggle
+  Inner</button><!--M_$1 c-->
+<pre></pre><!--M_$1 d-->
+<div>
+  <div>Outer a</div><span>Outer a</span>
+  <p>Outer a</p>
+  <div>
+    <div>Middle a</div><span>Middle a</span>
+    <p>Middle a</p><!--M_[-->
+    <div>Inner a</div><span>Inner a</span>
+    <p>Inner a</p><!--M_]4 b 6-->
+  </div><!--M_|2 b 4-->
+</div><!--M_|1 e 2-->
+<script>
+  WALKER_RUNTIME("M")("_").n = "b";
+  M._.r = [_ => [1, {
+    f: !0,
+    g: !0,
+    h: !0,
+    i: _.a = _(1, "a0"),
+    k: new Set([_(4)])
+  }, 1, {
+    f: "Outer",
+    g: _.a,
+    G: 2
+  }, 1, {
+    f: "Middle",
+    g: _.a,
+    G: 4
+  }, 1, {
+    f: "Inner",
+    g: _.a,
+    G: 6
+  }], "b0 3 5 7 a2 1"];
+  M._.w()
+</script>

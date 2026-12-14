@@ -1,0 +1,4 @@
+<for|item| of=input.items by="id">
+  <p>${item.id}</p>
+  <if=input.show><${`x-probe`} data-id=item.id/></if>
+</for>

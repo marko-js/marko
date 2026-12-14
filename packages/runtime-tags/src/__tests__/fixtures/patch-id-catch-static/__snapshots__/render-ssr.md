@@ -1,0 +1,209 @@
+# Render `{"promise":{}}`
+```html
+<p>
+  ok
+</p>
+```
+
+# Update `{"promise":{"value":{}}}`
+```html
+<label
+  for="sM_0A"
+>
+  row
+</label>
+<input
+  id="sM_0A"
+/>
+<label
+  for="sM_0B"
+>
+  branch
+</label>
+<input
+  id="sM_0B"
+/>
+<label
+  for="sM_0TA"
+>
+  caught
+</label>
+<input
+  id="sM_0TA"
+/>
+<label
+  for="sM_1A"
+>
+  row
+</label>
+<input
+  id="sM_1A"
+/>
+<label
+  for="sM_1B"
+>
+  branch
+</label>
+<input
+  id="sM_1B"
+/>
+<label
+  for="sM_1TA"
+>
+  caught
+</label>
+<input
+  id="sM_1TA"
+/>
+<label
+  for="sM_gaC"
+>
+  row
+</label>
+<input
+  id="sM_gaC"
+/>
+<label
+  for="sM_gaD"
+>
+  branch
+</label>
+<input
+  id="sM_gaD"
+/>
+<label
+  for="sM_gaUA"
+>
+  caught
+</label>
+<input
+  id="sM_gaUA"
+/>
+<label
+  for="sM_gbC"
+>
+  row
+</label>
+<input
+  id="sM_gbC"
+/>
+<label
+  for="sM_gbD"
+>
+  branch
+</label>
+<input
+  id="sM_gbD"
+/>
+<label
+  for="sM_gbUA"
+>
+  caught
+</label>
+<input
+  id="sM_gbUA"
+/>
+<label
+  for="sM_0E"
+>
+  row
+</label>
+<input
+  id="sM_0E"
+/>
+<label
+  for="sM_0F"
+>
+  branch
+</label>
+<input
+  id="sM_0F"
+/>
+<label
+  for="sM_0VA"
+>
+  caught
+</label>
+<input
+  id="sM_0VA"
+/>
+<label
+  for="sM_1E"
+>
+  row
+</label>
+<input
+  id="sM_1E"
+/>
+<label
+  for="sM_1F"
+>
+  branch
+</label>
+<input
+  id="sM_1F"
+/>
+<label
+  for="sM_1VA"
+>
+  caught
+</label>
+<input
+  id="sM_1VA"
+/>
+<label
+  for="sM_0G"
+>
+  row
+</label>
+<input
+  id="sM_0G"
+/>
+<label
+  for="sM_0H"
+>
+  branch
+</label>
+<input
+  id="sM_0H"
+/>
+<label
+  for="sM_0WA"
+>
+  caught
+</label>
+<input
+  id="sM_0WA"
+/>
+<label
+  for="sM_1G"
+>
+  row
+</label>
+<input
+  id="sM_1G"
+/>
+<label
+  for="sM_1H"
+>
+  branch
+</label>
+<input
+  id="sM_1H"
+/>
+<label
+  for="sM_1WA"
+>
+  caught
+</label>
+<input
+  id="sM_1WA"
+/>
+```
+## Change
+```
+REMOVE: p
+INSERT: label:nth-of-type(1), #sM_0A, label:nth-of-type(2), #sM_0B, label:nth-of-type(3), #sM_0TA, label:nth-of-type(4), #sM_1A, label:nth-of-type(5), #sM_1B, label:nth-of-type(6), #sM_1TA, label:nth-of-type(7), #sM_gaC, label:nth-of-type(8), #sM_gaD, label:nth-of-type(9), #sM_gaUA, label:nth-of-type(10), #sM_gbC, label:nth-of-type(11), #sM_gbD, label:nth-of-type(12), #sM_gbUA, label:nth-of-type(13), #sM_0E, label:nth-of-type(14), #sM_0F, label:nth-of-type(15), #sM_0VA, label:nth-of-type(16), #sM_1E, label:nth-of-type(17), #sM_1F, label:nth-of-type(18), #sM_1VA, label:nth-of-type(19), #sM_0G, label:nth-of-type(20), #sM_0H, label:nth-of-type(21), #sM_0WA, label:nth-of-type(22), #sM_1G, label:nth-of-type(23), #sM_1H, label:nth-of-type(24), #sM_1WA
+```
+
+# Update check

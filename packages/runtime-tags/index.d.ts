@@ -113,6 +113,13 @@ declare global {
         reference: Node,
         position?: "afterbegin" | "afterend" | "beforebegin" | "beforeend",
       ): Marko.MountedTemplate<typeof input, Return>;
+
+      /** Render the page's patch for a navigation's request `headers` (on the server, compiled with `patches`).
+       * @experimental The patch protocol may change in a minor release. */
+      abstract patch(
+        input: Marko.TemplateInput<Input>,
+        headers?: Headers,
+      ): Marko.RenderedTemplate;
       /** @marko-overload-end */
     }
 

@@ -1,0 +1,9 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/open=true/>
+<define/Panel|{ unit }|>
+  <await|v|=resolveAfter($global.brand + unit, 1)>
+    <em>${v}</em>
+  </await>
+</define>
+<if=open><Panel unit="km"/></if>
+<button.toggle onClick() { open = !open }>toggle</button>
