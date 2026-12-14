@@ -1,5 +1,5 @@
 // PATCH
-[`a1 Pa=a3;b%;<!><!><!>`, `a3 Pa=a2=1;b%;<!><!><!>`, `a2 a0 a7;D ;<span> </span>`, `a4 !a5; b%;<button>set</button><!><!>`]
+[`a1 Pa=a3;b%;<!><!><!>`, `a3 Pa=a2;b%;<!><!><!>`, `a2 a0 a7;D ;<span> </span>`, `a4 !a5; b%;<button>set</button><!><!>`]
 {
   ba: [{
     lb: [{

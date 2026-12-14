@@ -9,11 +9,7 @@ const $setup = [[[
 _shells({
 	"__tests__/template.marko_3*content": "__tests__/template.marko_3*content,<em>static</em>",
 	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content",
-	"__tests__/template.marko_1*content": [[[[
-		"PatchAwaitBody:#text/0",
-		"__tests__/template.marko_3*content",
-		"1"
-	]]], ";b%;<!><!><!>"],
+	"__tests__/template.marko_1*content": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_3*content"]]], ";b%;<!><!><!>"],
 	"__tests__/template.marko": [$setup, ";E l%;<main><p> </p><!></main>"]
 });
 var template_default = _template("__tests__/template.marko", (input) => {
@@ -27,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_await($scope1_id, "#text/0", $global$1.promise, (v) => {
 			const $scope3_id = _scope_id();
 			_html("<em>static</em>");
-		}, 1, 0, 0, 0, 0, 0, 1);
+		}, 1);
 		_fill_global_subscribe("__tests__/template.marko_1_$global_promise#0:9", $scope1_id);
 	}, void 0, () => {
 		_scope_reason();

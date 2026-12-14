@@ -5,11 +5,7 @@ const $setup = [[], ["__tests__/template.marko_0"]];
 _shells({
 	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content __tests__/template.marko_2_count#0:6/subscribe __tests__/template.marko_2_count#0:6_value#2/setup;D ;<span> </span>",
 	"__tests__/template.marko": "__tests__/template.marko !__tests__/template.marko_0; bD l%;<button>set</button><p> </p><!><!>",
-	"__tests__/template.marko_1*shell": [[[[
-		"PatchAwaitBody:#text/0",
-		"__tests__/template.marko_2*content",
-		"1"
-	]]], ";b%;<!><!><!>"]
+	"__tests__/template.marko_1*shell": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_2*content"]]], ";b%;<!><!><!>"]
 });
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $cg__input_label = _client_guard($scope0_reason, 0);
@@ -27,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_unfilled_if($scope0_reason, 0) && $cg__input_label && _patch_subscribe($scope2_id, "__tests__/template.marko_2_input_label#0:5/subscribe");
 			_script($scope2_id, "__tests__/template.marko_2_input_label#0:5_value#2", 1, $fg__input_label, $fg__input_label && "^^input_label", "__tests__/template.marko_2_input_label#0:5_value#2/setup", $scope0_reason, 0);
 			_subscribe($count__closures, _subscribe(_unfilled_if($scope0_reason, 0) && $input_label__closures, _scope($scope2_id, { value }, "__tests__/template.marko", "6:4", { value: "6:10" }), $cg__input_label && "__tests__/template.marko_2_input_label#0:5/subscribe"), "__tests__/template.marko_2_count#0:6/subscribe");
-		}, 1, 0, 0, 0, 0, 0, 1);
+		}, 1, 0, 0, 0, 0, 0);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2");
 	}, 0, $scope0_id, "#text/2", 1, 1, 1, 0, 0, "__tests__/template.marko_1*shell", 0, 0);
 	_script($scope0_id, "__tests__/template.marko_0");

@@ -16,11 +16,7 @@ const $walks = "b%c";
 const $setup = [[]];
 _shells({
 	"__tests__/template.marko_4*content": "__tests__/template.marko_4*content __tests__/template.marko_4_n#2:1/subscribe;D ;<p> </p>",
-	"__tests__/template.marko_3*content": [[[[
-		"PatchAwaitBody:#text/0",
-		"__tests__/template.marko_4*content",
-		"1"
-	]]], ";b%;<!><!><!>"],
+	"__tests__/template.marko_3*content": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_4*content"]]], ";b%;<!><!><!>"],
 	"__tests__/template.marko_2*content": [[[[
 		"PatchTryBody:#text/0",
 		"__tests__/template.marko_3*content",
@@ -53,7 +49,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					const $scope4_id = _scope_id();
 					_html(`<p>${_text_mark($scope4_id, "#text/0", n)}</p>`);
 					_subscribe($wrap_content__n__closures, _scope($scope4_id, {}, "__tests__/template.marko", "7:8"), "__tests__/template.marko_4_n#2:1/subscribe");
-				}, 1, 0, 0, 0, 0, 0, 1);
+				}, 1, 0, 0, 0, 0, 0);
 				_scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "6:6");
 			}, () => {
 				_scope_reason();

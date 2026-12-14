@@ -4,11 +4,7 @@ const q = Promise.resolve("w");
 const $setup = [[["Pa", "a4"]]];
 _shells({
 	a3: "a3,",
-	a4: [[[[
-		"Pa",
-		"a3",
-		"1"
-	]]], ";b%;<!><!><!>"],
+	a4: [[[["Pa", "a3"]]], ";b%;<!><!><!>"],
 	a: [$setup, ";b%;<!><!><!>"]
 });
 var template_default = _template("a", (input) => {
@@ -29,7 +25,7 @@ var template_default = _template("a", (input) => {
 				c: twice
 			}), $cg__input_n && "a1", 0);
 			_resume_branch($scope2_id);
-		}, 1, 0, 1, 0, 0, 0, 1);
+		}, 1, 0, 1, 0, 0, 0);
 		_patch_write($scope1_id, "wc", v, 1);
 		_scope($scope1_id, { c: v });
 	}, 1, 0, 1, 0, 0, 0);

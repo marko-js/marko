@@ -1,10 +1,6 @@
 // template.marko
 const p = Promise.resolve("v");
-const $setup = [[[
-	"Pa",
-	"a3",
-	"1"
-]]];
+const $setup = [[["Pa", "a3"]]];
 _shells({
 	a3: "a3,",
 	a: [$setup, ";b%;<!><!><!>"]
@@ -25,6 +21,6 @@ var template_default = _template("a", (input) => {
 			c: twice
 		}), $cg__input_n && "a1", 0);
 		_resume_branch($scope1_id);
-	}, 1, 0, 1, 0, 0, 0, 1);
+	}, 1, 0, 1, 0, 0, 0);
 	_scope($scope0_id, { e: _write_if($scope0_reason, 0) && _unfilled_if($scope0_reason, 0) && $input_n__closures });
 }, 1);

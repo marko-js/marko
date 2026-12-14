@@ -1,11 +1,7 @@
 // template.marko
 _shells({
 	a2: "a2 a0 a6;D ;<span> </span>",
-	a3: [[[[
-		"Pa",
-		"a2",
-		"1"
-	]]], ";b%;<!><!><!>"],
+	a3: [[[["Pa", "a2"]]], ";b%;<!><!><!>"],
 	a: "a !a4; bD l%;<button>set</button><p> </p><!><!>",
 	a1: [[[["Pa", "a3"]]], ";b%;<!><!><!>"]
 });
@@ -24,7 +20,7 @@ var template_default = _template("a", (input) => {
 				_html(`<span>${_text_mark($scope3_id, "a", count + next)}</span>`);
 				_patch_write($scope3_id, "wc", next, 1);
 				_subscribe($count__closures, _scope($scope3_id, { c: next }), "a0");
-			}, 1, 0, 0, 0, 0, 0, 1);
+			}, 1, 0, 0, 0, 0, 0);
 			_scope($scope2_id, {});
 		}, 1, 0, 0, 0, 0, 0);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });

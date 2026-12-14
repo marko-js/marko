@@ -5,11 +5,7 @@ const $setup = [[], ["__tests__/template.marko_0"]];
 _shells({
 	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content __tests__/template.marko_2_count#0:5/subscribe __tests__/template.marko_2_count#0:5_value#2/setup;D ;<span> </span>",
 	"__tests__/template.marko": "__tests__/template.marko !__tests__/template.marko_0; b%;<button>set</button><!><!>",
-	"__tests__/template.marko_1*shell": [[[[
-		"PatchAwaitBody:#text/0",
-		"__tests__/template.marko_2*content",
-		"1"
-	]]], ";b%;<!><!><!>"]
+	"__tests__/template.marko_1*shell": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_2*content"]]], ";b%;<!><!><!>"]
 });
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
@@ -25,7 +21,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_html(`<span>${_text_mark($scope2_id, "#text/0", count + value)}</span>`);
 				_patch_write($scope2_id, "PatchWrite:value", value, 1);
 				_subscribe($count__closures, _scope($scope2_id, { value }, "__tests__/template.marko", "5:4", { value: "5:10" }), "__tests__/template.marko_2_count#0:5/subscribe");
-			}, 1, 0, 0, 0, 0, 0, 1);
+			}, 1, 0, 0, 0, 0, 0);
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2");
 			return 0;
 		}

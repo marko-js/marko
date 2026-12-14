@@ -91,7 +91,6 @@ UPDATE: .edit::text@0 "" => "M"
 UPDATE: .edit::text@0 "L" => "M"
 UPDATE: .edit::text@2 "" => "settled"
 UPDATE: i::text@0 "" => "M"
-UPDATE: i::text@0 "L" => "M"
 UPDATE: i::text@2 "" => "none"
 ```
 

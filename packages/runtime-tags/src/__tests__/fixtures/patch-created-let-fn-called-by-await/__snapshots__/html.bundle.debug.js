@@ -5,11 +5,7 @@ const $setup = [[]];
 _shells({
 	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content __tests__/template.marko_2_add#1:3/subscribe __tests__/template.marko_2_add#1:3_value#2/setup;D ;<span> </span>",
 	"__tests__/template.marko": "__tests__/template.marko;b%;<!><!><!>",
-	"__tests__/template.marko_1*shell": [[[[
-		"PatchAwaitBody:#text/1",
-		"__tests__/template.marko_2*content",
-		"1"
-	]], ["__tests__/template.marko_1"]], "; b%;<button>set</button><!><!>"]
+	"__tests__/template.marko_1*shell": [[[["PatchAwaitBody:#text/1", "__tests__/template.marko_2*content"]], ["__tests__/template.marko_1"]], "; b%;<button>set</button><!><!>"]
 });
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
@@ -26,7 +22,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_html(`<span>${_text_mark($scope2_id, "#text/0", add(value))}</span>`);
 				_patch_write($scope2_id, "PatchWrite:value", value, 1);
 				_subscribe($if_content__add__closures, _scope($scope2_id, { value }, "__tests__/template.marko", "6:4", { value: "6:10" }), "__tests__/template.marko_2_add#1:3/subscribe");
-			}, 1, 0, 0, 0, 0, 0, 1);
+			}, 1, 0, 0, 0, 0, 0);
 			_script($scope1_id, "__tests__/template.marko_1");
 			_patch_let($scope1_id, "__tests__/template.marko_1_n#2/fill", n);
 			_scope($scope1_id, { "ClosureScopes:add/4": $if_content__add__closures }, "__tests__/template.marko", "2:2");

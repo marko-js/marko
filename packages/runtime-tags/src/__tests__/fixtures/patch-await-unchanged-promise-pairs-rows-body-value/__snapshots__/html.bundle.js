@@ -2,11 +2,7 @@
 _shells({
 	a5: "a5,",
 	a: "a;b%;<!><!><!>",
-	a4: [[[[
-		"Pa",
-		"a5",
-		"1"
-	]]], ";b%;<!><!><!>"]
+	a4: [[[["Pa", "a5"]]], ";b%;<!><!><!>"]
 });
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $cg__input_n = _client_guard($scope0_reason, 0), $wi__input_n = _write_if($scope0_reason, 0);
@@ -27,7 +23,7 @@ var template_default = _template("a", (input) => {
 				d: t
 			}), $cg__input_n && "a1", 0);
 			_resume_branch($scope2_id);
-		}, 1, 0, 0, 0, 0, 0, 1);
+		}, 1, 0, 0, 0, 0, 0);
 		$wi__input_n && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, 0, $scope0_id, "a", 1, 1, 1, 0, 0, "a4", 0, 0);
 	_scope($scope0_id, { e: $wi__input_n && _unfilled_if($scope0_reason, 0) && $input_n__closures });

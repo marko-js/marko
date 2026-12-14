@@ -7,7 +7,7 @@
     "template.marko.page.mjs": {
       "total": {
         "min": 4381,
-        "brotli": 2107
+        "brotli": 2101
       },
       "files": {
         "child.marko": 430,
@@ -16,15 +16,15 @@
     },
     "lazy-child.mjs": {
       "min": 313,
-      "brotli": 207
+      "brotli": 210
     },
     "v:lazy-child.marko.setup.mjs": {
       "min": 100,
       "brotli": 96
     },
     "shared": {
-      "min": 11436,
-      "brotli": 5193
+      "min": 11426,
+      "brotli": 5177
     }
   },
   "html": {

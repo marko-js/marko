@@ -7,11 +7,7 @@ const $setup = [[[
 _shells({
 	a2: "a2,<em>static</em>",
 	a1: "a1",
-	a3: [[[[
-		"Pa",
-		"a2",
-		"1"
-	]]], ";b%;<!><!><!>"],
+	a3: [[[["Pa", "a2"]]], ";b%;<!><!><!>"],
 	a: [$setup, ";E l%;<main><p> </p><!></main>"]
 });
 var template_default = _template("a", (input) => {
@@ -25,7 +21,7 @@ var template_default = _template("a", (input) => {
 		_await($scope1_id, "a", $global$1.promise, (v) => {
 			_scope_id();
 			_html("<em>static</em>");
-		}, 1, 0, 0, 0, 0, 0, 1);
+		}, 1);
 		_fill_global_subscribe("a0", $scope1_id);
 	}, void 0, () => {
 		_scope_reason();

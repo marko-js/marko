@@ -1,9 +1,5 @@
 // template.marko
-const $setup = [[[
-	"Pc",
-	"a3",
-	"1"
-]], ["a1"]];
+const $setup = [[["Pc", "a3"]], ["a1"]];
 _shells({
 	a3: "a3 a0 a4;D ;<span> </span>",
 	a: [$setup, "; bD l%;<button>set</button><p> </p><!><!>"]
@@ -19,7 +15,7 @@ var template_default = _template("a", (input) => {
 		_html(`<span>${_text_mark($scope1_id, "a", count + value)}</span>`);
 		_patch_write($scope1_id, "wc", value, 1);
 		_subscribe($count__closures, _scope($scope1_id, { c: value }), "a0");
-	}, 1, 0, 1, 0, 0, 0, 1);
+	}, 1, 0, 1, 0, 0, 0);
 	_script($scope0_id, "a1");
 	_patch_let($scope0_id, "a2", count);
 	_scope($scope0_id, { h: $count__closures });

@@ -10,8 +10,8 @@
     },
     "route-pg.mjs": {
       "total": {
-        "min": 2819,
-        "brotli": 1317
+        "min": 2846,
+        "brotli": 1334
       },
       "files": {
         "tags/tab-editor.marko": 288,

@@ -6,11 +6,7 @@ const q = Promise.resolve("w");
 const $setup = [[["PatchAwaitBody:#text/0", "__tests__/template.marko_1*content"]]];
 _shells({
 	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content,",
-	"__tests__/template.marko_1*content": [[[[
-		"PatchAwaitBody:#text/0",
-		"__tests__/template.marko_2*content",
-		"1"
-	]]], ";b%;<!><!><!>"],
+	"__tests__/template.marko_1*content": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_2*content"]]], ";b%;<!><!><!>"],
 	"__tests__/template.marko": [$setup, ";b%;<!><!><!>"]
 });
 var template_default = _template("__tests__/template.marko", (input) => {
@@ -34,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				twice: "5:12"
 			}), $cg__input_n && "__tests__/template.marko_2_input_n#0:3/subscribe", 0);
 			_resume_branch($scope2_id);
-		}, 1, 0, 1, 0, 0, 0, 1);
+		}, 1, 0, 1, 0, 0, 0);
 		_patch_write($scope1_id, "PatchWrite:v", v, 1);
 		_scope($scope1_id, { v }, "__tests__/template.marko", "3:2", { v: "3:8" });
 	}, 1, 0, 1, 0, 0, 0);

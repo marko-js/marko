@@ -2,11 +2,7 @@
 _shells({
 	a5: "a5 a3 a8;D ;<span> </span>",
 	a: "a !a6; bD l%;<button>set</button><p> </p><!><!>",
-	a4: [[[[
-		"Pa",
-		"a5",
-		"1"
-	]]], ";b%;<!><!><!>"]
+	a4: [[[["Pa", "a5"]]], ";b%;<!><!><!>"]
 });
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $cg__input_label = _client_guard($scope0_reason, 0);
@@ -24,7 +20,7 @@ var template_default = _template("a", (input) => {
 			_unfilled_if($scope0_reason, 0) && $cg__input_label && _patch_subscribe($scope2_id, "a1");
 			_script($scope2_id, "a0", 1, $fg__input_label, $fg__input_label && "^^f", "a2", $scope0_reason, 0);
 			_subscribe($count__closures, _subscribe(_unfilled_if($scope0_reason, 0) && $input_label__closures, _scope($scope2_id, { c: value }), $cg__input_label && "a1"), "a3");
-		}, 1, 0, 0, 0, 0, 0, 1);
+		}, 1, 0, 0, 0, 0, 0);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, 0, $scope0_id, "c", 1, 1, 1, 0, 0, "a4", 0, 0);
 	_script($scope0_id, "a6");
