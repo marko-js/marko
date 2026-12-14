@@ -1395,6 +1395,11 @@ export interface RegisteredFnExtra extends ReferencedExtra, t.FunctionExtra {
   reason: Reason;
 }
 
+// A function bound to its render's scope or to a scope holding its locals.
+export function isScopeBoundFn(fn: t.FunctionExtra) {
+  return !!(fn.referencesScope || fn.referencedLocalBindingsInFunction);
+}
+
 export function isRegisteredFnExtra(
   extra: t.NodeExtra | undefined,
 ): extra is RegisteredFnExtra {
