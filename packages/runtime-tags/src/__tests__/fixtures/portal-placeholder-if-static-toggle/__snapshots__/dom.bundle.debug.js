@@ -28,7 +28,7 @@ const $if_content__setup = ($scope) => {
 	_debug_portal_class_add(document.body, "dark");
 	_portal_with($scope, "#slot", (el) => $if_content__portal($scope, el));
 };
-const $if_content__portal = /*@__PURE__*/ _portal("#portal/1", "<span class=ph-body>spinner</span>");
+const $if_content__portal = /*@__PURE__*/ _portal("<span class=ph-body>spinner</span>");
 const $placeholder_content__if = /*@__PURE__*/ _if("#text/1", 0, 0, $if_content__setup);
 const $placeholder_content__on = /*@__PURE__*/ _let("on/2", ($scope) => $placeholder_content__if($scope, $scope.on ? 0 : 1));
 const $placeholder_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {

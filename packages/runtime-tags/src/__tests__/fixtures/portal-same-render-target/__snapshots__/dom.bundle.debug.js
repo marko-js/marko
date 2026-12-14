@@ -18,13 +18,14 @@ const $if_content__slotId = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => 
 		$scope["Portal:0"] = el;
 		_debug_portal_class_add(el, "ready");
 	}
-	$if_content__portal($scope, el);
+	_portal_move($scope, "BranchScopes:#portal/1", el);
 }));
 const $if_content__setup = ($scope) => {
 	$if_content__slotId._($scope);
+	$scope["BranchScopes:#portal/1"] = $if_content__portal;
 	_portal_cleanup($scope, $portal_cleanup);
 };
-const $if_content__portal = /*@__PURE__*/ _portal("#portal/1", "<span class=inner>Teleported</span>");
+const $if_content__portal = /*@__PURE__*/ _portal("<span class=inner>Teleported</span>");
 const $slotId = /*@__PURE__*/ _const("slotId", ($scope) => _attr($scope["#div/0"], "id", $scope.slotId));
 const $if = /*@__PURE__*/ _if("#text/1", 0, 0, $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/4", ($scope) => $if($scope, $scope.show ? 0 : 1));

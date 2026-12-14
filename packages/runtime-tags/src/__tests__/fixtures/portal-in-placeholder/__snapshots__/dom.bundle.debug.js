@@ -17,7 +17,7 @@ function $portal_cleanup2($scope) {
 _script("__tests__/template.marko_4_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $portal_content2__v = /*@__PURE__*/ _closure_get("v/5", ($scope) => _text($scope["#text/0"], $scope._.v));
 const $portal_content2__setup = $portal_content2__v;
-const $await_content__portal = /*@__PURE__*/ _portal("#portal/2", "<div class=loaded-banner> </div>", "D ", $portal_content2__setup);
+const $await_content__portal = /*@__PURE__*/ _portal("<div class=loaded-banner> </div>", "D ", $portal_content2__setup);
 const $await_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_class_add(document.body, "is-loaded");
@@ -27,7 +27,7 @@ const $await_content__setup = ($scope) => {
 };
 const $await_content__v = /*@__PURE__*/ _const("v", ($scope) => _text($scope["#text/0"], $scope.v));
 const $await_content__$params = $await_content__v;
-const $placeholder_content__portal = /*@__PURE__*/ _portal("#portal/1", "<div class=loading-banner>Loading...</div>");
+const $placeholder_content__portal = /*@__PURE__*/ _portal("<div class=loading-banner>Loading...</div>");
 const $placeholder_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.body, "is-loading");

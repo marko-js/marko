@@ -96,6 +96,7 @@ export {
   _portal_class_cleanup,
   _portal_class_item,
   _portal_cleanup,
+  _portal_move,
   _portal_on,
   _portal_on_move,
   _portal_query,

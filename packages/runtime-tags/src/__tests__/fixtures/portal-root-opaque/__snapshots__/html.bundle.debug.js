@@ -6,7 +6,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let sty = "color: red";
 	const $portal_class = _portal_class("body", cls);
 	const $portal_style = _portal_style("body", sty);
-	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#1/portal", $portal_class || $portal_style, {
+	_portal_resume($scope0_id, 0, $portal_class || $portal_style, {
 		"Portal:0": $portal_class,
 		"Portal:1": $portal_style
 	}, 1);

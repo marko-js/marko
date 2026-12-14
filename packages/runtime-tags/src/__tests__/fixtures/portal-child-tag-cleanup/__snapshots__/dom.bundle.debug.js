@@ -38,7 +38,6 @@ function $portal_cleanup($scope) {
 	const el = document.body;
 	el.classList.remove("other");
 }
-_script("__tests__/template.marko_0_#portal_resume#2/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $if_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	$input_on($scope["#childScope/0"], true);

@@ -1,0 +1,7 @@
+<let/target="#a"/>
+<div id="a"/>
+<div id="b"/>
+<portal=target>
+  <span>Content: ${input.item.toString()}</span>
+</portal>
+<button onClick(){ target = target === "#a" ? "#b" : "#a" }>Move</button>

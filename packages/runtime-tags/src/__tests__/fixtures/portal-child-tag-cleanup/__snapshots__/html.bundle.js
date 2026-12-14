@@ -17,7 +17,6 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let show = true;
 	_portal_class("body", "other");
-	_portal_resume($scope0_id, "a0", 1);
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
@@ -32,6 +31,6 @@ var template_default = _template("a", (input) => {
 		}
 	}, $scope0_id, "a", 1, 1, 0, 0, 1);
 	_html(`<button id=toggle>Toggle</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { d: show });
 }, 1);

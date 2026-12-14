@@ -17,7 +17,7 @@ const $placeholder_content__setup = ($scope) => {
 	_debug_portal_class_add(document.body, "loading");
 };
 const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "<span>loading</span>", 0, $placeholder_content__setup);
-const $try_content__portal = /*@__PURE__*/ _portal("#portal/2", "<div class=pb>early</div>");
+const $try_content__portal = /*@__PURE__*/ _portal("<div class=pb>early</div>");
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<span> </span>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $try_content__setup = ($scope) => {

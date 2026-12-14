@@ -5,7 +5,6 @@ function $portal_cleanup($scope) {
 	const el = document.body;
 	if ($scope["Portal:0"] & 1) el.classList.remove("dark");
 }
-_script("__tests__/template.marko_0_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope._, false);
 }));

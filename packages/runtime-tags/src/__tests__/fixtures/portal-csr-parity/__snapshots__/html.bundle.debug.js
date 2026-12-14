@@ -10,9 +10,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("<div id=slot></div>");
 	_portal_class("html", "app");
 	const $portal_mask = _portal_class_item("html", "is-active", active) | _portal_attr("html", "data-mode", active ? "on" : "off") << 1;
-	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#4/portal", 1, { "Portal:0": $portal_mask }, 1);
+	_portal_resume($scope0_id, 0, 1, { "Portal:0": $portal_mask }, 1);
 	const $portal_mask2 = _portal_class_item("body", "active", active) | _portal_style_item("body", "--root", count) << 1;
-	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#5/portal", $portal_mask2, { "Portal:1": $portal_mask2 }, 1);
+	_portal_resume($scope0_id, 0, $portal_mask2, { "Portal:1": $portal_mask2 }, 1);
 	_if(() => {
 		if (open) {
 			const $scope1_id = _scope_id();

@@ -6,7 +6,6 @@ var template_default = _template("a", (input) => {
 	let count = 0;
 	_html(`<html lang=en><head><title>x</title>${_flush_head()}</head><body><main>`);
 	_portal_class("body", "from-main");
-	_portal_resume($scope0_id, "a1", 1);
 	_portal_body("body", () => {
 		const $scope1_id = _scope_id();
 		_html(`<div class=modal><button class=inc>${_text_mark($scope1_id, "b", count)}</button>${_el_mark($scope1_id, "a")}`);
@@ -23,9 +22,9 @@ var template_default = _template("a", (input) => {
 			_html("loading modal");
 		}, void 0, "a0");
 		_html("</div>");
-		_script($scope1_id, "a2");
-		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a3");
-	}, $scope0_id, "c");
+		_script($scope1_id, "a1");
+		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
+	});
 	_try($scope0_id, "a", () => {
 		_scope_reason();
 		const $scope5_id = _scope_id();
@@ -37,7 +36,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("loading main");
-	}, void 0, "a4");
+	}, void 0, "a3");
 	_html("</main><footer>end</footer>"), _trailers("</body></html>");
 	_scope($scope0_id, {
 		d: count,

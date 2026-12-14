@@ -25,7 +25,6 @@ import evaluate, { isConfident } from "../util/evaluate";
 import { generateUid, generateUidIdentifier } from "../util/generate-uid";
 import { getAccessorPrefix } from "../util/get-accessor-enums";
 import { isCoreTagName } from "../util/is-core-tag";
-import { isOptimize } from "../util/marko-config";
 import { type Opt, push } from "../util/optional";
 import { addReasonExprs } from "../util/reasons";
 import {
@@ -42,7 +41,10 @@ import {
   importRuntimeFeature,
 } from "../util/runtime";
 import runtimeInfo from "../util/runtime-info";
-import { getScopeAccessorLiteral } from "../util/scope-accessor";
+import {
+  getPrefixedScopeAccessor,
+  getScopeAccessorLiteral,
+} from "../util/scope-accessor";
 import { createScopeReadExpression, scopeIdentifier } from "../util/scope-read";
 import {
   branchRendererArgs,
@@ -52,6 +54,7 @@ import {
   getScopeIdIdentifier,
   getSection,
   getSectionForBody,
+  type Section,
 } from "../util/sections";
 import { addSetupExpr, addSetupWork } from "../util/setup-work";
 import {
@@ -67,6 +70,7 @@ import {
 import { ensureSlot } from "../util/slots";
 import { createAnalysisKeyedCounter } from "../util/state";
 import { toOnlyExpressionOrBlock } from "../util/to-only-or-block";
+import { toMemberExpression } from "../util/to-property-name";
 import { translateByTarget } from "../util/visitors";
 import { getWriteGuard, getWriteReason } from "../util/write-guard";
 import * as writer from "../util/writer";
@@ -161,10 +165,11 @@ function getFastTargetExpr(staticTarget: string | undefined) {
 }
 
 function portalSlotMember(scope: t.Expression, slot: number) {
-  const key = getAccessorPrefix().Portal + slot;
-  return isOptimize()
-    ? t.memberExpression(scope, t.identifier(key))
-    : t.memberExpression(scope, t.stringLiteral(key), true);
+  return toMemberExpression(scope, getAccessorPrefix().Portal + slot);
+}
+
+function canUnmount(section: Section) {
+  return !!section.parent || !getProgram().node.extra.page;
 }
 
 function getDecomposableItems(
@@ -644,7 +649,13 @@ export default {
           );
         }
 
-        if (tagExtra[kResumeBinding]) {
+        const removable = canUnmount(section);
+        const resumeBinding = tagExtra[kResumeBinding];
+        const updateReason = resumeBinding && getWriteReason(resumeBinding);
+        if (
+          resumeBinding &&
+          (removable || updateReason || (!staticTarget && hasEvents))
+        ) {
           const portalPrefix = getAccessorPrefix().Portal;
           const scopeProps: t.ObjectProperty[] = [];
           const workTerms: t.Expression[] = [];
@@ -680,7 +691,6 @@ export default {
                   t.logicalExpression("||", acc, cur),
                 );
 
-          const updateReason = getWriteReason(tagExtra[kResumeBinding]);
           const updateGuard =
             !staticTarget && hasEvents
               ? t.numericLiteral(1)
@@ -688,29 +698,26 @@ export default {
                 ? getWriteGuard(section, updateReason, false)
                 : undefined;
 
-          const registryArg = hasAttrs
-            ? t.stringLiteral(
-                getResumeRegistryId(
-                  section,
-                  tagExtra[kResumeBinding],
-                  "portal",
-                ),
-              )
-            : t.numericLiteral(0);
+          const registryArg =
+            removable && hasAttrs
+              ? t.stringLiteral(
+                  getResumeRegistryId(section, resumeBinding, "portal"),
+                )
+              : t.numericLiteral(0);
 
-          const args: (t.Expression | undefined)[] = [
-            getScopeIdIdentifier(section),
-            registryArg,
-            hasWorkExpr,
-            scopeProps.length ? t.objectExpression(scopeProps) : undefined,
-            updateGuard,
-          ];
-          while (args.length && args[args.length - 1] === undefined) args.pop();
           statements.push(
             t.expressionStatement(
               callRuntime(
                 "_portal_resume",
-                ...args.map((a) => a ?? t.numericLiteral(0)),
+                ...trimEmptyArgs([
+                  getScopeIdIdentifier(section),
+                  registryArg,
+                  hasWorkExpr,
+                  scopeProps.length
+                    ? t.objectExpression(scopeProps)
+                    : undefined,
+                  updateGuard,
+                ]),
               ),
             ),
           );
@@ -734,8 +741,10 @@ export default {
                   [],
                   toOnlyExpressionOrBlock(node.body.body),
                 ),
-                getScopeIdIdentifier(section),
-                getScopeAccessorLiteral(nodeBinding),
+                (removable || bodyDynamicGuard) &&
+                  getScopeIdIdentifier(section),
+                (removable || bodyDynamicGuard) &&
+                  getScopeAccessorLiteral(nodeBinding),
                 bodyDynamicGuard,
               ),
             ),
@@ -764,21 +773,46 @@ export default {
           collectPortalEntries(tag, valueAttr, maskSlots);
         const fastTarget = getFastTargetExpr(staticTarget);
 
+        const removable = canUnmount(section);
         let bodySignal: ReturnType<typeof getSignal> | undefined;
+        let moveBody: t.CallExpression | undefined;
         if (hasBody) {
           const nodeBinding = tagExtra.nodeBinding!;
           const bodySection = getSectionForBody(tag.get("body"))!;
           bodySignal = getSignal(section, nodeBinding, "portal");
           bodySignal.build = () => {
-            importRuntimeFeature("portal");
+            if (removable || getWriteReason(nodeBinding))
+              importRuntimeFeature("portal");
             const [template, walks, setup] =
               branchRendererArgs.get(bodySection);
             return callRuntime(
               "_portal",
-              getScopeAccessorLiteral(nodeBinding, true),
               ...trimEmptyArgs([template, walks, setup]),
             );
           };
+          if (!staticTarget) {
+            const accessor = getPrefixedScopeAccessor(
+              nodeBinding,
+              getAccessorPrefix().BranchScopes,
+            );
+            addStatement(
+              "render",
+              section,
+              undefined,
+              t.assignmentExpression(
+                "=",
+                toMemberExpression(scopeIdentifier, accessor),
+                bodySignal.identifier,
+              ),
+              true,
+            );
+            moveBody = callRuntime(
+              "_portal_move",
+              scopeIdentifier,
+              t.stringLiteral(accessor),
+              t.identifier("el"),
+            );
+          }
         }
 
         let cleanupFnId: t.Identifier | undefined;
@@ -952,25 +986,30 @@ export default {
             true,
           );
 
-          const resumeId = getResumeRegistryId(
-            section,
-            tagExtra[kResumeBinding]!,
-            "portal",
-          );
-          getProgram().node.body.push(
-            t.expressionStatement(
-              callRuntime(
-                "_script",
-                t.stringLiteral(resumeId),
-                t.arrowFunctionExpression(
-                  [scopeIdentifier],
-                  callRuntime("_portal_cleanup", scopeIdentifier, cleanupFnId),
+          if (removable) {
+            const resumeId = getResumeRegistryId(
+              section,
+              tagExtra[kResumeBinding]!,
+              "portal",
+            );
+            getProgram().node.body.push(
+              t.expressionStatement(
+                callRuntime(
+                  "_script",
+                  t.stringLiteral(resumeId),
+                  t.arrowFunctionExpression(
+                    [scopeIdentifier],
+                    callRuntime(
+                      "_portal_cleanup",
+                      scopeIdentifier,
+                      cleanupFnId,
+                    ),
+                  ),
                 ),
               ),
-            ),
-          );
+            );
+          }
         }
-
         if (staticTarget) {
           if (fastTarget) {
             for (const st of staticAttrs) {
@@ -1152,7 +1191,7 @@ export default {
             );
           }
 
-          if (targetRefBinding && bodySignal && bodyTargetExtra) {
+          if (targetRefBinding && moveBody && bodyTargetExtra) {
             addStatement(
               "render",
               section,
@@ -1161,13 +1200,7 @@ export default {
                 "_portal_with",
                 scopeIdentifier,
                 createScopeReadExpression(targetRefBinding),
-                t.arrowFunctionExpression(
-                  [elParam],
-                  t.callExpression(bodySignal.identifier, [
-                    scopeIdentifier,
-                    elParam,
-                  ]),
-                ),
+                t.arrowFunctionExpression([elParam], moveBody),
               ),
               true,
             );
@@ -1246,15 +1279,8 @@ export default {
             }
           }
 
-          if (bodySignal && !targetRefBinding) {
-            renderBody.push(
-              t.expressionStatement(
-                t.callExpression(bodySignal.identifier, [
-                  scopeIdentifier,
-                  elParam,
-                ]),
-              ),
-            );
+          if (moveBody && !targetRefBinding) {
+            renderBody.push(t.expressionStatement(moveBody));
           }
 
           if (renderBody.length) {

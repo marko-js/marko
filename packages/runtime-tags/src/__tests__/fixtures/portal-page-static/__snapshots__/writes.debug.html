@@ -1,0 +1,42 @@
+<html>
+
+<head>
+  <title>Portal</title>
+</head>
+
+<body><button>0<!--M_$1 #text/1--></button><!--M_$1 #button/0-->
+  <t hidden M_=b><span>Static</span></t>
+  <script>
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.classList.contains("ready")) throw new Error(
+        "The class `ready` is already present on `<portal=\"body\">`.");
+      e.classList.add("ready")
+    })();
+    WALKER_RUNTIME("M")("_");
+    REORDER_RUNTIME(M._);
+    ((s = document.currentScript, p = s, f = (r, o) => o = {
+      i: 1,
+      r,
+      c: _ => --o.i
+    }, t) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      t = document.body;
+      if (!t) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      M._.l.b = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      M._.p.b = f("");
+    })();
+    M._.r = [_ => [1, {
+        count: 0
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-page-static/template.marko_0 1"
+    ];
+    M._.w()
+  </script>
+</body>
+
+</html>

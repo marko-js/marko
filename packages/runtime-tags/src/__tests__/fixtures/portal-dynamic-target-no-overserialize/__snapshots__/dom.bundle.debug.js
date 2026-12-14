@@ -15,7 +15,6 @@ function $portal_cleanup($scope) {
 		$portal_detach($scope, el);
 	}
 }
-_script("__tests__/template.marko_0_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $hits__script = _script("__tests__/template.marko_0_hits#8", ($scope) => _portal_on($scope, 0, _portal_resolve($scope["Portal:2"]), "click", function() {
 	$hits($scope, +$scope.hits + 1);
 }));

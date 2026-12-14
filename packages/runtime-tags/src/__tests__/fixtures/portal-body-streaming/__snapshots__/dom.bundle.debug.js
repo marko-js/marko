@@ -5,7 +5,6 @@ function $portal_cleanup($scope) {
 	const el = document.body;
 	el.classList.remove("from-main");
 }
-_script("__tests__/template.marko_0_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $placeholder_content2 = _content_resume("__tests__/template.marko_6*content", "loading main");
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<p class=main-res> </p>", "D ");
@@ -34,7 +33,7 @@ const $portal_content__setup = ($scope) => {
 };
 const $count__closure = /*@__PURE__*/ _closure($portal_content__count);
 const $count = /*@__PURE__*/ _let("count/3", $count__closure);
-const $portal = /*@__PURE__*/ _portal("#portal/2", "<div class=modal><button class=inc> </button><!></div>", "D D l%", $portal_content__setup);
+const $portal = /*@__PURE__*/ _portal("<div class=modal><button class=inc> </button><!></div>", "D D l%", $portal_content__setup);
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content2);
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);

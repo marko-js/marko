@@ -28,6 +28,6 @@ var template_default = _template("a", (input) => {
 	_portal_body("body", () => {
 		_scope_id();
 		_html("<div class=ok>ok</div>");
-	}, $scope0_id, "b");
+	});
 	$wi__input_show && _scope($scope0_id, { f: $input_show__closures });
 }, 1);

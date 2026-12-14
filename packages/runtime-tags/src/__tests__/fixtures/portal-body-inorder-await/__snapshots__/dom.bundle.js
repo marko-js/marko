@@ -6,7 +6,7 @@ const $portal_content__setup = ($scope) => {
 	$await_content($scope);
 	$portal_content__await_promise($scope, resolveAfter("loaded", 1));
 };
-const $if_content__portal = /*@__PURE__*/ _portal(0, "<div class=modal><!></div>", "D%", $portal_content__setup);
+const $if_content__portal = /*@__PURE__*/ _portal("<div class=modal><!></div>", "D%", $portal_content__setup);
 const $if_content__setup = ($scope) => $if_content__portal($scope, document.body);
 const $if = /*@__PURE__*/ _if(0, 0, 0, $if_content__setup);
 const $open = /*@__PURE__*/ _let(2, ($scope) => $if($scope, $scope.c ? 0 : 1));

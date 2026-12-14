@@ -1,6 +1,6 @@
 // tags/child.marko
 const $template = "<span>child</span>";
-function $portal_cleanup$1($scope) {
+function $portal_cleanup($scope) {
 	const el = document.body;
 	const $mask = $scope.S0;
 	if ($mask) {
@@ -10,9 +10,9 @@ function $portal_cleanup$1($scope) {
 		if ($mask & 8) el.style.removeProperty("--z");
 	}
 }
-_script("b0", ($scope) => _portal_cleanup($scope, $portal_cleanup$1));
+_script("b0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 function $setup($scope) {
-	_portal_cleanup($scope, $portal_cleanup$1);
+	_portal_cleanup($scope, $portal_cleanup);
 }
 const $input_on__OR__input_other = /*@__PURE__*/ _or(5, ($scope) => {
 	_portal_class_item($scope, 0, 1, document.body, "on", $scope.d);
@@ -24,10 +24,6 @@ const $input_x = ($scope, input_x) => _portal_attr($scope, 0, 4, document.body, 
 const $input_z = ($scope, input_z) => _portal_style_item($scope, 0, 8, document.body, "--z", input_z);
 
 // template.marko
-function $portal_cleanup($scope) {
-	document.body.classList.remove("other");
-}
-_script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $if_content__setup = ($scope) => {
 	$setup($scope.a);
 	$input_on($scope.a, true);
@@ -37,6 +33,6 @@ const $if_content__setup = ($scope) => {
 };
 const $if = /*@__PURE__*/ _if(0, $template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("b"), $if_content__setup);
 const $show = /*@__PURE__*/ _let(3, ($scope) => $if($scope, $scope.d ? 0 : 1));
-const $setup__script = _script("a1", ($scope) => _on($scope.b, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.b, "click", function() {
 	$show($scope, !$scope.d);
 }));

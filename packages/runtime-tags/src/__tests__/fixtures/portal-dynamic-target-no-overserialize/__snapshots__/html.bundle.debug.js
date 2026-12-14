@@ -6,7 +6,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("<button id=a>A</button>");
 	const $portal_target = input.target;
 	const $portal_mask = _portal_class_item($portal_target, "on", input.on) | _portal_attr($portal_target, "data-big", JSON.stringify(input.big)) << 1;
-	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#1/portal", 1, {
+	_portal_resume($scope0_id, 0, 1, {
 		"Portal:2": $portal_target,
 		"Portal:1": $portal_mask
 	}, 1);

@@ -11,7 +11,7 @@ const $portal_content__setup = ($scope) => {
 	$portal_content__count($scope);
 	$portal_content__setup__script($scope);
 };
-const $if_content__portal = /*@__PURE__*/ _portal(1, "<div class=modal><button class=inc> </button></div>", "D D ", $portal_content__setup);
+const $if_content__portal = /*@__PURE__*/ _portal("<div class=modal><button class=inc> </button></div>", "D D ", $portal_content__setup);
 const $if_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup);
 	_attr_class_names(document.body, "modal-open", 1);

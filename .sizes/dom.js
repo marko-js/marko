@@ -1,4 +1,4 @@
-// size: 29493 (min) 10767 (brotli)
+// size: 29532 (min) 10775 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -2006,17 +2006,13 @@ let portalBranchCleanup = {
     removeChildNodes(branch.S, branch.K);
   },
 };
-let _portal = /*@__PURE__*/ withBranches(function (nodeAccessor, template, walks, setup) {
-  nodeAccessor = decodeAccessor(nodeAccessor);
-  let branchAccessor = "A" + nodeAccessor,
-    renderer = _content("", template, walks, setup)();
+let _portal = /*@__PURE__*/ withBranches(function (template, walks, setup) {
+  let renderer = _content("", template, walks, setup)();
   return (scope, el) => {
-    let branch = scope[branchAccessor];
-    branch
-      ? branch.S.parentNode !== el && insertChildNodes(el, null, branch.S, branch.K)
-      : ((branch = scope[branchAccessor] = createAndSetupBranch(scope.$, renderer, scope, el)),
-        insertBranchBefore(branch, el, null),
-        trackCleanup(branch, portalBranchCleanup));
+    let branch = createAndSetupBranch(scope.$, renderer, scope, el);
+    return (
+      insertBranchBefore(branch, el, null), trackCleanup(branch, portalBranchCleanup), branch
+    );
   };
 });
 function _portal_query(target) {
@@ -2214,6 +2210,12 @@ function _portal_on_move(scope, index, el) {
   slot &&
     slot[0] !== el &&
     (detachPortalEventSlot(slot), (slot[0] = el), attachPortalEventSlot(el, slot[1], slot));
+}
+function _portal_move(scope, accessor, el) {
+  let branch = scope[accessor];
+  typeof branch == "function"
+    ? (scope[accessor] = branch(scope, el))
+    : branch.S.parentNode !== el && insertChildNodes(el, null, branch.S, branch.K);
 }
 // packages/runtime-tags/dist/dom.mjs
 let empty = [];

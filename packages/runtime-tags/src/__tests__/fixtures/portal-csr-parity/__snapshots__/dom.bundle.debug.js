@@ -10,7 +10,6 @@ function $portal_cleanup($scope) {
 		if ($mask & 2) el.removeAttribute("data-mode");
 	}
 }
-_script("__tests__/template.marko_0_#portal_resume#4/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 function $portal_cleanup2($scope) {
 	const el = document.body;
 	const $mask2 = $scope["Portal:1"];
@@ -19,7 +18,6 @@ function $portal_cleanup2($scope) {
 		if ($mask2 & 2) el.style.removeProperty("--root");
 	}
 }
-_script("__tests__/template.marko_0_#portal_resume#5/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 function $portal_detach($scope, el) {
 	const $mask3 = $scope["Portal:0"];
 	if ($mask3) {
@@ -58,14 +56,15 @@ const $if_content__count = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__
 const $if_content__setup = ($scope) => {
 	$if_content__count._($scope);
 	$if_content__target._($scope);
+	$scope["BranchScopes:#portal/1"] = $if_content__portal;
 	_portal_cleanup($scope, $portal_cleanup3);
 };
 const $if_content__$portal_target = /*@__PURE__*/ _const("$portal_target", ($scope) => {
-	_portal_with($scope, $scope.$portal_target, (el) => $if_content__portal($scope, el));
+	_portal_with($scope, $scope.$portal_target, (el) => _portal_move($scope, "BranchScopes:#portal/1", el));
 	$if_content__count__OR__$portal_target($scope);
 });
 const $if_content__target = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__$portal_target($scope, $scope._.target));
-const $if_content__portal = /*@__PURE__*/ _portal("#portal/1", "<div class=modal><span class=val> </span><button id=inc>Inc</button></div>", "E l ", $portal_content__setup);
+const $if_content__portal = /*@__PURE__*/ _portal("<div class=modal><span class=val> </span><button id=inc>Inc</button></div>", "E l ", $portal_content__setup);
 const $active = /*@__PURE__*/ _let("active/6", ($scope) => {
 	_portal_class_item($scope, 0, 1, document.documentElement, "is-active", $scope.active);
 	_portal_attr($scope, 0, 2, document.documentElement, "data-mode", $scope.active ? "on" : "off");

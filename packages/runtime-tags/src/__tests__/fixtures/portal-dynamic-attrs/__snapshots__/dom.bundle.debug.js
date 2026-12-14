@@ -10,7 +10,6 @@ function $portal_cleanup($scope) {
 		if ($mask & 4) el.removeAttribute("data-mode");
 	}
 }
-_script("__tests__/template.marko_0_#portal_resume#4/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 function $portal_cleanup2($scope) {
 	const el = document.body;
 	el.classList.remove("modal-open");

@@ -20,7 +20,7 @@ const $try_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/1"]);
 };
 const $try = /*@__PURE__*/ _try("#text/0", /*@__PURE__*/ ((_w0) => `<!><!>${_w0}<!><!>`)($template$1), /*@__PURE__*/ ((_w0) => `b%b/${_w0}&%c`)("b%c"), $try_content__setup, 0, $catch_content);
-const $portal = /*@__PURE__*/ _portal("#portal/1", "<div class=ok>ok</div>");
+const $portal = /*@__PURE__*/ _portal("<div class=ok>ok</div>");
 function $setup($scope) {
 	$try($scope);
 	$portal($scope, document.body);

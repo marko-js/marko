@@ -3,7 +3,7 @@ const $template = "<html lang=en><head><title>x</title></head><body><main><!><!>
 const $walks = "DbE%b%n";
 const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
-const $placeholder_content__portal = /*@__PURE__*/ _portal("#portal/0", "<div class=spinner>Loading</div>");
+const $placeholder_content__portal = /*@__PURE__*/ _portal("<div class=spinner>Loading</div>");
 const $placeholder_content__setup = ($scope) => $placeholder_content__portal($scope, document.body);
 const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "<span>loading</span>", 0, $placeholder_content__setup);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<span> </span>", "D ");

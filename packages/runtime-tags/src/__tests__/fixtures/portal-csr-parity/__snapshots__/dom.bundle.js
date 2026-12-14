@@ -1,23 +1,4 @@
 // template.marko
-function $portal_cleanup($scope) {
-	const el = document.documentElement;
-	el.classList.remove("app");
-	const $mask = $scope.S0;
-	if ($mask) {
-		if ($mask & 1) el.classList.remove("is-active");
-		if ($mask & 2) el.removeAttribute("data-mode");
-	}
-}
-_script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
-function $portal_cleanup2($scope) {
-	const el = document.body;
-	const $mask2 = $scope.S1;
-	if ($mask2) {
-		if ($mask2 & 1) el.classList.remove("active");
-		if ($mask2 & 2) el.style.removeProperty("--root");
-	}
-}
-_script("a1", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 function $portal_detach($scope, el) {
 	const $mask3 = $scope.S0;
 	if ($mask3) {
@@ -31,9 +12,9 @@ function $portal_cleanup3($scope) {
 	const el = _portal_resolve($scope.S1);
 	if (el) $portal_detach($scope, el);
 }
-_script("a2", ($scope) => _portal_cleanup($scope, $portal_cleanup3));
-const $portal_content__count = /*@__PURE__*/ _closure_get(10, ($scope) => _text($scope.a, $scope._._.h), ($scope) => $scope._._, "a4");
-const $portal_content__setup__script = _script("a3", ($scope) => _on($scope.b, "click", function() {
+_script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup3));
+const $portal_content__count = /*@__PURE__*/ _closure_get(10, ($scope) => _text($scope.a, $scope._._.h), ($scope) => $scope._._, "a2");
+const $portal_content__setup__script = _script("a1", ($scope) => _on($scope.b, "click", function() {
 	$count($scope._._, +$scope._._.h + 1);
 }));
 const $portal_content__setup = ($scope) => {
@@ -54,14 +35,15 @@ const $if_content__count = /*@__PURE__*/ _if_closure(0, 0, $if_content__count__O
 const $if_content__setup = ($scope) => {
 	$if_content__count._($scope);
 	$if_content__target._($scope);
+	$scope.Ab = $if_content__portal;
 	_portal_cleanup($scope, $portal_cleanup3);
 };
 const $if_content__$portal_target = /*@__PURE__*/ _const(2, ($scope) => {
-	_portal_with($scope, $scope.c, (el) => $if_content__portal($scope, el));
+	_portal_with($scope, $scope.c, (el) => _portal_move($scope, "Ab", el));
 	$if_content__count__OR__$portal_target($scope);
 });
 const $if_content__target = /*@__PURE__*/ _if_closure(0, 0, ($scope) => $if_content__$portal_target($scope, $scope._.j));
-const $if_content__portal = /*@__PURE__*/ _portal(1, "<div class=modal><span class=val> </span><button id=inc>Inc</button></div>", "E l ", $portal_content__setup);
+const $if_content__portal = /*@__PURE__*/ _portal("<div class=modal><span class=val> </span><button id=inc>Inc</button></div>", "E l ", $portal_content__setup);
 const $active = /*@__PURE__*/ _let(6, ($scope) => {
 	_portal_class_item($scope, 0, 1, document.documentElement, "is-active", $scope.g);
 	_portal_attr($scope, 0, 2, document.documentElement, "data-mode", $scope.g ? "on" : "off");
@@ -76,7 +58,7 @@ const $count = /*@__PURE__*/ _let(7, ($scope) => {
 const $if = /*@__PURE__*/ _if(0, 0, 0, $if_content__setup);
 const $open = /*@__PURE__*/ _let(8, ($scope) => $if($scope, $scope.i ? 0 : 1));
 const $target = /*@__PURE__*/ _let(9, $if_content__target);
-const $setup__script = _script("a5", ($scope) => {
+const $setup__script = _script("a3", ($scope) => {
 	_on($scope.b, "click", function() {
 		$active($scope, !$scope.g);
 	});

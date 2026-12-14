@@ -14,7 +14,6 @@ function $portal_cleanup($scope) {
 		$portal_detach($scope, el);
 	}
 }
-_script("__tests__/template.marko_0_#portal_resume#2/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $open__OR__$portal_target = /*@__PURE__*/ _or(7, ($scope) => _portal_with($scope, $scope.$portal_target, (el) => {
 	const $prev = _portal_resolve($scope["Portal:1"]);
 	if ($prev !== el) {
@@ -24,7 +23,7 @@ const $open__OR__$portal_target = /*@__PURE__*/ _or(7, ($scope) => _portal_with(
 	_portal_class_item($scope, 0, 1, el, "open", $scope.open);
 }));
 const $portal_target2 = /*@__PURE__*/ _const("$portal_target", ($scope) => {
-	_portal_with($scope, $scope.$portal_target, (el) => $portal($scope, el));
+	_portal_with($scope, $scope.$portal_target, (el) => _portal_move($scope, "BranchScopes:#portal/3", el));
 	$open__OR__$portal_target($scope);
 });
 const $slotId = ($scope, slotId) => {
@@ -36,10 +35,11 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($sc
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {
+	$scope["BranchScopes:#portal/3"] = $portal;
 	_portal_cleanup($scope, $portal_cleanup);
 	$slotId($scope, _id($scope));
 	$open($scope, false);
 	$setup__script($scope);
 }
-const $portal = /*@__PURE__*/ _portal("#portal/3", "<span class=teleported>Static</span>");
+const $portal = /*@__PURE__*/ _portal("<span class=teleported>Static</span>");
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

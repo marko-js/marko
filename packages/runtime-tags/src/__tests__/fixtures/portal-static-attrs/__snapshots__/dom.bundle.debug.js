@@ -6,19 +6,16 @@ function $portal_cleanup($scope) {
 	el.classList.remove("dark");
 	el.removeAttribute("data-theme");
 }
-_script("__tests__/template.marko_0_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 function $portal_cleanup2($scope) {
 	const el = document.body;
 	el.classList.remove("a");
 	_portal_style_remove(el, "--x:10px");
 	el.removeAttribute("data-page");
 }
-_script("__tests__/template.marko_0_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 function $portal_cleanup3($scope) {
 	const el = document.body;
 	el.classList.remove("b");
 }
-_script("__tests__/template.marko_0_#portal_resume#2/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup3));
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.documentElement, "dark");

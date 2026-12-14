@@ -20,7 +20,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let show = true;
 	_portal_class("body", "other");
-	_portal_resume($scope0_id, "__tests__/template.marko_0_#portal_resume#2/portal", 1);
 	_if(() => {
 		if (show) {
 			const $scope1_id = _scope_id();

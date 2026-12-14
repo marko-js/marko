@@ -9,7 +9,7 @@ function $portal_cleanup($scope) {
 _script("__tests__/child.marko_0_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $portal_content__input_n = /*@__PURE__*/ _closure_get("input_n/5", ($scope) => _text($scope["#text/0"], $scope._.input_n), 0, "__tests__/child.marko_1_input_n#0:4/subscribe");
 const $portal_content__setup = $portal_content__input_n;
-const $portal = /*@__PURE__*/ _portal("#portal/1", "<div class=lazy-modal>Lazy <!></div>", "Db%", $portal_content__setup);
+const $portal = /*@__PURE__*/ _portal("<div class=lazy-modal>Lazy <!></div>", "Db%", $portal_content__setup);
 function $setup($scope) {
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.body, "lazy-open");

@@ -11,7 +11,7 @@ function $portal_cleanup($scope) {
 _script("__tests__/template.marko_1_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $portal_content__item_name = /*@__PURE__*/ _closure_get("item_name/6", ($scope) => _text($scope["#text/0"], $scope._.item_name), 0, "__tests__/template.marko_2_item_name#1:5/subscribe");
 const $portal_content__setup = $portal_content__item_name;
-const $for_content__portal = /*@__PURE__*/ _portal("#portal/1", "<div class=row> </div>", "D ", $portal_content__setup);
+const $for_content__portal = /*@__PURE__*/ _portal("<div class=row> </div>", "D ", $portal_content__setup);
 const $for_content__setup = ($scope) => {
 	_portal_cleanup($scope, $portal_cleanup);
 	_portal_with($scope, "#list", (el) => $for_content__portal($scope, el), 2);

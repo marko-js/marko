@@ -8,6 +8,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_portal_body($portal_target, () => {
 		const $scope1_id = _scope_id();
 		_html("<span class=teleported>Static</span>");
-	}, $scope0_id, "#portal/1");
+	});
 	_trailers("</body></html>");
 }, 1);

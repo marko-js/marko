@@ -8,7 +8,6 @@ import {
   assertValidPortalTarget,
 } from "../common/errors";
 import {
-  decodeAccessor,
   IMPORTANT_REG,
   parseStyleDecls,
   SIMPLE_ID_REG,
@@ -21,7 +20,6 @@ import {
   AccessorPrefix,
   AccessorProp,
   type BranchScope,
-  type EncodedAccessor,
   type Scope,
 } from "../common/types";
 import { trackCleanup } from "./abort-signal";
@@ -544,39 +542,45 @@ export const portalBranchCleanup = {
 };
 
 export const _portal = /*@__PURE__*/ withBranches(function _portal(
-  nodeAccessor: EncodedAccessor,
   template?: string | 0,
   walks?: string | 0,
   setup?: SetupFn | 0,
 ) {
-  if (!MARKO_DEBUG) nodeAccessor = decodeAccessor(nodeAccessor as number);
-  const branchAccessor = AccessorPrefix.BranchScopes + nodeAccessor;
   const renderer = _content("", template, walks, setup)();
   return (scope: Scope, el: Element) => {
-    if (MARKO_DEBUG && el === document.documentElement) {
-      throw new Error(
-        `A \`<portal>\` targeting \`"html"\` cannot have body content; only attributes, classes, styles, and event handlers are supported on \`<html>\`.`,
-      );
-    }
-    let branch = scope[branchAccessor] as BranchScope | undefined;
-    if (branch) {
-      if (branch[AccessorProp.StartNode].parentNode !== el) {
-        insertChildNodes(
-          el,
-          null,
-          branch[AccessorProp.StartNode],
-          branch[AccessorProp.EndNode],
-        );
-      }
-    } else {
-      branch = scope[branchAccessor] = createAndSetupBranch(
-        scope[AccessorProp.Global],
-        renderer,
-        scope,
-        el,
-      );
-      insertBranchBefore(branch, el, null);
-      trackCleanup(branch, portalBranchCleanup);
-    }
+    if (MARKO_DEBUG) assertPortalBodyTarget(el);
+    const branch = createAndSetupBranch(
+      scope[AccessorProp.Global],
+      renderer,
+      scope,
+      el,
+    );
+    insertBranchBefore(branch, el, null);
+    trackCleanup(branch, portalBranchCleanup);
+    return branch;
   };
 });
+
+export function _portal_move(scope: Scope, accessor: string, el: Element) {
+  // Fresh setup supplies the renderer. Resume already put the branch here.
+  const branch = scope[accessor] as BranchScope | ReturnType<typeof _portal>;
+  if (typeof branch === "function") {
+    scope[accessor] = branch(scope, el);
+  } else if (branch[AccessorProp.StartNode].parentNode !== el) {
+    if (MARKO_DEBUG) assertPortalBodyTarget(el);
+    insertChildNodes(
+      el,
+      null,
+      branch[AccessorProp.StartNode],
+      branch[AccessorProp.EndNode],
+    );
+  }
+}
+
+function assertPortalBodyTarget(el: Element) {
+  if (el === document.documentElement) {
+    throw new Error(
+      'A `<portal>` targeting `"html"` cannot have body content; only attributes, classes, styles, and event handlers are supported on `<html>`.',
+    );
+  }
+}

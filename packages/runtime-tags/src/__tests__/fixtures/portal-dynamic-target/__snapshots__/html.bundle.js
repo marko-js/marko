@@ -9,15 +9,15 @@ var template_default = _template("a", (input) => {
 	const $portal_target = target;
 	_portal_class($portal_target, "active");
 	_portal_attr($portal_target, "data-slot", "yes");
-	_portal_resume($scope0_id, "a0", 1, { "S0": $portal_target }, 1);
+	_portal_resume($scope0_id, 0, 1, { "S0": $portal_target }, 1);
 	_portal_body($portal_target, () => {
 		const $scope1_id = _scope_id();
 		_html(`<button class=inc>${_text_mark($scope1_id, "b", count)}</button>${_el_mark($scope1_id, "a")}`);
-		_script($scope1_id, "a1");
-		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
+		_script($scope1_id, "a0");
+		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1");
 	}, $scope0_id, "c", 1);
 	_trailers("</body></html>");
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a2");
 	_scope($scope0_id, {
 		d: target,
 		e: count,

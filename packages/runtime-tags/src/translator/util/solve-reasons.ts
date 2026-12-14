@@ -241,8 +241,9 @@ function getBranchExprReason(section: Section) {
     });
     return reason;
   }
-  // An `<await>`'s promise settles into the body its owner made.
-  if (section.branch?.kind === "await") return;
+  // Settling a promise or moving a portal reuses the body its owner made.
+  if (section.branch?.kind === "await" || section.branch?.kind === "portal")
+    return;
   return branchExpr ? getSourcesForExpr(branchExpr) : ALWAYS;
 }
 

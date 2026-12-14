@@ -1,23 +1,13 @@
 // template.marko
-function $portal_cleanup($scope) {
-	const el = document.documentElement;
-	const $mask = $scope.S0;
-	if ($mask) {
-		if ($mask & 1) el.classList.remove("dark");
-		if ($mask & 2) el.style.removeProperty("--brand");
-		if ($mask & 4) el.removeAttribute("data-mode");
-	}
-}
-_script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 function $portal_cleanup2($scope) {
 	document.body.classList.remove("modal-open");
 }
-_script("a1", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
+_script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 function $portal_cleanup3($scope) {
 	const el = document.body;
 	_portal_class_cleanup($scope, 0, el);
 }
-_script("a2", ($scope) => _portal_cleanup($scope, $portal_cleanup3));
+_script("a1", ($scope) => _portal_cleanup($scope, $portal_cleanup3));
 const $if_content__cls = /*@__PURE__*/ _if_closure(0, 0, ($scope) => _portal_class($scope, 0, document.body, $scope._.h));
 const $if_content__setup = ($scope) => {
 	$if_content__cls._($scope);
@@ -33,7 +23,7 @@ const $open = /*@__PURE__*/ _let(5, ($scope) => {
 });
 const $color = /*@__PURE__*/ _let(6, ($scope) => _portal_style_item($scope, 0, 2, document.documentElement, "--brand", $scope.g));
 const $cls = /*@__PURE__*/ _let(7, $if_content__cls);
-const $setup__script = _script("a3", ($scope) => {
+const $setup__script = _script("a2", ($scope) => {
 	_on($scope.b, "click", function() {
 		$open($scope, !$scope.f);
 	});

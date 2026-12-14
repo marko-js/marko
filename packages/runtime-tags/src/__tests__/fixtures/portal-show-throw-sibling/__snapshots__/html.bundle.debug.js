@@ -28,6 +28,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_portal_body("body", () => {
 		const $scope3_id = _scope_id();
 		_html("<div class=ok>ok</div>");
-	}, $scope0_id, "#portal/1");
+	});
 	$wi__input_show && _scope($scope0_id, { "ClosureScopes:input_show/5": $input_show__closures }, "__tests__/template.marko", 0);
 }, 1);

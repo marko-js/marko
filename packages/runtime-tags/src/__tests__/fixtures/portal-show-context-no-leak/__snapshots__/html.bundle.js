@@ -13,8 +13,7 @@ var template_default = _template("a", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "a");
-	const $portal_mask = _portal_class_item("body", "dark", dark);
-	_portal_resume($scope0_id, "a1", $portal_mask, { "S0": $portal_mask });
+	_portal_class_item("body", "dark", dark);
 	_trailers("</body></html>");
 	_scope($scope0_id, {});
 }, 1);

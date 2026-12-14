@@ -3,19 +3,10 @@ function $portal_detach($scope, el) {
 	el.classList.remove("active");
 	el.removeAttribute("data-slot");
 }
-function $portal_cleanup($scope) {
-	const el = _portal_resolve($scope.S0);
-	if (el) $portal_detach($scope, el);
-}
-_script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
-const $portal_content__count = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.b, $scope._.e), 0, "a2");
-const $portal_content__setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
+const $portal_content__count = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.b, $scope._.e), 0, "a1");
+const $portal_content__setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$count($scope._, +$scope._.e + 1);
 }));
-const $portal_content__setup = ($scope) => {
-	$portal_content__count($scope);
-	$portal_content__setup__script($scope);
-};
 const $target = /*@__PURE__*/ _let(3, ($scope) => _portal_with($scope, $scope.d, (el) => {
 	const $prev = _portal_resolve($scope.S0);
 	if ($prev !== el) {
@@ -24,10 +15,9 @@ const $target = /*@__PURE__*/ _let(3, ($scope) => _portal_with($scope, $scope.d,
 		_attr_class_names(el, "active", 1);
 		_attr(el, "data-slot", "yes");
 	}
-	$portal($scope, el);
+	_portal_move($scope, "Ac", el);
 }));
 const $count = /*@__PURE__*/ _let(4, /* @__PURE__ */ _closure($portal_content__count));
-const $setup__script = _script("a3", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
 	$target($scope, $scope.d === "#a" ? "#b" : "#a");
 }));
-const $portal = /*@__PURE__*/ _portal(2, "<button class=inc> </button>", " D ", $portal_content__setup);
