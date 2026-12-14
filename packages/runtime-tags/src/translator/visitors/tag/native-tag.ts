@@ -258,19 +258,13 @@ export default {
           const isChangeHandlerAttr =
             !isEventHandlerAttr && isEventOrChangeHandler(attr.name);
           indexByName[attr.name] = i;
-          assertValidNativeAttrName(tag, attr);
-          if (isEventHandlerAttr || isChangeHandlerAttr) {
-            assertNativeHandlerAttr(tag, attr);
-          }
-          assertNativeAttrValueType(tag, attr);
-          let delimitedAttrMeta: DelimitedAttrMeta | undefined;
+          const delimitedAttrMeta = analyzeNativeAttr(
+            tag,
+            attr,
+            isEventHandlerAttr || isChangeHandlerAttr,
+          );
           if (attr.name === "class" || attr.name === "style") {
-            delimitedAttrMeta = delimitedAttrMetas[attr.name] =
-              getDelimitedAttrMeta(tag, attr.name, attr.value);
-            assertUniqueDelimitedNames(tag, attr, delimitedAttrMeta);
-            if (attr.name === "class") {
-              assertToggledClassNames(tag, attr, delimitedAttrMeta);
-            }
+            delimitedAttrMetas[attr.name] = delimitedAttrMeta;
           }
 
           if (isEventHandlerAttr) {
@@ -1396,6 +1390,22 @@ function getControllableHelper(tagName: string, state: Controllable["state"]) {
         : tagName === "textarea"
           ? ("_attr_textarea_value" as const)
           : ("_attr_input_value" as const);
+  }
+}
+
+export function analyzeNativeAttr(
+  tag: t.NodePath<t.MarkoTag>,
+  attr: t.MarkoAttribute,
+  handler: boolean,
+) {
+  assertValidNativeAttrName(tag, attr);
+  if (handler) assertNativeHandlerAttr(tag, attr);
+  assertNativeAttrValueType(tag, attr);
+  if (attr.name === "class" || attr.name === "style") {
+    const meta = getDelimitedAttrMeta(tag, attr.name, attr.value);
+    assertUniqueDelimitedNames(tag, attr, meta);
+    if (attr.name === "class") assertToggledClassNames(tag, attr, meta);
+    return meta;
   }
 }
 

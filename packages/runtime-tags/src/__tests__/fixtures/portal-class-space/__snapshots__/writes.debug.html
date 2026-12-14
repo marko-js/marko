@@ -8,6 +8,15 @@
       "The class `foo` is already present on `<portal=\"#a\">`.");
     if (e.classList.contains("bar")) throw new Error(
       "The class `bar` is already present on `<portal=\"#a\">`.");
-    e.classList.add("foo", "bar")
+    e.classList.add("foo", "bar");
+    if (e.style.getPropertyValue("--a")) throw new Error(
+      "The style property `--a` is already set on `<portal=\"#a\">`.");
+    e.style.setProperty("--a", "func(a;b)");
+    if (e.style.getPropertyValue("--b")) throw new Error(
+      "The style property `--b` is already set on `<portal=\"#a\">`.");
+    e.style.setProperty("--b", "'a;b'");
+    if (e.style.getPropertyValue("color")) throw new Error(
+      "The style property `color` is already set on `<portal=\"#a\">`.");
+    e.style.setProperty("color", "red")
   })()
 </script>

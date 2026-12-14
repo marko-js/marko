@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/portal-error-no-selector/template.marko:1:2
+    > 1 | <portal class="x"/>
+        |  ^^^^^^ The [`<portal>` tag](https://markojs.com/docs/reference/core-tag#portal) requires a target CSS selector as its value attribute, e.g. `<portal="body" .../>`.
+      2 |

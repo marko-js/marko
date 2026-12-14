@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/portal-error-change/template.marko:1:16
+    > 1 | <portal="body" valueChange() {} />
+        |                ^^^^^^^^^^^^^^^^ The [`<portal>` tag](https://markojs.com/docs/reference/core-tag#portal) does not support controllable attribute `valueChange`.
+      2 |

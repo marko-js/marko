@@ -4,4 +4,5 @@ var template_default = _template("a", (input) => {
 	_scope_id();
 	_html("<div id=a></div>");
 	_portal_class("#a", "foo bar");
+	_portal_style("#a", "--a:func(a;b);--b:'a;b';color:red");
 }, 1);

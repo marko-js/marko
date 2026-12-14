@@ -1,0 +1,8 @@
+<let/open=false/>
+<html>
+  <head/>
+  <body class=(open ? "light" : "dark") style=(open ? "color:red" : "color:blue")>
+    <button onClick() { open = !open }>toggle</button>
+    <portal="body" class="extra" style="--x:1"/>
+  </body>
+</html>

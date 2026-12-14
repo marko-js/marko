@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/portal-error-duplicate/template.marko:1:26
+    > 1 | <portal="body" title="a" title="b"/>
+        |                          ^^^^^^^^^ The [`<portal>` tag](https://markojs.com/docs/reference/core-tag#portal) takes a single `valueChange=` attribute.
+      2 |

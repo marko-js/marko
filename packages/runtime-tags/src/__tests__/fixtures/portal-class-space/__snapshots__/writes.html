@@ -1,4 +1,6 @@
 <div id=a></div>
 <script>
-  document.getElementById("a").classList.add("foo", "bar")
+  ((e = document.getElementById("a")) => (e.classList.add("foo", "bar"), e.style
+    .setProperty("--a", "func(a;b)"), e.style.setProperty("--b", "'a;b'"), e
+    .style.setProperty("color", "red")))()
 </script>

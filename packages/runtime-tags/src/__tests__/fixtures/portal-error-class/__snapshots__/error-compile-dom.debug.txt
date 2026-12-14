@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/portal-error-class/template.marko:1:16
+    > 1 | <portal="body" class=["one", { one: input.active }]/>
+        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The class `one` appears more than once in the `class` value; a [class name](https://markojs.com/docs/reference/native-tag#class) may appear only once.
+      2 |

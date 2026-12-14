@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/portal-error-content/template.marko:1:16
+    > 1 | <portal="body" content="x"/>
+        |                ^^^^^^^^^^^ The [`<portal>` tag](https://markojs.com/docs/reference/core-tag#portal) does not support a `content` attribute; pass content in its body instead.
+      2 |

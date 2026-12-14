@@ -80,6 +80,7 @@ import {
 } from "../util/write-guard";
 import * as writer from "../util/writer";
 import {
+  analyzeNativeAttr,
   getDelimitedAttrItems,
   getDelimitedAttrMeta,
   isLiteralPart,
@@ -187,11 +188,9 @@ function canUnmount(section: Section) {
 }
 
 function getDecomposableItems(
-  tag: t.NodePath<t.MarkoTag>,
   name: "class" | "style",
-  value: t.Expression,
+  meta: ReturnType<typeof getDelimitedAttrMeta>,
 ) {
-  const meta = getDelimitedAttrMeta(tag, name, value);
   const items = getDelimitedAttrItems(name, meta);
   if (
     items &&
@@ -227,7 +226,10 @@ function collectPortalEntries(
         attrExtra,
       });
     } else if (attr.name === "class" || attr.name === "style") {
-      const dec = getDecomposableItems(tag, attr.name, attr.value);
+      const dec = getDecomposableItems(
+        attr.name,
+        getDelimitedAttrMeta(tag, attr.name, attr.value),
+      );
       if (dec) {
         for (const part of dec.staticParts) {
           const key =
@@ -364,14 +366,16 @@ export default {
       if (attr === valueAttr) continue;
       const attrExtra = (attr.extra ??= {});
 
-      if (isEventHandler(attr.name)) {
+      const event = isEventHandler(attr.name);
+      const meta = analyzeNativeAttr(tag, attr, event);
+      if (event) {
         hasEvents = true;
         attrExtra[kPortalSlot] = portalSlotCounter.next(section.name);
         const merged = mergeReferences(section, attr, [attr.value]);
         merged.isEffect = true;
         merged.consumed = true;
       } else if (attr.name === "class" || attr.name === "style") {
-        const dec = getDecomposableItems(tag, attr.name, attr.value);
+        const dec = getDecomposableItems(attr.name, meta!);
         if (dec) {
           if (dec.staticParts.length) {
             hasAttrs = true;

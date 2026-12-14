@@ -1,0 +1,1 @@
+A `<portal>` targeting `"html"` cannot have body content; only attributes, classes, styles, and event handlers are supported on `<html>`.
