@@ -20,7 +20,7 @@ const $filters_label__closure = /*@__PURE__*/ _closure($for_content__filters_lab
 const $filters_label = /*@__PURE__*/ _const("filters_label", $filters_label__closure);
 const $filters_fail__closure = /*@__PURE__*/ _closure($try_content__filters_fail);
 const $filters_fail = /*@__PURE__*/ _const("filters_fail", $filters_fail__closure);
-const $setup__$global_data = /*@__PURE__*/ _fill_global("__tests__/template.marko_0_$global_data#6", ($scope) => $filters($scope, $scope.$global.data.filters), "data", "filters", _global_path);
+const $setup__$global_data = /*@__PURE__*/ _fill_global_path("__tests__/template.marko_0_$global_data#6", ($scope) => $filters($scope, $scope.$global.data.filters), "data", "filters");
 const $try = /*@__PURE__*/ _try("#text/0", "<p> </p>", "D ", $try_content__setup, 0, $catch_content);
 function $setup($scope) {
 	$try($scope);

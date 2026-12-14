@@ -109,13 +109,25 @@ export function _fill_global_script(
   );
 }
 
-// The last path separator also links the member comparison for a nested read.
-let changesMember: typeof membersChanged | undefined;
-export const _global_path = /*@__PURE__*/ enableGlobalPaths();
-function enableGlobalPaths() {
+// Registrations with a nested member, each member ending in `0`: only a page
+// with one checks paths, and only on such registrations.
+export function _fill_global_path(...args: Parameters<typeof _fill_global>) {
   changesMember = membersChanged;
-  return 0 as const;
+  return _fill_global(...args, 0);
 }
+export function _fill_global_path_for(
+  ...args: Parameters<typeof _fill_global_for>
+) {
+  changesMember = membersChanged;
+  return _fill_global_for(...args, 0);
+}
+export function _fill_global_path_script(
+  ...args: Parameters<typeof _fill_global_script>
+) {
+  changesMember = membersChanged;
+  return _fill_global_script(...args, 0);
+}
+let changesMember: typeof membersChanged | undefined;
 
 // The scripts above for one with filled references too (`patches/effect`), keyed as
 // `_script_patch`'s.
@@ -125,6 +137,18 @@ export function _fill_global_script_patch(
   ...keys: GlobalKeys
 ) {
   return _fill_global_script(_filled_id(key), fn, ...keys);
+}
+export function _fill_global_path_script_patch(
+  key: string,
+  fn: (scope: Scope) => void,
+  ...keys: GlobalKeys
+) {
+  return _fill_global_path_script(_filled_id(key), fn, ...keys);
+}
+
+export function _bind_global_path(...args: Parameters<typeof _bind_global>) {
+  changesMember = membersChanged;
+  return _bind_global(...args, 0);
 }
 
 // Functions compare the same members as signals, even in a later flush.

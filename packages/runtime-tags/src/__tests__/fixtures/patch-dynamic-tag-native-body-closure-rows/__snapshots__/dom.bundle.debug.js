@@ -43,9 +43,9 @@ const $filters = /*@__PURE__*/ _const("filters", ($scope) => $filters_on($scope,
 const $filters_on__closure = /*@__PURE__*/ _closure($fold_content__filters_on);
 const $filters_on = /*@__PURE__*/ _const("filters_on", $filters_on__closure);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/0", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c"), $for_content__setup, $for_content__$params);
-const $setup__$global_data = /*@__PURE__*/ _fill_global("__tests__/template.marko_0_$global_data#5", ($scope) => {
+const $setup__$global_data = /*@__PURE__*/ _fill_global_path("__tests__/template.marko_0_$global_data#5", ($scope) => {
 	$filters($scope, $scope.$global.data.filters);
 	$for($scope, [$scope.$global.data.rows]);
-}, "data", "filters", 0, "data", "rows", _global_path);
+}, "data", "filters", 0, "data", "rows");
 const $setup = $setup__$global_data;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup);

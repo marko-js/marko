@@ -1,10 +1,10 @@
 // template.marko
 const $template = "<button>t</button><!><!>";
 const $walks = " b%c";
-const $if_content__input_label__$global_user_name__script = _fill_global_script_patch("__tests__/template.marko_1_input_label#0:4_$global_user_name#0:8 ^input_label", ($scope) => {
+const $if_content__input_label__$global_user_name__script = _fill_global_path_script_patch("__tests__/template.marko_1_input_label#0:4_$global_user_name#0:8 ^input_label", ($scope) => {
 	globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
 	console.log("effect", _debug_global_read($scope.$global, "user").name, $scope._.input_label);
-}, 0, "user", "name", _global_path);
+}, 0, "user", "name");
 const $if_content__input_label__$global_user_name = $if_content__input_label__$global_user_name__script;
 const $if_content__input_label = /*@__PURE__*/ _if_closure("#text/1", 0, $if_content__input_label__$global_user_name, "__tests__/template.marko_1_input_label#0:4/setup");
 const $if_content__setup = $if_content__input_label;

@@ -13,8 +13,8 @@ const $theme = ($scope) => function() {
 const $locale = ($scope) => function() {
 	return $scope.$.locale;
 };
-_bind_global("b0 d", $highlight, "user", "theme", _global_path);
-_bind_global("b1", $theme, "user", "theme", _global_path);
+_bind_global_path("b0 d", $highlight, "user", "theme");
+_bind_global_path("b1", $theme, "user", "theme");
 _bind_global("b2", $locale, "locale");
 
 // template.marko

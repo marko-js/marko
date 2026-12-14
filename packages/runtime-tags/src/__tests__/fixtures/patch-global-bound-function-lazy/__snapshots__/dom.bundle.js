@@ -14,4 +14,4 @@ const $input_text = /*@__PURE__*/ _const(5, $input_text__OR__highlight);
 const $highlight = ($scope) => function(text) {
 	return text.replace($scope.d, (m) => `<b class=${$scope.$.user.theme}>${m}</b>`);
 };
-_bind_global("a0 d", $highlight, "user", "theme", _global_path);
+_bind_global_path("a0 d", $highlight, "user", "theme");

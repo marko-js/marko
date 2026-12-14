@@ -1,8 +1,8 @@
 // template.marko
-const $if_content__text__$global_user_name = _fill_global_script("a0", ($scope) => {
+const $if_content__text__$global_user_name = _fill_global_path_script("a0", ($scope) => {
 	globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
 	console.log("effect", $scope.$.user.name, $scope._.h);
-}, 0, "user", "name", _global_path);
+}, 0, "user", "name");
 const $if_content__text = /*@__PURE__*/ _if_closure(1, 0, $if_content__text__$global_user_name);
 const $if_content__setup = $if_content__text;
 const $text = /*@__PURE__*/ _const(7, $if_content__text);

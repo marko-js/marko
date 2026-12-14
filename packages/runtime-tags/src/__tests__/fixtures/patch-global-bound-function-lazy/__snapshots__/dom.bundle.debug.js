@@ -4,7 +4,7 @@ const $walks = "D l";
 const $setup = ($_) => {};
 const $input_text__OR__highlight = /*@__PURE__*/ _or(7, ($scope) => _html($scope, $scope.highlight($scope.input_text), "#text/0"), "__tests__/lazy.marko_0_input_text#5_highlight#6/setup");
 const $highlight2 = /*@__PURE__*/ _const("highlight", $input_text__OR__highlight);
-const $input_match__$global_user = /*@__PURE__*/ _fill_global("__tests__/lazy.marko_0_input_match#3_$global_user#6", ($scope) => $highlight2($scope, $highlight($scope)), 4, "user", "theme", _global_path);
+const $input_match__$global_user = /*@__PURE__*/ _fill_global_path("__tests__/lazy.marko_0_input_match#3_$global_user#6", ($scope) => $highlight2($scope, $highlight($scope)), 4, "user", "theme");
 const $input_match = /*@__PURE__*/ _const("input_match", $input_match__$global_user);
 const $input_text = /*@__PURE__*/ _const("input_text", $input_text__OR__highlight);
 const $input = ($scope, input) => {
@@ -14,7 +14,7 @@ const $input = ($scope, input) => {
 const $highlight = ($scope) => function(text) {
 	return text.replace($scope.input_match, (m) => `<b class=${_debug_global_read($scope.$global, "user").theme}>${m}</b>`);
 };
-_bind_global("__tests__/lazy.marko_0/highlight input_match", $highlight, "user", "theme", _global_path);
+_bind_global_path("__tests__/lazy.marko_0/highlight input_match", $highlight, "user", "theme");
 var lazy_default = /*@__PURE__*/ _template("__tests__/lazy.marko", $template, "D l", 0, $input);
 
 // template.marko

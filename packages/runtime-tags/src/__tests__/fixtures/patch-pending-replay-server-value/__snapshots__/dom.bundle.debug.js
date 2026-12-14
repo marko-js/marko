@@ -14,7 +14,7 @@ const $await_content__for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<a> </a>",
 const $await_content__$params = ($scope, items) => $await_content__for($scope, [items]);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<!><!><!>", "b%");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
-const $try_content__setup__$global_data = /*@__PURE__*/ _fill_global("__tests__/template.marko_1_$global_data#0:5", ($scope) => $try_content__await_promise($scope, $scope.$global.data.items), "data", "items", _global_path);
+const $try_content__setup__$global_data = /*@__PURE__*/ _fill_global_path("__tests__/template.marko_1_$global_data#0:5", ($scope) => $try_content__await_promise($scope, $scope.$global.data.items), "data", "items");
 const $try_content__setup = ($scope) => {
 	$await_content($scope);
 	$try_content__setup__$global_data($scope);
@@ -22,7 +22,7 @@ const $try_content__setup = ($scope) => {
 const $params4 = ($scope, params) => $params_q($scope, params?.q);
 const $params_q__closure = /*@__PURE__*/ _closure($for_content__params_q);
 const $params_q = /*@__PURE__*/ _const("params_q", $params_q__closure);
-const $setup__$global_data = /*@__PURE__*/ _fill_global("__tests__/template.marko_0_$global_data#5", ($scope) => $params4($scope, $scope.$global.data.params), "data", "params", _global_path);
+const $setup__$global_data = /*@__PURE__*/ _fill_global_path("__tests__/template.marko_0_$global_data#5", ($scope) => $params4($scope, $scope.$global.data.params), "data", "params");
 const $try = /*@__PURE__*/ _try("#text/1", "<!><!><!>", "b%", $try_content__setup, $placeholder_content);
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {}));
 function $setup($scope) {
