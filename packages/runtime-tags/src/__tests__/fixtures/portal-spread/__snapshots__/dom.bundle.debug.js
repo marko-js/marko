@@ -6,7 +6,7 @@ function $portal_cleanup($scope) {
 	if (el) {
 		el.removeAttribute("data-mode");
 		el.classList.remove("extra");
-		_portal_style_remove(el, "--x:1!important");
+		el.style.removeProperty("--x");
 	}
 }
 const $open__script = _script("__tests__/template.marko_0_open#3", ($scope) => _attrs_script($scope, "#div/1"));
@@ -29,7 +29,7 @@ function $setup($scope) {
 		_portal_cleanup($scope, $portal_cleanup);
 		_debug_portal_attr_add(el, "data-mode", "extra");
 		_debug_portal_class_add(el, "extra");
-		_portal_style_add(el, "--x:1!important");
+		_portal_style_add(el, "--x", "1!important");
 	}, 0);
 	$open($scope, true);
 	$setup__script($scope);

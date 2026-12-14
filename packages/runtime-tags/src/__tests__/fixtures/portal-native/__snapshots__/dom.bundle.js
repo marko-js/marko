@@ -9,14 +9,14 @@ function $portal_cleanup($scope) {
 	const el = _portal_resolve($scope.S0);
 	if (el) {
 		el.classList.remove("extra");
-		_portal_style_remove(el, "--x:1");
+		el.style.removeProperty("--x");
 	}
 }
 _script("a0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $if_content__setup = ($scope) => _portal_with($scope, "#a", (el) => {
 	_portal_cleanup($scope, $portal_cleanup);
 	_attr_class_names(el, "extra", 1);
-	_portal_style_add(el, "--x:1");
+	_portal_style_add(el, "--x", "1");
 }, 0);
 const $open = /*@__PURE__*/ _let(4, ($scope) => $input_open($scope.c, $scope.e));
 const $if = /*@__PURE__*/ _if(3, 0, 0, $if_content__setup);

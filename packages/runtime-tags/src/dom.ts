@@ -107,7 +107,6 @@ export {
   _portal_style_add,
   _portal_style_cleanup,
   _portal_style_item,
-  _portal_style_remove,
   _portal_with,
 } from "./dom/portal";
 export { run } from "./dom/queue";

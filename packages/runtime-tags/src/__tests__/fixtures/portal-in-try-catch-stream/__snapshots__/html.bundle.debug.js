@@ -8,7 +8,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope1_id = _scope_id();
 		_portal_class("body", "tentative");
 		_portal_attr("body", "data-state", "trying");
-		_portal_style("body", "color: red");
+		_portal_style_item("body", "color", "red");
 		_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#1/portal", 1);
 		_portal_body("body", () => {
 			const $scope4_id = _scope_id();
@@ -24,7 +24,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $catch_content__err_message__closures = new Set();
 		_portal_class("body", "caught");
 		_portal_attr("body", "data-state", "error");
-		_portal_style("body", "color: blue");
+		_portal_style_item("body", "color", "blue");
 		_portal_resume($scope2_id, "__tests__/template.marko_2_#portal_resume#1/portal", 1);
 		_portal_body("body", () => {
 			const $scope3_id = _scope_id();

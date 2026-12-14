@@ -5,14 +5,14 @@ function $portal_cleanup($scope) {
 	const el = document.body;
 	el.classList.remove("caught");
 	el.removeAttribute("data-state");
-	_portal_style_remove(el, "color: blue");
+	el.style.removeProperty("color");
 }
 _script("__tests__/template.marko_2_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 function $portal_cleanup2($scope) {
 	const el = document.body;
 	el.classList.remove("tentative");
 	el.removeAttribute("data-state");
-	_portal_style_remove(el, "color: red");
+	el.style.removeProperty("color");
 }
 _script("__tests__/template.marko_1_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
@@ -24,7 +24,7 @@ const $catch_content__setup = ($scope) => {
 		_portal_cleanup($scope, $portal_cleanup);
 		_debug_portal_class_add(document.body, "caught");
 		_debug_portal_attr_add(document.body, "data-state", "error");
-		_portal_style_add(document.body, "color: blue");
+		_portal_style_add(document.body, "color", "blue");
 	});
 	_portal_commit($scope, () => $catch_content__portal($scope, document.body));
 };
@@ -44,7 +44,7 @@ const $try_content__setup = ($scope) => {
 		_portal_cleanup($scope, $portal_cleanup2);
 		_debug_portal_class_add(document.body, "tentative");
 		_debug_portal_attr_add(document.body, "data-state", "trying");
-		_portal_style_add(document.body, "color: red");
+		_portal_style_add(document.body, "color", "red");
 	});
 	_portal_commit($scope, () => $try_content__portal($scope, document.body));
 	$await_content($scope);

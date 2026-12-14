@@ -13,7 +13,7 @@ var template_default = _template("a", (input) => {
 	_html(`</div>${_el_mark($scope0_id, "b")}`);
 	_portal_attr("#a", "data-mode", "extra");
 	_portal_class("#a", "extra");
-	_portal_style("#a", "--x:1!important");
+	_portal_style_item("#a", "--x", "1!important");
 	_script($scope0_id, "a0");
 	_script($scope0_id, "a1");
 	_scope($scope0_id, { d: open });

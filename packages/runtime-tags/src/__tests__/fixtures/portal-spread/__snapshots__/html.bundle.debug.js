@@ -15,7 +15,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`</div>${_el_mark($scope0_id, "#div/1")}`);
 	_portal_attr("#a", "data-mode", "extra");
 	_portal_class("#a", "extra");
-	_portal_style("#a", "--x:1!important");
+	_portal_style_item("#a", "--x", "1!important");
 	_script($scope0_id, "__tests__/template.marko_0_open#3");
 	_script($scope0_id, "__tests__/template.marko_0");
 	_scope($scope0_id, { open }, "__tests__/template.marko", 0, {

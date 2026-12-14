@@ -1,4 +1,4 @@
-// size: 29313 (min) 10815 (brotli)
+// size: 29233 (min) 10842 (brotli)
 function _portal_claim(element) {}
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
@@ -357,7 +357,7 @@ function toDelimitedString(val, delimiter, stringify) {
   return str;
 }
 function parseStyleDecls(declarations) {
-  let result = [],
+  let result = /* @__PURE__ */ new Map(),
     depth = 0,
     start = 0,
     colon = -1;
@@ -369,7 +369,7 @@ function parseStyleDecls(declarations) {
         if (colon >= 0) {
           let prop = declarations.slice(start, colon).trim(),
             val = declarations.slice(colon + 1, index).trim();
-          (prop && val && result.push([prop, val]), (colon = -1));
+          (prop && val && result.set(prop, val), (colon = -1));
         }
         start = index + 1;
       } else token === ":" && colon < 0 && (colon = index);
@@ -377,7 +377,7 @@ function parseStyleDecls(declarations) {
   if (colon >= 0) {
     let prop = declarations.slice(start, colon).trim(),
       val = declarations.slice(colon + 1).trim();
-    prop && val && result.push([prop, val]);
+    prop && val && result.set(prop, val);
   }
   return result;
 }
@@ -2148,13 +2148,10 @@ function setStyleProp(el, prop, rawVal) {
     ? el.style.setProperty(prop, rawVal.replace(IMPORTANT_REG, ""), "important")
     : el.style.setProperty(prop, rawVal);
 }
-function _portal_style_add(el, decls) {
-  for (let [prop, val] of parseStyleDecls(decls)) addStyle(el, prop, val);
-}
-function addStyle(el, prop, val) {
+function _portal_style_add(el, prop, val) {
   setStyleProp(el, prop, val);
 }
-function _portal_style_remove(el, decls) {
+function removeStyle(el, decls) {
   for (let [prop] of parseStyleDecls(decls)) el.style.removeProperty(prop);
 }
 function _portal_style_item(scope, maskIndex, bit, el, prop, value) {
@@ -2164,27 +2161,26 @@ function _portal_style_item(scope, maskIndex, bit, el, prop, value) {
     ? mask & bit
       ? setStyleProp(el, prop, value + "")
       : acquire(scope, () => {
-          (addStyle(el, prop, value + ""), (scope[accessor] = scope[accessor] | bit));
+          (_portal_style_add(el, prop, value + ""), (scope[accessor] = scope[accessor] | bit));
         })
     : mask & bit && (el.style.removeProperty(prop), (scope[accessor] = mask & ~bit));
 }
 function _portal_style(scope, index, el, value) {
   let accessor = "S" + index,
-    str = toDelimitedString(value, ";", stringifyStyleEntry),
-    next = new Map(str ? parseStyleDecls(str) : void 0),
+    next = parseStyleDecls(toDelimitedString(value, ";", stringifyStyleEntry)),
     raw = scope[accessor],
-    prev = typeof raw == "string" ? new Map(parseStyleDecls(raw)) : raw;
+    prev = typeof raw == "string" ? parseStyleDecls(raw) : raw;
   if (prev) for (let prop of prev.keys()) next.has(prop) || el.style.removeProperty(prop);
   for (let [prop, val] of next)
     prev?.has(prop)
       ? prev.get(prop) !== val && setStyleProp(el, prop, val)
-      : acquire(scope, () => addStyle(el, prop, val));
+      : acquire(scope, () => _portal_style_add(el, prop, val));
   scope[accessor] = next;
 }
 function _portal_style_cleanup(scope, index, el) {
   let accessor = "S" + index,
     cur = scope[accessor];
-  if (typeof cur == "string") _portal_style_remove(el, cur);
+  if (typeof cur == "string") removeStyle(el, cur);
   else if (cur) for (let prop of cur.keys()) el.style.removeProperty(prop);
   scope[accessor] = void 0;
 }

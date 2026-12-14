@@ -5,14 +5,14 @@ function $portal_cleanup($scope) {
 	const el = document.body;
 	el.classList.remove("is-loading");
 	el.removeAttribute("data-status");
-	_portal_style_remove(el, "--phase:0");
+	el.style.removeProperty("--phase");
 }
 _script("__tests__/template.marko_2_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 function $portal_cleanup2($scope) {
 	const el = document.body;
 	el.classList.remove("is-loaded");
 	el.removeAttribute("data-status");
-	_portal_style_remove(el, "--phase:1");
+	el.style.removeProperty("--phase");
 }
 _script("__tests__/template.marko_4_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $portal_content2__v = /*@__PURE__*/ _closure_get("v/5", ($scope) => _text($scope["#text/0"], $scope._.v));
@@ -23,7 +23,7 @@ const $await_content__setup = ($scope) => {
 		_portal_cleanup($scope, $portal_cleanup2);
 		_debug_portal_class_add(document.body, "is-loaded");
 		_debug_portal_attr_add(document.body, "data-status", "ready");
-		_portal_style_add(document.body, "--phase:1");
+		_portal_style_add(document.body, "--phase", "1");
 	});
 	_portal_commit($scope, () => $await_content__portal($scope, document.body));
 };
@@ -36,7 +36,7 @@ const $placeholder_content__setup = ($scope) => {
 		_portal_cleanup($scope, $portal_cleanup);
 		_debug_portal_class_add(document.body, "is-loading");
 		_debug_portal_attr_add(document.body, "data-status", "loading");
-		_portal_style_add(document.body, "--phase:0");
+		_portal_style_add(document.body, "--phase", "0");
 	});
 	_portal_commit($scope, () => $placeholder_content__portal($scope, document.body));
 };

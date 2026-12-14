@@ -12,6 +12,7 @@ import {
   getEventType,
   isEventHandler,
   isNotNullishOrFalse,
+  parseStyleDecls,
 } from "../../common/helpers";
 import {
   assertNoSpreadAttrs,
@@ -136,11 +137,9 @@ interface DecomposedItem {
   attrExtra: t.NodeExtra | undefined;
 }
 
-interface StaticAttrEntry {
-  kind: "class" | "style" | "attr";
-  key: string;
-  value?: t.Expression;
-}
+type StaticAttrEntry =
+  | { kind: "class"; key: string }
+  | { kind: "style" | "attr"; key: string; value: t.Expression };
 
 interface OpaqueAttrEntry {
   kind: "class" | "style";
@@ -232,9 +231,20 @@ function collectPortalEntries(
       );
       if (dec) {
         for (const part of dec.staticParts) {
-          const key =
-            attr.name === "class" ? part.trim().replace(/\s+/g, " ") : part;
-          if (key) staticAttrs.push({ kind: attr.name, key });
+          if (attr.name === "class") {
+            const key = part.trim().replace(/\s+/g, " ");
+            if (key) staticAttrs.push({ kind: "class", key });
+          } else {
+            // Literal declarations need neither a client parser nor the
+            // original values in a resumed cleanup.
+            for (const [key, value] of parseStyleDecls(part)) {
+              staticAttrs.push({
+                kind: "style",
+                key,
+                value: t.stringLiteral(value),
+              });
+            }
+          }
         }
         let bitIdx = attrExtra?.[kDecomposedMaskStart] ?? 0;
         for (const item of dec.items) {
@@ -592,18 +602,16 @@ export default {
         for (const st of staticAttrs) {
           statements.push(
             t.expressionStatement(
-              st.kind === "attr"
-                ? callRuntime(
-                    "_portal_attr",
-                    t.cloneNode(targetRef, true),
-                    t.stringLiteral(st.key),
-                    st.value!,
-                  )
-                : callRuntime(
-                    st.kind === "class" ? "_portal_class" : "_portal_style",
-                    t.cloneNode(targetRef, true),
-                    t.stringLiteral(st.key),
-                  ),
+              callRuntime(
+                st.kind === "class"
+                  ? "_portal_class"
+                  : st.kind === "style"
+                    ? "_portal_style_item"
+                    : "_portal_attr",
+                t.cloneNode(targetRef, true),
+                t.stringLiteral(st.key),
+                st.kind === "class" ? undefined : st.value,
+              ),
             ),
           );
         }
@@ -1242,7 +1250,7 @@ function buildStaticAddStmt(el: t.Expression, st: StaticAttrEntry) {
   }
   if (st.kind === "style") {
     return t.expressionStatement(
-      callRuntime("_portal_style_add", el, t.stringLiteral(st.key)),
+      callRuntime("_portal_style_add", el, t.stringLiteral(st.key), st.value),
     );
   }
   return t.expressionStatement(
@@ -1250,8 +1258,8 @@ function buildStaticAddStmt(el: t.Expression, st: StaticAttrEntry) {
       "_debug_portal_attr_add",
       el,
       t.stringLiteral(st.key),
-      st.value!,
-    ) || callRuntime("_attr", el, t.stringLiteral(st.key), st.value!),
+      st.value,
+    ) || callRuntime("_attr", el, t.stringLiteral(st.key), st.value),
   );
 }
 
@@ -1298,11 +1306,6 @@ function buildRemoveStmt(
     );
   }
   if (item.kind === "style") {
-    if (!("bit" in item)) {
-      return t.expressionStatement(
-        callRuntime("_portal_style_remove", el, t.stringLiteral(item.key)),
-      );
-    }
     return t.expressionStatement(
       t.callExpression(
         t.memberExpression(

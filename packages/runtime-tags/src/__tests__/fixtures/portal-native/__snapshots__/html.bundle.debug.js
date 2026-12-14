@@ -20,7 +20,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (active) {
 			const $scope1_id = _scope_id();
 			_portal_class("#a", "extra");
-			_portal_style("#a", "--x:1");
+			_portal_style_item("#a", "--x", "1");
 			_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal", 1, { "Portal:0": "#a" }, 0, "Portal:0");
 			_scope($scope1_id, {}, "__tests__/template.marko", "6:2");
 			return 0;

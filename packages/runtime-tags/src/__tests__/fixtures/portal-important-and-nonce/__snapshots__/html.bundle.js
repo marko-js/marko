@@ -4,7 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let important = true;
 	_html(`<html lang=en><head><title>x</title>${_flush_head()}</head><body><div class=target-box></div>`);
-	_portal_style(".target-box", "--x:10px");
+	_portal_style_item(".target-box", "--x", "10px");
 	const $portal_mask = _portal_style_item(".target-box", "color", "red !important");
 	_portal_resume($scope0_id, 0, 1, {
 		"S1": ".target-box",

@@ -106,51 +106,29 @@ export function mergePortalMaps(
       dest.set(target, srcOps);
     } else {
       if (srcOps.refs) destOps.refs = (destOps.refs || "") + srcOps.refs;
-      if (srcOps.classes) {
-        if (MARKO_DEBUG && destOps.classes) {
-          for (const c of srcOps.classes) {
-            if (destOps.classes.includes(c)) {
-              throw new Error(
-                `The class \`${c}\` is already set on \`<portal=${JSON.stringify(target)}>\` by another \`<portal>\`.`,
-              );
-            }
-          }
-        }
-        destOps.classes = concat(
-          destOps.classes,
-          srcOps.classes,
-        ) as typeof srcOps.classes;
+      if (MARKO_DEBUG) {
+        if (srcOps.classes)
+          for (const name of srcOps.classes)
+            assertAvailable(destOps, "class", name);
+        if (srcOps.styles)
+          for (const [name] of srcOps.styles)
+            assertAvailable(destOps, "style property", name);
+        if (srcOps.attrs)
+          for (const [name] of srcOps.attrs)
+            assertAvailable(destOps, "attribute", name);
       }
-      if (srcOps.styles) {
-        if (MARKO_DEBUG && destOps.styles) {
-          for (const [p] of srcOps.styles) {
-            if (destOps.styles.some(([dp]) => dp === p)) {
-              throw new Error(
-                `The style property \`${p}\` is already set on \`<portal=${JSON.stringify(target)}>\` by another \`<portal>\`.`,
-              );
-            }
-          }
-        }
+      if (srcOps.classes)
+        destOps.classes = concat(destOps.classes, srcOps.classes) as string[];
+      if (srcOps.styles)
         destOps.styles = concat(
           destOps.styles,
           srcOps.styles,
         ) as typeof srcOps.styles;
-      }
-      if (srcOps.attrs) {
-        if (MARKO_DEBUG && destOps.attrs) {
-          for (const [a] of srcOps.attrs) {
-            if (destOps.attrs.some(([da]) => da === a)) {
-              throw new Error(
-                `The attribute \`${a}\` is already set on \`<portal=${JSON.stringify(target)}>\` by another \`<portal>\`.`,
-              );
-            }
-          }
-        }
+      if (srcOps.attrs)
         destOps.attrs = concat(
           destOps.attrs,
           srcOps.attrs,
         ) as typeof srcOps.attrs;
-      }
     }
   }
   return dest;
@@ -304,18 +282,29 @@ export function serializePortalBodyUndo(
   return `((l=${runtimePrefix}.l,d=document.createElement("t"),a,b,n)=>{for(const i of ${quoteScriptString(ids.join(" "))}.split(" ")){for(a=l["^"+i],b=l[i];a&&a!=b;a=n)n=a.nextSibling,d.append(a);b&&d.append(b)}})()`;
 }
 
+function assertAvailable(
+  ops: PortalOps,
+  kind: "class" | "style property" | "attribute",
+  name: string,
+) {
+  if (
+    kind === "class"
+      ? ops.classes?.includes(name)
+      : (kind === "attribute" ? ops.attrs : ops.styles)?.some(
+          ([key]) => key === name,
+        )
+  ) {
+    throw new Error(
+      `The ${kind} \`${name}\` is already set on \`<portal=${JSON.stringify(ops.target)}>\` by another \`<portal>\`.`,
+    );
+  }
+}
+
 function addPortalClasses(target: string, tokens: string[]) {
   const ops = getOps(target);
-  if (MARKO_DEBUG && ops.classes) {
-    for (const c of tokens) {
-      if (ops.classes.includes(c)) {
-        throw new Error(
-          `The class \`${c}\` is already set on \`<portal=${JSON.stringify(target)}>\` by another \`<portal>\`.`,
-        );
-      }
-    }
-  }
-  (ops.classes ||= []).push(...tokens);
+  if (MARKO_DEBUG)
+    for (const name of tokens) assertAvailable(ops, "class", name);
+  ops.classes = concat(ops.classes, tokens) as string[];
 }
 
 export const _portal_class_item = /*@__PURE__*/ withPortals(
@@ -362,11 +351,7 @@ export const _portal_style_item = /*@__PURE__*/ withPortals(
     }
     if (!(value || value === 0)) return 0;
     const ops = getOps(target as string);
-    if (MARKO_DEBUG && ops.styles?.some(([p]) => p === prop)) {
-      throw new Error(
-        `The style property \`${prop}\` is already set on \`<portal=${JSON.stringify(target)}>\` by another \`<portal>\`.`,
-      );
-    }
+    if (MARKO_DEBUG) assertAvailable(ops, "style property", prop);
     (ops.styles ||= []).push([prop, value + ""]);
     return 1;
   },
@@ -383,16 +368,12 @@ export const _portal_style = /*@__PURE__*/ withPortals(function _portal_style(
   const str = toDelimitedString(value, ";", stringifyStyleEntry);
   if (!str) return "";
   const decls = parseStyleDecls(str);
-  if (!decls.length) return "";
+  if (!decls.size) return "";
   const ops = getOps(target as string);
   const styles = (ops.styles ||= []);
-  for (const [prop, val] of decls) {
-    if (MARKO_DEBUG && styles.some(([p]) => p === prop)) {
-      throw new Error(
-        `The style property \`${prop}\` is already set on \`<portal=${JSON.stringify(target)}>\` by another \`<portal>\`.`,
-      );
-    }
-    styles.push([prop, val]);
+  for (const entry of decls) {
+    if (MARKO_DEBUG) assertAvailable(ops, "style property", entry[0]);
+    styles.push(entry);
   }
   return str;
 });
@@ -408,11 +389,7 @@ export const _portal_attr = /*@__PURE__*/ withPortals(function _portal_attr(
   }
   if (!isNotNullishOrFalse(value)) return 0;
   const ops = getOps(target as string);
-  if (MARKO_DEBUG && ops.attrs?.some(([a]) => a === name)) {
-    throw new Error(
-      `The attribute \`${name}\` is already set on \`<portal=${JSON.stringify(target)}>\` by another \`<portal>\`.`,
-    );
-  }
+  if (MARKO_DEBUG) assertAvailable(ops, "attribute", name);
   (ops.attrs ||= []).push([name, value === true ? "" : value + ""]);
   return 1;
 });

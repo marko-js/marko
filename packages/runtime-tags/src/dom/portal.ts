@@ -284,11 +284,7 @@ function setStyleProp(el: HTMLElement, prop: string, rawVal: string) {
   }
 }
 
-export function _portal_style_add(el: HTMLElement, decls: string) {
-  for (const [prop, val] of parseStyleDecls(decls)) addStyle(el, prop, val);
-}
-
-function addStyle(el: HTMLElement, prop: string, val: string) {
+export function _portal_style_add(el: HTMLElement, prop: string, val: string) {
   _portal_claim(el);
   if (MARKO_DEBUG && el.style.getPropertyValue(prop)) {
     throw new Error(
@@ -298,7 +294,7 @@ function addStyle(el: HTMLElement, prop: string, val: string) {
   setStyleProp(el, prop, val);
 }
 
-export function _portal_style_remove(el: HTMLElement, decls: string) {
+function removeStyle(el: HTMLElement, decls: string) {
   for (const [prop] of parseStyleDecls(decls)) {
     el.style.removeProperty(prop);
   }
@@ -318,7 +314,7 @@ export function _portal_style_item(
     if (mask & bit) setStyleProp(el, prop, value + "");
     else
       acquire(scope, () => {
-        addStyle(el, prop, value + "");
+        _portal_style_add(el, prop, value + "");
         scope[accessor] = (scope[accessor] as number) | bit;
       });
   } else if (mask & bit) {
@@ -336,15 +332,16 @@ export function _portal_style(
   if (MARKO_DEBUG) assertUniqueStyleProperties(value);
   const accessor = AccessorPrefix.Portal + index;
   const str = toDelimitedString(value, ";", stringifyStyleEntry);
-  const next = new Map<string, string>(str ? parseStyleDecls(str) : undefined);
+  const next = parseStyleDecls(str);
   const raw = scope[accessor] as string | Map<string, string> | undefined;
-  const prev = typeof raw === "string" ? new Map(parseStyleDecls(raw)) : raw;
+  const prev = typeof raw === "string" ? parseStyleDecls(raw) : raw;
   if (prev) {
     for (const prop of prev.keys())
       if (!next.has(prop)) el.style.removeProperty(prop);
   }
   for (const [prop, val] of next) {
-    if (!prev?.has(prop)) acquire(scope, () => addStyle(el, prop, val));
+    if (!prev?.has(prop))
+      acquire(scope, () => _portal_style_add(el, prop, val));
     else if (prev.get(prop) !== val) setStyleProp(el, prop, val);
   }
   scope[accessor] = next;
@@ -357,7 +354,7 @@ export function _portal_style_cleanup(
 ) {
   const accessor = AccessorPrefix.Portal + index;
   const cur = scope[accessor] as string | Map<string, string> | undefined;
-  if (typeof cur === "string") _portal_style_remove(el, cur);
+  if (typeof cur === "string") removeStyle(el, cur);
   else if (cur) for (const prop of cur.keys()) el.style.removeProperty(prop);
   scope[accessor] = undefined;
 }

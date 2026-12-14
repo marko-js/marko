@@ -10,7 +10,7 @@ var template_default = _template("a", (input) => {
 			const $scope4_id = _scope_id();
 			_portal_class("body", "is-loaded");
 			_portal_attr("body", "data-status", "ready");
-			_portal_style("body", "--phase:1");
+			_portal_style_item("body", "--phase", "1");
 			_portal_resume($scope4_id, "a1", 1);
 			_portal_body("body", () => {
 				_scope_id();
@@ -23,7 +23,7 @@ var template_default = _template("a", (input) => {
 		const $scope2_id = _scope_id();
 		_portal_class("body", "is-loading");
 		_portal_attr("body", "data-status", "loading");
-		_portal_style("body", "--phase:0");
+		_portal_style_item("body", "--phase", "0");
 		_portal_resume($scope2_id, "a0", 1);
 		_portal_body("body", () => {
 			_scope_id();

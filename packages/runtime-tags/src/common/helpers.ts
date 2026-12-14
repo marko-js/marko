@@ -190,8 +190,10 @@ const styleTokenReg =
 export const IMPORTANT_REG = /\s*!important\s*$/i;
 export const SIMPLE_ID_REG = /^#[a-zA-Z_][a-zA-Z0-9_-]*$/;
 
-export function parseStyleDecls(declarations: string): [string, string][] {
-  const result: [string, string][] = [];
+// One string may repeat a property. Keep the final value for that name,
+// just as we do when diffing an opaque style update on the client.
+export function parseStyleDecls(declarations: string) {
+  const result = new Map<string, string>();
   let depth = 0;
   let start = 0;
   let colon = -1;
@@ -205,7 +207,7 @@ export function parseStyleDecls(declarations: string): [string, string][] {
         if (colon >= 0) {
           const prop = declarations.slice(start, colon).trim();
           const val = declarations.slice(colon + 1, index).trim();
-          if (prop && val) result.push([prop, val]);
+          if (prop && val) result.set(prop, val);
           colon = -1;
         }
         start = index + 1;
@@ -217,7 +219,7 @@ export function parseStyleDecls(declarations: string): [string, string][] {
   if (colon >= 0) {
     const prop = declarations.slice(start, colon).trim();
     const val = declarations.slice(colon + 1).trim();
-    if (prop && val) result.push([prop, val]);
+    if (prop && val) result.set(prop, val);
   }
   return result;
 }

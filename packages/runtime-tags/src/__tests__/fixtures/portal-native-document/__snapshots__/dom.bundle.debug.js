@@ -4,7 +4,7 @@ const $walks = "Db D m";
 function $portal_cleanup($scope) {
 	const el = document.body;
 	el.classList.remove("extra");
-	_portal_style_remove(el, "--x:1");
+	el.style.removeProperty("--x");
 }
 const $open = /*@__PURE__*/ _let("open/3", ($scope) => {
 	_attr_class($scope["#body/0"], $scope.open ? "light" : "dark");
@@ -17,7 +17,7 @@ function $setup($scope) {
 	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.body, "extra");
-	_portal_style_add(document.body, "--x:1");
+	_portal_style_add(document.body, "--x", "1");
 	$open($scope, false);
 	$setup__script($scope);
 }

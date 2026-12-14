@@ -4,7 +4,7 @@ const $walks = "DbDb m";
 function $portal_cleanup($scope) {
 	const el = _portal_resolve($scope["Portal:1"]);
 	if (el) {
-		_portal_style_remove(el, "--x:10px");
+		el.style.removeProperty("--x");
 		if ($scope["Portal:0"] & 1) el.style.removeProperty("color");
 	}
 }
@@ -15,7 +15,7 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($sc
 function $setup($scope) {
 	_portal_with($scope, ".target-box", (el) => {
 		_portal_cleanup($scope, $portal_cleanup);
-		_portal_style_add(el, "--x:10px");
+		_portal_style_add(el, "--x", "10px");
 	}, 1);
 	$important($scope, true);
 	$setup__script($scope);

@@ -5,7 +5,7 @@ var template_default = _template("a", (input) => {
 	let open = false;
 	_html(`<html><head>${_flush_head()}</head><body class=dark style=color:blue><button>toggle</button>${_el_mark($scope0_id, "b")}`);
 	_portal_class("body", "extra");
-	_portal_style("body", "--x:1");
+	_portal_style_item("body", "--x", "1");
 	_trailers("</body></html>");
 	_script($scope0_id, "a0");
 	_scope($scope0_id, {

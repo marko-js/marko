@@ -16,14 +16,14 @@ function $portal_cleanup($scope) {
 	const el = _portal_resolve($scope["Portal:0"]);
 	if (el) {
 		el.classList.remove("extra");
-		_portal_style_remove(el, "--x:1");
+		el.style.removeProperty("--x");
 	}
 }
 _script("__tests__/template.marko_1_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 const $if_content__setup = ($scope) => _portal_with($scope, "#a", (el) => {
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(el, "extra");
-	_portal_style_add(el, "--x:1");
+	_portal_style_add(el, "--x", "1");
 }, 0);
 const $open = /*@__PURE__*/ _let("open/4", ($scope) => $input_open($scope["#childScope/2"], $scope.open));
 const $if = /*@__PURE__*/ _if("#text/3", 0, 0, $if_content__setup);
