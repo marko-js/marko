@@ -1,3 +1,4 @@
+export { _portal_claim } from "./dom/shared";
 export { attrTag, attrTags } from "./common/attr-tag";
 export {
   _debug_assert_hoist,

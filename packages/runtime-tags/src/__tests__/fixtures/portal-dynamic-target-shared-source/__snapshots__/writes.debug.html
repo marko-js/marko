@@ -45,6 +45,7 @@
     if (!e) throw new Error(
       "The `<portal>` target \"#a\" did not match any element in the document."
       );
+    e["0c"] ||= Array.from(e.classList);
     if (e.classList.contains("in-a")) throw new Error(
       "The class `in-a` is already present on `<portal=\"#a\">`.");
     e.classList.add("in-a");

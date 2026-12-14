@@ -12,12 +12,14 @@ function $portal_cleanup2($scope) {
 }
 _script("a2", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $catch_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup2);
 	_attr(document.body, "data-mode", "inner");
 	_attr_class_names(document.body, "dark", 1);
 });
 const $catch_content = _content("a3", "<span class=caught>inner-caught</span>", 0, $catch_content__setup);
 const $if_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_attr(document.body, "data-mode", "outer-ph");
 	_attr_class_names(document.body, "dark", 1);

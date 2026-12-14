@@ -39,6 +39,7 @@
       if (!e) throw new Error(
         "The `<portal>` target \"#a\" did not match any element in the document."
         );
+      e["0c"] ||= Array.from(e.classList);
       if (e.classList.contains("active")) throw new Error(
         "The class `active` is already present on `<portal=\"#a\">`.");
       e.classList.add("active");

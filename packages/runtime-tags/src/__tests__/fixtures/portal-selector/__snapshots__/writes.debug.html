@@ -27,6 +27,7 @@
     if (!e) throw new Error(
       "The `<portal>` target \"div:not(.taken)\" did not match any element in the document."
       );
+    e["0c"] ||= Array.from(e.classList);
     if (e.classList.contains("taken")) throw new Error(
       "The class `taken` is already present on `<portal=\"div:not(.taken)\">`."
       );

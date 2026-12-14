@@ -1,0 +1,4 @@
+<let/open=true/>
+<button id="go" onClick() { open = !open }>go</button>
+<div id="a" ...(open ? { title: "blue", class: "light", style: "color:red" } : { title: "red" })/>
+<portal="#a" data-mode="extra" class="extra" style="--x:1!important"/>

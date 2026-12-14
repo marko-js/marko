@@ -13,7 +13,10 @@ function $portal_cleanup$1($scope) {
 }
 _script("__tests__/tags/child.marko_0_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup$1));
 function $setup$1($scope) {
-	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup$1));
+	_portal_commit($scope, () => {
+		_portal_claim(document.body);
+		_portal_cleanup($scope, $portal_cleanup$1);
+	});
 }
 const $input_on__OR__input_other = /*@__PURE__*/ _or(5, ($scope) => {
 	_portal_commit($scope, () => _portal_class_item($scope, 0, 1, document.body, "on", $scope.input_on));
@@ -51,6 +54,7 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($sc
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.body, "other");
 	$show($scope, true);

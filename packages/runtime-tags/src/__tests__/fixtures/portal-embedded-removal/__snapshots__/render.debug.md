@@ -22,6 +22,12 @@ document.getElementById("embed-root").remove();
 ```
 UPDATE: body[class] "embed-open" => ""
 UPDATE: body[data-embed] "1" => null
+UPDATE: body[style] "--embed: 1;" => ""
 REMOVE: #embed-root
 REMOVE: div
+```
+
+# Update
+```js
+assert.equal(document.body.style.getPropertyValue("--embed"), "");
 ```

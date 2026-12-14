@@ -13,6 +13,7 @@ const $if = /*@__PURE__*/ _if("#text/0", "<!><button id=close>close</button><!>"
 const $open = /*@__PURE__*/ _let("open/2", ($scope) => $if($scope, $scope.open ? 0 : 1));
 const $dark = /*@__PURE__*/ _let("dark/3", ($scope) => _portal_class_item($scope, 0, 1, document.body, "dark", $scope.dark));
 function $setup($scope) {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	$open($scope, true);
 	$dark($scope, true);

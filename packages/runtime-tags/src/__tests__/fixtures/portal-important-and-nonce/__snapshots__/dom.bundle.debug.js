@@ -4,7 +4,7 @@ const $walks = "DbDb m";
 function $portal_cleanup($scope) {
 	const el = _portal_resolve($scope["Portal:1"]);
 	if (el) {
-		el.style.removeProperty("--x:10px");
+		_portal_style_remove(el, "--x:10px");
 		if ($scope["Portal:0"] & 1) el.style.removeProperty("color");
 	}
 }

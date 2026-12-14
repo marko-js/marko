@@ -28,6 +28,7 @@
     if (!e) throw new Error(
       "The `<portal>` target \"#sM_1\" did not match any element in the document."
       );
+    e["0c"] ||= Array.from(e.classList);
     if (e.classList.contains("ready")) throw new Error(
       "The class `ready` is already present on `<portal=\"#sM_1\">`.");
     e.classList.add("ready");

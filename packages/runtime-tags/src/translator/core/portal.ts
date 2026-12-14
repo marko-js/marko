@@ -786,6 +786,7 @@ export default {
         const { staticAttrs, decomposed, opaque, events } =
           collectPortalEntries(tag, valueAttr, maskSlots);
         const fastTarget = getFastTargetExpr(staticTarget);
+        if (hasBody || hasAttrs) importRuntimeFeature("shared");
 
         const removable = canUnmount(section);
         let bodySignal: ReturnType<typeof getSignal> | undefined;
@@ -975,6 +976,10 @@ export default {
         }
         const elParam = t.identifier("el");
         const setup: t.Statement[] = [];
+        if (fastTarget && hasAttrs)
+          setup.push(
+            t.expressionStatement(callRuntime("_portal_claim", fastTarget)),
+          );
         if (cleanupFnId) {
           setup.push(
             t.expressionStatement(
@@ -1273,6 +1278,11 @@ function buildRemoveStmt(
     );
   }
   if (item.kind === "style") {
+    if (!("bit" in item)) {
+      return t.expressionStatement(
+        callRuntime("_portal_style_remove", el, t.stringLiteral(item.key)),
+      );
+    }
     return t.expressionStatement(
       t.callExpression(
         t.memberExpression(

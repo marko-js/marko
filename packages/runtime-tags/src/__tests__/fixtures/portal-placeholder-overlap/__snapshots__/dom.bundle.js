@@ -25,6 +25,7 @@ const $placeholder_content__setup__script = _script("a1", ($scope) => _on($scope
 }));
 const $placeholder_content__setup = ($scope) => {
 	_portal_commit($scope, () => {
+		_portal_claim(document.body);
 		_portal_cleanup($scope, $portal_cleanup);
 		_attr_class_names(document.body, "dark", 1);
 	});

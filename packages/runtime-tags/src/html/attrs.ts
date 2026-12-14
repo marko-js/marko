@@ -318,6 +318,7 @@ export function _attrs(
   tagName: string,
 ) {
   let result = "";
+  getState().hasSpread = true;
   let skip = /[\s/>"'=]/;
   let events: Record<string, unknown> | undefined;
   // A lone `null`/`undefined`/`false` spread reaches here unwrapped; skip the

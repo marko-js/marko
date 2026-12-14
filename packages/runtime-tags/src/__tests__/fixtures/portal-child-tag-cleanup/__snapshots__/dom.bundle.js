@@ -12,7 +12,10 @@ function $portal_cleanup($scope) {
 }
 _script("b0", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 function $setup($scope) {
-	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup));
+	_portal_commit($scope, () => {
+		_portal_claim(document.body);
+		_portal_cleanup($scope, $portal_cleanup);
+	});
 }
 const $input_on__OR__input_other = /*@__PURE__*/ _or(5, ($scope) => {
 	_portal_commit($scope, () => _portal_class_item($scope, 0, 1, document.body, "on", $scope.d));

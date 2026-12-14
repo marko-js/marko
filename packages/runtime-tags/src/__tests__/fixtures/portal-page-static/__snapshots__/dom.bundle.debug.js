@@ -10,6 +10,7 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($sc
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.body, "ready");
 	$portal($scope, document.body);

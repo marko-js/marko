@@ -13,6 +13,7 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($sc
 	$sty($scope, "background: blue");
 }));
 function $setup($scope) {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	$cls($scope, "extra");
 	$sty($scope, "color: red");

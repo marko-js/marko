@@ -5,20 +5,21 @@ function $portal_cleanup($scope) {
 	const el = document.body;
 	el.classList.remove("is-loading");
 	el.removeAttribute("data-status");
-	el.style.removeProperty("--phase:0");
+	_portal_style_remove(el, "--phase:0");
 }
 _script("__tests__/template.marko_2_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup));
 function $portal_cleanup2($scope) {
 	const el = document.body;
 	el.classList.remove("is-loaded");
 	el.removeAttribute("data-status");
-	el.style.removeProperty("--phase:1");
+	_portal_style_remove(el, "--phase:1");
 }
 _script("__tests__/template.marko_4_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $portal_content2__v = /*@__PURE__*/ _closure_get("v/5", ($scope) => _text($scope["#text/0"], $scope._.v));
 const $portal_content2__setup = $portal_content2__v;
 const $await_content__setup = ($scope) => {
 	_portal_commit($scope, () => {
+		_portal_claim(document.body);
 		_portal_cleanup($scope, $portal_cleanup2);
 		_debug_portal_class_add(document.body, "is-loaded");
 		_debug_portal_attr_add(document.body, "data-status", "ready");
@@ -31,6 +32,7 @@ const $await_content__v = /*@__PURE__*/ _const("v", ($scope) => _text($scope["#t
 const $await_content__$params = $await_content__v;
 const $placeholder_content__setup = ($scope) => {
 	_portal_commit($scope, () => {
+		_portal_claim(document.body);
 		_portal_cleanup($scope, $portal_cleanup);
 		_debug_portal_class_add(document.body, "is-loading");
 		_debug_portal_attr_add(document.body, "data-status", "loading");

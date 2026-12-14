@@ -17,7 +17,10 @@ const $placeholder_content__setup__script = _script("a1", ($scope) => _on($scope
 	$placeholder_content__n($scope, +$scope.d + 1);
 }));
 const $placeholder_content__setup = ($scope) => {
-	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup));
+	_portal_commit($scope, () => {
+		_portal_claim(document.body);
+		_portal_cleanup($scope, $portal_cleanup);
+	});
 	$placeholder_content__n($scope, 0);
 	$placeholder_content__setup__script($scope);
 };

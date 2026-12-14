@@ -15,12 +15,14 @@ function $portal_cleanup2($scope) {
 _script("__tests__/template.marko_4_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $catch_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_attr_add(document.body, "data-mode", "err");
 	_debug_portal_class_add(document.body, "dark");
 });
 const $catch_content = _content_resume("__tests__/template.marko_4*content", "<span>caught</span>", 0, $catch_content__setup);
 const $if_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_attr_add(document.body, "data-mode", "ph");
 	_debug_portal_class_add(document.body, "dark");

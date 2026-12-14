@@ -18,6 +18,7 @@ function $portal_cleanup2($scope) {
 }
 _script("__tests__/template.marko_3_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $await_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_class_add(document.body, "dark");
 });
@@ -36,6 +37,7 @@ const $placeholder_content__setup__script = _script("__tests__/template.marko_2"
 }));
 const $placeholder_content__setup = ($scope) => {
 	_portal_commit($scope, () => {
+		_portal_claim(document.body);
 		_portal_cleanup($scope, $portal_cleanup);
 		_debug_portal_class_add(document.body, "dark");
 	});

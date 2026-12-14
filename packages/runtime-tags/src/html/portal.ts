@@ -32,6 +32,7 @@ import {
   kInPortalBody,
   kInShow,
   type PartialScope,
+  type State,
   withBranchId,
   withContext,
 } from "./writer";
@@ -139,12 +140,24 @@ export function mergePortalMaps(
 
 export function serializePortalOps(
   map: Map<string, PortalOps>,
-  runtimePrefix: string,
+  state: State,
 ): string {
+  const { runtimePrefix } = state;
   let result = "";
   for (const ops of map.values()) {
     const stmts: string[] = [];
     const targetCode = portalTargetExpr(ops.target);
+    const shared =
+      ops.target === "body"
+        ? state.serializer.documentBody
+        : ops.target === "html"
+          ? state.serializer.documentElement
+          : state.needsWalkerRuntime;
+    if (shared) {
+      if (ops.classes) stmts.push('e["0c"]||=Array.from(e.classList)');
+      if (ops.styles) stmts.push('e["0s"]||=Array.from(e.style)');
+      if (state.hasSpread) stmts.push('e["0a"]||=e.getAttributeNames()');
+    }
 
     if (ops.classes?.length) {
       if (MARKO_DEBUG) {

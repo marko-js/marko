@@ -16,7 +16,10 @@ const $if_content__on = /*@__PURE__*/ _if_closure(0, 0, ($scope) => {
 });
 const $if_content__setup = ($scope) => {
 	$if_content__on._($scope);
-	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup));
+	_portal_commit($scope, () => {
+		_portal_claim(document.body);
+		_portal_cleanup($scope, $portal_cleanup);
+	});
 };
 const $if = /*@__PURE__*/ _if(0, 0, 0, $if_content__setup);
 const $show = /*@__PURE__*/ _let(3, ($scope) => $if($scope, $scope.d ? 0 : 1));

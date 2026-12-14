@@ -321,6 +321,8 @@ const KNOWN_OBJECTS = /* @__PURE__ */ (() =>
   ]))();
 
 class State {
+  declare documentElement?: boolean;
+  declare documentBody?: boolean;
   ids = 0;
   flushId = 0;
   wroteUndefined = false;
@@ -1029,6 +1031,8 @@ function writeObject(
 
   const wellKnownObject = KNOWN_OBJECTS.get(val);
   if (wellKnownObject) {
+    if (val === _document_element) state.documentElement = true;
+    if (val === _document_body) state.documentBody = true;
     state.buf.push(wellKnownObject);
     return true;
   }

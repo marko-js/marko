@@ -7,6 +7,7 @@ function $portal_cleanup($scope) {
 }
 const $portal = /*@__PURE__*/ _portal("<div class=banner>Hello</div>");
 function $setup($scope) {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.body, "has-banner");
 	$portal($scope, document.body);

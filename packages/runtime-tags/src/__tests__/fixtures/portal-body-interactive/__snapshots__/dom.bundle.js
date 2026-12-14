@@ -13,6 +13,7 @@ const $portal_content__setup = ($scope) => {
 };
 const $if_content__portal = /*@__PURE__*/ _portal("<div class=modal><button class=inc> </button></div>", "D D ", $portal_content__setup);
 const $if_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_attr_class_names(document.body, "modal-open", 1);
 	$if_content__portal($scope, document.body);

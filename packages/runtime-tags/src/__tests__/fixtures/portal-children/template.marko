@@ -1,0 +1,6 @@
+<let/open=true/>
+<button id="go" onClick(){ open = !open }>go</button>
+<div id="a"><if=open><div>inside</div></if></div>
+<portal="#a"><span>extra</span></portal>
+<div id="list"><for|item| of=(open ? [1, 2] : [])><span>${item}</span></for></div>
+<portal="#list"><b>after</b></portal>

@@ -43,6 +43,7 @@ import {
 import { _content, createBranch, setupBranch, type SetupFn } from "./renderer";
 import type { RenderData } from "./resume";
 import { insertBranchBefore } from "./scope";
+import { _portal_claim } from "./shared";
 
 function query(target: unknown): Element | null {
   if (MARKO_DEBUG) {
@@ -121,7 +122,10 @@ export function _portal_with(
   }
   function attach(el: Element | null, entry?: Target) {
     if (MARKO_DEBUG) assertPortalElement(target, el);
-    if (!entry && slot !== undefined) scope[key] = [target, el!];
+    if (!entry && slot !== undefined) {
+      _portal_claim(el!);
+      scope[key] = [target, el!];
+    }
     fn(el!, !entry);
   }
   if (rendering) _portal_commit(scope, apply);
@@ -206,6 +210,7 @@ export function _portal_class_item(
       if (MARKO_DEBUG) {
         checkClassOverlap(el, names);
       }
+      _portal_claim(el);
       _attr_class_names(el, names, 1);
       scope[accessor] = mask | bit;
     }
@@ -233,6 +238,7 @@ export function _portal_class(
   for (const c of next) {
     if (!prev?.includes(c)) {
       if (MARKO_DEBUG) checkClassOverlap(el, c);
+      _portal_claim(el);
       el.classList.add(c);
     }
   }
@@ -292,6 +298,7 @@ export function _portal_style_item(
         `The style property \`${prop}\` is already set on the \`<portal>\` target.`,
       );
     }
+    if (!(mask & bit)) _portal_claim(el);
     setStyleProp(el, prop, value + "");
     scope[accessor] = mask | bit;
   } else if (mask & bit) {
@@ -322,6 +329,7 @@ export function _portal_style(
         `The style property \`${prop}\` is already set on the \`<portal>\` target.`,
       );
     }
+    if (!prev?.has(prop)) _portal_claim(el);
     if (prev?.get(prop) !== val) setStyleProp(el, prop, val);
   }
   scope[accessor] = next;
@@ -372,6 +380,7 @@ export function _portal_attr(
         `The attribute \`${name}\` is already set on the \`<portal>\` target.`,
       );
     }
+    if (!(mask & bit)) _portal_claim(el);
     _attr(el, name, value);
     scope[accessor] = mask | bit;
   } else if (mask & bit) {

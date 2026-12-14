@@ -18,6 +18,7 @@ const $portal_content2__err_message = /*@__PURE__*/ _closure_get("err_message/6"
 const $portal_content2__setup = $portal_content2__err_message;
 const $catch_content__portal = /*@__PURE__*/ _portal("<div class=err-banner> </div>", "D ", $portal_content2__setup);
 const $catch_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_class_add(document.body, "errored");
 	_debug_portal_attr_add(document.body, "data-phase", "error");
@@ -32,6 +33,7 @@ const $catch_content__$params = ($scope, err) => $catch_content__err_message($sc
 const $catch_content = _content_resume("__tests__/template.marko_4*content", "<span>error: <!></span>", "Db%", $catch_content__setup, $catch_content__$params);
 const $placeholder_content__portal = /*@__PURE__*/ _portal("<div class=ph-banner>Loading...</div>");
 const $placeholder_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.body, "loading");
 	_debug_portal_attr_add(document.body, "data-phase", "loading");

@@ -35,6 +35,7 @@ const $count__closure = /*@__PURE__*/ _closure($portal_content__count);
 const $count = /*@__PURE__*/ _let("count/3", $count__closure);
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content2);
 function $setup($scope) {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.body, "from-main");
 	$portal($scope, document.body);

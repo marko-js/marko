@@ -13,12 +13,14 @@ function $portal_cleanup2($scope) {
 _script("__tests__/template.marko_4_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $await_content__portal = /*@__PURE__*/ _portal("<span id=late>late</span>");
 const $await_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_attr_add(document.body, "data-mode", "done");
 	$await_content__portal($scope, document.body);
 });
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $placeholder_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.body, "busy");
 });

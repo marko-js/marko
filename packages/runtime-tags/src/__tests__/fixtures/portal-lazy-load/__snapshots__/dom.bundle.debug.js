@@ -12,6 +12,7 @@ const $portal_content__setup = $portal_content__input_n;
 const $portal = /*@__PURE__*/ _portal("<div class=lazy-modal>Lazy <!></div>", "Db%", $portal_content__setup);
 function $setup($scope) {
 	_portal_commit($scope, () => {
+		_portal_claim(document.body);
 		_portal_cleanup($scope, $portal_cleanup);
 		_debug_portal_class_add(document.body, "lazy-open");
 		$portal($scope, document.body);

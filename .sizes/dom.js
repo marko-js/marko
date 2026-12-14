@@ -1,4 +1,8 @@
-// size: 29077 (min) 10733 (brotli)
+// size: 29145 (min) 10743 (brotli)
+function withWholeAttrs(fn) {
+  return fn;
+}
+function _portal_claim(element) {}
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -49,6 +53,12 @@ let curRenders;
 let embedRenders;
 let readyIds;
 let isResuming;
+let _attr_class = /*@__PURE__*/ withWholeAttrs(function (element, value) {
+  setAttribute(element, "class", toDelimitedString(value, " ", stringifyClassEntry) || void 0);
+});
+let _attr_style = /*@__PURE__*/ withWholeAttrs(function (element, value) {
+  setAttribute(element, "style", toDelimitedString(value, ";", stringifyStyleEntry) || void 0);
+});
 let _html = /*@__PURE__*/ withDynamicHtml(function (scope, value, accessor) {
   let prevValue = scope["R" + accessor];
   if (prevValue !== (scope["R" + accessor] = _to_text(value))) {
@@ -1238,9 +1248,6 @@ function setAttribute(element, name, value) {
   element.getAttribute(name) != value &&
     (value == null ? element.removeAttribute(name) : element.setAttribute(name, value));
 }
-function _attr_class(element, value) {
-  setAttribute(element, "class", toDelimitedString(value, " ", stringifyClassEntry) || void 0);
-}
 function _attr_class_items(element, items) {
   for (let key in items) _attr_class_item(element, key, items[key]);
 }
@@ -1253,9 +1260,6 @@ function _attr_class_names(element, names, value) {
       ? element.classList.add(...names.split(" "))
       : element.classList.remove(...names.split(" "))
     : element.classList.toggle(names, !!value);
-}
-function _attr_style(element, value) {
-  setAttribute(element, "style", toDelimitedString(value, ";", stringifyStyleEntry) || void 0);
 }
 function _attr_style_items(element, items) {
   for (let key in items) _attr_style_item(element, key, items[key]);
@@ -1302,7 +1306,7 @@ function _text_content(node, value) {
 function _attrs(scope, nodeAccessor, nextAttrs, controllable) {
   let el = scope[nodeAccessor];
   for (let i = el.attributes.length; i--;) {
-    let { name } = el.attributes.item(i);
+    let name = el.attributes.item(i).name;
     (nextAttrs && (name in nextAttrs || hasAttrAlias(el, name, nextAttrs))) ||
       el.removeAttribute(name);
   }
@@ -1319,7 +1323,7 @@ function _attrs_partial(scope, nodeAccessor, nextAttrs, skip, controllable) {
   let el = scope[nodeAccessor],
     partial = {};
   for (let i = el.attributes.length; i--;) {
-    let { name } = el.attributes.item(i);
+    let name = el.attributes.item(i).name;
     !skip[name] &&
       !(nextAttrs && (name in nextAttrs || hasAttrAlias(el, name, nextAttrs))) &&
       el.removeAttribute(name);
@@ -1335,8 +1339,8 @@ function _attrs_partial_content(scope, nodeAccessor, nextAttrs, skip, controllab
     _attr_content(scope, nodeAccessor, nextAttrs?.content));
 }
 function attrsInternal(scope, nodeAccessor, nextAttrs, controllable) {
-  let el = scope[nodeAccessor],
-    events = scope["I" + nodeAccessor],
+  let el = scope[nodeAccessor];
+  let events = scope["I" + nodeAccessor],
     skip;
   for (let name in events) events[name] = 0;
   controllable &&
@@ -2141,7 +2145,7 @@ function _portal_style_item(scope, maskIndex, bit, el, prop, value) {
   let accessor = "S" + maskIndex,
     mask = scope[accessor] || 0;
   value || value === 0
-    ? (setStyleProp(el, prop, value + ""), (scope[accessor] = mask | bit))
+    ? (mask & bit, setStyleProp(el, prop, value + ""), (scope[accessor] = mask | bit))
     : mask & bit && (el.style.removeProperty(prop), (scope[accessor] = mask & ~bit));
 }
 function _portal_style(scope, index, el, value) {
@@ -2151,7 +2155,8 @@ function _portal_style(scope, index, el, value) {
     raw = scope[accessor],
     prev = typeof raw == "string" ? new Map(parseStyleDecls(raw)) : raw;
   if (prev) for (let prop of prev.keys()) next.has(prop) || el.style.removeProperty(prop);
-  for (let [prop, val] of next) prev?.get(prop) !== val && setStyleProp(el, prop, val);
+  for (let [prop, val] of next)
+    (prev?.has(prop), prev?.get(prop) !== val && setStyleProp(el, prop, val));
   scope[accessor] = next;
 }
 function _portal_style_cleanup(scope, index, el) {
@@ -2166,7 +2171,7 @@ function _portal_attr(scope, maskIndex, bit, el, name, value) {
     mask = scope[accessor] || 0;
   normalizeAttrValue(value) == null
     ? mask & bit && (el.removeAttribute(name), (scope[accessor] = mask & ~bit))
-    : (_attr(el, name, value), (scope[accessor] = mask | bit));
+    : (mask & bit, _attr(el, name, value), (scope[accessor] = mask | bit));
 }
 function _portal_on(scope, index, el, type, handler) {
   let accessor = "S" + index,

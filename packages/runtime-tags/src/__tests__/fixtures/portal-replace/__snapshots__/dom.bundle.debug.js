@@ -14,11 +14,13 @@ function $portal_cleanup2($scope) {
 }
 _script("__tests__/template.marko_2_#portal_resume#0/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $else_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_class_add(document.body, "foo");
 	_debug_portal_attr_add(document.body, "data-mode", "closed");
 });
 const $if_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.body, "foo");
 	_debug_portal_attr_add(document.body, "data-mode", "open");

@@ -12,6 +12,7 @@ function $portal_cleanup2($scope) {
 }
 _script("a2", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $if_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_attr(document.body, "data-mode", "ph");
 	_attr_class_names(document.body, "dark", 1);

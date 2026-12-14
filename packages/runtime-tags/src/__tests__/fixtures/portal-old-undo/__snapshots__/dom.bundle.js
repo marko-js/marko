@@ -12,11 +12,13 @@ function $portal_cleanup2($scope) {
 }
 _script("a3", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $if_content2__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup2);
 	_attr_class_names(document.body, "busy", 1);
 	_attr(document.body, "data-mode", "other");
 });
 const $if_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_attr_class_names(document.body, "busy", 1);
 	_attr(document.body, "data-mode", "loading");

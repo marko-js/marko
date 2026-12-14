@@ -56,6 +56,7 @@ import {
   removeAndDestroyBranch,
   syncGen,
 } from "./scope";
+import { sharedTargets } from "./shared";
 import { type Signal, subscribeToScopeSet } from "./signals";
 import { getDebugKey } from "./walker";
 
@@ -858,13 +859,18 @@ export function setBranch<T>(
     newRenderer &&
     createBranch(scope[AccessorProp.Global], newRenderer, scope, parentNode));
   if (referenceNode === parentNode) {
-    if (prevBranch) {
-      destroyBranch(prevBranch);
-      referenceNode.textContent = "";
-    }
-
-    if (newBranch) {
-      insertBranchBefore(newBranch, parentNode, null);
+    if (sharedTargets) {
+      // Portal ranges follow the element's own content. Replace just the
+      // native branch even when analysis found no syntactic siblings.
+      if (newBranch)
+        insertBranchBefore(newBranch, parentNode, parentNode.firstChild);
+      if (prevBranch) removeAndDestroyBranch(prevBranch);
+    } else {
+      if (prevBranch) {
+        destroyBranch(prevBranch);
+        referenceNode.textContent = "";
+      }
+      if (newBranch) insertBranchBefore(newBranch, parentNode, null);
     }
   } else if (prevBranch) {
     if (newBranch) {
@@ -985,13 +991,21 @@ const loop = /*@__PURE__*/ withBranches(
           }
         }
 
+        if (sharedTargets && !hasSiblings) {
+          afterReference = oldLen
+            ? oldScopes[oldEnd][AccessorProp.EndNode].nextSibling
+            : parentNode.firstChild;
+        }
+
         if (!hasPotentialMoves) {
           // Fast path: if we never match an existing branch, we can directly add or remove all scopes.
           if (oldLen) {
             oldScopes.forEach(
-              hasSiblings ? removeAndDestroyBranch : destroyBranch,
+              sharedTargets || hasSiblings
+                ? removeAndDestroyBranch
+                : destroyBranch,
             );
-            if (!hasSiblings) {
+            if (!(sharedTargets || hasSiblings)) {
               parentNode.textContent = "";
             }
           }

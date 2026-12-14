@@ -711,6 +711,7 @@ export class State implements Channel {
   public reorderId = 1;
   public readyGate = 1;
   public hasWrittenGlobals = false;
+  declare hasSpread?: boolean;
   public needsWalkerRuntime = false;
   public hasWalkerRuntime = false;
   public hasWrittenReady = false;
@@ -1830,7 +1831,7 @@ export class Chunk {
         }
 
         let portalScripts = reorderPortals
-          ? serializePortalOps(reorderPortals, runtimePrefix)
+          ? serializePortalOps(reorderPortals, state)
           : "";
         if (portalScripts && cancelled)
           portalScripts = `if(!${cancelled}){${portalScripts}}`;
@@ -1954,7 +1955,7 @@ export class Chunk {
       if (staticPortalsOps) {
         scripts = concatScripts(
           scripts,
-          serializePortalOps(staticPortalsOps, runtimePrefix),
+          serializePortalOps(staticPortalsOps, state),
         );
       }
       const count = targets.length;
@@ -1993,10 +1994,7 @@ export class Chunk {
 
     // Seed body anchors before attributes can invalidate their selectors.
     if (this.portals) {
-      scripts = concatScripts(
-        scripts,
-        serializePortalOps(this.portals, runtimePrefix),
-      );
+      scripts = concatScripts(scripts, serializePortalOps(this.portals, state));
       this.portals = undefined;
     }
 

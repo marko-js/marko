@@ -1,0 +1,29 @@
+<button id=go>go</button><!--M_$1 #button/0-->
+<div id=a>
+  <div>inside</div><!--M_}1 #div/1 2-->
+</div>
+<div id=list>
+  <span>1<!--M_$4 #text/0--></span><span>2<!--M_$5 #text/0--></span><!--M_}1 #div/2 5 4-->
+</div>
+<t hidden><span>extra</span></t>
+<t hidden><b>after</b></t>
+<script>
+  WALKER_RUNTIME("M")("_");
+  ((s = document.currentScript, p = s, i = 2, m = (t, k, q = p.nextSibling) => {
+    if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+      " did not match any element in the document.");
+    t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+      .childNodes), p.remove());
+    p = q
+  }) => {
+    for (; i--;) p = p.previousSibling;
+    m(document.getElementById("a"), "#a");
+    m(document.getElementById("list"), "#list");
+  })();
+  M._.r = [_ => [1, {
+      open: !0
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-children/template.marko_0 1"
+  ];
+  M._.w()
+</script>

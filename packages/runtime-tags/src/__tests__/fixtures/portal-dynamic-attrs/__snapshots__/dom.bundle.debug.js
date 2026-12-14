@@ -24,10 +24,14 @@ const $if_content__cls = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => _po
 const $if_content__setup = ($scope) => {
 	$if_content__cls._($scope);
 	_portal_commit($scope, () => {
+		_portal_claim(document.body);
 		_portal_cleanup($scope, $portal_cleanup2);
 		_debug_portal_class_add(document.body, "modal-open");
 	});
-	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup3));
+	_portal_commit($scope, () => {
+		_portal_claim(document.body);
+		_portal_cleanup($scope, $portal_cleanup3);
+	});
 };
 const $if = /*@__PURE__*/ _if("#text/0", 0, 0, $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => {
@@ -49,6 +53,7 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	});
 });
 function $setup($scope) {
+	_portal_claim(document.documentElement);
 	_portal_cleanup($scope, $portal_cleanup);
 	$open($scope, true);
 	$color($scope, "red");

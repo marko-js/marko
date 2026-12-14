@@ -14,6 +14,7 @@ function $portal_cleanup2($scope) {
 }
 _script("__tests__/template.marko_5_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
 const $await_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_class_add(document.body, "dark");
 });
@@ -24,6 +25,7 @@ const $await_content__v = ($scope, v) => {
 const $await_content__$params = $await_content__v;
 const $if_content__setup = ($scope) => {
 	_portal_commit($scope, () => {
+		_portal_claim(document.body);
 		_portal_cleanup($scope, $portal_cleanup);
 		_debug_portal_attr_add(document.body, "data-mode", "ph");
 		_debug_portal_class_add(document.body, "dark");

@@ -34,6 +34,12 @@ import {
 import { _on } from "./event";
 import { parseHTML } from "./parse-html";
 import { createAndSetupBranch, type Renderer } from "./renderer";
+import {
+  mergeClass,
+  type SharedElement,
+  sharedTargets,
+  withWholeAttrs,
+} from "./shared";
 import { _id, subscribeToScopeSet } from "./signals";
 
 export function _to_text(value: unknown) {
@@ -69,13 +75,18 @@ function setAttribute(
   }
 }
 
-export function _attr_class(element: Element, value: unknown) {
+export const _attr_class = /*@__PURE__*/ withWholeAttrs(function _attr_class(
+  element: Element,
+  value: unknown,
+) {
+  const str = toDelimitedString(value, " ", stringifyClassEntry);
+  const el = element as SharedElement;
   setAttribute(
     element,
     "class",
-    toDelimitedString(value, " ", stringifyClassEntry) || undefined,
+    (sharedTargets && el["0c"] ? mergeClass(el, str) : str) || undefined,
   );
-}
+});
 
 export function _attr_class_items(
   element: Element,
@@ -112,13 +123,32 @@ export function _attr_class_names(
   }
 }
 
-export function _attr_style(element: Element, value: unknown) {
-  setAttribute(
-    element,
-    "style",
-    toDelimitedString(value, ";", stringifyStyleEntry) || undefined,
-  );
-}
+export const _attr_style = /*@__PURE__*/ withWholeAttrs(function _attr_style(
+  element: Element,
+  value: unknown,
+) {
+  const str = toDelimitedString(value, ";", stringifyStyleEntry);
+  const el = element as SharedElement;
+  if (sharedTargets && el["0s"]) {
+    const prev = el["0s"];
+    const extra: string[] = [];
+    let style = str;
+    for (let i = 0; i < el.style.length; i++) {
+      const name = el.style[i];
+      if (!prev.includes(name)) {
+        extra.push(name);
+        style +=
+          (style && ";") +
+          name +
+          ":" +
+          el.style.getPropertyValue(name) +
+          (el.style.getPropertyPriority(name) ? "!important" : "");
+      }
+    }
+    setAttribute(el, "style", style || undefined);
+    el["0s"] = Array.from(el.style).filter((name) => !extra.includes(name));
+  } else setAttribute(element, "style", str || undefined);
+});
 
 export function _attr_style_items(
   element: HTMLElement,
@@ -203,12 +233,15 @@ export function _attrs(
   controllable?: ControllableSpreadHelper,
 ) {
   const el = scope[nodeAccessor] as Element;
-  for (let i = el.attributes.length; i--;) {
-    const { name } = el.attributes.item(i)!;
+  const prev = sharedTargets && (el as SharedElement)["0a"];
+  for (let i = prev ? prev.length : el.attributes.length; i--;) {
+    const name = prev ? prev[i] : el.attributes.item(i)!.name;
     if (
       !(nextAttrs && (name in nextAttrs || hasAttrAlias(el, name, nextAttrs)))
     ) {
-      el.removeAttribute(name);
+      if (sharedTargets && name === "class") _attr_class(el, undefined);
+      else if (sharedTargets && name === "style") _attr_style(el, undefined);
+      else el.removeAttribute(name);
     }
   }
 
@@ -255,13 +288,16 @@ export function _attrs_partial(
   const el = scope[nodeAccessor] as Element;
   const partial: Partial<typeof nextAttrs> = {};
 
-  for (let i = el.attributes.length; i--;) {
-    const { name } = el.attributes.item(i)!;
+  const prev = sharedTargets && (el as SharedElement)["0a"];
+  for (let i = prev ? prev.length : el.attributes.length; i--;) {
+    const name = prev ? prev[i] : el.attributes.item(i)!.name;
     if (
       !skip[name] &&
       !(nextAttrs && (name in nextAttrs || hasAttrAlias(el, name, nextAttrs)))
     ) {
-      el.removeAttribute(name);
+      if (sharedTargets && name === "class") _attr_class(el, undefined);
+      else if (sharedTargets && name === "style") _attr_style(el, undefined);
+      else el.removeAttribute(name);
     }
   }
 
@@ -299,6 +335,9 @@ function attrsInternal(
   controllable?: ControllableSpreadHelper,
 ) {
   const el = scope[nodeAccessor] as Element;
+  if (sharedTargets && (el as SharedElement)["0a"]) {
+    (el as SharedElement)["0a"] = nextAttrs ? Object.keys(nextAttrs) : [];
+  }
   let events = scope[AccessorPrefix.EventAttributes + nodeAccessor] as
     | undefined
     | Record<string, unknown>;

@@ -1,0 +1,28 @@
+<button id=go>go</button><!--M_$1 #button/0-->
+<div id=a title=blue class=light style=color:red></div><!--M_$1 #div/1-->
+<script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [1, {
+      open: !0
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-spread/template.marko_0_open#3 1 packages/runtime-tags/src/__tests__/fixtures/portal-spread/template.marko_0 1"
+  ];
+  ((e = document.getElementById("a")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#a\" did not match any element in the document."
+      );
+    e["0c"] ||= Array.from(e.classList);
+    e["0s"] ||= Array.from(e.style);
+    e["0a"] ||= e.getAttributeNames();
+    if (e.classList.contains("extra")) throw new Error(
+      "The class `extra` is already present on `<portal=\"#a\">`.");
+    e.classList.add("extra");
+    if (e.style.getPropertyValue("--x")) throw new Error(
+      "The style property `--x` is already set on `<portal=\"#a\">`.");
+    e.style.setProperty("--x", "1", "important");
+    if (e.hasAttribute("data-mode")) throw new Error(
+      "The attribute `data-mode` is already set on `<portal=\"#a\">`.");
+    e.setAttribute("data-mode", "extra")
+  })();
+  M._.w()
+</script>

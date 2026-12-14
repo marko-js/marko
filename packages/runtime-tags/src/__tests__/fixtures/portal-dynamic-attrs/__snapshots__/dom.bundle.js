@@ -12,10 +12,14 @@ const $if_content__cls = /*@__PURE__*/ _if_closure(0, 0, ($scope) => _portal_com
 const $if_content__setup = ($scope) => {
 	$if_content__cls._($scope);
 	_portal_commit($scope, () => {
+		_portal_claim(document.body);
 		_portal_cleanup($scope, $portal_cleanup2);
 		_attr_class_names(document.body, "modal-open", 1);
 	});
-	_portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup3));
+	_portal_commit($scope, () => {
+		_portal_claim(document.body);
+		_portal_cleanup($scope, $portal_cleanup3);
+	});
 };
 const $if = /*@__PURE__*/ _if(0, 0, 0, $if_content__setup);
 const $open = /*@__PURE__*/ _let(5, ($scope) => {

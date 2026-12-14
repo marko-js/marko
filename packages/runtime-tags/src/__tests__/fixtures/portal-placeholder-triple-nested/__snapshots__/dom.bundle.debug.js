@@ -26,13 +26,17 @@ function $portal_cleanup4($scope) {
 _script("__tests__/template.marko_7_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup4));
 const $await_content3__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
-const $await_content__setup = ($scope) => _portal_commit($scope, () => _portal_cleanup($scope, $portal_cleanup4));
+const $await_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
+	_portal_cleanup($scope, $portal_cleanup4);
+});
 const $await_content__v = ($scope, v) => {
 	_portal_commit($scope, () => _portal_attr($scope, 0, 1, document.body, "data-mode", v));
 	_text($scope["#text/0"], v);
 };
 const $await_content__$params = $await_content__v;
 const $placeholder_content3__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup3);
 	_debug_portal_attr_add(document.body, "data-mode", "t3");
 	_debug_portal_class_add(document.body, "t3");
@@ -45,6 +49,7 @@ const $try_content3__setup = ($scope) => {
 	$try_content3__await_promise($scope, resolveAfter("done", 1));
 };
 const $placeholder_content2__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup2);
 	_debug_portal_attr_add(document.body, "data-mode", "t2");
 	_debug_portal_class_add(document.body, "t2");
@@ -59,6 +64,7 @@ const $try_content2__setup = ($scope) => {
 	$try_content2__await_promise($scope, resolveAfter("m2", 2));
 };
 const $placeholder_content__setup = ($scope) => _portal_commit($scope, () => {
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_attr_add(document.body, "data-mode", "t1");
 	_debug_portal_class_add(document.body, "t1");

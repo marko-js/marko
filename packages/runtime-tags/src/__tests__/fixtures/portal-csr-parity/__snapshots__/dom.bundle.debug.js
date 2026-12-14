@@ -86,8 +86,10 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	});
 });
 function $setup($scope) {
+	_portal_claim(document.documentElement);
 	_portal_cleanup($scope, $portal_cleanup);
 	_debug_portal_class_add(document.documentElement, "app");
+	_portal_claim(document.body);
 	_portal_cleanup($scope, $portal_cleanup2);
 	$active($scope, true);
 	$count($scope, 1);

@@ -57,6 +57,7 @@
     if (!e) throw new Error(
       "The `<portal>` target \"#list\" did not match any element in the document."
       );
+    e["0c"] ||= Array.from(e.classList);
     if (e.classList.contains("item-1")) throw new Error(
       "The class `item-1` is already present on `<portal=\"#list\">`.");
     if (e.classList.contains("item-2")) throw new Error(

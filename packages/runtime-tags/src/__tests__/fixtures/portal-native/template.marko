@@ -1,0 +1,8 @@
+<let/open=true/>
+<let/active=false/>
+<button id="go" onClick() { open = !open }>go</button>
+<button id="activate" onClick() { active = !active }>activate</button>
+<target open=open/>
+<if=active>
+  <portal="#a" class="extra" style="--x:1"/>
+</if>
