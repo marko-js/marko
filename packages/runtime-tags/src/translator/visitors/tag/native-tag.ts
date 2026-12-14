@@ -2100,7 +2100,7 @@ function assertKebabStyleKey(
   if (kebabName) {
     throw tag.hub.buildError(
       prop.key,
-      `The \`style\` key \`${name}\` is written as-is, so it renders \`${name}:…\`, invalid CSS the browser ignores. [\`style=\` object](https://markojs.com/docs/reference/native-tag#style) keys are CSS property names, not camelCased DOM style names: use \`"${kebabName}"\` instead.`,
+      `\`${name}\` is not a CSS property name: [\`style=\`](https://markojs.com/docs/reference/native-tag#style) keys are written as-is. Use \`"${kebabName}"\`.`,
       Error,
     );
   }

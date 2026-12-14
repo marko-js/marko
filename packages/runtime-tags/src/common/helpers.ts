@@ -66,7 +66,7 @@ export function stringifyStyleEntry(name: string, value: unknown) {
       // Runtime counterpart to the compile-time check, for dynamic style objects.
       warnedStyleKeys!.add(name);
       console.warn(
-        `\`${name}\` is not a CSS property name; \`style\` object keys are written verbatim, so it renders as invalid CSS. Use \`${kebabName}\`.`,
+        `\`${name}\` is not a CSS property name: \`style\` keys are written as-is. Use \`${kebabName}\`.`,
       );
     }
   }
