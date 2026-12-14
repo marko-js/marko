@@ -219,22 +219,18 @@ export function _await_promise(
           queueLateRender(scope, (_) => {
             if (!scope[promiseAccessor]) {
               scope[tryAccessor] = 0;
-              // Complete after the catch renders to dismiss an ancestor `@placeholder`
-              // (renderCatch unwinds only its own try); zero a placeholder-less or resumed one.
-              if (tryBranch !== awaitBranch && !awaitCounter!.m) {
-                if (findTryWithCatch(scope)) {
-                  queueLateRender(
+              if (tryBranch === awaitBranch) {
+                awaitCounter!.i = 0;
+              } else {
+                // An uncaught error drops the current flush. Complete in the next
+                // one, which skips the branch if the catch destroyed it.
+                queueMicrotask((_?: never) =>
+                  queueAsyncRender(
                     tryBranch,
                     completeAwaitCounter,
                     awaitCounter!,
-                  );
-                } else {
-                  // Won't fix: with no `@catch`, renderCatch rethrows and the flush drops its
-                  // renders, another await's queued completion among them, as any uncaught error does.
-                  awaitCounter!.c();
-                }
-              } else {
-                awaitCounter!.i = 0;
+                  ),
+                );
               }
               renderCatch(scope, error);
             }

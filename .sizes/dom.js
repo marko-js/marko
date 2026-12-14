@@ -1,4 +1,4 @@
-// size: 25752 (min) 9652 (brotli)
+// size: 25691 (min) 9618 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -1791,11 +1791,11 @@ function _await_promise(nodeAccessor, params) {
             queueLateRender(scope, (_) => {
               scope[promiseAccessor] ||
                 ((scope[tryAccessor] = 0),
-                tryBranch !== awaitBranch && !awaitCounter.m
-                  ? findTryWithCatch(scope)
-                    ? queueLateRender(tryBranch, completeAwaitCounter, awaitCounter)
-                    : awaitCounter.c()
-                  : (awaitCounter.i = 0),
+                tryBranch === awaitBranch
+                  ? (awaitCounter.i = 0)
+                  : queueMicrotask((_) =>
+                      queueAsyncRender(tryBranch, completeAwaitCounter, awaitCounter),
+                    ),
                 renderCatch(scope, error));
             }));
         },
@@ -1905,11 +1905,6 @@ function renderCatch(scope, error) {
 function findTryWithPlaceholder(scope) {
   let branch = scope.F;
   for (; branch && !branch.Q;) branch = branch.N;
-  return branch;
-}
-function findTryWithCatch(scope) {
-  let branch = scope.F;
-  for (; branch && !branch.E;) branch = branch.PT || branch.N;
   return branch;
 }
 function rendererKey(renderer) {
