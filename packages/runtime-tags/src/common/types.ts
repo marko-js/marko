@@ -61,7 +61,7 @@ export interface AwaitCounter {
   i: number;
   c: () => void | 1;
   // Patch callbacks waiting for the try's streamed body, in arrival order.
-  l?: (() => void)[] | 0;
+  l?: (() => void)[];
 }
 
 export {

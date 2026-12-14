@@ -131,22 +131,16 @@ function onStreamLanded(
     );
   }
   const awaitCounter = tryBranch?.[AccessorProp.AwaitCounter];
-  if (awaitCounter?.l) {
-    awaitCounter.l.push(fn);
-  } else if (!behind) {
-    const complete = awaitCounter!.c;
-    awaitCounter!.l = [fn];
-    awaitCounter!.c = (_?: never) =>
-      complete() ||
-      queueAsyncRender(scope, queueEffect, (_: Scope) =>
-        // Clear before a bind walks again. Read the list here so the counter's
-        // completion callback keeps no reference to it after the drain.
-        (awaitCounter!.l as (() => void)[]).forEach(
-          (run) => run(),
-          (awaitCounter!.l = 0),
-        ),
-      );
-  }
+  if (awaitCounter?.l?.push(fn) || behind) return;
+  const complete = awaitCounter!.c;
+  awaitCounter!.l = [fn];
+  awaitCounter!.c = (_?: never) =>
+    complete() ||
+    queueAsyncRender(scope, queueEffect, (_: Scope) =>
+      // Clear before a bind walks again. Read the list here so the counter's
+      // completion callback keeps no reference to it after the drain.
+      awaitCounter!.l!.forEach((run) => run(), (awaitCounter!.l = undefined)),
+    );
 }
 // A bind reference into a body its try still streams walks again `behind` the entries
 // waiting there, which apply first; with none (the try rendered its catch), it stays.
