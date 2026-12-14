@@ -8,10 +8,11 @@
   <div id=sM_1></div>
   <t hidden><span class=teleported>Static</span></t>
   <script>
-    ((s = document.currentScript, p = s.previousSibling, t = document
-      .getElementById("sM_1")) => {
-      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-        .childNodes), p.remove())
+    ((t0 = document.getElementById("sM_1")) => {
+      ((s = document.currentScript, p = s.previousSibling, t = t0) => {
+        t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+          .childNodes), p.remove())
+      })()
     })()
   </script>
 </body>

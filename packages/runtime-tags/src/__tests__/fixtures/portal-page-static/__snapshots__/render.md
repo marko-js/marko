@@ -6,6 +6,15 @@
 <span>
   Static
 </span>
+<span>
+  0
+</span>
+<span>
+  1
+</span>
+<span>
+  2
+</span>
 ```
 
 # Update
@@ -18,6 +27,15 @@ document.querySelector("button").click();
 </button>
 <span>
   Static
+</span>
+<span>
+  0
+</span>
+<span>
+  1
+</span>
+<span>
+  2
 </span>
 ```
 ## Change

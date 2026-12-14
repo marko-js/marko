@@ -9,6 +9,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope1_id = _scope_id();
 		_html("<span>Static</span>");
 	});
+	forUntil(3, 0, 1, (i) => {
+		const $scope2_id = _scope_id();
+		_portal_body("body", () => {
+			const $scope3_id = _scope_id();
+			_html(`<span>${_escape(i)}</span>`);
+		});
+	});
 	_trailers("</body></html>");
 	_script($scope0_id, "__tests__/template.marko_0");
 	_scope($scope0_id, { count }, "__tests__/template.marko", 0, { count: "1:6" });

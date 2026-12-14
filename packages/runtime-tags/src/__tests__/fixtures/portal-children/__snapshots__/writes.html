@@ -8,17 +8,21 @@
 <t hidden><b>after</b></t>
 <script>
   WALKER_RUNTIME("M")("_");
-  ((s = document.currentScript, p = s, i = 2, m = (t, q = p.nextSibling) => {
-    t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-      .childNodes), p.remove());
-    p = q
-  }) => {
-    for (; i--;) p = p.previousSibling;
-    m(document.getElementById("a"));
-    m(document.getElementById("list"));
-  })();
   M._.r = [_ => [1, {
     f: !0
   }], "a0 1"];
+  ((t0 = document.getElementById("a"), t1 = document.getElementById(
+  "list")) => {
+    ((s = document.currentScript, p = s, i = 2, m = (t, q = p
+    .nextSibling) => {
+      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+        .childNodes), p.remove());
+      p = q
+    }) => {
+      for (; i--;) p = p.previousSibling;
+      m(t0);
+      m(t1);
+    })()
+  })();
   M._.w()
 </script>

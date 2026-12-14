@@ -6,6 +6,7 @@ import {
   type TemplateInput,
 } from "../common/types";
 import { _content } from "./dynamic-tag";
+import { portalsEnabled } from "./portal";
 import { register } from "./serializer";
 import {
   Boundary,
@@ -100,7 +101,7 @@ export function startRender(
   );
 
   if (template[RendererProp.Embed]) {
-    state.embedState = 1;
+    if (portalsEnabled) state.embedState = 1;
     head.render(() =>
       writeWaitReady(template[RendererProp.Id]!, template, input),
     );

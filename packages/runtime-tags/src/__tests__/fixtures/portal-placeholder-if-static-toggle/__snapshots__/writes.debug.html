@@ -15,19 +15,6 @@
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
-    ((s = document.currentScript, p = s, f = (r, o) => o = {
-      i: 1,
-      r,
-      c: _ => --o.i
-    }, t) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      t = document.getElementById("slot");
-      if (!t) throw new Error(
-        "The `<portal>` target \"#slot\" did not match any element in the document."
-        );
-      M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.d = f(5);
-    })();
     M._.r = [_ => [3, {
         "#PlaceholderBranch": _(2)
       }, {
@@ -35,21 +22,38 @@
       }],
       "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-if-static-toggle/template.marko_3_#portal_resume#0/portal 5 packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-if-static-toggle/template.marko_2 4"
     ];
-    ((e = document.body) => {
-      if (!e) throw new Error(
-        "The `<portal>` target \"body\" did not match any element in the document."
-        );
-      if (e.classList.contains("dark")) throw new Error(
-        "The class `dark` is already present on `<portal=\"body\">`.");
-      e.classList.add("dark");
-      if (e.hasAttribute("data-mode")) throw new Error(
-        "The attribute `data-mode` is already set on `<portal=\"body\">`."
-        );
-      e.setAttribute("data-mode", "ph");
-      ((M._.d ||= {})[5] ||= []).push(() => {
-        e.classList.remove("dark");
-        e.removeAttribute("data-mode")
-      })
+    ((t0 = document.getElementById("slot")) => {
+      ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
+        if (!t) throw new Error("The `<portal>` target " + JSON.stringify(
+          k) + " did not match any element in the document.");
+        d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p :
+        null);
+        d.p[i] = o = {
+          i: 1,
+          r,
+          c: _ => --o.i
+        }
+      }) => {
+        for (; p.previousSibling?.hasAttribute?.("M_");) p = p
+          .previousSibling;
+        m(t0, "d", 5, "#slot");
+      })();
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("dark")) throw new Error(
+          "The class `dark` is already present on `<portal=\"body\">`.");
+        e.classList.add("dark");
+        if (e.hasAttribute("data-mode")) throw new Error(
+          "The attribute `data-mode` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-mode", "ph");
+        ((M._.d ||= {})[5] ||= []).push(() => {
+          e.classList.remove("dark");
+          e.removeAttribute("data-mode")
+        })
+      })()
     })();
     M._.j[3] = _ => {
       ((u = M._.d ||= {}) => {

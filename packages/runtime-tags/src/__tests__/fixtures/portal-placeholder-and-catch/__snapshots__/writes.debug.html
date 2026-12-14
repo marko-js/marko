@@ -15,18 +15,18 @@
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
-    ((s = document.currentScript, p = s, f = (r, o) => o = {
-      i: 1,
-      r,
-      c: _ => --o.i
-    }, t) => {
+    ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
+      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+        " did not match any element in the document.");
+      d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      d.p[i] = o = {
+        i: 1,
+        r,
+        c: _ => --o.i
+      }
+    }) => {
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      t = document.body;
-      if (!t) throw new Error(
-        "The `<portal>` target \"body\" did not match any element in the document."
-        );
-      M._.l.e = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.e = f(2);
+      m(document.body, "e", 2, "body");
     })();
     ((e = document.body) => {
       if (!e) throw new Error(
@@ -65,18 +65,18 @@
     <div class=err-banner>fail</div>
   </t>
   <script>
-    ((s = document.currentScript, p = s, f = (r, o) => o = {
-      i: 1,
-      r,
-      c: _ => --o.i
-    }, t) => {
+    ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
+      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+        " did not match any element in the document.");
+      d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      d.p[i] = o = {
+        i: 1,
+        r,
+        c: _ => --o.i
+      }
+    }) => {
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      t = document.body;
-      if (!t) throw new Error(
-        "The `<portal>` target \"body\" did not match any element in the document."
-        );
-      M._.l.g = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.g = f("");
+      m(document.body, "g", "", "body");
     })();
     M._.j.b = _ => {
       ((u = M._.d ||= {}) => {

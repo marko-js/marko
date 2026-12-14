@@ -1,12 +1,13 @@
 <div id=a></div>
 <t hidden><span>one</span><span>two</span><span>three</span></t>
 <script>
-  ((s = document.currentScript, p = s.previousSibling, t = document
-    .getElementById("a")) => {
-    if (!t) throw new Error(
-      "The `<portal>` target \"#a\" did not match any element in the document."
-      );
-    t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-      .childNodes), p.remove())
+  ((t0 = document.getElementById("a")) => {
+    ((s = document.currentScript, p = s.previousSibling, t = t0) => {
+      if (!t) throw new Error(
+        "The `<portal>` target \"#a\" did not match any element in the document."
+        );
+      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+        .childNodes), p.remove())
+    })()
   })()
 </script>

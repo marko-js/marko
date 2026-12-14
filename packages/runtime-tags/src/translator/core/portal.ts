@@ -54,6 +54,7 @@ import {
   getScopeIdIdentifier,
   getSection,
   getSectionForBody,
+  isOptionalBranch,
   type Section,
 } from "../util/sections";
 import { addSetupExpr, addSetupWork } from "../util/setup-work";
@@ -72,7 +73,11 @@ import { createAnalysisKeyedCounter } from "../util/state";
 import { toOnlyExpressionOrBlock } from "../util/to-only-or-block";
 import { toMemberExpression } from "../util/to-property-name";
 import { translateByTarget } from "../util/visitors";
-import { getWriteGuard, getWriteReason } from "../util/write-guard";
+import {
+  getBranchWriteReason,
+  getWriteGuard,
+  getWriteReason,
+} from "../util/write-guard";
 import * as writer from "../util/writer";
 import {
   getDelimitedAttrItems,
@@ -169,6 +174,14 @@ function portalSlotMember(scope: t.Expression, slot: number) {
 }
 
 function canUnmount(section: Section) {
+  // Static if/for bodies render inline, without even a branch on the wire.
+  while (
+    section.parent &&
+    isOptionalBranch(section) &&
+    !getBranchWriteReason(section)
+  ) {
+    section = section.parent;
+  }
   return !!section.parent || !getProgram().node.extra.page;
 }
 

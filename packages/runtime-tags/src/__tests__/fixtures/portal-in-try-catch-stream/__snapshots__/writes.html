@@ -35,19 +35,20 @@
       u[2] = null;
     })();
     REORDER_RUNTIME(M._);
-    ((s = document.currentScript, p = s, f = (r, o) => o = {
-      i: 1,
-      r,
-      c: _ => --o.i
-    }, t) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      t = document.body;
-      M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.d = f("");
-    })();
     M._.r.push(_ => [2, {
       E: 0
     }]);
+    ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
+      d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      d.p[i] = o = {
+        i: 1,
+        r,
+        c: _ => --o.i
+      }
+    }) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m(document.body, "d", "");
+    })();
     ((e = document.body) => (e.classList.add("caught"), e.style.setProperty(
       "color", "blue"), e.setAttribute("data-state", "error")))();
     M._.w()

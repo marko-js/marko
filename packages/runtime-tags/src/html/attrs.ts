@@ -18,9 +18,11 @@ import {
 } from "../common/helpers";
 import { type Accessor, AccessorPrefix, ControlledType } from "../common/types";
 import { _escape } from "./content";
+import { portalsEnabled } from "./portal";
 import { setDebugSlotName } from "./serializer";
 import type { ServerRenderer } from "./template";
 import {
+  $chunk,
   _attr_content,
   _html,
   _id,
@@ -318,7 +320,7 @@ export function _attrs(
   tagName: string,
 ) {
   let result = "";
-  getState().hasSpread = true;
+  if (portalsEnabled && $chunk) getState().hasSpread = true;
   let skip = /[\s/>"'=]/;
   let events: Record<string, unknown> | undefined;
   // A lone `null`/`undefined`/`false` spread reaches here unwrapped; skip the

@@ -1,4 +1,5 @@
 import * as Char from "./constants/char";
+import { portalsEnabled } from "./portal";
 import type { Boundary, PartialScope } from "./writer";
 
 export const K_SCOPE_ID = Symbol("Scope ID");
@@ -1031,8 +1032,10 @@ function writeObject(
 
   const wellKnownObject = KNOWN_OBJECTS.get(val);
   if (wellKnownObject) {
-    if (val === _document_element) state.documentElement = true;
-    if (val === _document_body) state.documentBody = true;
+    if (portalsEnabled) {
+      if (val === _document_element) state.documentElement = true;
+      if (val === _document_body) state.documentBody = true;
+    }
     state.buf.push(wellKnownObject);
     return true;
   }

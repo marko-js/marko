@@ -4,5 +4,8 @@
   <body>
     <button onClick(){ count++ }>${count}</button>
     <portal="body" class="ready"><span>Static</span></portal>
+    <for|i| from=0 until=3>
+      <portal="body"><span>${i}</span></portal>
+    </for>
   </body>
 </html>

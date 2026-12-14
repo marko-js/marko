@@ -9,20 +9,21 @@
   <t hidden><span class=teleported>Static</span></t>
   <script>
     WALKER_RUNTIME("M")("_");
-    ((s = document.currentScript, p = s.previousSibling, t = document
-      .getElementById("sM_1")) => {
-      if (!t) throw new Error(
-        "The `<portal>` target \"#sM_1\" did not match any element in the document."
-        );
-      t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-        .childNodes), p.remove())
-    })();
     M._.r = [_ => [1, {
         open: !1,
         $portal_target: "#sM_1"
       }],
       "packages/runtime-tags/src/__tests__/fixtures/portal-root-id-dynamic-attr/template.marko_0 1"
     ];
+    ((t0 = document.getElementById("sM_1")) => {
+      ((s = document.currentScript, p = s.previousSibling, t = t0) => {
+        if (!t) throw new Error(
+          "The `<portal>` target \"#sM_1\" did not match any element in the document."
+          );
+        t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+          .childNodes), p.remove())
+      })()
+    })();
     M._.w()
   </script>
 </body>

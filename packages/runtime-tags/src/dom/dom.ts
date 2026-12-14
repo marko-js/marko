@@ -75,10 +75,7 @@ function setAttribute(
   }
 }
 
-export const _attr_class = /*@__PURE__*/ withWholeAttrs(function _attr_class(
-  element: Element,
-  value: unknown,
-) {
+export function _attr_class(element: Element, value: unknown) {
   const str = toDelimitedString(value, " ", stringifyClassEntry);
   const el = element as SharedElement;
   setAttribute(
@@ -86,7 +83,7 @@ export const _attr_class = /*@__PURE__*/ withWholeAttrs(function _attr_class(
     "class",
     (sharedTargets && el["0c"] ? mergeClass(el, str) : str) || undefined,
   );
-});
+}
 
 export function _attr_class_items(
   element: Element,
@@ -123,31 +120,34 @@ export function _attr_class_names(
   }
 }
 
-export const _attr_style = /*@__PURE__*/ withWholeAttrs(function _attr_style(
-  element: Element,
-  value: unknown,
-) {
+export function _attr_style(element: Element, value: unknown) {
   const str = toDelimitedString(value, ";", stringifyStyleEntry);
   const el = element as SharedElement;
-  if (sharedTargets && el["0s"]) {
-    const prev = el["0s"];
-    const extra: string[] = [];
-    let style = str;
-    for (let i = 0; i < el.style.length; i++) {
-      const name = el.style[i];
-      if (!prev.includes(name)) {
-        extra.push(name);
-        style +=
-          (style && ";") +
-          name +
-          ":" +
-          el.style.getPropertyValue(name) +
-          (el.style.getPropertyPriority(name) ? "!important" : "");
-      }
+  if (sharedTargets && el["0s"]) setSharedStyle(el, str);
+  else setAttribute(element, "style", str || undefined);
+}
+
+const setSharedStyle = /*@__PURE__*/ withWholeAttrs(function (
+  el: SharedElement,
+  str: string,
+) {
+  const prev = el["0s"]!;
+  const extra: string[] = [];
+  let style = str;
+  for (let i = 0; i < el.style.length; i++) {
+    const name = el.style[i];
+    if (!prev.includes(name)) {
+      extra.push(name);
+      style +=
+        (style && ";") +
+        name +
+        ":" +
+        el.style.getPropertyValue(name) +
+        (el.style.getPropertyPriority(name) ? "!important" : "");
     }
-    setAttribute(el, "style", style || undefined);
-    el["0s"] = Array.from(el.style).filter((name) => !extra.includes(name));
-  } else setAttribute(element, "style", str || undefined);
+  }
+  setAttribute(el, "style", style || undefined);
+  el["0s"] = Array.from(el.style).filter((name) => !extra.includes(name));
 });
 
 export function _attr_style_items(
@@ -233,14 +233,13 @@ export function _attrs(
   controllable?: ControllableSpreadHelper,
 ) {
   const el = scope[nodeAccessor] as Element;
-  const prev = sharedTargets && (el as SharedElement)["0a"];
-  for (let i = prev ? prev.length : el.attributes.length; i--;) {
-    const name = prev ? prev[i] : el.attributes.item(i)!.name;
+  for (let i = el.attributes.length; i--;) {
+    const { name } = el.attributes.item(i)!;
     if (
       !(nextAttrs && (name in nextAttrs || hasAttrAlias(el, name, nextAttrs)))
     ) {
-      if (sharedTargets && name === "class") _attr_class(el, undefined);
-      else if (sharedTargets && name === "style") _attr_style(el, undefined);
+      if (sharedTargets && (el as SharedElement)["0a"])
+        removeSharedAttribute(el as SharedElement, name);
       else el.removeAttribute(name);
     }
   }
@@ -266,6 +265,14 @@ export function _attrs_content(
   );
 }
 
+function removeSharedAttribute(el: SharedElement, name: string) {
+  if (el["0a"]!.has(name)) {
+    if (name === "class") _attr_class(el, undefined);
+    else if (name === "style") _attr_style(el, undefined);
+    else el.removeAttribute(name);
+  }
+}
+
 function hasAttrAlias(
   element: Element,
   attr: string,
@@ -288,15 +295,14 @@ export function _attrs_partial(
   const el = scope[nodeAccessor] as Element;
   const partial: Partial<typeof nextAttrs> = {};
 
-  const prev = sharedTargets && (el as SharedElement)["0a"];
-  for (let i = prev ? prev.length : el.attributes.length; i--;) {
-    const name = prev ? prev[i] : el.attributes.item(i)!.name;
+  for (let i = el.attributes.length; i--;) {
+    const { name } = el.attributes.item(i)!;
     if (
       !skip[name] &&
       !(nextAttrs && (name in nextAttrs || hasAttrAlias(el, name, nextAttrs)))
     ) {
-      if (sharedTargets && name === "class") _attr_class(el, undefined);
-      else if (sharedTargets && name === "style") _attr_style(el, undefined);
+      if (sharedTargets && (el as SharedElement)["0a"])
+        removeSharedAttribute(el as SharedElement, name);
       else el.removeAttribute(name);
     }
   }
@@ -335,9 +341,7 @@ function attrsInternal(
   controllable?: ControllableSpreadHelper,
 ) {
   const el = scope[nodeAccessor] as Element;
-  if (sharedTargets && (el as SharedElement)["0a"]) {
-    (el as SharedElement)["0a"] = nextAttrs ? Object.keys(nextAttrs) : [];
-  }
+  if (sharedTargets) (el as SharedElement)["0a"]?.clear();
   let events = scope[AccessorPrefix.EventAttributes + nodeAccessor] as
     | undefined
     | Record<string, unknown>;
@@ -355,6 +359,7 @@ function attrsInternal(
 
   // https://jsperf.com/object-keys-vs-for-in-with-closure/194
   for (const name in nextAttrs) {
+    if (sharedTargets) (el as SharedElement)["0a"]?.add(name);
     const value = nextAttrs[name];
     switch (name) {
       case "class":

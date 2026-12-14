@@ -13,19 +13,6 @@
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
-    ((s = document.currentScript, p = s, f = (r, o) => o = {
-      i: 1,
-      r,
-      c: _ => --o.i
-    }, t) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      t = document.getElementById("a");
-      if (!t) throw new Error(
-        "The `<portal>` target \"#a\" did not match any element in the document."
-        );
-      M._.l.b = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.b = f("");
-    })();
     M._.r = [_ => [1, {
         target: "#a",
         count: 0,
@@ -35,20 +22,38 @@
       }],
       "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target/template.marko_0 1"
     ];
-    ((e = document.getElementById("a")) => {
-      if (!e) throw new Error(
-        "The `<portal>` target \"#a\" did not match any element in the document."
-        );
-      e["0c"] ||= Array.from(e.classList);
-      if (e.classList.contains("active")) throw new Error(
-        "The class `active` is already present on `<portal=\"#a\">`.");
-      e.classList.add("active");
-      if (e.hasAttribute("data-slot")) throw new Error(
-        "The attribute `data-slot` is already set on `<portal=\"#a\">`.");
-      e.setAttribute("data-slot", "yes");
-      (M._.r ||= []).push(_ => [1, {
-        "Portal:0": ["#a", e]
-      }])
+    ((t0 = document.getElementById("a")) => {
+      ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
+        if (!t) throw new Error("The `<portal>` target " + JSON.stringify(
+          k) + " did not match any element in the document.");
+        d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p :
+        null);
+        d.p[i] = o = {
+          i: 1,
+          r,
+          c: _ => --o.i
+        }
+      }) => {
+        for (; p.previousSibling?.hasAttribute?.("M_");) p = p
+          .previousSibling;
+        m(t0, "b", "", "#a");
+      })();
+      ((e = t0) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"#a\" did not match any element in the document."
+          );
+        e["0c"] ||= Array.from(e.classList);
+        if (e.classList.contains("active")) throw new Error(
+          "The class `active` is already present on `<portal=\"#a\">`.");
+        e.classList.add("active");
+        if (e.hasAttribute("data-slot")) throw new Error(
+          "The attribute `data-slot` is already set on `<portal=\"#a\">`."
+          );
+        e.setAttribute("data-slot", "yes");
+        (M._.r ||= []).push(_ => [1, {
+          "Portal:0": ["#a", e]
+        }])
+      })()
     })();
     M._.j.b = _ => {
       _.push(

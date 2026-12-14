@@ -11,6 +11,8 @@ import {
 } from "../common/types";
 import * as Mark from "./constants/mark";
 import { forInBy, forOfBy, forStepBy } from "./for";
+import { portalsEnabled } from "./portal";
+import { flushBoundaryPortalUndo } from "./portal-stream";
 import { register } from "./serializer";
 import type { ServerRenderer } from "./template";
 import {
@@ -28,7 +30,6 @@ import {
   deferBranchStart,
   enterShowContext,
   exitShowContext,
-  flushBoundaryPortalUndo,
   getAsyncContent,
   isInResumedBranch,
   type ScopeInternals,
@@ -568,7 +569,9 @@ export function _try(
 ) {
   // The placeholder's branch id precedes the body's so the walker parents it
   // to the try's enclosing branch (a sibling of the try), as CSR does.
-  const removable = isInResumedBranch() || !!$chunk.boundary.state.embedState;
+  const removable =
+    !!portalsEnabled &&
+    (isInResumedBranch() || !!$chunk.boundary.state.embedState);
   const placeholderBranchId = placeholderContent ? _scope_id() : 0;
   const branchId = _peek_scope_id();
   const chunk = $chunk;
@@ -703,7 +706,8 @@ export function tryBoundary(
       }
 
       const streamed = !chunk.catchRange;
-      const portalUndo = flushBoundaryPortalUndo(bodyBoundary, state);
+      const portalUndo =
+        portalsEnabled && flushBoundaryPortalUndo(bodyBoundary, state);
       const catchChunk = chunk.fork(boundary, null);
       chunk.catchRange = null;
       if (!renderersAtSettle) catchChunk.render(clearTryRenderers, branchId);
@@ -716,7 +720,7 @@ export function tryBoundary(
       // A reordered catch names the try's branch for the client to adopt it into.
       if (bodyEnd.consumed || !inOrder) {
         catchChunk.reorderBranch = branchId;
-        if (bodyBoundary.pendingTry?.stateful) {
+        if (portalsEnabled && bodyBoundary.pendingTry?.stateful) {
           catchChunk.phBranchId = branchId;
         }
       }
@@ -752,9 +756,12 @@ export function tryBoundary(
           : inOrder
             ? ""
             : state.mark(Mark.Placeholder, reorderId) + endMarker;
-        cut.scripts = cut.effects = cut.lastEffect = cut.portalUndo = "";
-        cut.portals = undefined;
-        cut.portalBodies = null;
+        cut.scripts = cut.effects = cut.lastEffect = "";
+        if (portalsEnabled) {
+          cut.portalUndo = "";
+          cut.portals = undefined;
+          cut.portalBodies = null;
+        }
         cut.placeholder = cut.reorderId = cut.catchRange = null;
         if (portalUndo) {
           if (!inOrder) {

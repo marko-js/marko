@@ -9,7 +9,14 @@ var template_default = _template("a", (input) => {
 		_scope_id();
 		_html("<span>Static</span>");
 	});
+	forUntil(3, 0, 1, (i) => {
+		_scope_id();
+		_portal_body("body", () => {
+			_scope_id();
+			_html(`<span>${_escape(i)}</span>`);
+		});
+	});
 	_trailers("</body></html>");
 	_script($scope0_id, "a0");
-	_scope($scope0_id, { e: count });
+	_scope($scope0_id, { f: count });
 }, 1);

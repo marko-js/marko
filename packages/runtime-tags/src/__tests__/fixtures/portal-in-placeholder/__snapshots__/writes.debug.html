@@ -15,18 +15,18 @@
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
-    ((s = document.currentScript, p = s, f = (r, o) => o = {
-      i: 1,
-      r,
-      c: _ => --o.i
-    }, t) => {
+    ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
+      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+        " did not match any element in the document.");
+      d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      d.p[i] = o = {
+        i: 1,
+        r,
+        c: _ => --o.i
+      }
+    }) => {
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      t = document.body;
-      if (!t) throw new Error(
-        "The `<portal>` target \"body\" did not match any element in the document."
-        );
-      M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.d = f(2);
+      m(document.body, "d", 2, "body");
     })();
     ((e = document.body) => {
       if (!e) throw new Error(
@@ -70,19 +70,6 @@
     <div class=loaded-banner>Loaded</div><!--M_]6 #portal/2 7-->
   </t>
   <script>
-    ((s = document.currentScript, p = s, f = (r, o) => o = {
-      i: 1,
-      r,
-      c: _ => --o.i
-    }, t) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      t = document.body;
-      if (!t) throw new Error(
-        "The `<portal>` target \"body\" did not match any element in the document."
-        );
-      M._.l.f = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.f = f(3);
-    })();
     M._.r = [_ => [3, {
       "#PlaceholderContent": _._[
         "packages/runtime-tags/src/__tests__/fixtures/portal-in-placeholder/template.marko_2*content"
@@ -90,6 +77,19 @@
     }, 2, {
       "#ClosestBranchId": 3
     }]];
+    ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
+      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+        " did not match any element in the document.");
+      d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      d.p[i] = o = {
+        i: 1,
+        r,
+        c: _ => --o.i
+      }
+    }) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m(document.body, "f", 3, "body");
+    })();
     M._.j.e = _ => {
       ((e = document.body) => {
         if (!e) throw new Error(

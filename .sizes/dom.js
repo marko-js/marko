@@ -1,7 +1,4 @@
-// size: 29145 (min) 10743 (brotli)
-function withWholeAttrs(fn) {
-  return fn;
-}
+// size: 29115 (min) 10727 (brotli)
 function _portal_claim(element) {}
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
@@ -53,12 +50,6 @@ let curRenders;
 let embedRenders;
 let readyIds;
 let isResuming;
-let _attr_class = /*@__PURE__*/ withWholeAttrs(function (element, value) {
-  setAttribute(element, "class", toDelimitedString(value, " ", stringifyClassEntry) || void 0);
-});
-let _attr_style = /*@__PURE__*/ withWholeAttrs(function (element, value) {
-  setAttribute(element, "style", toDelimitedString(value, ";", stringifyStyleEntry) || void 0);
-});
 let _html = /*@__PURE__*/ withDynamicHtml(function (scope, value, accessor) {
   let prevValue = scope["R" + accessor];
   if (prevValue !== (scope["R" + accessor] = _to_text(value))) {
@@ -1248,6 +1239,9 @@ function setAttribute(element, name, value) {
   element.getAttribute(name) != value &&
     (value == null ? element.removeAttribute(name) : element.setAttribute(name, value));
 }
+function _attr_class(element, value) {
+  setAttribute(element, "class", toDelimitedString(value, " ", stringifyClassEntry) || void 0);
+}
 function _attr_class_items(element, items) {
   for (let key in items) _attr_class_item(element, key, items[key]);
 }
@@ -1260,6 +1254,9 @@ function _attr_class_names(element, names, value) {
       ? element.classList.add(...names.split(" "))
       : element.classList.remove(...names.split(" "))
     : element.classList.toggle(names, !!value);
+}
+function _attr_style(element, value) {
+  setAttribute(element, "style", toDelimitedString(value, ";", stringifyStyleEntry) || void 0);
 }
 function _attr_style_items(element, items) {
   for (let key in items) _attr_style_item(element, key, items[key]);
@@ -1306,7 +1303,7 @@ function _text_content(node, value) {
 function _attrs(scope, nodeAccessor, nextAttrs, controllable) {
   let el = scope[nodeAccessor];
   for (let i = el.attributes.length; i--;) {
-    let name = el.attributes.item(i).name;
+    let { name } = el.attributes.item(i);
     (nextAttrs && (name in nextAttrs || hasAttrAlias(el, name, nextAttrs))) ||
       el.removeAttribute(name);
   }
@@ -1323,7 +1320,7 @@ function _attrs_partial(scope, nodeAccessor, nextAttrs, skip, controllable) {
   let el = scope[nodeAccessor],
     partial = {};
   for (let i = el.attributes.length; i--;) {
-    let name = el.attributes.item(i).name;
+    let { name } = el.attributes.item(i);
     !skip[name] &&
       !(nextAttrs && (name in nextAttrs || hasAttrAlias(el, name, nextAttrs))) &&
       el.removeAttribute(name);

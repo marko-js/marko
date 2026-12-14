@@ -5,16 +5,16 @@
 </head>
 
 <body><button>0<!--M_$1 b--></button><!--M_$1 a-->
-  <t hidden><span>Static</span></t>
+  <t hidden><span>Static</span><span>0</span><span>1</span><span>2</span></t>
   <script>
     WALKER_RUNTIME("M")("_");
+    M._.r = [_ => [1, {
+      f: 0
+    }], "a0 1"];
     ((s = document.currentScript, p = s.previousSibling, t = document.body) => {
       t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
         .childNodes), p.remove())
     })();
-    M._.r = [_ => [1, {
-      e: 0
-    }], "a0 1"];
     document.body.classList.add("ready");
     M._.w()
   </script>

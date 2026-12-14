@@ -10,7 +10,7 @@ export function enableSharedTargets() {
 export interface SharedElement extends HTMLElement {
   "0c"?: string[];
   "0s"?: string[];
-  "0a"?: string[];
+  "0a"?: Set<string>;
 }
 
 // A full attribute writer and a portal must both be reachable before
@@ -26,16 +26,18 @@ export function _portal_claim(element: Element) {
     const el = element as SharedElement;
     el["0c"] ||= Array.from(el.classList);
     el["0s"] ||= Array.from(el.style);
-    el["0a"] ||= el.getAttributeNames();
+    el["0a"] ||= new Set(el.getAttributeNames());
   }
 }
 
-export function mergeClass(el: SharedElement, value: string) {
-  const prev = el["0c"];
+export const mergeClass = /*@__PURE__*/ withWholeAttrs(function (
+  el: SharedElement,
+  value: string,
+) {
+  const prev = el["0c"]!;
   el["0c"] = value.split(/\s+/);
-  if (prev)
-    for (const token of el.classList) {
-      if (!prev.includes(token)) value += (value && " ") + token;
-    }
+  for (const token of el.classList) {
+    if (!prev.includes(token)) value += (value && " ") + token;
+  }
   return value;
-}
+});

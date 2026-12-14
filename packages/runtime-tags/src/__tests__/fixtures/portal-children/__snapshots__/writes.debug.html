@@ -9,21 +9,25 @@
 <t hidden><b>after</b></t>
 <script>
   WALKER_RUNTIME("M")("_");
-  ((s = document.currentScript, p = s, i = 2, m = (t, k, q = p.nextSibling) => {
-    if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
-      " did not match any element in the document.");
-    t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
-      .childNodes), p.remove());
-    p = q
-  }) => {
-    for (; i--;) p = p.previousSibling;
-    m(document.getElementById("a"), "#a");
-    m(document.getElementById("list"), "#list");
-  })();
   M._.r = [_ => [1, {
       open: !0
     }],
     "packages/runtime-tags/src/__tests__/fixtures/portal-children/template.marko_0 1"
   ];
+  ((t0 = document.getElementById("a"), t1 = document.getElementById(
+  "list")) => {
+    ((s = document.currentScript, p = s, i = 2, m = (t, k, q = p
+      .nextSibling) => {
+        if (!t) throw new Error("The `<portal>` target " + JSON.stringify(
+          k) + " did not match any element in the document.");
+        t === s.parentNode ? p.replaceWith(...p.childNodes) : (t.append(...p
+          .childNodes), p.remove());
+        p = q
+      }) => {
+      for (; i--;) p = p.previousSibling;
+      m(t0, "#a");
+      m(t1, "#list");
+    })()
+  })();
   M._.w()
 </script>

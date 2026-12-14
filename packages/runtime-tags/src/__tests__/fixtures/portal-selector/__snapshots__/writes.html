@@ -5,23 +5,27 @@
 <script>
   WALKER_RUNTIME("M")("_");
   REORDER_RUNTIME(M._);
-  ((s = document.currentScript, p = s, f = (r, o) => o = {
-    i: 1,
-    r,
-    c: _ => --o.i
-  }, t) => {
-    for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-    t = document.querySelector("div:not(.taken)");
-    M._.l.b = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-    M._.p.b = f(2);
-  })();
   M._.r = [_ => [1, {
     c: !0
   }], "a1 2 a2 2 a3 1"];
-  ((e = document.querySelector("div:not(.taken)")) => (e["0c"] ||= Array.from(e
-    .classList), e.classList.add("taken"), (M._.r ||= []).push(_ => [2, {
-    "S1": ["div:not(.taken)", e]
-  }])))();
+  ((t0 = document.querySelector("div:not(.taken)")) => {
+    ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
+      d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      d.p[i] = o = {
+        i: 1,
+        r,
+        c: _ => --o.i
+      }
+    }) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p
+      .previousSibling;
+      m(t0, "b", 2);
+    })();
+    ((e = t0) => (e["0c"] ||= Array.from(e.classList), e.classList.add(
+      "taken"), (M._.r ||= []).push(_ => [2, {
+      "S1": ["div:not(.taken)", e]
+    }])))()
+  })();
   M._.j.b = _ => {
     _.push("_p 3")
   };

@@ -15,26 +15,31 @@
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
-    ((s = document.currentScript, p = s, f = (r, o) => o = {
-      i: 1,
-      r,
-      c: _ => --o.i
-    }, t) => {
-      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      t = document.getElementById("slot");
-      M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-      M._.p.d = f(5);
-    })();
     M._.r = [_ => [3, {
       P: _(2)
     }, {
       c: !0
     }], "a0 5 a1 4"];
-    ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
-      "data-mode", "ph"), ((M._.d ||= {})[5] ||= []).push(() => {
-      e.classList.remove("dark");
-      e.removeAttribute("data-mode")
-    })))();
+    ((t0 = document.getElementById("slot")) => {
+      ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
+        d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p :
+        null);
+        d.p[i] = o = {
+          i: 1,
+          r,
+          c: _ => --o.i
+        }
+      }) => {
+        for (; p.previousSibling?.hasAttribute?.("M_");) p = p
+          .previousSibling;
+        m(t0, "d", 5);
+      })();
+      ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
+        "data-mode", "ph"), ((M._.d ||= {})[5] ||= []).push(() => {
+        e.classList.remove("dark");
+        e.removeAttribute("data-mode")
+      })))()
+    })();
     M._.j[3] = _ => {
       ((u = M._.d ||= {}) => {
         u["P3"]?.forEach(f => f());

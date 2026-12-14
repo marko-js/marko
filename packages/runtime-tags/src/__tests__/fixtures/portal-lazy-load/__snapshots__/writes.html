@@ -16,22 +16,23 @@
     }], "a0 3"]
   };
   REORDER_RUNTIME(M._);
-  ((s = document.currentScript, p = s, f = (r, o) => o = {
-    i: 1,
-    r,
-    c: _ => --o.i
-  }, t) => {
-    for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-    t = document.body;
-    M._.l.b = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-    M._.p.b = f(2);
-  })();
   M._.r = [_ => [1, {
     d: 1,
     e: !0
   }, {
     b: _(3)
   }], "b0 1"];
+  ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
+    d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+    d.p[i] = o = {
+      i: 1,
+      r,
+      c: _ => --o.i
+    }
+  }) => {
+    for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+    m(document.body, "b", 2);
+  })();
   ((e = document.body) => (e.classList.add("lazy-open"), e.setAttribute(
     "data-n", "1")))();
   M._.b._a.push(1);

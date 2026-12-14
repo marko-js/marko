@@ -13,7 +13,7 @@
       );
     e["0c"] ||= Array.from(e.classList);
     e["0s"] ||= Array.from(e.style);
-    e["0a"] ||= e.getAttributeNames();
+    e["0a"] ||= new Set(e.getAttributeNames());
     if (e.classList.contains("extra")) throw new Error(
       "The class `extra` is already present on `<portal=\"#a\">`.");
     e.classList.add("extra");

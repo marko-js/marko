@@ -42,19 +42,6 @@
 <t hidden M_=d><!--M_[--><span id=late>late</span><!--M_]6 #portal/2 7--></t>
 <script>
   M._.p[4].a = !M._.l[4].isConnected;
-  ((s = document.currentScript, p = s, f = (r, o) => o = {
-    i: 1,
-    r,
-    c: _ => --o.i
-  }, t) => {
-    for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-    t = M._.p[4].a ? document.createElement("t") : document.body;
-    if (!t) throw new Error(
-      "The `<portal>` target \"body\" did not match any element in the document."
-      );
-    M._.l.d = t.insertBefore(new Text(), t === s.parentNode ? p : null);
-    M._.p.d = f(4);
-  })();
   M._.r.push(_ => [4, {
     "#PlaceholderContent": _._[
       "packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_3*content"
@@ -62,6 +49,20 @@
   }, 1, {
     "#ClosestBranchId": 4
   }]);
+  ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
+    if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+      " did not match any element in the document.");
+    d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+    d.p[i] = o = {
+      i: 1,
+      r,
+      c: _ => --o.i
+    }
+  }) => {
+    for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+    m(M._.p[4].a ? document.createElement("t") : document.body, "d", 4,
+      "body");
+  })();
   M._.j.c = _ => {
     ((u = M._.d ||= {}) => {
       u["#PlaceholderBranch4"]?.forEach(f => f());

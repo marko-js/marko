@@ -37,6 +37,15 @@ import {
   withContext,
 } from "./writer";
 
+// Like withBranches on the client, only retained helpers enable the writer
+// hooks. It must be on before the first placeholder, even when the portal
+// itself is behind an unresolved await.
+export let portalsEnabled: 1 | undefined;
+function withPortals<T>(fn: T) {
+  portalsEnabled = 1;
+  return fn;
+}
+
 export interface PortalOps {
   target: string;
   refs?: string;
@@ -107,7 +116,10 @@ export function mergePortalMaps(
             }
           }
         }
-        (destOps.classes ||= []).push(...srcOps.classes);
+        destOps.classes = concat(
+          destOps.classes,
+          srcOps.classes,
+        ) as typeof srcOps.classes;
       }
       if (srcOps.styles) {
         if (MARKO_DEBUG && destOps.styles) {
@@ -119,7 +131,10 @@ export function mergePortalMaps(
             }
           }
         }
-        (destOps.styles ||= []).push(...srcOps.styles);
+        destOps.styles = concat(
+          destOps.styles,
+          srcOps.styles,
+        ) as typeof srcOps.styles;
       }
       if (srcOps.attrs) {
         if (MARKO_DEBUG && destOps.attrs) {
@@ -131,7 +146,10 @@ export function mergePortalMaps(
             }
           }
         }
-        (destOps.attrs ||= []).push(...srcOps.attrs);
+        destOps.attrs = concat(
+          destOps.attrs,
+          srcOps.attrs,
+        ) as typeof srcOps.attrs;
       }
     }
   }
@@ -141,12 +159,14 @@ export function mergePortalMaps(
 export function serializePortalOps(
   map: Map<string, PortalOps>,
   state: State,
+  selectors?: Map<string, string>,
 ): string {
   const { runtimePrefix } = state;
   let result = "";
   for (const ops of map.values()) {
     const stmts: string[] = [];
-    const targetCode = portalTargetExpr(ops.target);
+    const targetCode =
+      selectors?.get(ops.target) || portalTargetExpr(ops.target);
     const shared =
       ops.target === "body"
         ? state.serializer.documentBody
@@ -156,7 +176,8 @@ export function serializePortalOps(
     if (shared) {
       if (ops.classes) stmts.push('e["0c"]||=Array.from(e.classList)');
       if (ops.styles) stmts.push('e["0s"]||=Array.from(e.style)');
-      if (state.hasSpread) stmts.push('e["0a"]||=e.getAttributeNames()');
+      if (state.hasSpread)
+        stmts.push('e["0a"]||=new Set(e.getAttributeNames())');
     }
 
     if (ops.classes?.length) {
@@ -297,22 +318,27 @@ function addPortalClasses(target: string, tokens: string[]) {
   (ops.classes ||= []).push(...tokens);
 }
 
-export function _portal_class_item(
-  target: unknown,
-  names: string,
-  value: unknown,
-): 0 | 1 {
-  if (MARKO_DEBUG) {
-    assertValidPortalTarget(target);
-  }
-  if (!value) return 0;
-  const tokens = names.split(/\s+/).filter(Boolean);
-  if (!tokens.length) return 0;
-  addPortalClasses(target as string, tokens);
-  return 1;
-}
+export const _portal_class_item = /*@__PURE__*/ withPortals(
+  function _portal_class_item(
+    target: unknown,
+    names: string,
+    value: unknown,
+  ): 0 | 1 {
+    if (MARKO_DEBUG) {
+      assertValidPortalTarget(target);
+    }
+    if (!value) return 0;
+    const tokens = names.split(/\s+/).filter(Boolean);
+    if (!tokens.length) return 0;
+    addPortalClasses(target as string, tokens);
+    return 1;
+  },
+);
 
-export function _portal_class(target: unknown, value: unknown): string {
+export const _portal_class = /*@__PURE__*/ withPortals(function _portal_class(
+  target: unknown,
+  value: unknown,
+): string {
   if (MARKO_DEBUG) {
     assertValidPortalTarget(target);
     assertUniqueClassNames(value);
@@ -323,28 +349,33 @@ export function _portal_class(target: unknown, value: unknown): string {
   if (!tokens.length) return "";
   addPortalClasses(target as string, tokens);
   return tokens.join(" ");
-}
+});
 
-export function _portal_style_item(
+export const _portal_style_item = /*@__PURE__*/ withPortals(
+  function _portal_style_item(
+    target: unknown,
+    prop: string,
+    value: unknown,
+  ): 0 | 1 {
+    if (MARKO_DEBUG) {
+      assertValidPortalTarget(target);
+    }
+    if (!(value || value === 0)) return 0;
+    const ops = getOps(target as string);
+    if (MARKO_DEBUG && ops.styles?.some(([p]) => p === prop)) {
+      throw new Error(
+        `The style property \`${prop}\` is already set on \`<portal=${JSON.stringify(target)}>\` by another \`<portal>\`.`,
+      );
+    }
+    (ops.styles ||= []).push([prop, value + ""]);
+    return 1;
+  },
+);
+
+export const _portal_style = /*@__PURE__*/ withPortals(function _portal_style(
   target: unknown,
-  prop: string,
   value: unknown,
-): 0 | 1 {
-  if (MARKO_DEBUG) {
-    assertValidPortalTarget(target);
-  }
-  if (!(value || value === 0)) return 0;
-  const ops = getOps(target as string);
-  if (MARKO_DEBUG && ops.styles?.some(([p]) => p === prop)) {
-    throw new Error(
-      `The style property \`${prop}\` is already set on \`<portal=${JSON.stringify(target)}>\` by another \`<portal>\`.`,
-    );
-  }
-  (ops.styles ||= []).push([prop, value + ""]);
-  return 1;
-}
-
-export function _portal_style(target: unknown, value: unknown): string {
+): string {
   if (MARKO_DEBUG) {
     assertValidPortalTarget(target);
     assertUniqueStyleProperties(value);
@@ -364,9 +395,9 @@ export function _portal_style(target: unknown, value: unknown): string {
     styles.push([prop, val]);
   }
   return str;
-}
+});
 
-export function _portal_attr(
+export const _portal_attr = /*@__PURE__*/ withPortals(function _portal_attr(
   target: unknown,
   name: string,
   value: unknown,
@@ -384,9 +415,9 @@ export function _portal_attr(
   }
   (ops.attrs ||= []).push([name, value === true ? "" : value + ""]);
   return 1;
-}
+});
 
-export function _portal_resume(
+export const _portal_resume = /*@__PURE__*/ withPortals(function _portal_resume(
   scopeId: number,
   registryId: string | 0,
   hasWork: unknown,
@@ -429,9 +460,9 @@ export function _portal_resume(
   } else if (writeForUpdate && nonEmpty) {
     _scope(scopeId, nonEmpty);
   }
-}
+});
 
-export function _portal_body(
+export const _portal_body = /*@__PURE__*/ withPortals(function _portal_body(
   target: unknown,
   content: () => void,
   scopeId?: number,
@@ -498,7 +529,7 @@ export function _portal_body(
     chunk.portalBodies = concat(chunk.portalBodies, portalChunk.portalBodies);
     portalChunk.portalBodies = null;
   }
-}
+});
 
 export function _portal_anchor(state = $chunk.boundary.state) {
   if (state.embedState === 1 && !getContext(kInPortalBody)) {
