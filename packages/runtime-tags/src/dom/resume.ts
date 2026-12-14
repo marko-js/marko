@@ -73,7 +73,7 @@ export interface RenderData {
   // Shared by the functions the document revived and those the latest patch bound.
   [RenderDataProp.Globals]?: [
     document: Record<string, unknown>,
-    current?: Record<string, unknown>,
+    current: Record<string, unknown>,
   ];
 }
 // A patch response's token, which its change marks hold: it holds the response's

@@ -415,9 +415,13 @@ export function assignGlobals(
 ) {
   // A lazy module can revive a document function after a patch changed its globals.
   if (waitFlush || boundGlobals) {
+    const held = renderData[RenderDataProp.Globals];
+    // Close the previous snapshot with the live values a client may have edited.
+    if (held)
+      for (const key in value) held[1][key] = live[AccessorProp.Global][key];
     renderData[RenderDataProp.Globals] = [
-      renderData[RenderDataProp.Globals]?.[0] ||
-        Object.assign({}, live[AccessorProp.Global]),
+      held?.[0] || Object.assign({}, live[AccessorProp.Global]),
+      Object.assign({}, held?.[1], value),
     ];
   }
   Object.assign(live[AccessorProp.Global], value);
