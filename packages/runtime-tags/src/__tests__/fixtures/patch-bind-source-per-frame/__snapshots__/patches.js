@@ -16,7 +16,7 @@
     ja: {
       id: "two",
       title: "b",
-      onClick: _([], "a0")
+      onClick: _(0).cAa.ja.onClick
     }
   }
 }

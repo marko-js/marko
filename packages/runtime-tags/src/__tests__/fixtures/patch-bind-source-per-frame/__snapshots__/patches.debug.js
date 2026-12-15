@@ -16,7 +16,7 @@
     "PatchAttrs:#button/0": {
       id: "two",
       title: "b",
-      onClick: _([], "packages/runtime-tags/src/__tests__/fixtures/patch-bind-source-per-frame/template.marko_0/handler")
+      onClick: _(0)["PatchChild:BranchScopes:#text/0"]["PatchAttrs:#button/0"].onClick
     }
   }
 }

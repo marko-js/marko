@@ -1,8 +1,8 @@
 import type { TestConfig } from "../../main.test";
 import { resolveAfter, wait } from "../../utils/resolve";
 
-// A handler bound in one flush is bound again in the next: each streamed
-// flush's reference reaches the handler's scope from the page root.
+// The next flush reuses the first flush's handler. Calling it from the
+// second button must still reach the updated title in the page scope.
 export const config: TestConfig = {
   patches: true,
   steps: () => [
