@@ -1,0 +1,14 @@
+<!-- FLUSH -->
+
+<span>late</span>
+<t hidden>
+  <p>early</p><em>nested</em>
+</t>
+<script>
+  document.body.setAttribute("data-phase", "early");
+  ((s = document.currentScript, p = s.previousSibling, t = document.body) => {
+    for (; p.firstChild;) t.insertBefore(p.firstChild, t === s.parentNode ?
+      p : null);
+    p.remove()
+  })()
+</script>

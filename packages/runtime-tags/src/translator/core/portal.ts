@@ -30,6 +30,8 @@ import { type Opt, push } from "../util/optional";
 import { addReasonExprs } from "../util/reasons";
 import {
   addRead,
+  dropNodes,
+  getAllTagReferenceNodes,
   isReferenceHoisted,
   mergeReferences,
   setDerivedFrom,
@@ -89,7 +91,7 @@ import {
 const kStaticTarget = Symbol("<portal> static target");
 const kHasBody = Symbol("<portal> has body");
 const kHasAttrs = Symbol("<portal> has attrs");
-const kHasStaticAttrs = Symbol("<portal> has static attrs");
+const kStaticParts = Symbol("<portal> static class and style parts");
 const kHasEvents = Symbol("<portal> has events");
 const kResumeBinding = Symbol("<portal> resume cleanup binding");
 const kTargetBinding = Symbol("<portal> target binding");
@@ -99,7 +101,6 @@ const kMaskSlots = Symbol("<portal> mask slots");
 const kPortalSlot = Symbol("<portal> attr slot");
 const kDecomposedMaskStart = Symbol("<portal> decomposed bit start");
 const kStaticAttr = Symbol("<portal> static active attr");
-const kStaticInactive = Symbol("<portal> static inactive attr");
 
 const BITS_PER_MASK = 30;
 const portalSlotCounter = createAnalysisKeyedCounter();
@@ -109,7 +110,6 @@ declare module "@marko/compiler/dist/types" {
     [kStaticTarget]?: string;
     [kHasBody]?: boolean;
     [kHasAttrs]?: boolean;
-    [kHasStaticAttrs]?: boolean;
     [kHasEvents]?: boolean;
     [kResumeBinding]?: Binding;
     [kTargetBinding]?: Binding;
@@ -121,7 +121,7 @@ declare module "@marko/compiler/dist/types" {
     [kPortalSlot]?: number;
     [kDecomposedMaskStart]?: number;
     [kStaticAttr]?: boolean;
-    [kStaticInactive]?: boolean;
+    [kStaticParts]?: (string | [string, string])[];
   }
 }
 
@@ -213,38 +213,33 @@ function collectPortalEntries(
 
   for (const attr of tag.node.attributes as t.MarkoAttribute[]) {
     if (attr === valueAttr) continue;
-    const attrExtra = attr.extra;
+    const attrExtra = attr.extra!;
     if (isEventHandler(attr.name)) {
       events.push({
         type: getEventType(attr.name),
-        slot: attrExtra![kPortalSlot]!,
+        slot: attrExtra[kPortalSlot]!,
         value: attr.value,
         attrExtra,
       });
     } else if (attr.name === "class" || attr.name === "style") {
-      const dec = getDecomposableItems(
-        attr.name,
-        getDelimitedAttrMeta(tag, attr.name, attr.value),
-      );
-      if (dec) {
-        for (const part of dec.staticParts) {
-          if (attr.name === "class") {
-            const key = part.trim().replace(/\s+/g, " ");
-            if (key) staticAttrs.push({ kind: "class", key });
-          } else {
-            // Literal declarations need neither a client parser nor the
-            // original values in a resumed cleanup.
-            for (const [key, value] of parseStyleDecls(part)) {
-              staticAttrs.push({
-                kind: "style",
-                key,
-                value: t.stringLiteral(value),
-              });
-            }
-          }
+      const parts = attrExtra[kStaticParts];
+      if (parts) {
+        for (const part of parts) {
+          staticAttrs.push(
+            typeof part === "string"
+              ? { kind: "class", key: part }
+              : {
+                  kind: "style",
+                  key: part[0],
+                  value: t.stringLiteral(part[1]),
+                },
+          );
         }
-        let bitIdx = attrExtra?.[kDecomposedMaskStart] ?? 0;
-        for (const item of dec.items) {
+      }
+      if (attrExtra[kDecomposedMaskStart] !== undefined) {
+        let bitIdx = attrExtra[kDecomposedMaskStart];
+        const meta = getDelimitedAttrMeta(tag, attr.name, attr.value);
+        for (const item of getDecomposableItems(attr.name, meta)!.items) {
           decomposed.push({
             kind: attr.name,
             key: item.key,
@@ -255,20 +250,18 @@ function collectPortalEntries(
           });
           bitIdx++;
         }
-      } else {
+      } else if (attrExtra[kPortalSlot] !== undefined) {
         opaque.push({
           kind: attr.name,
-          slot: attrExtra![kPortalSlot]!,
+          slot: attrExtra[kPortalSlot],
           value: attr.value,
           attrExtra,
         });
       }
-    } else if (attrExtra?.[kStaticInactive]) {
-      continue;
-    } else if (attrExtra?.[kStaticAttr]) {
+    } else if (attrExtra[kStaticAttr]) {
       staticAttrs.push({ kind: "attr", key: attr.name, value: attr.value });
-    } else {
-      const bitIdx = attrExtra![kDecomposedMaskStart]!;
+    } else if (attrExtra[kDecomposedMaskStart] !== undefined) {
+      const bitIdx = attrExtra[kDecomposedMaskStart];
       decomposed.push({
         kind: "attr",
         key: attr.name,
@@ -363,7 +356,6 @@ export default {
     const targetExtra = (targetExpr.extra ??= {});
 
     let hasAttrs = false;
-    let hasStaticAttrs = false;
     let hasEvents = false;
     let decomposedCount = 0;
     let updateExprs: Opt<t.NodeExtra>;
@@ -384,10 +376,16 @@ export default {
       } else if (attr.name === "class" || attr.name === "style") {
         const dec = getDecomposableItems(attr.name, meta!);
         if (dec) {
-          if (dec.staticParts.length) {
-            hasAttrs = true;
-            hasStaticAttrs = true;
+          for (const part of dec.staticParts) {
+            if (attr.name === "class") {
+              const key = part.trim().replace(/\s+/g, " ");
+              if (key) (attrExtra[kStaticParts] ||= []).push(key);
+            } else {
+              for (const pair of parseStyleDecls(part))
+                (attrExtra[kStaticParts] ||= []).push(pair);
+            }
           }
+          hasAttrs ||= !!attrExtra[kStaticParts];
           if (dec.items.length) {
             hasAttrs = true;
             attrExtra[kDecomposedMaskStart] = decomposedCount;
@@ -413,10 +411,7 @@ export default {
         if (isConfident(valEval)) {
           if (isNotNullishOrFalse(valEval.computed)) {
             hasAttrs = true;
-            hasStaticAttrs = true;
             attrExtra[kStaticAttr] = true;
-          } else {
-            attrExtra[kStaticInactive] = true;
           }
         } else {
           hasAttrs = true;
@@ -431,6 +426,11 @@ export default {
       }
     }
 
+    if (!hasAttrs && !hasBody && !hasEvents) {
+      dropNodes(getAllTagReferenceNodes(node));
+      return;
+    }
+
     const maskSlots: number[] = [];
     for (
       let i = 0, len = Math.ceil(decomposedCount / BITS_PER_MASK);
@@ -441,7 +441,6 @@ export default {
     }
     tagExtra[kMaskSlots] = maskSlots;
     tagExtra[kHasAttrs] = hasAttrs;
-    tagExtra[kHasStaticAttrs] = hasStaticAttrs;
     tagExtra[kHasEvents] = hasEvents;
 
     const isFastTarget = !!getFastTargetExpr(staticTarget);
@@ -537,14 +536,13 @@ export default {
       }
     }
 
-    if (hasAttrs || hasBody || hasEvents) {
-      addSetupWork(section);
-    }
+    addSetupWork(section);
   },
 
   translate: translateByTarget({
     html: {
       enter(tag) {
+        if (!tag.node.extra![kMaskSlots]) return replaceWithStatements(tag);
         writer.flushBefore(tag);
       },
       exit(tag) {
@@ -554,7 +552,6 @@ export default {
         const staticTarget = tagExtra[kStaticTarget];
         const hasBody = tagExtra[kHasBody];
         const hasAttrs = tagExtra[kHasAttrs];
-        const hasStaticAttrs = tagExtra[kHasStaticAttrs];
         const hasEvents = tagExtra[kHasEvents];
         const maskSlots = tagExtra[kMaskSlots]!;
         const valueAttr = (node.attributes as t.MarkoAttribute[]).find(
@@ -705,7 +702,7 @@ export default {
           const hasWorkExpr =
             // A body can change the selector's match even when every
             // attribute is initially inactive (for example, ":empty").
-            hasStaticAttrs ||
+            staticAttrs.length ||
             captureEvents ||
             (hasBody && tagExtra[kTargetSlot] !== undefined)
               ? t.numericLiteral(1)
@@ -788,6 +785,9 @@ export default {
       },
     },
     dom: {
+      enter(tag) {
+        if (!tag.node.extra![kMaskSlots]) replaceWithStatements(tag);
+      },
       exit(tag) {
         const { node } = tag;
         const section = getSection(tag);
@@ -1164,33 +1164,31 @@ export default {
             renderBody.push(t.expressionStatement(moveBody));
           }
 
-          if (renderBody.length) {
-            addStatement(
-              "render",
-              section,
-              tagExtra,
-              callRuntime(
-                targetSlot === undefined ? "_portal_place" : "_portal_with",
-                scopeIdentifier,
-                targetRefBinding
-                  ? createScopeReadExpression(targetRefBinding)
-                  : t.cloneNode(targetExpr, true),
-                t.arrowFunctionExpression(
-                  staticAttrs.length ||
-                    events.length ||
-                    (moveBody && targetRefBinding)
-                    ? [elParam, fresh]
-                    : [elParam],
-                  toOnlyExpressionOrBlock(renderBody),
-                ),
-                targetSlot !== undefined
-                  ? t.numericLiteral(targetSlot)
-                  : undefined,
-                detachFnId,
+          addStatement(
+            "render",
+            section,
+            tagExtra,
+            callRuntime(
+              targetSlot === undefined ? "_portal_place" : "_portal_with",
+              scopeIdentifier,
+              targetRefBinding
+                ? createScopeReadExpression(targetRefBinding)
+                : t.cloneNode(targetExpr, true),
+              t.arrowFunctionExpression(
+                staticAttrs.length ||
+                  events.length ||
+                  (moveBody && targetRefBinding)
+                  ? [elParam, fresh]
+                  : [elParam],
+                toOnlyExpressionOrBlock(renderBody),
               ),
-              true,
-            );
-          }
+              targetSlot !== undefined
+                ? t.numericLiteral(targetSlot)
+                : undefined,
+              detachFnId,
+            ),
+            true,
+          );
 
           for (const ev of events) {
             addStatement(

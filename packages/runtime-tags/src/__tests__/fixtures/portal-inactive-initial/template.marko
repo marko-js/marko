@@ -1,7 +1,16 @@
 <let/show=true/>
 <let/on=false/>
+<let/names="  "/>
+<let/css="color:; ;; --none: "/>
+<let/to="#on"/>
 <if=show>
   <portal="body" class={ x: on } data-x=(on && "yes") style={ "--y": on && "1" }/>
+  <portal=to class=names style=css/>
 </if>
-<button id="on" onClick() { on = !on }>On</button>
+<button id="on" onClick() {
+  on = !on;
+  to = on ? "#show" : "#on";
+  names = on ? "active" : "";
+  css = on ? "color:red" : "";
+}>On</button>
 <button id="show" onClick() { show = !show }>Show</button>

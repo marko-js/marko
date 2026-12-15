@@ -1,4 +1,4 @@
-# Render
+# Render `{"target":"#a"}`
 ```html
 <div
   class="foo bar"

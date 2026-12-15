@@ -4,7 +4,7 @@ import type { TestConfig } from "../../main.test";
 
 export const config: TestConfig = {
   steps: [
-    {},
+    { target: "#a" },
     (d: Document) => {
       const a = d.getElementById("a")!;
       assert.equal(a.classList.length, 2);

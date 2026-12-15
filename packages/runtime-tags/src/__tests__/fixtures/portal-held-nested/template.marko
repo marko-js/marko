@@ -1,0 +1,8 @@
+import { resolveAfter } from "../../utils/resolve";
+<portal="body">
+  <await|v|=resolveAfter("early", 1)>
+    <p>${v}</p>
+    <portal="body" data-phase=v><em>nested</em></portal>
+  </await>
+</portal>
+<await|v|=resolveAfter("late", 2)><span>${v}</span></await>
