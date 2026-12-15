@@ -76,8 +76,8 @@ export class PatchSerializerState extends SerializerState {
   ) {
     const ref = new Reference(parent, accessor, this.flushId, this.buf.length);
     const content = (val as { [RendererProp.Id]?: string })[RendererProp.Id];
-    // Content keeps one identity, as main's write does; a bind makes its function anew.
-    if (content) this.refs.set(val, ref);
+    // As in the document, two reads of one registration share a reference.
+    this.refs.set(val, ref);
     this.buf.push("_([");
     this.writeScopePath(getScopeId(registered.scope)!, registered.id);
     this.buf.push(
