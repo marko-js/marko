@@ -2,8 +2,8 @@
   "dom": {
     "template.marko.page.mjs": {
       "total": {
-        "min": 17694,
-        "brotli": 7384
+        "min": 17689,
+        "brotli": 7383
       },
       "files": {
         "tags/card.marko": 225,

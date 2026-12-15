@@ -232,13 +232,6 @@ export function patch(
   // The response's token, which its change marks hold: live while it holds its
   // stop, which it drops as it stops, so a mark keeps nothing of it alive.
   const patchResponse: PatchResponse = [stop];
-  responseCtx._ = _resumed;
-  render[RenderDataProp.PatchResponse]?.[PatchResponseProp.Stop]?.();
-  render[RenderDataProp.PatchResponse] = patchResponse;
-  signal.addEventListener("abort", stop);
-  if (started?.type == "submit") {
-    patchResponse[PatchResponseProp.Form] = started.target as HTMLFormElement;
-  }
   // The caller commits once, before the first line; a response it stops as it
   // commits (an app canceling the URL change) applies none.
   const committed = (then: () => void) => {
@@ -254,50 +247,61 @@ export function patch(
       if (!replay) render[RenderDataProp.HeldShells] = flush;
       return done(1);
     }
-    // Re-shipped globals land on the globals object, so `$global` reads never go
-    // stale; a page with `$global` signals installed its own (`_fill_global`).
-    patchers[PatchKey.Global] ||= assignGlobals;
     // Reports once: at the first failure, else when the last wait applies.
     let waits = 1;
     const settle = (applied: unknown) =>
       waits && (applied ? --waits || done(1) : done((waits = 0)));
+    // Update the live globals unless the page installed its own signals.
+    patchers[PatchKey.Global] ||= assignGlobals;
     flushWait = (_?: never) => (waits++, settle);
     settle(
-      runFlush(render, (ctx) => {
-        root = ctx(ROOT_SCOPE_ID) as Scope;
-        // Trusted resume data from the server that rendered the document, run
-        // as its resume scripts are: a script carrying the page's nonce.
-        const script = document.createElement("script") as HTMLScriptElement & {
-          f?: (ctx: SerializeContext) => OneMany<string | Scope>;
-        };
-        script.nonce = (ctx(0) as $Global).cspNonce || "";
-        // `$`, the serializer's `undefined`, is the parameter left unpassed.
-        script.text = "document.currentScript.f=(_,$)=>(" + flush + ")";
-        document.head.appendChild(script).remove();
-        if (MARKO_DEBUG && !script.f && !warnedRefusedFlush) {
-          warnedRefusedFlush = true;
-          console.warn(
-            `A patch flush's script did not run. If this page's Content Security Policy blocked it, its script-src must allow the document's nonce, $global.cspNonce (${JSON.stringify(script.nonce)}).`,
-          );
-        }
-        // `[...shells]` or a tree; a flush the page's CSP refused has no
-        // thunk, so this throws and the flush rejects.
-        for (const item of toArray(script.f!(responseCtx))) {
-          if (typeof item === "string") {
-            onPatchShell!(item);
-          } else {
-            trees.push(item);
-            // The first tree applies the main stream's content.
-            if (resetForm) patchResponse[PatchResponseProp.Held] ??= 0;
-            patchScope(item, root);
+      // Keep the script local to the callback. A pending await can retain settle.
+      runFlush(
+        render,
+        (
+          ctx,
+          script = document.createElement("script") as HTMLScriptElement & {
+            f?: (ctx: SerializeContext) => OneMany<string | Scope>;
+          },
+        ) => {
+          root = ctx(ROOT_SCOPE_ID) as Scope;
+          // Run trusted resume data from the document's server with its nonce.
+          script.nonce = (ctx(0) as $Global).cspNonce || "";
+          // `$`, the serializer's `undefined`, is the parameter left unpassed.
+          script.text = "document.currentScript.f=(_,$)=>(" + flush + ")";
+          document.head.appendChild(script).remove();
+          if (MARKO_DEBUG && !script.f && !warnedRefusedFlush) {
+            warnedRefusedFlush = true;
+            console.warn(
+              `A patch flush's script did not run. If this page's Content Security Policy blocked it, its script-src must allow the document's nonce, $global.cspNonce (${JSON.stringify(script.nonce)}).`,
+            );
           }
-        }
-      }),
+          // `[...shells]` or a tree; a flush the page's CSP refused has no
+          // thunk, so this throws and the flush rejects.
+          for (const item of toArray(script.f!(responseCtx))) {
+            if (typeof item === "string") {
+              onPatchShell!(item);
+            } else {
+              trees.push(item);
+              // The first tree applies the main stream's content.
+              if (resetForm) patchResponse[PatchResponseProp.Held] ??= 0;
+              patchScope(item, root);
+            }
+          }
+        },
+      ),
     );
   };
   const applyLine: ApplyFlush = waitFlush
     ? (flush, done) => waitFlush!(patchResponse, flush, apply, done)
     : apply;
+  responseCtx._ = _resumed;
+  render[RenderDataProp.PatchResponse]?.[PatchResponseProp.Stop]?.();
+  render[RenderDataProp.PatchResponse] = patchResponse;
+  signal.addEventListener("abort", stop);
+  if (started?.type == "submit") {
+    patchResponse[PatchResponseProp.Form] = started.target as HTMLFormElement;
+  }
   return [
     // The build the document named, then the render's token once a response
     // issued one (none before: the server reads it as holding nothing).

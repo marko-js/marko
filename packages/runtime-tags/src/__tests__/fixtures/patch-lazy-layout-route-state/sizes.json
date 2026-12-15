@@ -6,8 +6,8 @@
     },
     "template.marko.page.mjs": {
       "total": {
-        "min": 5373,
-        "brotli": 2603
+        "min": 5368,
+        "brotli": 2601
       },
       "files": {
         "layout.marko": 331,
