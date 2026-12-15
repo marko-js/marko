@@ -13,12 +13,12 @@
       "brotli": 442
     },
     "page-two.mjs": {
-      "min": 2191,
-      "brotli": 1067
+      "min": 2224,
+      "brotli": 1078
     },
     "shared": {
-      "min": 13405,
-      "brotli": 6133
+      "min": 13413,
+      "brotli": 6136
     }
   },
   "html": {
