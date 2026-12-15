@@ -1,7 +1,6 @@
 // PATCH
 `a2`
 {
-  cAa: 0,
   ka: [{
     ta: "boom"
   }, "a2"]

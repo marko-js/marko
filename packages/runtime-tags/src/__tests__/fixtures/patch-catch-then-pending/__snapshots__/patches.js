@@ -1,7 +1,6 @@
 // PATCH
 [`a4`, `a1;D ;<p> </p>`]
 {
-  cAa: 0,
   xf: "b",
   Sa8: "f",
   ka: [{

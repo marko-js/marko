@@ -11,7 +11,6 @@
     "PatchChild:BranchScopes:#text/0": {
       "PatchPending:#text/0": 1
     },
-    "PatchChild:BranchScopes:#text/1": 0,
     "PatchMarkedWrite:input_other": (p => p = new Promise((f, r) => _.a = {
       f,
       r(e) {
@@ -75,7 +74,6 @@
         "PatchText:#text/0": "s3"
       }
     },
-    "PatchChild:BranchScopes:#text/1": 0,
     "PatchMarkedWrite:input_other": (p => p = new Promise((f, r) => _.a = {
       f,
       r(e) {

@@ -1,7 +1,6 @@
 // PATCH
 `a2`
 {
-  cAa: 0,
   xf: "second",
   Sa5: "f",
   ka: [{

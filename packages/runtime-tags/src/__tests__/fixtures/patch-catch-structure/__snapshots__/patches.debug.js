@@ -11,7 +11,6 @@
 // PATCH
 [`packages/runtime-tags/src/__tests__/fixtures/patch-catch-structure/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-structure/template.marko_2*shell;D ;<p> </p>`]
 {
-  "PatchChild:BranchScopes:#text/0": 0,
   "PatchMarkedWrite:input_detail": "c",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-structure/template.marko_0_input_detail#5/subscribers": "input_detail",
   "PatchCatch:#text/0": [{

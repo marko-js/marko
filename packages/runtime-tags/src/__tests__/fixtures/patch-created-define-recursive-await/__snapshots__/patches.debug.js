@@ -45,7 +45,6 @@
                 "PatchText:#text/0": "b"
               }
             },
-            "PatchChild:BranchScopes:#text/1": 0,
             "PatchCatch:#text/1": [{}, _(0)["PatchBranch:#text/0"][0]["PatchChild:#childScope/0"]["PatchChild:BranchScopes:#text/1"][1][1]]
           }
         }
@@ -62,7 +61,6 @@
                   "PatchText:#text/0": "b"
                 }
               },
-              "PatchChild:BranchScopes:#text/1": 0,
               "PatchCatch:#text/1": [{}, _(0)["PatchBranch:#text/0"][0]["PatchChild:#childScope/1"]["PatchChild:#childScope/0"]["PatchChild:BranchScopes:#text/1"][1][1]]
             }
           }

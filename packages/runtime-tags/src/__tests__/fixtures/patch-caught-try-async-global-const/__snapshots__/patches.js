@@ -1,7 +1,6 @@
 // PATCH holding CAY
 [`a3 Pa=a6;b%;<!><!><!>`, `a6;D ;<p> </p>`, `a2`]
 {
-  cAa: 0,
   xf: "b",
   Sa5: "f",
   ka: [{
@@ -15,7 +14,6 @@
 
 // PATCH holding CQ4
 {
-  cAa: 0,
   xf: "c",
   Sa5: "f",
   ka: [{

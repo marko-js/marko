@@ -42,7 +42,6 @@ import {
   pairedBranch,
   openScopePatch,
   linkBranch,
-  peekScopePatch,
   ensureFills,
   patchTreeNode,
   ensurePatchSetup,
@@ -564,7 +563,7 @@ export function _await<T>(
     scopeId,
     accessor,
     promise,
-    elide ? pairedBranch<T, void>(settle) : settle,
+    elide ? pairedBranch(settle) : settle,
   );
 }
 
@@ -601,74 +600,60 @@ export function _try(
   }
   const branchId = _peek_scope_id();
   linkBranch(state, scopeId, accessor, branchId, catchContent && 1);
-  if (catchContent) {
-    // A POST or newly created parent needs the body even without a request
-    // for its shell. A paired GET can usually update the existing body.
-    const recover =
-      registered || state.post || inCreatable() || state.shells?.has(bodyId!);
-    const key = PatchKey.Child + AccessorPrefix.BranchScopes + accessor;
-    const body = openScopePatch(state, branchId);
-    const { boundary } = $chunk;
-    const pending = boundary.count;
-    let caught = false;
-    let returned = false;
-    tryBoundary(
-      recover
-        ? () => withBranchId(branchId, content)
-        : () => withPairedBranchId(branchId, content),
-      catchContent,
-      branchId,
-      NOOP,
-      (err) => {
-        getIds().depth = depth;
-        caught = true;
-        if (!registered) state.recordShell(bodyId!, false);
-        // A throw before the first flush cancels its pending body.
-        if (returned && peekScopePatch(state, branchId) === body) {
-          writePatchEntry(state, scopeId, key, 0);
-        }
-        writePatchEntry(
-          state,
-          scopeId,
-          PatchKey.Catch + accessor,
-          state.settledRejections?.has(err)
-            ? 0
-            : writeCatch(state, scopeId, accessor, catchContent, err, catchId!),
-        );
-      },
-      // A caught page waits for success before requesting the document.
-      recover
-        ? undefined
-        : () =>
-            writePatchEntry(
-              state,
-              scopeId,
-              key,
-              patchTreeNode(state, [ensureScopePatch(state, branchId)]),
-            ),
-    );
-    returned = true;
-    if (!caught) {
-      const entry = patchTreeNode<unknown[]>(state, [body]);
-      if (recover) {
-        shipShell(state, bodyId);
-        const ids = patchTreeNode(state, [bodyId!, catchId!]);
-        if (placeholderId) ids.push(placeholderId);
-        entry.push(ids);
-      } else if (boundary.count > pending) {
-        entry.push(1);
-      }
-      writePatchEntry(state, scopeId, key, entry);
-    }
-  } else {
-    // Its body's own boundary passes a throw on to the enclosing `<try>`.
-    tryBoundary(
-      inCreatable() ? content : () => withPairedBranchId(branchId, content),
-      catchContent,
-      branchId,
-      NOOP,
-    );
+  // A direct POST must replay even after a later response replaces the body.
+  const canCreate =
+    inCreatable() ||
+    (catchContent && (registered || state.post || state.shells?.has(bodyId!)));
+  const render = canCreate ? content : pairedBranch(content);
+  if (!catchContent) {
+    tryBoundary(render, catchContent, branchId, NOOP);
+    return;
   }
+
+  const bodyKey = PatchKey.Child + AccessorPrefix.BranchScopes + accessor;
+  const catchKey = PatchKey.Catch + accessor;
+  const body = openScopePatch(state, branchId);
+  const chunk = $chunk;
+  tryBoundary(
+    render,
+    catchContent,
+    branchId,
+    NOOP,
+    (err) => {
+      getIds().depth = depth;
+      if (!registered) state.recordShell(bodyId!, false);
+      const parent = ensureScopePatch(state, scopeId);
+      // A throw cancels any body still in this flush.
+      delete parent[bodyKey];
+      parent[catchKey] = state.settledRejections?.has(err)
+        ? 0
+        : writeCatch(state, scopeId, accessor, catchContent, err, catchId!);
+    },
+    // A paired body needs a final entry even if it finishes without a write.
+    canCreate
+      ? undefined
+      : () =>
+          writePatchEntry(
+            state,
+            scopeId,
+            bodyKey,
+            patchTreeNode(state, [ensureScopePatch(state, branchId)]),
+          ),
+  );
+  const parent = ensureScopePatch(state, scopeId);
+  if (catchKey in parent) return;
+
+  const entry = patchTreeNode<[typeof body, (string[] | 1)?]>(state, [body]);
+  if (canCreate) {
+    shipShell(state, bodyId);
+    const ids = patchTreeNode(state, [bodyId!, catchId!]);
+    if (placeholderId) ids.push(placeholderId);
+    entry[1] = ids;
+  } else if (chunk !== $chunk) {
+    // An async body moved the rest of the render to another chunk.
+    entry[1] = 1;
+  }
+  parent[bodyKey] = entry;
 }
 
 // The `@catch` renders as a branch the flush creates in the body's place, from its

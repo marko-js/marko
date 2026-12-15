@@ -18,7 +18,6 @@
 `a2`
 {
   bc: [{
-    cAa: 0,
     ka: [{
       ta: "boom",
       tb: "c",

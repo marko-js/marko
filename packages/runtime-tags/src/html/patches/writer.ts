@@ -215,9 +215,8 @@ export function withPairedBranchId<T>(branchId: number, cb: () => T): T {
   return withBranchId(branchId, pairBranch<T, void, void>, cb);
 }
 
-// The renderer of a branch a flush pairs but never creates (a loop's rows, an
-// `<await>` body), in the branch its caller opens, as `withPairedBranchId` renders.
-export function pairedBranch<A, B>(cb: (a: A, b: B) => void) {
+// The caller opens the branch. Its body can only update the matching live branch.
+export function pairedBranch<A = void, B = void>(cb: (a: A, b: B) => void) {
   return (a: A, b: B) => pairBranch(cb, a, b);
 }
 
@@ -266,10 +265,6 @@ export function writePatchEntry(
 ) {
   // `undefined` survives to the wire (`$`): it overwrites, never elides.
   ensureScopePatch(state, scopeId)[key] = value;
-}
-
-export function peekScopePatch(state: PatchRenderState, scopeId: number) {
-  return state.patchTree?.[scopeId];
 }
 
 // A branch's patch opens detached before its render: the `Branch` entry
@@ -1214,7 +1209,7 @@ export function _var(
   );
   const state = getState();
   if (state instanceof PatchRenderState) {
-    const setup = peekScopePatch(state, parentScopeId)?.[PatchKey.Setup] as
+    const setup = state.patchTree?.[parentScopeId]?.[PatchKey.Setup] as
       | Record<string, unknown>
       | undefined;
     const link: PatchLink | undefined = state.patchLinks[childScopeId];

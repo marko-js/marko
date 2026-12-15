@@ -16,7 +16,7 @@ declare module "./apply" {
   interface PatchValues {
     // A caught try restores from setup ids, waits on 1 or loads the document
     // when the body succeeds without a renderer.
-    [PatchKey.Child]: Scope | 0 | [Scope, (string[] | 1)?];
+    [PatchKey.Child]: Scope | [Scope, (string[] | 1)?];
   }
 }
 

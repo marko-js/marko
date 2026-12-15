@@ -1,7 +1,6 @@
 // PATCH
 `packages/runtime-tags/src/__tests__/fixtures/patch-try-catch-nested-await/template.marko_3*content`
 {
-  "PatchChild:BranchScopes:#text/0": 0,
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "boom"
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-try-catch-nested-await/template.marko_3*content"]

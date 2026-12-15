@@ -1,7 +1,6 @@
 // PATCH
 `packages/runtime-tags/src/__tests__/fixtures/patch-async-catch-fill/template.marko_1*content`
 {
-  "PatchChild:BranchScopes:#text/0": 0,
   "PatchMarkedWrite:input_title": "second",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-async-catch-fill/template.marko_0_input_title#5/subscribers": "input_title",
   "PatchCatch:#text/0": [{

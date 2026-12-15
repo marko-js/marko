@@ -18,7 +18,6 @@
 `packages/runtime-tags/src/__tests__/fixtures/patch-scriptless-try-static-catch-in-branch/template.marko_3*content`
 {
   "PatchBranch:#main/0": [{
-    "PatchChild:BranchScopes:#text/0": 0,
     "PatchCatch:#text/0": [{}, "packages/runtime-tags/src/__tests__/fixtures/patch-scriptless-try-static-catch-in-branch/template.marko_3*content"]
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-scriptless-try-static-catch-in-branch/template.marko_1*shell"]
 }
