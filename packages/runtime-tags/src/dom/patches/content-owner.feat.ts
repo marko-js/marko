@@ -11,10 +11,7 @@ installContentOwner((scope, accessor) => {
         AccessorPrefix.ConditionalRenderer +
           accessor.slice(AccessorPrefix.BranchScopes.length)
       ];
-    if (typeof key === "string") {
-      const sep = key.lastIndexOf(" ");
-      const id = +key.slice(sep + 1);
-      if (sep >= 0 && id) return documentScope(id) as Scope;
-    }
+    const owner = typeof key === "string" && / (\d+)$/.exec(key);
+    if (owner) return documentScope(+owner[1]) as Scope;
   }
 });

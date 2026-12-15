@@ -46,12 +46,9 @@ patchers[PatchKey.Child] = (scope, accessor, value) => {
         );
   }
   child[AccessorProp.Owner] ??= scope;
-  if (
-    contentOwner &&
-    child[AccessorProp.Gen] === 1 &&
-    child[AccessorProp.Owner] === scope
-  ) {
-    child[AccessorProp.Owner] = contentOwner(scope, accessor) || scope;
+  if (contentOwner && child[AccessorProp.Gen] === 1) {
+    child[AccessorProp.Owner] =
+      contentOwner(scope, accessor) || child[AccessorProp.Owner];
   }
   // A scope this flush's shell walk created is bare (no render set it up):
   // its entries create, like the branch's own; a live one pairs.

@@ -265,10 +265,7 @@ function passesBoundValueToContent(tag: t.MarkoTagExtra) {
         sources &&
         passesBoundContent(tag, params) &&
         (mayHoldScopeBoundFn(exprs) ||
-          someFnValue(
-            exprs,
-            (expr) => expr !== tag && getContentReaches().has(expr),
-          )),
+          someFnValue(exprs, (expr) => getContentReaches().has(expr))),
     )
   );
 }
