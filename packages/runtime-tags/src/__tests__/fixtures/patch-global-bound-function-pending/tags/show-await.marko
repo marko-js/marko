@@ -1,0 +1,9 @@
+<try>
+  <@placeholder><p>waiting</p></@placeholder>
+  <await|x|=input.promise>
+    <const/read=() => input.label + $global.theme/>
+    <script>console.log("through function", read())</script>
+    <script>console.log("direct", input.label, $global.theme)</script>
+    <p>${x}</p>
+  </await>
+</try>

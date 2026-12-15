@@ -103,10 +103,17 @@ export function _fill_global_script(
   ...keys: GlobalKeys
 ) {
   _resumed[id] = fn;
+  // Several navigations can queue this script behind one pending await.
+  const slot = AccessorPrefix.GlobalScript + id;
   // `_resumed[id]` as it is once registered: `patchEffects` dedupes by it.
   return _fill_global(
     id,
-    (scope) => queueEffect(scope, _resumed[id] as (scope: Scope) => void),
+    (scope) => {
+      if (scope[slot] !== runId) {
+        scope[slot] = runId;
+        queueEffect(scope, _resumed[id] as (scope: Scope) => void);
+      }
+    },
     ...keys,
   );
 }
@@ -167,10 +174,7 @@ export function _bind_global(
     // Only the first bind reserves an empty slot. Calling through an object
     // can also run this factory while the bound function still needs an update.
     const bound = owner[slot];
-    if (bound) {
-      if (!bound[1]) bound[2] = renderData[RenderDataProp.Globals]?.[1];
-      bound[3] = runId;
-    }
+    if (bound && !bound[1]) bound[2] = renderData[RenderDataProp.Globals]?.[1];
     return factory(owner);
   };
   filledReferences[id] = (owner, response) => {
@@ -183,11 +187,16 @@ export function _bind_global(
       (held && globalsChanged(keys, previous || held[0], held[1]))
     );
   };
-  // A global signal can run after this patch bound the same function.
-  // Both reads must see one function for this run.
+  // An await may defer this signal until a later run of the same response.
   return (owner: Scope) => {
     const bound = owner[slot];
-    return bound?.[3] === runId ? bound[1] : factory(owner);
+    return bound &&
+      bound[0] ===
+        curRenders[owner[AccessorProp.Global].renderId as string]?.[
+          RenderDataProp.PatchResponse
+        ]
+      ? bound[1]
+      : factory(owner);
   };
 }
 

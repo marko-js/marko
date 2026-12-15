@@ -11,6 +11,7 @@ export const ControlledValue = "G";
 export const DynamicHTMLLastChild = "H";
 export const DynamicHTMLValue = "R";
 export const EventAttributes = "I";
+export const GlobalScript = "V";
 export const IdFallback = "J";
 export const KeyedScopes = "O";
 export const Lifecycle = "K";
