@@ -11,13 +11,6 @@
     <script>
       WALKER_RUNTIME("M")("_");
       REORDER_RUNTIME(M._);
-      M._.j[3] = _ => {
-        ((a = M._.l["^b"], b = M._.l.b, d = document.createElement("t"),
-        n) => {
-          for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
-          b && d.append(b)
-        })()
-      };
       M._.w()
     </script>
 
@@ -25,6 +18,13 @@
 
     <t hidden M_=c><span>fast</span></t>
     <script>
+      M._.j.c = _ => {
+        ((a = M._.l["^b"], b = M._.l.b, d = document.createElement("t"),
+        n) => {
+          for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
+          b && d.append(b)
+        })()
+      };
       M._.w()
     </script>
 

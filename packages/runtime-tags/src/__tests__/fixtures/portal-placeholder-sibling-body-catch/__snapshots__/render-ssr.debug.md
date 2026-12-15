@@ -18,9 +18,7 @@
 ## Change
 ```
 UPDATE: body[class] "" => "errored"
-UPDATE: body[class] "" => "errored"
 UPDATE: body[class] "loading" => "errored"
-UPDATE: body[class] "modal-open" => "errored"
 REMOVE: main > span
 INSERT: main > span
 INSERT: main > span::text("caught")

@@ -50,16 +50,6 @@
         e.removeAttribute("data-status")
       })
     })();
-    M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u.b?.forEach(f => f());
-        u.b = null;
-      })();
-      ((a = M._.l["^c"], b = M._.l.c, d = document.createElement("t"), n) => {
-        for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
-        b && d.append(b)
-      })()
-    };
     M._.w()
   </script>
 
@@ -91,6 +81,14 @@
       m(document.body, "f", 3, "body");
     })();
     M._.j.e = _ => {
+      ((u = M._.d ||= {}) => {
+        u.b?.forEach(f => f());
+        u.b = null;
+      })();
+      ((a = M._.l["^c"], b = M._.l.c, d = document.createElement("t"), n) => {
+        for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
+        b && d.append(b)
+      })();
       ((e = document.body) => {
         if (!e) throw new Error(
           "The `<portal>` target \"body\" did not match any element in the document."

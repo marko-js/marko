@@ -1021,8 +1021,6 @@ export class Chunk {
   // The branch its reorder's content joins when its id does not name it: a
   // `@catch`'s try branch, or the branch around a hole in another reorder.
   public reorderBranch = 0;
-  // The try branch id of a `@catch` reorder replacing a `<try>` with a stateful placeholder.
-  declare phBranchId?: number;
   // The pending `<try>` whose `@placeholder` this reorder chunk completes.
   declare ownTry?: PendingTry | null;
   public deferredReady: Opt<Chunk> = null;
@@ -1549,7 +1547,6 @@ export class Chunk {
         const { reorderId, reorderBranch } = reorderedChunk;
         const portalTarget = portalsEnabled && reorderedChunk.portalTarget;
         const ownTry = portalsEnabled && reorderedChunk.ownTry;
-        const phBranchId = portalsEnabled && reorderedChunk.phBranchId;
         if (portalTarget)
           (targets ||= new PortalTargets()).seed(reorderedChunk);
         // The client adopts what this reorder streams into this branch.
@@ -1567,13 +1564,6 @@ export class Chunk {
         let cur: Chunk | null = reorderedChunk.boundary.aborted
           ? null
           : reorderedChunk;
-        if (!cur && ownTry?.hasDeferredOps && ownTry.boundary.aborted) {
-          ownTry.hasDeferredOps = false;
-          scripts = concatScripts(
-            scripts,
-            `((p=${runtimePrefix}.p${toAccess(ownTry.id)})&&(p.a=1))`,
-          );
-        }
         let catchPortalUndoId = "";
         if (
           cur &&
@@ -1647,11 +1637,10 @@ export class Chunk {
             const holeBranch = cur.context?.[kBranchId] as number;
             cur.reorderBranch =
               holeBranch > rootBranch ? holeBranch : reorderBranch;
-            if (phBranchId) cur.phBranchId = phBranchId;
             // It queues itself once settled, or once its boundary aborts.
             (cur.boundary.pendingReorders ||= new Set()).add(cur);
             if (ownTry) {
-              ownTry.i++;
+              ownTry.remaining++;
               cur.ownTry = ownTry;
             }
             cur.html = cur.effects = cur.scripts = cur.lastEffect = "";
@@ -1686,10 +1675,7 @@ export class Chunk {
           }
         }
         if (portalTarget) reorderedChunk.portalTarget = null;
-        if (portalsEnabled && !reorderedChunk.async) {
-          if (phBranchId) reorderedChunk.phBranchId = 0;
-          if (ownTry) reorderedChunk.ownTry = null;
-        }
+        if (ownTry && !reorderedChunk.async) reorderedChunk.ownTry = null;
 
         if (reorderEffects) {
           if (this.async) {

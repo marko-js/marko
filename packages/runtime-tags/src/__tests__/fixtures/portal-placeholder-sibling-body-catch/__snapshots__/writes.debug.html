@@ -32,22 +32,6 @@
       })
     })();
     M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u.d?.forEach(f => f());
-        u.d = null;
-      })();
-      ((e = document.body) => {
-        if (!e) throw new Error(
-          "The `<portal>` target \"body\" did not match any element in the document."
-          );
-        if (e.classList.contains("modal-open")) throw new Error(
-          "The class `modal-open` is already present on `<portal=\"body\">`."
-          );
-        e.classList.add("modal-open");
-        ((M._.d ||= {})[3] ||= []).push(() => {
-          e.classList.remove("modal-open")
-        })
-      })();
       _.push(
         "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-sibling-body-catch/template.marko_1_#portal_resume#1/portal 3"
         )
@@ -64,6 +48,12 @@
       "#CatchContent": 0,
       "#PlaceholderContent": 0
     }]);
+    M._.j.e = _ => {
+      ((u = M._.d ||= {}) => {
+        u.d?.forEach(f => f());
+        u.d = null;
+      })()
+    };
     M._.j.c = _ => {
       ((u = M._.d ||= {}) => {
         u.d?.forEach(f => f());

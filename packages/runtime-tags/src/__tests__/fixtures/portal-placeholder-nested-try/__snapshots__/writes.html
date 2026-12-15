@@ -25,27 +25,9 @@
       e.removeAttribute("data-mode")
     })))();
     M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u.b?.forEach(f => f());
-        u.b = null;
-      })();
-      ((e = document.body) => (e.classList.add("inner-ph"), e.setAttribute(
-        "data-mode", "inner-ph"), ((M._.d ||= {})[7] ||= []).push(() => {
-        e.classList.remove("inner-ph");
-        e.removeAttribute("data-mode")
-      })))();
       _.push("a1 7")
     };
     M._.j[5] = _ => {
-      ((p = M._.p[3], c, f = _ => {
-        ((u = M._.d ||= {}) => {
-          u["P5"]?.forEach(f => f());
-          u["P5"] = null;
-          u[7]?.forEach(f => f());
-          u[7] = null;
-        })()
-      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())();
       _.push("_f 5")
     };
     M._.w()
@@ -55,7 +37,6 @@
 
   <t hidden M_=e><span class=inner>inner</span></t>
   <script>
-    M._.p[5].a = !M._.l[5].isConnected;
     M._.r.push(_ => [5, {
       Q: _._.a3
     }, 2, {
@@ -63,17 +44,6 @@
       G: 5
     }]);
     M._.j.e = _ => {
-      ((p = M._.p[3], c, f = _ => {
-        ((u = M._.d ||= {}) => {
-          u["P5"]?.forEach(f => f());
-          u["P5"] = null;
-        })();
-        if (!M._.p[5].a) {
-          ((e = document.body) => (e.classList.add("dark"), e
-            .setAttribute("data-mode", "inner")))()
-        }
-      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())();
       _.push("a2 8")
     };
     M._.w()
@@ -86,6 +56,27 @@
     M._.r.push(_ => [3, {
       Q: _._.a4
     }]);
+    M._.j.d = _ => {
+      ((u = M._.d ||= {}) => {
+        u.b?.forEach(f => f());
+        u.b = null;
+      })();
+      ((e = document.body) => (e.classList.add("inner-ph"), e.setAttribute(
+        "data-mode", "inner-ph"), ((M._.d ||= {})[7] ||= []).push(() => {
+        e.classList.remove("inner-ph");
+        e.removeAttribute("data-mode")
+      })))();
+      ((u = M._.d ||= {}) => {
+        u[7]?.forEach(f => f());
+        u[7] = null;
+      })();
+      ((u = M._.d ||= {}) => {
+        u["P5"]?.forEach(f => f());
+        u["P5"] = null;
+      })();
+      ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
+        "data-mode", "inner")))()
+    };
     M._.w()
   </script>
 </body>

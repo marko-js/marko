@@ -720,9 +720,6 @@ export function tryBoundary(
       // A reordered catch names the try's branch for the client to adopt it into.
       if (bodyEnd.consumed || !inOrder) {
         catchChunk.reorderBranch = branchId;
-        if (portalsEnabled && bodyBoundary.pendingTry?.stateful) {
-          catchChunk.phBranchId = branchId;
-        }
       }
 
       if (bodyEnd.consumed) {

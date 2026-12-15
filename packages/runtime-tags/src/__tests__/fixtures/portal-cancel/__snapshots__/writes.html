@@ -16,12 +16,6 @@
       e.classList.remove("busy")
     })))();
   M._.j[4] = _ => {
-    ((u = M._.d ||= {}) => {
-      u["P4"]?.forEach(f => f());
-      u["P4"] = null;
-      u[5]?.forEach(f => f());
-      u[5] = null;
-    })();
     _.push("_f 4")
   };
   M._.w()
@@ -50,11 +44,15 @@
     m(M._.p[4].a ? document.createElement("t") : document.body, "d", 4);
   })();
   M._.j.c = _ => {
-    ((u = M._.d ||= {}) => {
-      u["P4"]?.forEach(f => f());
-      u["P4"] = null;
-    })();
     if (!M._.p[4].a) {
+      ((u = M._.d ||= {}) => {
+        u[5]?.forEach(f => f());
+        u[5] = null;
+      })();
+      ((u = M._.d ||= {}) => {
+        u["P4"]?.forEach(f => f());
+        u["P4"] = null;
+      })();
       document.body.setAttribute("data-mode", "done")
     };
     _.push("a1 6")

@@ -33,15 +33,6 @@
       G: 3
     }]);
     M._.j.b = _ => {
-      ((p = M._.p[3], c, f = _ => {
-        ((u = M._.d ||= {}) => {
-          u["P3"]?.forEach(f => f());
-          u["P3"] = null;
-        })();
-        ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
-          "data-mode", "inner")))()
-      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())();
       _.push("a2 6")
     };
     M._.w()
@@ -54,6 +45,14 @@
     M._.r.push(_ => [3, {
       Q: _._.a4
     }]);
+    M._.j.d = _ => {
+      ((u = M._.d ||= {}) => {
+        u["P3"]?.forEach(f => f());
+        u["P3"] = null;
+      })();
+      ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
+        "data-mode", "inner")))()
+    };
     M._.w()
   </script>
 </body>

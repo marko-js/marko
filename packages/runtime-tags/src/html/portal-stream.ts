@@ -24,15 +24,13 @@ import {
 export interface PendingTry {
   id: string;
   boundary: Boundary;
-  i: number;
+  remaining: number;
+  undo: string;
   stateful: boolean;
   removable: boolean;
-  hasDeferredOps?: boolean;
+  scripts: string;
   phBodies?: Chunk[];
   bodyPortals?: Opt<Chunk>;
-  branchId: number;
-  dyn: boolean;
-  hasWrites?: boolean;
 }
 
 export function appendOptToArray(arr: Chunk[] | null, opt: Opt<Chunk>) {
@@ -120,15 +118,15 @@ export function markPortalPlaceholder(
   const pending: PendingTry = {
     id: reorderId,
     boundary: body.boundary,
-    i: 1,
+    remaining: 1,
+    undo: "",
+    scripts: "",
     stateful: false,
-    branchId: placeholderBranchId,
-    dyn: false,
     removable: placeholder.removable,
   };
 
   const end = chunk.render(() =>
-    withContext(kInPlaceholder, pending, () =>
+    withContext(kInPlaceholder, placeholder, () =>
       withBranchId(placeholderBranchId, placeholder.render),
     ),
   );
@@ -168,22 +166,13 @@ export function markPortalPlaceholder(
       markPlaceholderBody(portalChunk);
     }
   }
-  if (pending.dyn || placeholderUndoPortals || placeholderBodyIds) {
-    body.portalUndo = concatScripts(
-      body.portalUndo,
-      concatScripts(
-        serializePortalUndo(
-          placeholderUndoPortals,
-          state.runtimePrefix,
-          pending.dyn ? reorderId : undefined,
-        ),
-        placeholderBodyIds
-          ? serializePortalBodyUndo(state.runtimePrefix, placeholderBodyIds)
-          : "",
-      ),
-    );
-  }
   pending.stateful = chunk.effects !== effects;
+  pending.undo = concatScripts(
+    serializePortalUndo(placeholderUndoPortals, state.runtimePrefix),
+    placeholderBodyIds
+      ? serializePortalBodyUndo(state.runtimePrefix, placeholderBodyIds)
+      : "",
+  );
   pending.phBodies = trackedBodies;
   body.ownTry = body.boundary.pendingTry = pending;
 
@@ -265,51 +254,65 @@ export function flushPortalReorder(
   collectedPortalBodies: Opt<Chunk>,
 ) {
   const { runtimePrefix } = state;
-  const { ownTry, portalTarget, phBranchId } = reorderedChunk;
-  let hasNestedPortalBodies = false;
-  let scripts = "";
-  const ownDone = ownTry ? !--ownTry.i : true;
+  const { ownTry } = reorderedChunk;
+  let portalScripts = concatScripts(
+    reorderPortalUndo,
+    reorderPortals ? serializePortalOps(reorderPortals, state) : "",
+  );
+  // The walker commits a placeholder's reorders together. Hold external
+  // writes on that same try until its last hole is ready.
   if (ownTry) {
-    if (reorderPortals || collectedPortalBodies) ownTry.hasWrites = true;
-    if (ownDone) {
-      if (ownTry.phBodies) for (const b of ownTry.phBodies) b.portalTarget = "";
-      collectedPortalBodies = concat(ownTry.bodyPortals, collectedPortalBodies);
-      ownTry.bodyPortals = undefined;
+    portalScripts = concatScripts(ownTry.scripts, portalScripts);
+    collectedPortalBodies = concat(ownTry.bodyPortals, collectedPortalBodies);
+    if (--ownTry.remaining) {
+      ownTry.scripts = portalScripts;
+      ownTry.bodyPortals = collectedPortalBodies;
+      return;
     }
+    if (ownTry.phBodies) for (const b of ownTry.phBodies) b.portalTarget = "";
+    ownTry.boundary.pendingTry = undefined;
+    if (ownTry.boundary.aborted) {
+      portalScripts = "";
+      collectedPortalBodies = undefined;
+    }
+    if (
+      ownTry.stateful &&
+      (portalScripts || collectedPortalBodies || ownTry.boundary.aborted)
+    ) {
+      portalScripts = concatScripts(
+        serializePortalUndo(undefined, runtimePrefix, ownTry.id),
+        portalScripts,
+      );
+    }
+    portalScripts = concatScripts(ownTry.undo, portalScripts);
   }
-  if (
-    !reorderPortals &&
-    !reorderPortalUndo &&
-    !collectedPortalBodies &&
-    !ownTry?.hasWrites
-  )
-    return;
-  let enclosingTries: PendingTry[] | undefined;
+  if (!portalScripts && !collectedPortalBodies) return;
+
+  // Detached nested content is still live until its enclosing try settles.
+  // That try owns both visibility and cancellation.
   for (let b: Boundary | undefined = reorderedChunk.boundary; b; b = b.parent) {
-    if (b.pendingTry && b.pendingTry !== ownTry && b.pendingTry.i > 0) {
-      (enclosingTries ||= []).push(b.pendingTry);
+    const parent = b.pendingTry;
+    if (parent) {
+      parent.scripts = concatScripts(parent.scripts, portalScripts);
+      parent.bodyPortals = concat(parent.bodyPortals, collectedPortalBodies);
+      return;
     }
   }
 
-  // A removed branch parks its local markers off-document. Read the
-  // destination before the walker replaces it, and park external ranges
-  // with it if the owner disappeared while the response was in flight.
+  let scripts = "";
   let cancelled = "";
-  if (ownTry?.removable) {
+  if (
+    ownTry?.removable &&
+    !ownTry.boundary.aborted &&
+    reorderId !== ownTry.id
+  ) {
     const key = toAccess(ownTry.id);
     cancelled = runtimePrefix + ".p" + key + ".a";
-    if (ownDone && reorderId !== ownTry.id) {
-      scripts = concatScripts(
-        scripts,
-        `${cancelled}=!${runtimePrefix}.l${key}.isConnected`,
-      );
-    }
+    scripts = `${cancelled}=!${runtimePrefix}.l${key}.isConnected`;
+    if (portalScripts) portalScripts = `if(!${cancelled}){${portalScripts}}`;
   }
   if (collectedPortalBodies) {
-    const pending = (!ownDone && ownTry) || enclosingTries?.[0];
-    if (pending) {
-      pending.bodyPortals = concat(pending.bodyPortals, collectedPortalBodies);
-    } else if (async) {
+    if (async) {
       state.heldPortalBodies = concat(
         state.heldPortalBodies,
         collectedPortalBodies,
@@ -317,50 +320,11 @@ export function flushPortalReorder(
     } else {
       for (const nestedPortal of toArray(collectedPortalBodies)) {
         if (nestedPortal.portalTarget && !nestedPortal.boundary.aborted) {
-          hasNestedPortalBodies = true;
           if (cancelled) nestedPortal.portalGuard = cancelled;
           nestedPortal.reorderId = state.nextReorderId();
           state.writeReorders!.push(nestedPortal);
         }
       }
-    }
-  }
-
-  let portalScripts = reorderPortals
-    ? serializePortalOps(reorderPortals, state)
-    : "";
-  if (portalScripts && cancelled)
-    portalScripts = `if(!${cancelled}){${portalScripts}}`;
-  if (reorderPortalUndo) {
-    portalScripts = concatScripts(reorderPortalUndo, portalScripts);
-  }
-  if (!portalTarget && (reorderPortals || hasNestedPortalBodies)) {
-    let dismissScripts = "";
-    const addDismiss = (id: string) => {
-      dismissScripts = concatScripts(
-        dismissScripts,
-        serializePortalUndo(undefined, runtimePrefix, id),
-      );
-    };
-    if (enclosingTries)
-      for (const t of enclosingTries) {
-        if (t.stateful) addDismiss(t.id);
-      }
-    if (ownTry?.stateful) {
-      addDismiss(ownTry.id);
-    } else if (phBranchId) {
-      addDismiss(phBranchId + "");
-    }
-    if (dismissScripts) {
-      portalScripts = concatScripts(dismissScripts, portalScripts);
-    }
-  }
-  if (portalScripts && enclosingTries) {
-    for (let k = enclosingTries.length; k--;) {
-      const t = enclosingTries[k];
-      t.hasDeferredOps = true;
-      const acc = toAccess(t.id);
-      portalScripts = `((p=${runtimePrefix}.p${acc},c,f=_=>{${portalScripts}})=>p?.i?(c=p.c,p.c=_=>c()||(p.a?0:f())):p?.a||f())()`;
     }
   }
   return { scripts, portalScripts };

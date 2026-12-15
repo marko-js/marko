@@ -21,14 +21,6 @@
       e.classList.remove("loading")
     })))();
     M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u.d?.forEach(f => f());
-        u.d = null;
-      })();
-      ((e = document.body) => (e.classList.add("modal-open"), ((M._.d ||= {})[
-        3] ||= []).push(() => {
-        e.classList.remove("modal-open")
-      })))();
       _.push("a2 3")
     };
     M._.w()
@@ -43,6 +35,12 @@
       E: 0,
       Q: 0
     }]);
+    M._.j.e = _ => {
+      ((u = M._.d ||= {}) => {
+        u.d?.forEach(f => f());
+        u.d = null;
+      })()
+    };
     M._.j.c = _ => {
       ((u = M._.d ||= {}) => {
         u.d?.forEach(f => f());

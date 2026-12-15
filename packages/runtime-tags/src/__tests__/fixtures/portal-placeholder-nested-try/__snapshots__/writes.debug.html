@@ -37,6 +37,46 @@
       })
     })();
     M._.j[3] = _ => {
+      _.push(
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_4_#portal_resume#0/portal 7"
+        )
+    };
+    M._.j[5] = _ => {
+      _.push("_placeholderDismiss 5")
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=e><span class=inner>inner</span></t>
+  <script>
+    M._.r.push(_ => [5, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_4*content"
+        ]
+    }, 2, {
+      "Portal:0": 1,
+      "#ClosestBranchId": 5
+    }]);
+    M._.j.e = _ => {
+      _.push(
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_5_#portal_resume#1/portal 8"
+        )
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=d><span class=outer>outer</span></t>
+  <script>
+    M._.r.push(_ => [3, {
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_2*content"
+        ]
+    }]);
+    M._.j.d = _ => {
       ((u = M._.d ||= {}) => {
         u.b?.forEach(f => f());
         u.b = null;
@@ -58,77 +98,27 @@
           e.removeAttribute("data-mode")
         })
       })();
-      _.push(
-        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_4_#portal_resume#0/portal 7"
-        )
+      ((u = M._.d ||= {}) => {
+        u[7]?.forEach(f => f());
+        u[7] = null;
+      })();
+      ((u = M._.d ||= {}) => {
+        u["#PlaceholderBranch5"]?.forEach(f => f());
+        u["#PlaceholderBranch5"] = null;
+      })();
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("dark")) throw new Error(
+          "The class `dark` is already present on `<portal=\"body\">`.");
+        e.classList.add("dark");
+        if (e.hasAttribute("data-mode")) throw new Error(
+          "The attribute `data-mode` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-mode", "inner")
+      })()
     };
-    M._.j[5] = _ => {
-      ((p = M._.p[3], c, f = _ => {
-        ((u = M._.d ||= {}) => {
-          u["#PlaceholderBranch5"]?.forEach(f => f());
-          u["#PlaceholderBranch5"] = null;
-          u[7]?.forEach(f => f());
-          u[7] = null;
-        })()
-      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())();
-      _.push("_placeholderDismiss 5")
-    };
-    M._.w()
-  </script>
-
-  <!-- FLUSH -->
-
-  <t hidden M_=e><span class=inner>inner</span></t>
-  <script>
-    M._.p[5].a = !M._.l[5].isConnected;
-    M._.r.push(_ => [5, {
-      "#PlaceholderContent": _._[
-        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_4*content"
-        ]
-    }, 2, {
-      "Portal:0": 1,
-      "#ClosestBranchId": 5
-    }]);
-    M._.j.e = _ => {
-      ((p = M._.p[3], c, f = _ => {
-        ((u = M._.d ||= {}) => {
-          u["#PlaceholderBranch5"]?.forEach(f => f());
-          u["#PlaceholderBranch5"] = null;
-        })();
-        if (!M._.p[5].a) {
-          ((e = document.body) => {
-            if (!e) throw new Error(
-              "The `<portal>` target \"body\" did not match any element in the document."
-              );
-            if (e.classList.contains("dark")) throw new Error(
-              "The class `dark` is already present on `<portal=\"body\">`."
-              );
-            e.classList.add("dark");
-            if (e.hasAttribute("data-mode")) throw new Error(
-              "The attribute `data-mode` is already set on `<portal=\"body\">`."
-              );
-            e.setAttribute("data-mode", "inner")
-          })()
-        }
-      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())();
-      _.push(
-        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_5_#portal_resume#1/portal 8"
-        )
-    };
-    M._.w()
-  </script>
-
-  <!-- FLUSH -->
-
-  <t hidden M_=d><span class=outer>outer</span></t>
-  <script>
-    M._.r.push(_ => [3, {
-      "#PlaceholderContent": _._[
-        "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-try/template.marko_2*content"
-        ]
-    }]);
     M._.w()
   </script>
 </body>

@@ -38,3 +38,9 @@ INSERT: main > span::text("error: fail")
 INSERT: .err-banner
 INSERT: .err-banner::text("fail")
 ```
+
+# Update
+```js
+assert.equal(document.querySelector(".ph-banner"), null);
+assert.equal(document.body.dataset.phase, "error");
+```

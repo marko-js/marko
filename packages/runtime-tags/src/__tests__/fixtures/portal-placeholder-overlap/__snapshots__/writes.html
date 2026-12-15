@@ -25,12 +25,6 @@
       e.removeAttribute("data-mode")
     })))();
     M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u["P3"]?.forEach(f => f());
-        u["P3"] = null;
-        u[4]?.forEach(f => f());
-        u[4] = null;
-      })();
       _.push("_f 3")
     };
     M._.w()
@@ -47,6 +41,10 @@
       G: 3
     }]);
     M._.j.c = _ => {
+      ((u = M._.d ||= {}) => {
+        u[4]?.forEach(f => f());
+        u[4] = null;
+      })();
       ((u = M._.d ||= {}) => {
         u["P3"]?.forEach(f => f());
         u["P3"] = null;

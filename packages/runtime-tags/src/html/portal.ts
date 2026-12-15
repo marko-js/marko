@@ -404,11 +404,11 @@ export const _portal_resume = /*@__PURE__*/ withPortals(function _portal_resume(
 ) {
   const { state } = $chunk.boundary;
   _portal_anchor(state);
-  const ph = getContext(kInPlaceholder) as
-    | { branchId: number; dyn: boolean; removable: boolean }
-    | undefined;
+  const ph = getContext(kInPlaceholder) as Chunk["placeholder"] | undefined;
   const removable = ph
-    ? ph.removable || !!writeForUpdate || getContext(kBranchId) !== ph.branchId
+    ? ph.removable ||
+      !!writeForUpdate ||
+      getContext(kBranchId) !== ph.placeholderBranchId
     : isInResumedBranch() || !!state.embedState;
   let nonEmpty: PartialScope | undefined;
   if (scopeProps && hasWork) {
@@ -430,7 +430,6 @@ export const _portal_resume = /*@__PURE__*/ withPortals(function _portal_resume(
   $chunk.portalEntry = undefined;
   if (removable && registryId && (hasWork || writeForUpdate)) {
     if (entry) entry.owner = scopeId + "";
-    if (ph) ph.dyn = true;
     if (nonEmpty) _scope(scopeId, nonEmpty);
     _resume_branch(scopeId);
     _script(scopeId, registryId);
@@ -461,13 +460,13 @@ export const _portal_body = /*@__PURE__*/ withPortals(function _portal_body(
   portalChunk.portalTarget = target as string;
   portalChunk.reorderBranch = (chunk.context?.[kBranchId] as number) || 0;
   const ph = chunk.context?.[kInPlaceholder] as
-    | { branchId: number; dyn: boolean; removable: boolean }
+    | Chunk["placeholder"]
     | undefined;
   const inPlaceholder = !!ph;
   if (inPlaceholder) state.captureContext(portalChunk);
 
   const removable = ph
-    ? ph.removable || getContext(kBranchId) !== ph.branchId
+    ? ph.removable || getContext(kBranchId) !== ph.placeholderBranchId
     : isInResumedBranch() || state.embedState;
   if (scopeId !== undefined && (dynamicTarget || removable)) {
     _portal_anchor(state);

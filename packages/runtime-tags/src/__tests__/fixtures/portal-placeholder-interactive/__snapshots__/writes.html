@@ -24,12 +24,6 @@
         e.classList.remove("even")
       })))();
     M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u["P3"]?.forEach(f => f());
-        u["P3"] = null;
-        u[4]?.forEach(f => f());
-        u[4] = null;
-      })();
       _.push("_f 3")
     };
     M._.w()
@@ -42,6 +36,12 @@
     M._.r.push(_ => [3, {
       Q: _._.a2
     }]);
+    M._.j.c = _ => {
+      ((u = M._.d ||= {}) => {
+        u[4]?.forEach(f => f());
+        u[4] = null;
+      })()
+    };
     M._.w()
   </script>
 </body>

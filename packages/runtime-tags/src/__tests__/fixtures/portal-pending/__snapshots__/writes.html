@@ -11,11 +11,6 @@
     e.removeAttribute("data-mode")
   })))();
   M._.j[3] = _ => {
-    ((u = M._.d ||= {}) => {
-      u.b?.forEach(f => f());
-      u.b = null;
-    })();
-    document.body.setAttribute("data-mode", "ready");
     _.push("a1 3")
   };
   M._.w()
@@ -25,5 +20,12 @@
 
 <t hidden M_=c><span>done</span></t>
 <script>
+  M._.j.c = _ => {
+    ((u = M._.d ||= {}) => {
+      u.b?.forEach(f => f());
+      u.b = null;
+    })();
+    document.body.setAttribute("data-mode", "ready")
+  };
   M._.w()
 </script>

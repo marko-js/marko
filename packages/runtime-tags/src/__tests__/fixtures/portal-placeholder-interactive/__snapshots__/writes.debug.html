@@ -33,12 +33,6 @@
       })
     })();
     M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u["#PlaceholderBranch3"]?.forEach(f => f());
-        u["#PlaceholderBranch3"] = null;
-        u[4]?.forEach(f => f());
-        u[4] = null;
-      })();
       _.push("_placeholderDismiss 3")
     };
     M._.w()
@@ -53,6 +47,12 @@
         "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-interactive/template.marko_2*content"
         ]
     }]);
+    M._.j.c = _ => {
+      ((u = M._.d ||= {}) => {
+        u[4]?.forEach(f => f());
+        u[4] = null;
+      })()
+    };
     M._.w()
   </script>
 </body>

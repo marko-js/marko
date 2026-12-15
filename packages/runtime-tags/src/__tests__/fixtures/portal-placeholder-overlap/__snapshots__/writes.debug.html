@@ -38,12 +38,6 @@
       })
     })();
     M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u["#PlaceholderBranch3"]?.forEach(f => f());
-        u["#PlaceholderBranch3"] = null;
-        u[4]?.forEach(f => f());
-        u[4] = null;
-      })();
       _.push("_placeholderDismiss 3")
     };
     M._.w()
@@ -62,6 +56,10 @@
       "#ClosestBranchId": 3
     }]);
     M._.j.c = _ => {
+      ((u = M._.d ||= {}) => {
+        u[4]?.forEach(f => f());
+        u[4] = null;
+      })();
       ((u = M._.d ||= {}) => {
         u["#PlaceholderBranch3"]?.forEach(f => f());
         u["#PlaceholderBranch3"] = null;

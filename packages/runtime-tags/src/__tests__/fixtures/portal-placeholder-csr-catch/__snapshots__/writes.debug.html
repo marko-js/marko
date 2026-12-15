@@ -30,11 +30,13 @@
   <t hidden M_=c></t>
   <t hidden M_=b><!--M_*3--><span>caught</span></t>
   <script>
-    M._.j.b = _ => {
+    M._.j.c = _ => {
       ((u = M._.d ||= {}) => {
         u["#PlaceholderBranch3"]?.forEach(f => f());
         u["#PlaceholderBranch3"] = null;
-      })();
+      })()
+    };
+    M._.j.b = _ => {
       ((e = document.body) => {
         if (!e) throw new Error(
           "The `<portal>` target \"body\" did not match any element in the document."

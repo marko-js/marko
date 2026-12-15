@@ -36,26 +36,6 @@
       "#ClosestBranchId": 3
     }]);
     M._.j.b = _ => {
-      ((p = M._.p[3], c, f = _ => {
-        ((u = M._.d ||= {}) => {
-          u["#PlaceholderBranch3"]?.forEach(f => f());
-          u["#PlaceholderBranch3"] = null;
-        })();
-        ((e = document.body) => {
-          if (!e) throw new Error(
-            "The `<portal>` target \"body\" did not match any element in the document."
-            );
-          if (e.classList.contains("dark")) throw new Error(
-            "The class `dark` is already present on `<portal=\"body\">`."
-            );
-          e.classList.add("dark");
-          if (e.hasAttribute("data-mode")) throw new Error(
-            "The attribute `data-mode` is already set on `<portal=\"body\">`."
-            );
-          e.setAttribute("data-mode", "inner")
-        })()
-      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())();
       _.push(
         "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-catch-csr/template.marko_5_#portal_resume#0/portal 6"
         )
@@ -72,6 +52,24 @@
         "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-catch-csr/template.marko_2*content"
         ]
     }]);
+    M._.j.d = _ => {
+      ((u = M._.d ||= {}) => {
+        u["#PlaceholderBranch3"]?.forEach(f => f());
+        u["#PlaceholderBranch3"] = null;
+      })();
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("dark")) throw new Error(
+          "The class `dark` is already present on `<portal=\"body\">`.");
+        e.classList.add("dark");
+        if (e.hasAttribute("data-mode")) throw new Error(
+          "The attribute `data-mode` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-mode", "inner")
+      })()
+    };
     M._.w()
   </script>
 </body>

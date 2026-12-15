@@ -30,12 +30,6 @@
         e.removeAttribute("data-mode")
       })
     })();
-    M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u.d?.forEach(f => f());
-        u.d = null;
-      })()
-    };
     M._.w()
   </script>
 
@@ -48,18 +42,6 @@
       "#ClosestBranchId": 3
     }]];
     M._.j.b = _ => {
-      ((p = M._.p[3], c, f = _ => {
-        ((e = document.body) => {
-          if (!e) throw new Error(
-            "The `<portal>` target \"body\" did not match any element in the document."
-            );
-          if (e.hasAttribute("data-i")) throw new Error(
-            "The attribute `data-i` is already set on `<portal=\"body\">`."
-            );
-          e.setAttribute("data-i", "n1-err")
-        })()
-      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())();
       _.push(
         "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-sibling-catches/template.marko_4_#portal_resume#0/portal 7"
         )
@@ -76,22 +58,6 @@
       "#ClosestBranchId": 3
     }]);
     M._.j.c = _ => {
-      ((p = M._.p[3], c, f = _ => {
-        ((e = document.body) => {
-          if (!e) throw new Error(
-            "The `<portal>` target \"body\" did not match any element in the document."
-            );
-          if (e.classList.contains("dark")) throw new Error(
-            "The class `dark` is already present on `<portal=\"body\">`."
-            );
-          e.classList.add("dark");
-          if (e.hasAttribute("data-mode")) throw new Error(
-            "The attribute `data-mode` is already set on `<portal=\"body\">`."
-            );
-          e.setAttribute("data-mode", "n2-err")
-        })()
-      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())();
       _.push(
         "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-sibling-catches/template.marko_7_#portal_resume#0/portal 8"
         )
@@ -108,6 +74,33 @@
         "packages/runtime-tags/src/__tests__/fixtures/portal-placeholder-nested-sibling-catches/template.marko_2*content"
         ]
     }]);
+    M._.j.g = _ => {
+      ((u = M._.d ||= {}) => {
+        u.d?.forEach(f => f());
+        u.d = null;
+      })();
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.hasAttribute("data-i")) throw new Error(
+          "The attribute `data-i` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-i", "n1-err")
+      })();
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("dark")) throw new Error(
+          "The class `dark` is already present on `<portal=\"body\">`.");
+        e.classList.add("dark");
+        if (e.hasAttribute("data-mode")) throw new Error(
+          "The attribute `data-mode` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-mode", "n2-err")
+      })()
+    };
     M._.w()
   </script>
 </body>

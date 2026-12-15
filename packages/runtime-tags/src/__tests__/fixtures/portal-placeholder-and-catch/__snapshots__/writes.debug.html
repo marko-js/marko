@@ -44,16 +44,6 @@
         e.removeAttribute("data-phase")
       })
     })();
-    M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u.c?.forEach(f => f());
-        u.c = null;
-      })();
-      ((a = M._.l["^d"], b = M._.l.d, d = document.createElement("t"), n) => {
-        for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
-        b && d.append(b)
-      })()
-    };
     M._.w()
   </script>
 
@@ -78,6 +68,16 @@
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
       m(document.body, "g", "", "body");
     })();
+    M._.j.f = _ => {
+      ((u = M._.d ||= {}) => {
+        u.c?.forEach(f => f());
+        u.c = null;
+      })();
+      ((a = M._.l["^d"], b = M._.l.d, d = document.createElement("t"), n) => {
+        for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
+        b && d.append(b)
+      })()
+    };
     M._.j.b = _ => {
       ((u = M._.d ||= {}) => {
         u.c?.forEach(f => f());

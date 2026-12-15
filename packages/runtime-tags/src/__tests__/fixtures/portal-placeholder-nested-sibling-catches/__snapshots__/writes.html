@@ -18,12 +18,6 @@
       e.classList.remove("dark");
       e.removeAttribute("data-mode")
     })))();
-    M._.j[3] = _ => {
-      ((u = M._.d ||= {}) => {
-        u.d?.forEach(f => f());
-        u.d = null;
-      })()
-    };
     M._.w()
   </script>
 
@@ -36,10 +30,6 @@
       G: 3
     }]];
     M._.j.b = _ => {
-      ((p = M._.p[3], c, f = _ => {
-        document.body.setAttribute("data-i", "n1-err")
-      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())();
       _.push("a1 7")
     };
     M._.w()
@@ -54,11 +44,6 @@
       G: 3
     }]);
     M._.j.c = _ => {
-      ((p = M._.p[3], c, f = _ => {
-        ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
-          "data-mode", "n2-err")))()
-      }) => p?.i ? (c = p.c, p.c = _ => c() || (p.a ? 0 : f())) : p?.a ||
-      f())();
       _.push("a3 8")
     };
     M._.w()
@@ -71,6 +56,15 @@
     M._.r.push(_ => [3, {
       Q: _._.a5
     }]);
+    M._.j.g = _ => {
+      ((u = M._.d ||= {}) => {
+        u.d?.forEach(f => f());
+        u.d = null;
+      })();
+      document.body.setAttribute("data-i", "n1-err");
+      ((e = document.body) => (e.classList.add("dark"), e.setAttribute(
+        "data-mode", "n2-err")))()
+    };
     M._.w()
   </script>
 </body>
