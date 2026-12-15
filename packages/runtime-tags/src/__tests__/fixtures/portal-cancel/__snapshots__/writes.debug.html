@@ -103,6 +103,10 @@
         if (!e) throw new Error(
           "The `<portal>` target \"body\" did not match any element in the document."
           );
+        if (e.classList.contains("failed")) throw new Error(
+          "The class `failed` is already present on `<portal=\"body\">`."
+          );
+        e.classList.add("failed");
         if (e.hasAttribute("data-error")) throw new Error(
           "The attribute `data-error` is already set on `<portal=\"body\">`."
           );
@@ -117,17 +121,6 @@
     _.push("_portalBranch 10")
   };
   M._.j.g = _ => {
-    if (!M._.p[6].a) {
-      ((e = document.body) => {
-        if (!e) throw new Error(
-          "The `<portal>` target \"body\" did not match any element in the document."
-          );
-        if (e.classList.contains("failed")) throw new Error(
-          "The class `failed` is already present on `<portal=\"body\">`."
-          );
-        e.classList.add("failed")
-      })()
-    };
     _.push(
       "packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_9_#portal_resume#0/portal 14 _portalBranch 13"
       )

@@ -72,7 +72,8 @@
   };
   M._.j.b = _ => {
     if (!M._.p[6].a) {
-      document.body.setAttribute("data-error", "fail")
+      ((e = document.body) => (e.classList.add("failed"), e.setAttribute(
+        "data-error", "fail")))()
     };
     _.push("a4 12")
   };
@@ -80,9 +81,6 @@
     _.push("_p 10")
   };
   M._.j.g = _ => {
-    if (!M._.p[6].a) {
-      document.body.classList.add("failed")
-    };
     _.push("a3 14 _p 13")
   };
   M._.j.h = _ => {

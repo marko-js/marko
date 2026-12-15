@@ -7,10 +7,11 @@
 <body>
   <main><!--M_[--><!--M_!^3--><span>placeholder</span><!--M_!3--><!--M_]1 a 3-->
   </main>
-  <t hidden M_=3><!--M_#e--></t>
-  <t hidden M_=d><!--M_!^c-->
-    <div class=loading-banner>Loading...</div><!--M_!c-->
+  <t hidden M_=3><!--M_#h--></t>
+  <t hidden M_=f><!--M_!^d-->
+    <div class=loading-banner>Loading...</div><!--M_!d-->
   </t>
+  <t hidden M_=g><!--M_!^e--><em>please wait</em><!--M_!e--></t>
   <script>
     WALKER_RUNTIME("M")("_");
     REORDER_RUNTIME(M._);
@@ -23,7 +24,8 @@
       }
     }) => {
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      m(document.body, "d", 2);
+      m(document.body, "f", 2);
+      m(document.body, "g", 2);
     })();
     ((e = document.body) => (e.classList.add("is-loading"), e.style.setProperty(
       "--phase", "0"), e.setAttribute("data-status", "loading"), ((M._.d ||=
@@ -32,19 +34,23 @@
       e.style.removeProperty("--phase");
       e.removeAttribute("data-status")
     })))();
+    ((e = document.body) => (e.setAttribute("data-nested", "pending"), ((M._
+      .d ||= {}).c ||= []).push(() => {
+      e.removeAttribute("data-nested")
+    })))();
     M._.w()
   </script>
 
   <!-- FLUSH -->
 
-  <t hidden M_=e><span>Loaded</span></t>
-  <t hidden M_=f><!--M_[-->
-    <div class=loaded-banner>Loaded</div><!--M_]6 c 7-->
+  <t hidden M_=h><span>Loaded</span></t>
+  <t hidden M_=i><!--M_[-->
+    <div class=loaded-banner>Loaded</div><!--M_]7 c 8-->
   </t>
   <script>
     M._.r = [_ => [3, {
-      Q: _._.a2
-    }, 2, {
+      Q: _._.a3
+    }, 3, {
       G: 3
     }]];
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
@@ -56,24 +62,29 @@
       }
     }) => {
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      m(document.body, "f", 3);
+      m(document.body, "i", 3);
     })();
-    M._.j.e = _ => {
+    M._.j.h = _ => {
       ((u = M._.d ||= {}) => {
         u.b?.forEach(f => f());
         u.b = null;
+        u.c?.forEach(f => f());
+        u.c = null;
       })();
-      ((a = M._.l["^c"], b = M._.l.c, d = document.createElement("t"), n) => {
-        for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
-        b && d.append(b)
+      ((l = M._.l, d = document.createElement("t"), a, b, n) => {
+        for (const i of "d e".split(" ")) {
+          for (a = l["^" + i], b = l[i]; a && a != b; a = n) n = a
+            .nextSibling, d.append(a);
+          b && d.append(b)
+        }
       })();
       ((e = document.body) => (e.classList.add("is-loaded"), e.style
         .setProperty("--phase", "1"), e.setAttribute("data-status", "ready")
         ))();
-      _.push("a1 6")
+      _.push("a2 7")
     };
-    M._.j.f = _ => {
-      _.push("_p 7")
+    M._.j.i = _ => {
+      _.push("_p 8")
     };
     M._.w()
   </script>

@@ -1,6 +1,6 @@
 // template.marko
-const $template = "<html lang=en><head><title>x</title></head><body><main><!></main></body></html>";
-const $walks = "DbE%n";
+const $template = "<html lang=en><head><title>x</title></head><body><main><!><!></main></body></html>";
+const $walks = "DbE%b%n";
 function $portal_cleanup($scope) {
 	const el = document.body;
 	el.classList.remove("caught");
@@ -15,6 +15,31 @@ function $portal_cleanup2($scope) {
 	el.style.removeProperty("color");
 }
 _script("__tests__/template.marko_1_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup2));
+function $portal_cleanup3($scope) {
+	const el = document.body;
+	el.removeAttribute("data-outer");
+}
+_script("__tests__/template.marko_6_#portal_resume#1/portal", ($scope) => _portal_cleanup($scope, $portal_cleanup3));
+const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
+const $placeholder_content = _content_resume("__tests__/template.marko_10*content", "<span>wait</span>");
+const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<span> </span>", "D ");
+const $try_content3__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
+const $try_content3__setup = ($scope) => {
+	$await_content2($scope);
+	$try_content3__await_promise($scope, rejectAfter(new Error("outer"), 2));
+};
+const $catch_content2 = _content_resume("__tests__/template.marko_7*content", "<span>outer catch</span>");
+const $try_content2__portal = /*@__PURE__*/ _portal("<em>early</em>");
+const $try_content2__try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content3__setup, $placeholder_content);
+const $try_content2__setup = ($scope) => {
+	_portal_commit($scope, () => {
+		_portal_claim(document.body);
+		_portal_cleanup($scope, $portal_cleanup3);
+		_debug_portal_attr_add(document.body, "data-outer", "pending");
+		$try_content2__portal($scope, document.body);
+	});
+	$try_content2__try($scope);
+};
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $portal_content__err_message = /*@__PURE__*/ _closure_get("err_message/6", ($scope) => _text($scope["#text/0"], $scope._.err_message), 0, "__tests__/template.marko_3_err_message#2:5/subscribe");
 const $portal_content__setup = $portal_content__err_message;
@@ -52,5 +77,9 @@ const $try_content__setup = ($scope) => {
 };
 const $try_content__portal = /*@__PURE__*/ _portal("<div class=tentative-banner>Trying...</div>");
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content__setup, 0, $catch_content);
-const $setup = $try;
+const $try2 = /*@__PURE__*/ _try("#text/1", "<!><!><!>", "b%", $try_content2__setup, 0, $catch_content2);
+function $setup($scope) {
+	$try($scope);
+	$try2($scope);
+}
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

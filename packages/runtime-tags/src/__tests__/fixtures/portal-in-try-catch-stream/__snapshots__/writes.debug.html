@@ -12,6 +12,10 @@
         "#CatchContent": _._[
           "packages/runtime-tags/src/__tests__/fixtures/portal-in-try-catch-stream/template.marko_2*content"
           ]
+      }, 2, {
+        "#CatchContent": _._[
+          "packages/runtime-tags/src/__tests__/fixtures/portal-in-try-catch-stream/template.marko_7*content"
+          ]
       }]];
       ((e = document.body) => {
         if (!e) throw new Error(
@@ -40,12 +44,16 @@
     <!-- FLUSH -->
 
     <!--M_!c-->
-    <p>Caught: boom</p><!--M_]1 #text/0 2-->
+    <p>Caught: boom</p>
+    <!--M_]1 #text/0 2--><!--M_[--><!--M_!^e--><!--M_[--><!--M_!^9--><span>wait</span><!--M_!9--><!--M_]5 #text/0 9--><!--M_!e--><!--M_]1 #text/1 5-->
   </main>
   <t hidden M_=c></t>
-  <t hidden M_=d>
+  <t hidden M_=9><!--M_#h--></t>
+  <t hidden M_=f>
     <div class=caught-banner>boom</div>
   </t>
+  <t hidden M_=g>
+    <!--M_!^i--><!--M_[--><em>early</em><!--M_]5 #portal/2 6--><!--M_!i--></t>
   <script>
     ((u = M._.d ||= {}) => {
       u[2]?.forEach(f => f());
@@ -53,8 +61,10 @@
     })();
     REORDER_RUNTIME(M._);
     M._.r.push(_ => [2, {
-      "#CatchContent": 0
-    }]);
+        "#CatchContent": 0
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-in-try-catch-stream/template.marko_6_#portal_resume#1/portal 5"
+      );
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
       if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
         " did not match any element in the document.");
@@ -66,7 +76,8 @@
       }
     }) => {
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-      m(document.body, "d", "", "body");
+      m(document.body, "f", "", "body");
+      m(document.body, "g", 5, "body");
     })();
     ((e = document.body) => {
       if (!e) throw new Error(
@@ -84,6 +95,42 @@
         );
       e.setAttribute("data-state", "error")
     })();
+    ((e = document.body) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"body\" did not match any element in the document."
+        );
+      if (e.hasAttribute("data-outer")) throw new Error(
+        "The attribute `data-outer` is already set on `<portal=\"body\">`."
+        );
+      e.setAttribute("data-outer", "pending");
+      ((M._.d ||= {})[5] ||= []).push(() => {
+        e.removeAttribute("data-outer")
+      })
+    })();
+    M._.j.g = _ => {
+      _.push("_portalBranch 6")
+    };
+    M._.w()
+  </script>
+
+  <!-- FLUSH -->
+
+  <t hidden M_=h></t>
+  <t hidden M_=e><!--M_*5--><span>outer catch</span></t>
+  <script>
+    M._.r.push(_ => [5, {
+      "#CatchContent": 0
+    }]);
+    M._.j.e = _ => {
+      ((u = M._.d ||= {}) => {
+        u[5]?.forEach(f => f());
+        u[5] = null;
+      })();
+      ((a = M._.l["^i"], b = M._.l.i, d = document.createElement("t"), n) => {
+        for (; a && a != b; a = n) n = a.nextSibling, d.append(a);
+        b && d.append(b)
+      })()
+    };
     M._.w()
   </script>
 </body>

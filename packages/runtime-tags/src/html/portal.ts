@@ -515,11 +515,11 @@ export const _portal_body = /*@__PURE__*/ withPortals(function _portal_body(
 
   const portals = (chunk.portals ||= new PortalWrites());
   portals.bodies = push(portals.bodies, portalChunk);
-  // A synchronous nested portal appends immediately after its parent.
-  const nested = portalChunk.portals;
-  if (nested?.bodies) {
-    portals.bodies = concat(portals.bodies, nested.bodies);
-    nested.bodies = undefined;
+  // Synchronous nested writes share the enclosing portal's lifetime. In
+  // particular, a placeholder must apply them before its body resolves.
+  if (portalChunk.portals) {
+    mergePortals(portals, portalChunk.portals);
+    portalChunk.portals = undefined;
   }
 });
 

@@ -34,5 +34,31 @@ var template_default = _template("a", (input) => {
 		_html(`<p>Caught: ${_text_mark($scope2_id, "a", err.message, $wg__err_message * 2)}</p>`);
 		$wi__err_message && _scope($scope2_id, { g: $catch_content__err_message__closures });
 	}, 0, "a3");
+	_try($scope0_id, "b", () => {
+		_scope_reason();
+		const $scope6_id = _scope_id();
+		_portal_attr("body", "data-outer", "pending");
+		_portal_resume($scope6_id, "a4", 1);
+		_portal_body("body", () => {
+			_scope_id();
+			_html("<em>early</em>");
+		}, $scope6_id, "c");
+		_try($scope6_id, "a", () => {
+			_scope_reason();
+			const $scope9_id = _scope_id();
+			_await($scope9_id, "a", rejectAfter(/* @__PURE__ */ new Error("outer"), 2), (v) => {
+				_scope_id();
+				_html(`<span>${_escape(v)}</span>`);
+			}, 0);
+		}, () => {
+			_scope_reason();
+			_scope_id();
+			_html("<span>wait</span>");
+		}, void 0, "a5");
+	}, void 0, () => {
+		_scope_reason();
+		_scope_id();
+		_html("<span>outer catch</span>");
+	}, 0, "a6");
 	_html("</main>"), _trailers("</body></html>");
 }, 1);

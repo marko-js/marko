@@ -19,6 +19,14 @@ import { rejectAfter } from "../../utils/resolve";
           <p>${v}</p>
         </await>
       </try>
+      <try>
+        <@catch><span>outer catch</span></@catch>
+        <portal="body" data-outer="pending"><em>early</em></portal>
+        <try>
+          <@placeholder><span>wait</span></@placeholder>
+          <await|v|=rejectAfter(new Error("outer"), 2)><span>${v}</span></await>
+        </try>
+      </try>
     </main>
   </body>
 </html>

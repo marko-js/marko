@@ -34,5 +34,31 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`<p>Caught: ${_text_mark($scope2_id, "#text/0", err.message, $wg__err_message * 2)}</p>`);
 		$wi__err_message && _scope($scope2_id, { "ClosureScopes:err_message/6": $catch_content__err_message__closures }, "__tests__/template.marko", "7:10");
 	}, 0, "__tests__/template.marko_2*content");
+	_try($scope0_id, "#text/1", () => {
+		_scope_reason();
+		const $scope6_id = _scope_id();
+		_portal_attr("body", "data-outer", "pending");
+		_portal_resume($scope6_id, "__tests__/template.marko_6_#portal_resume#1/portal", 1);
+		_portal_body("body", () => {
+			const $scope8_id = _scope_id();
+			_html("<em>early</em>");
+		}, $scope6_id, "#portal/2");
+		_try($scope6_id, "#text/0", () => {
+			_scope_reason();
+			const $scope9_id = _scope_id();
+			_await($scope9_id, "#text/0", rejectAfter(new Error("outer"), 2), (v) => {
+				const $scope11_id = _scope_id();
+				_html(`<span>${_escape(v)}</span>`);
+			}, 0);
+		}, () => {
+			_scope_reason();
+			const $scope10_id = _scope_id();
+			_html("<span>wait</span>");
+		}, void 0, "__tests__/template.marko_10*content");
+	}, void 0, () => {
+		_scope_reason();
+		const $scope7_id = _scope_id();
+		_html("<span>outer catch</span>");
+	}, 0, "__tests__/template.marko_7*content");
 	_html("</main>"), _trailers("</body></html>");
 }, 1);
