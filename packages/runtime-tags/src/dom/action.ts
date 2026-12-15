@@ -14,7 +14,12 @@ import {
 import { installActAwaits } from "./control-flow";
 import { installResetAct } from "./controllable";
 import { installDispatchActs } from "./event";
-import { pendingEffects, queueAsyncRun, rendering, runId } from "./queue";
+import {
+  installEndActs,
+  pendingEffects,
+  queueAsyncRun,
+  rendering,
+} from "./queue";
 import { _resumed } from "./resume";
 import { flush, flushInFrame, schedule, installFlush } from "./schedule";
 import { _const, _let, type Signal, type SignalFn } from "./signals";
@@ -41,11 +46,11 @@ type Call = (...args: unknown[]) => unknown;
 
 // The act running synchronously: a draft assigned now joins it.
 let act: Act | undefined;
-// The acts whose update renders in the run `runId` named (`renders`), and that id.
-let runActs: Act[] = [];
-let runActsId: number | undefined;
+// An unrelated placeholder can advance runId while this batch waits for a frame.
+const runActs: Act[] = [];
+let actEffects: unknown[] | undefined;
 // Acts whose returned promise is pending: a change no event handler makes meanwhile
-// is their function's, after an `await` (`newestAsyncAct`, `handledRun`).
+// is their function's, after an `await` (`newestAsyncAct`, `markHandled`).
 let asyncActs: Act[] = [];
 let asyncAct: undefined | ((_?: never) => Act | undefined);
 // Acts in a cancelable dispatch until the frame their flush waits for, where those no
@@ -57,7 +62,7 @@ let dispatchJoins: ((mine: Act) => unknown)[] | undefined;
 let dispatchAction: Act | undefined;
 // The run a page's event handlers last queued work for: a pending `async` action's
 // continuation renders in a run no handler fed.
-let handledRun: number | undefined;
+let handled: 1 | undefined;
 // The live patch's signal and the acts it claimed (`claimActs`).
 let claimer: AbortSignal | undefined;
 let claimed: Act[] = [];
@@ -187,7 +192,7 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
         });
       };
       if (owner) {
-        join(owner);
+        if (joined[HoldProp.Act] !== owner) join(owner);
       } else if (dispatchJoins) {
         // Outside any act until its handlers end, then their act's if still the latest.
         dispatchJoins.push(
@@ -226,12 +231,12 @@ export function openDispatchAct(ev: Event) {
       [ActProp.OnEnd]: [],
     };
     const joins: ((mine: Act) => unknown)[] = (dispatchJoins = []);
-    dispatchAction = undefined;
     renders(mine);
     dispatch(mine);
     return (_?: never) => {
       dispatchJoins = undefined;
       for (const join of joins) join(dispatchAction || mine);
+      dispatchAction = undefined;
       end(mine, 0);
     };
   }
@@ -259,6 +264,7 @@ export function renderClaimed() {
 // Enables acts where `<action>` ships, and a patch build's `<draft>`: an act's update
 // and the `<await>`s it starts are its own, and a dispatch with acts renders in the frame.
 export function withActs<T>(helper: T) {
+  installEndActs(endRunActs);
   installFlush(flushActs);
   installActAwaits(actAwaits);
   installDispatchActs(markHandled);
@@ -269,7 +275,7 @@ export function withActs<T>(helper: T) {
 // form or link, where the acts no patch claimed ended first.
 function flushActs() {
   // A run no event handler fed renders what a pending `async` action changed.
-  if (asyncAct && handledRun !== runId) {
+  if (asyncAct && !handled) {
     for (const mine of asyncActs) renders(mine);
   }
   if (dispatched.length) {
@@ -279,26 +285,27 @@ function flushActs() {
   }
 }
 
-// An act renders its update in the run `runId` names, and stays open until that run's
-// renders are done: an `<await>` that run makes pending is the act's (`actAwaits`).
+// An action stays open through its renders and any awaits they start.
 function renders(mine: Act) {
-  if (runActsId !== runId) {
-    runActs = [];
-    runActsId = runId;
-  }
+  actEffects = pendingEffects;
   if (!runActs.includes(mine)) {
     runActs.push(mine);
     mine[ActProp.Open]++;
-    pendingEffects.push(end, mine);
     // That run comes, though nothing the act changed scheduled it.
     schedule();
   }
 }
 
+function endRunActs() {
+  actEffects = handled = undefined;
+  for (const mine of runActs) end(mine);
+  runActs.length = 0;
+}
+
 // A pending value an act's update rendered keeps the act open until it settles,
 // and its settling's render is the act's too; whether one shows the act pending.
 function actAwaits(promise: PromiseLike<unknown>) {
-  if (runActsId === runId) {
+  if (actEffects === pendingEffects) {
     // A patch's pending value ends with the patch that claims the act.
     if (promise instanceof Promise) {
       for (const mine of runActs) {
@@ -324,7 +331,7 @@ function newestAsyncAct() {
 
 // The page's handlers of an event run: they feed this run.
 function markHandled(_?: unknown): undefined {
-  handledRun = runId;
+  handled = 1;
 }
 
 // An act in a cancelable dispatch no patch claims ends with no answer in the next

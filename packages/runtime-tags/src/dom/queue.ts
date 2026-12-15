@@ -134,6 +134,12 @@ export function queueEffect<S extends Scope>(scope: S, fn: (scope: S) => void) {
   pendingEffects.push(fn, scope);
 }
 
+// A rejected flush drops its effects, but still ends the actions waiting on it.
+let endActs: (() => void) | undefined;
+export function installEndActs(end: () => void) {
+  endActs = end;
+}
+
 export function run() {
   const effects = pendingEffects;
   try {
@@ -144,6 +150,7 @@ export function run() {
     rendering = 0;
     pendingRenders = [];
     pendingEffects = [];
+    endActs?.();
   }
   runEffects(effects);
 }
@@ -161,6 +168,7 @@ export function abortRun() {
   rendering = 0;
   pendingRenders = [];
   pendingEffects = [];
+  endActs?.();
 }
 
 export function queueAsyncRender<T, U extends Scope = Scope>(

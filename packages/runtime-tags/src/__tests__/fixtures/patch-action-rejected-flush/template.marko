@@ -1,0 +1,6 @@
+<draft/page=1/>
+<action/[next, pending]() { page++ }/>
+<a href="/next" onClick=next>${pending ? "loading" : "ready"} ${page}</a>
+<if=globalThis.__PATCH_ACTION_REJECT__>
+  <b>${input.title}</b>
+</if>

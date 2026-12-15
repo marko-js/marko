@@ -1,0 +1,16 @@
+<let/other=Promise.resolve("other")/>
+<let/value=Promise.resolve("first")/>
+<action/[load, pending]() {
+  value = new Promise<string>(() => {});
+}/>
+<p>${pending ? "pending" : "idle"}</p>
+<button.plain onClick() { other = new Promise<string>(() => {}); }>plain</button>
+<button.load onClick=load>load</button>
+<try>
+  <await|v|=other><u>${v}</u></await>
+  <@placeholder><i>other loading</i></@placeholder>
+</try>
+<try>
+  <await|v|=value><b>${v}</b></await>
+  <@placeholder><i>loading</i></@placeholder>
+</try>
