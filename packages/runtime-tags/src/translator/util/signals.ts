@@ -152,7 +152,11 @@ export interface Signal {
   forwards: Opt<Signal>;
   initiallyNullish?: true;
   /** A single class token controlled by an equality test in this render. */
-  classTest?: t.BinaryExpression;
+  classToggle?: {
+    test: t.BinaryExpression;
+    node: t.Expression;
+    name: t.StringLiteral;
+  };
   render: t.Statement[];
   /** The `$signal` controller resets each run makes before its render. */
   abortResets: t.Statement[] | undefined;
@@ -442,17 +446,32 @@ export function getSignal(
         // is in, or to the loop's selector reading it there.
         const branch = section.branch!;
         const owner = section.parent!;
-        const accessor = getScopeAccessorLiteral(branch.tag.nodeBinding, true);
+        const node = branch.tag.nodeBinding;
         if (branch.kind === "if") {
           return callRuntime(
             "_if_closure",
-            accessor,
+            getScopeAccessorLiteral(node, true),
             t.numericLiteral(branch.index),
             render,
           );
         }
 
         if (isForSelectorClosure(section, closure)) {
+          const toggle = signal.classToggle;
+          if (
+            toggle &&
+            signal.render.length === 1 &&
+            getSignals(owner).get(closure)?.initiallyNullish &&
+            isSelectionToggle(closure, toggle.test)
+          ) {
+            return callRuntime(
+              "_for_selector_class",
+              getScopeAccessorLiteral(node),
+              getScopeAccessorLiteral(closure),
+              toggle.node,
+              toggle.name,
+            );
+          }
           const ownerValueAccessor = getScopeAccessorLiteral(closure, true);
           const getValueScope =
             closure.section !== owner &&
@@ -462,14 +481,10 @@ export function getSignal(
             );
           return callRuntime(
             "_for_selector",
-            accessor,
+            getScopeAccessorLiteral(node, true),
             ownerValueAccessor,
             render,
             getValueScope,
-            signal.render.length === 1 &&
-              getSignals(owner).get(closure)?.initiallyNullish &&
-              isSelectionToggle(closure, signal.classTest) &&
-              t.numericLiteral(1),
           );
         }
 
@@ -486,7 +501,7 @@ export function getSignal(
           returnedBy && getScopeOffsetAccessorLiteral(returnedBy, true);
         return callRuntime(
           "_for_closure",
-          accessor,
+          getScopeAccessorLiteral(node, true),
           render,
           id,
           scopeIdAccessor,

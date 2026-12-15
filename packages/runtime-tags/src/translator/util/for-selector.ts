@@ -14,11 +14,7 @@ export function isForSelectorClosure(
 
 // onlyComparesKey already proves the other operand is the key. The toggle
 // must use that comparison as its entire condition.
-export function isSelectionToggle(
-  closure: Binding,
-  test: t.BinaryExpression | undefined,
-) {
-  if (!test) return false;
+export function isSelectionToggle(closure: Binding, test: t.BinaryExpression) {
   const left = test.left.extra?.read;
   const right = test.right.extra?.read;
   return (

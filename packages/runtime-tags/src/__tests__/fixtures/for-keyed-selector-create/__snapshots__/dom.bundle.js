@@ -1,5 +1,5 @@
 // template.marko
-const $for_content__selected = /*@__PURE__*/ _for_selector(4, 6, ($scope) => _attr_class_item($scope.a, "active", $scope.M === $scope._.g), 0, 1);
+const $for_content__selected = /*@__PURE__*/ _for_selector_class("e", "g", "a", "active");
 const $for_content__setup = ($scope) => {
 	$for_content__selected._($scope);
 	_text($scope.b, $scope.M);

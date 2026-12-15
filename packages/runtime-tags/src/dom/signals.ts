@@ -33,6 +33,7 @@ export type Signal<T = unknown, U extends Scope = Scope> = (
   scope: U,
   value: T,
 ) => void;
+type KeyedScopes = Map<unknown, BranchScope>;
 export type ClosureScopes = Set<Scope> & {
   [ClosureScopesProp.Changed]?: 1;
 };
@@ -188,59 +189,97 @@ export function _for_selector(
   ownerLoopNodeAccessor: EncodedAccessor,
   ownerValueAccessor: EncodedAccessor,
   fn: SignalFn,
-  getValueScope?: ((scope: Scope) => Scope) | 0,
-  selectedOnly?: 1,
+  getValueScope?: (scope: Scope) => Scope,
 ): SignalFn {
   if (!MARKO_DEBUG) {
     ownerLoopNodeAccessor = decodeAccessor(ownerLoopNodeAccessor as number);
     ownerValueAccessor = decodeAccessor(ownerValueAccessor as number);
   }
-  const scopeAccessor = AccessorPrefix.BranchScopes + ownerLoopNodeAccessor;
-  const mapAccessor = AccessorPrefix.KeyedScopes + ownerLoopNodeAccessor;
-  // One per selector: a loop's selectors may read closures of different
-  // sections, whose accessors can match.
   const prevKey = MARKO_DEBUG ? Symbol(ownerValueAccessor) : Symbol();
+  const mapAccessor = AccessorPrefix.KeyedScopes + ownerLoopNodeAccessor;
   const ownerSignal = (ownerScope: Scope) => {
-    if (ownerScope[AccessorProp.Gen] < runId) {
-      const nextKey = (getValueScope ? getValueScope(ownerScope) : ownerScope)[
+    const map = keyedScopes(ownerScope, ownerLoopNodeAccessor, mapAccessor);
+    if (map) {
+      const next = (getValueScope ? getValueScope(ownerScope) : ownerScope)[
         ownerValueAccessor
       ];
-      const map = (ownerScope[mapAccessor] ||= new Map()) as Map<
-        unknown,
-        BranchScope
-      >;
-      if (!map.size) {
-        for (const scope of toArray(ownerScope[scopeAccessor] as BranchScope)) {
-          // As in loop reconciliation, an omitted key is the row index.
-          // Keys are unique, so the map size is the next index.
-          map.set(scope[AccessorProp.LoopKey] ?? map.size, scope);
-        }
-      }
-      // An initially unselected loop has no previous row, even after resume.
-      if (selectedOnly || prevKey in ownerScope) {
-        const prevScope = map.get(ownerScope[prevKey]);
-        const nextScope = map.get(nextKey);
-        if (prevScope !== nextScope) {
-          queueLiveBranch(prevScope, fn);
-          queueLiveBranch(nextScope, fn);
-        }
+      if (prevKey in ownerScope) {
+        queueSelection(map, ownerScope[prevKey], next, fn);
       } else {
-        for (const scope of toArray(ownerScope[scopeAccessor] as BranchScope)) {
-          queueLiveBranch(scope, fn);
-        }
+        // A preset selection can already be visible on any resumed row.
+        for (const scope of map.values()) queueLiveBranch(scope, fn);
       }
-      // On the owner, it outlives the map a list change drops: kept rows still
-      // show it, and new ones the current value.
-      ownerScope[prevKey] = nextKey;
+      ownerScope[prevKey] = next;
     }
   };
-  // A local let stores writes before rendering. Skip unmatched new rows.
-  ownerSignal._ = (scope: Scope) =>
-    (selectedOnly &&
-      scope[AccessorProp.Owner]![ownerValueAccessor] !==
-        scope[AccessorProp.LoopKey]) ||
-    queueRender(scope, fn, SignalKey.Unkeyed);
+  ownerSignal._ = (scope: Scope) => queueRender(scope, fn, SignalKey.Unkeyed);
   return ownerSignal;
+}
+
+export function _for_selector_class(
+  ownerLoopNodeAccessor: Accessor,
+  key: Accessor,
+  node: Accessor,
+  name: string,
+): SignalFn {
+  const render = (scope: Scope) =>
+    (scope[node] as Element).classList.toggle(
+      name,
+      scope[AccessorProp.Owner]![key] === scope[AccessorProp.LoopKey],
+    );
+  // The local let starts empty, so even on resume no previous row needs clearing.
+  const prevKey = MARKO_DEBUG ? Symbol(key) : Symbol();
+  const mapAccessor = AccessorPrefix.KeyedScopes + ownerLoopNodeAccessor;
+  const ownerSignal = (ownerScope: Scope) => {
+    const map = keyedScopes(ownerScope, ownerLoopNodeAccessor, mapAccessor);
+    if (map) {
+      queueSelection(
+        map,
+        ownerScope[prevKey],
+        (ownerScope[prevKey] = ownerScope[key]),
+        render,
+      );
+    }
+  };
+  // A local let stores writes before rendering, so the key is current at setup.
+  ownerSignal._ = (scope: Scope) =>
+    scope[AccessorProp.Owner]![key] === scope[AccessorProp.LoopKey] &&
+    queueRender(scope, render, SignalKey.Unkeyed);
+  return ownerSignal;
+}
+
+// Each selector remembers its previous key on the owner. Only the map is
+// shared by selectors of the loop and invalidated when its rows change.
+function keyedScopes(
+  ownerScope: Scope,
+  ownerLoopNodeAccessor: EncodedAccessor,
+  mapAccessor: Accessor,
+) {
+  if (ownerScope[AccessorProp.Gen] < runId) {
+    const map = (ownerScope[mapAccessor] ||= new Map()) as KeyedScopes;
+    if (!map.size) {
+      for (const scope of toArray<BranchScope>(
+        ownerScope[AccessorPrefix.BranchScopes + ownerLoopNodeAccessor],
+      )) {
+        // As in loop reconciliation, an omitted key is the row index.
+        // Keys are unique, so the map size is the next index.
+        map.set(scope[AccessorProp.LoopKey] ?? map.size, scope);
+      }
+    }
+    return map;
+  }
+}
+
+function queueSelection(
+  map: KeyedScopes,
+  prev: unknown,
+  next: unknown,
+  fn: SignalFn,
+) {
+  if (prev !== next) {
+    queueLiveBranch(map.get(prev), fn);
+    queueLiveBranch(map.get(next), fn);
+  }
 }
 
 // Queued, a row the loop removes later in this update never renders; one it

@@ -1029,6 +1029,7 @@ export default {
 
               if (single.length === 1) {
                 const test = single[0].value;
+                const key = t.stringLiteral(single[0].key);
                 if (
                   tagSection.selector &&
                   name === "class" &&
@@ -1038,14 +1039,14 @@ export default {
                     tagSection,
                     getReferencedBindings(value.extra),
                   );
-                  signal.classTest = test;
+                  signal.classToggle = { test, node: nodeAccessor, name: key };
                 }
                 calls.push(
                   callRuntime(
                     `_attr_${name}_item`,
                     createScopeReadExpression(nodeBinding),
-                    t.stringLiteral(single[0].key),
-                    single[0].value,
+                    key,
+                    test,
                   ),
                 );
               } else if (single.length) {

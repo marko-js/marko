@@ -83,6 +83,10 @@ UPDATE: .row.active[class] "row" => "row active"
 
 # Update checkToggles
 
+# Update reselect
+
+# Update checkToggles
+
 # Update
 ```js
 document.querySelector(selector).click();

@@ -28,6 +28,13 @@ export const config: TestConfig = {
       // The selector runs before the queued loop restores the omitted key 1.
       click(".select"),
       expectToggles(1),
+      named(function reselect(document: Document) {
+        // Both writes settle in the same batch, leaving the original key.
+        const select = document.querySelector<HTMLButtonElement>(".select")!;
+        select.click();
+        select.click();
+      }),
+      expectToggles(0),
       click(".select"),
       expectToggles(1),
       click(".clear"),

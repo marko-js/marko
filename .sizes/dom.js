@@ -1,4 +1,4 @@
-// size: 25595 (min) 9585 (brotli)
+// size: 25822 (min) 9653 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -631,32 +631,47 @@ function _for_closure(ownerLoopNodeAccessor, fn, id, scopeIdAccessor) {
       queueRender(ownerScope, render, id, 0, ownerScope[scopeIdAccessor]);
   return ((ownerSignal._ = (scope) => queueRender(scope, fn, -1)), ownerSignal);
 }
-function _for_selector(ownerLoopNodeAccessor, ownerValueAccessor, fn, getValueScope, selectedOnly) {
+function _for_selector(ownerLoopNodeAccessor, ownerValueAccessor, fn, getValueScope) {
   ((ownerLoopNodeAccessor = decodeAccessor(ownerLoopNodeAccessor)),
     (ownerValueAccessor = decodeAccessor(ownerValueAccessor)));
-  let scopeAccessor = "A" + ownerLoopNodeAccessor,
+  let prevKey = Symbol(),
     mapAccessor = "O" + ownerLoopNodeAccessor,
-    prevKey = Symbol(),
     ownerSignal = (ownerScope) => {
-      if (ownerScope.H < runId) {
-        let nextKey = (getValueScope ? getValueScope(ownerScope) : ownerScope)[ownerValueAccessor],
-          map = (ownerScope[mapAccessor] ||= /* @__PURE__ */ new Map());
-        if (!map.size)
-          for (let scope of toArray(ownerScope[scopeAccessor])) map.set(scope.M ?? map.size, scope);
-        if (selectedOnly || prevKey in ownerScope) {
-          let prevScope = map.get(ownerScope[prevKey]),
-            nextScope = map.get(nextKey);
-          prevScope !== nextScope &&
-            (queueLiveBranch(prevScope, fn), queueLiveBranch(nextScope, fn));
-        } else for (let scope of toArray(ownerScope[scopeAccessor])) queueLiveBranch(scope, fn);
-        ownerScope[prevKey] = nextKey;
+      let map = keyedScopes(ownerScope, ownerLoopNodeAccessor, mapAccessor);
+      if (map) {
+        let next = (getValueScope ? getValueScope(ownerScope) : ownerScope)[ownerValueAccessor];
+        if (prevKey in ownerScope) queueSelection(map, ownerScope[prevKey], next, fn);
+        else for (let scope of map.values()) queueLiveBranch(scope, fn);
+        ownerScope[prevKey] = next;
       }
     };
+  return ((ownerSignal._ = (scope) => queueRender(scope, fn, -1)), ownerSignal);
+}
+function _for_selector_class(ownerLoopNodeAccessor, key, node, name) {
+  let render = (scope) => scope[node].classList.toggle(name, scope._[key] === scope.M),
+    prevKey = Symbol(),
+    mapAccessor = "O" + ownerLoopNodeAccessor,
+    ownerSignal = (ownerScope) => {
+      let map = keyedScopes(ownerScope, ownerLoopNodeAccessor, mapAccessor);
+      map &&
+        queueSelection(map, ownerScope[prevKey], (ownerScope[prevKey] = ownerScope[key]), render);
+    };
   return (
-    (ownerSignal._ = (scope) =>
-      (selectedOnly && scope._[ownerValueAccessor] !== scope.M) || queueRender(scope, fn, -1)),
+    (ownerSignal._ = (scope) => scope._[key] === scope.M && queueRender(scope, render, -1)),
     ownerSignal
   );
+}
+function keyedScopes(ownerScope, ownerLoopNodeAccessor, mapAccessor) {
+  if (ownerScope.H < runId) {
+    let map = (ownerScope[mapAccessor] ||= /* @__PURE__ */ new Map());
+    if (!map.size)
+      for (let scope of toArray(ownerScope["A" + ownerLoopNodeAccessor]))
+        map.set(scope.M ?? map.size, scope);
+    return map;
+  }
+}
+function queueSelection(map, prev, next, fn) {
+  prev !== next && (queueLiveBranch(map.get(prev), fn), queueLiveBranch(map.get(next), fn));
 }
 function queueLiveBranch(scope, fn) {
   scope?.H < runId && queueRender(scope, fn, -1);
