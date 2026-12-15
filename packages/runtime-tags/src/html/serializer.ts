@@ -2192,6 +2192,7 @@ const accessorPrefixDescriptions: Record<string, string> = {
   DynamicHTMLLastChild: "the dynamic html",
   DynamicHTMLValue: "the dynamic html value",
   EventAttributes: "the event handlers",
+  GlobalScript: "the global script update",
   IdFallback: "the generated id",
   KeyedScopes: "the keyed scopes",
   Lifecycle: "the lifecycle handlers",
