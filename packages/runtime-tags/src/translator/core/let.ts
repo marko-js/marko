@@ -16,7 +16,13 @@ import {
   coreTagLink,
 } from "../util/assert";
 import { BindingType, getDebugAccess, reserveId } from "../util/bindings";
-import evaluate, { getValueKind, isNoFunction, isPure } from "../util/evaluate";
+import evaluate, {
+  getAllKinds,
+  getValueKind,
+  isNoFunction,
+  isPure,
+  KIND_NULLISH,
+} from "../util/evaluate";
 import { getKnownAttrValues } from "../util/get-known-attr-values";
 import { isOptimize, isOutputDOM } from "../util/marko-config";
 import { addReason } from "../util/reasons";
@@ -136,6 +142,9 @@ export default {
 
         if (valueChange) {
           signal.extraArgs = [valueChange];
+        } else if (!value || getAllKinds(evaluate(value)) === KIND_NULLISH) {
+          // An uncontrolled let starting with no value cannot match a loop key.
+          signal.initiallyNullish = true;
         }
 
         signal.buildAssignment = (valueSection, assignedValue) => {

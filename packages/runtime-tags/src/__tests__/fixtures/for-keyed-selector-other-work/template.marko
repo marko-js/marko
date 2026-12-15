@@ -1,0 +1,9 @@
+<let/selected=null/>
+<let/hidden=null/>
+<let/focused=null/>
+<button onClick() { selected = hidden = focused = 0 }>select</button>
+<for|i| to=1>
+  <div class=(selected === i && "active")>${selected === i ? "yes" : "no"}</div>
+  <div class=(hidden !== i && "visible")/>
+  <div class=((focused === i) === false && "blurred")/>
+</for>

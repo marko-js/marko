@@ -1,0 +1,24 @@
+// template.marko
+const $for_content__selected = /*@__PURE__*/ _for_selector(4, 6, ($scope) => _attr_class_item($scope.a, "active", $scope.M === $scope._.g), 0, 1);
+const $for_content__setup = ($scope) => {
+	$for_content__selected._($scope);
+	_text($scope.b, $scope.M);
+};
+const $for = /*@__PURE__*/ _for_of(4, "<li class=row> </li>", " D ", $for_content__setup);
+const $rows = /*@__PURE__*/ _let(5, ($scope) => $for($scope, [$scope.f, "id"]));
+const $selected = /*@__PURE__*/ _let(6, $for_content__selected);
+const $setup__script = _script("a0", ($scope) => {
+	_on($scope.a, "click", function() {
+		$rows($scope, [{ id: 0 }, { id: 1 }]);
+	});
+	_on($scope.b, "click", function() {
+		$selected($scope, 0);
+	});
+	_on($scope.c, "click", function() {
+		$rows($scope, []);
+	});
+	_on($scope.d, "click", function() {
+		$rows($scope, [{ id: 2 }, ...$scope.f]);
+		$selected($scope, 2);
+	});
+});

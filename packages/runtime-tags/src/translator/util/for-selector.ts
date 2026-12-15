@@ -12,6 +12,20 @@ export function isForSelectorClosure(
   return !!bodySection.selector?.has(closure.canonical);
 }
 
+// onlyComparesKey already proves the other operand is the key. The toggle
+// must use that comparison as its entire condition.
+export function isSelectionToggle(
+  closure: Binding,
+  test: t.BinaryExpression | undefined,
+) {
+  if (!test) return false;
+  const left = test.left.extra?.read;
+  const right = test.right.extra?.read;
+  return (
+    (left && resolvesTo(left, closure)) || (right && resolvesTo(right, closure))
+  );
+}
+
 export function detectForSelector(
   bodySection: Section,
   keyBinding: Binding,
