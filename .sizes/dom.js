@@ -1,4 +1,4 @@
-// size: 25650 (min) 9600 (brotli)
+// size: 25668 (min) 9609 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -1190,7 +1190,7 @@ function _attr_class_items(element, items) {
   for (let key in items) _attr_class_item(element, key, items[key]);
 }
 function _attr_class_item(element, name, value) {
-  element.classList.toggle(name, !!value);
+  (value || element.className) && element.classList.toggle(name, !!value);
 }
 function _attr_class_names(element, names, value) {
   names.includes(" ")

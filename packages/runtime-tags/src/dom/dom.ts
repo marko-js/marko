@@ -91,7 +91,11 @@ export function _attr_class_item(
   name: string,
   value: unknown,
 ) {
-  element.classList.toggle(name, !!value);
+  // Avoid creating a DOMTokenList to remove a class from a bare element.
+  // SVG className is an object, so SVG always goes through toggle.
+  if (value || element.className) {
+    element.classList.toggle(name, !!value);
+  }
 }
 
 // A style import's class or a key can hold several names, one space apart.
