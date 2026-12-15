@@ -176,9 +176,9 @@ patchers[PatchKey.Child] = (scope, link, value) => {
         // This response stopped (a later one superseded it): settled as applied.
         !response[PatchResponseProp.Stop] ||
           !scope[link] ||
-          applyInFlush(wait, render, (_?: never) =>
-            patchers[PatchKey.Child]!(scope, link, value),
-          ),
+          applyInFlush(wait, render, (_?: never) => {
+            patchers[PatchKey.Child]!(scope, link, value);
+          }),
       ),
     );
   } else {

@@ -451,7 +451,7 @@ export function installWaitFlush(hold: NonNullable<typeof waitFlush>) {
 export function applyInFlush(
   wait: typeof flushWait,
   render: RenderData,
-  apply: () => void,
+  apply: () => undefined,
 ) {
   flushWait = wait;
   return runFlush(render, apply);
@@ -461,7 +461,7 @@ export function applyInFlush(
 // streaming body) as its own run: a scope with that run's `Gen` is the flush's.
 function runFlush(
   render: RenderData,
-  apply: (ctx: SerializeContext) => void,
+  apply: (ctx: SerializeContext) => undefined,
 ): Applied {
   if (MARKO_DEBUG && rendering) {
     throw new Error(
@@ -474,13 +474,7 @@ function runFlush(
     // Entries apply as a render does: a live `<let>` keeps its value, and a
     // created one takes its fill.
     startRun();
-    render.r = [
-      (ctx: SerializeContext) => {
-        documentScope = ctx;
-        apply(ctx);
-        return 0;
-      },
-    ];
+    render.r = [(ctx) => apply((documentScope = ctx))];
     const effects = render.m!([]);
     runRenders();
     // A render failure rejects the flush. After the heap drains, even an

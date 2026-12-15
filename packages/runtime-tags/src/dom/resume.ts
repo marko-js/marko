@@ -26,7 +26,7 @@ import { destroyScope } from "./scope";
 import { _debug_el_read, type Signal } from "./signals";
 import { getDebugKey } from "./walker";
 
-type ResumeFn = (ctx: SerializeContext) => 0 | (Scope | number)[];
+type ResumeFn = (ctx: SerializeContext) => 0 | undefined | (Scope | number)[];
 // `n` counts the payloads a stream has run, the position a wait names.
 type ResumeData = (string | number | Record<string, number> | ResumeFn)[] & {
   n?: number;

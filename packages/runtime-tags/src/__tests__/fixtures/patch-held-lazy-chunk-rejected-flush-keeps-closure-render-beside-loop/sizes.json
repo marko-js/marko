@@ -9,8 +9,8 @@
       "brotli": 901
     },
     "shared": {
-      "min": 13566,
-      "brotli": 6166
+      "min": 13562,
+      "brotli": 6164
     }
   },
   "html": {
