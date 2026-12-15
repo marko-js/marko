@@ -88,7 +88,7 @@ export function createBranchRenders(
   scopeKey: number,
 ): PendingRender {
   return {
-    // Just before the scope's own renders, as an unkeyed render sorts.
+    // Match `SignalKey.Unkeyed`. Adding it directly emits `+ -1` in dynamic tags.
     [PendingRenderProp.Key]: scopeKey * 1e6 - 1,
     [PendingRenderProp.Scope]: scope,
     [PendingRenderProp.Signal]: runBranchRenders,
@@ -158,8 +158,8 @@ export function queueAsyncRender<T, U extends Scope = Scope>(
   queueRender(scope, signal, SignalKey.Unkeyed, value);
 }
 
-// `queueAsyncRender` keyed past every scope id, so it runs after every render
-// a scope id keys.
+// `queueLoaded` uses 1e9 after ordinary renders. Adding the scope id here
+// orders pending `<await>` settlements after load completions in the same heap.
 export function queueLateRender<T, U extends Scope = Scope>(
   scope: U,
   signal: Signal<T, U>,
