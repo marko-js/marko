@@ -230,6 +230,13 @@ export function _for_selector(
       // On the owner, it outlives the map a list change drops: kept rows still
       // show it, and new ones the current value.
       ownerScope[prevKey] = nextKey;
+    } else if (delayedSetups?.has(ownerScope)) {
+      // Rows a waiting body set up from an older response, unless their setup queued this.
+      for (const scope of toArray(ownerScope[scopeAccessor] as BranchScope)) {
+        if (delayedSetups.get(scope)?.has(ownerSignal) === false) {
+          queueRender(scope, fn, SignalKey.Unkeyed);
+        }
+      }
     }
   };
   ownerSignal._ = (scope: Scope) => queueRender(scope, fn, SignalKey.Unkeyed);
