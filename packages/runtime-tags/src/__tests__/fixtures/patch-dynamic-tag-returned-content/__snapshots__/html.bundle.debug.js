@@ -29,26 +29,26 @@ const $walks$2 = "b1b%b%c";
 const $setup$2 = [[]];
 _shells({ "__tests__/tags/wrap.marko": "__tests__/tags/wrap.marko;b1b%b%;<!><!><!><!><!>" });
 var wrap_default = _template("__tests__/tags/wrap.marko", (input) => {
-	const $scope0_reason = _scope_reason(), $ui__input_first__OR__input_content = _unfilled_if($scope0_reason, 0), $fg__input_first = _filled_guard($scope0_reason, 2), $fg__input_content = _filled_guard($scope0_reason, 3), $fg__input_tag = _filled_guard($scope0_reason, 4);
+	const $scope0_reason = _scope_reason(), $ui__input_first__OR__input_content = _unfilled_if($scope0_reason, 0), $fg__input_first = _filled_guard($scope0_reason, 1), $fg__input_content = _filled_guard($scope0_reason, 2), $fg__input_tag = _filled_guard($scope0_reason, 3);
 	const $scope0_id = _scope_id();
 	const $inputfirstAB_scope = _peek_scope_id();
 	let item = _dynamic_tag($scope0_id, "#text/0", _client_renders($scope0_reason, 0) ? 0 : input.first ? a_default : b_default, { content: input.content }, 1, 0, 0, 1, $scope0_reason, 0, 0, void 0, 0, "__tests__/tags/wrap.marko_0_item#10/var");
 	_var($scope0_id, "#scopeOffset/1", $inputfirstAB_scope, "__tests__/tags/wrap.marko_0_item#10/var");
-	_dynamic_tag($scope0_id, "#text/2", item, {}, 10, 0, 0, 1, $scope0_reason, 0);
-	_dynamic_tag($scope0_id, "#text/3", _client_renders($scope0_reason, 4) ? 0 : input.tag || "p", { content: item }, 17, 0, 0, 1, $scope0_reason, 1);
-	(!_client_guard($scope0_reason, 2) || !_client_guard($scope0_reason, 3)) && _patch_render($scope0_id, "__tests__/tags/wrap.marko_0_input_first#6_input_content#7/setup", (($fg__input_first ? " input_first" : "") + ($fg__input_content ? " input_content" : "")).slice(1), $scope0_reason, 0);
-	!_client_guard($scope0_reason, 4) && _patch_render($scope0_id, "__tests__/tags/wrap.marko_0_input_tag#9_item#10/setup", $fg__input_tag && "input_tag");
+	_dynamic_tag($scope0_id, "#text/2", item, {}, 8);
+	_dynamic_tag($scope0_id, "#text/3", _client_renders($scope0_reason, 3) ? 0 : input.tag || "p", { content: item }, 16);
+	(!_client_guard($scope0_reason, 1) || !_client_guard($scope0_reason, 2)) && _patch_render($scope0_id, "__tests__/tags/wrap.marko_0_input_first#6_input_content#7/setup", (($fg__input_first ? " input_first" : "") + ($fg__input_content ? " input_content" : "")).slice(1), $scope0_reason, 0);
+	!_client_guard($scope0_reason, 3) && _patch_render($scope0_id, "__tests__/tags/wrap.marko_0_input_tag#9_item#10/setup", $fg__input_tag && "input_tag");
 	_scope($scope0_id, {
-		input_first: _write_if($scope0_reason, 3) && $ui__input_first__OR__input_content && input.first,
-		input_content: _write_if($scope0_reason, 2) && $ui__input_first__OR__input_content && input.content,
+		input_first: _write_if($scope0_reason, 2) && $ui__input_first__OR__input_content && input.first,
+		input_content: _write_if($scope0_reason, 1) && $ui__input_first__OR__input_content && input.content,
 		input_tag: input.tag,
-		item: _write_if($scope0_reason, 4) && item
+		item: _write_if($scope0_reason, 3) && item
 	}, "__tests__/tags/wrap.marko", 0, {
 		input_first: ["input.first"],
 		input_content: ["input.content"],
 		input_tag: ["input.tag"],
 		item: "3:25"
-	}) || ($fg__input_first && _unfilled_if($scope0_reason, 3) && _patch_write($scope0_id, "PatchMarkedWrite:input_first", input.first, !_server_guard($scope0_reason, 2)), $fg__input_content && _unfilled_if($scope0_reason, 2) && _patch_write($scope0_id, "PatchMarkedWrite:input_content", input.content, !_server_guard($scope0_reason, 3)), $fg__input_tag && _patch_write($scope0_id, "PatchMarkedWrite:input_tag", input.tag, !_server_guard($scope0_reason, 4)));
+	}) || ($fg__input_first && _unfilled_if($scope0_reason, 2) && _patch_write($scope0_id, "PatchMarkedWrite:input_first", input.first, !_server_guard($scope0_reason, 1)), $fg__input_content && _unfilled_if($scope0_reason, 1) && _patch_write($scope0_id, "PatchMarkedWrite:input_content", input.content, !_server_guard($scope0_reason, 2)), $fg__input_tag && _patch_write($scope0_id, "PatchMarkedWrite:input_tag", input.tag, !_server_guard($scope0_reason, 3)));
 });
 
 // tags/host.marko

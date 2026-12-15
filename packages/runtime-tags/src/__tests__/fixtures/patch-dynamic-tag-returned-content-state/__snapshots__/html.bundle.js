@@ -21,21 +21,21 @@ const $walks$1 = "b1b%b%c";
 const $setup$1 = [[]];
 _shells({ e: "e;b1b%b%;<!><!><!><!><!>" });
 var wrap_default = _template("e", (input) => {
-	const $scope0_reason = _scope_reason(), $ui__input_first__OR__input_content = _unfilled_if($scope0_reason, 0), $fg__input_first = _filled_guard($scope0_reason, 2), $fg__input_content = _filled_guard($scope0_reason, 3), $fg__input_tag = _filled_guard($scope0_reason, 4);
+	const $scope0_reason = _scope_reason(), $ui__input_first__OR__input_content = _unfilled_if($scope0_reason, 0), $fg__input_first = _filled_guard($scope0_reason, 1), $fg__input_content = _filled_guard($scope0_reason, 2), $fg__input_tag = _filled_guard($scope0_reason, 3);
 	const $scope0_id = _scope_id();
 	const $inputfirstAB_scope = _peek_scope_id();
 	let item = _dynamic_tag($scope0_id, "a", _client_renders($scope0_reason, 0) ? 0 : input.first ? a_default : b_default, { content: input.content }, 1, 0, 0, 1, $scope0_reason, 0, 0, void 0, 0, "e0");
 	_var($scope0_id, "b", $inputfirstAB_scope, "e0");
-	_dynamic_tag($scope0_id, "c", item, {}, 10, 0, 0, 1, $scope0_reason, 0);
-	_dynamic_tag($scope0_id, "d", _client_renders($scope0_reason, 4) ? 0 : input.tag || "p", { content: item }, 17, 0, 0, 1, $scope0_reason, 1);
-	(!_client_guard($scope0_reason, 2) || !_client_guard($scope0_reason, 3)) && _patch_render($scope0_id, "e1", (($fg__input_first ? " g" : "") + ($fg__input_content ? " h" : "")).slice(1), $scope0_reason, 0);
-	!_client_guard($scope0_reason, 4) && _patch_render($scope0_id, "e2", $fg__input_tag && "j");
+	_dynamic_tag($scope0_id, "c", item, {}, 8);
+	_dynamic_tag($scope0_id, "d", _client_renders($scope0_reason, 3) ? 0 : input.tag || "p", { content: item }, 16);
+	(!_client_guard($scope0_reason, 1) || !_client_guard($scope0_reason, 2)) && _patch_render($scope0_id, "e1", (($fg__input_first ? " g" : "") + ($fg__input_content ? " h" : "")).slice(1), $scope0_reason, 0);
+	!_client_guard($scope0_reason, 3) && _patch_render($scope0_id, "e2", $fg__input_tag && "j");
 	_scope($scope0_id, {
-		g: _write_if($scope0_reason, 3) && $ui__input_first__OR__input_content && input.first,
-		h: _write_if($scope0_reason, 2) && $ui__input_first__OR__input_content && input.content,
+		g: _write_if($scope0_reason, 2) && $ui__input_first__OR__input_content && input.first,
+		h: _write_if($scope0_reason, 1) && $ui__input_first__OR__input_content && input.content,
 		j: input.tag,
-		k: _write_if($scope0_reason, 4) && item
-	}) || ($fg__input_first && _unfilled_if($scope0_reason, 3) && _patch_write($scope0_id, "xg", input.first, !_server_guard($scope0_reason, 2)), $fg__input_content && _unfilled_if($scope0_reason, 2) && _patch_write($scope0_id, "xh", input.content, !_server_guard($scope0_reason, 3)), $fg__input_tag && _patch_write($scope0_id, "xj", input.tag, !_server_guard($scope0_reason, 4)));
+		k: _write_if($scope0_reason, 3) && item
+	}) || ($fg__input_first && _unfilled_if($scope0_reason, 2) && _patch_write($scope0_id, "xg", input.first, !_server_guard($scope0_reason, 1)), $fg__input_content && _unfilled_if($scope0_reason, 1) && _patch_write($scope0_id, "xh", input.content, !_server_guard($scope0_reason, 2)), $fg__input_tag && _patch_write($scope0_id, "xj", input.tag, !_server_guard($scope0_reason, 3)));
 });
 
 // tags/host.marko
@@ -64,7 +64,7 @@ var host_default = _template("d", (input) => {
 	}, $scope0_id) };
 	let first = false;
 	_html(`<button id=toggle>toggle</button>${_el_mark($scope0_id, "a")}`);
-	_set_scope_reason(42);
+	_set_scope_reason(10);
 	const $childScope = _peek_scope_id($scope0_id, "b", 0);
 	wrap_default({
 		first,

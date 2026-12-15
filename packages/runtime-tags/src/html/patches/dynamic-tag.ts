@@ -142,6 +142,28 @@ function renderDynamicTag(
   const renderer = isPatchRender
     ? normalizeDynamicRenderer<ServerRenderer>(tag)
     : undefined;
+  // A tag variable can return content the client builds from a shell.
+  // Its signal selects that content, but only a patch can fill the holes.
+  if (isPatchRender && pairing === undefined && renderer) {
+    const native = typeof renderer === "string";
+    const value = native
+      ? (inputOrArgs as { content?: unknown })?.content
+      : renderer;
+    const fn = (value as { content?: unknown })?.content || value;
+    if (
+      typeof fn === "function" &&
+      getRegistered(state.serializer, fn)?.id[0] === "="
+    ) {
+      pairing = writeDynamicTagEntry(
+        scopeId,
+        PatchKey.DynamicTag + accessor,
+        tag,
+        native && inputOrArgs,
+        0,
+        0,
+      );
+    }
+  }
   const pairs = pairsContent(
     state,
     scopeId,
