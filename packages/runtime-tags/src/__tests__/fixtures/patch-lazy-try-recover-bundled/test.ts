@@ -9,8 +9,10 @@ export const config: TestConfig = {
   steps: [
     { show: false },
     { show: true, fail: true, x: "first" },
-    (doc) => assert.equal(doc.querySelector("b")?.textContent, "boom first"),
+    (doc: Document) =>
+      assert.equal(doc.querySelector("b")?.textContent, "boom first"),
     { show: true, fail: false, x: "second" },
-    (doc) => assert.equal(doc.querySelector("p")?.textContent, "second"),
+    (doc: Document) =>
+      assert.equal(doc.querySelector("p")?.textContent, "second"),
   ],
 };
