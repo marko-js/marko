@@ -1,4 +1,4 @@
-// size: 2430 (min) 1230 (brotli)
+// size: 2436 (min) 1236 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let decodeAccessor = (num) => (num + (num < 26 ? 10 : num < 962 ? 334 : 11998)).toString(36);
 let rendering;
@@ -10,7 +10,7 @@ let queuePendingRender = (render) => {
   for (; i;) {
     let parentIndex = (i - 1) >> 1,
       parent = pendingRenders[parentIndex];
-    if (render.a >= parent.a) break;
+    if (render.a - parent.a >= 0) break;
     ((pendingRenders[i] = parent), (i = parentIndex));
   }
   pendingRenders[i] = render;
@@ -71,8 +71,8 @@ function runRenders(renders = pendingRenders) {
       for (
         ;
         (child = i * 2 + 1) < length &&
-        (child + 1 < length && renders[child + 1].a < renders[child].a && child++,
-        !(renders[child].a >= item.a));
+        (child + 1 < length && renders[child + 1].a - renders[child].a < 0 && child++,
+        !(renders[child].a - item.a >= 0));
       )
         ((renders[i] = renders[child]), (i = child));
       renders[i] = item;
