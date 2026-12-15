@@ -24,20 +24,21 @@ var b_default = _template("__tests__/tags/b.marko", (input) => {
 });
 
 // tags/wrap.marko
-const $template$2 = "<!><!><!><!><!>";
-const $walks$2 = "b1b%b%c";
+const $template$2 = "<!><!><!><!><!><!>";
+const $walks$2 = "b1b%b%b%c";
 const $setup$2 = [[]];
-_shells({ "__tests__/tags/wrap.marko": "__tests__/tags/wrap.marko;b1b%b%;<!><!><!><!><!>" });
+_shells({ "__tests__/tags/wrap.marko": "__tests__/tags/wrap.marko;b1b%b%b%;<!><!><!><!><!><!>" });
 var wrap_default = _template("__tests__/tags/wrap.marko", (input) => {
-	const $scope0_reason = _scope_reason(), $ui__input_first__OR__input_content = _unfilled_if($scope0_reason, 0), $fg__input_first = _filled_guard($scope0_reason, 1), $fg__input_content = _filled_guard($scope0_reason, 2), $fg__input_tag = _filled_guard($scope0_reason, 3);
+	const $scope0_reason = _scope_reason(), $cr__input_tag = _client_renders($scope0_reason, 3), $ui__input_first__OR__input_content = _unfilled_if($scope0_reason, 0), $fg__input_first = _filled_guard($scope0_reason, 1), $fg__input_content = _filled_guard($scope0_reason, 2), $fg__input_tag = _filled_guard($scope0_reason, 3);
 	const $scope0_id = _scope_id();
 	const $inputfirstAB_scope = _peek_scope_id();
-	let item = _dynamic_tag($scope0_id, "#text/0", _client_renders($scope0_reason, 0) ? 0 : input.first ? a_default : b_default, { content: input.content }, 1, 0, 0, 1, $scope0_reason, 0, 0, void 0, 0, "__tests__/tags/wrap.marko_0_item#10/var");
-	_var($scope0_id, "#scopeOffset/1", $inputfirstAB_scope, "__tests__/tags/wrap.marko_0_item#10/var");
+	let item = _dynamic_tag($scope0_id, "#text/0", _client_renders($scope0_reason, 0) ? 0 : input.first ? a_default : b_default, { content: input.content }, 1, 0, 0, 1, $scope0_reason, 0, 0, void 0, 0, "__tests__/tags/wrap.marko_0_item#11/var");
+	_var($scope0_id, "#scopeOffset/1", $inputfirstAB_scope, "__tests__/tags/wrap.marko_0_item#11/var");
 	_dynamic_tag($scope0_id, "#text/2", item, {}, 8);
-	_dynamic_tag($scope0_id, "#text/3", _client_renders($scope0_reason, 3) ? 0 : input.tag || "p", { content: item }, 16);
-	(!_client_guard($scope0_reason, 1) || !_client_guard($scope0_reason, 2)) && _patch_render($scope0_id, "__tests__/tags/wrap.marko_0_input_first#6_input_content#7/setup", (($fg__input_first ? " input_first" : "") + ($fg__input_content ? " input_content" : "")).slice(1), $scope0_reason, 0);
-	!_client_guard($scope0_reason, 3) && _patch_render($scope0_id, "__tests__/tags/wrap.marko_0_input_tag#9_item#10/setup", $fg__input_tag && "input_tag");
+	_dynamic_tag($scope0_id, "#text/3", $cr__input_tag ? 0 : input.tag || "p", { content: item }, 16);
+	_dynamic_tag($scope0_id, "#text/4", $cr__input_tag ? 0 : input.tag || "section", [{ content: item }], 24, 0, 1);
+	(!_client_guard($scope0_reason, 1) || !_client_guard($scope0_reason, 2)) && _patch_render($scope0_id, "__tests__/tags/wrap.marko_0_input_first#7_input_content#8/setup", (($fg__input_first ? " input_first" : "") + ($fg__input_content ? " input_content" : "")).slice(1), $scope0_reason, 0);
+	!_client_guard($scope0_reason, 3) && _patch_render($scope0_id, "__tests__/tags/wrap.marko_0_input_tag#10_item#11/setup", $fg__input_tag && "input_tag");
 	_scope($scope0_id, {
 		input_first: _write_if($scope0_reason, 2) && $ui__input_first__OR__input_content && input.first,
 		input_content: _write_if($scope0_reason, 1) && $ui__input_first__OR__input_content && input.content,

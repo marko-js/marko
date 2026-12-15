@@ -1,9 +1,13 @@
 // tags/wrap.marko
 const $dynamicTag2 = /*@__PURE__*/ _dynamic_tag(2);
 const $dynamicTag3 = /*@__PURE__*/ _dynamic_tag(3);
-const $input_tag__OR__item = /*@__PURE__*/ _or(11, ($scope) => $dynamicTag3($scope, $scope.j || "p", ($_) => ({ content: $scope.k })), "e2", 1, 1);
-const $item = _fill_var_resume("e0", /*@__PURE__*/ _const(10, ($scope) => {
-	$dynamicTag2($scope, $scope.k);
+const $dynamicTag4 = /*@__PURE__*/ _dynamic_tag(4, 0, 0, 1);
+const $input_tag__OR__item = /*@__PURE__*/ _or(12, ($scope) => {
+	$dynamicTag3($scope, $scope.k || "p", ($_) => ({ content: $scope.l }));
+	$dynamicTag4($scope, $scope.k || "section", ($_) => [{ content: $scope.l }]);
+}, "e2", 1, 1);
+const $item = _fill_var_resume("e0", /*@__PURE__*/ _const(11, ($scope) => {
+	$dynamicTag2($scope, $scope.l);
 	$input_tag__OR__item($scope);
 }));
 

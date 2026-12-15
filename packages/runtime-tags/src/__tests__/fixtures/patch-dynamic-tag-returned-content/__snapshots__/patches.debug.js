@@ -1,11 +1,11 @@
 // PATCH
-[`^packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/b.marko,<i></i>`, `packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/host.marko_1*content !packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/host.marko_1; D ;<button> </button>`, `packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/template.marko_1*shell;b/b/b1b%b%c&b&b;<!><!><!><!><!><!><!><!><!>`]
+[`^packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/b.marko,<i></i>`, `packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/host.marko_1*content !packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/host.marko_1; D ;<button> </button>`, `packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/template.marko_1*shell;b/b/b1b%b%b%c&b&b;<!><!><!><!><!><!><!><!><!><!>`]
 {
   "PatchBranch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchChild:#childScope/0": {
-        "PatchDynamicTag:#text/0": ["packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/b.marko", 0, 0, "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#10/var"],
-        "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#10/var": _.a = {
+        "PatchDynamicTag:#text/0": ["packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/b.marko", 0, 0, "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#11/var"],
+        "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#11/var": _.a = {
           content: _(["BranchScopes:#text/0", "#childScope/0"], "=packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/host.marko_1*content", 1)
         },
         "PatchDynamicTag:#text/2": "^^packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/host.marko_1*content",
@@ -20,7 +20,15 @@
             "PatchText:#text/1": "b"
           }
         },
-        "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_input_tag#9_item#10/setup": "input_tag",
+        "PatchDynamicTag:#text/4": [">section", 0, [{
+          content: _.a
+        }]],
+        "PatchChild:BranchScopes:#text/4": {
+          "PatchChild:BranchScopes:#section/0": {
+            "PatchText:#text/1": "b"
+          }
+        },
+        "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_input_tag#10_item#11/setup": "input_tag",
         "PatchSetup:": {
           "PatchWrite:input_tag": $
         }
@@ -36,8 +44,8 @@
   "PatchBranch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchChild:#childScope/0": {
-        "PatchDynamicTag:#text/0": ["packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/b.marko", 0, 0, "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#10/var"],
-        "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#10/var": _.a = {
+        "PatchDynamicTag:#text/0": ["packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/b.marko", 0, 0, "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#11/var"],
+        "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#11/var": _.a = {
           content: _(["BranchScopes:#text/0", "#childScope/0"], "=packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/host.marko_1*content", 1)
         },
         "PatchDynamicTag:#text/2": "^^packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/host.marko_1*content",
@@ -52,7 +60,15 @@
             "PatchText:#text/1": "c"
           }
         },
-        "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_input_tag#9_item#10/setup": "input_tag",
+        "PatchDynamicTag:#text/4": [">section", 0, [{
+          content: _.a
+        }]],
+        "PatchChild:BranchScopes:#text/4": {
+          "PatchChild:BranchScopes:#section/0": {
+            "PatchText:#text/1": "c"
+          }
+        },
+        "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_input_tag#10_item#11/setup": "input_tag",
         "PatchSetup:": {
           "PatchWrite:input_tag": $
         }
@@ -72,8 +88,8 @@
   "PatchBranch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchChild:#childScope/0": {
-        "PatchDynamicTag:#text/0": ["packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/b.marko", 0, 0, "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#10/var"],
-        "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#10/var": _.a = {
+        "PatchDynamicTag:#text/0": ["packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/b.marko", 0, 0, "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#11/var"],
+        "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_item#11/var": _.a = {
           content: _(["BranchScopes:#text/0", "#childScope/0"], "=packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/host.marko_1*content", 1)
         },
         "PatchDynamicTag:#text/2": "^^packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/host.marko_1*content",
@@ -88,7 +104,15 @@
             "PatchText:#text/1": "e"
           }
         },
-        "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_input_tag#9_item#10/setup": "input_tag",
+        "PatchDynamicTag:#text/4": [">section", 0, [{
+          content: _.a
+        }]],
+        "PatchChild:BranchScopes:#text/4": {
+          "PatchChild:BranchScopes:#section/0": {
+            "PatchText:#text/1": "e"
+          }
+        },
+        "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-returned-content/tags/wrap.marko_0_input_tag#10_item#11/setup": "input_tag",
         "PatchSetup:": {
           "PatchWrite:input_tag": $
         }

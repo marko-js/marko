@@ -1,5 +1,5 @@
 // PATCH
-[`c,<i></i>`, `d0 !d1; D ;<button> </button>`, `a1;b/b/b1b%b%c&b&b;<!><!><!><!><!><!><!><!><!>`]
+[`c,<i></i>`, `d0 !d1; D ;<button> </button>`, `a1;b/b/b1b%b%b%c&b&b;<!><!><!><!><!><!><!><!><!><!>`]
 {
   ba: [{
     ca: {
@@ -20,9 +20,17 @@
             tb: "b"
           }
         },
-        ie2: "j",
+        fe: [">section", 0, [{
+          content: _.a
+        }]],
+        cAe: {
+          cAa: {
+            tb: "b"
+          }
+        },
+        ie2: "k",
         s: {
-          wj: $
+          wk: $
         }
       },
       xd: "b"
@@ -52,9 +60,17 @@
             tb: "c"
           }
         },
-        ie2: "j",
+        fe: [">section", 0, [{
+          content: _.a
+        }]],
+        cAe: {
+          cAa: {
+            tb: "c"
+          }
+        },
+        ie2: "k",
         s: {
-          wj: $
+          wk: $
         }
       },
       xd: "c"
@@ -88,9 +104,17 @@
             tb: "e"
           }
         },
-        ie2: "j",
+        fe: [">section", 0, [{
+          content: _.a
+        }]],
+        cAe: {
+          cAa: {
+            tb: "e"
+          }
+        },
+        ie2: "k",
         s: {
-          wj: $
+          wk: $
         }
       },
       xd: "e"

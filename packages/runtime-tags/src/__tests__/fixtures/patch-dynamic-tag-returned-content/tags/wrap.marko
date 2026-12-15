@@ -3,3 +3,4 @@ import B from "./b.marko";
 <${input.first ? A : B}/item content=input.content/>
 <${item}/>
 <${input.tag || "p"} content=item/>
+<${input.tag || "section"}({ content: item })/>

@@ -11,10 +11,15 @@
     b
   </button>
 </p>
+<section>
+  <button>
+    b
+  </button>
+</section>
 ```
 ## Change
 ```
-INSERT: i, button, p
+INSERT: i, button, p, section
 ```
 
 # Update
@@ -37,11 +42,17 @@ LOG "b"
     c
   </button>
 </p>
+<section>
+  <button>
+    c
+  </button>
+</section>
 ```
 ## Change
 ```
 UPDATE: button::text "b" => "c"
 UPDATE: p > button::text "b" => "c"
+UPDATE: section > button::text "b" => "c"
 ```
 
 # Update
@@ -59,6 +70,7 @@ LOG "c"
 REMOVE: button
 REMOVE: i
 REMOVE: p
+REMOVE: section
 ```
 
 # Update `{"show":true,"label":"e"}`
@@ -72,8 +84,13 @@ REMOVE: p
     e
   </button>
 </p>
+<section>
+  <button>
+    e
+  </button>
+</section>
 ```
 ## Change
 ```
-INSERT: i, button, p
+INSERT: i, button, p, section
 ```

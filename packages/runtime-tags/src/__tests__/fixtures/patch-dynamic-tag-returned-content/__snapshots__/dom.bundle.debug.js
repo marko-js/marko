@@ -33,18 +33,22 @@ const $input$2 = ($scope, input) => $input_content$1($scope, input.content);
 var b_default = /*@__PURE__*/ _template("__tests__/tags/b.marko", $template$2, "b", 0, /*@__PURE__*/ _debug_return_setup($input$2));
 
 // tags/wrap.marko
-const $template$1 = "<!><!><!><!><!>";
-const $walks$1 = "b1b%b%c";
+const $template$1 = "<!><!><!><!><!><!>";
+const $walks$1 = "b1b%b%b%c";
 const $setup$1 = ($_) => {};
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", 0, ($_) => $item);
 const $dynamicTag2 = /*@__PURE__*/ _dynamic_tag("#text/2");
 const $dynamicTag3 = /*@__PURE__*/ _dynamic_tag("#text/3");
-const $input_tag__OR__item = /*@__PURE__*/ _or(11, ($scope) => $dynamicTag3($scope, $scope.input_tag || "p", ($_) => ({ content: $scope.item })), "__tests__/tags/wrap.marko_0_input_tag#9_item#10/setup", 1, "#scopeOffset/1");
-const $item = _fill_var_resume("__tests__/tags/wrap.marko_0_item#10/var", /*@__PURE__*/ _const("item", ($scope) => {
+const $dynamicTag4 = /*@__PURE__*/ _dynamic_tag("#text/4", 0, 0, 1);
+const $input_tag__OR__item = /*@__PURE__*/ _or(12, ($scope) => {
+	$dynamicTag3($scope, $scope.input_tag || "p", ($_) => ({ content: $scope.item }));
+	$dynamicTag4($scope, $scope.input_tag || "section", ($_) => [{ content: $scope.item }]);
+}, "__tests__/tags/wrap.marko_0_input_tag#10_item#11/setup", 1, "#scopeOffset/1");
+const $item = _fill_var_resume("__tests__/tags/wrap.marko_0_item#11/var", /*@__PURE__*/ _const("item", ($scope) => {
 	$dynamicTag2($scope, $scope.item);
 	$input_tag__OR__item($scope);
 }));
-const $input_first__OR__input_content = /*@__PURE__*/ _or(8, ($scope) => $dynamicTag($scope, $scope.input_first ? a_default : b_default, ($_) => ({ content: $scope.input_content })), "__tests__/tags/wrap.marko_0_input_first#6_input_content#7/setup");
+const $input_first__OR__input_content = /*@__PURE__*/ _or(9, ($scope) => $dynamicTag($scope, $scope.input_first ? a_default : b_default, ($_) => ({ content: $scope.input_content })), "__tests__/tags/wrap.marko_0_input_first#7_input_content#8/setup");
 const $input_first = /*@__PURE__*/ _const("input_first", $input_first__OR__input_content);
 const $input_content = /*@__PURE__*/ _const("input_content", $input_first__OR__input_content);
 const $input_tag = /*@__PURE__*/ _const("input_tag", $input_tag__OR__item);

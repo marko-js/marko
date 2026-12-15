@@ -146,14 +146,8 @@ function renderDynamicTag(
   // Its signal selects that content, but only a patch can fill the holes.
   if (isPatchRender && pairing === undefined && renderer) {
     const native = typeof renderer === "string";
-    const value = native
-      ? (inputOrArgs as { content?: unknown })?.content
-      : renderer;
-    const fn = (value as { content?: unknown })?.content || value;
-    if (
-      typeof fn === "function" &&
-      getRegistered(state.serializer, fn)?.id[0] === "="
-    ) {
+    const body = native ? getNativeContent(inputOrArgs) : renderer;
+    if (body && getRegistered(state.serializer, body)?.id[0] === "=") {
       pairing = writeDynamicTagEntry(
         scopeId,
         PatchKey.DynamicTag + accessor,
@@ -373,19 +367,9 @@ export function writeDynamicTagEntry(
       // The resumed page renders a native tag's `content` input: what it reads stays
       // filled (`_client_branch_if`). Only a renderer is content, not a value carrying its keys.
       if (typeof renderer === "string") {
-        const value = (Array.isArray(args) ? args[0] : args)?.content;
-        const content =
-          (value as { content?: unknown } | undefined)?.content || value;
-        const id =
-          typeof content === "function" &&
-          (content as ServerRenderer)[RendererProp.Id];
-        if (id) {
-          addClientBranch(
-            state,
-            id,
-            (content as ServerRenderer)[RendererProp.Owner]!,
-          );
-        }
+        const body = getNativeContent(args);
+        const id = body?.[RendererProp.Id];
+        if (id) addClientBranch(state, id, body[RendererProp.Owner]!);
       }
       while (entry.length > 1 && !entry[entry.length - 1]) entry.pop();
       const value = entry.length > 1 ? entry : entry[0];
@@ -407,6 +391,12 @@ export function writeDynamicTagEntry(
   return createdOnly || updatesFrom & UpdatesFrom.Client
     ? PatchPairing.Skip
     : PatchPairing.Render;
+}
+
+function getNativeContent(args: unknown) {
+  const value = (Array.isArray(args) ? args[0] : args)?.content;
+  const content = value?.content || value;
+  if (typeof content === "function") return content as ServerRenderer;
 }
 
 // A native tag's input as its element renders it; args pass only the first.
