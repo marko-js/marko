@@ -11,14 +11,20 @@ import type {
   RenderedTemplate,
   Template,
 } from "@marko/runtime-tags/common/types";
+import { JSDOM } from "jsdom";
 
 import {
   _html,
+  _portal_attr,
+  _portal_body,
+  _portal_class,
+  _portal_style,
   _scope,
   _scope_id,
   _script,
   _template,
   _text_mark,
+  _try,
   withPageAssets,
 } from "../html";
 import * as tagsTranslator from "../translator";
@@ -146,6 +152,42 @@ describe("runtime-tags/html render result", () => {
         .render({ value: Promise.reject(new Error("boom")), $global })
         .catch(() => {});
       assert.deepEqual(getEventListeners(signal, "abort"), []);
+    });
+
+    it("keeps portal values in the page's nonce-bearing resume script", () => {
+      const value = '</scRipt><p id="extra">unexpected</p><!--';
+      const page = _template(
+        "portal-nonce",
+        () => {
+          const id = _scope_id();
+          _html("<main>page</main>");
+          _portal_class("body", "dark");
+          _portal_attr("body", "data-value", value);
+          _try(id, "a", () => {
+            _portal_style("body", "--theme: blue");
+            _portal_body("head", () => _html("<title>Title</title>"));
+            _portal_body("body", () => _html("<aside>dialog</aside>"));
+          });
+          _script(id, "page-effect");
+        },
+        1,
+      );
+      const html = page.render({ $global: { cspNonce: "nonce" } }).toString();
+      const { window } = new JSDOM(html, { runScripts: "dangerously" });
+      try {
+        const { document } = window;
+        assert.equal(document.scripts.length, 1);
+        assert.equal(document.scripts[0].nonce, "nonce");
+        assert.match(document.scripts[0].textContent!, /page-effect/);
+        assert.equal(document.getElementById("extra"), null);
+        assert.equal(document.body.dataset.value, value);
+        assert.equal(document.body.className, "dark");
+        assert.equal(document.body.style.getPropertyValue("--theme"), "blue");
+        assert.equal(document.title, "Title");
+        assert.equal(document.querySelector("aside")!.textContent, "dialog");
+      } finally {
+        window.close();
+      }
     });
 
     it("keeps its runtimeId across a nested page entry compiled with another", () => {
