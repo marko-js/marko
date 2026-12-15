@@ -840,7 +840,6 @@ export default {
               ),
               true,
             );
-            // Only a changing selector needs a movable branch on resume.
             // Read the setup renderer through the scope so attribute updates
             // alone don't pull the body template into the client bundle.
             moveBody = !getWriteReason(nodeBinding)

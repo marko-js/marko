@@ -17,7 +17,7 @@ import { PORTAL_BRANCH_REGISTER_ID } from "../common/meta";
 import { concat, type Opt, push } from "../common/opt";
 import { type Accessor, AccessorProp, ResumeSymbol } from "../common/types";
 import { _escape_script } from "./content";
-import { toAccess } from "./serializer";
+import { toAccess, toObjectKey } from "./serializer";
 import {
   $chunk,
   _resume_branch,
@@ -149,12 +149,21 @@ export function mergePortalMaps(
   return dest;
 }
 
+// Inline callbacks use single lower-case names and "_" as parameters.
+// Qualify runtime ids in that namespace to keep them visible inside callbacks.
+export function portalRuntimePrefix(state: State) {
+  const { runtimePrefix } = state;
+  return /^[a-z_]\./.test(runtimePrefix)
+    ? "self." + runtimePrefix
+    : runtimePrefix;
+}
+
 export function serializePortalOps(
   map: Map<string, PortalOps>,
   state: State,
   selectors?: Map<string, string>,
 ): string {
-  const { runtimePrefix } = state;
+  const runtimePrefix = portalRuntimePrefix(state);
   let result = "";
   for (const ops of map.values()) {
     const stmts: string[] = [];
@@ -173,7 +182,7 @@ export function serializePortalOps(
         stmts.push('e["0a"]||=new Set(e.getAttributeNames())');
     }
 
-    if (ops.classes?.length) {
+    if (ops.classes) {
       if (MARKO_DEBUG) {
         for (const c of ops.classes) {
           stmts.push(
@@ -186,7 +195,7 @@ export function serializePortalOps(
       );
     }
 
-    if (ops.styles?.length) {
+    if (ops.styles) {
       for (const [prop, rawVal] of ops.styles) {
         const important = IMPORTANT_REG.test(rawVal);
         const val = important ? rawVal.replace(IMPORTANT_REG, "") : rawVal;
@@ -203,7 +212,7 @@ export function serializePortalOps(
       }
     }
 
-    if (ops.attrs?.length) {
+    if (ops.attrs) {
       for (const [name, val] of ops.attrs) {
         if (MARKO_DEBUG) {
           stmts.push(
@@ -234,7 +243,6 @@ export function serializePortalOps(
     }
     if (ops.refs)
       stmts.push(`(${runtimePrefix}.r||=[]).push(${ops.refs.slice(1)})`);
-    if (!stmts.length) continue;
 
     let snippet: string;
     if (MARKO_DEBUG) {
@@ -273,7 +281,7 @@ export function serializePortalUndo(
   let result = "";
   if (placeholder) {
     const key = toAccess(
-      quoteScriptString(AccessorProp.PlaceholderBranch + placeholder),
+      toObjectKey(AccessorProp.PlaceholderBranch + placeholder),
     );
     result += `u${key}?.forEach(f=>f());u${key}=null;`;
   }
@@ -287,9 +295,9 @@ export function serializePortalUndo(
 
 export function serializePortalBodyUndo(
   runtimePrefix: string,
-  ids: string[],
+  ids: string[] | undefined,
 ): string {
-  if (!ids.length) return "";
+  if (!ids) return "";
   if (ids.length === 1) {
     const id = ids[0];
     return `((a=${runtimePrefix}.l[${quoteScriptString("^" + id)}],b=${runtimePrefix}.l${toAccess(id)},d=document.createElement("t"),n)=>{for(;a&&a!=b;a=n)n=a.nextSibling,d.append(a);b&&d.append(b)})()`;
@@ -436,7 +444,7 @@ export const _portal_resume = /*@__PURE__*/ withPortals(function _portal_resume(
         const ops = getOps(selector);
         ops.refs =
           (ops.refs || "") +
-          `,_=>[${scopeId},{${quoteScriptString(k)}:[${quoteScriptString(selector)},e]}]`;
+          `,_=>[${scopeId},{${toObjectKey(k)}:[${quoteScriptString(selector)},e]}]`;
         state.needsWalkerRuntime = true;
       } else if (scopeProps[k]) (nonEmpty ||= {})[k] = scopeProps[k];
     }

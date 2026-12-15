@@ -6,6 +6,7 @@ import {
   type PortalWrites,
   mergePortalUndo,
   type PortalOps,
+  portalRuntimePrefix,
   portalTargetExpr,
   quoteScriptString,
   serializePortalBodyUndo,
@@ -88,15 +89,15 @@ export function recordFlushedPortalBody(boundary: Boundary, id: string) {
 export function flushBoundaryPortalUndo(boundary: Boundary, catchChunk: Chunk) {
   const { state } = catchChunk.boundary;
   const pending = boundary.pendingTry;
-  const attrUndo = serializePortalUndo(
-    boundary.flushedPortals,
-    state.runtimePrefix,
-    pending?.stateful && catchChunk.portals ? pending.id : undefined,
+  const runtimePrefix = portalRuntimePrefix(state);
+  return concatScripts(
+    serializePortalUndo(
+      boundary.flushedPortals,
+      runtimePrefix,
+      pending?.stateful && catchChunk.portals ? pending.id : undefined,
+    ),
+    serializePortalBodyUndo(runtimePrefix, boundary.flushedPortalBodies),
   );
-  const bodyUndo = boundary.flushedPortalBodies
-    ? serializePortalBodyUndo(state.runtimePrefix, boundary.flushedPortalBodies)
-    : "";
-  return concatScripts(attrUndo, bodyUndo);
 }
 
 // Render the placeholder in isolation so only its contributions are
@@ -163,11 +164,10 @@ export function markPortalPlaceholder(
     }
   }
   pending.stateful = chunk.effects !== effects;
+  const runtimePrefix = portalRuntimePrefix(state);
   pending.undo = concatScripts(
-    serializePortalUndo(placeholderUndoPortals, state.runtimePrefix),
-    placeholderBodyIds
-      ? serializePortalBodyUndo(state.runtimePrefix, placeholderBodyIds)
-      : "",
+    serializePortalUndo(placeholderUndoPortals, runtimePrefix),
+    serializePortalBodyUndo(runtimePrefix, placeholderBodyIds),
   );
   pending.phBodies = trackedBodies;
   body.ownTry = body.boundary.pendingTry = pending;
@@ -228,7 +228,7 @@ export class PortalTargets {
       const check = MARKO_DEBUG
         ? 'if(!t)throw new Error("The \u0060<portal>\u0060 target "+JSON.stringify(k)+" did not match any element in the document.");'
         : "";
-      moves = `((s=document.currentScript,p=s,d=${state.runtimePrefix},m=(t,i,r${MARKO_DEBUG ? ",k" : ""},o)=>{${check}d.l[i]=t.insertBefore(new Text(),t===s.parentNode?p:null);d.p[i]=o={i:1,r,c:_=>--o.i}})=>{for(;p.previousSibling?.hasAttribute?.(${quoteScriptString(state.commentPrefix)});)p=p.previousSibling;${this.seeds}})()`;
+      moves = `((s=document.currentScript,p=s,d=${portalRuntimePrefix(state)},m=(t,i,r${MARKO_DEBUG ? ",k" : ""},o)=>{${check}d.l[i]=t.insertBefore(new Text(),t===s.parentNode?p:null);d.p[i]=o={i:1,r,c:_=>--o.i}})=>{for(;p.previousSibling?.hasAttribute?.(${quoteScriptString(state.commentPrefix)});)p=p.previousSibling;${this.seeds}})()`;
     }
     if (ops)
       moves = concatScripts(
@@ -240,7 +240,7 @@ export class PortalTargets {
 }
 
 function cancelFlag(state: State, id: string) {
-  return state.runtimePrefix + ".p" + toAccess(id) + ".a";
+  return portalRuntimePrefix(state) + ".p" + toAccess(id) + ".a";
 }
 
 export function flushPortalReorder(
@@ -250,7 +250,7 @@ export function flushPortalReorder(
   async: boolean,
   writes: PortalWrites | undefined,
 ) {
-  const { runtimePrefix } = state;
+  const runtimePrefix = portalRuntimePrefix(state);
   const { ownTry } = reorderedChunk;
   let collectedPortalBodies = writes?.bodies;
   let portalScripts = writes
