@@ -1,4 +1,4 @@
-// size: 2234 (min) 1164 (brotli)
+// size: 2232 (min) 1165 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let decodeAccessor = (num) => (num + (num < 26 ? 10 : num < 962 ? 334 : 11998)).toString(36);
 let rendering;
@@ -23,7 +23,7 @@ let runRender = (render) => {
 };
 let catchEnabled;
 let delegate = (type, handler) =>
-  (handler[1 + type] ||= (document.addEventListener(type, handler, !0), 1));
+  (handler[1 + type] ||= (document.addEventListener(type, handler, !0), 1 + type));
 let isScheduled;
 let channel;
 let _resumed = {};
@@ -78,7 +78,7 @@ function runRenders(renders = pendingRenders) {
   }
 }
 function _on(element, type, handler) {
-  (delegate(type, handleDelegated), (element[1 + type] = handler || null));
+  element[delegate(type, handleDelegated)] = handler || null;
 }
 function handleDelegated(ev) {
   let target = !rendering && ev.target;

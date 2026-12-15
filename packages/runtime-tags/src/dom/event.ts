@@ -18,8 +18,7 @@ export function _on<
     );
   }
 
-  delegate(type, handleDelegated);
-  (element as any)[1 + type] = handler || null;
+  (element as any)[delegate(type, handleDelegated)] = handler || null;
 }
 
 // Deliberately a single document-level listener (bundle size): ShadowRoot events
@@ -28,7 +27,7 @@ export const delegate = (type: string, handler: EventListener) =>
   // The digit prefix keeps event types named after `Function` properties
   // (`name`, `length`, …) from reading truthy and skipping registration.
   ((handler as any)[1 + type] ||=
-    (document.addEventListener(type, handler, true), 1));
+    (document.addEventListener(type, handler, true), 1 + type));
 
 function handleDelegated(ev: GlobalEventHandlersEventMap[EventNames]) {
   let target = !rendering && (ev.target as ParentNode | null);

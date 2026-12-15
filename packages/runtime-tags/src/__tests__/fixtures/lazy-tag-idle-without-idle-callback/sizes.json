@@ -5,8 +5,8 @@
       "brotli": 108
     },
     "template.marko.page.mjs": {
-      "min": 2915,
-      "brotli": 1441
+      "min": 2913,
+      "brotli": 1435
     },
     "v:child.marko.setup.mjs": {
       "total": {

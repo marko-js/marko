@@ -17,8 +17,8 @@
       "brotli": 329
     },
     "grand-child.mjs": {
-      "min": 319,
-      "brotli": 211
+      "min": 317,
+      "brotli": 207
     },
     "shared": {
       "min": 3676,
