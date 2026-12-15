@@ -97,7 +97,6 @@ import {
   withSources,
 } from "../sources";
 import { createOutputSectionArray, createOutputSectionRecord } from "../state";
-import { TagNameType } from "../tag-name-type";
 import { toSequenceExpression } from "../to-only-or-block";
 import { toObjectProperty } from "../to-property-name";
 import {
@@ -135,7 +134,7 @@ import {
   getWriteGroups,
   getFillSources,
   getMaskGroups,
-  hasClientState,
+  isStatelessDynamicTagInput,
   intersectsClientState,
   type WriteGroups,
 } from "./decisions";
@@ -1716,14 +1715,6 @@ export function getClosureRenderGroups(closure: Binding, section: Section) {
       (sources) => getCallerParamGroupsAt(sources.param, own),
     ),
   };
-}
-
-// The client renders a dynamic tag that reads client state. A patch sends the other inputs.
-export function isStatelessDynamicTagInput(expr: t.NodeExtra) {
-  return (
-    expr.tagNameType === TagNameType.DynamicTag &&
-    !hasClientState(getSourcesForExpr(expr))
-  );
 }
 
 function toCanonical(binding: Binding) {

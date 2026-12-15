@@ -16,7 +16,11 @@ import { getParamGroupSources } from "./known-tag";
 import { isOptimize, isPatch } from "./marko-config";
 import { referencesByFn } from "./module-registrations";
 import { forEach, type SortedOpt, toArray } from "./optional";
-import { hasCallerGroupsAt, onReasonsSettled } from "./patch/decisions";
+import {
+  hasCallerGroupsAt,
+  isStatelessDynamicTagInput,
+  onReasonsSettled,
+} from "./patch/decisions";
 import {
   patchMayCreate,
   getCreatedSetup,
@@ -41,7 +45,6 @@ import {
   shellEffects,
   getClosureContents,
   getClosureRenderGroups,
-  isStatelessDynamicTagInput,
   mayHoldScopeBoundFn,
   writesConstantClosure,
 } from "./patch/writers";

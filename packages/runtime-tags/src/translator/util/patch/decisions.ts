@@ -44,6 +44,7 @@ import {
   withSources,
 } from "../sources";
 import { createAnalysisArray } from "../state";
+import { TagNameType } from "../tag-name-type";
 import { type Group, UNGATED, getWriteReason } from "../write-guard";
 import {
   fillsInitialValue,
@@ -150,6 +151,14 @@ export function isValueReference({ read }: t.NodeExtra) {
 // The sources take client state: every `<let>` is, assigned or not.
 export function hasClientState(sources: Sources | undefined) {
   return !!sources?.state;
+}
+
+// The client renders a dynamic tag whose input reads client state.
+export function isStatelessDynamicTagInput(expr: t.NodeExtra) {
+  return (
+    expr.tagNameType === TagNameType.DynamicTag &&
+    !hasClientState(getReadSources(expr))
+  );
 }
 
 // A seed-only hole: its `<let>`s' signals rewrite the node, so the page keeps its
