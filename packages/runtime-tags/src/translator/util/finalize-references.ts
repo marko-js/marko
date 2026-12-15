@@ -672,7 +672,6 @@ function resolveInitialValue(binding: Binding) {
     !isInitialValue(extra) && some(reads, isValueReadOfGlobal)
       ? globalSources
       : undefined,
-    reads,
   );
   binding.initialValueSources = reduce(
     sources?.state,
