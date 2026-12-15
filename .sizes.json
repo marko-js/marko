@@ -7,8 +7,8 @@
     {
       "name": "*",
       "total": {
-        "min": 25691,
-        "brotli": 9618
+        "min": 25644,
+        "brotli": 9595
       }
     },
     {
@@ -18,12 +18,12 @@
         "brotli": 129
       },
       "runtime": {
-        "min": 3687,
-        "brotli": 1672
+        "min": 3640,
+        "brotli": 1662
       },
       "total": {
-        "min": 3849,
-        "brotli": 1801
+        "min": 3802,
+        "brotli": 1791
       }
     },
     {
@@ -33,12 +33,12 @@
         "brotli": 82
       },
       "runtime": {
-        "min": 2275,
-        "brotli": 1169
+        "min": 2228,
+        "brotli": 1159
       },
       "total": {
-        "min": 2356,
-        "brotli": 1251
+        "min": 2309,
+        "brotli": 1241
       }
     },
     {
@@ -48,12 +48,12 @@
         "brotli": 355
       },
       "runtime": {
-        "min": 5719,
-        "brotli": 2548
+        "min": 5672,
+        "brotli": 2532
       },
       "total": {
-        "min": 6335,
-        "brotli": 2903
+        "min": 6288,
+        "brotli": 2887
       }
     },
     {
@@ -63,12 +63,12 @@
         "brotli": 101
       },
       "runtime": {
-        "min": 2477,
-        "brotli": 1245
+        "min": 2430,
+        "brotli": 1230
       },
       "total": {
-        "min": 2592,
-        "brotli": 1346
+        "min": 2545,
+        "brotli": 1331
       }
     }
   ]

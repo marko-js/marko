@@ -1,4 +1,4 @@
-// size: 25691 (min) 9618 (brotli)
+// size: 25644 (min) 9595 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -10,11 +10,11 @@ let runId = 2;
 let pendingEffects = [];
 let pendingRenders = [];
 let queuePendingRender = (render) => {
-  let i = pendingRenders.push(render) - 1;
+  let i = pendingRenders.length;
   for (; i;) {
     let parentIndex = (i - 1) >> 1,
       parent = pendingRenders[parentIndex];
-    if (render.a - parent.a >= 0) break;
+    if (render.a >= parent.a) break;
     ((pendingRenders[i] = parent), (i = parentIndex));
   }
   pendingRenders[i] = render;
@@ -445,23 +445,18 @@ function prepareEffects(fn) {
 function runRenders(renders = pendingRenders) {
   for (; renders.length;) {
     let render = renders[0],
-      item = renders.pop();
-    if (render !== item) {
+      item = renders.pop(),
+      length = renders.length;
+    if (length) {
       let i = 0,
-        mid = renders.length >> 1,
-        key = (renders[0] = item).a;
-      for (; i < mid;) {
-        let bestChild = (i << 1) + 1,
-          right = bestChild + 1;
-        if (
-          (right < renders.length &&
-            renders[right].a - renders[bestChild].a < 0 &&
-            (bestChild = right),
-          renders[bestChild].a - key >= 0)
-        )
-          break;
-        ((renders[i] = renders[bestChild]), (i = bestChild));
-      }
+        child;
+      for (
+        ;
+        (child = i * 2 + 1) < length &&
+        (child + 1 < length && renders[child + 1].a < renders[child].a && child++,
+        !(renders[child].a >= item.a));
+      )
+        ((renders[i] = renders[child]), (i = child));
       renders[i] = item;
     }
     runRender(render);
