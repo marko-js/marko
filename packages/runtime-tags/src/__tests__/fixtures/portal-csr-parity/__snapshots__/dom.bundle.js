@@ -21,7 +21,8 @@ const $portal_content__setup = ($scope) => {
 	$portal_content__count($scope);
 	$portal_content__setup__script($scope);
 };
-const $if_content__count__OR__$portal_target = /*@__PURE__*/ _or(3, ($scope) => _portal_with($scope, $scope.c, (el) => {
+const $if_content__count__OR__$portal_target = /*@__PURE__*/ _or(3, ($scope) => _portal_with($scope, $scope.c, (el, fresh) => {
+	if (fresh) _portal_move($scope, "Ab", el);
 	_portal_class_item($scope, 0, 1, el, "highlight", $scope._.h > 1);
 	_portal_style_item($scope, 0, 2, el, "--count", $scope._.h);
 	_portal_attr($scope, 0, 4, el, "data-count", $scope._.h);
@@ -33,10 +34,7 @@ const $if_content__setup = ($scope) => {
 	$scope.Ab = $if_content__portal;
 	_portal_cleanup($scope, $portal_cleanup3);
 };
-const $if_content__$portal_target = /*@__PURE__*/ _const(2, ($scope) => {
-	_portal_place($scope, $scope.c, (el) => _portal_move($scope, "Ab", el));
-	$if_content__count__OR__$portal_target($scope);
-});
+const $if_content__$portal_target = /*@__PURE__*/ _const(2, $if_content__count__OR__$portal_target);
 const $if_content__target = /*@__PURE__*/ _if_closure(0, 0, ($scope) => $if_content__$portal_target($scope, $scope._.j));
 const $if_content__portal = /*@__PURE__*/ _portal("<div class=modal><span class=val> </span><button id=inc>Inc</button></div>", "E l ", $portal_content__setup);
 const $active = /*@__PURE__*/ _let(6, ($scope) => {

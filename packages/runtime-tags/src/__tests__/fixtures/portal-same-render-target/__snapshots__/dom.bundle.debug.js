@@ -15,7 +15,7 @@ const $if_content__slotId = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => 
 	if (fresh) {
 		_debug_portal_class_add(el, "ready");
 	}
-	_portal_move($scope, "BranchScopes:#portal/1", el);
+	$scope["BranchScopes:#portal/1"]($scope, el);
 }, 0, $portal_detach));
 const $if_content__setup = ($scope) => {
 	$if_content__slotId._($scope);

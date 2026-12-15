@@ -10,7 +10,7 @@ var template_default = _template("a", (input) => {
 	const $portal_target = `#${mode}`;
 	const $portal_mask = _portal_attr($portal_target, "data-mode", mode);
 	const $portal_class = _portal_class($portal_target, `in-${mode}`);
-	_portal_resume($scope0_id, 0, $portal_mask || $portal_class, {
+	_portal_resume($scope0_id, 0, 1, {
 		"S2": $portal_target,
 		"S1": $portal_mask,
 		"S0": $portal_class
@@ -22,7 +22,7 @@ var template_default = _template("a", (input) => {
 	}, $scope0_id, "c", 1);
 	const $portal_target2 = target;
 	const $portal_mask2 = _portal_attr($portal_target2, "data-t", target);
-	_portal_resume($scope0_id, 0, $portal_mask2, {
+	_portal_resume($scope0_id, 0, 1, {
 		"S4": $portal_target2,
 		"S3": $portal_mask2
 	}, 1, "S4");

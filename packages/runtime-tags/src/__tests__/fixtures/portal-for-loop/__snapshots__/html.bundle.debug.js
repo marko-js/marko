@@ -15,7 +15,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $for_content__item_name__closures = new Set();
 		const $portal_mask = _portal_attr("#list", "data-first", item.id === 1 && "yes");
 		const $portal_class = _portal_class("#list", `item-${item.id}`);
-		_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal", $portal_mask || $portal_class, {
+		_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal", 1, {
 			"Portal:2": "#list",
 			"Portal:1": $portal_mask,
 			"Portal:0": $portal_class

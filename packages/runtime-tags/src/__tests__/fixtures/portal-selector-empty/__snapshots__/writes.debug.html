@@ -1,0 +1,70 @@
+<button id=go>toggle</button><!--M_$1 #button/0-->
+<section></section>
+<section></section>
+<aside></aside>
+<aside></aside>
+<div id=a></div>
+<div class=next></div>
+<div class=next></div>
+<t hidden M_=b><span>static</span></t>
+<t hidden M_=c><span>dynamic</span></t>
+<t hidden M_=d><!--M_[--><span>moved</span><!--M_]1 #portal/6 4--></t>
+<script>
+  WALKER_RUNTIME("M")("_");
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [1, {
+      "Portal:4": 1,
+      open: !1,
+      empty: "aside:empty"
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/portal-selector-empty/template.marko_0 1"
+  ];
+  {
+    let $0 = document.querySelector("section:empty"),
+      $1 = document.querySelector("aside:empty"),
+      $2 = document.getElementById("a");
+    ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
+      if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
+        " did not match any element in the document.");
+      d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
+      d.p[i] = o = {
+        i: 1,
+        r,
+        c: _ => --o.i
+      }
+    }) => {
+      for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
+      m($0, "b", "", "section:empty");
+      m($1, "c", "", "aside:empty");
+      m($2, "d", "", "#a");
+    })();
+    ((e = $0) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"section:empty\" did not match any element in the document."
+        );
+      (M._.r ||= []).push(_ => [1, {
+        "Portal:1": ["section:empty", e]
+      }])
+    })();
+    ((e = $1) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"aside:empty\" did not match any element in the document."
+        );
+      (M._.r ||= []).push(_ => [1, {
+        "Portal:3": ["aside:empty", e]
+      }])
+    })();
+    ((e = $2) => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"#a\" did not match any element in the document."
+        );
+      if (e.hasAttribute("data-to")) throw new Error(
+        "The attribute `data-to` is already set on `<portal=\"#a\">`.");
+      e.setAttribute("data-to", "#a");
+      (M._.r ||= []).push(_ => [1, {
+        "Portal:5": ["#a", e]
+      }])
+    })()
+  };
+  M._.w()
+</script>

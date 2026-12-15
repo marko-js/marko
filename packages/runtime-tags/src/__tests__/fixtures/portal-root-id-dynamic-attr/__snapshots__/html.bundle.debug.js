@@ -7,7 +7,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<html lang=en><head><title>x</title>${_flush_head()}</head><body><div${_attr("id", slotId)}></div><button id=toggle>toggle</button>${_el_mark($scope0_id, "#button/1")}`);
 	const $portal_target = `#${slotId}`;
 	const $portal_mask = _portal_class_item($portal_target, "open", open);
-	_portal_resume($scope0_id, 0, $portal_mask, {
+	_portal_resume($scope0_id, 0, 1, {
 		"Portal:1": $portal_target,
 		"Portal:0": $portal_mask
 	}, 1, "Portal:1");

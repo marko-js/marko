@@ -30,7 +30,6 @@ import { type Opt, push } from "../util/optional";
 import { addReasonExprs } from "../util/reasons";
 import {
   addRead,
-  dropNodes,
   isReferenceHoisted,
   mergeReferences,
   setDerivedFrom,
@@ -95,7 +94,6 @@ const kHasEvents = Symbol("<portal> has events");
 const kResumeBinding = Symbol("<portal> resume cleanup binding");
 const kTargetBinding = Symbol("<portal> target binding");
 const kTargetAlias = Symbol("<portal> target alias");
-const kBodyTargetExtra = Symbol("<portal> body target extra");
 const kTargetSlot = Symbol("<portal> target slot");
 const kMaskSlots = Symbol("<portal> mask slots");
 const kPortalSlot = Symbol("<portal> attr slot");
@@ -116,7 +114,6 @@ declare module "@marko/compiler/dist/types" {
     [kResumeBinding]?: Binding;
     [kTargetBinding]?: Binding;
     [kTargetAlias]?: Binding;
-    [kBodyTargetExtra]?: t.NodeExtra;
     [kTargetSlot]?: number;
     [kMaskSlots]?: number[];
   }
@@ -468,7 +465,6 @@ export default {
             : undefined;
         let targetRefBinding: Binding;
         if (aliased) {
-          dropNodes(targetExpr);
           tagExtra[kTargetAlias] = aliased;
           targetRefBinding = aliased;
         } else {
@@ -485,15 +481,6 @@ export default {
           setDerivedFrom(targetRefBinding, targetExtra);
           addSetupExpr(section, targetExpr);
         }
-        const bodyTargetExtra = (tagExtra[kBodyTargetExtra] = {});
-        addRead(
-          bodyTargetExtra as any,
-          {},
-          bodyTargetExtra,
-          targetRefBinding,
-          section,
-          undefined,
-        );
         const mergedTag = mergeReferences(section, node, dynamicSharedNodes);
         addRead(mergedTag, {}, mergedTag, targetRefBinding, section, undefined);
       } else {
@@ -545,7 +532,7 @@ export default {
       if (!staticTarget) {
         addReasonExprs(
           ensureSlot(nodeBinding),
-          tagExtra[kBodyTargetExtra] || tagExtra,
+          splitTarget ? targetExtra : tagExtra,
         );
       }
     }
@@ -716,7 +703,11 @@ export default {
           }
 
           const hasWorkExpr =
-            hasStaticAttrs || captureEvents
+            // A body can change the selector's match even when every
+            // attribute is initially inactive (for example, ":empty").
+            hasStaticAttrs ||
+            captureEvents ||
+            (hasBody && tagExtra[kTargetSlot] !== undefined)
               ? t.numericLiteral(1)
               : workTerms.reduce((acc, cur) =>
                   t.logicalExpression("||", acc, cur),
@@ -849,12 +840,20 @@ export default {
               ),
               true,
             );
-            moveBody = callRuntime(
-              "_portal_move",
-              scopeIdentifier,
-              t.stringLiteral(accessor),
-              t.identifier("el"),
-            );
+            // Only a changing selector needs a movable branch on resume.
+            // Read the setup renderer through the scope so attribute updates
+            // alone don't pull the body template into the client bundle.
+            moveBody = !getWriteReason(nodeBinding)
+              ? t.callExpression(
+                  toMemberExpression(scopeIdentifier, accessor),
+                  [scopeIdentifier, t.identifier("el")],
+                )
+              : callRuntime(
+                  "_portal_move",
+                  scopeIdentifier,
+                  t.stringLiteral(accessor),
+                  t.identifier("el"),
+                );
           }
         }
 
@@ -1109,7 +1108,6 @@ export default {
             addStatement("render", section, undefined, setup, true);
           const targetBinding = tagExtra[kTargetBinding];
           const targetRefBinding = targetBinding || tagExtra[kTargetAlias];
-          const bodyTargetExtra = tagExtra[kBodyTargetExtra];
           const renderBody: t.Statement[] = [];
           const fresh = t.identifier("fresh");
 
@@ -1123,23 +1121,11 @@ export default {
             );
           }
 
-          if (targetRefBinding && moveBody && bodyTargetExtra) {
-            addStatement(
-              "render",
-              section,
-              bodyTargetExtra,
-              callRuntime(
-                "_portal_place",
-                scopeIdentifier,
-                createScopeReadExpression(targetRefBinding),
-                t.arrowFunctionExpression([elParam], moveBody),
-              ),
-              true,
-            );
-          }
-
           if (hasAttrs || hasEvents) {
             const swapBody: t.Statement[] = [];
+            if (moveBody && targetRefBinding) {
+              swapBody.push(t.expressionStatement(moveBody));
+            }
             for (const st of staticAttrs) {
               swapBody.push(buildStaticAddStmt(elParam, st));
             }
@@ -1191,7 +1177,9 @@ export default {
                   ? createScopeReadExpression(targetRefBinding)
                   : t.cloneNode(targetExpr, true),
                 t.arrowFunctionExpression(
-                  staticAttrs.length || events.length
+                  staticAttrs.length ||
+                    events.length ||
+                    (moveBody && targetRefBinding)
                     ? [elParam, fresh]
                     : [elParam],
                   toOnlyExpressionOrBlock(renderBody),

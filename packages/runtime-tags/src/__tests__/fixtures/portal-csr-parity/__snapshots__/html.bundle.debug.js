@@ -18,7 +18,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope1_id = _scope_id();
 			const $portal_target = target;
 			const $portal_mask3 = _portal_class_item($portal_target, "highlight", count > 1) | _portal_style_item($portal_target, "--count", count) << 1 | _portal_attr($portal_target, "data-count", count) << 2;
-			_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal", $portal_mask3, {
+			_portal_resume($scope1_id, "__tests__/template.marko_1_#portal_resume#0/portal", 1, {
 				"Portal:1": $portal_target,
 				"Portal:0": $portal_mask3
 			}, 1, "Portal:1");

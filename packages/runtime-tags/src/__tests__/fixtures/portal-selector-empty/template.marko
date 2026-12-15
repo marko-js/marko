@@ -1,0 +1,13 @@
+<let/open=false/>
+<let/to="#a"/>
+<let/empty="aside:empty"/>
+<button id="go" onClick(){
+  open = !open;
+  to = open ? ".next:empty" : "#a";
+}>toggle</button>
+<section/><section/>
+<aside/><aside/>
+<div id="a"/><div class="next"/><div class="next"/>
+<portal="section:empty" data-on=open><span>static</span></portal>
+<portal=empty data-on=open><span>dynamic</span></portal>
+<portal=to data-to=to><span>moved</span></portal>

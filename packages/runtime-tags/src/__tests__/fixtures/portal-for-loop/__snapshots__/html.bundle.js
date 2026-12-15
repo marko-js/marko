@@ -15,7 +15,7 @@ var template_default = _template("a", (input) => {
 		const $for_content__item_name__closures = /* @__PURE__ */ new Set();
 		const $portal_mask = _portal_attr("#list", "data-first", item.id === 1 && "yes");
 		const $portal_class = _portal_class("#list", `item-${item.id}`);
-		_portal_resume($scope1_id, "a0", $portal_mask || $portal_class, {
+		_portal_resume($scope1_id, "a0", 1, {
 			"S2": "#list",
 			"S1": $portal_mask,
 			"S0": $portal_class

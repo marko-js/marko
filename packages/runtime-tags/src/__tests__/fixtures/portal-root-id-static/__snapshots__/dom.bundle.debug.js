@@ -3,7 +3,7 @@ const $template = "<html lang=en><head><title>x</title></head><body><div></div><
 const $walks = "DbD m";
 const $slotId = ($scope, slotId) => {
 	_attr($scope["#div/0"], "id", slotId);
-	_portal_place($scope, `#${slotId}`, (el) => _portal_move($scope, "BranchScopes:#portal/1", el));
+	_portal_place($scope, `#${slotId}`, (el) => $scope["BranchScopes:#portal/1"]($scope, el));
 };
 function $setup($scope) {
 	$scope["BranchScopes:#portal/1"] = $portal;
