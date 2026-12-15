@@ -76,12 +76,3 @@ export function navigate(update: () => void, visited: Set<string>) {
       }),
     );
 }
-
-export function caught() {
-  return tries.some(
-    ({ owner, link }) =>
-      owner[AccessorProp.Gen] &&
-      owner[link] &&
-      !owner[link][AccessorProp.CatchContent],
-  );
-}

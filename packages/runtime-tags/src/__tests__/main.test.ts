@@ -749,8 +749,7 @@ function testFixtures(interop?: true) {
               const assertSameInputLikeClient = async (input: Input) => {
                 // Repeating a catch is a new mount. Its effects and local state would
                 // change the starting point of the next step in this comparison.
-                if (!withClient || hasFlush || visited.size || client?.caught())
-                  return;
+                if (!withClient || hasFlush || visited.size) return;
                 tracker.beginUpdate();
                 const previous = response!;
                 const same = (response = startPatch());
@@ -1517,7 +1516,7 @@ async function mountClient(
 ) {
   const browser = createBrowser();
   const { template, run } = await runClient(browser.ctx);
-  const { navigate, caught } = await getOracle(browser.ctx);
+  const { navigate } = await getOracle(browser.ctx);
   const instance = template.mount(
     input,
     browser.window.document.body,
@@ -1541,7 +1540,6 @@ async function mountClient(
     browser,
     settle,
     $global: input.$global,
-    caught,
     async update(input: Input, visited: Set<string>) {
       navigate(() => instance.update(input), visited);
       await settle();

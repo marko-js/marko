@@ -521,8 +521,7 @@ function isDefaultSpecifier(
 export function registersTryBody(section: Section) {
   return (
     section.branch?.kind === "try" &&
-    !isStatefulStructure(section) &&
-    !inStatefulStructure(section.parent!) &&
+    patchFillsSection(section) &&
     registersOnClient(section.parent!) &&
     includesClientWork(getFile()) &&
     !includesLazyMarkup(section)

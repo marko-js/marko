@@ -26,3 +26,21 @@
 REMOVE: div > p
 INSERT: div > b
 ```
+
+# Update `{"fail":false,"x":"three"}`
+```html
+<button>
+  toggle
+</button>
+<div>
+  <p>
+    three
+  </p>
+</div>
+```
+## Change
+```
+REMOVE: div > b
+INSERT: div > p
+UPDATE: div > p::text " " => "three"
+```

@@ -7,5 +7,6 @@ export const config: TestConfig = {
   steps: [
     { fail: false, x: "one" },
     { fail: true, x: "two" },
+    { fail: false, x: "three" },
   ],
 };

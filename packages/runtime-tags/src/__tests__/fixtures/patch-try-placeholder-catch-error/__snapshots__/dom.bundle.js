@@ -16,4 +16,4 @@ const $try_content__setup = ($scope) => {
 	$try_content__input_fail($scope);
 };
 const $try_content__input_fail = /*@__PURE__*/ _closure_get(7, $try_content__input_title__OR__input_fail, "a2", ($scope) => $scope._._, "a8", 0);
-const $placeholder_content = _content$1("a6", "<!><!><!>", "b%", /* @__PURE__ */ _try_resume("a4", 0, "<p> </p>", "D ", $try_content__setup, 0, $catch_content));
+const $placeholder_content = _content$1("a6", "<!><!><!>", "b%", /* @__PURE__ */ _try(0, "<p> </p>", "D ", $try_content__setup, 0, $catch_content));

@@ -14,3 +14,20 @@
   Sa7: "e"
 }
 ;CgE
+
+// PATCH holding CgE
+{
+  ca: {
+    cAb: {
+      cAa: [{
+          ta: "three"
+        },
+        ["a4", "a3"]
+      ]
+    }
+  },
+  xd: !1,
+  Sa6: "d",
+  xe: "three",
+  Sa7: "e"
+}

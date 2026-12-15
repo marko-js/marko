@@ -236,7 +236,7 @@ export default {
             );
           }
           const [template, walks, setup] = branchRendererArgs.get(bodySection);
-          const register = isPatch() && registersTryBody(bodySection);
+          const register = registersTryBody(bodySection);
           return callRuntime(
             register ? "_try_resume" : "_try",
             ...(register

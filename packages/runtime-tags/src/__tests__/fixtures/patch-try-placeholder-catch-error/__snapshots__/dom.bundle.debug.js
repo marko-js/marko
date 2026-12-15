@@ -26,7 +26,7 @@ const $try_content__setup = ($scope) => {
 	$try_content__input_fail($scope);
 };
 const $try_content__input_fail = /*@__PURE__*/ _closure_get("input_fail/7", $try_content__input_title__OR__input_fail, "__tests__/template.marko_2_input_fail#0:4/subscribe", ($scope) => $scope._._, "__tests__/template.marko_0_input_fail#4/subscribers", 0);
-const $placeholder_content__try = /*@__PURE__*/ _try_resume("__tests__/template.marko_2*content", "#text/0", "<p> </p>", "D ", $try_content__setup, 0, $catch_content);
+const $placeholder_content__try = /*@__PURE__*/ _try("#text/0", "<p> </p>", "D ", $try_content__setup, 0, $catch_content);
 const $placeholder_content__setup = $placeholder_content__try;
 const $placeholder_content = _content_resume("__tests__/template.marko_1*content", "<!><!><!>", "b%", $placeholder_content__setup);
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content);
