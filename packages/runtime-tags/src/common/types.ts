@@ -2,6 +2,7 @@ import type { PendingRender } from "../dom/queue";
 import type { Renderer } from "../dom/renderer";
 import type { SignalFn } from "../dom/signals";
 import type { AccessorProp, RendererProp } from "./accessor.debug";
+import * as BoundFnProp from "./constants/bound-fn-prop";
 import * as ControlledType from "./constants/controlled-type";
 import * as IdHop from "./constants/id-hop";
 import * as NodeType from "./constants/node-type";
@@ -76,6 +77,9 @@ export {
   RenderDataProp,
   RendererProp,
 } from "./accessor.debug";
+
+type BoundFnProp = BoundFnProp.Value;
+export { BoundFnProp };
 
 type NodeType = NodeType.Value;
 export { NodeType };

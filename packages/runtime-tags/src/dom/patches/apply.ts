@@ -89,7 +89,7 @@ export const patchScope = <P extends Scope | 0 | undefined>(
 // marks a change, which counts for all of that response's flushes.
 export let renderData!: RenderData;
 // The current render supplies its lookup again when a delayed child applies.
-export let documentScope: SerializeContext;
+export let resumeCtx: SerializeContext;
 // Set while a patch applies to a tree a shell's walk just created: created
 // scopes met then have no renderer to set them up (see `PatchKey.Setup`).
 export let creating = 0;
@@ -476,7 +476,7 @@ function runFlush(
     // Entries apply as a render does: a live `<let>` keeps its value, and a
     // created one takes its fill.
     startRun();
-    render.r = [(ctx) => apply((documentScope = ctx))];
+    render.r = [(ctx) => apply((resumeCtx = ctx))];
     const effects = render.m!([]);
     runRenders();
     // A render failure rejects the flush. After the heap drains, even an
@@ -500,7 +500,7 @@ function runFlush(
     // array stays, a still-streaming page pushes into it.
     render.r!.length = 0;
     // A detached render can take its scopes and outstanding waits with it.
-    renderData = documentScope = flushWait = undefined!;
+    renderData = resumeCtx = flushWait = undefined!;
   }
   // The submitted form resets once a flush applied the content holding it.
   if (resetForm) {

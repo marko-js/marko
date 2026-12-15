@@ -1,6 +1,7 @@
 import {
   AccessorPrefix,
   AccessorProp,
+  BoundFnProp,
   PatchKey,
   RenderDataProp,
   type Scope,
@@ -21,7 +22,7 @@ function reviveBoundFn(id: string, owner: Scope) {
   return (owner[AccessorPrefix.BoundFn + id] = [
     -1,
     (_resumed[id] as (owner: Scope) => unknown)(owner),
-  ])[1];
+  ])[BoundFnProp.Function];
 }
 patchers[PatchKey.Bind] = (scope, accessor, entry) => {
   const fn = resolveBoundFn(scope, entry);
@@ -57,16 +58,20 @@ function resolveBoundFn(owner: Scope, entry: OwnerBound) {
     );
   }
   const bound = (owner[AccessorPrefix.BoundFn + registryId] ||= []) as [
-    change?: unknown,
+    response?: unknown,
     fn?: unknown,
+    globals?: Record<string, unknown>,
   ];
   const response = renderData[RenderDataProp.PatchResponse];
   if (
-    !bound[1] ||
-    (bound[0] !== response && filledReferences[registryId]?.(owner, response))
+    !bound[BoundFnProp.Function] ||
+    (bound[BoundFnProp.Response] !== response &&
+      filledReferences[registryId]?.(owner, response))
   ) {
-    bound[0] = response;
-    bound[1] = (_resumed[registryId] as (owner: Scope) => unknown)(owner);
+    bound[BoundFnProp.Response] = response;
+    bound[BoundFnProp.Function] = (
+      _resumed[registryId] as (owner: Scope) => unknown
+    )(owner);
   }
-  return bound[1];
+  return bound[BoundFnProp.Function];
 }

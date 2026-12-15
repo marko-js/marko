@@ -3,6 +3,7 @@ import { toArray } from "../../common/opt";
 import {
   AccessorPrefix,
   AccessorProp,
+  BoundFnProp,
   type EncodedAccessor,
   PatchKey,
   RenderDataProp,
@@ -108,12 +109,9 @@ export function _fill_global_script(
   // `_resumed[id]` as it is once registered: `patchEffects` dedupes by it.
   return _fill_global(
     id,
-    (scope) => {
-      if (scope[slot] !== runId) {
-        scope[slot] = runId;
-        queueEffect(scope, _resumed[id] as (scope: Scope) => void);
-      }
-    },
+    (scope) =>
+      scope[slot] !== (scope[slot] = runId) &&
+      queueEffect(scope, _resumed[id] as (scope: Scope) => void),
     ...keys,
   );
 }
@@ -174,14 +172,15 @@ export function _bind_global(
     // Only the first bind reserves an empty slot. Calling through an object
     // can also run this factory while the bound function still needs an update.
     const bound = owner[slot];
-    if (bound && !bound[1]) bound[2] = renderData[RenderDataProp.Globals]?.[1];
+    if (bound && !bound[BoundFnProp.Function])
+      bound[BoundFnProp.Globals] = renderData[RenderDataProp.Globals]?.[1];
     return factory(owner);
   };
   filledReferences[id] = (owner, response) => {
     const held = renderData[RenderDataProp.Globals];
-    const previous = owner[slot][2];
+    const previous = owner[slot][BoundFnProp.Globals];
     // Even equal members can now belong to a new object the client can edit.
-    if (held) owner[slot][2] = held[1];
+    if (held) owner[slot][BoundFnProp.Globals] = held[1];
     return (
       reads?.(owner, response) ||
       (held && globalsChanged(keys, previous || held[0], held[1]))
@@ -191,11 +190,11 @@ export function _bind_global(
   return (owner: Scope) => {
     const bound = owner[slot];
     return bound &&
-      bound[0] ===
+      bound[BoundFnProp.Response] ===
         curRenders[owner[AccessorProp.Global].renderId as string]?.[
           RenderDataProp.PatchResponse
         ]
-      ? bound[1]
+      ? bound[BoundFnProp.Function]
       : factory(owner);
   };
 }

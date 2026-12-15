@@ -1,9 +1,9 @@
 import { AccessorPrefix, type Scope } from "../../common/types";
-import { documentScope } from "./apply";
+import { resumeCtx } from "./apply";
 import { installContentOwner } from "./child.feat";
 
-// Only a branch accessor changes here. A child scope stays an object,
-// and only an owner-bound renderer has a space in its key.
+// A branch stores its renderer under the same node accessor. A regular
+// child keeps its own scope here, which has no indexOf.
 installContentOwner((scope, accessor) => {
   const key =
     scope[
@@ -12,8 +12,6 @@ installContentOwner((scope, accessor) => {
         AccessorPrefix.ConditionalRenderer,
       )
     ];
-  if (typeof key === "string") {
-    const owner = key.split(" ")[1];
-    if (owner) return documentScope(+owner) as Scope;
-  }
+  const space = key?.indexOf?.(" ");
+  if (space > 0) return resumeCtx(+key.slice(space + 1)) as Scope;
 });
