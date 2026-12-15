@@ -29,7 +29,7 @@ const $catch_content__$params = ($scope, error) => $input_name($scope.a, error?.
 const $catch_content = _content("a1", /*@__PURE__*/ ((_w0) => `${_w0}<p> </p>`)($template), /*@__PURE__*/ ((_w0) => `0${_w0}&D l`)($walks), $catch_content__setup, $catch_content__$params);
 const $try_content__setup = ($scope) => _text($scope.a, fail());
 const $if = /*@__PURE__*/ _if(0, "<!><!><!>", "b%", /* @__PURE__ */ _try(0, " ", " ", $try_content__setup, 0, $catch_content));
-const $show = /*@__PURE__*/ _fill_let("a3", 2, ($scope) => $if($scope, $scope.c ? 0 : 1));
-const $setup__script = _script("a2", ($scope) => _on($scope.b, "click", function() {
+const $show = /*@__PURE__*/ _fill_let("a4", 2, ($scope) => $if($scope, $scope.c ? 0 : 1));
+const $setup__script = _script("a3", ($scope) => _on($scope.b, "click", function() {
 	$show($scope, !$scope.c);
 }));

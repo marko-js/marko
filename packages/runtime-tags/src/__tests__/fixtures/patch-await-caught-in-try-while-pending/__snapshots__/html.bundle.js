@@ -3,15 +3,15 @@ const $setup = [[[
 	"Tc",
 	"a8",
 	"",
-	"a3"
-]], ["a4"]];
+	"a4"
+]], ["a5"]];
 _shells({
 	a2: "a2",
-	a6: "a6;D%;<div id=done><!> done</div>",
-	a7: [[[["Pa", "a6"]]], ";b%;<!><!><!>"],
+	a7: "a7;D%;<div id=done><!> done</div>",
+	a3: [[[["Pa", "a7"]]], ";b%;<!><!><!>"],
 	a8: [[[[
 		"Ta",
-		"a7",
+		"a3",
 		"a2"
 	]]], ";D%;<section><!></section>"],
 	a: [$setup, "; D l%;<button> </button><!><!>"]
@@ -44,16 +44,16 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("<p>oops</p>");
-		}, 0, "a2");
+		}, 0, "a2", "a3");
 		_html("</section>");
 		$wi__input_promise__OR__input_msg && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>loading</em>");
-	}, void 0, "a3");
-	_script($scope0_id, "a4");
-	_patch_let($scope0_id, "a5", count);
+	}, void 0, "a4");
+	_script($scope0_id, "a5");
+	_patch_let($scope0_id, "a6", count);
 	_scope($scope0_id, {
 		h: count,
 		j: _write_if($scope0_reason, 2) && _unfilled_if($scope0_reason, 2) && $input_msg__closures,

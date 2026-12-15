@@ -34,7 +34,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("<em>caught</em>");
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_1*content");
 	_html(`<b>${_text_mark($scope0_id, "#text/2", input.label, $wg__input_label, $scope0_reason, 1)}</b>`);
 	_script($scope0_id, "__tests__/template.marko_0");
 	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "__tests__/template.marko_0_p#7/fill", p);

@@ -1,11 +1,11 @@
 // template.marko
 _shells({
 	a2: "a2",
-	a4: "a4 a1;D%c%;<p><!> <!></p>",
+	a3: "a3 a1;D%c%;<p><!> <!></p>",
 	a: "a !a5; b%;<button>+</button><!><!>",
-	a3: [[[[
+	a4: [[[[
 		"Ta",
-		"a4",
+		"a3",
 		"a2"
 	]]], ";b%;<!><!><!>"]
 });
@@ -29,11 +29,11 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("caught");
-			}, 0, "a2");
+			}, 0, "a2", "a3");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
-	}, $scope0_id, "b", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a3"], $scope0_reason, 0);
+	}, $scope0_id, "b", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a4"], $scope0_reason, 0);
 	_script($scope0_id, "a5");
 	_patch_let($scope0_id, "a7", count);
 	_scope($scope0_id, {

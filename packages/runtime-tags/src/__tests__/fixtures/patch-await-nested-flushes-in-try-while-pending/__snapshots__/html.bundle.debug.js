@@ -77,7 +77,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope6_id = _scope_id();
 		_html("<em>failed</em>");
-	}, 0, "__tests__/template.marko_6*content");
+	}, 0, "__tests__/template.marko_6*content", "__tests__/template.marko_1*content");
 	_script($scope0_id, "__tests__/template.marko_0");
 	_patch_let($scope0_id, "__tests__/template.marko_0_count#8/fill", count);
 	_scope($scope0_id, {

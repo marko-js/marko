@@ -46,7 +46,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope_reason();
 			const $scope5_id = _scope_id();
 			_html("<p>oops</p>");
-		}, 0, "__tests__/template.marko_5*content");
+		}, 0, "__tests__/template.marko_5*content", "__tests__/template.marko_2*content");
 		_html("</section>");
 		$wi__input_promise__OR__input_msg && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2");
 	}, () => {

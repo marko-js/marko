@@ -42,7 +42,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $scope4_id = _scope_id();
 				_html(`<b>${_text_mark($scope4_id, "#text/0", err.message, 1, 4, 0)}</b>`);
 				_scope($scope4_id, {}, "__tests__/template.marko", "15:6");
-			}, "__tests__/template.marko_3*content", "__tests__/template.marko_4*content");
+			}, "__tests__/template.marko_3*content", "__tests__/template.marko_4*content", "__tests__/template.marko_2*content");
 			_write_if($scope0_reason, 0) && _scope($scope1_id, {}, "__tests__/template.marko", "9:2");
 			return 0;
 		}

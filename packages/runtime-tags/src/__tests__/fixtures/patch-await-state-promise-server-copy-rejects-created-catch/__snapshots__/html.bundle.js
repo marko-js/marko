@@ -1,13 +1,13 @@
 // template.marko
 const $setup = [[[
 	"Ta",
-	"a5",
+	"a3",
 	"a2"
 ]]];
 _shells({
 	a2: "a2",
-	a4: "a4;D%c%;<p><!>:<!></p>",
-	a5: [[[["Pa", "a4"], "a1"]], ";b%;<!><!><!>"],
+	a5: "a5;D%c%;<p><!>:<!></p>",
+	a3: [[[["Pa", "a5"], "a1"]], ";b%;<!><!><!>"],
 	a: [$setup, ";b%bD ;<!><!><b> </b>"]
 });
 var template_default = _template("a", (input) => {
@@ -32,9 +32,9 @@ var template_default = _template("a", (input) => {
 		const $scope3_id = _scope_id();
 		_html(`<em>${_text_mark($scope3_id, "a", err.message, 1, 4, 0)}</em>`);
 		_scope($scope3_id, {});
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_html(`<b>${_text_mark($scope0_id, "b", input.label, $wg__input_label, $scope0_reason, 1)}</b>`);
-	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "a3", p);
+	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "a4", p);
 	_scope($scope0_id, {
 		h: _write_if($scope0_reason, 1) && _unfilled_if($scope0_reason, 1) && $input_label__closures,
 		i: $p__closures

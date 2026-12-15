@@ -50,3 +50,15 @@ INSERT: b
 ```
 
 # Update `{"show":true}`
+```html
+<span>
+  done
+</span>
+```
+## Change
+```
+INSERT: em
+REMOVE: b
+REMOVE: em
+INSERT: span
+```

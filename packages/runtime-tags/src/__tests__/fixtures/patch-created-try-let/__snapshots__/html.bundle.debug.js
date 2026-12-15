@@ -30,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html("caught");
-			}, 0, "__tests__/template.marko_3*content");
+			}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_2*content");
 			_write_if($scope0_reason, 0) && _scope($scope1_id, {}, "__tests__/template.marko", "1:2");
 			return 0;
 		}

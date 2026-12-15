@@ -3,11 +3,11 @@ const $Row_content__walks = "b%c";
 const $Row_content__template = "<!><!><!>";
 _shells({
 	a3: "a3",
-	a6: "a6;D ;<span> </span>",
+	a4: "a4;D ;<span> </span>",
 	a: "a !a8;b%b ;<!><!><button class=bump>bump</button>",
-	a5: [[[[
+	a6: [[[[
 		">a>Ta",
-		"a6",
+		"a4",
 		"a3"
 	], "a10"]], `;${/*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Row_content__walks)};${/*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Row_content__template)}`]
 });
@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id(), $scope0_page = _page_render();
 	const filters = $global().data.filters;
 	let x = "1";
-	const Row = { content: _content("a4", ({ x }) => {
+	const Row = { content: _content("a5", ({ x }) => {
 		const $scope1_id = _scope_id(), $scope1_page = _page_render();
 		const $Row_content__x__closures = /* @__PURE__ */ new Set();
 		const $scope1_reason = _scope_reason(), $wi__x = _write_if($scope1_reason, 0);
@@ -32,7 +32,7 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("x");
-		}, 0, "a3");
+		}, 0, "a3", "a4");
 		_patch_write($scope1_id, "wd", x, 1);
 		_scope($scope1_id, {
 			d: ($scope1_page && _unfilled_if() || $wi__x) && x,
@@ -53,7 +53,7 @@ var template_default = _template("a", (input) => {
 			});
 			return 0;
 		}
-	}, $scope0_id, "a", 1, $scope0_page, 1, 0, 0, ["a5"]);
+	}, $scope0_id, "a", 1, $scope0_page, 1, 0, 0, ["a6"]);
 	_html(`<button class=bump>bump</button>${_el_mark($scope0_id, "b")}`);
 	_fill_global_subscribe("a7", $scope0_id);
 	_script($scope0_id, "a8");

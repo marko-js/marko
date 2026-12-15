@@ -1,12 +1,12 @@
 // template.marko
 const $setup = [[[
 	"Tb",
-	"a7",
+	"a8",
 	"",
-	"a3"
-]], ["a4"]];
+	"a4"
+]], ["a5"]];
 _shells({
-	a7: "a7 a2;b%;<!><!><!>",
+	a8: "a8 a3;b%;<!><!><!>",
 	a: [$setup, "; b%;<button>toggle</button><!><!>"]
 });
 var template_default = _template("a", (input) => {
@@ -37,23 +37,23 @@ var template_default = _template("a", (input) => {
 					_scope_reason();
 					_scope_id();
 					_html("<em>caught</em>");
-				}, 0, "a1");
+				}, 0, "a1", "a2");
 				_scope($scope2_id, {});
 				return 0;
 			}
 		}, $scope1_id, "a");
-		_subscribe($open__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
+		_subscribe($open__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a3");
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<b>loading</b>");
-	}, void 0, "a3");
-	_script($scope0_id, "a4");
-	_patch_let($scope0_id, "a6", open);
+	}, void 0, "a4");
+	_script($scope0_id, "a5");
+	_patch_let($scope0_id, "a7", open);
 	_scope($scope0_id, {
 		e: input.promise,
 		f: open,
 		g: $wi__input_promise && $input_promise__closures,
 		h: $open__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.promise, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a5", "e");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.promise, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a6", "e");
 }, 1);

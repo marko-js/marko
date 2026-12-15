@@ -37,7 +37,7 @@ var template_default = _template("a", (input) => {
 		const $scope4_id = _scope_id();
 		_html(`<s>${_text_mark($scope4_id, "a", e.message, 1, 4, 0)}</s>`);
 		_scope($scope4_id, {});
-	}, 0, "a1");
+	}, 0, "a1", "a2");
 	_html("</main>");
 	_scope($scope0_id, {});
 }, 1);

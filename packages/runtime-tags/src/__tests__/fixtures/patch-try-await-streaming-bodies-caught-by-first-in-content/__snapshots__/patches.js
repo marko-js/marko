@@ -1,33 +1,36 @@
 // PATCH
-[`a1 !;b%;<!><!><!>`, `a6 !a>c1;/ D l&;<button> </button>`]
+[`a4 Pa=a3 Pb=a2;b%b%;<!><!><!><!>`, `a3;D l%;<div id=first> </div><!><!>`, `a2;D l%;<div id=second> </div><!><!>`, `b2;b%;<!><!><!>`, `a1 !;b%;<!><!><!>`, `a6 !a>c1;/ D l&;<button> </button>`]
 {
   cAc: {
     ca: {
       cAa: [{
-        cAa: {
-          pa: 1,
-          pb: 1,
+          fa: "^^^a4",
           cAa: {
-            ta: "b",
-            bb: [{
-              o: {
-                Fa0: !0
-              }
-            }, "a1"]
-          },
-          cAb: {
-            ta: "b",
-            bb: [{
-              ca: {
+            pa: 1,
+            pb: 1,
+            cAa: {
+              ta: "b",
+              bb: [{
                 o: {
-                  Fc2: 1
+                  Fa0: !0
                 }
-              }
-            }, "a6"]
+              }, "a1"]
+            },
+            cAb: {
+              ta: "b",
+              bb: [{
+                ca: {
+                  o: {
+                    Fc2: 1
+                  }
+                }
+              }, "a6"]
+            }
           }
-        }
-      }, 1]
+        },
+        ["b2", "b1"]
+      ]
     }
   }
 }
-;F0I
+;F14C

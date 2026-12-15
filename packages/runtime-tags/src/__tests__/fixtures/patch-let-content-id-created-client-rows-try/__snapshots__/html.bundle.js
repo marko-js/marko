@@ -12,8 +12,8 @@ var card_default = _template("b", (input) => {
 // tags/outer.marko
 const $template = "<button>x</button><!><!>";
 const $walks = " b%c";
-const $setup = [[], ["c2"]];
-_shells({ c: "c !c2; b%;<button>x</button><!><!>" });
+const $setup = [[], ["c3"]];
+_shells({ c: "c !c3; b%;<button>x</button><!><!>" });
 var outer_default = _template("c", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
@@ -38,11 +38,11 @@ var outer_default = _template("c", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("error");
-		}, 0, "c1");
+		}, 0, "c1", "c2");
 		_scope($scope1_id, { d: $for_content__entry__closures });
 	}, 0, $scope0_id, "b");
-	_script($scope0_id, "c2");
-	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "c3", rows);
+	_script($scope0_id, "c3");
+	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "c4", rows);
 	_scope($scope0_id, {});
 });
 

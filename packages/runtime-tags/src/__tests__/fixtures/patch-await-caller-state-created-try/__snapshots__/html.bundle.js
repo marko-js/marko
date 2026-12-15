@@ -25,7 +25,7 @@ var show_await_default = _template("b", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("err");
-		}, 0, "b0");
+		}, 0, "b0", "b1");
 		_scope($scope1_id, {});
 	}, 1, 0, 1, 0, $scope0_reason, 0);
 });

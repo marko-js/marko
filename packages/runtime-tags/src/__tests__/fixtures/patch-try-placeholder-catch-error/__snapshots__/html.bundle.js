@@ -9,14 +9,14 @@ function check(title, fail) {
 }
 const $setup = [[[
 	"Ta",
-	"a9",
+	"a10",
 	"",
-	"a5"
+	"a6"
 ]]];
 _shells({
-	a8: "a8;D ;<em> </em>",
-	a9: [[[["Pa", "a8"]]], ";b%;<!><!><!>"],
-	a10: "a10;D ;<p> </p>",
+	a9: "a9;D ;<em> </em>",
+	a10: [[[["Pa", "a9"]]], ";b%;<!><!><!>"],
+	a4: "a4;D ;<p> </p>",
 	a: [$setup, ";b%;<!><!><!>"]
 });
 var template_default = _template("a", (input) => {
@@ -33,8 +33,8 @@ var template_default = _template("a", (input) => {
 			_html(`<em>${_text_mark($scope5_id, "a", v, _write_guard($scope0_reason, 3), $scope0_reason, 3)}</em>`);
 			_scope($scope5_id, {});
 		}, 1, 0, 1, 0, $scope0_reason, 3);
-		_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope3_id, "a4", 1);
-		$wi__input_slow && _subscribe(_unfilled_if($scope0_reason, 3) && $input_slow__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 3) && "a4", 0);
+		_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope3_id, "a5", 1);
+		$wi__input_slow && _subscribe(_unfilled_if($scope0_reason, 3) && $input_slow__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 3) && "a5", 0);
 		$wi__input_slow && _resume_branch($scope3_id);
 	}, () => {
 		_scope_reason();
@@ -50,14 +50,14 @@ var template_default = _template("a", (input) => {
 			const $scope4_id = _scope_id();
 			_html(`<p>${_text_mark($scope4_id, "a", err.message, _write_guard($scope4_reason, 0))}</p>`);
 			_write_if($scope4_reason, 0) && _scope($scope4_id, {});
-		}, 0, "a3");
+		}, 0, "a3", "a4");
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
-	}, void 0, "a5");
+	}, void 0, "a6");
 	_scope($scope0_id, {
 		d: input.title,
 		e: input.fail,
 		g: $wi__input_title && $input_title__closures,
 		h: $wi__input_fail && $input_fail__closures,
 		i: $wi__input_slow && _unfilled_if($scope0_reason, 3) && $input_slow__closures
-	}) || (_filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "xd", input.title, !_server_guard($scope0_reason, 1)) && _patch_subscribers($scope0_id, "a6", "d"), _filled_guard($scope0_reason, 2) && _patch_write($scope0_id, "xe", input.fail, !_server_guard($scope0_reason, 2)) && _patch_subscribers($scope0_id, "a7", "e"));
+	}) || (_filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "xd", input.title, !_server_guard($scope0_reason, 1)) && _patch_subscribers($scope0_id, "a7", "d"), _filled_guard($scope0_reason, 2) && _patch_write($scope0_id, "xe", input.fail, !_server_guard($scope0_reason, 2)) && _patch_subscribers($scope0_id, "a8", "e"));
 }, 1);

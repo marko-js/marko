@@ -1,13 +1,15 @@
 // PATCH
-[`a2 Ta=a4=a1`, `a4;D ;<p> </p>`, `b1;D%;<section><!></section>`]
+[`a3 Ta=a2=a1`, `a2;D ;<p> </p>`, `b1;D%;<section><!></section>`]
 {
   ca: {
     ba: [{
-      fa: "^^^a2",
+      fa: "^^^a3",
       cAa: {
         cAa: [{
-          ta: "b"
-        }, 1]
+            ta: "b"
+          },
+          ["a2", "a1"]
+        ]
       }
     }, "b1"]
   }
@@ -25,11 +27,13 @@
 {
   ca: {
     ba: [{
-      fa: "^^^a2",
+      fa: "^^^a3",
       cAa: {
         cAa: [{
-          ta: "d"
-        }, 1]
+            ta: "d"
+          },
+          ["a2", "a1"]
+        ]
       }
     }, "b1"]
   }

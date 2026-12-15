@@ -18,7 +18,7 @@ var field_default = _template("b", (input) => {
 function fail() {
 	throw new Error("caught");
 }
-_shells({ a: "a !a2;b%b ;<!><!><button>toggle</button>" });
+_shells({ a: "a !a3;b%b ;<!><!><button>toggle</button>" });
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
@@ -39,13 +39,13 @@ var template_default = _template("a", (input) => {
 				_patch_child_end();
 				_html(`<p>${_text_mark($scope3_id, "c", count)}</p>`);
 				_scope($scope3_id, { a: _existing_scope($childScope) });
-			}, 0, "a1");
+			}, 0, "a1", "a2");
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "a");
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a2");
-	_patch_let($scope0_id, "a3", show);
+	_script($scope0_id, "a3");
+	_patch_let($scope0_id, "a4", show);
 	_scope($scope0_id, { c: show });
 }, 1);

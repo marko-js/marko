@@ -33,7 +33,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("caught");
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_html(`</main>${_el_mark($scope0_id, "a", $wg__input_title)}`);
 	_scope($scope0_id, { f: $wi__input_title && _unfilled_if($scope0_reason, 0) && $input_title__closures });
 }, 1);

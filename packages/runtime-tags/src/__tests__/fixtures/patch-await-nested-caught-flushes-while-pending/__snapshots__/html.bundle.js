@@ -3,15 +3,15 @@ const $setup = [[[
 	"Tc",
 	"a12",
 	"",
-	"a6"
-]], ["a7"]];
+	"a7"
+]], ["a8"]];
 _shells({
 	a3: "a3",
-	a9: "a9;D%c%;<div id=inner><!> <!></div>",
-	a10: [[[["Pa", "a9"]]], ";b%;<!><!><!>"],
+	a10: "a10;D%c%;<div id=inner><!> <!></div>",
+	a4: [[[["Pa", "a10"]]], ";b%;<!><!><!>"],
 	a11: [[[[
 		"Tc",
-		"a10",
+		"a4",
 		"a3",
 		"a2"
 	]]], ";D%c%l%;<div id=outer><!> <!></div><!><!>"],
@@ -53,21 +53,21 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("<em>inner failed</em>");
-			}, "a2", "a3");
-			_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope2_id, "a4", $cg__input_msg);
-			_subscribe(_unfilled_if($scope0_reason, 3) && $input_msg__closures, _scope($scope2_id, {}), $cg__input_msg && "a4", $wg__input_outer || $wg__input_msg);
+			}, "a2", "a3", "a4");
+			_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope2_id, "a5", $cg__input_msg);
+			_subscribe(_unfilled_if($scope0_reason, 3) && $input_msg__closures, _scope($scope2_id, {}), $cg__input_msg && "a5", $wg__input_outer || $wg__input_msg);
 			$wg__input_outer || $wg__input_msg || _resume_branch($scope2_id);
 		}, 1, 0, 1, 0, $scope0_reason, 2);
-		_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope1_id, "a5", 1);
-		$wi__input_outer__OR__input_msg__OR__input_inner && _subscribe(_unfilled_if($scope0_reason, 2) && $input_outer__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 2) && "a5", 0);
+		_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope1_id, "a6", 1);
+		$wi__input_outer__OR__input_msg__OR__input_inner && _subscribe(_unfilled_if($scope0_reason, 2) && $input_outer__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 2) && "a6", 0);
 		$wi__input_outer__OR__input_msg__OR__input_inner && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>outer loading</em>");
-	}, void 0, "a6");
-	_script($scope0_id, "a7");
-	_patch_let($scope0_id, "a8", count);
+	}, void 0, "a7");
+	_script($scope0_id, "a8");
+	_patch_let($scope0_id, "a9", count);
 	_scope($scope0_id, {
 		i: count,
 		k: $wi__input_msg && _unfilled_if($scope0_reason, 3) && $input_msg__closures,

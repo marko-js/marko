@@ -1,23 +1,23 @@
 // template.marko
 const $setup = [[[
 	"Tc",
-	"a13",
+	"a7",
 	"a6"
-]], ["a7"]];
+]], ["a8"]];
 _shells({
 	a6: "a6",
-	a9: "a9;D%c%;<div id=inner><!> <!></div>",
-	a10: [[[["Pa", "a9"]]], ";b%;<!><!><!>"],
-	a11: [[[[
+	a10: "a10;D%c%;<div id=inner><!> <!></div>",
+	a11: [[[["Pa", "a10"]]], ";b%;<!><!><!>"],
+	a12: [[[[
 		"Tc",
-		"a10",
+		"a11",
 		"",
 		"a2"
 	]]], ";D%c%l%;<div id=outer><!> <!></div><!><!>"],
-	a12: [[[["Pa", "a11"]]], ";b%;<!><!><!>"],
-	a13: [[[[
+	a13: [[[["Pa", "a12"]]], ";b%;<!><!><!>"],
+	a7: [[[[
 		"Ta",
-		"a12",
+		"a13",
 		"",
 		"a5"
 	]]], ";b%;<!><!><!>"],
@@ -75,9 +75,9 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>failed</em>");
-	}, 0, "a6");
-	_script($scope0_id, "a7");
-	_patch_let($scope0_id, "a8", count);
+	}, 0, "a6", "a7");
+	_script($scope0_id, "a8");
+	_patch_let($scope0_id, "a9", count);
 	_scope($scope0_id, {
 		i: count,
 		k: $wi__input_msg && _unfilled_if($scope0_reason, 3) && $input_msg__closures,

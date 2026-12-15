@@ -5,14 +5,14 @@ function check(fail) {
 }
 const $setup = [[[
 	"Ta",
-	"a6",
+	"a5",
 	"a4",
 	"a3"
 ]]];
 _shells({
-	a5: "a5;D ;<em> </em>",
+	a6: "a6;D ;<em> </em>",
 	a4: "a4",
-	a6: [[[["Pb", "a5"]]], ";D l%;<p> </p><!><!>"],
+	a5: [[[["Pb", "a6"]]], ";D l%;<p> </p><!><!>"],
 	a: [$setup, ";D%;<main><!></main>"]
 });
 var template_default = _template("a", (input) => {
@@ -43,6 +43,6 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<s>caught</s>");
-	}, "a3", "a4");
+	}, "a3", "a4", "a5");
 	_html("</main>");
 }, 1);

@@ -45,7 +45,7 @@ var boundary_default = _template("b", (input) => {
 		const $scope2_id = _scope_id();
 		_html(`<p>${_text_mark($scope2_id, "a", err.message, 1, 4, 0)}</p>`);
 		_scope($scope2_id, {});
-	}, 0, "b1");
+	}, 0, "b1", "b2");
 	_scope($scope0_id, { e: $wi__input_content && _unfilled_if($scope0_reason, 0) && $input_content__closures });
 });
 

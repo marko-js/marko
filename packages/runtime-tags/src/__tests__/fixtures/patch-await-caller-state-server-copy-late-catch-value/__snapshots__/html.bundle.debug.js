@@ -34,7 +34,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 			_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope3_id, "__tests__/tags/show-await.marko_3_x#1:3/subscribe", $cg__input_promise);
 			_subscribe(_unfilled_if($scope0_reason, 0) && $await_content__x__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/show-await.marko", "4:6"), $cg__input_promise && "__tests__/tags/show-await.marko_3_x#1:3/subscribe", $wg__input_promise);
 			$wg__input_promise || _resume_branch($scope3_id);
-		}, 0, "__tests__/tags/show-await.marko_3*content");
+		}, 0, "__tests__/tags/show-await.marko_3*content", "__tests__/tags/show-await.marko_2*content");
 		_html(`<p>${_text_mark($scope1_id, "#text/1", x, $wg__input_promise, $scope0_reason, 0)}</p>`);
 		_scope($scope1_id, {
 			x,

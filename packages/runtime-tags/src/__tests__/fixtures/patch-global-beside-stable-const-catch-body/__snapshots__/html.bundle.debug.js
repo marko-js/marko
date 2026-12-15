@@ -25,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_html(`<em>${_text_mark($scope3_id, "#text/0", $global$1.brand + unit, $scope3_page)}</em>`);
 				_fill_global_subscribe("__tests__/template.marko_3_$global_brand#0:10_unit#1", $scope3_id, 1);
 				_scope($scope3_id, { unit }, "__tests__/template.marko", "8:6", { unit: "9:14" });
-			}, 0, "__tests__/template.marko_3*content");
+			}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_2*content");
 			_scope($scope1_id, {}, "__tests__/template.marko", "5:2");
 			return 0;
 		}

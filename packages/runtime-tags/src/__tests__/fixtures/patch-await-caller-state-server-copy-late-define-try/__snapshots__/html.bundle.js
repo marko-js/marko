@@ -6,10 +6,10 @@ const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Card_content__walks);
 const $setup$1 = [[["a>Pa", "b5"]]];
 _shells({
 	b2: "b2",
-	b4: "b4;D ;<b> </b>",
+	b3: "b3;D ;<b> </b>",
 	b5: [[[[
 		"Ta",
-		"b4",
+		"b3",
 		"b2",
 		"b1"
 	]]], ";b%bD ;<!><!><p> </p>"],
@@ -18,7 +18,7 @@ _shells({
 var show_await_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const Card = { content: _content("b3", ({ promise, label }) => {
+	const Card = { content: _content("b4", ({ promise, label }) => {
 		const $scope1_id = _scope_id();
 		const $Card_content__label__closures = /* @__PURE__ */ new Set();
 		const $scope1_reason = _scope_reason(), $cg__label = _client_guard($scope1_reason, 1), $wg__label = _write_guard($scope1_reason, 1), $wi__label = _write_if($scope1_reason, 1);
@@ -39,7 +39,7 @@ var show_await_default = _template("b", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("failed");
-			}, "b1", "b2");
+			}, "b1", "b2", "b3");
 			_html(`<p>${_text_mark($scope2_id, "b", x, _write_guard($scope1_reason, 0), $scope1_reason, 0)}</p>`);
 			_scope($scope2_id, {});
 		}, 1, 0, 0, 0, $scope1_reason, 0);

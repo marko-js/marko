@@ -14,17 +14,17 @@ const $setup = [[[
 	"Ta",
 	"a6",
 	"",
-	"a1"
-], ["Pb", "a2"]]];
+	"a2"
+], ["Pb", "a3"]]];
 _shells({
-	a2: "a2;D ;<p> </p>",
-	a3: "a3; ; ",
-	a4: "a4;D ;<p> </p>",
+	a3: "a3;D ;<p> </p>",
+	a4: "a4; ; ",
+	a5: "a5;D ;<p> </p>",
 	a0: "a0",
-	a5: [[[["Pa", "a4"], ["Pb", "a3"]]], ";b%b%;<!><!><!><!>"],
+	a1: [[[["Pa", "a5"], ["Pb", "a4"]]], ";b%b%;<!><!><!><!>"],
 	a6: [[[[
 		"Ta",
-		"a5",
+		"a1",
 		"a0"
 	]]], ";b%;<!><!><!>"],
 	a: [$setup, ";b%b%;<!><!><!><!>"]
@@ -53,7 +53,7 @@ var template_default = _template("a", (input) => {
 			const $scope4_id = _scope_id();
 			_html(`<b>${_text_mark($scope4_id, "a", err.message, 1, 4, 0)}</b>`);
 			_scope($scope4_id, {});
-		}, 0, "a0");
+		}, 0, "a0", "a1");
 	}, () => {
 		_scope_reason();
 		_scope_id();
@@ -61,7 +61,7 @@ var template_default = _template("a", (input) => {
 		_patch_child(0);
 		note_default({ label: "placeholder" });
 		_patch_child_end();
-	}, void 0, "a1");
+	}, void 0, "a2");
 	_await($scope0_id, "b", resolveAfter("after", 3), (v) => {
 		const $scope7_id = _scope_id();
 		_html(`<p>${_text_mark($scope7_id, "a", v, 0, 0, 0)}</p>`);

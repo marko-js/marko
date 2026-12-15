@@ -3,16 +3,16 @@ const $setup = [[[
 	"Tc",
 	"a14",
 	"",
-	"a6"
-], ["Pd", "a10"]], ["a8"]];
+	"a7"
+], ["Pd", "a11"]], ["a9"]];
 _shells({
 	a3: "a3",
-	a10: "a10;D%c%;<span id=last><!> <!></span>",
-	a11: "a11;D%c%;<div id=inner><!> <!></div>",
-	a12: [[[["Pa", "a11"]]], ";b%;<!><!><!>"],
+	a11: "a11;D%c%;<span id=last><!> <!></span>",
+	a12: "a12;D%c%;<div id=inner><!> <!></div>",
+	a4: [[[["Pa", "a12"]]], ";b%;<!><!><!>"],
 	a13: [[[[
 		"Tc",
-		"a12",
+		"a4",
 		"a3",
 		"a2"
 	]]], ";D%c%l%;<div id=outer><!> <!></div><!><!>"],
@@ -54,28 +54,28 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("<em>inner failed</em>");
-			}, "a2", "a3");
-			_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope2_id, "a4", $cg__input_msg);
-			_subscribe(_unfilled_if($scope0_reason, 3) && $input_msg__closures, _scope($scope2_id, {}), $cg__input_msg && "a4", $wg__input_outer || $wg__input_msg);
+			}, "a2", "a3", "a4");
+			_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope2_id, "a5", $cg__input_msg);
+			_subscribe(_unfilled_if($scope0_reason, 3) && $input_msg__closures, _scope($scope2_id, {}), $cg__input_msg && "a5", $wg__input_outer || $wg__input_msg);
 			$wg__input_outer || $wg__input_msg || _resume_branch($scope2_id);
 		}, 1, 0, 1, 0, $scope0_reason, 2);
-		_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope1_id, "a5", 1);
-		$wi__input_outer__OR__input_msg__OR__input_inner && _subscribe(_unfilled_if($scope0_reason, 2) && $input_outer__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 2) && "a5", 0);
+		_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope1_id, "a6", 1);
+		$wi__input_outer__OR__input_msg__OR__input_inner && _subscribe(_unfilled_if($scope0_reason, 2) && $input_outer__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 2) && "a6", 0);
 		$wi__input_outer__OR__input_msg__OR__input_inner && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>outer loading</em>");
-	}, void 0, "a6");
+	}, void 0, "a7");
 	_await($scope0_id, "d", input.last, (c) => {
 		const $scope5_id = _scope_id();
 		_html(`<span id=last>${_text_mark($scope5_id, "a", input.msg, $wg__input_msg, $scope0_reason, 3)} ${_text_mark($scope5_id, "b", c, $wg__input_last * 2, $scope0_reason, 5)}</span>`);
-		_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope5_id, "a7", $cg__input_msg);
-		_subscribe(_unfilled_if($scope0_reason, 3) && $input_msg__closures, _scope($scope5_id, { Cm: $wi__input_msg && 2 }), $cg__input_msg && "a7", $wg__input_msg || $wg__input_last);
+		_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope5_id, "a8", $cg__input_msg);
+		_subscribe(_unfilled_if($scope0_reason, 3) && $input_msg__closures, _scope($scope5_id, { Cm: $wi__input_msg && 2 }), $cg__input_msg && "a8", $wg__input_msg || $wg__input_last);
 		$wg__input_msg || $wg__input_last || _resume_branch($scope5_id);
 	}, 1, 0, 1, 0, $scope0_reason, 5);
-	_script($scope0_id, "a8");
-	_patch_let($scope0_id, "a9", count);
+	_script($scope0_id, "a9");
+	_patch_let($scope0_id, "a10", count);
 	_scope($scope0_id, {
 		k: count,
 		m: $wi__input_msg && _unfilled_if($scope0_reason, 3) && $input_msg__closures,

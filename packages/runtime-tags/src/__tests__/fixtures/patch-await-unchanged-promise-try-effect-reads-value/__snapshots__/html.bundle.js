@@ -3,22 +3,22 @@ const $template = "<p> </p><!><!>";
 const $walks = "D l%c";
 const $setup$1 = [[]];
 _shells({
-	b7: "b7",
+	b8: "b8",
 	b2: "b2",
-	b10: "b10,",
-	b11: [[[[
+	b3: "b3,",
+	b12: [[[[
 		"Ta",
-		"b10",
+		"b3",
 		"b2"
 	]]], ";b%;<!><!><!>"],
-	b12: "b12,",
+	b9: "b9,",
 	b13: [[[[
 		"Ta",
-		"b12",
-		"b7"
+		"b9",
+		"b8"
 	]]], ";b%;<!><!><!>"],
 	b: "b;D l%;<p> </p><!><!>",
-	b9: [[[["Pb", "b13"], ["Pa", "b11"]]], ";b%b%;<!><!><!><!>"]
+	b11: [[[["Pb", "b13"], ["Pa", "b12"]]], ";b%b%;<!><!><!><!>"]
 });
 var rows_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $cg__input_promise = _client_guard($scope0_reason, 2), $cg__input_label = _client_guard($scope0_reason, 1), $sg__input_promise = _server_guard($scope0_reason, 2), $wi__input_promise = _write_if($scope0_reason, 2);
@@ -42,7 +42,7 @@ var rows_default = _template("b", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("failed");
-			}, 0, "b2");
+			}, 0, "b2", "b3");
 			_scope($scope4_id, {
 				c: value,
 				i: $wi__input_promise && $await_content2__value__closures
@@ -55,24 +55,24 @@ var rows_default = _template("b", (input) => {
 			_try($scope2_id, "a", () => {
 				_scope_reason();
 				const $scope3_id = _scope_id(), $fg__input_label = _filled_guard($scope0_reason, 1), $fg__input_promise = _filled_guard($scope0_reason, 2);
-				_unfilled_if($scope0_reason, 1) && $cg__input_label && _patch_subscribe($scope3_id, "b4");
-				_unfilled_if($scope0_reason, 2) && $cg__input_promise && _patch_subscribe($scope3_id, "b5");
-				_script($scope3_id, "b3", 0, ($fg__input_label || $fg__input_promise) && ($cg__input_label || $cg__input_promise ? 2 : 1), (($fg__input_label ? " ^^^e" : "") + ($fg__input_promise ? " ^c" : "")).slice(1), "b6", $scope0_reason, 0);
-				_subscribe(_unfilled_if($scope0_reason, 2) && $await_content__value__closures, _subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), $cg__input_label && "b4", 0), $cg__input_promise && "b5", 0);
+				_unfilled_if($scope0_reason, 1) && $cg__input_label && _patch_subscribe($scope3_id, "b5");
+				_unfilled_if($scope0_reason, 2) && $cg__input_promise && _patch_subscribe($scope3_id, "b6");
+				_script($scope3_id, "b4", 0, ($fg__input_label || $fg__input_promise) && ($cg__input_label || $cg__input_promise ? 2 : 1), (($fg__input_label ? " ^^^e" : "") + ($fg__input_promise ? " ^c" : "")).slice(1), "b7", $scope0_reason, 0);
+				_subscribe(_unfilled_if($scope0_reason, 2) && $await_content__value__closures, _subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), $cg__input_label && "b5", 0), $cg__input_promise && "b6", 0);
 				_resume_branch($scope3_id);
 			}, void 0, () => {
 				_scope_reason();
 				_scope_id();
 				_html("failed");
-			}, 0, "b7");
+			}, 0, "b8", "b9");
 			_scope($scope2_id, {
 				c: value,
 				i: $wi__input_promise && $await_content__value__closures
 			});
 		}, 1, 0, 0, 0, $scope0_reason, 2);
-		$cg__input_promise && _patch_render($scope1_id, "b8");
+		$cg__input_promise && _patch_render($scope1_id, "b10");
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
-	}, 0, $scope0_id, "b", 1, 1, 1, 0, 0, "b9", 0, 0);
+	}, 0, $scope0_id, "b", 1, 1, 1, 0, 0, "b11", 0, 0);
 	_scope($scope0_id, {
 		e: input.label,
 		g: _write_if($scope0_reason, 1) && $input_label__closures

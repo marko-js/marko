@@ -59,7 +59,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					"#childScope/1": _existing_scope($childScope)
 				}, "__tests__/template.marko", "3:6"), _client_guard($scope0_reason, 2) && "__tests__/template.marko_2_input_promise#0:4/subscribe", 0);
 				_resume_branch($scope2_id);
-			}, void 0, () => {}, 0, "__tests__/template.marko_1_#text#0/catch");
+			}, void 0, () => {}, 0, "__tests__/template.marko_1_#text#0/catch", "__tests__/template.marko_2*content");
 			$wi__input_show__OR__input_promise && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:4");
 			return 0;
 		}

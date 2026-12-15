@@ -37,7 +37,7 @@ var template_default = _template("a", (input) => {
 		}, 0, $scope2_id, "a", 1, 1, 1, 0, 0, "a1", 0, 0);
 		_unfilled_if() && _patch_write($scope2_id, "wb", unit, 1);
 		_scope($scope2_id, { b: _unfilled_if() && unit });
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_script($scope0_id, "a5", 0);
 	_scope($scope0_id, { e: $wi__input_late && _unfilled_if($scope0_reason, 0) && $input_late__closures });
 }, 1);

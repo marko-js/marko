@@ -42,7 +42,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 				_scope_reason();
 				const $scope5_id = _scope_id();
 				_html("inner");
-			}, 0, "__tests__/tags/show-await.marko_5*content");
+			}, 0, "__tests__/tags/show-await.marko_5*content", "__tests__/tags/show-await.marko_3*content");
 			_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope2_id, "__tests__/tags/show-await.marko_2_input_label#0:4/subscribe", $cg__input_label);
 			_subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope2_id, { _: $wi__input_label && _scope_with_id($scope1_id) }, "__tests__/tags/show-await.marko", "2:4"), $cg__input_label && "__tests__/tags/show-await.marko_2_input_label#0:4/subscribe", $wg__input_label);
 			$wg__input_label || _resume_branch($scope2_id);
@@ -50,7 +50,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html("failed");
-		}, 0, "__tests__/tags/show-await.marko_4*content");
+		}, 0, "__tests__/tags/show-await.marko_4*content", "__tests__/tags/show-await.marko_2*content");
 		_html(`<p>${_text_mark($scope1_id, "#text/1", x, _write_guard($scope0_reason, 0), $scope0_reason, 0)}</p>`);
 		_scope($scope1_id, {}, "__tests__/tags/show-await.marko", "1:2");
 	}, 1, 0, 1, 0, $scope0_reason, 0);

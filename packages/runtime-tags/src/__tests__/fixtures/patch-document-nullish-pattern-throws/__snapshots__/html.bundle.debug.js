@@ -63,7 +63,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html("<b>rest</b>");
-	}, 0, "__tests__/template.marko_4*content");
+	}, 0, "__tests__/template.marko_4*content", "__tests__/template.marko_1*content");
 	_try($scope0_id, "#text/1", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
@@ -82,6 +82,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope5_id = _scope_id();
 		_html("<b>param</b>");
-	}, 0, "__tests__/template.marko_5*content");
+	}, 0, "__tests__/template.marko_5*content", "__tests__/template.marko_2*content");
 	_scope($scope0_id, { "ClosureScopes:input_item/5": $wi__input_item && _unfilled_if($scope0_reason, 0) && $input_item__closures }, "__tests__/template.marko", 0);
 }, 1);

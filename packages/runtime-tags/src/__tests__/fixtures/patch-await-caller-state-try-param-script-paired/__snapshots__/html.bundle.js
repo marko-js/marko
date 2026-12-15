@@ -29,7 +29,7 @@ var show_await_default = _template("b", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("failed");
-		}, 0, "b2");
+		}, 0, "b2", "b3");
 		_scope($scope1_id, {});
 	}, 1, 0, 1, 0, $scope0_reason, 0);
 	_scope($scope0_id, {

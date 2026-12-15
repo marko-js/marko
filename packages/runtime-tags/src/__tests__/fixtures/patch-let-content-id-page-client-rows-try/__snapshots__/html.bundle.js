@@ -10,7 +10,7 @@ var card_default = _template("b", (input) => {
 });
 
 // template.marko
-_shells({ a: "a !a4; b%;<button>x</button><!><!>" });
+_shells({ a: "a !a5; b%;<button>x</button><!><!>" });
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0), $wi__input_label = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
@@ -44,13 +44,13 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("error");
-		}, 0, "a3");
+		}, 0, "a3", "a4");
 		_scope($scope2_id, { i: $for_content__field__closures });
 	}, 0, $scope0_id, "b");
-	_script($scope0_id, "a4");
-	_patch_let($scope0_id, "a6", rows);
+	_script($scope0_id, "a5");
+	_patch_let($scope0_id, "a7", rows);
 	_scope($scope0_id, {
 		e: input.label,
 		h: $wi__input_label && $input_label__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a5", "e");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a6", "e");
 }, 1);

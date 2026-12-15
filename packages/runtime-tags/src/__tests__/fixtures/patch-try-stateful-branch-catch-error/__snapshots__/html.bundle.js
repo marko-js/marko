@@ -1,5 +1,5 @@
 // template.marko
-_shells({ a: "a !a3; b%;<button>toggle</button><!><!>" });
+_shells({ a: "a !a4; b%;<button>toggle</button><!><!>" });
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_title = _write_guard($scope0_reason, 0), $wg__input_p = _write_guard($scope0_reason, 1), $wi__input_p = _write_if($scope0_reason, 1), $wi__input_title = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
@@ -27,18 +27,18 @@ var template_default = _template("a", (input) => {
 				_html(`<p>${_text_mark($scope2_id, "a", input.title, $wg__input_title)} ${_text_mark($scope2_id, "b", err.message, $wg__err_message * 2)}</p>`);
 				_client_guard($scope0_reason, 0) && _patch_render($scope2_id, "a0");
 				_subscribe($wi__input_title && $input_title__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_title || $wg__err_message);
-			}, 0, "a2");
+			}, 0, "a2", "a3");
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "b");
-	_script($scope0_id, "a3");
-	_patch_let($scope0_id, "a6", show);
+	_script($scope0_id, "a4");
+	_patch_let($scope0_id, "a7", show);
 	_scope($scope0_id, {
 		e: input.title,
 		f: input.p,
 		g: show,
 		h: $wi__input_title && $input_title__closures,
 		i: $wi__input_p && $input_p__closures
-	}) || (_filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.title, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a4", "e"), _filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "xf", input.p, !_server_guard($scope0_reason, 1)) && _patch_subscribers($scope0_id, "a5", "f"));
+	}) || (_filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.title, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a5", "e"), _filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "xf", input.p, !_server_guard($scope0_reason, 1)) && _patch_subscribers($scope0_id, "a6", "f"));
 }, 1);

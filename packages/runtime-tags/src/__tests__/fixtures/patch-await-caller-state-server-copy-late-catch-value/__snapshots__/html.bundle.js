@@ -3,10 +3,10 @@ const $template = "<!><!><!>";
 const $setup$1 = [[["Pa", "b5"]]];
 _shells({
 	b2: "b2",
-	b4: "b4;D ;<b> </b>",
+	b3: "b3;D ;<b> </b>",
 	b5: [[[[
 		"Ta",
-		"b4",
+		"b3",
 		"b2"
 	]]], ";b%bD ;<!><!><p> </p>"],
 	b: [$setup$1, ";b%;<!><!><!>"]
@@ -18,7 +18,7 @@ var show_await_default = _template("b", (input) => {
 	_await($scope0_id, "a", input.promise, (x) => {
 		const $scope1_id = _scope_id();
 		const $await_content__x__closures = /* @__PURE__ */ new Set();
-		_filled_guard($scope0_reason, 0) && _patch_write($scope1_id, "xd", x, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope1_id, "b3", "d");
+		_filled_guard($scope0_reason, 0) && _patch_write($scope1_id, "xd", x, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope1_id, "b4", "d");
 		_try($scope1_id, "a", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
@@ -33,7 +33,7 @@ var show_await_default = _template("b", (input) => {
 			_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope3_id, "b0", $cg__input_promise);
 			_subscribe(_unfilled_if($scope0_reason, 0) && $await_content__x__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }), $cg__input_promise && "b0", $wg__input_promise);
 			$wg__input_promise || _resume_branch($scope3_id);
-		}, 0, "b2");
+		}, 0, "b2", "b3");
 		_html(`<p>${_text_mark($scope1_id, "b", x, $wg__input_promise, $scope0_reason, 0)}</p>`);
 		_scope($scope1_id, {
 			d: x,

@@ -3,15 +3,15 @@ const $setup = [[[
 	"Ta",
 	"a6",
 	"",
-	"a3"
+	"a4"
 ]]];
 _shells({
-	a4: "a4;D ;<span> </span>",
+	a5: "a5;D ;<span> </span>",
 	a2: "a2",
-	a5: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
+	a3: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
 	a6: [[[[
 		"Ta",
-		"a5",
+		"a3",
 		"a2",
 		"a1"
 	]]], ";b%;<!><!><!>"],
@@ -45,13 +45,13 @@ var template_default = _template("a", (input) => {
 			const $scope5_id = _scope_id();
 			_html(`<em>${_text_mark($scope5_id, "a", err.message, 1, 4, 0)}</em>`);
 			_scope($scope5_id, {});
-		}, "a1", "a2");
+		}, "a1", "a2", "a3");
 		$wi__input_promise && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("outer");
-	}, void 0, "a3");
+	}, void 0, "a4");
 	_html("</main>");
 	_scope($scope0_id, { e: $wi__input_promise && _unfilled_if($scope0_reason, 0) && $input_promise__closures });
 }, 1);

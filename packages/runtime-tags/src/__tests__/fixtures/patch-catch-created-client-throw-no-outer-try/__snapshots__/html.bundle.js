@@ -39,6 +39,6 @@ var template_default = _template("a", (input) => {
 		_script($scope2_id, "a0");
 		_patch_let($scope2_id, "a1", open);
 		_scope($scope2_id, { c: open });
-	}, 0, "a3");
+	}, 0, "a3", "a4");
 	_scope($scope0_id, { e: $wi__input_fail && _unfilled_if($scope0_reason, 0) && $input_fail__closures });
 }, 1);

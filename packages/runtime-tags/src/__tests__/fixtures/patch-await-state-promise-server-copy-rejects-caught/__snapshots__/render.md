@@ -61,5 +61,7 @@ INSERT: em
 ```
 ## Change
 ```
+REMOVE: em
+INSERT: em
 UPDATE: b::text "a" => "b"
 ```

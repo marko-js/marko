@@ -3,7 +3,9 @@
 {
   "PatchDynamicTag:#text/0": ["packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-catch-error/tags/card.marko", "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-catch-error/template.marko_1*content"],
   "PatchChild:BranchScopes:#text/0": {
-    "PatchChild:BranchScopes:#text/1": [{}, 1],
+    "PatchChild:BranchScopes:#text/1": [{},
+      ["packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-catch-error/tags/card.marko_3*content", "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-catch-error/tags/card.marko_1*content"]
+    ],
     "PatchSetupValues:": {
       "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-catch-error/tags/card.marko_0_fail#5/fill": !1
     },
@@ -19,7 +21,9 @@
 {
   "PatchDynamicTag:#text/0": ["packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-catch-error/tags/card.marko", "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-catch-error/template.marko_1*content"],
   "PatchChild:BranchScopes:#text/0": {
-    "PatchChild:BranchScopes:#text/1": [{}, 1],
+    "PatchChild:BranchScopes:#text/1": [{},
+      ["packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-catch-error/tags/card.marko_3*content", "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-catch-error/tags/card.marko_1*content"]
+    ],
     "PatchSetupValues:": {
       "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-catch-error/tags/card.marko_0_fail#5/fill": !1
     },

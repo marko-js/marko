@@ -20,7 +20,7 @@ var widget_default = _template("b", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>bad</em>");
-	}, 0, "b0");
+	}, 0, "b0", "b1");
 });
 
 // template.marko

@@ -33,7 +33,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 			_scope_reason();
 			const $scope3_id = _scope_id();
 			_html("failed");
-		}, 0, "__tests__/tags/show-await.marko_3*content");
+		}, 0, "__tests__/tags/show-await.marko_3*content", "__tests__/tags/show-await.marko_2*content");
 		_scope($scope1_id, {
 			x,
 			"ClosureScopes:x/6": _write_if($scope0_reason, 1) && $await_content__x__closures

@@ -27,7 +27,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html("Unavailable");
-			}, 0, "__tests__/template.marko_3*content");
+			}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_2*content");
 			_scope($scope1_id, {}, "__tests__/template.marko", "6:4");
 			return 0;
 		}

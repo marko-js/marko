@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("caught");
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_1*content");
 	_html(`</main>${_el_mark($scope0_id, "#main/0", $wg__input_title)}`);
 	_scope($scope0_id, { "ClosureScopes:input_title/5": $wi__input_title && _unfilled_if($scope0_reason, 0) && $input_title__closures }, "__tests__/template.marko", 0);
 }, 1);

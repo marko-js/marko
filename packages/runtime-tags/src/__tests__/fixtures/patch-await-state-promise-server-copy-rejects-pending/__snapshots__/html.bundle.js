@@ -1,13 +1,13 @@
 // template.marko
 const $setup = [[[
 	"Tb",
-	"a6",
+	"a3",
 	"a2"
-]], ["a3"]];
+]], ["a4"]];
 _shells({
 	a2: "a2",
-	a5: "a5;D%c%;<p><!>:<!></p>",
-	a6: [[[["Pa", "a5"], "a1"]], ";b%;<!><!><!>"],
+	a6: "a6;D%c%;<p><!>:<!></p>",
+	a3: [[[["Pa", "a6"], "a1"]], ";b%;<!><!><!>"],
 	a: [$setup, "; b%bD ;<button>hang</button><!><b> </b>"]
 });
 var template_default = _template("a", (input) => {
@@ -32,10 +32,10 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>caught</em>");
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_html(`<b>${_text_mark($scope0_id, "c", input.label, $wg__input_label, $scope0_reason, 1)}</b>`);
-	_script($scope0_id, "a3");
-	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "a4", p);
+	_script($scope0_id, "a4");
+	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "a5", p);
 	_scope($scope0_id, {
 		i: _write_if($scope0_reason, 1) && _unfilled_if($scope0_reason, 1) && $input_label__closures,
 		j: $p__closures

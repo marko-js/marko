@@ -31,10 +31,10 @@ const $setup = [
 ];
 _shells({
 	a1: "a1",
-	a4: "a4;D ;<p> </p>",
-	a2: [[[[
+	a2: "a2;D ;<p> </p>",
+	a3: [[[[
 		"Ta",
-		"a4",
+		"a2",
 		"a1"
 	]]]],
 	a: [$setup, `;${((_w0) => `b/${_w0}&b`)("b%c")};${((_w0) => `<!>${_w0}<!>`)($template)}`]
@@ -47,7 +47,7 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id($scope0_id, "a", 0);
 	wrap_default({
 		show: input.show,
-		content: _content_resume("a2", () => {
+		content: _content_resume("a3", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_try($scope1_id, "a", () => {
@@ -61,7 +61,7 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("failed");
-			}, 0, "a1");
+			}, 0, "a1", "a2");
 			$wi__input_show__OR__input_id && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 		}, $scope0_id)
 	});
@@ -70,5 +70,5 @@ var template_default = _template("a", (input) => {
 		e: _write_if($scope0_reason, 1) && ($ui__input_show || _unfilled_if($scope0_reason, 2)) && input.id,
 		f: _write_if($scope0_reason, 2) && $input_id__closures,
 		a: _existing_scope($childScope)
-	}) || _filled_guard($scope0_reason, 2) && $ui__input_show && _patch_write($scope0_id, "xe", input.id, !_server_guard($scope0_reason, 2)) && _client_guard($scope0_reason, 1) && _patch_subscribers($scope0_id, "a3", "e");
+	}) || _filled_guard($scope0_reason, 2) && $ui__input_show && _patch_write($scope0_id, "xe", input.id, !_server_guard($scope0_reason, 2)) && _client_guard($scope0_reason, 1) && _patch_subscribers($scope0_id, "a4", "e");
 }, 1);

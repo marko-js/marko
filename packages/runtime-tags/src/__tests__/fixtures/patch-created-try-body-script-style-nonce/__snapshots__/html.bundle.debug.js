@@ -33,7 +33,7 @@ var holder_default = _template("__tests__/tags/holder.marko", (input) => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html("failed");
-			}, 0, "__tests__/tags/holder.marko_3*content");
+			}, 0, "__tests__/tags/holder.marko_3*content", "__tests__/tags/holder.marko_2*content");
 			$wi__input_show__OR__input_attrs && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/holder.marko", "1:2");
 			return 0;
 		}

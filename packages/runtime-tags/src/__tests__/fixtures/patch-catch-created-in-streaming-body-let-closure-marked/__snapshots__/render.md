@@ -15,7 +15,8 @@ loading
 ```
 ## Change
 ```
-UPDATE: i::text "a" => "M"
+REMOVE: i
+INSERT: i
 ```
 
 # Update

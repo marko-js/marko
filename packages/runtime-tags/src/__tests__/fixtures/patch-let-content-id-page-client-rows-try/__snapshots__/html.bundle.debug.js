@@ -50,7 +50,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html("error");
-		}, 0, "__tests__/template.marko_4*content");
+		}, 0, "__tests__/template.marko_4*content", "__tests__/template.marko_3*content");
 		_scope($scope2_id, { "ClosureScopes:field/8": $for_content__field__closures }, "__tests__/template.marko", "8:2");
 	}, 0, $scope0_id, "#text/1");
 	_script($scope0_id, "__tests__/template.marko_0");

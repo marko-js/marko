@@ -14,13 +14,13 @@ function check(fail) {
 withLoadAssets(() => child_default, "a", flush, "_a");
 const $setup = [[[
 	"Tb",
-	"b6",
+	"b4",
 	"b3",
 	"b2"
-]], ["b4"]];
+]], ["b5"]];
 _shells({
 	b3: "b3",
-	b6: "b6 b1;D l%;<p> </p><!><!>",
+	b4: "b4 b1;D l%;<p> </p><!><!>",
 	b: [$setup, "; b%;<button>open</button><!><!>"]
 });
 var template_default = _template("b", (input) => {
@@ -45,9 +45,9 @@ var template_default = _template("b", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<b>caught</b>");
-	}, "b2", "b3");
-	_script($scope0_id, "b4");
-	_patch_let($scope0_id, "b5", open);
+	}, "b2", "b3", "b4");
+	_script($scope0_id, "b5");
+	_patch_let($scope0_id, "b6", open);
 	_scope($scope0_id, {
 		g: _write_if($scope0_reason, 0) && _unfilled_if($scope0_reason, 0) && $input_fail__closures,
 		h: $open__closures

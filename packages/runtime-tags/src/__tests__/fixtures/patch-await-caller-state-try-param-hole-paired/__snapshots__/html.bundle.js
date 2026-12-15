@@ -32,7 +32,7 @@ var show_await_default = _template("b", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("failed");
-		}, 0, "b3");
+		}, 0, "b3", "b4");
 		$wi__input_promise__OR__input_label && _scope($scope1_id, {
 			c: $wi__input_label && $ui__input_promise__OR__input_label && x,
 			g: $wi__input_promise && $ui__input_promise__OR__input_label && $await_content__x__closures

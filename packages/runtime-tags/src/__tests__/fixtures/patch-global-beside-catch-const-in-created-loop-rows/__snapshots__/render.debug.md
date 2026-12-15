@@ -31,8 +31,9 @@ INSERT: em:nth-of-type(1), em:nth-of-type(2)
 ```
 ## Change
 ```
-UPDATE: em:nth-of-type(1)::text "pkm" => "qkm"
-UPDATE: em:nth-of-type(2)::text "pkm" => "qkm"
+REMOVE: em
+REMOVE: em
+INSERT: em:nth-of-type(1), em:nth-of-type(2)
 ```
 
 # Update assertText
@@ -48,8 +49,9 @@ UPDATE: em:nth-of-type(2)::text "pkm" => "qkm"
 ```
 ## Change
 ```
-UPDATE: em:nth-of-type(1)::text "qkm" => "rkm"
-UPDATE: em:nth-of-type(2)::text "qkm" => "rkm"
+REMOVE: em
+REMOVE: em
+INSERT: em:nth-of-type(1), em:nth-of-type(2)
 ```
 
 # Update assertText

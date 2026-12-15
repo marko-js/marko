@@ -30,7 +30,7 @@ var show_await_default = _template("b", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("error");
-		}, 0, "b2");
+		}, 0, "b2", "b3");
 		$wi__input_promise && _scope($scope1_id, { f: _unfilled_if($scope0_reason, 0) && $await_content__x__closures });
 	}, 1, 0, 1, 0, $scope0_reason, 0);
 	_scope($scope0_id, { e: $wi__input_promise && _unfilled_if($scope0_reason, 0) && $input_promise__closures });

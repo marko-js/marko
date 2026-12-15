@@ -1,4 +1,5 @@
 // PATCH
+`a4;D ;<span> </span>`
 {
   $: {
     data: {
@@ -10,13 +11,19 @@
   },
   ca: {
     cAa: [{
-      ia2: "^^d"
-    }, 1]
+        s: {
+          Sa1: 0
+        },
+        ia2: "^^d"
+      },
+      ["a4", "a3"]
+    ]
   },
   xd: "b"
 }
+;BgI
 
-// PATCH
+// PATCH holding BgI
 {
   $: {
     data: {
@@ -28,8 +35,13 @@
   },
   ca: {
     cAa: [{
-      ia2: "^^d"
-    }, 1]
+        s: {
+          Sa1: 0
+        },
+        ia2: "^^d"
+      },
+      ["a4", "a3"]
+    ]
   },
   xd: "c"
 }

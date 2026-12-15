@@ -119,7 +119,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope6_id = _scope_id();
 			_html(`<p>${_text_mark($scope6_id, "#text/0", err.message, 1, 4, 0)}</p>`);
 			_scope($scope6_id, {}, "__tests__/template.marko", "20:8");
-		}, 0, "__tests__/template.marko_6*content");
+		}, 0, "__tests__/template.marko_6*content", "__tests__/template.marko_2*content");
 		_html("</section>");
 		$wi__input_promise__OR__input_msg__OR__input_show__OR__input_promise && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:2");
 	}, () => {

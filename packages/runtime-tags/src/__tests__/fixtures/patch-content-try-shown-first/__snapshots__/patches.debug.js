@@ -6,8 +6,10 @@
       "PatchDynamicTag:#text/0": "^^^packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_1*content",
       "PatchChild:BranchScopes:#text/0": {
         "PatchChild:BranchScopes:#text/0": [{
-          "PatchText:#text/0": "b"
-        }, 1]
+            "PatchText:#text/0": "b"
+          },
+          ["packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_2*content", "packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_3*content"]
+        ]
       }
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/tags/wrap.marko_1*shell"]
   }
@@ -28,8 +30,10 @@
       "PatchDynamicTag:#text/0": "^^^packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_1*content",
       "PatchChild:BranchScopes:#text/0": {
         "PatchChild:BranchScopes:#text/0": [{
-          "PatchText:#text/0": "d"
-        }, 1]
+            "PatchText:#text/0": "d"
+          },
+          ["packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_2*content", "packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_3*content"]
+        ]
       }
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/tags/wrap.marko_1*shell"]
   }

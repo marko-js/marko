@@ -64,7 +64,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<strong>caught</strong>");
-	}, 0, "a3");
+	}, 0, "a3", "a4");
 	_html(`<button class=fail>fail</button>${_el_mark($scope0_id, "b")}<button class=call>${_text_mark($scope0_id, "d", shown, 1, 0, 0)}</button>${_el_mark($scope0_id, "c")}`);
 	_script($scope0_id, "a7");
 	_patch_let($scope0_id, "a8", held);

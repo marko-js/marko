@@ -36,7 +36,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html("x");
-		}, 0, "__tests__/template.marko_4*content");
+		}, 0, "__tests__/template.marko_4*content", "__tests__/template.marko_2*content");
 		_patch_write($scope1_id, "PatchWrite:x", x, 1);
 		_scope($scope1_id, {
 			x: ($scope1_page && _unfilled_if() || $wi__x) && x,

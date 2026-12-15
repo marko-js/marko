@@ -3,14 +3,14 @@ const $setup = [[[
 	"Ta",
 	"a6",
 	"",
-	"a3"
+	"a4"
 ]]];
 _shells({
 	a1: "a1",
-	a4: "a4;D ;<span> </span>",
+	a2: "a2;D ;<span> </span>",
 	a5: [[[[
 		"Ta",
-		"a4",
+		"a2",
 		"a1"
 	]]], ";b%;<!><!><!>"],
 	a6: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
@@ -39,17 +39,17 @@ var template_default = _template("a", (input) => {
 				const $scope5_id = _scope_id();
 				_html(`<em>${_text_mark($scope5_id, "a", err.message, 1, 4, 0)}</em>`);
 				_scope($scope5_id, {});
-			}, 0, "a1");
+			}, 0, "a1", "a2");
 			$wi__input_promise && _scope($scope3_id, { f: _unfilled_if($scope0_reason, 0) && $await_content__value__closures });
 		}, 1, 0, 1, 0, $scope0_reason, 0);
-		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "a2", 1);
-		$wi__input_promise && _subscribe(_unfilled_if($scope0_reason, 0) && $input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_promise && "a2", 0);
+		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "a3", 1);
+		$wi__input_promise && _subscribe(_unfilled_if($scope0_reason, 0) && $input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_promise && "a3", 0);
 		$wi__input_promise && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a3");
+	}, void 0, "a4");
 	_html("</main>");
 	_scope($scope0_id, { e: $wi__input_promise && _unfilled_if($scope0_reason, 0) && $input_promise__closures });
 }, 1);

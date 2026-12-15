@@ -3,17 +3,17 @@ const $setup = [[[
 	"Ta",
 	"a9",
 	"",
-	"a4"
-]], ["a5"]];
+	"a5"
+]], ["a6"]];
 _shells({
-	a7: "a7;D ;<b> </b>",
+	a8: "a8;D ;<b> </b>",
 	a1: "a1",
-	a8: [[[["Pa", "a7"]]], ";b%;<!><!><!>"],
+	a2: [[[["Pa", "a8"]]], ";b%;<!><!><!>"],
 	a9: [[[[
 		"Ta",
-		"a8",
+		"a2",
 		"a1"
-	], "a3"]], ";D%b%;<div><!><!></div>"],
+	], "a4"]], ";D%b%;<div><!><!></div>"],
 	a: [$setup, ";D%b ;<main><!><button>x</button></main>"]
 });
 var template_default = _template("a", (input) => {
@@ -43,18 +43,18 @@ var template_default = _template("a", (input) => {
 			const $scope5_id = _scope_id();
 			_html(`<s>${_text_mark($scope5_id, "a", e.message, 1, 4, 0)}</s>`);
 			_scope($scope5_id, {});
-		}, 0, "a1");
+		}, 0, "a1", "a2");
 		_if(() => {}, $scope1_id, "b");
 		_html("</div>");
-		_subscribe($pending__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a3");
+		_subscribe($pending__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a4");
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<i>loading</i>");
-	}, void 0, "a4");
+	}, void 0, "a5");
 	_html(`<button>x</button>${_el_mark($scope0_id, "b")}</main>`);
-	_script($scope0_id, "a5");
-	_patch_let($scope0_id, "a6", pending);
+	_script($scope0_id, "a6");
+	_patch_let($scope0_id, "a7", pending);
 	_scope($scope0_id, {
 		g: $wi__input_a && _unfilled_if($scope0_reason, 0) && $input_a__closures,
 		h: $pending__closures

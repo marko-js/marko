@@ -2,13 +2,13 @@
 const $template = "<!><!><!>";
 const $setup$1 = [[[
 	"Ta",
-	"b4",
+	"b3",
 	"b2"
 ]]];
 _shells({
-	b3: "b3;D%c%;<em><!> <!></em>",
+	b4: "b4;D%c%;<em><!> <!></em>",
 	b2: "b2",
-	b4: [[[["Pa", "b3"]]], ";b%;<!><!><!>"],
+	b3: [[[["Pa", "b4"]]], ";b%;<!><!><!>"],
 	b: [$setup$1, ";b%;<!><!><!>"]
 });
 var catcher_default = _template("b", (input) => {
@@ -29,7 +29,7 @@ var catcher_default = _template("b", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<s>caught</s>");
-	}, 0, "b2");
+	}, 0, "b2", "b3");
 });
 
 // template.marko

@@ -17,4 +17,4 @@ const $input_label = /*@__PURE__*/ _const(3, ($scope) => {
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
 const $catch_content = _content$1("a0", "<b> </b>", "D ", 0, $catch_content__$params);
 const $placeholder_content__setup = ($scope) => $input_label($scope.a, "placeholder");
-const $placeholder_content = _content$1("a1", $template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D l"), $placeholder_content__setup);
+const $placeholder_content = _content$1("a2", $template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D l"), $placeholder_content__setup);

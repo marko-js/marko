@@ -5,13 +5,13 @@ function load() {
 	return renders === 2 || renders === 3 ? rejectAfter(/* @__PURE__ */ new Error("boom")) : resolveAfter("done");
 }
 _shells({
-	a3: "a3;D ;<span> </span>",
+	a4: "a4;D ;<span> </span>",
 	a1: "a1",
-	a4: [[[["Pa", "a3"]]], ";b%;<!><!><!>"],
+	a2: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
 	a: "a;b%;<!><!><!>",
-	a2: [[[[
+	a3: [[[[
 		"Ta",
-		"a4",
+		"a2",
 		"a1",
 		"a0"
 	]]], ";b%;<!><!><!>"]
@@ -39,10 +39,10 @@ var template_default = _template("a", (input) => {
 				const $scope4_id = _scope_id();
 				_html(`<b>${_text_mark($scope4_id, "a", err.message, 1, 4, 0)}</b>`);
 				_scope($scope4_id, {});
-			}, "a0", "a1");
+			}, "a0", "a1", "a2");
 			_write_if($scope0_reason, 0) && _scope($scope1_id, {});
 			return 0;
 		}
-	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a2"], $scope0_reason, 0);
+	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a3"], $scope0_reason, 0);
 	_scope($scope0_id, {});
 }, 1);

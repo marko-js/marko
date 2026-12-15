@@ -32,7 +32,7 @@ var show_await_default = _template("b", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("failed");
-		}, 0, "b4");
+		}, 0, "b4", "b5");
 		_scope($scope1_id, {
 			d: x,
 			g: _write_if($scope0_reason, 1) && $await_content__x__closures

@@ -30,7 +30,7 @@ var catcher_default = _template("__tests__/tags/catcher.marko", (input) => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("<s>caught</s>");
-	}, 0, "__tests__/tags/catcher.marko_2*content");
+	}, 0, "__tests__/tags/catcher.marko_2*content", "__tests__/tags/catcher.marko_1*content");
 });
 
 // template.marko

@@ -53,6 +53,6 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("caught");
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_scope($scope0_id, { g: $wi__input_title && _unfilled_if($scope0_reason, 2) && $input_title__closures });
 }, 1);

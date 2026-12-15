@@ -70,7 +70,7 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("<b>failed</b>");
-			}, 0, "a4");
+			}, 0, "a4", "a7");
 			$wi__input_show__OR__input_card && _scope($scope2_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}

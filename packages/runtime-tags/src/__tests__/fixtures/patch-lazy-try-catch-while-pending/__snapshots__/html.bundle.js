@@ -2,14 +2,14 @@
 const $template = "<!><!><!>";
 const $setup$1 = [[[
 	"Ta",
-	"a5",
+	"a4",
 	"a3",
 	"a2"
 ]]];
 _shells({
-	a4: "a4;D%c%;<em><!> <!></em>",
+	a5: "a5;D%c%;<em><!> <!></em>",
 	a3: "a3",
-	a5: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
+	a4: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
 	a: [$setup$1, ";b%;<!><!><!>"]
 });
 var child_default = _template("a", (input) => {
@@ -34,7 +34,7 @@ var child_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<s>caught</s>");
-	}, "a2", "a3");
+	}, "a2", "a3", "a4");
 });
 
 // template.marko

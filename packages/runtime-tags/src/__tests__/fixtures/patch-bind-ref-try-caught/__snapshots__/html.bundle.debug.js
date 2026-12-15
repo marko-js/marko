@@ -76,7 +76,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("<strong>caught</strong>");
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_1*content");
 	_html(`<button class=fail>fail</button>${_el_mark($scope0_id, "#button/1")}<button class=call>${_text_mark($scope0_id, "#text/3", shown, 1, 0, 0)}</button>${_el_mark($scope0_id, "#button/2")}`);
 	_script($scope0_id, "__tests__/template.marko_0");
 	_patch_let($scope0_id, "__tests__/template.marko_0_held#7/fill", held);

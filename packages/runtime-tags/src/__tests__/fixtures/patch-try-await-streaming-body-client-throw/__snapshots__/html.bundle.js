@@ -68,7 +68,7 @@ var template_default = _template("a", (input) => {
 			const $scope5_id = _scope_id();
 			_html(`<p>${_text_mark($scope5_id, "a", err.message, 1, 4, 0)}</p>`);
 			_scope($scope5_id, {});
-		}, 0, "a2");
+		}, 0, "a2", "a4");
 		_html("</section>");
 		$wi__input_promise__OR__input_msg__OR__input_show && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, () => {

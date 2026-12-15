@@ -41,7 +41,7 @@ var outer_default = _template("__tests__/tags/outer.marko", (input) => {
 			_scope_reason();
 			const $scope3_id = _scope_id();
 			_html("error");
-		}, 0, "__tests__/tags/outer.marko_3*content");
+		}, 0, "__tests__/tags/outer.marko_3*content", "__tests__/tags/outer.marko_2*content");
 		_scope($scope1_id, { "ClosureScopes:entry/3": $for_content__entry__closures }, "__tests__/tags/outer.marko", "3:2");
 	}, 0, $scope0_id, "#text/1");
 	_script($scope0_id, "__tests__/tags/outer.marko_0");

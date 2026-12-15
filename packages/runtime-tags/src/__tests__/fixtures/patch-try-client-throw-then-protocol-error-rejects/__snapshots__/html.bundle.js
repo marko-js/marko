@@ -52,7 +52,7 @@ var template_default = _template("a", (input) => {
 		const $scope4_id = _scope_id();
 		_html(`<i>${_text_mark($scope4_id, "a", err.message, 1, 4, 0)}</i>`);
 		_scope($scope4_id, {});
-	}, 0, "a3");
+	}, 0, "a3", "a5");
 	_try($scope0_id, "b", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
@@ -71,7 +71,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("caught");
-	}, 0, "a2");
+	}, 0, "a2", "a4");
 	_scope($scope0_id, {
 		g: $wi__input_show && _unfilled_if($scope0_reason, 1) && $input_show__closures,
 		h: $wi__input_title && _unfilled_if($scope0_reason, 2) && $input_title__closures

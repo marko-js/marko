@@ -5,8 +5,8 @@ const $catch_content = _content$1("b3", "<b>caught</b>");
 const $placeholder_content = _content$1("b2", "<i>loading</i>");
 const $try_content__if = /*@__PURE__*/ _if(1, "<!><!><!>", "b%/&", $if_content__setup);
 const $try_content__open = /*@__PURE__*/ _closure_get(7, ($scope) => $try_content__if($scope, $scope._.f ? 0 : 1), "b1");
-const $open = /*@__PURE__*/ _fill_let("b5", 5, /* @__PURE__ */ _closure($try_content__open));
-const $setup__script = _script("b4", ($scope) => _on($scope.a, "click", function() {
+const $open = /*@__PURE__*/ _fill_let("b6", 5, /* @__PURE__ */ _closure($try_content__open));
+const $setup__script = _script("b5", ($scope) => _on($scope.a, "click", function() {
 	$open($scope, true);
 }));
 

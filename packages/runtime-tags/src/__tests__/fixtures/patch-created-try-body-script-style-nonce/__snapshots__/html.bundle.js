@@ -3,11 +3,11 @@ const $template = "<!><!><!>";
 const $setup$1 = [[]];
 _shells({
 	b2: "b2",
-	b4: "b4 N=a=b=c!b0; b b ;<script>window.fromTry = 1<\/script><style>.x { color: red }</style><style>.y { color: blue }</style>",
+	b3: "b3 N=a=b=c!b0; b b ;<script>window.fromTry = 1<\/script><style>.x { color: red }</style><style>.y { color: blue }</style>",
 	b: "b;b%;<!><!><!>",
-	b3: [[[[
+	b4: [[[[
 		"Ta",
-		"b4",
+		"b3",
 		"b2"
 	]]], ";b%;<!><!><!>"]
 });
@@ -32,11 +32,11 @@ var holder_default = _template("b", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("failed");
-			}, 0, "b2");
+			}, 0, "b2", "b3");
 			$wi__input_show__OR__input_attrs && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
-	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 1), 1, 0, 0, ["b3"], $scope0_reason, 1);
+	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 1), 1, 0, 0, ["b4"], $scope0_reason, 1);
 	_scope($scope0_id, {
 		e: _write_if($scope0_reason, 1) && ($ui__input_show || $ui__input_attrs) && input.attrs,
 		f: _write_if($scope0_reason, 2) && ($ui__input_attrs || $ui__input_show) && $input_attrs__closures

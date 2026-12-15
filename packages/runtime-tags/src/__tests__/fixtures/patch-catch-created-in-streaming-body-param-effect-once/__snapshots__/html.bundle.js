@@ -7,14 +7,14 @@ const $setup$1 = [[[
 	"Ta",
 	"b11",
 	"",
-	"b7"
+	"b8"
 ]]];
 _shells({
-	b9: "b9;D ;<p> </p>",
+	b6: "b6;D ;<p> </p>",
 	b5: "b5",
 	b10: [[[[
 		"Ta",
-		"b9",
+		"b6",
 		"b5"
 	]]], ";b%;<!><!><!>"],
 	b11: [[[["Pa", "b10"]]], ";b%;<!><!><!>"],
@@ -50,27 +50,27 @@ var panel_default = _template("b", (input) => {
 				_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope3_id, "b1", $cg__input_label);
 				_subscribe(_unfilled_if($scope0_reason, 2) && $input_label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), $cg__input_label && "b1", $wg__input_label);
 				$wg__input_label || _resume_branch($scope3_id);
-			}, 0, "b5");
+			}, 0, "b5", "b6");
 			_scope($scope2_id, {
 				c: $wi__input_error && $ui__input_promise__OR__input_error && value,
 				j: $wi__input_promise && $ui__input_promise__OR__input_error && $await_content__value__closures
 			});
 		}, 1, 0, 1, 0, $scope0_reason, 1);
-		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope1_id, "b6", 1);
-		_subscribe(_unfilled_if($scope0_reason, 1) && $input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_promise && "b6", 0);
+		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope1_id, "b7", 1);
+		_subscribe(_unfilled_if($scope0_reason, 1) && $input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_promise && "b7", 0);
 		_resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "b7");
+	}, void 0, "b8");
 	_scope($scope0_id, {
 		e: input.label,
 		f: $wi__input_promise && $ui__input_promise__OR__input_error2 && input.error,
 		h: _write_if($scope0_reason, 2) && $input_label__closures,
 		i: $wi__input_error && $ui__input_promise__OR__input_error2 && $input_error__closures,
 		g: $wi__input_promise && $ui__input_promise__OR__input_error2 && $input_promise__closures
-	}) || (_filled_guard($scope0_reason, 2) && _patch_write($scope0_id, "xe", input.label, !_server_guard($scope0_reason, 2)) && _patch_subscribers($scope0_id, "b8", "e"), _filled_guard($scope0_reason, 3) && _unfilled_if($scope0_reason, 1) && _patch_write($scope0_id, "xf", input.error, !_server_guard($scope0_reason, 3)));
+	}) || (_filled_guard($scope0_reason, 2) && _patch_write($scope0_id, "xe", input.label, !_server_guard($scope0_reason, 2)) && _patch_subscribers($scope0_id, "b9", "e"), _filled_guard($scope0_reason, 3) && _unfilled_if($scope0_reason, 1) && _patch_write($scope0_id, "xf", input.error, !_server_guard($scope0_reason, 3)));
 });
 
 // template.marko

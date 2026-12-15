@@ -1,16 +1,18 @@
 // PATCH
-[`b3 Ta=b4=b2;b%;<!><!><!>`, `b4 N=a=b=c!b0; b b ;<script>window.fromTry = 1</script><style>.x { color: red }</style><style>.y { color: blue }</style>`]
+[`b3 N=a=b=c!b0; b b ;<script>window.fromTry = 1</script><style>.x { color: red }</style><style>.y { color: blue }</style>`, `b4 Ta=b3=b2;b%;<!><!><!>`]
 {
   ca: {
     ba: [{
       cAa: [{
-        jc: [{
-          "data-x": "x1"
-        }, {
-          nonce: 1
-        }]
-      }, 1]
-    }, "b3"]
+          jc: [{
+            "data-x": "x1"
+          }, {
+            nonce: 1
+          }]
+        },
+        ["b3", "b2"]
+      ]
+    }, "b4"]
   }
 }
 ;Cxg
@@ -20,12 +22,14 @@
   ca: {
     ba: [{
       cAa: [{
-        jc: [{
-          "data-x": "x2"
-        }, {
-          nonce: 1
-        }]
-      }, 1]
-    }, "b3"]
+          jc: [{
+            "data-x": "x2"
+          }, {
+            nonce: 1
+          }]
+        },
+        ["b3", "b2"]
+      ]
+    }, "b4"]
   }
 }

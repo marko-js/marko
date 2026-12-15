@@ -39,7 +39,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}, 0, $scope2_id, "#text/0", 1, 1, 1, 0, 0, "__tests__/template.marko_3*shell", 0, 0);
 		_unfilled_if() && _patch_write($scope2_id, "PatchWrite:unit", unit, 1);
 		_scope($scope2_id, { unit: _unfilled_if() && unit }, "__tests__/template.marko", "6:4", { unit: "7:12" });
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_1*content");
 	_script($scope0_id, "__tests__/template.marko_0", 0);
 	_scope($scope0_id, { "ClosureScopes:input_late/4": $wi__input_late && _unfilled_if($scope0_reason, 0) && $input_late__closures }, "__tests__/template.marko", 0);
 }, 1);

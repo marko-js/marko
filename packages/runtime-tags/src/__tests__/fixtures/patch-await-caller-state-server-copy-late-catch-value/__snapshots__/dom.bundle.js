@@ -1,5 +1,5 @@
 // tags/show-await.marko
-const $catch_content__x = /*@__PURE__*/ _closure_get(6, ($scope) => _text($scope.a, $scope._.d), "b0", 0, "b3", 0);
+const $catch_content__x = /*@__PURE__*/ _closure_get(6, ($scope) => _text($scope.a, $scope._.d), "b0", 0, "b4", 0);
 const $catch_content = _content$1("b2", "<em> </em>", "D ", $catch_content__x);
 const $await_content__x__closure = /*@__PURE__*/ _closure($catch_content__x);
 const $await_content__$params = /* @__PURE__ */ _const(3, ($scope) => {

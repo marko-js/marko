@@ -56,7 +56,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_scope_reason();
 				const $scope8_id = _scope_id();
 				_html("<em>inner failed</em>");
-			}, "__tests__/template.marko_7*content", "__tests__/template.marko_8*content");
+			}, "__tests__/template.marko_7*content", "__tests__/template.marko_8*content", "__tests__/template.marko_3*content");
 			_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope2_id, "__tests__/template.marko_2_input_msg#0:7/subscribe", $cg__input_msg);
 			_subscribe(_unfilled_if($scope0_reason, 3) && $input_msg__closures, _scope($scope2_id, {}, "__tests__/template.marko", "4:4"), $cg__input_msg && "__tests__/template.marko_2_input_msg#0:7/subscribe", $wg__input_outer || $wg__input_msg);
 			$wg__input_outer || $wg__input_msg || _resume_branch($scope2_id);

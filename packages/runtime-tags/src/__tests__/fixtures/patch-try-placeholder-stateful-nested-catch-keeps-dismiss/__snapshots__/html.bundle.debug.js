@@ -58,7 +58,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope4_id = _scope_id();
 			_html(`<b>${_text_mark($scope4_id, "#text/0", err.message, 1, 4, 0)}</b>`);
 			_scope($scope4_id, {}, "__tests__/template.marko", "10:6");
-		}, 0, "__tests__/template.marko_4*content");
+		}, 0, "__tests__/template.marko_4*content", "__tests__/template.marko_3*content");
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();

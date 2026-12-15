@@ -46,7 +46,7 @@ var boundary_default = _template("__tests__/tags/boundary.marko", (input) => {
 		const $scope2_id = _scope_id();
 		_html(`<p>${_text_mark($scope2_id, "#text/0", err.message, 1, 4, 0)}</p>`);
 		_scope($scope2_id, {}, "__tests__/tags/boundary.marko", "3:4");
-	}, 0, "__tests__/tags/boundary.marko_2*content");
+	}, 0, "__tests__/tags/boundary.marko_2*content", "__tests__/tags/boundary.marko_1*content");
 	_scope($scope0_id, { "ClosureScopes:input_content/4": $wi__input_content && _unfilled_if($scope0_reason, 0) && $input_content__closures }, "__tests__/tags/boundary.marko", 0);
 });
 

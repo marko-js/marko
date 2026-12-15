@@ -16,18 +16,18 @@ const $Row_content__walks = "D l";
 const $Row_content__template = "<i> </i>";
 const $setup = [[[
 	"Ta",
-	"a6",
+	"a3",
 	"a2"
 ], [
 	"Tb",
-	"a5",
-	"a4"
+	"a6",
+	"a5"
 ]]];
 _shells({
-	a4: "a4",
+	a5: "a5",
 	a2: "a2",
-	a5: `a5;${/*@__PURE__*/ ((_w0) => `/${_w0}&`)($Row_content__walks)};${$Row_content__template}`,
-	a6: [[
+	a6: `a6;${/*@__PURE__*/ ((_w0) => `/${_w0}&`)($Row_content__walks)};${$Row_content__template}`,
+	a3: [[
 		[],
 		[],
 		["a>", $setup$1]
@@ -61,7 +61,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<b>rest</b>");
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_try($scope0_id, "b", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
@@ -69,17 +69,17 @@ var template_default = _template("a", (input) => {
 		const $childScope2 = _peek_scope_id($scope2_id, "a", 1);
 		Row.content(input.item);
 		_patch_child_end();
-		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope2_id, "a3", $cg__input_item);
+		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope2_id, "a4", $cg__input_item);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_item__closures, _scope($scope2_id, {
 			_: $wi__input_item && _scope_with_id($scope0_id),
 			a: _existing_scope($childScope2),
 			Cf: $wi__input_item && 1
-		}), $cg__input_item && "a3", 0);
+		}), $cg__input_item && "a4", 0);
 		_resume_branch($scope2_id);
 	}, void 0, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<b>param</b>");
-	}, 0, "a4");
+	}, 0, "a5", "a6");
 	_scope($scope0_id, { f: $wi__input_item && _unfilled_if($scope0_reason, 0) && $input_item__closures });
 }, 1);

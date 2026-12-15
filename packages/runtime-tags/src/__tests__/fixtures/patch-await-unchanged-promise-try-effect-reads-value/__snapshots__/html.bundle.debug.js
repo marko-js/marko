@@ -42,7 +42,7 @@ var rows_default = _template("__tests__/tags/rows.marko", (input) => {
 				_scope_reason();
 				const $scope6_id = _scope_id();
 				_html("failed");
-			}, 0, "__tests__/tags/rows.marko_6*content");
+			}, 0, "__tests__/tags/rows.marko_6*content", "__tests__/tags/rows.marko_5*content");
 			_scope($scope4_id, {
 				value,
 				"ClosureScopes:value/8": $wi__input_promise && $await_content2__value__closures
@@ -64,7 +64,7 @@ var rows_default = _template("__tests__/tags/rows.marko", (input) => {
 				_scope_reason();
 				const $scope7_id = _scope_id();
 				_html("failed");
-			}, 0, "__tests__/tags/rows.marko_7*content");
+			}, 0, "__tests__/tags/rows.marko_7*content", "__tests__/tags/rows.marko_3*content");
 			_scope($scope2_id, {
 				value,
 				"ClosureScopes:value/8": $wi__input_promise && $await_content__value__closures

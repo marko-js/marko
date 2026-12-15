@@ -1,6 +1,6 @@
 // tags/show-await.marko
 const $catch_content2 = _content$1("b1", "inner");
-const $catch_content = _content$1("b3", "failed");
+const $catch_content = _content$1("b4", "failed");
 const $await_content__$params = ($scope, x) => _text($scope.b, x);
 const $await_promise = /*@__PURE__*/ _await_promise(0, $await_content__$params);
 const $input_promise = $await_promise;

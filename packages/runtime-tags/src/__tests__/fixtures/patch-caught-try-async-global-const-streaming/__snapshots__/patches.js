@@ -1,35 +1,40 @@
 // PATCH
+[`a4 Pa=a7;b%;<!><!><!>`, `a7;D ;<p> </p>`]
 {
   cAa: [{
-    pa: 1
-  }, 1],
+      pa: 1
+    },
+    ["a4", "a3", "a2"]
+  ],
   xf: "b",
-  Sa5: "f"
+  Sa6: "f"
 }
 `a3`
 {
-  ka: {
+  ka: [{
     ta: "b",
     s: {
       Sa0: 0
     }
-  }
+  }, "a3"]
 }
-;CAE
+;CQ4
 
-// PATCH holding CAE
+// PATCH holding CQ4
 {
   cAa: [{
-    pa: 1
-  }, 1],
+      pa: 1
+    },
+    ["a4", "a3", "a2"]
+  ],
   xf: "c",
-  Sa5: "f"
+  Sa6: "f"
 }
 {
-  ka: {
+  ka: [{
     ta: "c",
     s: {
       Sa0: 0
     }
-  }
+  }, "a3"]
 }

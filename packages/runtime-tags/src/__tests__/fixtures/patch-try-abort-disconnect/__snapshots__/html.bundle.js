@@ -1,14 +1,14 @@
 // template.marko
 const $setup = [[[
 	"Tc",
-	"a6",
+	"a3",
 	"a2",
 	"a1"
-]], ["a3"]];
+]], ["a4"]];
 _shells({
-	a5: "a5;Db%;<p>A:<!></p>",
+	a6: "a6;Db%;<p>A:<!></p>",
 	a2: "a2",
-	a6: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
+	a3: [[[["Pa", "a6"]]], ";b%;<!><!><!>"],
 	a: [$setup, "; D l%;<button> </button><!><!>"]
 });
 var template_default = _template("a", (input) => {
@@ -36,9 +36,9 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("caught-a");
-	}, "a1", "a2");
-	_script($scope0_id, "a3");
-	_patch_let($scope0_id, "a4", n);
+	}, "a1", "a2", "a3");
+	_script($scope0_id, "a4");
+	_patch_let($scope0_id, "a5", n);
 	_scope($scope0_id, {
 		g: n,
 		h: $wi__input_a && _unfilled_if($scope0_reason, 0) && $input_a__closures

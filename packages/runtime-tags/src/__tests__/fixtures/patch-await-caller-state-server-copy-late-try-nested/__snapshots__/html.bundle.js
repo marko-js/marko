@@ -3,17 +3,17 @@ const $template = "<!><!><!>";
 const $setup$1 = [[["Pa", "b6"]]];
 _shells({
 	b1: "b1",
-	b3: "b3",
-	b4: "b4;D ;<i> </i>",
+	b4: "b4",
+	b2: "b2;D ;<i> </i>",
 	b5: [[[[
 		"Tb",
-		"b4",
+		"b2",
 		"b1"
 	]]], ";D l%;<b> </b><!><!>"],
 	b6: [[[[
 		"Ta",
 		"b5",
-		"b3"
+		"b4"
 	]]], ";b%bD ;<!><!><p> </p>"],
 	b: [$setup$1, ";b%;<!><!><!>"]
 });
@@ -41,15 +41,15 @@ var show_await_default = _template("b", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("inner");
-			}, 0, "b1");
-			_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope2_id, "b2", $cg__input_label);
-			_subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope2_id, { _: $wi__input_label && _scope_with_id($scope1_id) }), $cg__input_label && "b2", $wg__input_label);
+			}, 0, "b1", "b2");
+			_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope2_id, "b3", $cg__input_label);
+			_subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope2_id, { _: $wi__input_label && _scope_with_id($scope1_id) }), $cg__input_label && "b3", $wg__input_label);
 			$wg__input_label || _resume_branch($scope2_id);
 		}, void 0, () => {
 			_scope_reason();
 			_scope_id();
 			_html("failed");
-		}, 0, "b3");
+		}, 0, "b4", "b5");
 		_html(`<p>${_text_mark($scope1_id, "b", x, _write_guard($scope0_reason, 0), $scope0_reason, 0)}</p>`);
 		_scope($scope1_id, {});
 	}, 1, 0, 1, 0, $scope0_reason, 0);
