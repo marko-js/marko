@@ -516,13 +516,13 @@ function isDefaultSpecifier(
   return specifier.type === "ImportDefaultSpecifier";
 }
 
-// A retained parent renders its try even when the patch creates the parent
-// from a shell. Client-only structure needs no patch registration.
-export function registersTryBody(section: Section) {
+// A registered parent also renders its try bodies. Lazy children can leave
+// holes in the client's markup, so the patch still supplies those shells.
+export function registersShellMarkup(section: Section) {
   return (
-    section.branch?.kind === "try" &&
-    patchFillsSection(section) &&
-    registersOnClient(section.parent!) &&
+    (section.branch?.kind === "try"
+      ? patchFillsSection(section) && registersOnClient(section.parent!)
+      : registersOnClient(section)) &&
     includesClientWork(getFile()) &&
     !includesLazyMarkup(section)
   );
@@ -615,31 +615,30 @@ export function buildShell(
   section: Section,
   setup?: string | t.Expression,
 ) {
-  if (!setup && registersTryBody(section)) return t.stringLiteral("");
+  const registered = registersShellMarkup(section);
+  // The try registers just its markup. Only setup would need a shell.
+  if (registered && !setup && section.branch?.kind === "try")
+    return t.stringLiteral("");
   // `^` marks content with a `<return>` for a debug build's tag variable check.
   const mark = section.returnValueExpr && !isOptimize() ? "^" : "";
   if (typeof setup === "object") {
     // `_shells` joins its marker and leads it with the id it registers under.
     const shell = [setup];
-    const rest = buildShellMarkup(section, []);
-    if (rest || mark) shell.push(rest || t.stringLiteral(""));
+    if (!registered || mark) {
+      shell.push(
+        registered ? t.stringLiteral("") : buildShellMarkup(section, []),
+      );
+    }
     if (mark) shell.push(t.stringLiteral(mark));
     return t.arrayExpression(shell);
   }
-  return buildShellMarkup(section, setup ? [mark + id, setup] : [mark + id])!;
+  const parts = setup ? [mark + id, setup] : [mark + id];
+  return registered
+    ? buildStringExpression(parts)!
+    : buildShellMarkup(section, parts);
 }
 
 function buildShellMarkup(section: Section, parts: (string | t.Expression)[]) {
-  // Content the page's bundle registers wherever this template renders ships its setup
-  // ids, no markup: a page with it links the module, which registers it.
-  if (
-    (includesClientWork(getFile()) &&
-      registersOnClient(section) &&
-      !includesLazyMarkup(section)) ||
-    registersTryBody(section)
-  ) {
-    return buildStringExpression(parts);
-  }
   const { writes, walks } = getSectionMeta(section);
   const walkExpr = trimTrailingExits(walks);
   const walkless =
@@ -655,7 +654,7 @@ function buildShellMarkup(section: Section, parts: (string | t.Expression)[]) {
     parts.push(";");
   }
   if (writes) parts.push(writes);
-  return buildStringExpression(parts);
+  return buildStringExpression(parts)!;
 }
 
 // Content a created scope always has, built from a shell (`key=shell…`).

@@ -40,7 +40,7 @@ import {
 import {
   getTryCatchId,
   getTryPlaceholderId,
-  registersTryBody,
+  registersShellMarkup,
 } from "../util/shell";
 import {
   addValue,
@@ -196,10 +196,7 @@ export default {
           isPatch() &&
             catchTag &&
             t.stringLiteral(getResumeRegistryId(bodySection, "content")),
-          isPatch() &&
-            catchTag &&
-            registersTryBody(bodySection) &&
-            t.numericLiteral(1),
+          catchTag && registersShellMarkup(bodySection) && t.numericLiteral(1),
         ];
 
         replaceWithStatements(tag, [
@@ -240,7 +237,7 @@ export default {
             );
           }
           const [template, walks, setup] = branchRendererArgs.get(bodySection);
-          const register = registersTryBody(bodySection);
+          const register = registersShellMarkup(bodySection);
           return callRuntime(
             register ? "_try_resume" : "_try",
             ...(register
