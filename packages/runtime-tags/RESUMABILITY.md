@@ -100,8 +100,9 @@ patch, fill, structural param, shell).
   token. A registered renderer, a held shell or a requested shell lets the
   server send `[patch, ids]` for in-place recovery. A POST or a try inside
   structure a patch may create also sends the ids. Shipping a shell changes
-  its token entry from requested to held. During recovery the placeholder
-  takes the catch's place until the body settles. Other bodies send `[patch, 1]` while pending and `[patch]` on success.
+  its token entry from requested to held. During in-place recovery the placeholder
+  takes the catch's place until the body settles. Other bodies send
+  `[patch, 1]` while pending and `[patch]` on success.
   A caught try waits for that success before loading the document. A try
   still showing its body rejects a `0` catch entry (see **Client-settled
   `<await>`** in CONTEXT.md). The client distinguishes the body from a catch

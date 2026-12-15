@@ -5,9 +5,10 @@ import {
   RendererProp,
   type Scope,
 } from "../../common/types";
-import { _try as createTry } from "../../dom/control-flow";
+import { _try as createTry, setBranch } from "../../dom/control-flow";
 import { patchers } from "../../dom/patches/apply";
 import { prepareEffects, runEffects } from "../../dom/queue";
+import { createAndSetupBranch } from "../../dom/renderer";
 export * from "../../dom";
 
 // In the patched document, record just the boundaries this navigation reaches.
@@ -35,53 +36,51 @@ export function observeTries(visited: Set<string>) {
   }
 }
 
-// The comparison page mounts the plain client template. Recreate a caught body
-// with the new inputs unless the update removed its owner or replaced the catch.
+// The comparison page mounts the plain client template in debug mode.
 const tries: {
   owner: Scope;
-  link: string;
+  accessor: string;
   id: string;
   render: ReturnType<typeof createTry>;
 }[] = [];
 export function _try(...args: Parameters<typeof createTry>) {
   const render = createTry(...args);
-  const link = AccessorPrefix.BranchScopes + args[0];
+  const accessor = args[0] as string;
   const id = args[5]?.()[RendererProp.Id];
   return (owner: Scope) => {
-    if (id) tries.push({ owner, link, id, render });
+    if (id) tries.push({ owner, accessor, id, render });
     render(owner);
   };
 }
 
 export function navigate(update: () => void, visited: Set<string>) {
-  const retry: (() => void)[] = [];
-  for (const { owner, link, id, render } of tries) {
-    const branch = owner[link] as Scope;
-    if (
-      visited.has(id) &&
-      owner[AccessorProp.Gen] &&
-      branch &&
-      !branch[AccessorProp.CatchContent]
-    ) {
-      retry.push(() => {
-        if (owner[AccessorProp.Gen] && owner[link] === branch) render(owner);
-      });
+  const retry: typeof tries = [];
+  for (const entry of tries) {
+    const { owner, accessor, id } = entry;
+    if (visited.has(id) && isCaught(owner, accessor)) {
+      // The outgoing catch must stop reading inputs before the body receives them.
+      setBranch(owner, accessor, undefined, createAndSetupBranch);
+      retry.push(entry);
     }
   }
   update();
   if (retry.length)
     runEffects(
       prepareEffects(() => {
-        for (const render of retry) render();
+        for (const { owner, render } of retry) {
+          if (owner[AccessorProp.Gen]) render(owner);
+        }
       }),
     );
 }
 
 export function caught() {
-  return tries.some(
-    ({ owner, link }) =>
-      owner[AccessorProp.Gen] &&
-      owner[link] &&
-      !owner[link][AccessorProp.CatchContent],
+  return tries.some(({ owner, accessor }) => isCaught(owner, accessor));
+}
+
+function isCaught(owner: Scope, accessor: string) {
+  const branch = owner[AccessorPrefix.BranchScopes + accessor];
+  return (
+    owner[AccessorProp.Gen] && branch && !branch[AccessorProp.CatchContent]
   );
 }
