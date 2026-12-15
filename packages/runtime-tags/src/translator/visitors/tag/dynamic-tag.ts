@@ -14,12 +14,11 @@ import { ReservedId } from "../../../common/types";
 import { assertNoNativeAttrTags } from "../../util/assert";
 import { type Binding, BindingType, reserveId } from "../../util/bindings";
 import { setTagContentDerives } from "../../util/content-derives";
-import evaluate, {
+import {
   getKinds,
   getValueKind,
   isConfident,
   KIND_STRING,
-  KIND_TEMPLATE,
 } from "../../util/evaluate";
 import {
   generateUidIdentifier,
@@ -160,17 +159,6 @@ export default {
       if (node.extra!.tagNameType === TagNameType.NativeTag) {
         assertNoNativeAttrTags(tag);
       }
-      // A name the template shows may be a string other than a folded one may render
-      // a `<form>`, so it links the reset as `<form>` does; one it can't see doesn't.
-      if (isPatch()) {
-        const name = getValueKind(node.name, tag.get("name"));
-        if (
-          getKinds(name) & KIND_STRING &&
-          !(isConfident(name) && name.computed !== "form")
-        ) {
-          linkRuntimeFeature("patches/form-reset");
-        }
-      }
       // A class API template fails its own patch compile (`isTagsAPI`), so
       // only a legacy taglib `renderer` reaches here.
       if (node.extra!.featureType === "class" && isPatch()) {
@@ -236,15 +224,6 @@ export default {
       ));
       // The dynamic tag entry applies without this template's dom module.
       linkHolePatcher(tagSection, tagExtra, "patches/dynamic-tag");
-      // Fallback: a write a patch fills into its params (a `<let>` its input seeds,
-      // say, or a value a handler reads) links page-level.
-      if (
-        isPatch() &&
-        node.name.type !== "StringLiteral" &&
-        inputNodes.length
-      ) {
-        linkRuntimeFeature("patches/marked-write");
-      }
 
       if (hasVar) {
         tagSection.hasReturnedVar = true;
@@ -292,19 +271,28 @@ export default {
       }
 
       if (isPatch()) {
+        // A string name can render a form unless it folds to another tag.
+        const name = getValueKind(node.name, tag.get("name"));
+        if (
+          getKinds(name) & KIND_STRING &&
+          !(isConfident(name) && name.computed !== "form")
+        ) {
+          linkRuntimeFeature("patches/form-reset");
+        }
+        // A patch can fill a write into a tag parameter even when the
+        // template's DOM module never loads.
+        if (node.name.type !== "StringLiteral" && inputNodes.length) {
+          linkRuntimeFeature("patches/marked-write");
+        }
         // The params the tag derives from are structural, as a branch's are.
         onFinalizeReferences(() => {
           recordStructuralParams(getSourcesForExpr(tagExtra));
         });
-        // A tag client state names is the patch's to create alone: its entry
-        // rides a created scope's setup, with the child entry of what it renders.
         onReasonsSettled(() => {
-          if (
-            tagExtra.passesFilledFn &&
-            getKinds(evaluate(node.name)) & KIND_TEMPLATE
-          ) {
+          if (tagExtra.passesFilledFn && name.templates) {
             linkRuntimeFeature("patches/marked-bind");
           }
+          // A tag named by client state gets its child entry from setup.
           if (keepsSeededMarker(tagSection, tagExtra)) {
             linkRuntimeFeature("patches/setup-child");
           }
