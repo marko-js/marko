@@ -2,4 +2,4 @@
 "@marko/runtime-tags": minor
 ---
 
-Add `<portal>` core tag for declaratively patching attributes, classes, styles, event handlers, and/or appending content onto an existing DOM element matched by a CSS selector
+Add `<portal>` to apply attributes and event handlers to an existing element and append content there. For example, `<portal="body" class="modal-open"/>` adds the class during server rendering and removes it when the portal unmounts.

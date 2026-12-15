@@ -11,10 +11,9 @@ type PortalTargetAttrs<T extends string> = Lowercase<T> extends "html"
         };
 
 /**
- * Patches attributes, classes, styles, event handlers, and/or appends content
- * onto an existing DOM element matched by a CSS selector.
- *
- * [Marko docs](https://markojs.com/docs/reference/core-tag#portal)
+ * Applies attributes and event handlers to the first element matching the
+ * selector and appends the portal's children. Changing the selector moves
+ * those children. Removing the portal removes its contributions.
  */
 export type Input<T extends string = string> = PortalTargetAttrs<T> & {
   /** Non-empty CSS selector matching an existing element in the document. */
