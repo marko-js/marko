@@ -779,7 +779,7 @@ function isNestedMember(keys: string[]) {
   return keys.length > 1;
 }
 
-export function initValue(binding: Binding, isLet = false) {
+export function initValue(binding: Binding, store?: "_let" | "_draft") {
   const section = binding.section;
   const signal = getSignal(section, binding);
   // Lazy reads read the value from its scope slot.
@@ -793,23 +793,30 @@ export function initValue(binding: Binding, isLet = false) {
     const fills = isPatch() && getPatchFill(binding).fill;
     signal.storesValue ||= !!fills;
     const fn = buildSignalFn(signal);
-    const letHelper = signal.extraArgs ? "_let_change" : "_let";
-    const helper = isLet ? letHelper : "_const";
+    const letHelper = signal.extraArgs ? "_let_change" : store || "_let";
+    const helper = store ? letHelper : "_const";
     // A filled `<let>`'s own declaration doubles as its fill registration
     // (even one only passing its value on); renders the flush writes itself stay out.
     if (fills) {
       const { ownRegistration } = getPatchFill(binding);
       const key = t.stringLiteral(getPatchFillKey(binding));
       const accessor = getScopeAccessorLiteral(binding, true, true);
-      // Where only the key reaches it, the fill's registration ships it and
-      // its value signal stays pure; elsewhere what reaches the signal does.
-      return callRuntime(
-        `_fill${letHelper}${ownRegistration ? "_resume" : ""}`,
-        key,
-        accessor,
-        fn,
-        signal.fillFn,
-      );
+      // Where only the key reaches it, the fill's registration ships it; elsewhere what
+      // reaches the signal does. A draft's is main's `_draft`, taking the key last.
+      return letHelper === "_draft"
+        ? callRuntime(
+            ownRegistration ? "_draft_resume" : "_draft",
+            accessor,
+            fn,
+            key,
+          )
+        : callRuntime(
+            `_fill${letHelper}${ownRegistration ? "_resume" : ""}`,
+            key,
+            accessor,
+            fn,
+            signal.fillFn,
+          );
     }
     if (!buildsStore(binding, signal)) {
       return fn;
@@ -817,7 +824,7 @@ export function initValue(binding: Binding, isLet = false) {
 
     return callRuntime(
       helper,
-      getScopeAccessorLiteral(binding, true, isLet),
+      getScopeAccessorLiteral(binding, true, !!store),
       fn,
     );
   };

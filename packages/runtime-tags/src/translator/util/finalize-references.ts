@@ -649,7 +649,7 @@ function resolveBindingSources(binding: Binding) {
     binding.sources = aliasRoot.sources;
   } else if (
     binding.type === BindingType.let &&
-    (binding.assignments || isPatch())
+    (binding.assignments || binding.assignedByTag || isPatch())
   ) {
     // A patch build keeps every `<let>` as client state, assigned or not.
     binding.sources = createSources(binding, undefined);
@@ -973,11 +973,16 @@ function addBindingGetter(
 ) {
   const getters = (binding.getters ??= new Map());
   const section = hoistSection === true ? binding.section : hoistSection;
-  getters.set(
-    section,
-    getters.get(section) ||
-      (!read.extra.invoked && !isClientOnlyRead(read, expr)),
-  );
+  getters.set(section, getters.get(section) || isValueRead(read, expr));
+}
+
+// A read that takes the value itself, not a call of it nor one only the client runs:
+// a value the server may write.
+export function isValueRead(
+  read: Read,
+  expr = getCanonicalExpr(read.extra.exprRoot as ReferencedExtra),
+) {
+  return !read.extra.invoked && !isClientOnlyRead(read, expr);
 }
 
 // The server never runs an effect it does not send (a handler, a script), nor

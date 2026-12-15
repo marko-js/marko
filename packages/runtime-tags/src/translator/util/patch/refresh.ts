@@ -355,15 +355,14 @@ function isClientRenderedCall(call: KnownTagExtra) {
   return clientMayRenderInAnyCall(call.childScopeBinding.section);
 }
 
-// A `<let>` a patch fills: where a server value keeps reaching it (a controlled `<let>`'s
-// value, unless it reads client state, which makes it the client's); a created scope's
-// arrives as resume values.
+// A `<let>` a patch fills: where a server value keeps reaching it (`followsValue`, unless it
+// reads client state, which makes it the client's); a created scope's arrives as resume values.
 function canPatchFill(binding: Binding) {
   return (
     !!binding.sources?.state &&
     binding.canonical === binding &&
     patchFillsScope(binding.section) &&
-    (findSlot(binding, SlotKind.ChangeHandler)
+    (binding.followsValue
       ? !binding.initialValueSources?.state
       : // Its fill runs a `<let>`'s signal where plain keeps it and client code holds the value, or
         // takes it past the scope's renders and effects (a child, an intersection, an unfilled read).

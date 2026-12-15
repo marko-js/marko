@@ -1,0 +1,9 @@
+<draft/d="source"/>
+<action/[wait]() {
+  d = "waiting";
+  return new Promise<void>((resolve) => ((globalThis as any).settle = resolve));
+}/>
+<action/[stay]() { d = "staying" }/>
+<p>${d}</p>
+<button onClick=wait>wait</button>
+<button onClick=stay>stay</button>

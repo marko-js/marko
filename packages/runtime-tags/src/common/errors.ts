@@ -36,6 +36,22 @@ export function assignedWhileRenderingError(name: string) {
   );
 }
 
+export function actionCalledWhileRenderingError() {
+  return new Error(
+    "An [`<action>` tag](https://markojs.com/docs/reference/core-tag#action)'s function can only be called within a script or event handler, not while rendering.",
+  );
+}
+
+// An `<action>`'s `value=` its template can't show to be a function, checked as it is called.
+export function assertActionFn(fn: unknown) {
+  if (typeof fn !== "function") {
+    throw new Error(
+      "The [`<action>` tag](https://markojs.com/docs/reference/core-tag#action) `value=` must be a function.",
+    );
+  }
+  return fn;
+}
+
 export function assertValidAttrValue(name: string, value: unknown) {
   if (value && typeof value !== "string" && lowercaseOnAttrReg.test(name)) {
     throw new Error(

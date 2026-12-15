@@ -173,6 +173,11 @@ export function queueAsyncRender<T, U extends Scope = Scope>(
   queueRender(scope, signal, SignalKey.Unkeyed, value);
 }
 
+// An action can finish outside a render. Flush its updates before paint.
+export function queueAsyncRun() {
+  if (!pendingRenders.length) queueMicrotask(run);
+}
+
 // Each priority has 1e9 scope keys. The bundler inlines the small priority
 // across lazy chunks and folds the multiplication at each use.
 export const lateRenderPriority = 1;

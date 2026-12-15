@@ -1,0 +1,6 @@
+<action/[go, pending]() { return new Promise(() => {}) }/>
+<a href="/next" onClick=go>${pending ? "going" : "idle"}</a>
+<script>
+  console.log("effect");
+  if (input.auto) go();
+</script>

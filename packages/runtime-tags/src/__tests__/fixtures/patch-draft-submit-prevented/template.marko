@@ -1,0 +1,9 @@
+<draft/msg=input.msg/>
+<form method="POST" action="/send" onSubmit(ev) {
+  ev.preventDefault();
+  msg = "";
+}>
+  <input name="msg" value:=msg/>
+  <input name="plain" value=input.plain/>
+</form>
+<p>${msg}</p>

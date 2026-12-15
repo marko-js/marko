@@ -68,10 +68,12 @@ export interface AwaitCounter {
 export {
   AccessorPrefix,
   AccessorProp,
+  ActProp,
   ClosureScopesProp,
   PatchKey,
   ClosureSignalProp,
   ClosureSubscriberProp,
+  HoldProp,
   PatchPendingProp,
   PendingRenderProp,
   RenderDataProp,

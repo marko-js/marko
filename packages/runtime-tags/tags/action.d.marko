@@ -1,0 +1,14 @@
+/* File for types only, not actual implementation */
+
+/**
+ * Wraps its `value=` function so each call is an act. Its tag variable is
+ * `[fn, pending]`: the wrapped function, and whether one of its acts is open.
+ * A `<draft>` an act changes holds that change until the act ends.
+ *
+ * [Marko docs](https://markojs.com/docs/reference/core-tag#action)
+ */
+export interface Input<F extends (...args: any[]) => unknown = () => void> {
+  value?: F;
+}
+
+return=([input.value as F, false as boolean] as const)

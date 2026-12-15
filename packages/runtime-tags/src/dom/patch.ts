@@ -2,6 +2,12 @@ import { withPatchRoot } from "./resume";
 
 export * from "../dom";
 export const init = /* @__PURE__ */ withPatchRoot();
+export {
+  _action,
+  _action_resume,
+  _draft,
+  _draft_resume,
+} from "./patches/action";
 export { patch } from "./patches/apply";
 // Main's helpers, as a patch build runs them: each also takes what a flush names.
 export { _load_signal, ready } from "./patches/load";

@@ -1,0 +1,6 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-action-pending-mutation/template.marko:2:21
+      1 | <action/[save, pending]() {}>
+    > 2 | <button onClick() { pending = true; save() }>x</button>
+        |                     ^^^^^^^^^^^^^^ pending is readonly and cannot be mutated.
+      3 |

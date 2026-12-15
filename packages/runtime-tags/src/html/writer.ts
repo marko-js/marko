@@ -1,5 +1,6 @@
 import {
   _el_read_error,
+  actionCalledWhileRenderingError,
   _hoist_read_error,
   assertValidContent,
   assertValidId,
@@ -290,6 +291,21 @@ export function _resume_locals<T extends WeakKey>(
     val,
     writeScope(_scope_id(), locals),
   );
+}
+
+// An `<action>`'s variable, whose callable the server never calls: the client builds
+// it from the registration wherever it resumes, and no act is open on the server.
+export function _action(scopeId: number, id: string) {
+  return [
+    _resume_scoped(
+      () => {
+        if (MARKO_DEBUG) throw actionCalledWhileRenderingError();
+      },
+      id,
+      scopeId,
+    ),
+    false,
+  ] as const;
 }
 
 export function _el(scopeId: number, id: string) {

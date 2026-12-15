@@ -1,0 +1,3 @@
+<action/[go, pending]() { return new Promise(() => {}) }/>
+<const/all={ go, pending }/>
+<a href="/next" onClick() { all.go() }>${all.pending ? "going" : "idle"}</a>

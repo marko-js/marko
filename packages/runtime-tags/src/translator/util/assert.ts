@@ -15,7 +15,7 @@ const docsAnchors: Record<string, string | undefined> = {
 };
 const languageDocsURL = "https://markojs.com/docs/reference/language";
 const nativeTagDocsURL = "https://markojs.com/docs/reference/native-tag";
-const valueAttrLink = `[\`value=\` attribute](${languageDocsURL}#shorthand-value)`;
+export const valueAttrLink = `[\`value=\` attribute](${languageDocsURL}#shorthand-value)`;
 
 export function assertNoSpreadAttrs(tag: t.NodePath<t.MarkoTag>) {
   const { attributes } = tag.node;
@@ -107,8 +107,10 @@ export function assertIdentifierVar(tag: t.NodePath<t.MarkoTag>) {
   }
 }
 
-export function assertNoTagVarMutation(tag: t.NodePath<t.MarkoTag>) {
-  const tagVar = tag.node.var!;
+export function assertNoTagVarMutation(
+  tag: t.NodePath<t.MarkoTag>,
+  tagVar: t.LVal = tag.node.var!,
+) {
   if (tagVar.type !== "Identifier") return;
   for (const assignment of tag.scope.getBinding(tagVar.name)!
     .constantViolations) {

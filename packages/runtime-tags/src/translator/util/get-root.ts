@@ -1,4 +1,7 @@
 import type * as t from "@marko/compiler/types";
+
+import isInvokedFunction from "./is-invoked-function";
+
 export type MarkoRootPath = t.NodePath<
   | t.MarkoTag
   | t.MarkoTagBody
@@ -66,6 +69,13 @@ export function getFnParent(path: t.NodePath<t.Node>) {
       return curPath;
     }
   }
+}
+
+// The function code in `fn` runs as: past each invoked where it is written, which runs as
+// the code around it does; none when it runs while rendering.
+export function getRunsAs(fn: ReturnType<typeof getFnParent>) {
+  while (fn && isInvokedFunction(fn)) fn = getFnParent(fn.parentPath);
+  return fn;
 }
 
 export function getDeclarationRoot(path: t.NodePath<t.Node>) {

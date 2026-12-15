@@ -1,0 +1,7 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-action-call-in-render/template.marko:3:6
+      1 | <let/n=0/>
+      2 | <action/[save, pending]() { n++ }/>
+    > 3 | <p>${save()} ${n} ${pending}</p>
+        |      ^^^^ `save` is an [`<action>` tag](https://markojs.com/docs/reference/core-tag#action)'s function, so it can only be called within a script or function, not while rendering.
+      4 |

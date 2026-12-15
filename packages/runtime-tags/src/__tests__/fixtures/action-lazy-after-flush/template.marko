@@ -1,0 +1,8 @@
+import Child from "./child.marko" with { load: "render" }
+<let/open=false/>
+<let/n=0/>
+<button.open onClick() { open = true }>open</button>
+<button.bump onClick() { n++ }>${n}</button>
+<if=open>
+  <Child/>
+</if>

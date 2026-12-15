@@ -1,0 +1,6 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-action-value-not-function/template.marko:1:13
+    > 1 | <action/[go]="nope"/>
+        |             ^^^^^^^ The [`<action>` tag](https://markojs.com/docs/reference/core-tag#action) [`value=` attribute](https://markojs.com/docs/reference/language#shorthand-value) must be a function.
+      2 | <button onClick() { go() }>go</button>
+      3 |

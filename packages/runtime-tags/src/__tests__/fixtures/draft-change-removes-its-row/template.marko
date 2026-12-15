@@ -1,0 +1,8 @@
+<draft/items=["a", "b", "c"]/>
+<for|item| of=items by=(item) => item>
+  <action/[remove, pending]() {
+    items = items.filter((it) => it !== item);
+    return new Promise<void>((resolve) => ((globalThis as any).settle = resolve));
+  }/>
+  <button onClick=remove>${item} ${pending ? "removing" : ""}</button>
+</for>

@@ -1,8 +1,10 @@
 import * as AccessorPrefix from "./constants/accessor-prefix";
 import * as AccessorProp from "./constants/accessor-prop";
+import * as ActProp from "./constants/act-prop";
 import * as ClosureScopesProp from "./constants/closure-scopes-prop";
 import * as ClosureSignalProp from "./constants/closure-signal-prop";
 import * as ClosureSubscriberProp from "./constants/closure-subscriber-prop";
+import * as HoldProp from "./constants/hold-prop";
 import * as PatchKey from "./constants/patch-key";
 import * as PatchPendingProp from "./constants/patch-pending-prop";
 import * as PendingRenderProp from "./constants/pending-render-prop";
@@ -37,3 +39,9 @@ export { PatchPendingProp };
 
 type RenderDataProp = RenderDataProp.Value;
 export { RenderDataProp };
+
+type ActProp = ActProp.Value;
+export { ActProp };
+
+type HoldProp = HoldProp.Value;
+export { HoldProp };

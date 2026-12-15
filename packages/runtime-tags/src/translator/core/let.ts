@@ -93,6 +93,7 @@ export default {
     if (isPatch()) getProgram().node.extra.isInteractive = true;
 
     if (valueChangeAttr) {
+      binding.followsValue = true;
       valueChangeAttr.value.extra!.changeHandler = true;
       const changeSlot = ensureSlot(binding, SlotKind.ChangeHandler);
       // The runtime reads the change handler at the value's reserved id.
@@ -144,7 +145,7 @@ export default {
           return;
         }
 
-        const signal = initValue(binding, true);
+        const signal = initValue(binding, "_let");
 
         addValue(section, tagExtra, signal, value);
 

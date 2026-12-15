@@ -87,6 +87,7 @@ export {
   _load_trigger,
   _load_visible_trigger,
 } from "./dom/load";
+export { _action, _action_resume, _draft } from "./dom/action";
 export { run } from "./dom/queue";
 export {
   _content,

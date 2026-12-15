@@ -1,0 +1,1 @@
+An [`<action>` tag](https://markojs.com/docs/reference/core-tag#action)'s function can only be called within a script or event handler, not while rendering.

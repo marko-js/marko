@@ -1,0 +1,16 @@
+<form method=POST action=/send><input value=src
+    name=msg><!--M_$1 #input/1--><input value=p1 name=plain><!--M_$1 #input/2-->
+</form><!--M_$1 #form/0-->
+<p>src<!--M_$1 #text/3--></p>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      "ControlledHandler:#input/1": _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-draft-submit-prevented/template.marko_0/valueChange"
+        ),
+      msg: "src"
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-draft-submit-prevented/template.marko_0 1"
+  ];
+  M._.w()
+</script>

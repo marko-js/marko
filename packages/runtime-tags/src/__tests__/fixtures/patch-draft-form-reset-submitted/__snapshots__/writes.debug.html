@@ -1,0 +1,16 @@
+<form method=POST action=/save><input value=n1
+    name=note><!--M_$1 #input/0--><button>save</button><button
+    type=reset>reset</button></form><a href=/other>other</a>
+<p>n1<!--M_$1 #text/1--></p>
+<script>
+  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  M._.r = [_ => [1, {
+      "ControlledHandler:#input/0": _(1,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-draft-form-reset-submitted/template.marko_0/valueChange"
+        ),
+      note: "n1"
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-draft-form-reset-submitted/template.marko_0 1"
+  ];
+  M._.w()
+</script>

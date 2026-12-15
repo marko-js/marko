@@ -1,0 +1,7 @@
+<action/[save, pending]() {
+  return new Promise<void>((resolve) => {
+    ((globalThis as any).settles ||= []).push(resolve);
+  });
+}/>
+<p>${pending ? "pending" : "idle"}</p>
+<input onInput() { save() }/>

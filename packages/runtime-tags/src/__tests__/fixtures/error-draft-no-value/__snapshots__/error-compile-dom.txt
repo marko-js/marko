@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-draft-no-value/template.marko:1:2
+    > 1 | <draft/d/>
+        |  ^^^^^ The [`<draft>` tag](https://markojs.com/docs/reference/core-tag#draft) requires a [`value=` attribute](https://markojs.com/docs/reference/language#shorthand-value).
+      2 |

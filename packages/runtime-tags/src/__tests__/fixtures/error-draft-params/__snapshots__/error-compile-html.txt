@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-draft-params/template.marko:1:8
+    > 1 | <draft|y|/d=input.x/>
+        |        ^ Tag does not support parameters.
+      2 |

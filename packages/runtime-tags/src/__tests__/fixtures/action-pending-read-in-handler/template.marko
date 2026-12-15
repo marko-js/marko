@@ -1,0 +1,6 @@
+<let/calls=0/>
+<action/[go, pending]() {
+  calls++;
+  return new Promise(() => {});
+}/>
+<a href="/next" onClick() { console.log(pending); if (!pending) go() }>${calls}</a>

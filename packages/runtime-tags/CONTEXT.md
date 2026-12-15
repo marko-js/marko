@@ -121,6 +121,42 @@ theirs, and no patch fills it or state that reads; otherwise client code
 computes it.
 _Avoid_: first value, init (for a `<let>`'s value)
 
+**Draft**:
+A `<draft>`'s tag variable: it shows its source, its `value=`, as a `<const>`
+does, until it is assigned (`_draft`). An act holds what it assigns until the
+act ends; an assignment outside any act keeps, as a `<let>`'s does. The client
+keeps its hold at the id where a controlled `<let>` keeps its change handler;
+the server keeps none. A patch fills its source in live scopes, as it does a
+controlled `<let>`'s value. A draft nothing assigns is a `<const>`.
+_Avoid_: optimistic value, overlay
+
+**Act**:
+One call of an `<action>` (`dom/action.ts`), a form reset's handlers, or under
+patches a link click's or submit's handlers, whose changes go to the last action
+they started instead, if any. It stays open while any of these is: its
+synchronous run; the promise it returns, whose changes after an `await` (made by
+no event handler) are the act's; a cancelable dispatch it runs in until the next
+frame, or until the end of the patch a router starts in that dispatch, which
+claims it; and its update's render, the run that renders what it changed and
+every `<await>` that run makes pending, until each settles and renders, nested
+ones included. It ends answered once its promise or such an `<await>` fulfills,
+or its patch's page arrives; else with no answer. An action's variable is
+`[fn, pending]`: `pending` is whether one of its acts is open. A flush in a
+dispatch with an act waits for the frame. An act shows its pending state once
+it holds a draft, or from its start where the template reads its action's
+`pending`; an `<await>` its own update makes pending then keeps the body it
+shows, with no `@placeholder`, until the value settles.
+_Avoid_: transaction, transition, mutation
+
+**Hold**:
+What keeps a draft off its source: one record per draft, with its latest
+source, the act holding it (the last to change it), what the draft showed before
+the acts that held it and whether one got an answer. A change outside any act
+starts a hold with none (unlinking the act holding the last); an act's change
+takes over a hold an act keeps. Once its act ends, the draft shows its
+source if one got an answer, else what it showed before them.
+_Avoid_: guess, overlay
+
 **Value kind**:
 What a value may be, as far as the template shows: a non-empty string, a falsy
 primitive, nullish, another primitive, a function or object written in the

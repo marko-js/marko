@@ -211,15 +211,19 @@ export function _await_promise(
             }
           });
         }
-        countAwait(awaitCounter, scope, (_) => {
-          if (!awaitBranch[AccessorProp.DetachedAwait]) {
-            awaitBranch[AccessorProp.StartNode].parentNode!.insertBefore(
-              scope[nodeAccessor] as Node,
-              awaitBranch[AccessorProp.StartNode],
-            );
-            detachBranch(tryBranch);
-          }
-        });
+        if (keepsBody) {
+          awaitCounter.i++;
+        } else {
+          countAwait(awaitCounter, scope, (_) => {
+            if (!awaitBranch[AccessorProp.DetachedAwait]) {
+              awaitBranch[AccessorProp.StartNode].parentNode!.insertBefore(
+                scope[nodeAccessor] as Node,
+                awaitBranch[AccessorProp.StartNode],
+              );
+              detachBranch(tryBranch);
+            }
+          });
+        }
       }
     }
 

@@ -3,6 +3,8 @@ let runTask: undefined | (() => void);
 // 2 while the microtask flush is queued, then 1 until the trailing flush runs.
 let isScheduled: undefined | 0 | 1 | 2;
 let channel: MessageChannel | undefined;
+// The microtask flush acts install (`installFlush`).
+let actsFlush: undefined | (() => void);
 
 export function schedule() {
   if (!isScheduled) {
@@ -16,13 +18,13 @@ export function schedule() {
     }
 
     isScheduled = 2;
-    queueMicrotask(flush);
+    queueMicrotask(actsFlush || flush);
   }
 }
 
 // Runs queued work in a microtask, then again in the task the channel posts
 // after the next frame, which ends the schedule.
-function flush() {
+export function flush() {
   // Won't fix: rAF gating means hidden documents (background tab, display:none
   // iframe) batch renders/effects until visible; hidden-time work shouldn't use render state.
   if (--isScheduled!) requestAnimationFrame(triggerMacroTask);
@@ -31,6 +33,22 @@ function flush() {
     const run = runTask!;
     if (!isScheduled) runTask = undefined;
     run();
+  } else {
+    run();
+  }
+}
+
+// Installed by acts: the microtask flush, which calls `flush`, or moves it to a frame
+// that calls `flushInFrame`, whose trailing flush then waits for that frame's paint.
+export function installFlush(flushActs: () => void) {
+  actsFlush = flushActs;
+}
+
+export function flushInFrame() {
+  isScheduled = 1;
+  triggerMacroTask();
+  if (MARKO_DEBUG) {
+    runTask!();
   } else {
     run();
   }

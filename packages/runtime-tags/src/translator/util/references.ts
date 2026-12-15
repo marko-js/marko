@@ -20,7 +20,13 @@ import {
 import { forEachIdentifierPath } from "./for-each-identifier";
 import { generateUid } from "./generate-uid";
 import { getAttributeTagParent } from "./get-parent-tag";
-import { getExprRoot, getFnParent, getFnRoot, getMarkoRoot } from "./get-root";
+import {
+  getExprRoot,
+  getFnParent,
+  getFnRoot,
+  getMarkoRoot,
+  getRunsAs,
+} from "./get-root";
 import { isEventOrChangeHandler } from "./is-event-or-change-handler";
 import isInvokedFunction from "./is-invoked-function";
 import isStatic from "./is-static";
@@ -551,11 +557,7 @@ function trackAssignment(
   binding: Binding,
 ) {
   const fnParent = getFnParent(assignment);
-  // A function invoked where it is written runs as the code around it does.
-  let runsAs = fnParent;
-  while (runsAs && isInvokedFunction(runsAs)) {
-    runsAs = getFnParent(runsAs.parentPath);
-  }
+  const runsAs = getRunsAs(fnParent);
   if (!runsAs) {
     throw assignment.buildCodeFrameError(
       `\`${binding.name}\` is a tag ${binding.type === BindingType.param ? "parameter" : "variable"} and can only be assigned within a script or function${fnParent ? ", not one invoked while rendering" : ""}.`,
@@ -866,7 +868,7 @@ function isAssignment(ref: t.NodePath) {
   return ref.type !== "MarkoTag";
 }
 
-function getAssignment(scope: t.Scope, name: string) {
+export function getAssignment(scope: t.Scope, name: string) {
   return scope.getBinding(name)!.constantViolations.find(isAssignment);
 }
 

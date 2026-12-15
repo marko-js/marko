@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-action-var-empty/template.marko:1:9
+    > 1 | <action/[]() {}/>
+        |         ^^ The [`<action>` tag](https://markojs.com/docs/reference/core-tag#action) variable must be an array of one or two names: its function, then whether it is pending. For example: `<action/[save, pending]>`.
+      2 |

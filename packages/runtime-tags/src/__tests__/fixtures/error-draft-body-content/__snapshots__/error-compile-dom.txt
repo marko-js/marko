@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-draft-body-content/template.marko:1:22
+    > 1 | <draft/d=input.x>${d}</draft>
+        |                      ^^^^^^^^ The closing "draft" tag was not expected
+      2 |

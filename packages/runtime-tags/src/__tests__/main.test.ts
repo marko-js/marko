@@ -1755,6 +1755,8 @@ function streamPatch(
       }
       state.stopped = true;
       settle(1);
+      // A router aborts the navigation it replaced once the next one started.
+      navigation.abort();
     },
   });
 }
