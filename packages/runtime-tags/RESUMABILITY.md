@@ -140,6 +140,10 @@ given scope key, a setup throw precedes unkeyed renders, then bindings run in
 id order. A branch with its own heap runs as one unkeyed render in its owner's
 heap, so its return value reaches the variable's readers in time.
 
+Ordinary renders use priority zero. Later work uses `priority * 1e9 + position`
+as its scope key. Load completions and awaits share `lateRenderPriority` (1).
+Load completions take position zero because scope ids start at one.
+
 | Scope key                                   | Pending work                                                  |
 | ------------------------------------------- | ------------------------------------------------------------- |
 | Scope id or a reserved position in the walk | Ordinary renders, including inserting a loaded tag            |

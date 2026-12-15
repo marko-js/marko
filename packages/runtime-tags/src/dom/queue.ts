@@ -158,8 +158,11 @@ export function queueAsyncRender<T, U extends Scope = Scope>(
   queueRender(scope, signal, SignalKey.Unkeyed, value);
 }
 
-// `queueLoaded` uses 1e9 after ordinary renders. Adding the scope id here
-// orders pending `<await>` settlements after load completions in the same heap.
+// Each priority has 1e9 scope keys. The bundler inlines the small priority
+// across lazy chunks and folds the multiplication at each use.
+export const lateRenderPriority = 1;
+
+// Adding the scope id puts pending awaits after load completions in this heap.
 export function queueLateRender<T, U extends Scope = Scope>(
   scope: U,
   signal: Signal<T, U>,
@@ -171,7 +174,7 @@ export function queueLateRender<T, U extends Scope = Scope>(
     signal,
     SignalKey.Unkeyed,
     value,
-    scope[AccessorProp.Id] + 1e9,
+    scope[AccessorProp.Id] + lateRenderPriority * 1e9,
   );
 }
 
