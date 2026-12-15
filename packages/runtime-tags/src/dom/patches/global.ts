@@ -8,7 +8,7 @@ import {
   RenderDataProp,
   type Scope,
 } from "../../common/types";
-import { queueAsyncRender, queueEffect, queueRender } from "../queue";
+import { queueAsyncRender, queueEffect, queueRender, runId } from "../queue";
 import { _resumed } from "../resume";
 import { type SignalFn, subscribeToScopeSet } from "../signals";
 import {
@@ -164,8 +164,10 @@ export function _bind_global(
   _resumed[id] = (owner: Scope) => {
     // Only the first bind reserves an empty slot. Calling through an object
     // can also run this factory while the bound function still needs an update.
-    if (owner[slot] && !owner[slot][1]) {
-      owner[slot][2] = renderData[RenderDataProp.Globals]?.[1];
+    const bound = owner[slot];
+    if (bound) {
+      if (!bound[1]) bound[2] = renderData[RenderDataProp.Globals]?.[1];
+      bound[3] = runId;
     }
     return factory(owner);
   };
@@ -178,6 +180,12 @@ export function _bind_global(
       reads?.(owner, response) ||
       (held && globalsChanged(keys, previous || held[0], held[1]))
     );
+  };
+  // A global signal can run after this patch bound the same function.
+  // Both reads must see one function for this run.
+  return (owner: Scope) => {
+    const bound = owner[slot];
+    return bound?.[3] === runId ? bound[1] : factory(owner);
   };
 }
 

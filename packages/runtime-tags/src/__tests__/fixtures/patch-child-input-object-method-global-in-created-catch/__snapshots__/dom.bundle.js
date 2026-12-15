@@ -26,10 +26,9 @@ const $input_text = /*@__PURE__*/ _const(5, ($scope) => {
 	$if_content__input_text($scope);
 	$else_content__input_text($scope);
 });
-const $highlight = ($scope) => function(text) {
+const $highlight = _bind_global("b0 d", ($scope) => function(text) {
 	return text.replace($scope.d.test, (m) => `<b class=${$scope.$.theme}>${$scope.d.content((s) => s)}</b>`);
-};
-_bind_global("b0 d", $highlight, "theme");
+}, "theme");
 
 // template.marko
 const $catch_content__setup = ($scope) => {

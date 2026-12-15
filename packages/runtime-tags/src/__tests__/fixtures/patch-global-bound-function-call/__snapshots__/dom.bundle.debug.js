@@ -62,8 +62,7 @@ const $input = ($scope, input) => {
 };
 const $input_pending__closure = /*@__PURE__*/ _closure($try_content__input_pending);
 const $input_pending = /*@__PURE__*/ _const("input_pending", $input_pending__closure);
-const $theme = ($scope) => function() {
+const $theme = _bind_global("__tests__/template.marko_0/theme", ($scope) => function() {
 	return $scope.$global.theme;
-};
-_bind_global("__tests__/template.marko_0/theme", $theme, "theme");
+}, "theme");
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

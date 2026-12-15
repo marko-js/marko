@@ -11,7 +11,6 @@ const $setup__script = _script("b3", ($scope) => _on($scope.a, "click", function
 // lazy.marko
 const $input_text__OR__highlight = /*@__PURE__*/ _or(7, ($scope) => _html($scope, $scope.g($scope.f), "a"), "a2");
 const $input_text = /*@__PURE__*/ _const(5, $input_text__OR__highlight);
-const $highlight = ($scope) => function(text) {
+const $highlight = _bind_global_path("a0 d", ($scope) => function(text) {
 	return text.replace($scope.d, (m) => `<b class=${$scope.$.user.theme}>${m}</b>`);
-};
-_bind_global_path("a0 d", $highlight, "user", "theme");
+}, "user", "theme");

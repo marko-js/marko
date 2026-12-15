@@ -19,8 +19,7 @@ function $setup($scope) {
 }
 const $input_other = ($scope, input_other) => _text($scope["#text/2"], input_other);
 const $input = ($scope, input) => $input_other($scope, input.other);
-const $label = ($scope) => function() {
+const $label = _bind_global("__tests__/template.marko_0/label", ($scope) => function() {
 	return $scope.$global.label;
-};
-_bind_global("__tests__/template.marko_0/label", $label, "label");
+}, "label");
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

@@ -11,10 +11,9 @@ const $input$1 = ($scope, input) => {
 	$input_match($scope, input.match);
 	$input_text($scope, input.text);
 };
-const $highlight = ($scope) => function(text) {
+const $highlight = _bind_global_path("__tests__/lazy.marko_0/highlight input_match", ($scope) => function(text) {
 	return text.replace($scope.input_match, (m) => `<b class=${_debug_global_read($scope.$global, "user").theme}>${m}</b>`);
-};
-_bind_global_path("__tests__/lazy.marko_0/highlight input_match", $highlight, "user", "theme");
+}, "user", "theme");
 var lazy_default = /*@__PURE__*/ _template("__tests__/lazy.marko", $template$1, "D l", 0, $input$1);
 
 // template.marko

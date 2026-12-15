@@ -11,7 +11,6 @@ const $theme__script = _script_patch("c0 e", ($scope) => {
 
 // template.marko
 const $placeholder_content = _content$1("a6", "waiting");
-const $theme = ($scope) => function() {
+const $theme = _bind_global("a0", ($scope) => function() {
 	return $scope.$.theme;
-};
-_bind_global("a0", $theme, "theme");
+}, "theme");

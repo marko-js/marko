@@ -20,10 +20,9 @@ const $theme2__script = _script_patch("__tests__/lazy.marko_0_theme#0 theme", ($
 const $theme2 = /*@__PURE__*/ _const("theme", $theme2__script);
 const $setup__$global_theme = /*@__PURE__*/ _fill_global("__tests__/lazy.marko_0_$global_theme#4", ($scope) => $theme2($scope, $theme($scope)), "theme");
 const $setup = $setup__$global_theme;
-const $theme = ($scope) => function() {
+const $theme = _bind_global("__tests__/lazy.marko_0/theme", ($scope) => function() {
 	return $scope.$global.theme;
-};
-_bind_global("__tests__/lazy.marko_0/theme", $theme, "theme");
+}, "theme");
 var lazy_default = /*@__PURE__*/ _template("__tests__/lazy.marko", "", "", $setup);
 
 // v:lazy.marko.setup.js

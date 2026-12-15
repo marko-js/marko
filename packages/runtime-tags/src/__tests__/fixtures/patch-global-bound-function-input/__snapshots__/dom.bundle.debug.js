@@ -12,10 +12,9 @@ const $input$1 = ($scope, input) => {
 	$input_match$1($scope, input.match);
 	$input_text($scope, input.text);
 };
-const $highlight = ($scope) => function(text) {
+const $highlight = _bind_global("__tests__/tags/code-block.marko_0/highlight input_match", ($scope) => function(text) {
 	return text.replace($scope.input_match, (m) => `<b class=${_debug_global_read($scope.$global, "theme")}>${m}</b>`);
-};
-_bind_global("__tests__/tags/code-block.marko_0/highlight input_match", $highlight, "theme");
+}, "theme");
 var code_block_default = /*@__PURE__*/ _template("__tests__/tags/code-block.marko", $template$1, "D l", 0, $input$1);
 
 // template.marko

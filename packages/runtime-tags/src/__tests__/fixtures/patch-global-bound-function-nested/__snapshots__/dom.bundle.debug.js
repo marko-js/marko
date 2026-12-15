@@ -24,18 +24,15 @@ const $input = ($scope, input) => {
 	$input_match($scope, input.match);
 	$input_text($scope, input.text);
 };
-const $highlight = ($scope) => function(text) {
+const $highlight = _bind_global_path("__tests__/tags/code-block.marko_0/highlight input_match", ($scope) => function(text) {
 	return text.replace($scope.input_match, (m) => `<b class=${_debug_global_read($scope.$global, "user").theme}>${m}</b>`);
-};
-const $theme = ($scope) => function() {
+}, "user", "theme");
+const $theme = _bind_global_path("__tests__/tags/code-block.marko_0/theme", ($scope) => function() {
 	return $scope.$global.user.theme;
-};
-const $locale = ($scope) => function() {
+}, "user", "theme");
+const $locale = _bind_global("__tests__/tags/code-block.marko_0/locale", ($scope) => function() {
 	return $scope.$global.locale;
-};
-_bind_global_path("__tests__/tags/code-block.marko_0/highlight input_match", $highlight, "user", "theme");
-_bind_global_path("__tests__/tags/code-block.marko_0/theme", $theme, "user", "theme");
-_bind_global("__tests__/tags/code-block.marko_0/locale", $locale, "locale");
+}, "locale");
 var code_block_default = /*@__PURE__*/ _template("__tests__/tags/code-block.marko", $template$1, "D l", $setup$1, $input);
 
 // template.marko

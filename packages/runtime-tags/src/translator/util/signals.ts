@@ -1824,20 +1824,24 @@ function pushInstancesAccessor(section: Section, accessors: t.Expression[]) {
 
 export function writeRegisteredFns() {
   const statements: t.Statement[] = [];
+  const registrations: t.Statement[] = [];
   const dom = isOutputDOM();
   for (const { node, extra } of registeredFns) {
     const { name, referencesScope } = extra;
     // Read only on a changed `$global` key: its declaration registers it, kept by the code that reads
     // it, and a patch binds it only into a scope it creates. The server registers every function.
     const byReference = dom && isGlobalOnlyRead(extra.section, extra.reason);
+    const reads = dom && !byReference && isPatch() && getFnReads(extra);
     let fn: t.Statement;
+    let registered = byReference;
     if (isScopeBoundFn(extra)) {
       // A scope-bound registration reaches any patched value derived from it: its module
       // links the bind patchers.
+      const compared = isPatch() && !byReference && comparesBoundFn(extra);
       if (isPatch() && !byReference) {
         importRuntimeFeature("patches/bind");
         // One a holder compares keeps its owner's record.
-        if (comparesBoundFn(extra)) {
+        if (compared) {
           importRuntimeFeature("patches/marked-bind");
         }
       }
@@ -1872,17 +1876,28 @@ export function writeRegisteredFns() {
           ? body[0].argument!
           : t.blockStatement(body),
       );
+      let value: t.Expression = factory;
+      if (byReference) {
+        value = callRuntime(
+          "_register",
+          t.stringLiteral(extra.registryId),
+          factory,
+        );
+      } else if (dom && compared && !extra.referencedLocalBindingsInFunction) {
+        const globals = getGlobalReadsInFunction(extra);
+        if (globals) {
+          const { path, args } = getGlobalMembers(globals);
+          value = callRuntime(
+            path ? "_bind_global_path" : "_bind_global",
+            t.stringLiteral(extra.registryId + (reads ? " " + reads : "")),
+            factory,
+            ...args,
+          );
+          registered = true;
+        }
+      }
       fn = t.variableDeclaration("const", [
-        t.variableDeclarator(
-          t.identifier(name),
-          byReference
-            ? callRuntime(
-                "_register",
-                t.stringLiteral(extra.registryId),
-                factory,
-              )
-            : factory,
-        ),
+        t.variableDeclarator(t.identifier(name), value),
       ]);
     } else if (byReference) {
       fn = t.variableDeclaration("const", [
@@ -1910,36 +1925,8 @@ export function writeRegisteredFns() {
     }
 
     statements.push(fn);
-  }
-
-  for (const { extra } of registeredFns) {
-    let reads: string | false = false;
-    if (dom) {
-      if (isGlobalOnlyRead(extra.section, extra.reason)) continue;
-      // A function with filled references a patch binds records what resume revives of it.
-      reads = isPatch() && getFnReads(extra);
-      const globals = getGlobalReadsInFunction(extra);
-      if (
-        globals &&
-        extra.referencesScope &&
-        !extra.referencedLocalBindingsInFunction &&
-        comparesBoundFn(extra)
-      ) {
-        const { path, args } = getGlobalMembers(globals);
-        statements.push(
-          t.expressionStatement(
-            callRuntime(
-              path ? "_bind_global_path" : "_bind_global",
-              t.stringLiteral(extra.registryId + (reads ? " " + reads : "")),
-              t.identifier(extra.name),
-              ...args,
-            ),
-          ),
-        );
-        continue;
-      }
-    }
-    statements.push(
+    if (registered) continue;
+    registrations.push(
       reads
         ? t.expressionStatement(
             callRuntime(
@@ -1952,7 +1939,7 @@ export function writeRegisteredFns() {
     );
   }
 
-  getProgram().node.body.push(...statements);
+  getProgram().node.body.push(...statements, ...registrations);
 }
 
 function toReturnedFunction(rawFn: t.Function, prologue?: t.Statement[]) {
