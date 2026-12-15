@@ -1,6 +1,7 @@
 <button
-  id=go>go</button><!--M_$1 a--><!--M_[--><!--M_[--><!--M_!^4--><!--M_[--><span>loading</span><!--M_]2 P4 3--><!--M_!4--><!--M_]2 a 4--><!--M_]1 b 2-->
-<t hidden M_=4><!--M_#c--></t>
+  id=go>go</button><!--M_$1 a--><!--M_[--><!--M_[--><!--M_!^4--><!--M_[--><span>loading</span><!--M_]2 P4 3--><!--M_!4--><!--M_]2 a 4--><!--M_[--><!--M_!^b--><!--M_!^6--><span>loading</span><!--M_!6--><!--M_!b--><!--M_]2 b 6--><!--M_]1 b 2-->
+<t hidden M_=4><!--M_#d--></t>
+<t hidden M_=6><!--M_#e--></t>
 <script>
   WALKER_RUNTIME("M")("_");
   REORDER_RUNTIME(M._);
@@ -8,10 +9,10 @@
     c: !0
   }], _ => [4, {
     P: _(3)
-  }, {
+  }, 2, {
     G: 3
-  }], "a0 5 a3 1"];
-  ((e = document.body) => (e.classList.add("busy"), ((M._.d ||= {})[5] ||= [])
+  }], "a0 7 a7 1"];
+  ((e = document.body) => (e.classList.add("busy"), ((M._.d ||= {})[7] ||= [])
     .push(() => {
       e.classList.remove("busy")
     })))();
@@ -23,14 +24,24 @@
 
 <!-- FLUSH -->
 
-<t hidden M_=c><span>done</span></t>
-<t hidden M_=d><!--M_[--><span id=late>late</span><!--M_]6 c 7--></t>
+<t hidden M_=d><span>done</span></t>
+<t hidden M_=e></t>
+<t hidden M_=b><!--M_*6--><span>error</span></t>
+<t hidden M_=f><!--M_[--><span id=late>late</span><!--M_]9 c 10--></t>
+<t hidden M_=g><!--M_[--><span id=failure>failed</span><!--M_]12 b 13--></t>
+<t hidden M_=h><!--M_[--><em>nested</em><!--M_]14 b 15--></t>
 <script>
   M._.p[4].a = !M._.l[4].isConnected;
+  M._.p[6].a = !M._.l[6].isConnected;
   M._.r.push(_ => [4, {
     Q: _._.a2
-  }, 1, {
+  }, 4, {
     G: 4
+  }], _ => [12, {
+    S0: 1,
+    G: 2
+  }, 1, {
+    G: 13
   }]);
   ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
     d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
@@ -41,13 +52,15 @@
     }
   }) => {
     for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-    m(M._.p[4].a ? document.createElement("t") : document.body, "d", 4);
+    m(M._.p[4].a ? document.createElement("t") : document.body, "f", 4);
+    m(M._.p[6].a ? document.createElement("t") : document.body, "g", 2);
+    m(M._.p[6].a ? document.createElement("t") : document.body, "h", 13);
   })();
-  M._.j.c = _ => {
+  M._.j.d = _ => {
     if (!M._.p[4].a) {
       ((u = M._.d ||= {}) => {
-        u[5]?.forEach(f => f());
-        u[5] = null;
+        u[7]?.forEach(f => f());
+        u[7] = null;
       })();
       ((u = M._.d ||= {}) => {
         u["P4"]?.forEach(f => f());
@@ -55,10 +68,25 @@
       })();
       document.body.setAttribute("data-mode", "done")
     };
-    _.push("a1 6")
+    _.push("a1 9")
   };
-  M._.j.d = _ => {
-    _.push("_p 7")
+  M._.j.b = _ => {
+    if (!M._.p[6].a) {
+      document.body.setAttribute("data-error", "fail")
+    };
+    _.push("a4 12")
+  };
+  M._.j.f = _ => {
+    _.push("_p 10")
+  };
+  M._.j.g = _ => {
+    if (!M._.p[6].a) {
+      document.body.classList.add("failed")
+    };
+    _.push("a3 14 _p 13")
+  };
+  M._.j.h = _ => {
+    _.push("_p 15")
   };
   M._.w()
 </script>

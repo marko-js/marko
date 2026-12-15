@@ -1,6 +1,7 @@
 <button
-  id=go>go</button><!--M_$1 #button/0--><!--M_[--><!--M_[--><!--M_!^4--><!--M_[--><span>loading</span><!--M_]2 #PlaceholderBranch4 3--><!--M_!4--><!--M_]2 #text/0 4--><!--M_]1 #text/1 2-->
-<t hidden M_=4><!--M_#c--></t>
+  id=go>go</button><!--M_$1 #button/0--><!--M_[--><!--M_[--><!--M_!^4--><!--M_[--><span>loading</span><!--M_]2 #PlaceholderBranch4 3--><!--M_!4--><!--M_]2 #text/0 4--><!--M_[--><!--M_!^b--><!--M_!^6--><span>loading</span><!--M_!6--><!--M_!b--><!--M_]2 #text/1 6--><!--M_]1 #text/1 2-->
+<t hidden M_=4><!--M_#d--></t>
+<t hidden M_=6><!--M_#e--></t>
 <script>
   WALKER_RUNTIME("M")("_");
   REORDER_RUNTIME(M._);
@@ -8,10 +9,10 @@
       open: !0
     }], _ => [4, {
       "#PlaceholderBranch": _(3)
-    }, {
+    }, 2, {
       "#ClosestBranchId": 3
     }],
-    "packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_3_#portal_resume#0/portal 5 packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_0 1"
+    "packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_3_#portal_resume#0/portal 7 packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_0 1"
   ];
   ((e = document.body) => {
     if (!e) throw new Error(
@@ -20,7 +21,7 @@
     if (e.classList.contains("busy")) throw new Error(
       "The class `busy` is already present on `<portal=\"body\">`.");
     e.classList.add("busy");
-    ((M._.d ||= {})[5] ||= []).push(() => {
+    ((M._.d ||= {})[7] ||= []).push(() => {
       e.classList.remove("busy")
     })
   })();
@@ -32,16 +33,27 @@
 
 <!-- FLUSH -->
 
-<t hidden M_=c><span>done</span></t>
-<t hidden M_=d><!--M_[--><span id=late>late</span><!--M_]6 #portal/2 7--></t>
+<t hidden M_=d><span>done</span></t>
+<t hidden M_=e></t>
+<t hidden M_=b><!--M_*6--><span>error</span></t>
+<t hidden M_=f><!--M_[--><span id=late>late</span><!--M_]9 #portal/2 10--></t>
+<t hidden M_=g><!--M_[--><span id=failure>failed</span><!--M_]12 #portal/1 13-->
+</t>
+<t hidden M_=h><!--M_[--><em>nested</em><!--M_]14 #portal/1 15--></t>
 <script>
   M._.p[4].a = !M._.l[4].isConnected;
+  M._.p[6].a = !M._.l[6].isConnected;
   M._.r.push(_ => [4, {
     "#PlaceholderContent": _._[
       "packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_3*content"
       ]
-  }, 1, {
+  }, 4, {
     "#ClosestBranchId": 4
+  }], _ => [12, {
+    "Portal:0": 1,
+    "#ClosestBranchId": 2
+  }, 1, {
+    "#ClosestBranchId": 13
   }]);
   ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
     if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
@@ -54,14 +66,18 @@
     }
   }) => {
     for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
-    m(M._.p[4].a ? document.createElement("t") : document.body, "d", 4,
+    m(M._.p[4].a ? document.createElement("t") : document.body, "f", 4,
+      "body");
+    m(M._.p[6].a ? document.createElement("t") : document.body, "g", 2,
+      "body");
+    m(M._.p[6].a ? document.createElement("t") : document.body, "h", 13,
       "body");
   })();
-  M._.j.c = _ => {
+  M._.j.d = _ => {
     if (!M._.p[4].a) {
       ((u = M._.d ||= {}) => {
-        u[5]?.forEach(f => f());
-        u[5] = null;
+        u[7]?.forEach(f => f());
+        u[7] = null;
       })();
       ((u = M._.d ||= {}) => {
         u["#PlaceholderBranch4"]?.forEach(f => f());
@@ -78,11 +94,46 @@
       })()
     };
     _.push(
-      "packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_4_#portal_resume#1/portal 6"
+      "packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_4_#portal_resume#1/portal 9"
       )
   };
-  M._.j.d = _ => {
-    _.push("_portalBranch 7")
+  M._.j.b = _ => {
+    if (!M._.p[6].a) {
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.hasAttribute("data-error")) throw new Error(
+          "The attribute `data-error` is already set on `<portal=\"body\">`."
+          );
+        e.setAttribute("data-error", "fail")
+      })()
+    };
+    _.push(
+      "packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_8_#portal_resume#0/portal 12"
+      )
+  };
+  M._.j.f = _ => {
+    _.push("_portalBranch 10")
+  };
+  M._.j.g = _ => {
+    if (!M._.p[6].a) {
+      ((e = document.body) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"body\" did not match any element in the document."
+          );
+        if (e.classList.contains("failed")) throw new Error(
+          "The class `failed` is already present on `<portal=\"body\">`."
+          );
+        e.classList.add("failed")
+      })()
+    };
+    _.push(
+      "packages/runtime-tags/src/__tests__/fixtures/portal-cancel/template.marko_9_#portal_resume#0/portal 14 _portalBranch 13"
+      )
+  };
+  M._.j.h = _ => {
+    _.push("_portalBranch 15")
   };
   M._.w()
 </script>

@@ -66,7 +66,10 @@ export function takeFlushedPortals(
       b?.withinCatch;
       b = b.parent
     )
-      b.flushedPortals = mergePortalUndo(b.flushedPortals, writes.ops);
+      // The pending try already owns its placeholder undo. Its body writes
+      // have not committed yet and a rejection will discard them.
+      if (!b.pendingTry)
+        b.flushedPortals = mergePortalUndo(b.flushedPortals, writes.ops);
   }
   chunk.portals = undefined;
   return mergePortals(before, writes);
@@ -207,11 +210,11 @@ export class PortalTargets {
     return name;
   }
 
-  seed(chunk: Chunk) {
+  seed(chunk: Chunk, state: State) {
     const target = chunk.portalTarget!;
     const expr =
       (chunk.portalGuard
-        ? chunk.portalGuard + '?document.createElement("t"):'
+        ? cancelFlag(state, chunk.portalGuard) + '?document.createElement("t"):'
         : "") + this.target(target);
     this.seeds += `m(${expr},${quoteScriptString(chunk.reorderId!)},${chunk.reorderBranch || '""'}${MARKO_DEBUG ? "," + quoteScriptString(target) : ""});`;
   }
@@ -230,6 +233,10 @@ export class PortalTargets {
       );
     return this.locals ? `{let ${this.locals};${moves}}` : moves;
   }
+}
+
+function cancelFlag(state: State, id: string) {
+  return state.runtimePrefix + ".p" + toAccess(id) + ".a";
 }
 
 export function flushPortalReorder(
@@ -289,32 +296,31 @@ export function flushPortalReorder(
   }
 
   let scripts = "";
-  let cancelled = "";
-  if (
-    ownTry?.removable &&
-    !ownTry.boundary.aborted &&
-    reorderId !== ownTry.id
-  ) {
-    const key = toAccess(ownTry.id);
-    cancelled = runtimePrefix + ".p" + key + ".a";
-    scripts = `${cancelled}=!${runtimePrefix}.l${key}.isConnected`;
+  const guard =
+    ownTry?.removable && !ownTry.boundary.aborted && reorderId !== ownTry.id
+      ? ownTry.id
+      : reorderedChunk.portalGuard;
+  if (guard) {
+    const cancelled = cancelFlag(state, guard);
+    // Check once, before the walker replaces the marker. Nested portals
+    // inherit the result even when they stream in a subsequent flush.
+    if (!reorderedChunk.portalTarget)
+      scripts = `${cancelled}=!${runtimePrefix}.l${toAccess(guard)}.isConnected`;
     if (portalScripts) portalScripts = `if(!${cancelled}){${portalScripts}}`;
   }
   if (collectedPortalBodies) {
-    if (async) {
+    for (const body of toArray(collectedPortalBodies)) {
+      if (guard) body.portalGuard = guard;
+      if (!async && body.portalTarget && !body.boundary.aborted) {
+        body.reorderId = state.nextReorderId();
+        state.writeReorders!.push(body);
+      }
+    }
+    if (async)
       state.heldPortalBodies = concat(
         state.heldPortalBodies,
         collectedPortalBodies,
       );
-    } else {
-      for (const nestedPortal of toArray(collectedPortalBodies)) {
-        if (nestedPortal.portalTarget && !nestedPortal.boundary.aborted) {
-          if (cancelled) nestedPortal.portalGuard = cancelled;
-          nestedPortal.reorderId = state.nextReorderId();
-          state.writeReorders!.push(nestedPortal);
-        }
-      }
-    }
   }
   return { scripts, portalScripts };
 }

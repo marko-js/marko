@@ -719,6 +719,10 @@ export function tryBoundary(
       if (portalsEnabled) {
         const undo = flushBoundaryPortalUndo(bodyBoundary, state);
         if (undo) (catchChunk.portals ||= new PortalWrites()).undo = undo;
+        // The catch renders against the parent boundary, but still replaces
+        // the same removable placeholder as a successful resolution.
+        if (bodyBoundary.pendingTry?.removable)
+          catchChunk.portalGuard = bodyBoundary.pendingTry.id;
       }
 
       if (bodyEnd.consumed) {

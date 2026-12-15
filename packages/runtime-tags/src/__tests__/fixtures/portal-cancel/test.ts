@@ -17,6 +17,10 @@ export const config: TestConfig = {
     (d: Document) => {
       assert.equal(d.body.dataset.mode, undefined);
       assert.equal(d.getElementById("late"), null);
+      assert.equal(d.body.dataset.error, undefined);
+      assert.equal(d.getElementById("failure"), null);
+      assert.equal(d.body.classList.contains("failed"), false);
+      assert.equal(d.querySelector("em"), null);
     },
   ],
 };

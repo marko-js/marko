@@ -1501,7 +1501,7 @@ export class Chunk {
         const portalTarget = portalsEnabled && reorderedChunk.portalTarget;
         const ownTry = portalsEnabled && reorderedChunk.ownTry;
         if (portalTarget)
-          (targets ||= new PortalTargets()).seed(reorderedChunk);
+          (targets ||= new PortalTargets()).seed(reorderedChunk, state);
         // The client adopts what this reorder streams into this branch.
         const rootBranch = reorderBranch || +reorderId!;
         const readyReservations: string[] = [];

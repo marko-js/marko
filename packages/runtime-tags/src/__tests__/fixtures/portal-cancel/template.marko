@@ -1,4 +1,4 @@
-import { resolveAfter } from "../../utils/resolve";
+import { rejectAfter, resolveAfter } from "../../utils/resolve";
 <let/open=true/>
 <button id="go" onClick(){ open = !open }>go</button>
 <if=open>
@@ -8,5 +8,16 @@ import { resolveAfter } from "../../utils/resolve";
      <portal="body" data-mode="done"><span id="late">late</span></portal>
      <span>${v}</span>
    </await>
+ </try>
+ <try>
+   <@placeholder><span>loading</span></@placeholder>
+   <@catch|err|>
+     <portal="body" data-error=err.message>
+       <span id="failure">failed</span>
+       <portal="body" class="failed"><em>nested</em></portal>
+     </portal>
+     <span>error</span>
+   </@catch>
+   <await|v|=rejectAfter(new Error("fail"), 1)><span>${v}</span></await>
  </try>
 </if>

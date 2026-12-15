@@ -8,6 +8,9 @@
 <span>
   loading
 </span>
+<span>
+  loading
+</span>
 ```
 
 # Update
@@ -24,6 +27,7 @@ d.getElementById("go").click();
 ## Change
 ```
 UPDATE: body[class] "busy" => ""
+REMOVE: span
 REMOVE: span
 ```
 
@@ -42,12 +46,19 @@ assert.equal(d.body.classList.contains("busy"), false);
 ```
 ## Change
 ```
+INSERT: #failure::text("failed")
 INSERT: #late::text("late")
+INSERT: t > em::text("nested")
 INSERT: t > span::text("done")
+INSERT: t > span::text("error")
 ```
 
 # Update
 ```js
 assert.equal(d.body.dataset.mode, undefined);
 assert.equal(d.getElementById("late"), null);
+assert.equal(d.body.dataset.error, undefined);
+assert.equal(d.getElementById("failure"), null);
+assert.equal(d.body.classList.contains("failed"), false);
+assert.equal(d.querySelector("em"), null);
 ```
