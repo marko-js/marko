@@ -72,7 +72,8 @@ export let queuePendingRender = (render: PendingRender) => {
   while (i) {
     const parentIndex = (i - 1) >> 1;
     const parent = pendingRenders[parentIndex];
-    if (render[PendingRenderProp.Key] >= parent[PendingRenderProp.Key]) break;
+    if (render[PendingRenderProp.Key] - parent[PendingRenderProp.Key] >= 0)
+      break;
     pendingRenders[i] = parent;
     i = parentIndex;
   }
@@ -243,13 +244,15 @@ export function runRenders(renders = pendingRenders) {
       while ((child = i * 2 + 1) < length) {
         if (
           child + 1 < length &&
-          renders[child + 1][PendingRenderProp.Key] <
-            renders[child][PendingRenderProp.Key]
+          renders[child + 1][PendingRenderProp.Key] -
+            renders[child][PendingRenderProp.Key] <
+            0
         ) {
           child++;
         }
         if (
-          renders[child][PendingRenderProp.Key] >= item[PendingRenderProp.Key]
+          renders[child][PendingRenderProp.Key] - item[PendingRenderProp.Key] >=
+          0
         )
           break;
         renders[i] = renders[child];
