@@ -1,0 +1,10 @@
+<const/title() { return input.label; }/>
+<let/n=0/>
+<button onClick() { n++ }>edit</button>
+<try>
+  <await=input.pending>
+    <p>${title()}:${n}</p>
+    <script>console.log(title())</script>
+  </await>
+  <@placeholder>waiting</@placeholder>
+</try>

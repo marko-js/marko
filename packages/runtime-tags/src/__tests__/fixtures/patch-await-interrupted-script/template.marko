@@ -1,0 +1,7 @@
+<script>console.log("outside", input.label)</script>
+<try>
+  <await=input.pending>
+    <script>console.log("inside", input.label)</script>
+  </await>
+  <@placeholder>waiting</@placeholder>
+</try>

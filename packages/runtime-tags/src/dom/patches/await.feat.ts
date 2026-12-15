@@ -12,7 +12,7 @@ import {
   type Scope,
 } from "../../common/types";
 import { _await_promise, findTryWithPlaceholder } from "../control-flow";
-import { queueAsyncRender, queueEffect } from "../queue";
+import { queueAsyncRender, queueEffect, runId } from "../queue";
 import "./child.feat";
 // A row's await settling after its loop's flush, in any template below the
 // loop, re-links the row at its index.
@@ -21,6 +21,7 @@ import { createBranch, setupBranch } from "../renderer";
 import { collectScopes, syncGen } from "../scope";
 import {
   applyInFlush,
+  trackWaitingReads,
   flushWait,
   holdReset,
   installBindRefWait,
@@ -47,10 +48,21 @@ const patchPending = {
   }),
 };
 
+trackWaitingReads();
 setupPatchers[PatchKey.Pending] = patchers[PatchKey.Pending] = (
   scope,
   accessor,
 ) => {
+  // A second navigation can supersede the first before this body sees its writes.
+  const body = scope[AccessorPrefix.BranchScopes + accessor] as
+    | BranchScope
+    | undefined;
+  if (body) {
+    renderData[RenderDataProp.PatchResponse]!.s = runId;
+    if (body[AccessorProp.SettledBy] !== 0)
+      body[AccessorProp.WaitingSince] = runId;
+    body[AccessorProp.SettledBy] = 0;
+  }
   // This await now updates from the server: its value supersedes a client one.
   const pend = (_?: never) =>
     _await_promise(MARKO_DEBUG ? accessor : encodeAccessor(accessor))(
@@ -59,7 +71,7 @@ setupPatchers[PatchKey.Pending] = patchers[PatchKey.Pending] = (
     );
   // The walk has not reached this await: the document keeps its pending UI until
   // the body lands, as a deferred value would, unless a settle or a catch drops it.
-  if (!scope[AccessorPrefix.BranchScopes + accessor] && !scope[accessor]) {
+  if (!body && !scope[accessor]) {
     const deferred = (scope[AccessorPrefix.Promise + accessor] = {
       [PatchPendingProp.Resolve]: (_?: never) =>
         (scope[AccessorPrefix.Promise + accessor] = 0),
@@ -189,6 +201,10 @@ patchers[PatchKey.Child] = (scope, link, value) => {
     // A created await body sets up before its patch applies, which may start
     // nested boundaries, and inserts as its value settles (`resolveAwait`).
     const awaitBranch = scope[link] as BranchScope;
+    if (awaitBranch[AccessorProp.SettledBy] === 0) {
+      awaitBranch[AccessorProp.SettledBy] =
+        renderData[RenderDataProp.PatchResponse];
+    }
     const renderer = awaitBranch[AccessorProp.DetachedAwait];
     const apply = (_?: never) => {
       applyChild(scope, link, value);

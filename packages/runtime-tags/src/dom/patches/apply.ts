@@ -421,6 +421,11 @@ function assignGlobals(live: Scope, _key: string, value: object) {
   Object.assign(live[AccessorProp.Global], value);
 }
 
+let hasWaitingReads = false;
+export function trackWaitingReads() {
+  hasWaitingReads = true;
+}
+
 // Whether a write this flush made changed what an entry depends on: its reads,
 // space-separated accessors, each behind a `^` per owner up as a bind's id is.
 export function readChanged(
@@ -431,8 +436,16 @@ export function readChanged(
   for (let end = reads.length, start; ~end; end = start) {
     let owner = scope;
     let i = (start = reads.lastIndexOf(" ", end - 1));
-    while (reads[++i] === "^") owner = owner[AccessorProp.Owner]!;
-    if (owner[AccessorPrefix.PatchChanged + reads.slice(i, end)] === response) {
+    // Only a read crossing the settling body can have missed an older write.
+    let since = Infinity;
+    while (reads[++i] === "^") {
+      if (hasWaitingReads && owner[AccessorProp.SettledBy] === response) {
+        since = Math.min(since, owner[AccessorProp.WaitingSince]);
+      }
+      owner = owner[AccessorProp.Owner]!;
+    }
+    const changed = owner[AccessorPrefix.PatchChanged + reads.slice(i, end)];
+    if (changed === response || (hasWaitingReads && changed?.s >= since)) {
       return 1;
     }
   }

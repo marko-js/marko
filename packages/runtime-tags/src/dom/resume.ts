@@ -87,7 +87,10 @@ export type PatchResponse = [
   // What its flushes report by, and what they leave to apply later (a waiting flush,
   // a created `<await>` body's pending patches).
   done?: FlushDone,
-];
+] & {
+  // The run that put an await on hold. Stopping clears the slots but leaves this number.
+  s?: number;
+};
 type RegisteredFn<S extends Scope = Scope> = (scope: S) => void;
 type Resolve = (value?: unknown) => void;
 
