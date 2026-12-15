@@ -126,9 +126,20 @@ export const getShells = createOutputRecord(() => {
 export function linkPatchFills() {
   recordPassedFilledFns();
   forEachSection((section) => {
-    if (section.params && section.derives && isPassedFilledFn(section)) {
-      linkRuntimeFeature("patches/marked-bind");
-      linkRuntimeFeature("patches/content-owner");
+    if (section.params && section.derives) {
+      const { tag } = section.derives;
+      if (isPassedFilledFn(section)) {
+        linkRuntimeFeature("patches/marked-bind");
+        linkRuntimeFeature("patches/content-owner");
+      } else if (
+        // A caller can pass the bound value beside the content that receives it.
+        tag.childSection &&
+        getParamGroupSources(tag)?.some(
+          ({ sources, params }) => sources && passesBoundContent(tag, params),
+        )
+      ) {
+        linkRuntimeFeature("patches/content-owner");
+      }
     }
     forEach(section.bindings, recordPatchEntries);
     // A created scope's write of an enclosing constant links its own patcher, unless only a changed
@@ -206,12 +217,7 @@ function linkSectionEntries(section: Section) {
         linkRuntimeFeature(marked ? "patches/marked-write" : "patches/write");
       }
       // A bound value a marked slot takes keeps its identity record.
-      if (marked && binds) {
-        linkRuntimeFeature("patches/marked-bind");
-        // A caller can pass the bound value beside the content that receives it.
-        if (sources && passesBoundContent(tagExtra, params))
-          linkRuntimeFeature("patches/content-owner");
-      }
+      if (marked && binds) linkRuntimeFeature("patches/marked-bind");
     }
   }
 }
