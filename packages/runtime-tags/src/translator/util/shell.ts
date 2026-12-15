@@ -18,7 +18,6 @@ import { referencesByFn } from "./module-registrations";
 import { forEach, type SortedOpt, toArray } from "./optional";
 import { hasCallerGroupsAt, onReasonsSettled } from "./patch/decisions";
 import {
-  someFnValue,
   patchMayCreate,
   getCreatedSetup,
   getFilledReferences,
@@ -33,6 +32,7 @@ import {
   runsSubscribersByWrite,
 } from "./patch/refresh";
 import {
+  reachesPatchedContentSite,
   inStatefulStructure,
   isStatefulStructure,
   patchFillsSection,
@@ -46,6 +46,7 @@ import {
   writesConstantClosure,
 } from "./patch/writers";
 import {
+  isGuardedReason,
   getPassedSources,
   getSourcesForReferencedBindings,
   type KnownExprs,
@@ -77,7 +78,7 @@ import {
   type TryBranch,
 } from "./sections";
 import { getCreatedSetupId, getResumeRegistryId } from "./signals";
-import { findSlot, SlotKind } from "./slots";
+import { findSectionSlot, findSlot, SlotKind } from "./slots";
 import { isNamedBy, needsContentBind, someContentRead } from "./solve-reasons";
 import { type Sources } from "./sources";
 import {
@@ -128,7 +129,13 @@ export function linkPatchFills() {
     if (section.params && section.derives) {
       const receivesFn = isPassedFilledFn(section);
       if (receivesFn) linkRuntimeFeature("patches/marked-bind");
-      if (receivesFn || passesBoundValueToContent(section.derives.tag)) {
+      // A document that writes the owner already supplies the hop a bind follows.
+      const owner = findSectionSlot(section, SlotKind.Owner)?.reason;
+      if (
+        (!owner || isGuardedReason(owner)) &&
+        (receivesFn ||
+          passesBoundValueToContent(section.derives.tag, section.params))
+      ) {
         linkRuntimeFeature("patches/content-owner");
       }
     }
@@ -239,18 +246,18 @@ function passesFilledFn(read: ReferencedExtra, reader: Binding) {
   return !!read.passesFilledFn && isNamedBy(read, reader);
 }
 
-// A caller can pass a function or a second body alongside the content that
-// receives it. The receiving body alone needs no link to its owner.
-function passesBoundValueToContent(tag: t.MarkoTagExtra) {
+// A caller can pass a function alongside the receiving body, or the body can
+// render a parameter as content even when its value is constant.
+function passesBoundValueToContent(tag: t.MarkoTagExtra, binding: Binding) {
   return (
     tag.childSection &&
-    getParamGroupSources(tag)?.some(
-      ({ sources, params, exprs }) =>
-        sources &&
-        passesBoundContent(tag, params) &&
-        (mayHoldScopeBoundFn(exprs) ||
-          someFnValue(exprs, (expr) => getContentReaches().has(expr))),
-    )
+    (reachesPatchedContentSite(binding, true) ||
+      getParamGroupSources(tag)?.some(
+        ({ sources, params, exprs }) =>
+          sources &&
+          passesBoundContent(tag, params) &&
+          mayHoldScopeBoundFn(exprs),
+      ))
   );
 }
 
@@ -396,7 +403,7 @@ function passesBoundContent(
 
 // Each call's child bindings its content reaches, along each content's property path.
 const getContentReaches = createAnalysisRecord(() => {
-  const reaches = new Map<t.NodeExtra, Binding[]>();
+  const reaches = new Map<t.MarkoTagExtra, Binding[]>();
   forEachSection(({ derives }) => {
     if (!derives) return;
     const path = toArray(derives.properties, identity);

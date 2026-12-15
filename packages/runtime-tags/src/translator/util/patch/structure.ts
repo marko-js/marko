@@ -135,7 +135,10 @@ const reachesStatefulRead = createPassMemo(
   false,
 );
 
-function reachesPatchedContentSite(part: Binding, properties: Opt<string>) {
+export function reachesPatchedContentSite(
+  part: Binding,
+  properties: Opt<string> | true,
+) {
   return getContentSiteParams(getWalkKey(part, properties)).patchedContentSites;
 }
 
