@@ -130,10 +130,25 @@ appears only on the first post-resume update.
 At runtime, `_const` stores on identity change, `_let` distinguishes render-time
 propagation from external writes, `_or` counts intersection arrivals per
 generation, closure helpers notify live child scopes, and `_script` queues
-effects. `dom/queue.ts` orders renders by `scopeId * 1e6 + signalId`, deduplicates
-pending signals in scope slots, runs renders before effects (so each effect reads
-the final DOM, in no guaranteed order), and uses `runId` as
-the generation boundary (resumed scopes start at 1; normal client work at 2).
+effects. `dom/queue.ts` deduplicates pending signals in scope slots and uses
+`runId` as the generation boundary (resumed scopes start at 1, client work at 2).
+
+### Render order
+
+Each heap runs the smallest pending `scopeKey * 1e6 + signalKey` first. At a
+given scope key, a setup throw precedes unkeyed renders, then bindings run in
+id order. A branch with its own heap runs as one unkeyed render in its owner's
+heap, so its return value reaches the variable's readers in time.
+
+| Scope key                                   | Pending work                                                  |
+| ------------------------------------------- | ------------------------------------------------------------- |
+| Scope id or a reserved position in the walk | Ordinary renders, including inserting a loaded tag            |
+| `1e9`                                       | `queueLoaded` completes the load's count from its `<try>`     |
+| `1e9 + scopeId`                             | `queueLateRender` settles an `<await>` or completes its count |
+
+Resolving an `<await>` can queue ordinary renders. They run before its count
+completes so a nested `<await>` can keep the placeholder open. Effects run
+after the renders, in no guaranteed order, and read the final DOM.
 
 ## SSR payload and DOM adoption
 

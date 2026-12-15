@@ -97,8 +97,8 @@ export function _load_setup(
   };
 }
 
-// Renders a branch as its load lands. The count the load took, if any, completes from its
-// `<try>` later in that run, whether that render ran, was skipped or is held.
+// Complete the count from the `<try>` even if the branch render is skipped
+// or held. An uncaught throw drops this completion with the rest of the run.
 function queueLoaded(
   branch: BranchScope,
   awaitCounter: AwaitCounter | undefined,
@@ -106,8 +106,8 @@ function queueLoaded(
 ) {
   queueAsyncRender(branch, render);
   if (awaitCounter) {
-    // `queueLateRender`'s `1e9` with no scope id: after every render keyed by one, before each
-    // late one (an `<await>` holds its own count). An uncaught throw in the run drops it too.
+    // Use `queueLateRender`'s offset without a scope id so the load completes
+    // before pending awaits. A shared constant adds an import across lazy chunks.
     queueRender(
       findTryWithPlaceholder(branch)!,
       completeLoad,
