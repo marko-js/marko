@@ -1,0 +1,12 @@
+static function fail(message: string): never {
+  throw new Error(message);
+}
+<let/count=0/>
+<button.page onClick() { count++; }>${count}</button>
+<try>
+  <p>${input.error ? fail(input.error) : count === 1 ? fail("client") : input.label}</p>
+  <@catch|error|>
+    <let/edits=0/>
+    <button.edit onClick() { edits++; }>${(error as Error).message}:${edits}</button>
+  </@catch>
+</try>
