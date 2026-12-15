@@ -21,7 +21,7 @@
       "brotli": 149
     },
     "shared": {
-      "min": 4545,
+      "min": 4543,
       "brotli": 2370
     }
   },

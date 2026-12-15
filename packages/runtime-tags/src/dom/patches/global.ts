@@ -196,10 +196,11 @@ function patchGlobal(
   value: Record<string, unknown>,
   order = 0,
 ) {
-  const global = live[AccessorProp.Global];
   for (const id in globalSignals) {
     order--;
-    if (globalsChanged(globalSignals[id][1], global, value)) {
+    if (
+      globalsChanged(globalSignals[id][1], live[AccessorProp.Global], value)
+    ) {
       // Only this render's scopes: another's reads its own `$global`.
       globalScopes[id]?.forEach(
         (scope) =>
