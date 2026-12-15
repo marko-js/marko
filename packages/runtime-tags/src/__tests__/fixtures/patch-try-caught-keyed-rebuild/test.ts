@@ -7,8 +7,6 @@ const click = (container: Document) => {
 // A successful navigation restores the body for both retained and replaced row keys.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     { pages: [{ key: 1, title: "a" }] },
     { pages: [{ key: 1, title: "b", fail: true }] },

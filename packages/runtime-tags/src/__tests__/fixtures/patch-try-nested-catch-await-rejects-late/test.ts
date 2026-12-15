@@ -5,7 +5,6 @@ import { navigate, rejectAfter } from "../../utils/resolve";
 // the outer `<try>`'s body: the outer `@catch` takes a body whose end already streamed.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { value: Promise.resolve("v1"), detail: Promise.resolve("d1") },
     navigate(() => ({

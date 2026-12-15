@@ -5,7 +5,6 @@ import { resolveAfter, wait } from "../../utils/resolve";
 // it, and the try writes its catch, as the client's render shows.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   skip_documents: true,
   steps: () => [
     { promise: Promise.resolve("a"), json: '{"v":1}', label: "L" },

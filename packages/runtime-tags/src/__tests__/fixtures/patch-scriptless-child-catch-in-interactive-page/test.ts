@@ -9,7 +9,6 @@ function click(document: Document) {
 // the child's module, so its catch content resumes and the client renders it.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { promise: Promise.resolve("ok") },
     navigate(() => ({ promise: Promise.reject(new Error("boom")) })),

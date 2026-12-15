@@ -8,8 +8,6 @@ const click = (document: Document) => {
 // derives a pick that joins a server value.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     { a: "A", o: { k: "k", v: true } },
     { error: new Error("SHOWN_x"), a: "A", o: { k: "k", v: true } },

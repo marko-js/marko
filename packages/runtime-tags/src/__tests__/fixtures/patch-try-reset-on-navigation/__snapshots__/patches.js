@@ -15,6 +15,18 @@
 // PATCH holding BgE
 {
   kc: [{
+    tb: "first",
+    o: {
+      Fa1: 0
+    }
+  }, "a6"],
+  xf: "first",
+  xg: $
+}
+
+// PATCH holding BgE
+{
+  kc: [{
     tb: "second",
     o: {
       Fa1: 0

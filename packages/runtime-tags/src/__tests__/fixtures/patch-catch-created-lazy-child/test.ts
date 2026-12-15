@@ -5,8 +5,6 @@ import { wait } from "../../utils/resolve";
 // click and a later patch.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   equivalent: false,
   steps: [
     { label: "a" },

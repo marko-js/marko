@@ -91,6 +91,7 @@ export async function createServerRunner<T extends Record<string, string>>(
     config,
     htmlOut,
     domOut,
+    outName === "plain",
   );
   const domResult = await builds.domBuilt;
   const htmlResult = await builds.htmlBuilt;
@@ -151,6 +152,7 @@ function createBuilds(
   config: compiler.Config,
   htmlOut: string,
   domOut: string,
+  oracle: boolean,
 ) {
   const virtual = virtualPlugin(cwd);
   const domEntry = entryPlugin();
@@ -186,7 +188,7 @@ function createBuilds(
       virtual.plugin,
       domEntry.plugin,
       styledLoadsPlugin(styledLoads),
-      !optimize && externalRuntimePlugin(false),
+      !optimize && externalRuntimePlugin(false, oracle),
       optimize && remapDebugPlugin(),
       optimize && interop && remapDistPlugin(),
       markoPlugin({ ...compileOpts, output: "dom" }),
@@ -494,7 +496,7 @@ function virtualPlugin(cwd: string): {
 
 // Only the optimize dom bundle is measured, so every other build links one
 // shared runtime instead of re-emitting it into each fixture.
-function externalRuntimePlugin(optimize: boolean): Plugin {
+function externalRuntimePlugin(optimize: boolean, oracle = false): Plugin {
   return {
     name: "external-runtime",
     resolveId: {
@@ -514,7 +516,9 @@ function externalRuntimePlugin(optimize: boolean): Plugin {
               ? `${feature}.feat.mjs`
               : patch
                 ? "patch.mjs"
-                : "runtime.mjs",
+                : oracle && importKind === "dom"
+                  ? "oracle.mjs"
+                  : "runtime.mjs",
           ),
           external: true,
         };
@@ -553,6 +557,8 @@ async function buildRuntime(kind: "dom" | "html", optimize: boolean) {
   const input: Record<string, string> = {
     runtime: path.join(srcDir, `${kind}.ts`),
   };
+  if (!optimize && kind === "dom")
+    input.oracle = path.join(import.meta.dirname, "oracle.ts");
   // A patch build's entry shares its runtime's chunk.
   input.patch = path.join(srcDir, kind, "patch.ts");
   for (const file of fs.globSync(`**/*${featExt}`, {
@@ -592,7 +598,9 @@ async function buildRuntime(kind: "dom" | "html", optimize: boolean) {
 let sourceKey: string | undefined;
 function runtimeSourceKey() {
   if (!sourceKey) {
-    const hash = createHash("sha1").update(rolldownVersion);
+    const hash = createHash("sha1")
+      .update(rolldownVersion)
+      .update(fs.readFileSync(path.join(import.meta.dirname, "oracle.ts")));
     const srcDir = path.join(import.meta.dirname, "../..");
     // Pruned rather than filtered: workers sweep and rename under
     // `__tests__/dist` concurrently, and a walk into it can hit ENOENT.
@@ -740,5 +748,14 @@ function stripModuleCode(code: string | null) {
       )
       .replace(/\n{2,}/g, "\n")
       .trim()
+  );
+}
+
+export async function getOracle(context: object) {
+  const file = path.join(await prebuiltRuntime("dom", false), "oracle.mjs");
+  return importWithContext<typeof import("./oracle")>(
+    file,
+    { browser: true },
+    context,
   );
 }

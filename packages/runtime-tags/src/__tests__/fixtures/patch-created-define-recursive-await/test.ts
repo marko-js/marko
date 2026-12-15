@@ -5,7 +5,6 @@ import { navigate, rejectAfter, resolveAfter } from "../../utils/resolve";
 // child, passes content on: a patch creating the calls ships its shells.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   // The first input's list renders nowhere, so nothing handles its rejection.
   unhandled_rejections: {
     "debug ssr": ["Error: unrendered"],

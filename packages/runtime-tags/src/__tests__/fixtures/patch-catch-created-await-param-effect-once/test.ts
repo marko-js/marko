@@ -15,8 +15,6 @@ const effectRuns = (count: number) =>
 // passes client state: the effect runs once, and once more for the client's change.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     {},
     { error: new Error("x") },

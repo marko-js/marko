@@ -17,8 +17,6 @@ const effectRuns = (runs: Record<string, number>) =>
 // more for the client's change where it reads it, and once per remount.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     {},
     { error: "x" },

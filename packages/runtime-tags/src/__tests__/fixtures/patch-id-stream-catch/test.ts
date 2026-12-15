@@ -5,8 +5,6 @@ import { named, rejectAfter, wait } from "../../utils/resolve";
 // Ids in a document's `@catch` stay unique and linked; a successful patch restores the body.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   equivalent: false,
   steps: () => [
     { promise: rejectAfter(new Error("initial")) },

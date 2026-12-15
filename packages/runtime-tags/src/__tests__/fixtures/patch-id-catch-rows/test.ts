@@ -4,7 +4,6 @@ import type { TestConfig } from "../../main.test";
 import { named, navigate, wait } from "../../utils/resolve";
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   skip_fresh_render: true,
   equivalent: false,
   steps: () => [

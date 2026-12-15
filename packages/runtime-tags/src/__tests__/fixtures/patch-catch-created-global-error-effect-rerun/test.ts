@@ -15,8 +15,6 @@ const effectRuns = (count: number) =>
 // Each new catch runs the effect once with the current error and global value.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     { $global: globals("g1") },
     { error: "x", $global: globals("g1") },

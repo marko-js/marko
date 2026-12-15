@@ -10,8 +10,6 @@ const click = (container: Document) => {
 // A child in the catch receives the latest error, outer state and parameter.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     { label: "a" },
     { error: error("1"), label: "b" },

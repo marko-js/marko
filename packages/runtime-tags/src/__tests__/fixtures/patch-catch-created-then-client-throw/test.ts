@@ -4,7 +4,6 @@ import type { TestConfig } from "../../main.test";
 // renders the same `@catch` from its error.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { items: [{ id: "a" }, { id: "b" }] },
     { items: [{ id: "a", fail: true }, { id: "b" }] },

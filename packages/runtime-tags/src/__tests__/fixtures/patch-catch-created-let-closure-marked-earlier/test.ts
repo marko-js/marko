@@ -16,8 +16,6 @@ const effectRuns = (count: number) =>
 // whose `<let>` and effect start from that patch's label once, and which the next failure replaces.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: () => [
     { failA: true, failB: false, label: "a" },
     { failA: true, failB: false, label: "L" },

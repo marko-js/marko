@@ -56,6 +56,31 @@ assert.equal(doc.querySelector(".page").textContent, page);
 assert.equal(doc.querySelector("p, .edit").textContent, text);
 ```
 
+# Update `{"error":"first"}`
+```html
+<button
+  class="page"
+>
+  0
+</button>
+<button
+  class="edit"
+>
+  first:0
+</button>
+```
+## Change
+```
+REMOVE: .edit
+INSERT: .edit
+```
+
+# Update
+```js
+assert.equal(doc.querySelector(".page").textContent, page);
+assert.equal(doc.querySelector("p, .edit").textContent, text);
+```
+
 # Update `{"error":"second"}`
 ```html
 <button

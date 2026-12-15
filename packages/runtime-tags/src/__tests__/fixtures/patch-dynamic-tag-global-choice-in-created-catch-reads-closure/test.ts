@@ -20,7 +20,6 @@ const step = (early: boolean, p: boolean) => ({
 // `<const>` of the error: a later patch flipping the key reruns the choice in the created scope.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     step(false, false),
     step(true, false),

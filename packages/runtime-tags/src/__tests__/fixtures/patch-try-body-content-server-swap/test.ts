@@ -7,7 +7,6 @@ const click = (d: Document) =>
 // the `@catch`: that `@catch` is the page's, so the next patch rendering the body leaves it.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { alt: false, label: "a" },
     { alt: true, label: "b" },

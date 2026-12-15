@@ -5,7 +5,6 @@ import { connectedWithText, watchText } from "../../utils/watch-document";
 // branch a patch creates does: no text of it changes once it is connected.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { message: "a" },
     watchText,

@@ -15,7 +15,6 @@ const shows = (label: string) =>
 // run it again.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     g(true, "a"),
     shows("a"),

@@ -10,6 +10,5 @@ const g = (label: string) => () => ({
 // changing the key update it.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [g("a")(), navigate(g("b")), navigate(g("c"))],
 };

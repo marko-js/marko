@@ -7,7 +7,6 @@ import { navigate, wait } from "../../utils/resolve";
 // awaits the same promise as the server's own, and renders its `@catch` from the patch.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   // The client keeps its own promise, which a fresh render of the input lacks.
   skip_fresh_render: true,
   steps: () => [

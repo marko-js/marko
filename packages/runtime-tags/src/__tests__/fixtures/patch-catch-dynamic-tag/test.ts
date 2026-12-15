@@ -11,8 +11,6 @@ const click = (container: Document) => {
 // error stays through later patches, throwing or not, as they switch the tag; the rest updates.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     { large: true, label: "a" },
     { large: true, error: error("1"), label: "b" },

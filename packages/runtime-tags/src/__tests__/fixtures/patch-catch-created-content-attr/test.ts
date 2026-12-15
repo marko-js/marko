@@ -7,8 +7,6 @@ const click = (document: Document) => {
 // The catch passes its error through content, including after a click.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     { fail: false, label: "a" },
     { fail: true, label: "b" },

@@ -11,8 +11,6 @@ function check(expected: string) {
 
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation restores the server body.
-  skip_csr: true,
   steps: [
     { value: "" },
     (document: Document) => document.querySelector("button")!.click(),

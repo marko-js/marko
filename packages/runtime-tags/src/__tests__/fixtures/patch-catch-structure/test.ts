@@ -9,7 +9,6 @@ const click = (document: Document) => {
 // creates it from its shell and writes its hole.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { promise: Promise.resolve(), detail: "a" },
     { promise: Promise.resolve(), detail: "b" },

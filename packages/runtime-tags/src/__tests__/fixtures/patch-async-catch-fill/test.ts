@@ -6,7 +6,6 @@ import { navigate } from "../../utils/resolve";
 // is the rejecting patch's, not the initial render's.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { title: "first", promise: Promise.resolve("ok") },
     navigate(() => ({

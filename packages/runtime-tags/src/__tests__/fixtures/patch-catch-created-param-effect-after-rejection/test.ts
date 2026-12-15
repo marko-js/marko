@@ -16,8 +16,6 @@ const effectRuns = (count: number) =>
 // passes client state, and the page stays: the next patch creates it, and its effect runs once.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   expect_rejection: true,
   stay_on_rejection: true,
   // Debug logs the rejection's reason, which optimize cannot.

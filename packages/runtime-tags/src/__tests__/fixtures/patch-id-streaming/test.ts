@@ -11,8 +11,6 @@ import {
 // Ids stay unique and linked as navigations stream rows, catch errors and recover.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   equivalent: false,
   steps: () => [
     { promise: resolveAfter([{ key: "a" }, { key: "b" }]) },

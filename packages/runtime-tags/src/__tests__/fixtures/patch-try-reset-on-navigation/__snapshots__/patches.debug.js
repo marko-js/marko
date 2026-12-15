@@ -15,6 +15,18 @@
 // PATCH holding BgI
 {
   "PatchCatch:#text/2": [{
+    "PatchText:#text/1": "first",
+    "PatchSetupValues:": {
+      "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_2_edits#6/fill": 0
+    }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_2*content"],
+  "PatchMarkedWrite:input_error": "first",
+  "PatchMarkedWrite:input_label": $
+}
+
+// PATCH holding BgI
+{
+  "PatchCatch:#text/2": [{
     "PatchText:#text/1": "second",
     "PatchSetupValues:": {
       "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_2_edits#6/fill": 0

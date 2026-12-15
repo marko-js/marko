@@ -16,7 +16,6 @@ const step = (early: boolean, brand: string) => ({
 // `$global`: the created scope takes the function and the input it reads, and a later patch reruns it.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     step(false, "p"),
     step(true, "q"),

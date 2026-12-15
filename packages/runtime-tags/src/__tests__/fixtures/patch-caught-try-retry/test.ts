@@ -4,7 +4,6 @@ import type { TestConfig } from "../../main.test";
 // with nothing reloading; created anew, it renders its body, then catches anew.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { show: true, fail: true },
     { show: true, fail: true },

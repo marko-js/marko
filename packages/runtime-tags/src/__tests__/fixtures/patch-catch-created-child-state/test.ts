@@ -8,6 +8,5 @@ const click = (container: Document) => {
 // renders the client's count, so the patch seeds no server value for it.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [{ msg: "a" }, click, { fail: true, msg: "b" }],
 };

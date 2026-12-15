@@ -5,7 +5,6 @@ import { navigate, rejectAfter, resolveAfter } from "../../utils/resolve";
 // placeholder try past a pending await: that flush ships its shell.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     {
       a: Promise.resolve(1),

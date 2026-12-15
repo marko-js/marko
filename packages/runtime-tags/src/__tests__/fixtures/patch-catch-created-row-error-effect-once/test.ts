@@ -16,7 +16,5 @@ const effectRuns = (count: number) =>
 // row's own render queues the effect, which runs once per row.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [{}, { error: new Error("x") }, effectRuns(2)],
 };

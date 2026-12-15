@@ -16,8 +16,6 @@ const effectRuns = (count: number) =>
 // client state: its renders queue the effect, which takes no entry, and it runs once per change.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     {},
     { error: new Error("x") },

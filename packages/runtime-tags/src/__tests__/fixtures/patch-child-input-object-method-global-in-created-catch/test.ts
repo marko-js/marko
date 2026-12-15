@@ -18,7 +18,6 @@ const step = (early: boolean, theme: string) => ({
 // the created scope takes what the method reads, and a later patch changing the key reruns it.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     step(false, "t"),
     step(true, "t"),

@@ -8,7 +8,6 @@ const value = (name: string) =>
 // settles it, and a known child computes on its value there.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { promise: value("a"), label: "L" },
     wait,

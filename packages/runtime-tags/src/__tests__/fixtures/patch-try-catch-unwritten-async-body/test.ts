@@ -5,7 +5,6 @@ import { navigate } from "../../utils/resolve";
 // `@catch` to the page, so a patch whose body rejects shows the catch.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { label: "a", $global: { promise: Promise.resolve(1) } },
     navigate(() => ({

@@ -11,7 +11,6 @@ const step = (fail: boolean, n: number) => ({
 
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     step(false, 0),
     watchNonces,

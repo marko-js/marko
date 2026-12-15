@@ -8,7 +8,6 @@ const click = (selector: string) => (container: Document) => {
 // its caller passes client state, which the client renders, then and later.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     {},
     click(".rename"),

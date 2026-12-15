@@ -13,8 +13,6 @@ const shows = (text: string) =>
 // A successful patch restores the rows and their function references after a document error.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: () => [
     { items: rejectAfter(new Error("lost"), 2) },
     navigate(() => ({

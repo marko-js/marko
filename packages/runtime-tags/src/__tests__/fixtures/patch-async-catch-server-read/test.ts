@@ -4,7 +4,6 @@ import { navigate } from "../../utils/resolve";
 // A failure renders the catch with the server value from that response.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { promise: Promise.resolve("ok"), title: "first" },
     navigate(() => ({

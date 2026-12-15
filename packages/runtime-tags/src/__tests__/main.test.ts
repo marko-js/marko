@@ -15,6 +15,7 @@ import * as tagsTranslator from "../translator";
 import {
   type ChunkSizes,
   createServerRunner,
+  getOracle,
   getSizes,
   type Sizes,
 } from "./utils/bundle";
@@ -669,7 +670,11 @@ function testFixtures(interop?: true) {
               // A page `patch()` stops the latest response at once, so the harness marks
               // it stopped as that `patch()` returns: an input's, or a crafted response's.
               const supersede = () => response?.superseded();
+              const oracle = withClient && (await getOracle(browser.ctx));
+              const visited = new Set<string>();
               const startPatch = () => {
+                visited.clear();
+                if (oracle) oracle.observeTries(visited);
                 const started = streamPatch(patch, pageGlobal, server, () => {
                   reportedStopped = true;
                 });
@@ -742,7 +747,10 @@ function testFixtures(interop?: true) {
               // client update to it does; only the oracle's run asks (its renders reach no snapshot).
               let sameInputDiverged = false;
               const assertSameInputLikeClient = async (input: Input) => {
-                if (!withClient || hasFlush) return;
+                // Repeating a catch is a new mount. Its effects and local state would
+                // change the starting point of the next step in this comparison.
+                if (!withClient || hasFlush || visited.size || client?.caught())
+                  return;
                 tracker.beginUpdate();
                 const previous = response!;
                 const same = (response = startPatch());
@@ -955,7 +963,7 @@ function testFixtures(interop?: true) {
                       )
                         client = undefined;
                       if (client) {
-                        await client.update(input);
+                        await client.update(input, visited);
                         // It takes a between-flushes step after the whole input, as often as the
                         // page did: the step must commute with the response's later flushes.
                         for (let i = betweens; i--;) {
@@ -1509,6 +1517,7 @@ async function mountClient(
 ) {
   const browser = createBrowser();
   const { template, run } = await runClient(browser.ctx);
+  const { navigate, caught } = await getOracle(browser.ctx);
   const instance = template.mount(
     input,
     browser.window.document.body,
@@ -1532,8 +1541,9 @@ async function mountClient(
     browser,
     settle,
     $global: input.$global,
-    async update(input: Input) {
-      instance.update(input);
+    caught,
+    async update(input: Input, visited: Set<string>) {
+      navigate(() => instance.update(input), visited);
       await settle();
     },
     /** What an update changes (nodes, values, console), as the patched page's tracker takes it. */
@@ -1548,7 +1558,7 @@ async function mountClient(
       tracker.logRender(input);
       tracker.takeChanges();
       tracker.beginUpdate();
-      await this.update(input);
+      await this.update(input, new Set());
       const changes = tracker.takeChanges();
       await tracker.cleanup().catch(() => {});
       return changes;

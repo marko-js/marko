@@ -9,7 +9,6 @@ const clickAll = (document: Document) => {
 // child, their own state, or through another) keep their click handlers.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { label: "a" },
     { error: new Error("SHOWN_x"), label: "b" },

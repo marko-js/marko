@@ -14,13 +14,13 @@ function check(page: string, text: string) {
 
 export const config: TestConfig = {
   patches: true,
-  // An ordinary client update keeps the catch. Navigation retries the body.
-  skip_csr: true,
   steps: [
     { label: "start" },
     { error: "first" },
     click(".edit"),
     check("0", "first:1"),
+    { error: "first" },
+    check("0", "first:0"),
     { error: "second" },
     check("0", "second:0"),
     { label: "ready" },

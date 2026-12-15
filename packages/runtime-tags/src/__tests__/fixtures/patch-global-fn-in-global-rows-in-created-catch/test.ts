@@ -32,7 +32,6 @@ const step = (
 // constant: the `@catch` renderer keeps the function, registered by reference.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     step(false, "p", "km", true, 1),
     step(true, "q", "km", true, 1),

@@ -9,6 +9,5 @@ const g = (label: string, suffix: string) => ({
 // changing either update it.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [g("a", "1"), g("b", "1"), g("b", "2"), g("c", "3")],
 };

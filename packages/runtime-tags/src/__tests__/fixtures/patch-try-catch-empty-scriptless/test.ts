@@ -5,8 +5,6 @@ import { navigate, rejectAfter } from "../../utils/resolve";
 // renders nothing, as a document does, and a later success restores the body.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: () => [
     { promise: Promise.resolve("hi") },
     navigate(() => ({ promise: rejectAfter(new Error("boom")) })),

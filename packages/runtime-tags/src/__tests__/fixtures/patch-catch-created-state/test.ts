@@ -8,7 +8,6 @@ const click = (container: Document) => {
 // handler updates it.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     {},
     { error: new Error("SHOWN_message", { cause: { dsn: "SECRET_dsn" } }) },

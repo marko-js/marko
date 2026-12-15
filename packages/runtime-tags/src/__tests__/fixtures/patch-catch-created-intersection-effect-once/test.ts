@@ -17,8 +17,6 @@ const effectRuns = (count: number) =>
 // once more when the next failure replaces the catch.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     {},
     { error: new Error("x") },

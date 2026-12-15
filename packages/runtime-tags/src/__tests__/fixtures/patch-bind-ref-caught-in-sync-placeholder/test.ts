@@ -14,8 +14,6 @@ const shows = (text: string) =>
 // no await counter; a patch binds into the caught body's rows, and the page stays usable.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: () => [
     {
       show: true,

@@ -6,7 +6,6 @@ import { navigate } from "../../utils/resolve";
 // template cycle.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { show: false, promise: Promise.resolve(1), title: "a" },
     { show: true, promise: Promise.resolve(1), title: "b" },

@@ -5,7 +5,6 @@ import type { TestConfig } from "../../main.test";
 // `cause`, as a document does.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     {},
     {

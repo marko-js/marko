@@ -6,8 +6,6 @@ const error = (id: string) => new Error("SHOWN_message" + id);
 // its subscriber resumes into an owner holding no set yet, and later patches keep it.
 export const config: TestConfig = {
   patches: true,
-  // A client update keeps the catch. Navigation remounts it or restores the body.
-  skip_csr: true,
   steps: [
     { show: false },
     { show: true, error: error("1"), label: "a" },

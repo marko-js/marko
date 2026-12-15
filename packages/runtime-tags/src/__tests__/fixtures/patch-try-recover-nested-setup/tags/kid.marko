@@ -1,0 +1,5 @@
+<let/value=input.label/>
+<if=input.show>
+  <button.kid onClick() { value += "!" }>${value}</button>
+  <script>console.log("child", value)</script>
+</if>

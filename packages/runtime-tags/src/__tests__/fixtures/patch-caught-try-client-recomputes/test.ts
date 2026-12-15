@@ -5,7 +5,6 @@ import type { TestConfig } from "../../main.test";
 // error joined with a param and a child's tag variable as the params change.
 export const config: TestConfig = {
   patches: true,
-  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { early: true, label: "a", count: 1 },
     { early: true, late: true, label: "a", count: 1 },
