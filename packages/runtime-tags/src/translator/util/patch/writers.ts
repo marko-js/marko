@@ -1719,7 +1719,7 @@ export function getClosureRenderGroups(closure: Binding, section: Section) {
 }
 
 // The client renders a dynamic tag that reads client state. A patch sends the other inputs.
-export function isDynamicTagInputWithoutState(expr: t.NodeExtra) {
+export function isStatelessDynamicTagInput(expr: t.NodeExtra) {
   return isDynamicTagInput(expr) && !hasClientState(getSourcesForExpr(expr));
 }
 
