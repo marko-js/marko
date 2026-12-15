@@ -327,9 +327,42 @@ export const getReadSources = createOutputMemo(getSourcesForExpr, undefined);
 // What a patch write of the expression follows: its reads' sources, `$global`'s
 // for the keys it reads, and its loop keys' (a key changes with its collection).
 export function getFillSources(extra: t.NodeExtra | undefined) {
-  return mergeSources(
+  const sources = mergeSources(
     extra && getReadSources(extra),
     getSourcesForReferencedBindings(getConstantBindings(extra)),
+  );
+  if (
+    extra?.rendersContent &&
+    sources?.state &&
+    every(sources.state, returnsWithoutState)
+  ) {
+    return reduce(
+      sources.state,
+      mergeCallSources,
+      withSources(sources, undefined, sources.param),
+    );
+  }
+  return sources;
+}
+
+// A dynamic tag's variable can name content the client has no renderer for.
+// Follow the call's groups when every possible return depends only on its input.
+function returnsWithoutState(binding: Binding) {
+  const tag: t.MarkoTagExtra | undefined = binding.returnedBy?.exprs?.value;
+  return !!tag?.tagNameTemplates?.every(returnsFromInput);
+}
+
+function returnsFromInput(template: t.ProgramExtra) {
+  const value = template.section?.returnValueExpr;
+  if (!value) return false;
+  const sources = getSourcesForExpr(value);
+  return !sources?.state && !sources?.global;
+}
+
+function mergeCallSources(sources: Sources | undefined, binding: Binding) {
+  return mergeSources(
+    sources,
+    getReadSources(binding.returnedBy!.exprs!.value!),
   );
 }
 
