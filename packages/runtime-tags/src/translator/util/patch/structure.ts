@@ -109,7 +109,7 @@ export function derivesRenderedContent(read: ReferencedExtra) {
 }
 
 // A site depends on client state through the read itself or the surrounding structure.
-function isContentSiteWithoutState(read: ReferencedExtra) {
+function isStatelessContentSite(read: ReferencedExtra) {
   return isContentRender(read) && !isStatefulRead(read);
 }
 
@@ -120,7 +120,7 @@ export const getStatefulConsumers = createPassMemo(
     const { derives } = section;
     if (!derives || !someReaches(derives, reachesStatefulRead)) return;
     return some(section.renderedBy, isCallOutsideStatefulStructure) ||
-      some(derives.binding, reachesContentSiteWithoutState, derives.properties)
+      some(derives.binding, reachesStatelessContentSite, derives.properties)
       ? "some"
       : "every";
   },
@@ -135,12 +135,12 @@ const reachesStatefulRead = createPassMemo(
   false,
 );
 
-export function reachesContentSiteWithoutState(
+export function reachesStatelessContentSite(
   part: Binding,
   properties: Opt<string> | true,
 ) {
   return getContentSiteParams(getWalkKey(part, properties))
-    .hasContentSiteWithoutState;
+    .hasStatelessContentSite;
 }
 
 // Content no patch creates: at every content site rendering it, a `<let>` passed through each
@@ -151,7 +151,7 @@ function isStatefulAtEveryContentSite(section: Section) {
     !!derives &&
     isPatch() &&
     !some(section.renderedBy, isCallOutsideStatefulStructure) &&
-    some(derives.binding, reachesContentSiteWithoutState, derives.properties) &&
+    some(derives.binding, reachesStatelessContentSite, derives.properties) &&
     (derives.exprs
       ? every(derives.binding, isLetPassedAtEveryContentSite, derives)
       : !some(derives.binding, hasContentSiteParams, derives.properties))
@@ -181,7 +181,7 @@ function isLetPassed(
 }
 
 interface ContentSiteParams {
-  hasContentSiteWithoutState: boolean;
+  hasStatelessContentSite: boolean;
   /** Per such content site, the params any of which a `<let>` selects it by, in the
    * template's terms (`UNSELECTED` where none can); none where a `<let>` selects every one. */
   paramSets: SortedOpt<Sources>;
@@ -201,14 +201,14 @@ const UNSELECTED: Sources = {
 };
 
 const NO_CONTENT_SITES: ContentSiteParams = {
-  hasContentSiteWithoutState: false,
+  hasStatelessContentSite: false,
   paramSets: undefined,
 };
 
 // The cycle answer: a binding and path asked again past a call is a body passing the content
 // to itself, whose inner content site the client renders only where that call is selected.
 const CYCLE_CONTENT_SITES: ContentSiteParams = {
-  hasContentSiteWithoutState: false,
+  hasStatelessContentSite: false,
   paramSets: undefined,
 };
 
@@ -218,7 +218,7 @@ const getContentSiteParams = createPassMemo(
   ([binding, path]: [Binding, Opt<string> | true]): ContentSiteParams => {
     if (isLeftOut(binding, path)) return NO_CONTENT_SITES;
     const walk: ContentSiteParamsWalk = {
-      hasContentSiteWithoutState: false,
+      hasStatelessContentSite: false,
       paramSets: undefined,
       read: undefined,
     };
@@ -231,8 +231,8 @@ const getContentSiteParams = createPassMemo(
 const CONTENT_SITES_STEP: Step<ContentSiteParamsWalk> = {
   land(walk, read) {
     walk.read = read;
-    if (isContentSiteWithoutState(read)) {
-      walk.hasContentSiteWithoutState = true;
+    if (isStatelessContentSite(read)) {
+      walk.hasStatelessContentSite = true;
       walk.paramSets = sourcesUtil.union(
         walk.paramSets,
         getSelectingParamsAround(read.section),
@@ -244,7 +244,7 @@ const CONTENT_SITES_STEP: Step<ContentSiteParamsWalk> = {
   // it on, or a branch around the call selects it (none needed in stateful structure).
   reach(walk, binding, path, exprs) {
     const reached = getContentSiteParams(getWalkKey(binding, path));
-    walk.hasContentSiteWithoutState ||= reached.hasContentSiteWithoutState;
+    walk.hasStatelessContentSite ||= reached.hasStatelessContentSite;
     if (!exprs) {
       walk.paramSets = sourcesUtil.union(walk.paramSets, reached.paramSets);
       return;
