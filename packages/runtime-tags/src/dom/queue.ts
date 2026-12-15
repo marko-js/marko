@@ -68,12 +68,11 @@ export function queueRender<T, U extends Scope = Scope>(
 
 // `installBranchRenders` routes some renders into a branch's own heap.
 export let queuePendingRender = (render: PendingRender) => {
-  let i = pendingRenders.push(render) - 1;
+  let i = pendingRenders.length;
   while (i) {
     const parentIndex = (i - 1) >> 1;
     const parent = pendingRenders[parentIndex];
-    if (render[PendingRenderProp.Key] - parent[PendingRenderProp.Key] >= 0)
-      break;
+    if (render[PendingRenderProp.Key] >= parent[PendingRenderProp.Key]) break;
     pendingRenders[i] = parent;
     i = parentIndex;
   }
@@ -236,31 +235,25 @@ export function runRenders(renders = pendingRenders) {
   while (renders.length) {
     const render = renders[0];
     const item = renders.pop()!;
+    const length = renders.length;
 
-    if (render !== item) {
+    if (length) {
       let i = 0;
-      const mid = renders.length >> 1;
-      const key = (renders[0] = item)[PendingRenderProp.Key];
-
-      while (i < mid) {
-        let bestChild = (i << 1) + 1;
-        const right = bestChild + 1;
-
+      let child: number;
+      while ((child = i * 2 + 1) < length) {
         if (
-          right < renders.length &&
-          renders[right][PendingRenderProp.Key] -
-            renders[bestChild][PendingRenderProp.Key] <
-            0
+          child + 1 < length &&
+          renders[child + 1][PendingRenderProp.Key] <
+            renders[child][PendingRenderProp.Key]
         ) {
-          bestChild = right;
+          child++;
         }
-
-        if (renders[bestChild][PendingRenderProp.Key] - key >= 0) {
+        if (
+          renders[child][PendingRenderProp.Key] >= item[PendingRenderProp.Key]
+        )
           break;
-        } else {
-          renders[i] = renders[bestChild];
-          i = bestChild;
-        }
+        renders[i] = renders[child];
+        i = child;
       }
 
       renders[i] = item;
