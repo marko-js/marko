@@ -34,3 +34,4 @@ export {
   _fill_var_resume,
   _script_patch,
 } from "./patches/signals";
+export { _try_resume } from "./patches/try";

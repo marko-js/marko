@@ -516,6 +516,19 @@ function isDefaultSpecifier(
   return specifier.type === "ImportDefaultSpecifier";
 }
 
+// A retained parent renders its try even when the patch creates the parent
+// from a shell. Client-only structure needs no patch registration.
+export function registersTryBody(section: Section) {
+  return (
+    section.branch?.kind === "try" &&
+    !isStatefulStructure(section) &&
+    !inStatefulStructure(section.parent!) &&
+    registersOnClient(section.parent!) &&
+    includesClientWork(getFile()) &&
+    !includesLazyMarkup(section)
+  );
+}
+
 // Content the module registers: by its own reason, unless only a changed `$global` key reads it
 // (by reference), or as content its parent's registered renderer creates.
 function registersOnClient(section: Section): boolean {
@@ -603,6 +616,7 @@ export function buildShell(
   section: Section,
   setup?: string | t.Expression,
 ) {
+  if (!setup && registersTryBody(section)) return t.stringLiteral("");
   // `^` marks content with a `<return>` for a debug build's tag variable check.
   const mark = section.returnValueExpr && !isOptimize() ? "^" : "";
   if (typeof setup === "object") {
@@ -620,9 +634,10 @@ function buildShellMarkup(section: Section, parts: (string | t.Expression)[]) {
   // Content the page's bundle registers wherever this template renders ships its setup
   // ids, no markup: a page with it links the module, which registers it.
   if (
-    includesClientWork(getFile()) &&
-    registersOnClient(section) &&
-    !includesLazyMarkup(section)
+    (includesClientWork(getFile()) &&
+      registersOnClient(section) &&
+      !includesLazyMarkup(section)) ||
+    registersTryBody(section)
   ) {
     return buildStringExpression(parts);
   }

@@ -12,7 +12,7 @@ const $setup = [[[
 _shells({
 	"__tests__/template.marko_6*content": "__tests__/template.marko_6*content;D ;<em> </em>",
 	"__tests__/template.marko_5*content": "__tests__/template.marko_5*content",
-	"__tests__/template.marko_3*content": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_6*content"]]], ";b%;<!><!><!>"],
+	"__tests__/template.marko_3*content": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_6*content"]]]],
 	"__tests__/template.marko_2*content": [[[[
 		"PatchTryBody:#text/0",
 		"__tests__/template.marko_3*content",

@@ -16,7 +16,7 @@ const $setup = [[[
 _shells({
 	a9: "a9;D ;<em> </em>",
 	a10: [[[["Pa", "a9"]]], ";b%;<!><!><!>"],
-	a4: "a4;D ;<p> </p>",
+	a4: "",
 	a: [$setup, ";b%;<!><!><!>"]
 });
 var template_default = _template("a", (input) => {

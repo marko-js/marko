@@ -1,5 +1,5 @@
 // PATCH
-[`packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/template.marko_1*content PatchTryBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/template.marko_3*content==packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/template.marko_2*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/template.marko_3*content;D ;<p> </p>`, `packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/tags/one.marko`, `packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/tags/wrap.marko_1*shell;D%;<section><!></section>`]
+[`packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/template.marko_1*content PatchTryBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/template.marko_3*content==packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/template.marko_2*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/tags/one.marko`, `packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/tags/wrap.marko_1*shell;D%;<section><!></section>`]
 {
   "PatchChild:#childScope/0": {
     "PatchBranch:#text/0": [{
@@ -18,9 +18,9 @@
   "PatchMarkedWrite:input_id": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/template.marko_0_input_id#5/subscribers": "input_id"
 }
-;D2k
+;Dyk
 
-// PATCH holding D2k
+// PATCH holding Dyk
 `packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/tags/two.marko`
 {
   "PatchChild:#childScope/0": {
@@ -40,9 +40,9 @@
   "PatchMarkedWrite:input_id": "c",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/template.marko_0_input_id#5/subscribers": "input_id"
 }
-;D2s
+;Dys
 
-// PATCH holding D2s
+// PATCH holding Dys
 {
   "PatchChild:#childScope/0": {
     "PatchBranch:#text/0": 0
@@ -51,7 +51,7 @@
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-created-content-dynamic-tag-join-member-filled/template.marko_0_input_id#5/subscribers": "input_id"
 }
 
-// PATCH holding D2s
+// PATCH holding Dys
 {
   "PatchChild:#childScope/0": {
     "PatchBranch:#text/0": [{

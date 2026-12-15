@@ -18,7 +18,7 @@ const $setup = [[[
 _shells({
 	"__tests__/template.marko_5*content": "__tests__/template.marko_5*content;D ;<em> </em>",
 	"__tests__/template.marko_3*content": [[[["PatchAwaitBody:#text/0", "__tests__/template.marko_5*content"]]], ";b%;<!><!><!>"],
-	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content;D ;<p> </p>",
+	"__tests__/template.marko_2*content": "",
 	"__tests__/template.marko": [$setup, ";b%;<!><!><!>"]
 });
 var template_default = _template("__tests__/template.marko", (input) => {

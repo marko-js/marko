@@ -11,4 +11,4 @@ const $try_content__setup = ($scope) => {
 };
 const $placeholder_content__input_id = /*@__PURE__*/ _closure_get(6, ($scope) => _text($scope.a, $scope._._.e), "a0", ($scope) => $scope._._, "a5", 0);
 const $placeholder_content = _content$1("a3", "loading <!>", "b%", $placeholder_content__input_id);
-const $wrap_content = _content$1("a4", "<!><!><!>", "b%", /* @__PURE__ */ _try(0, "<!><!><!>", "b%", $try_content__setup, $placeholder_content));
+const $wrap_content = _content$1("a4", "<!><!><!>", "b%", /* @__PURE__ */ _try_resume("a8", 0, "<!><!><!>", "b%", $try_content__setup, $placeholder_content));

@@ -37,7 +37,11 @@ import {
   type ControlFlowTagExtra,
   type TryBranch,
 } from "../util/sections";
-import { getTryCatchId, getTryPlaceholderId } from "../util/shell";
+import {
+  getTryCatchId,
+  getTryPlaceholderId,
+  registersTryBody,
+} from "../util/shell";
 import {
   addValue,
   getSignal,
@@ -232,8 +236,12 @@ export default {
             );
           }
           const [template, walks, setup] = branchRendererArgs.get(bodySection);
+          const register = isPatch() && registersTryBody(bodySection);
           return callRuntime(
-            "_try",
+            register ? "_try_resume" : "_try",
+            ...(register
+              ? [t.stringLiteral(getResumeRegistryId(bodySection, "content"))]
+              : []),
             getScopeAccessorLiteral(nodeBinding, true),
             ...trimEmptyArgs([
               template,

@@ -57,7 +57,7 @@ const $setup = [
 	["#childScope/0>", $setup$1]
 ];
 _shells({
-	"__tests__/template.marko_3*content": "__tests__/template.marko_3*content;D ;<p> </p>",
+	"__tests__/template.marko_3*content": "",
 	"__tests__/template.marko_1*content": [[[[
 		"PatchTryBody:#text/1",
 		"__tests__/template.marko_3*content",

@@ -14,7 +14,7 @@ const $try_content2__setup = ($scope) => {
 	$try_content2__err_message($scope);
 	$await_content($scope);
 };
-const $catch_content__try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content, $catch_content2);
+const $catch_content__try = /*@__PURE__*/ _try_resume("__tests__/template.marko_3*content", "#text/0", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content, $catch_content2);
 const $catch_content__setup = $catch_content__try;
 const $catch_content__$params = ($scope, err) => $catch_content__err_message($scope, err?.message);
 const $catch_content__err_message__closure = /*@__PURE__*/ _closure($try_content2__err_message);

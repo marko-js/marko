@@ -20,7 +20,7 @@ const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
 const $catch_content = _content_resume("__tests__/template.marko_3*content", "failed");
 const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/5", ($scope) => _text($scope["#text/0"], $scope._._.input_id), "__tests__/template.marko_2_input_id#0:4/subscribe", ($scope) => $scope._._, "__tests__/template.marko_0_input_id#4/subscribers", 0);
 const $try_content__setup = $try_content__input_id;
-const $wrap_content__try = /*@__PURE__*/ _try("#text/0", "<p> </p>", "D ", $try_content__setup, 0, $catch_content);
+const $wrap_content__try = /*@__PURE__*/ _try_resume("__tests__/template.marko_2*content", "#text/0", "<p> </p>", "D ", $try_content__setup, 0, $catch_content);
 const $wrap_content__setup = $wrap_content__try;
 const $wrap_content = _content_resume("__tests__/template.marko_1*content", "<!><!><!>", "b%", $wrap_content__setup);
 function $setup($scope) {

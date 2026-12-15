@@ -47,7 +47,7 @@ const $setup = [
 ];
 _shells({
 	"__tests__/template.marko_3*content": "__tests__/template.marko_3*content",
-	"__tests__/template.marko_2*content": "__tests__/template.marko_2*content;D ;<p> </p>",
+	"__tests__/template.marko_2*content": "",
 	"__tests__/template.marko_1*content": [[[[
 		"PatchTryBody:#text/0",
 		"__tests__/template.marko_2*content",

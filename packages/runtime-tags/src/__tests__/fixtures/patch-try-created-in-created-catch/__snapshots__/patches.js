@@ -1,5 +1,5 @@
 // PATCH
-[`a7 Ta=a3=a2=a1`, `a3 Pa=a9;b%;<!><!><!>`, `a9;D ;<em> </em>`]
+[`a7 Ta=a3=a2=a1`, `a3 Pa=a9`, `a9;D ;<em> </em>`]
 {
   ka: [{
     cAa: [{

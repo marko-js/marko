@@ -48,7 +48,7 @@ const $setup = [
 	["a>", $setup$1]
 ];
 _shells({
-	a9: "a9;D ;<p> </p>",
+	a9: "",
 	a6: [[[[
 		"Tb",
 		"a9",

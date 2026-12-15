@@ -20,7 +20,7 @@ const $placeholder_content = _content$1("a2", "loading <!>", "b%", $placeholder_
 const $wrap_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(0);
 const $wrap_content__input_which__OR__input_id = /*@__PURE__*/ _or(2, ($scope) => $wrap_content__dynamicTag($scope, $scope._.e ? one_default : two_default, ($_) => ({ id: $scope._.f })), "a5");
 const $wrap_content__input_which = /*@__PURE__*/ _closure_get(6, $wrap_content__input_which__OR__input_id, "a3", 0, "a7", 0);
-const $wrap_content__try = /*@__PURE__*/ _try(1, "<p> </p>", "D ", $try_content__setup, $placeholder_content);
+const $wrap_content__try = /*@__PURE__*/ _try_resume("a9", 1, "<p> </p>", "D ", $try_content__setup, $placeholder_content);
 const $wrap_content__setup = ($scope) => {
 	$wrap_content__input_which($scope);
 	$wrap_content__input_id($scope);

@@ -47,6 +47,7 @@ const patchPureDOMFunctions = new Set<string>([
   "_if_closure",
   "_show",
   "_try",
+  "_try_resume",
   "_dynamic_tag",
   "_dynamic_tag_content",
   "_content",

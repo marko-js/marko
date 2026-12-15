@@ -21,4 +21,4 @@ const $try_content__setup = ($scope) => {
 	$try_content__input_x($scope);
 };
 const $try_content__input_x = /*@__PURE__*/ _closure_get(6, $try_content__input_fail__OR__input_x, "a1", ($scope) => $scope._._, "a7", 0);
-const $wrap_content = _content$1("a5", "<!><!><!>", "b%", /* @__PURE__ */ _try(0, "<p> </p>", "D ", $try_content__setup, 0, $catch_content));
+const $wrap_content = _content$1("a5", "<!><!><!>", "b%", /* @__PURE__ */ _try_resume("a4", 0, "<p> </p>", "D ", $try_content__setup, 0, $catch_content));

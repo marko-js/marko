@@ -41,7 +41,7 @@ const $placeholder_content = _content_resume("__tests__/template.marko_2*content
 const $wrap_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $wrap_content__input_which__OR__input_id = /*@__PURE__*/ _or(2, ($scope) => $wrap_content__dynamicTag($scope, $scope._.input_which ? one_default : two_default, ($_) => ({ id: $scope._.input_id })), "__tests__/template.marko_1_input_which#0:4_input_id#0:5/setup");
 const $wrap_content__input_which = /*@__PURE__*/ _closure_get("input_which/6", $wrap_content__input_which__OR__input_id, "__tests__/template.marko_1_input_which#0:4/subscribe", 0, "__tests__/template.marko_0_input_which#4/subscribers", 0);
-const $wrap_content__try = /*@__PURE__*/ _try("#text/1", "<p> </p>", "D ", $try_content__setup, $placeholder_content);
+const $wrap_content__try = /*@__PURE__*/ _try_resume("__tests__/template.marko_3*content", "#text/1", "<p> </p>", "D ", $try_content__setup, $placeholder_content);
 const $wrap_content__setup = ($scope) => {
 	$wrap_content__input_which($scope);
 	$wrap_content__input_id($scope);

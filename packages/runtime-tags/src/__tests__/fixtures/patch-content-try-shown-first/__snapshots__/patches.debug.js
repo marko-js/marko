@@ -1,5 +1,5 @@
 // PATCH
-[`packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_1*content PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_2*content=packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_3*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_2*content;D ;<p> </p>`, `packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/tags/wrap.marko_1*shell;D%;<section><!></section>`]
+[`packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_1*content PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_2*content=packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/template.marko_3*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/tags/wrap.marko_1*shell;D%;<section><!></section>`]
 {
   "PatchChild:#childScope/0": {
     "PatchBranch:#text/0": [{
@@ -14,16 +14,16 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-content-try-shown-first/tags/wrap.marko_1*shell"]
   }
 }
-;DRo
+;DQo
 
-// PATCH holding DRo
+// PATCH holding DQo
 {
   "PatchChild:#childScope/0": {
     "PatchBranch:#text/0": 0
   }
 }
 
-// PATCH holding DRo
+// PATCH holding DQo
 {
   "PatchChild:#childScope/0": {
     "PatchBranch:#text/0": [{

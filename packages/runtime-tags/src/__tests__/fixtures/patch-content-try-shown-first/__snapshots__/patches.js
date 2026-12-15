@@ -1,5 +1,5 @@
 // PATCH
-[`a3 Ta=a2=a1`, `a2;D ;<p> </p>`, `b1;D%;<section><!></section>`]
+[`a3 Ta=a2=a1`, `b1;D%;<section><!></section>`]
 {
   ca: {
     ba: [{
@@ -14,16 +14,16 @@
     }, "b1"]
   }
 }
-;DSw
+;DSg
 
-// PATCH holding DSw
+// PATCH holding DSg
 {
   ca: {
     ba: 0
   }
 }
 
-// PATCH holding DSw
+// PATCH holding DSg
 {
   ca: {
     ba: [{

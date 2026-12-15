@@ -37,7 +37,7 @@ const $try_content__setup = ($scope) => {
 	$try_content__input_x($scope);
 };
 const $try_content__input_x = /*@__PURE__*/ _closure_get("input_x/6", $try_content__input_fail__OR__input_x, "__tests__/template.marko_2_input_x#0:4/subscribe", ($scope) => $scope._._, "__tests__/template.marko_0_input_x#4/subscribers", 0);
-const $wrap_content__try = /*@__PURE__*/ _try("#text/0", "<p> </p>", "D ", $try_content__setup, 0, $catch_content);
+const $wrap_content__try = /*@__PURE__*/ _try_resume("__tests__/template.marko_2*content", "#text/0", "<p> </p>", "D ", $try_content__setup, 0, $catch_content);
 const $wrap_content__setup = $wrap_content__try;
 const $wrap_content = _content_resume("__tests__/template.marko_1*content", "<!><!><!>", "b%", $wrap_content__setup);
 function $setup($scope) {

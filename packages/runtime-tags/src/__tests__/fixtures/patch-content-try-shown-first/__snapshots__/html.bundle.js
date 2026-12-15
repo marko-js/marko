@@ -31,7 +31,7 @@ const $setup = [
 ];
 _shells({
 	a1: "a1",
-	a2: "a2;D ;<p> </p>",
+	a2: "",
 	a3: [[[[
 		"Ta",
 		"a2",
