@@ -88,6 +88,7 @@ export const patchScope = <P extends Scope | 0 | undefined>(
 // The render a flush is applying against (set by `runFlush`); its response
 // marks a change, which counts for all of that response's flushes.
 export let renderData!: RenderData;
+// The current render supplies its lookup again when a delayed child applies.
 export let documentScope: SerializeContext;
 // Set while a patch applies to a tree a shell's walk just created: created
 // scopes met then have no renderer to set them up (see `PatchKey.Setup`).
@@ -262,42 +263,35 @@ export function patch(
       waits && (applied ? --waits || done(1) : done((waits = 0)));
     flushWait = (_?: never) => (waits++, settle);
     settle(
-      runFlush(render, (_?: never) => {
-        render.r = [
-          (ctx: SerializeContext) => {
-            documentScope = ctx;
-            root = ctx(ROOT_SCOPE_ID) as Scope;
-            // Trusted resume data from the server that rendered the document, run
-            // as its resume scripts are: a script carrying the page's nonce.
-            const script = document.createElement(
-              "script",
-            ) as HTMLScriptElement & {
-              f?: (ctx: SerializeContext) => OneMany<string | Scope>;
-            };
-            script.nonce = (ctx(0) as $Global).cspNonce || "";
-            // `$`, the serializer's `undefined`, is the parameter left unpassed.
-            script.text = "document.currentScript.f=(_,$)=>(" + flush + ")";
-            document.head.appendChild(script).remove();
-            if (MARKO_DEBUG && !script.f && !warnedRefusedFlush) {
-              warnedRefusedFlush = true;
-              console.warn(
-                `A patch flush's script did not run. If this page's Content Security Policy blocked it, its script-src must allow the document's nonce, $global.cspNonce (${JSON.stringify(script.nonce)}).`,
-              );
-            }
-            // `[...shells]` or a tree; a flush the page's CSP refused has no
-            // thunk, so this throws and the flush rejects.
-            for (const item of toArray(script.f!(responseCtx))) {
-              if (typeof item === "string") {
-                onPatchShell!(item);
-              } else {
-                trees.push(item);
-                // The first tree applies the main stream's content.
-                if (resetForm) patchResponse[PatchResponseProp.Held] ??= 0;
-                patchScope(item, root);
-              }
-            }
-          },
-        ] as RenderData["r"];
+      runFlush(render, (ctx) => {
+        root = ctx(ROOT_SCOPE_ID) as Scope;
+        // Trusted resume data from the server that rendered the document, run
+        // as its resume scripts are: a script carrying the page's nonce.
+        const script = document.createElement("script") as HTMLScriptElement & {
+          f?: (ctx: SerializeContext) => OneMany<string | Scope>;
+        };
+        script.nonce = (ctx(0) as $Global).cspNonce || "";
+        // `$`, the serializer's `undefined`, is the parameter left unpassed.
+        script.text = "document.currentScript.f=(_,$)=>(" + flush + ")";
+        document.head.appendChild(script).remove();
+        if (MARKO_DEBUG && !script.f && !warnedRefusedFlush) {
+          warnedRefusedFlush = true;
+          console.warn(
+            `A patch flush's script did not run. If this page's Content Security Policy blocked it, its script-src must allow the document's nonce, $global.cspNonce (${JSON.stringify(script.nonce)}).`,
+          );
+        }
+        // `[...shells]` or a tree; a flush the page's CSP refused has no
+        // thunk, so this throws and the flush rejects.
+        for (const item of toArray(script.f!(responseCtx))) {
+          if (typeof item === "string") {
+            onPatchShell!(item);
+          } else {
+            trees.push(item);
+            // The first tree applies the main stream's content.
+            if (resetForm) patchResponse[PatchResponseProp.Held] ??= 0;
+            patchScope(item, root);
+          }
+        }
       }),
     );
   };
@@ -465,7 +459,10 @@ export function applyInFlush(
 
 // Applies a flush (a response's line, or its data left waiting on a module or a
 // streaming body) as its own run: a scope with that run's `Gen` is the flush's.
-function runFlush(render: RenderData, apply: () => void): Applied {
+function runFlush(
+  render: RenderData,
+  apply: (ctx: SerializeContext) => void,
+): Applied {
   if (MARKO_DEBUG && rendering) {
     throw new Error(
       "A patch flush applied inside a render instead of its own run.",
@@ -477,7 +474,13 @@ function runFlush(render: RenderData, apply: () => void): Applied {
     // Entries apply as a render does: a live `<let>` keeps its value, and a
     // created one takes its fill.
     startRun();
-    apply();
+    render.r = [
+      (ctx: SerializeContext) => {
+        documentScope = ctx;
+        apply(ctx);
+        return 0;
+      },
+    ];
     const effects = render.m!([]);
     runRenders();
     // A render failure rejects the flush. After the heap drains, even an
@@ -500,6 +503,8 @@ function runFlush(render: RenderData, apply: () => void): Applied {
     // A rejected flush must not read as page data on a later walk; the
     // array stays, a still-streaming page pushes into it.
     render.r!.length = 0;
+    // A detached render can take its scopes and outstanding waits with it.
+    renderData = documentScope = flushWait = undefined!;
   }
   // The submitted form resets once a flush applied the content holding it.
   if (resetForm) {

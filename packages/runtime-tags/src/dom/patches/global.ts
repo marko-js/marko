@@ -9,7 +9,7 @@ import {
   type Scope,
 } from "../../common/types";
 import { queueAsyncRender, queueEffect, queueRender, runId } from "../queue";
-import { _resumed } from "../resume";
+import { _resumed, curRenders } from "../resume";
 import { type SignalFn, subscribeToScopeSet } from "../signals";
 import {
   assignGlobals,
@@ -46,7 +46,9 @@ export function _fill_global(
   // (Generation `1`) after a flush renders what it missed instead, which queues that effect.
   _resumed[id] = (scope: Scope) => {
     if (
-      renderData &&
+      curRenders[scope[AccessorProp.Global].renderId as string]?.[
+        RenderDataProp.PatchResponse
+      ] &&
       scope[AccessorProp.Gen] === 1 &&
       !globalScopes[id]?.has(scope)
     ) {
