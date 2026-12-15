@@ -1,0 +1,5 @@
+<i>${input.a + input.b}:${input.x}</i>
+<script>
+  globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+  console.log("run", input.a + input.b);
+</script>

@@ -24,8 +24,10 @@ import {
   runId,
 } from "../queue";
 import type { PatchResponse } from "../resume";
+import { enableDelayedSetups } from "../signals";
 import {
-  enablePendingPatches,
+  pendingSince,
+  setPendingSince,
   patchers,
   type PatchValues,
   renderData,
@@ -34,7 +36,7 @@ import {
 import { createAwaitBranch } from "./await.feat";
 import "./fill.feat";
 import { installSetupEntry } from "./setup-entry";
-import { fillIds, pendingSince, setPendingSince } from "./signals";
+import { fillIds } from "./signals";
 
 declare module "../../common/types" {
   interface BranchScope {
@@ -48,7 +50,7 @@ declare module "../../common/types" {
 
 // Module evaluation is the enablement: the compiler links it where a patch may create the
 // scope of an `<await>` the client settles.
-enablePendingPatches();
+enableDelayedSetups();
 
 // A created scope's setup names each of its `<await>`s' bodies (`key=id`), created from that
 // shell as its entry lands: a value the client settles first waits for it, as for a streamed body.

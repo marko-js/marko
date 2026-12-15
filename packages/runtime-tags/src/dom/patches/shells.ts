@@ -12,6 +12,8 @@ import { _content as content } from "../renderer";
 import { _resumed } from "../resume";
 import {
   creating,
+  getDelayedSetup,
+  pendingSince,
   installPatchShells,
   setupPatchers,
   patchers,
@@ -86,6 +88,7 @@ const resolveSetupIds = (ids: string) =>
               }
             }
             if (fn) {
+              if (pendingSince && fn._) getDelayedSetup(scope)?.add(fn);
               if (script) queueEffect(scope, fn);
               else (fn._ || fn)(scope);
             } else if (setupEntries && last) {

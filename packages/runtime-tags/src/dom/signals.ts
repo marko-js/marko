@@ -147,6 +147,13 @@ export function _or(
   };
 }
 
+// A branch that sets up after an owner update may need that update too,
+// except for closures its setup already queued.
+export let delayedSetups: WeakMap<Scope, Set<SignalFn>> | undefined;
+export function enableDelayedSetups() {
+  delayedSetups = new WeakMap();
+}
+
 export function _for_closure(
   ownerLoopNodeAccessor: EncodedAccessor,
   fn: SignalFn,
@@ -165,7 +172,10 @@ export function _for_closure(
   // update already rendered with current values.
   const render = (ownerScope: Scope) => {
     for (const scope of toArray(ownerScope[scopeAccessor] as BranchScope)) {
-      if (scope[AccessorProp.Gen] < runId) {
+      if (
+        scope[AccessorProp.Gen] < runId ||
+        delayedSetups?.get(scope)?.has(ownerSignal) === false
+      ) {
         fn(scope);
       }
     }
@@ -269,7 +279,8 @@ export function _if_closure(
     if (
       ifScope &&
       ifScope[AccessorProp.Gen] > 0 &&
-      ifScope[AccessorProp.Gen] < runId &&
+      (ifScope[AccessorProp.Gen] < runId ||
+        delayedSetups?.get(ifScope)?.has(ownerSignal) === false) &&
       (scope[branchAccessor] || 0) === branch
     ) {
       queueRender(ifScope, fn, SignalKey.Unkeyed);

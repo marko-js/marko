@@ -23,16 +23,12 @@ import {
   _let_change,
   _or as _base_or,
   _script,
+  delayedSetups,
   subscribeToScopeSet,
   type Signal,
   type SignalFn,
 } from "../signals";
-import {
-  pendingPatchScopes,
-  readChanged,
-  patchFills,
-  setupPatchers,
-} from "./apply";
+import { pendingSince, readChanged, patchFills, setupPatchers } from "./apply";
 
 // A declaration doubles as its fill; `fillFn` (renders minus what the
 // flush does itself) is the fill's run when it differs, `0` when nothing is left.
@@ -63,11 +59,6 @@ export function _fill_var_resume<T extends Signal<unknown>>(
 ): T {
   patchFills[id] = signal;
   return _var_resume(id, signal);
-}
-// While applying a superseded response, the run that received the waiting body.
-export let pendingSince = 0;
-export function setPendingSince(value: number) {
-  pendingSince = value;
 }
 
 // Each `<let>`'s id by its fill key, which only `patches/await-client-settled` reads.
@@ -108,7 +99,7 @@ export function _fill_let_change<T>(
           }
           controlled!.add(scope);
         }
-        if (!pendingPatchScopes || scope[valueAccessor] === value) {
+        if (!delayedSetups || scope[valueAccessor] === value) {
           return (scope[valueChangeAccessor] = valueChange);
         }
       }
@@ -178,9 +169,9 @@ export function _or(
   // A waiting subscriber receives only changed members. Queue once as for a live scope,
   // since counting every member would wait forever for the unchanged ones.
   return (scope, value) =>
-    pendingPatchScopes &&
+    delayedSetups &&
     scope[AccessorProp.Gen] === runId &&
-    pendingPatchScopes.has(scope)
+    delayedSetups.has(scope)
       ? render(scope)
       : signal(scope, value);
 }
@@ -217,7 +208,6 @@ export function _closure_get(
   // set without main's resume, which renders what changed since the document's HTML.
   registered[ClosureSubscriberProp.Join] = (scope: Scope) => {
     if (pendingSince) {
-      pendingPatchScopes!.add(scope);
       // Only a nested scope can have missed the early join and its owner's later renders.
       if (!(closureSignal[ClosureSignalProp.SignalIndexAccessor] in scope))
         closureSignal(scope, 1);

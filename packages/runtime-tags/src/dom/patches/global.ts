@@ -9,9 +9,9 @@ import {
 } from "../../common/types";
 import { queueAsyncRender, queueEffect, queueRender, runId } from "../queue";
 import { _resumed } from "../resume";
-import { type SignalFn, subscribeToScopeSet } from "../signals";
-import { patchers, renderData, pendingPatchScopes } from "./apply";
-import { _filled_id, pendingSince } from "./signals";
+import { delayedSetups, type SignalFn, subscribeToScopeSet } from "../signals";
+import { patchers, renderData, pendingSince } from "./apply";
+import { _filled_id } from "./signals";
 
 declare module "./apply" {
   interface PatchValues {
@@ -188,7 +188,7 @@ function patchGlobal(
         : globalSignals[id][1].some((key) => changed.includes(key as string))
     ) {
       // A subscriber created after the change only catches up with its own render.
-      if (pendingPatchScopes)
+      if (delayedSetups)
         (globalSignals[id][2] ||= new WeakMap()).set(
           live[AccessorProp.Global],
           runId,

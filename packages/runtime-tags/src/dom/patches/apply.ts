@@ -25,7 +25,7 @@ import {
   _resumed,
   type SerializeContext,
 } from "../resume";
-import type { Signal } from "../signals";
+import { delayedSetups, type Signal } from "../signals";
 
 // What a patch of each kind carries, declared beside the patcher that
 // reads it.
@@ -43,10 +43,21 @@ export const patchers: { [K in PatchKind]?: Patcher<K> } = {};
 // The patchers of a setup envelope (`PatchKey.Setup`), which applies only to a
 // scope its flush created.
 export const setupPatchers: typeof patchers = {};
-// Scopes catching up with a later patch. Without client-settled bodies this set and its reads fold away.
-export let pendingPatchScopes: WeakSet<Scope> | undefined;
-export function enablePendingPatches() {
-  pendingPatchScopes = new WeakSet();
+
+// While applying a superseded response, the run that received the waiting body.
+export let pendingSince = 0;
+export function setPendingSince(value: number) {
+  pendingSince = value;
+}
+
+// Each scope that receives an older response can see just the inputs that
+// changed since. Remember which of its closures setup already scheduled.
+export function getDelayedSetup(scope: Scope) {
+  if (pendingSince) {
+    let setup = delayedSetups!.get(scope);
+    if (!setup) delayedSetups!.set(scope, (setup = new Set()));
+    return setup;
+  }
 }
 // Installed where a template renders a `<form>` (`patches/form-reset`); declared
 // ahead of every read, so a bundle without it drops all it gates, in any chunk.
@@ -60,6 +71,7 @@ export const patchScope = <P extends Scope | 0 | undefined>(
   live: Scope,
   kinds = patchers,
 ) => {
+  getDelayedSetup(live);
   // A flush patching the `<await>` body that held the submitted form (`holdReset`)
   // applies that form's content.
   if (
@@ -349,7 +361,7 @@ export function patch(
             ? fail("a flush did not apply")
             : fail();
       // On the token for a created `<await>` body's pending patches, which may apply after it ends.
-      if (pendingPatchScopes) patchResponse[PatchResponseProp.Done] = done;
+      if (delayedSetups) patchResponse[PatchResponseProp.Done] = done;
       const why = (_?: never) =>
         build
           ? response.status === 412

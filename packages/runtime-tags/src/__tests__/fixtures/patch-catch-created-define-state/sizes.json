@@ -2,12 +2,12 @@
   "dom": {
     "lazy-child.marko.load.mjs": {
       "min": 93,
-      "brotli": 82
+      "brotli": 83
     },
     "template.marko.page.mjs": {
       "total": {
-        "min": 4381,
-        "brotli": 2101
+        "min": 4417,
+        "brotli": 2115
       },
       "files": {
         "child.marko": 430,
@@ -15,16 +15,16 @@
       }
     },
     "lazy-child.mjs": {
-      "min": 313,
-      "brotli": 210
+      "min": 318,
+      "brotli": 207
     },
     "v:lazy-child.marko.setup.mjs": {
       "min": 100,
       "brotli": 96
     },
     "shared": {
-      "min": 11426,
-      "brotli": 5177
+      "min": 11497,
+      "brotli": 5146
     }
   },
   "html": {
