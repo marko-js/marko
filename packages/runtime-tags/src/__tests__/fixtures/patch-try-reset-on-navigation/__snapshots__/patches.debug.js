@@ -10,9 +10,9 @@
   "PatchMarkedWrite:input_error": "first",
   "PatchMarkedWrite:input_label": $
 }
-;BgI
+;BxQ
 
-// PATCH holding BgI
+// PATCH holding BxQ
 {
   "PatchCatch:#text/2": [{
     "PatchText:#text/1": "first",
@@ -24,7 +24,7 @@
   "PatchMarkedWrite:input_label": $
 }
 
-// PATCH holding BgI
+// PATCH holding BxQ
 {
   "PatchCatch:#text/2": [{
     "PatchText:#text/1": "second",
@@ -36,7 +36,7 @@
   "PatchMarkedWrite:input_label": $
 }
 
-// PATCH holding BgI
+// PATCH holding BxQ
 `packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1*content packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1_count#0:7/subscribe;D ;<p> </p>`
 {
   "PatchChild:BranchScopes:#text/2": [{

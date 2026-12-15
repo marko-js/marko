@@ -83,8 +83,8 @@ patch, fill, structural param, shell).
   template and walk plus the register ids a fresh scope runs, decided per
   template at analyze exit in `translator/util/shell.ts` (a caller composing
   a child's root reads that decision) and registered by the HTML module
-  (`_shells`). A flush ships a shell the page's held-shell token
-  lacks, once per response, with the shells its setup entries build from: the
+  (`_shells`). A flush ships each shell it needs that the token
+  does not mark held, once per response, with the shells its setup entries build from: the
   content every scope created from it has, an `<await>`'s body and a `<try>`.
 - **Pairing and rejection.** Branches, loops, boundaries and children pair
   on their resume markers; anything a matched build cannot pair throws,
@@ -96,10 +96,12 @@ patch, fill, structural param, shell).
   the module's load entry did first (`dom/patch`'s `ready`).
 - **Caught tries.** When a navigation reaches a `<try>` showing its `@catch`,
   another server error replaces the catch. A navigation that skips the try
-  leaves it alone. A body with a registered renderer or a held shell sends
-  `[patch, ids]` so the client can restore it in place. A POST or a try inside
-  structure a patch may create also sends the ids and supplies any missing
-  shell. Other bodies send `[patch, 1]` while pending and `[patch]` on success.
+  leaves it alone. A server catch requests the missing body shell in the
+  token. A registered renderer, a held shell or a requested shell lets the
+  server send `[patch, ids]` for in-place recovery. A POST or a try inside
+  structure a patch may create also sends the ids. Shipping a shell changes
+  its token entry from requested to held. During recovery the placeholder
+  takes the catch's place until the body settles. Other bodies send `[patch, 1]` while pending and `[patch]` on success.
   A caught try waits for that success before loading the document. A try
   still showing its body rejects a `0` catch entry (see **Client-settled
   `<await>`** in CONTEXT.md). The client distinguishes the body from a catch
@@ -147,19 +149,18 @@ patch, fill, structural param, shell).
   A POST includes the setup to restore a caught try, preserving the form result. A
   browser's load of the URL as anything but a fetch (a `Sec-Fetch-Dest` other
   than `empty`: another site's `<script src>`, an iframe, a navigation) has no
-  kind and gets no patch. `patchResponseHeaders(kind, headers,
-  response)` gives the headers to set on its answer: the 412's `no-store`,
+  kind and gets no patch. `patchResponseHeaders(kind, response)` gives the headers to set on its answer: the 412's `no-store`,
   or, once the route has answered with `response` headers, the patch's type
   with `cross-origin-resource-policy: same-origin`, so no other site's page
   loads it, and the caching the route names, `private, no-store` where it names none,
   and `vary: x-marko-patch` after the route's own where the route names its
-  caching and the request's token holds shells. Its `content-type` is the
+  caching, even on the first request. Its `content-type` is the
   patch's, which the integration sets on the patch alone: an answer other than
   the patch (the route's redirect or error) takes the caching and keeps its own
   type. `@marko/run` calls it once, after its handlers and middleware. The
   body opens with a line naming the build, which the page checks (a static
   host sends no header), then one flush per line; a `;` line carrying the
-  token ends a response whose shells changed what the page holds. Nothing
+  token ends a response that changed which shells the page holds or requests. Nothing
   else marks the end: a cut stream fails its read, and a render that throws
   aborts it.
   `apply(response, onCommit, onApplied, onEnd, onFail)` reads the body's lines

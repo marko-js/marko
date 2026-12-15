@@ -6,4 +6,4 @@
     "PatchCatch:#text/0": [{}, "packages/runtime-tags/src/__tests__/fixtures/patch-await-unchanged-promise-nested-rejects/template.marko_3*content"]
   }
 }
-;CgM
+;C4g

@@ -21,4 +21,4 @@
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-effect-per-caller/tags/panel.marko_0_input_label#3/subscribers": "input_label"
   }
 }
-;CAE
+;CUI

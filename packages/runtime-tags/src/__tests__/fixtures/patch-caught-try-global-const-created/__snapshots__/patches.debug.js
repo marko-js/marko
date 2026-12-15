@@ -10,9 +10,9 @@
   "PatchMarkedWrite:filters_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-created/template.marko_0_filters_label#2/subscribers": "filters_label"
 }
-;BgE
+;ByI
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "c",
@@ -24,7 +24,7 @@
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-created/template.marko_0_filters_label#2/subscribers": "filters_label"
 }
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "d",

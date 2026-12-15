@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding CAY
 [`packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-retry/template.marko_3*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-retry/template.marko_1*shell PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-retry/template.marko_2*content=packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-retry/template.marko_3*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-retry/template.marko_2*content,<p>Ready</p>`]
 {
   "PatchBranch:#main/0": [{

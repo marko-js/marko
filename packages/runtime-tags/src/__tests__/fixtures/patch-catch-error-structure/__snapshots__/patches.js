@@ -12,9 +12,9 @@
     }, "a4"]
   }, "a1"]
 }
-;DSY
+;DSYC
 
-// PATCH holding DSY
+// PATCH holding DSYC
 `a3,<i>failed</i>`
 {
   ka: [{
@@ -24,9 +24,9 @@
     }, "a4"]
   }, "a1"]
 }
-;DTY
+;DTYC
 
-// PATCH holding DTY
+// PATCH holding DTYC
 `a2;D ;<p> </p>`
 {
   cAa: [{

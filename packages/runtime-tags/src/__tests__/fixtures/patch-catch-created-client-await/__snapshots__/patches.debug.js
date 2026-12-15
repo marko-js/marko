@@ -7,4 +7,4 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-client-await/template.marko_2*content"]
 }
-;CQw
+;CSw

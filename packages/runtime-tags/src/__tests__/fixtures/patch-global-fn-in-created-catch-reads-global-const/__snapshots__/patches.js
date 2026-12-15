@@ -14,9 +14,9 @@
     }
   }, "a4"]
 }
-;BgE
+;ByI
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   $: {
     brand: "q",
@@ -32,7 +32,7 @@
   }, "a4"]
 }
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   $: {
     brand: "r",
@@ -48,7 +48,7 @@
   }, "a4"]
 }
 
-// PATCH holding BgE
+// PATCH holding ByI
 `a5;D ;<p> </p>`
 {
   $: {

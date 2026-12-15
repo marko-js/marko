@@ -25,4 +25,4 @@
     "PatchText:#text/0": "outer"
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-try-nested-catch-await-rejects-late/template.marko_4*content"]
 }, _.a.r(_.a = new Error("outer"))][0]
-;DzQ
+;DzQF

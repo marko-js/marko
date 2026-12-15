@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding Egw
 [`packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-caught-in-sync-placeholder/template.marko_4*shell !#childScope/0>packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-caught-in-sync-placeholder/tags/child.marko_0;/ Db%l&;<button class=hold>hold <!></button>`, `packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-caught-in-sync-placeholder/template.marko_3*shell;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-caught-in-sync-placeholder/template.marko_2*content;b%b%;<!><!><!><!>`]
 {
   "PatchChild:BranchScopes:#text/0": {

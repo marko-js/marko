@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding Dgk
 `packages/runtime-tags/src/__tests__/fixtures/patch-child-created-catch-let-closure-marked-earlier/tags/panel.marko_1*content`
 {
   "PatchChild:#childScope/0": {
@@ -13,9 +13,9 @@
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-child-created-catch-let-closure-marked-earlier/tags/panel.marko_0_input_label#4/subscribers": "input_label"
   }
 }
-;DgE
+;DgEH
 
-// PATCH holding DgE
+// PATCH holding DgEH
 [`packages/runtime-tags/src/__tests__/fixtures/patch-child-created-catch-let-closure-marked-earlier/tags/panel.marko_4*content !packages/runtime-tags/src/__tests__/fixtures/patch-child-created-catch-let-closure-marked-earlier/tags/panel.marko_4`, `packages/runtime-tags/src/__tests__/fixtures/patch-child-created-catch-let-closure-marked-earlier/tags/panel.marko_3*shell PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-child-created-catch-let-closure-marked-earlier/tags/panel.marko_5*content=packages/runtime-tags/src/__tests__/fixtures/patch-child-created-catch-let-closure-marked-earlier/tags/panel.marko_4*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-child-created-catch-let-closure-marked-earlier/tags/panel.marko_5*content;D ;<p> </p>`]
 {
   "PatchChild:#childScope/0": {
@@ -40,9 +40,9 @@
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-child-created-catch-let-closure-marked-earlier/tags/panel.marko_0_input_label#4/subscribers": "input_label"
   }
 }
-;Dzo
+;DzoC
 
-// PATCH holding Dzo
+// PATCH holding DzoC
 {
   "PatchChild:#childScope/0": {
     "PatchCatch:#text/0": [{

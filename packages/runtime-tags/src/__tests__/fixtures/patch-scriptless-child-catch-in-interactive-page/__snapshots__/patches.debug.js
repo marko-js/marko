@@ -8,4 +8,4 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-scriptless-child-catch-in-interactive-page/tags/card/index.marko_2*content"]
   }
 }
-;CgI
+;C0Q

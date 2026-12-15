@@ -15,4 +15,4 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-await-param-effect-once/tags/panel.marko_1*content"]
   }
 }
-;CwY
+;CwYB

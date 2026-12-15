@@ -1,19 +1,24 @@
 // template.marko
-const $template = "<main><!></main>";
-const $walks = "D%l";
+const $template = "<main><!><!></main>";
+const $walks = "D%b%l";
 function boom() {
 	throw new Error("boom");
 }
+const $catch_content2 = _content_resume("__tests__/template.marko_4*content", "unavailable");
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
 const $catch_content = _content_resume("__tests__/template.marko_2*content", "<b> </b>", "D ", 0, $catch_content__$params);
-const $try_content__input_message = /*@__PURE__*/ _closure_get("input_message/5", ($scope) => _text($scope["#text/0"], $scope._.input_message), "__tests__/template.marko_1_input_message#0:3/subscribe");
+const $try_content__input_message = /*@__PURE__*/ _closure_get("input_message/6", ($scope) => _text($scope["#text/0"], $scope._.input_message), "__tests__/template.marko_1_input_message#0:4/subscribe");
 const $try_content__setup = ($scope) => {
 	$try_content__input_message($scope);
 	$try_content__input_boom($scope);
 };
-const $try_content__input_boom = /*@__PURE__*/ _closure_get("input_boom/6", ($scope) => _text($scope["#text/1"], $scope._.input_boom ? boom() : ""), "__tests__/template.marko_1_input_boom#0:4/subscribe");
+const $try_content__input_boom = /*@__PURE__*/ _closure_get("input_boom/7", ($scope) => _text($scope["#text/1"], $scope._.input_boom ? boom() : ""), "__tests__/template.marko_1_input_boom#0:5/subscribe");
 const $try = /*@__PURE__*/ _try("#text/0", "<em><!><!></em>", "D%b%", $try_content__setup, 0, $catch_content);
-const $setup = $try;
+const $try2 = /*@__PURE__*/ _try("#text/1", "<aside>unchanged</aside>", 0, 0, 0, $catch_content2);
+function $setup($scope) {
+	$try($scope);
+	$try2($scope);
+}
 const $input = ($scope, input) => {
 	$input_message($scope, input.message);
 	$input_boom($scope, input.boom);
@@ -22,4 +27,4 @@ const $input_message__closure = /*@__PURE__*/ _closure($try_content__input_messa
 const $input_message = /*@__PURE__*/ _const("input_message", $input_message__closure);
 const $input_boom__closure = /*@__PURE__*/ _closure($try_content__input_boom);
 const $input_boom = /*@__PURE__*/ _const("input_boom", $input_boom__closure);
-var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "D%l", $setup, $input);
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

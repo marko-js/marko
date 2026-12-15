@@ -21,9 +21,9 @@
   xe: "b",
   Sa8: "e"
 }
-;DQo
+;DQoB
 
-// PATCH holding DQo
+// PATCH holding DQoB
 `d`
 {
   ka: [{
@@ -43,9 +43,9 @@
   xe: "c",
   Sa8: "e"
 }
-;DSo
+;DSoB
 
-// PATCH holding DSo
+// PATCH holding DSoB
 {
   ka: [{
     ta: "SHOWN_message",

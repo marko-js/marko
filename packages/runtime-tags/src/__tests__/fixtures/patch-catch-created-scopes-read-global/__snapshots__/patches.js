@@ -45,9 +45,9 @@
   xe: 2,
   Sa15: "e"
 }
-;DRo
+;DRoB
 
-// PATCH holding DRo
+// PATCH holding DRoB
 {
   $: {
     label: "c"

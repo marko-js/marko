@@ -31,9 +31,10 @@ INSERT: div
 ```
 ## Change
 ```
+INSERT: i
 REMOVE: div
+REMOVE: i
 INSERT: div
-UPDATE: div > button::text "b" => "c"
 ```
 
 # Update assertText

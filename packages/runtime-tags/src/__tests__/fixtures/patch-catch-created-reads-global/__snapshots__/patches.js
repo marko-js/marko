@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding Dgs
 [`a3 Pb=a12`, `a12;D ;<i> </i>`, `a8 Pb=a11`, `a11;D ;<i> </i>`]
 {
   $: {
@@ -35,9 +35,9 @@
   }, "a8"]
 }
 (_.a.f("y"), 0)
-;Dy4
+;Dy4o
 
-// PATCH holding Dy4
+// PATCH holding Dy4o
 {
   $: {
     label: "g3",

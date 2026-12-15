@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding EAo
 `packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_1*content`
 {
   "PatchCatch:#text/0": [{
@@ -11,9 +11,9 @@
   "PatchMarkedWrite:input_label": "L",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;EAE
+;EAEI
 
-// PATCH holding EAE
+// PATCH holding EAEI
 [`packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_3*shell PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_4*content==packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_7*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_4*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_5*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_5*content PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_8*content=packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_6*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-created-catch-let-closure-marked-earlier/template.marko_8*content;D ;<p> </p>`]
 {
   "PatchCatch:#text/0": [{
@@ -48,4 +48,4 @@
     }
   }
 }
-;Efo
+;EfoE

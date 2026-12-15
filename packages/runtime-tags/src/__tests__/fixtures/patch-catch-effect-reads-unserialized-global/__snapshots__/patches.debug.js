@@ -3,4 +3,4 @@
 {
   "PatchCatch:#text/0": [{}, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-effect-reads-unserialized-global/template.marko_2*content"]
 }
-;BgI
+;BxQ

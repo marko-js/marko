@@ -21,9 +21,9 @@
   xd: 2,
   Sa7: "d"
 }
-;CQo
+;CUo
 
-// PATCH holding CQo
+// PATCH holding CUo
 {
   $: {
     label: "c"

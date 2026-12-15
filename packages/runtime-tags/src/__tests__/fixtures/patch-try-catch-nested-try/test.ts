@@ -2,7 +2,7 @@ import type { TestConfig } from "../../main.test";
 
 // The outer catch destroys the inner try. A successful navigation restores both.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: () => [
     { check: () => "ok", promise: Promise.resolve("v1") },
     {

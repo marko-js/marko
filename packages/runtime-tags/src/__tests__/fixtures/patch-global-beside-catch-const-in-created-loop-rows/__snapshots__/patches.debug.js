@@ -16,9 +16,9 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-const-in-created-loop-rows/template.marko_3*shell"]
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-const-in-created-loop-rows/template.marko_2*content"]
 }
-;CQw
+;CSw
 
-// PATCH holding CQw
+// PATCH holding CSw
 {
   "$global:": {
     brand: "q"
@@ -36,7 +36,7 @@
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-catch-const-in-created-loop-rows/template.marko_2*content"]
 }
 
-// PATCH holding CQw
+// PATCH holding CSw
 {
   "$global:": {
     brand: "r"

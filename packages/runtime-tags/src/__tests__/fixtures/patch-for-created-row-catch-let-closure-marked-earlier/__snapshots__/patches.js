@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding DAo
 [`a2`, `a10;D ;<p> </p>`, `a11 Ta=a10=a9;b%;<!><!><!>`]
 {
   ka: [{
@@ -17,9 +17,9 @@
   xe: "L",
   Sa12: "e"
 }
-;DQ4
+;DQ4E
 
-// PATCH holding DQ4
+// PATCH holding DQ4E
 `a9 !a5`
 {
   ka: [{
@@ -48,9 +48,9 @@
   xe: "M",
   Sa12: "e"
 }
-;DS4
+;DS4E
 
-// PATCH holding DS4
+// PATCH holding DS4E
 {
   ka: [{
     ta: "N",

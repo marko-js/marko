@@ -9,7 +9,7 @@ const click = (container: Document) => {
 
 // A child in the catch receives the latest error, outer state and parameter.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [
     { label: "a" },
     { error: error("1"), label: "b" },

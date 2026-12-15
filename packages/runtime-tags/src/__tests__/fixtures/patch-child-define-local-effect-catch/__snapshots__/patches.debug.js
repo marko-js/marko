@@ -16,9 +16,10 @@
     }
   }
 }
-;CgI
+;C0Q
 
-// PATCH holding CgI
+// PATCH holding C0Q
+[`packages/runtime-tags/src/__tests__/fixtures/patch-child-define-local-effect-catch/tags/wrap.marko_2*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-child-define-local-effect-catch/tags/wrap.marko_4*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-child-define-local-effect-catch/tags/wrap.marko_4*content;D ;<em> </em>`]
 {
   "PatchChild:#childScope/0": {
     "PatchChild:#childScope/0": {
@@ -35,3 +36,4 @@
     }
   }
 }
+;Cw4

@@ -1,7 +1,6 @@
 import type { TestConfig } from "../../main.test";
 
-// A caught `<try>` keeps its `@catch` through a navigation that throws again,
-// with nothing reloading; created anew, it renders its body, then catches anew.
+// A second failure replaces the catch. Recreating the try restores its body.
 export const config: TestConfig = {
   patches: true,
   steps: [

@@ -10,10 +10,9 @@ const click = (container: Document) => {
   container.querySelector("button")!.click();
 };
 
-// A `@catch` a patch creates from its renderer: its setup mounts once, the structure its error
-// selects arrives as the patch's entries, and later patches keep it.
+// Each new catch mounts the branch selected by its error.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [
     {},
     { error: error("SHOWN_a", 404, ["SHOWN_x", "SHOWN_y"]) },

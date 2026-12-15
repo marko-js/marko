@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding DAg
 `packages/runtime-tags/src/__tests__/fixtures/patch-if-created-catch-let-closure-marked-earlier/template.marko_1*content`
 {
   "PatchCatch:#text/0": [{
@@ -11,9 +11,9 @@
   "PatchMarkedWrite:input_label": "L",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-if-created-catch-let-closure-marked-earlier/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;DAE
+;DAEG
 
-// PATCH holding DAE
+// PATCH holding DAEG
 [`packages/runtime-tags/src/__tests__/fixtures/patch-if-created-catch-let-closure-marked-earlier/template.marko_4*content !packages/runtime-tags/src/__tests__/fixtures/patch-if-created-catch-let-closure-marked-earlier/template.marko_4`, `packages/runtime-tags/src/__tests__/fixtures/patch-if-created-catch-let-closure-marked-earlier/template.marko_3*shell PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-if-created-catch-let-closure-marked-earlier/template.marko_5*content=packages/runtime-tags/src/__tests__/fixtures/patch-if-created-catch-let-closure-marked-earlier/template.marko_4*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-if-created-catch-let-closure-marked-earlier/template.marko_5*content;D ;<p> </p>`]
 {
   "PatchCatch:#text/0": [{
@@ -36,9 +36,9 @@
   "PatchMarkedWrite:input_label": "M",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-if-created-catch-let-closure-marked-earlier/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;DTo
+;DToB
 
-// PATCH holding DTo
+// PATCH holding DToB
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "N",

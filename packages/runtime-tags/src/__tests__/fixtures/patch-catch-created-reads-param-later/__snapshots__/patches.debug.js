@@ -11,9 +11,9 @@
   "PatchMarkedWrite:input_msg": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-param-later/template.marko_0_input_msg#3/subscribers": "input_msg"
 }
-;BgE
+;ByI
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "c",
@@ -26,7 +26,7 @@
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-param-later/template.marko_0_input_msg#3/subscribers": "input_msg"
 }
 
-// PATCH holding BgE
+// PATCH holding ByI
 `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-param-later/template.marko_2*content;D ;<p> </p>`
 {
   "PatchChild:BranchScopes:#text/0": [{

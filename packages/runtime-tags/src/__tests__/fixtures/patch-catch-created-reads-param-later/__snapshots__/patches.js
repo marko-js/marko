@@ -11,9 +11,9 @@
   xd: "b",
   Sa6: "d"
 }
-;BgE
+;ByI
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   ka: [{
     ta: "c",
@@ -26,7 +26,7 @@
   Sa6: "d"
 }
 
-// PATCH holding BgE
+// PATCH holding ByI
 `a5;D ;<p> </p>`
 {
   cAa: [{

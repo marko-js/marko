@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding DAg
 [`packages/runtime-tags/src/__tests__/fixtures/patch-id-stream-catch/template.marko_1*content PatchAwaitBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-id-stream-catch/template.marko_4*content;/ D l b&%c;<label> </label><input><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-stream-catch/template.marko_4*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-stream-catch/template.marko_5*shell;/ D l b&;<label> </label><input>`]
 {
   "PatchChild:BranchScopes:#text/1": [{

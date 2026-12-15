@@ -18,9 +18,9 @@
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-script-style-nonce/tags/holder.marko_0_input_attrs#3/subscribers": "input_attrs"
   }
 }
-;CAE
+;CUI
 
-// PATCH holding CAE
+// PATCH holding CUI
 {
   "PatchChild:#childScope/0": {
     "PatchCatch:#text/0": [{

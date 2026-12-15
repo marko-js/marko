@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding CAY
 `a2`
 {
   la: [{
@@ -21,9 +21,9 @@
   xc: "b",
   Sa6: "c"
 }
-;CAE
+;CUI
 
-// PATCH holding CAE
+// PATCH holding CUI
 {
   la: [{
     ka: [{

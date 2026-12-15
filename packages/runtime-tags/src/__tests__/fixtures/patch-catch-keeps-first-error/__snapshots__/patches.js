@@ -13,9 +13,9 @@
   xf: "L2",
   Sa8: "f"
 }
-;CAE
+;CUI
 
-// PATCH holding CAE
+// PATCH holding CUI
 {
   kc: [{
     ca: {
@@ -30,7 +30,7 @@
   Sa8: "f"
 }
 
-// PATCH holding CAE
+// PATCH holding CUI
 `a6;D ;<p> </p>`
 {
   cAc: [{

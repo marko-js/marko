@@ -1,8 +1,7 @@
 import type { TestConfig } from "../../main.test";
 import { navigate } from "../../utils/resolve";
 
-// A caught `<try>` whose body's await rejects again keeps its `@catch`, with
-// nothing reloading; created anew, it renders its body.
+// Another rejection replaces the catch. Recreating the try restores its body.
 export const config: TestConfig = {
   patches: true,
   steps: () => [

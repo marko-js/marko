@@ -45,9 +45,9 @@
   xf: [1],
   Sa24: "f"
 }
-;Dzo
+;DzoC
 
-// PATCH holding Dzo
+// PATCH holding DzoC
 {
   ka: [{
     xe: 20,

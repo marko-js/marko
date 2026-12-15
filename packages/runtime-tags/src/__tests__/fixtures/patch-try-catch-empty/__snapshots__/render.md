@@ -24,5 +24,17 @@ REMOVE: main > em
 ```
 
 # Update `{"promise":{"value":"back"}}`
-
-## Patch rejected (navigate)
+```html
+<main>
+  <em>
+    back
+  </em>
+  <button>
+    0
+  </button>
+</main>
+```
+## Change
+```
+INSERT: main > em
+```

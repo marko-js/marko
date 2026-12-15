@@ -4,10 +4,9 @@ const click = (document: Document) => {
   document.querySelector<HTMLButtonElement>("button")!.click();
 };
 
-// A `@catch` a patch creates calls, with a constant, a body another call renders stateful: the
-// patch creates the call's branch from its shell, and later patches keep the `@catch`.
+// The catch calls the definition with the latest label each time the body fails.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [
     { fail: false, label: "a" },
     { fail: true, label: "b" },

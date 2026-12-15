@@ -32,9 +32,9 @@
     "PatchMarkedWrite:input_error": new Error("x")
   }
 }
-;ETw
+;ETwC
 
-// PATCH holding ETw
+// PATCH holding ETwC
 {
   "PatchChild:#childScope/1": {
     "PatchCatch:#text/0": [{

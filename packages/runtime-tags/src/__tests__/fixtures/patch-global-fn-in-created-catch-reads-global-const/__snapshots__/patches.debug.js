@@ -14,9 +14,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2*content"]
 }
-;BgI
+;BxQ
 
-// PATCH holding BgI
+// PATCH holding BxQ
 {
   "$global:": {
     brand: "q",
@@ -32,7 +32,7 @@
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2*content"]
 }
 
-// PATCH holding BgI
+// PATCH holding BxQ
 {
   "$global:": {
     brand: "r",
@@ -48,7 +48,7 @@
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_2*content"]
 }
 
-// PATCH holding BgI
+// PATCH holding BxQ
 `packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-global-const/template.marko_1*content;D ;<p> </p>`
 {
   "$global:": {

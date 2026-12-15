@@ -16,9 +16,9 @@ a, `b2 !c>a0;D l%b/ D%c%l&b;<b> </b><!><button><!>:<!></button><!>`
   xd: "b",
   Sb4: "d"
 }
-;CAI
+;CYQ
 
-// PATCH holding CAI
+// PATCH holding CYQ
 a, {
   ka: [{
     ta: "SHOWN_y",

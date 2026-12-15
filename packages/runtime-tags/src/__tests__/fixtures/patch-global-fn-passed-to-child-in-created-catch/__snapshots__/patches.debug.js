@@ -21,9 +21,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-created-catch/template.marko_2*content"]
 }
-;CAM
+;CUg
 
-// PATCH holding CAM
+// PATCH holding CUg
 {
   "$global:": {
     brand: "q",
@@ -46,7 +46,7 @@
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-created-catch/template.marko_2*content"]
 }
 
-// PATCH holding CAM
+// PATCH holding CUg
 {
   "$global:": {
     brand: "r",
@@ -69,7 +69,7 @@
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-created-catch/template.marko_2*content"]
 }
 
-// PATCH holding CAM
+// PATCH holding CUg
 `packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-created-catch/template.marko_1*content;D ;<p> </p>`
 {
   "$global:": {

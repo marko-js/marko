@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding BgU
 `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-serialized/template.marko_1*content`
 {
   "$global:": {
@@ -13,9 +13,9 @@
   "PatchMarkedWrite:label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-serialized/template.marko_0_label#1/subscribers": "label"
 }
-;BgE
+;ByI
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   "$global:": {
     label: "c"

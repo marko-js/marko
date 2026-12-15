@@ -17,9 +17,9 @@
   "PatchMarkedWrite:input_detail": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-closure-structure/template.marko_0_input_detail#5/subscribers": "input_detail"
 }
-;CQY
+;CYY
 
-// PATCH holding CQY
+// PATCH holding CYY
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "SHOWN_y",
@@ -32,7 +32,7 @@
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-closure-structure/template.marko_0_input_detail#5/subscribers": "input_detail"
 }
 
-// PATCH holding CQY
+// PATCH holding CYY
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "SHOWN_z",

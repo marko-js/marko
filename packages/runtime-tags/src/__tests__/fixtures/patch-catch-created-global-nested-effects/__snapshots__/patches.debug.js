@@ -45,9 +45,9 @@
   "PatchMarkedWrite:input_items": [1],
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-global-nested-effects/template.marko_0_input_items#5/subscribers": "input_items"
 }
-;Dzw
+;Dzwg
 
-// PATCH holding Dzw
+// PATCH holding Dzwg
 {
   "PatchCatch:#text/0": [{
     "PatchMarkedWrite:w": 20,

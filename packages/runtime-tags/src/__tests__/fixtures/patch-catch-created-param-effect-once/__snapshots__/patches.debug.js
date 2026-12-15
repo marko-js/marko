@@ -9,4 +9,4 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-effect-once/tags/panel.marko_1*content"]
   }
 }
-;CAE
+;CUI

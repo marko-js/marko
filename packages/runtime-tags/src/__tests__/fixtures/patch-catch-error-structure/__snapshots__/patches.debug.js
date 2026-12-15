@@ -12,9 +12,9 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-error-structure/template.marko_5*shell"]
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-error-structure/template.marko_2*content"]
 }
-;DSw
+;Daw
 
-// PATCH holding DSw
+// PATCH holding Daw
 `packages/runtime-tags/src/__tests__/fixtures/patch-catch-error-structure/template.marko_4*shell,<i>failed</i>`
 {
   "PatchCatch:#text/0": [{
@@ -24,9 +24,9 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-error-structure/template.marko_5*shell"]
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-error-structure/template.marko_2*content"]
 }
-;DTw
+;Dbw
 
-// PATCH holding DTw
+// PATCH holding Dbw
 `packages/runtime-tags/src/__tests__/fixtures/patch-catch-error-structure/template.marko_1*content;D ;<p> </p>`
 {
   "PatchChild:BranchScopes:#text/0": [{

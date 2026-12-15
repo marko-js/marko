@@ -15,9 +15,9 @@
     }
   }, "a1"]
 }
-;CAE
+;CUI
 
-// PATCH holding CAE
+// PATCH holding CUI
 {
   $: {
     brand: "r"

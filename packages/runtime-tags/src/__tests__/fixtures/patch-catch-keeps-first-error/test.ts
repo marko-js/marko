@@ -6,7 +6,7 @@ const click = (container: Document) => {
 
 // A new failure replaces the error while the counter outside the try stays live.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [
     { fail: false, msg: "a", label: "L1" },
     { fail: true, msg: "b", label: "L2" },

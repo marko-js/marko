@@ -1,10 +1,20 @@
-# Render `{"promise":{}}`
+# Render `{"promise":{"value":{}}}`
+```html
+<main />
+```
+
+# Update
 ```html
 <main>
   <p>
     oops
   </p>
 </main>
+```
+## Change
+```
+INSERT: main > p
+INSERT: main > p::text("oops")
 ```
 
 # Update `{"promise":{}}`
@@ -22,9 +32,15 @@ INSERT: main > p
 ```
 
 # Update `{"promise":{}}`
-## Console
+```html
+<main>
+  <em>
+    hi
+  </em>
+</main>
 ```
-ERROR Error: The page needs the document to restore a caught `<try>` body.
+## Change
 ```
-
-## Patch rejected (navigate)
+REMOVE: main > p
+INSERT: main > em
+```

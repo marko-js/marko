@@ -19,9 +19,9 @@
   xg: "b",
   Sa4: "g"
 }
-;Cwo
+;CwoC
 
-// PATCH holding Cwo
+// PATCH holding CwoC
 {
   cc: {
     ka: [{
@@ -42,7 +42,7 @@
   Sa4: "g"
 }
 
-// PATCH holding Cwo
+// PATCH holding CwoC
 {
   cc: {
     ka: [{
@@ -63,7 +63,7 @@
   Sa4: "g"
 }
 
-// PATCH holding Cwo
+// PATCH holding CwoC
 `b4;D ;<p> </p>`
 {
   cc: {

@@ -14,4 +14,4 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-client-state/tags/panel.marko_1*content"]
   }
 }
-;CAE
+;CUI

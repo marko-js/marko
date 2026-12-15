@@ -49,7 +49,7 @@ import {
 } from "../writer";
 import { PatchSerializerState } from "./serializer";
 import { quotedShell, rawShells, setupShells } from "./shells";
-import { encodeHeld } from "./token";
+import { encodeShellToken } from "./token";
 
 // The server's build: what a patch page's render data names, the prefix of
 // its requests' header (`patchRequestKind`) and the first line of a patch it answers.
@@ -405,6 +405,10 @@ function linkKey(link: PatchLink) {
 
 // A patch template's document render: structure tracks unpatched context.
 export class PatchPageState extends State {
+  // A shell is requested (false) until the response ships it (true).
+  shells?: Map<string, boolean>;
+  shellsChanged = false;
+
   ids: IdPath = {
     path: [],
     depth: 0,
@@ -419,6 +423,31 @@ export class PatchPageState extends State {
   override serializeFlush(boundary: Boundary) {
     super.serializeFlush(boundary);
     this.walkOnNextFlush = true;
+  }
+
+  // A request never replaces a shell the page already holds.
+  recordShell(id: string, held: boolean) {
+    if (!rawShells[id]) return;
+    const shells = (this.shells ??= new Map());
+    if (held ? shells.get(id) : shells.has(id)) return;
+    shells.set(id, held);
+    return (this.shellsChanged = true);
+  }
+
+  // A document can reach a catch after the first script has run.
+  override joinFlush(html: string, scripts: string, pending: number) {
+    if (this.shellsChanged) {
+      scripts +=
+        ";" +
+        this.runtimePrefix +
+        "." +
+        RenderDataProp.HeldShells +
+        '=";' +
+        encodeShellToken(this.shells!) +
+        '"';
+      this.shellsChanged = false;
+    }
+    return super.joinFlush(html, scripts, pending);
   }
 
   // The render's data names the build this document came from (`setPatchBuild`).
@@ -497,8 +526,7 @@ export function shipShell(
   ref?: boolean,
 ) {
   if (shellId && shellId in rawShells) {
-    if (rawShells[shellId] && !(state.heldShells ??= new Set()).has(shellId)) {
-      state.heldShells.add(shellId);
+    if (state.recordShell(shellId, true)) {
       // One shell ships bare; a second opens a list (`[…]`) that `addResumes` closes.
       const shells = state.pendingShells;
       state.pendingShells =
@@ -517,10 +545,6 @@ export class PatchRenderState extends PatchPageState {
   // Rejections of the server's copies of promises the client settles: a `<try>` catching
   // one writes `0` for its `@catch`, which only a page that caught it keeps.
   public settledRejections?: Set<unknown>;
-  public heldShells?: Set<string>;
-  // How many shells the request's token named: a response that shipped
-  // none leaves the page's token as it is.
-  public heldCount = 0;
   public pendingShells = "";
   // The body opens with the build, which the page checks before any flush.
   public build = patchBuild + "\n";
@@ -587,14 +611,8 @@ export class PatchRenderState extends PatchPageState {
         "Invalid patch state, a shell was shipped with nothing to resume in its chunk.",
       );
     }
-    // The set only grows from the request's token, so an unchanged size means
-    // the page's token still holds; the client reads a `;` line as the token.
-    if (
-      !pending &&
-      this.heldShells &&
-      this.heldShells.size !== this.heldCount
-    ) {
-      out += ";" + encodeHeld(this.heldShells) + "\n";
+    if (!pending && this.shellsChanged) {
+      out += ";" + encodeShellToken(this.shells!) + "\n";
     }
     this.patchTree =
       this.patchTreeNodes =

@@ -45,4 +45,4 @@
   "PatchMarkedWrite:input_other": $,
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-callee-reads-unserialized-global/template.marko_0_input_other#7/subscribers": "input_other"
 }
-;GVEN
+;GVGNKg

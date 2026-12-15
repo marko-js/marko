@@ -16,9 +16,9 @@
   "PatchMarkedWrite:input_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-lazy-child/template.marko_0_input_label#3/subscribers": "input_label"
 }
-;CAI
+;CYQ
 
-// PATCH holding CAI
+// PATCH holding CYQ
 "ready:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-lazy-child/child.marko", {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "SHOWN_y",

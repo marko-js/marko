@@ -17,9 +17,9 @@
     Sb7: "d"
   }
 }
-;CxQ
+;CxQB
 
-// PATCH holding CxQ
+// PATCH holding CxQB
 {
   ca: {
     ka: [{

@@ -7,4 +7,4 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-state/template.marko_2*content"]
 }
-;BgI
+;BxQ

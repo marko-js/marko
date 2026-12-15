@@ -10,4 +10,4 @@
     "PatchText:#text/0": "boom"
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-async-await-reject-try/template.marko_3*content"]
 }
-;CAI
+;CSQ

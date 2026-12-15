@@ -19,9 +19,9 @@
     }
   }, "a1"]
 }
-;CxI
+;C5I
 
-// PATCH holding CxI
+// PATCH holding C5I
 {
   $: {
     brand: "r"

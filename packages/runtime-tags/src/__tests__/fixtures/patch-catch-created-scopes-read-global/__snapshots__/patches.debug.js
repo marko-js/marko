@@ -45,9 +45,9 @@
   "PatchMarkedWrite:input_n": 2,
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_0_input_n#4/subscribers": "input_n"
 }
-;DSw
+;DSwE
 
-// PATCH holding DSw
+// PATCH holding DSwE
 {
   "$global:": {
     label: "c"

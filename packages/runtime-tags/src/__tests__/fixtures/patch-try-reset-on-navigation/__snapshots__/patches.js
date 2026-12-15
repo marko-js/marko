@@ -10,9 +10,9 @@
   xf: "first",
   xg: $
 }
-;BgE
+;ByI
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   kc: [{
     tb: "first",
@@ -24,7 +24,7 @@
   xg: $
 }
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   kc: [{
     tb: "second",
@@ -36,7 +36,7 @@
   xg: $
 }
 
-// PATCH holding BgE
+// PATCH holding ByI
 `a7 a5;D ;<p> </p>`
 {
   cAc: [{

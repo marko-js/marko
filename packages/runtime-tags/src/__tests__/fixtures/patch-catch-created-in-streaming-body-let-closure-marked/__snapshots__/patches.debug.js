@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding Dgk
 [`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-in-streaming-body-let-closure-marked/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-in-streaming-body-let-closure-marked/template.marko_5*content !packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-in-streaming-body-let-closure-marked/template.marko_5`]
 {
   "PatchCatch:#text/0": [{
@@ -24,4 +24,4 @@
   "PatchMarkedWrite:input_label": "M",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-in-streaming-body-let-closure-marked/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;DyI
+;DyIi

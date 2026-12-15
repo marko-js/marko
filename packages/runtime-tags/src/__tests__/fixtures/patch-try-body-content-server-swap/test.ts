@@ -3,8 +3,7 @@ import type { TestConfig } from "../../main.test";
 const click = (d: Document) =>
   d.querySelector<HTMLButtonElement>("button")!.click();
 
-// The server swaps the content a `<try>` body renders, which a client throw renders in
-// the `@catch`: that `@catch` is the page's, so the next patch rendering the body leaves it.
+// When the restored body throws again, the new catch renders the latest content.
 export const config: TestConfig = {
   patches: "POST",
   steps: [

@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding BgQ
 `packages/runtime-tags/src/__tests__/fixtures/patch-try-document-catch-throw-in-stateful-for/template.marko_1*content packages/runtime-tags/src/__tests__/fixtures/patch-try-document-catch-throw-in-stateful-for/template.marko_1_rows#0:5/subscribe;b%;<!><!><!>`
 {
   "PatchChild:BranchScopes:#text/1": [{},

@@ -17,9 +17,9 @@
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-picks-string/tags/pick-panel.marko_0_input_start#3/subscribers": "input_start"
   }
 }
-;Cwo
+;C4o
 
-// PATCH holding Cwo
+// PATCH holding C4o
 {
   "PatchChild:#childScope/0": {
     "PatchCatch:#text/0": [{

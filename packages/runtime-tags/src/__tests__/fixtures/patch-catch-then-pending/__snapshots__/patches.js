@@ -1,5 +1,5 @@
 // PATCH
-[`a3 Pa=a2;b%;<!><!><!>`, `a2,<span>ok</span>`, `a4`, `a1;D ;<p> </p>`]
+[`a4`, `a1;D ;<p> </p>`]
 {
   cAa: 0,
   xf: "b",
@@ -16,9 +16,10 @@
     }
   }, "a4"]
 }
-;Cx4
+;CxIB
 
-// PATCH holding Cx4
+// PATCH holding CxIB
+[`a3 Pa=a2;b%;<!><!><!>`, `a2,<span>ok</span>`]
 {
   cAa: [{
       pa: 1
@@ -33,3 +34,4 @@
     cAa: {}
   }, 1]
 }
+;Cx4

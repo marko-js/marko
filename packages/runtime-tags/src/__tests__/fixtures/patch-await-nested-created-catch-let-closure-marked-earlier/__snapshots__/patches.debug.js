@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding Egs
 `packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_1*content`
 {
   "PatchCatch:#text/0": [{
@@ -11,9 +11,9 @@
   "PatchMarkedWrite:input_label": "L",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;EgE
+;EgEJ
 
-// PATCH holding EgE
+// PATCH holding EgEJ
 [`packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_3*shell PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_4*content==packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_8*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_4*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_5*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_5*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_6*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_6*content PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_9*content=packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_7*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-nested-created-catch-let-closure-marked-earlier/template.marko_9*content;D ;<p> </p>`]
 {
   "PatchCatch:#text/0": [{
@@ -59,4 +59,4 @@
     }
   }
 }
-;E/oB
+;E/oJ

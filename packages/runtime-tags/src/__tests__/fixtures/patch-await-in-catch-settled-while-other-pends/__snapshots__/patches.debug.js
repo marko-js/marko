@@ -1,5 +1,5 @@
-// PATCH
-[`packages/runtime-tags/src/__tests__/fixtures/patch-await-in-catch-settled-while-other-pends/tags/card.marko_3*content PatchAwaitBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-await-in-catch-settled-while-other-pends/tags/card.marko_6*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-in-catch-settled-while-other-pends/tags/card.marko_6*content;D ;<b> </b>`]
+// PATCH holding GhA
+[`packages/runtime-tags/src/__tests__/fixtures/patch-await-in-catch-settled-while-other-pends/tags/card.marko_4*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-await-in-catch-settled-while-other-pends/tags/card.marko_7*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-in-catch-settled-while-other-pends/tags/card.marko_7*content;D ;<em> </em>`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-in-catch-settled-while-other-pends/tags/card.marko_3*content PatchAwaitBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-await-in-catch-settled-while-other-pends/tags/card.marko_6*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-in-catch-settled-while-other-pends/tags/card.marko_6*content;D ;<b> </b>`]
 {
   "$global:": {
     brand: "bmce"
@@ -55,9 +55,9 @@
     }
   }
 }
-;GyQ
+;G2w
 
-// PATCH holding GyQ
+// PATCH holding G2w
 {
   "$global:": {
     brand: "cmce"

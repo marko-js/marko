@@ -10,9 +10,9 @@
   xc: "b",
   Sa5: "c"
 }
-;BgE
+;ByI
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   ka: [{
     ta: "c",
@@ -24,7 +24,7 @@
   Sa5: "c"
 }
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   ka: [{
     ta: "d",

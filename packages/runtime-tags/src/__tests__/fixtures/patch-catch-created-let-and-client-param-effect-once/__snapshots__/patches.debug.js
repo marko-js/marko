@@ -12,9 +12,9 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-and-client-param-effect-once/tags/panel.marko_1*content"]
   }
 }
-;CAE
+;CUI
 
-// PATCH holding CAE
+// PATCH holding CUI
 {
   "PatchChild:#childScope/1": {
     "PatchCatch:#text/0": [{

@@ -14,9 +14,9 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-child-let-and-client-param-effect-once/tags/panel.marko_1*content"]
   }
 }
-;CgI
+;CgIF
 
-// PATCH holding CgI
+// PATCH holding CgIF
 {
   "PatchChild:#childScope/1": {
     "PatchCatch:#text/0": [{

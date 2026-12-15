@@ -1,17 +1,19 @@
-// PATCH
-`a1`
+// PATCH holding CAY
+[`a2 Pa=a3;b%;<!><!><!>`, `a3;D ;<em> </em>`, `a1`]
 {
   cAa: 0,
   ka: [{}, "a1"]
 }
-;CAE
+;CQ4
 
-// PATCH holding CAE
+// PATCH holding CQ4
 {
   cAa: [{
-    pa: 1,
-    cAa: {
-      ta: "hi"
-    }
-  }]
+      pa: 1,
+      cAa: {
+        ta: "hi"
+      }
+    },
+    ["a2", "a1"]
+  ]
 }

@@ -1,5 +1,5 @@
-// PATCH
-`packages/runtime-tags/src/__tests__/fixtures/patch-async-catch-late-fill/template.marko_1*content`
+// PATCH holding CAY
+[`packages/runtime-tags/src/__tests__/fixtures/patch-async-catch-late-fill/template.marko_2*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-async-catch-late-fill/template.marko_3*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-async-catch-late-fill/template.marko_3*content;D ;<em> </em>`, `packages/runtime-tags/src/__tests__/fixtures/patch-async-catch-late-fill/template.marko_1*content`]
 {
   "PatchChild:BranchScopes:#text/0": 0,
   "PatchMarkedWrite:input_title": "second",
@@ -12,4 +12,4 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-async-catch-late-fill/template.marko_1*content"]
 }
-;CAE
+;CQ4

@@ -5,9 +5,9 @@
     ta: "boom"
   }, "a4"]
 }
-;DAM
+;DAMG
 
-// PATCH holding DAM
+// PATCH holding DAMG
 [`a2 Pa=a6;b%;<!><!><!>`, `a6;D ;<strong> </strong>`, `a5 Tb=a2=a1;D l%;<em> </em><!><!>`]
 {
   cAa: [{

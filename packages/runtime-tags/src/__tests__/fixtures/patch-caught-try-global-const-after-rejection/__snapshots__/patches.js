@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding CAY
 [`a2`, `a5 !;b%;<!><!><!>`]
 {
   ka: [{
@@ -15,9 +15,9 @@
   xd: "b",
   Sa7: "d"
 }
-;CQo
+;CUo
 
-// PATCH
+// PATCH holding CAY
 `a2`
 {
   ka: [{
@@ -30,9 +30,9 @@
   xd: "c",
   Sa7: "d"
 }
-;CAE
+;CUI
 
-// PATCH holding CAE
+// PATCH holding CUI
 {
   ka: [{
     ta: "d",

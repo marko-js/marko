@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding BgQ
 `packages/runtime-tags/src/__tests__/fixtures/patch-try-recover-server-body/template.marko_1*content;E ;<article data-origin=from-shell><strong> </strong></article>`
 {
   "PatchChild:BranchScopes:#text/2": [{

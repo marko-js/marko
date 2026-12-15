@@ -18,9 +18,9 @@
   "PatchMarkedWrite:input_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-dynamic-tag-var/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;Cwk
+;CwkC
 
-// PATCH holding Cwk
+// PATCH holding CwkC
 `^packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-dynamic-tag-var/tags/tiny-label.marko`
 {
   "PatchCatch:#text/0": [{
@@ -40,9 +40,9 @@
   "PatchMarkedWrite:input_label": "c",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-dynamic-tag-var/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;Cws
+;CwsC
 
-// PATCH holding Cws
+// PATCH holding CwsC
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "SHOWN_message",

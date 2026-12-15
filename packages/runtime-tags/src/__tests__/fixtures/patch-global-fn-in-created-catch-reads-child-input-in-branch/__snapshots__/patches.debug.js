@@ -19,9 +19,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input-in-branch/template.marko_2*content"]
 }
-;CxI
+;CxIB
 
-// PATCH holding CxI
+// PATCH holding CxIB
 {
   "$global:": {
     brand: "r"

@@ -3,10 +3,9 @@ import type { TestConfig } from "../../main.test";
 const error = (status: number) =>
   Object.assign(new Error("SHOWN_message"), { status });
 
-// Structure a created `@catch`'s error selects reads a param: later patches, throwing another
-// error or not, keep the branch the first one selected and update the param.
+// Each error selects a branch that reads the latest parameter.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [
     { label: "a" },
     { error: error(404), label: "b" },

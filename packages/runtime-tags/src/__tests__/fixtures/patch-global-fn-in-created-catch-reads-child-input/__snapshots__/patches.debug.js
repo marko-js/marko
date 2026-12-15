@@ -15,9 +15,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/template.marko_2*content"]
 }
-;CAM
+;CUg
 
-// PATCH holding CAM
+// PATCH holding CUg
 {
   "$global:": {
     brand: "r"

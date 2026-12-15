@@ -33,6 +33,7 @@ import {
   withBranchId,
 } from "../writer";
 import {
+  type PatchPageState,
   PatchRenderState,
   _client_guard,
   getIds,
@@ -579,9 +580,8 @@ export function _try(
   bodyId?: string,
   registered?: 1,
 ) {
-  const state = getState();
-  // Its catch renders at its depth: a throw skips the pops of the calls it
-  // leaves.
+  const state = getState() as PatchPageState;
+  // A throw skips the pops of the calls it leaves.
   const depth = getIds().depth;
   if (!(state instanceof PatchRenderState)) {
     return _base_try(
@@ -592,6 +592,7 @@ export function _try(
       catchContent &&
         ((err) => {
           getIds().depth = depth;
+          if (!registered) state.recordShell(bodyId!, false);
           withUnpatched(catchContent, err);
         }),
       placeholderId,
@@ -601,13 +602,10 @@ export function _try(
   const branchId = _peek_scope_id();
   linkBranch(state, scopeId, accessor, branchId, catchContent && 1);
   if (catchContent) {
-    // A GET can reuse a bundled renderer or a held shell. A POST and structure
-    // the patch may create must also work without a document load.
+    // A POST or newly created parent needs the body even without a request
+    // for its shell. A paired GET can usually update the existing body.
     const recover =
-      registered ||
-      state.post ||
-      inCreatable() ||
-      state.heldShells?.has(bodyId!);
+      registered || state.post || inCreatable() || state.shells?.has(bodyId!);
     const key = PatchKey.Child + AccessorPrefix.BranchScopes + accessor;
     const body = openScopePatch(state, branchId);
     const { boundary } = $chunk;
@@ -624,6 +622,7 @@ export function _try(
       (err) => {
         getIds().depth = depth;
         caught = true;
+        if (!registered) state.recordShell(bodyId!, false);
         // A throw before the first flush cancels its pending body.
         if (returned && peekScopePatch(state, branchId) === body) {
           writePatchEntry(state, scopeId, key, 0);

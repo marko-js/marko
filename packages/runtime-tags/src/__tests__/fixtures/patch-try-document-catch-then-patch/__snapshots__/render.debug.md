@@ -4,6 +4,9 @@
   <b>
     boom
   </b>
+  <aside>
+    unchanged
+  </aside>
 </main>
 ```
 
@@ -13,6 +16,9 @@
   <b>
     boom
   </b>
+  <aside>
+    unchanged
+  </aside>
 </main>
 ```
 ## Change
@@ -22,9 +28,19 @@ INSERT: main > b
 ```
 
 # Update `{"message":"ok"}`
-## Console
+```html
+<main>
+  <em>
+    ok
+  </em>
+  <aside>
+    unchanged
+  </aside>
+</main>
 ```
-ERROR Error: The page needs the document to restore a caught `<try>` body.
+## Change
 ```
-
-## Patch rejected (navigate)
+REMOVE: main > b
+INSERT: main > em
+UPDATE: main > em::text "" => "ok"
+```

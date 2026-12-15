@@ -435,10 +435,12 @@ before rendering. A browser's load of the URL as anything but a fetch (a
 `Sec-Fetch-Dest` other than `empty`) has none and gets no patch.
 
 **Held-shell token**:
-The request's `x-marko-patch` value after the build id: the shells the page
-already holds, as the last response's closing token named them, so a flush
-ships only new ones. It may forget shells (they ship again), never claim one
-the page lacks. It indexes the shells its server process has loaded, so every
+The part of `x-marko-patch` after the build id. It names shells the page holds
+and shells a server catch requested to restore the missing body. Shipping
+a requested shell marks it held. A document writes the token when it catches,
+and a patch ends with a token when the set or status changes.
+The token may forget a held shell (it ships again) or a request (recovery
+may need a document load). It indexes the shells its server process has loaded, so every
 process serving one client loads the same templates (a build contract met by
 importing routes statically, as Marko Run does); a template loaded later changes
 the index, so earlier tokens read as holding nothing and their shells ship again.
@@ -606,8 +608,9 @@ _Avoid_: fallback, stand-in, nullable read (of a value the client renders alone)
 **Caught try**:
 A `<try>` displaying its `@catch` after a document, client or patch error.
 A navigation that reaches it mounts a fresh catch on another server error.
-On success it restores the body from a registered renderer, a held shell or one inside
-structure a patch may create. A POST also supplies a missing shell so its result survives.
+The page restores the body from a registered renderer or a held shell.
+The server supplies a missing shell when the page requests it, when a patch
+can create the parent, or on a POST so the form result survives.
 Otherwise the page waits for the body to succeed before loading the document,
 which resets state outside the try too. Tries the navigation skips keep their state.
 _Avoid_: recovered try

@@ -17,9 +17,9 @@
   xf: "b",
   Sa8: "f"
 }
-;CQo
+;CUo
 
-// PATCH holding CQo
+// PATCH holding CUo
 {
   ka: [{
     ta: "SHOWN_y",
@@ -32,7 +32,7 @@
   Sa8: "f"
 }
 
-// PATCH holding CQo
+// PATCH holding CUo
 {
   ka: [{
     ta: "SHOWN_z",

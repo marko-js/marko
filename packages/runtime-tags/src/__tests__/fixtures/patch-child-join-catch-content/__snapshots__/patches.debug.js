@@ -36,9 +36,9 @@
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-child-join-catch-content/tags/panel.marko_0_input_b#5/subscribers": "input_b"
   }
 }
-;DQo
+;DQoE
 
-// PATCH holding DQo
+// PATCH holding DQoE
 {
   "PatchChild:#childScope/0": {
     "PatchChild:#childScope/0": {
@@ -76,7 +76,7 @@
   }
 }
 
-// PATCH holding DQo
+// PATCH holding DQoE
 `packages/runtime-tags/src/__tests__/fixtures/patch-child-join-catch-content/tags/wrapper.marko_2*content;D ;<p> </p>`
 {
   "PatchChild:#childScope/0": {

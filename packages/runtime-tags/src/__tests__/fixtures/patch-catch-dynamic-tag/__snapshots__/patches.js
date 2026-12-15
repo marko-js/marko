@@ -14,9 +14,9 @@
   xg: "b",
   Sa9: "g"
 }
-;CgE
+;C4I
 
-// PATCH holding CgE
+// PATCH holding C4I
 {
   kc: [{
     xd: "SHOWN_message2",
@@ -32,7 +32,7 @@
   Sa9: "g"
 }
 
-// PATCH holding CgE
+// PATCH holding C4I
 {
   kc: [{
     xd: "SHOWN_message3",
@@ -48,7 +48,7 @@
   Sa9: "g"
 }
 
-// PATCH holding CgE
+// PATCH holding C4I
 `a6;D ;<p> </p>`
 {
   cAc: [{

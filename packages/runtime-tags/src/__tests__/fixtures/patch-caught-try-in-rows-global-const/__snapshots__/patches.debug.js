@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding CAc
 `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-in-rows-global-const/template.marko_2*content`
 {
   "PatchLoop:#text/0": [{
@@ -21,9 +21,9 @@
   "PatchMarkedWrite:filters_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-in-rows-global-const/template.marko_0_filters_label#2/subscribers": "filters_label"
 }
-;CAI
+;CYQ
 
-// PATCH holding CAI
+// PATCH holding CYQ
 {
   "PatchLoop:#text/0": [{
     "PatchCatch:#text/0": [{

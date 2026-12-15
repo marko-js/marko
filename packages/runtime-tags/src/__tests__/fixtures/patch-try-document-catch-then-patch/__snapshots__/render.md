@@ -4,6 +4,9 @@
   <b>
     boom
   </b>
+  <aside>
+    unchanged
+  </aside>
 </main>
 ```
 
@@ -13,6 +16,9 @@
   <b>
     boom
   </b>
+  <aside>
+    unchanged
+  </aside>
 </main>
 ```
 ## Change
@@ -22,5 +28,19 @@ INSERT: main > b
 ```
 
 # Update `{"message":"ok"}`
-
-## Patch rejected (navigate)
+```html
+<main>
+  <em>
+    ok
+  </em>
+  <aside>
+    unchanged
+  </aside>
+</main>
+```
+## Change
+```
+REMOVE: main > b
+INSERT: main > em
+UPDATE: main > em::text "" => "ok"
+```

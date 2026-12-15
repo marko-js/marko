@@ -12,9 +12,9 @@
     "PatchMarkedWrite:input_error": new Error("x")
   }
 }
-;CAE
+;CUI
 
-// PATCH holding CAE
+// PATCH holding CUI
 {
   "PatchChild:#childScope/1": {
     "PatchCatch:#text/0": [{

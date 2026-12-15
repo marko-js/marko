@@ -1704,7 +1704,7 @@ function streamPatch(
         { highWaterMark: 0 },
       ),
       {
-        headers: server.patchResponseHeaders!("patch", new Headers(headers)),
+        headers: server.patchResponseHeaders!("patch"),
       },
     ),
     report(() => state.commits++),

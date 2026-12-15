@@ -1,8 +1,7 @@
 import type { TestConfig } from "../../main.test";
 
-// The document caught a throw in a child's `<if>` its caller's state selects, which a patch
-// skips: that `@catch` is the page's, so a patch rendering the body leaves it.
+// The caller’s condition still throws when the child restores its body.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [{ data: {} }, { data: {}, n: 1 }],
 };

@@ -21,9 +21,9 @@
     }
   }, "a3"]
 }
-;CAE
+;CUI
 
-// PATCH holding CAE
+// PATCH holding CUI
 {
   $: {
     brand: "q",
@@ -46,7 +46,7 @@
   }, "a3"]
 }
 
-// PATCH holding CAE
+// PATCH holding CUI
 {
   $: {
     brand: "r",
@@ -69,7 +69,7 @@
   }, "a3"]
 }
 
-// PATCH holding CAE
+// PATCH holding CUI
 `a4;D ;<p> </p>`
 {
   $: {

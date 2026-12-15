@@ -9,4 +9,4 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-client-throw-outer-try/template.marko_4*content"]
   }]
 }
-;CgQ
+;C5A

@@ -4,10 +4,9 @@ const click = (document: Document) => {
   document.querySelector("button")!.click();
 };
 
-// Content a spread renders in a `@catch` reading its error, reading none of it itself: the
-// created catch renders it, kept current through later patches, throwing or not.
+// The catch passes the current error through a spread to its content.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [
     { fail: false, label: "a" },
     { fail: true, label: "b" },

@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding CAc
 [`packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-if/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-if/template.marko_2*shell;D ;<button> </button>`]
 {
   "PatchCatch:#text/0": [{
@@ -15,9 +15,9 @@
   "PatchMarkedWrite:filters_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-if/template.marko_0_filters_label#2/subscribers": "filters_label"
 }
-;CQY
+;CYY
 
-// PATCH holding CQY
+// PATCH holding CYY
 {
   "PatchCatch:#text/0": [{
     "PatchBranch:#div/0": [{

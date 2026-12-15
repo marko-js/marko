@@ -7,10 +7,9 @@ const click = (container: Document) => {
   container.querySelector("button")!.click();
 };
 
-// A dynamic tag a `@catch` renders reads its error, the page's state and a param: the first
-// error stays through later patches, throwing or not, as they switch the tag; the rest updates.
+// A dynamic tag in the new catch reads the current error, outer state and parameter.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [
     { large: true, label: "a" },
     { large: true, error: error("1"), label: "b" },

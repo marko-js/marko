@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding CAY
 [`packages/runtime-tags/src/__tests__/fixtures/patch-try-stateful-if-catch-stays-until-created/template.marko_2*content packages/runtime-tags/src/__tests__/fixtures/patch-try-stateful-if-catch-stays-until-created/template.marko_2_open#0:7/subscribe!packages/runtime-tags/src/__tests__/fixtures/patch-try-stateful-if-catch-stays-until-created/template.marko_2;D l b%;<h2> </h2><button>log</button><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-try-stateful-if-catch-stays-until-created/template.marko_1*shell PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-try-stateful-if-catch-stays-until-created/template.marko_2*content=packages/runtime-tags/src/__tests__/fixtures/patch-try-stateful-if-catch-stays-until-created/template.marko_4*content;b%;<!><!><!>`]
 {
   "PatchBranch:#text/1": [{

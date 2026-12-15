@@ -27,9 +27,9 @@
     }, "b4"]
   }
 }
-;CxQ
+;CxQB
 
-// PATCH holding CxQ
+// PATCH holding CxQB
 {
   ca: {
     ka: [{
@@ -52,7 +52,7 @@
   }
 }
 
-// PATCH holding CxQ
+// PATCH holding CxQB
 {
   ca: {
     ka: [{

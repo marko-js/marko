@@ -25,9 +25,9 @@
     }
   }, "a1"]
 }
-;DSI
+;DSIB
 
-// PATCH holding DSI
+// PATCH holding DSIB
 {
   $: {
     data: {
@@ -54,7 +54,7 @@
   }, "a1"]
 }
 
-// PATCH holding DSI
+// PATCH holding DSIB
 {
   $: {
     data: {

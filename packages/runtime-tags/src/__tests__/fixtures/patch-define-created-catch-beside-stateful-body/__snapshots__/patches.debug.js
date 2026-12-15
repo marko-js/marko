@@ -18,9 +18,9 @@
     content: _([], "packages/runtime-tags/src/__tests__/fixtures/patch-define-created-catch-beside-stateful-body/template.marko_3*content", 1)
   }
 }
-;DRI
+;DRIB
 
-// PATCH holding DRI
+// PATCH holding DRIB
 {
   "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
@@ -40,7 +40,7 @@
   }
 }
 
-// PATCH holding DRI
+// PATCH holding DRIB
 {
   "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
@@ -60,7 +60,7 @@
   }
 }
 
-// PATCH holding DRI
+// PATCH holding DRIB
 `packages/runtime-tags/src/__tests__/fixtures/patch-define-created-catch-beside-stateful-body/template.marko_2*content;b%;<!><!><span>ok</span>`
 {
   "PatchChild:BranchScopes:#text/0": [{

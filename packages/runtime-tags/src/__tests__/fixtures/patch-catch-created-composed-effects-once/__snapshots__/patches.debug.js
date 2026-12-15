@@ -31,9 +31,9 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-composed-effects-once/tags/panel.marko_1*content"]
   }
 }
-;D1I
+;D1IC
 
-// PATCH holding D1I
+// PATCH holding D1IC
 {
   "PatchChild:#childScope/1": {
     "PatchCatch:#text/0": [{

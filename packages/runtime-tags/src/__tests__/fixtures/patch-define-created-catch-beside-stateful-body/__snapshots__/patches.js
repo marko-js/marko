@@ -18,9 +18,9 @@
     content: _([], "a2", 1)
   }
 }
-;DRI
+;DRIC
 
-// PATCH holding DRI
+// PATCH holding DRIC
 {
   ka: [{
     ca: {
@@ -40,7 +40,7 @@
   }
 }
 
-// PATCH holding DRI
+// PATCH holding DRIC
 {
   ka: [{
     ca: {
@@ -60,7 +60,7 @@
   }
 }
 
-// PATCH holding DRI
+// PATCH holding DRIC
 `a3;b%;<!><!><span>ok</span>`
 {
   cAa: [{

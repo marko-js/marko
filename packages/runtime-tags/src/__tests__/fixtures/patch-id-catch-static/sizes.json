@@ -16,7 +16,7 @@
     "brotli": 287
   },
   "patch": {
-    "min": 1809,
-    "brotli": 337
+    "min": 1811,
+    "brotli": 338
   }
 }

@@ -27,4 +27,4 @@
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-row-param-effect-once/tags/panel.marko_0_input_items#3/subscribers": "input_items"
   }
 }
-;CwY
+;CwYB

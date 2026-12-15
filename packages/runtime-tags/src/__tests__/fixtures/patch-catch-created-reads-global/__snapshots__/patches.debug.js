@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding Dgg
 [`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_3*content PatchAwaitBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_4*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_4*content;D ;<i> </i>`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_5*content PatchAwaitBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_6*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_6*content;D ;<i> </i>`]
 {
   "$global:": {
@@ -35,9 +35,9 @@
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_5*content"]
 }
 (_.a.f("y"), 0)
-;D3g
+;D3gD
 
-// PATCH holding D3g
+// PATCH holding D3gD
 {
   "$global:": {
     label: "g3",

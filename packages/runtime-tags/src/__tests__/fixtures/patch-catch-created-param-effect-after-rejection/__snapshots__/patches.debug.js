@@ -14,7 +14,7 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-effect-after-rejection/tags/panel.marko_1*content"]
   }
 }
-;CxI
+;C5I
 
 // PATCH
 `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-effect-after-rejection/tags/panel.marko_1*content`
@@ -28,4 +28,4 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-effect-after-rejection/tags/panel.marko_1*content"]
   }
 }
-;CgE
+;C4I

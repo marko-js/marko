@@ -20,9 +20,9 @@
     }
   }, "a2"]
 }
-;DRI
+;DRIB
 
-// PATCH holding DRI
+// PATCH holding DRIB
 {
   $: {
     theme: "u"

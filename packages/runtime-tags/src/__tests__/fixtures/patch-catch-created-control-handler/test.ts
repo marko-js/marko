@@ -10,8 +10,5 @@ const type = (document: Document) => {
 // its handler in the setup of the catch a patch creates, with no bind entry.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later
-  // input lacks.
-  skip_fresh_render: true,
   steps: [{ fail: false, label: "a" }, { fail: true, label: "b" }, type],
 };

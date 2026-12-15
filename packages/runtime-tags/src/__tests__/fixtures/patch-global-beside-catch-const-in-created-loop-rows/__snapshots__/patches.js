@@ -16,9 +16,9 @@
     }, "a1"]
   }, "a2"]
 }
-;CQY
+;CYY
 
-// PATCH holding CQY
+// PATCH holding CYY
 {
   $: {
     brand: "q"
@@ -36,7 +36,7 @@
   }, "a2"]
 }
 
-// PATCH holding CQY
+// PATCH holding CYY
 {
   $: {
     brand: "r"

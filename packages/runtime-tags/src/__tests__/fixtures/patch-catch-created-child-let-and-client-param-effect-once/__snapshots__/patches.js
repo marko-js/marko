@@ -14,9 +14,9 @@
     }, "c2"]
   }
 }
-;CgM
+;CgMF
 
-// PATCH holding CgM
+// PATCH holding CgMF
 {
   cb: {
     ka: [{

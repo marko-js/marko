@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding DAo
 `a5`
 {
   ba: 0,
@@ -14,9 +14,9 @@
   xg: "L",
   Sa13: "g"
 }
-;DAU
+;DAUE
 
-// PATCH holding DAU
+// PATCH holding DAUE
 `a1 !;b%;<!><!><!>`
 {
   ba: [{
@@ -36,9 +36,9 @@
   xg: "X",
   Sa13: "g"
 }
-;DSI
+;DSIE
 
-// PATCH holding DAU
+// PATCH holding DAUE
 `a3 !a9`
 {
   ba: 0,
@@ -60,4 +60,4 @@
   xg: "M",
   Sa13: "g"
 }
-;DSg
+;DSgF

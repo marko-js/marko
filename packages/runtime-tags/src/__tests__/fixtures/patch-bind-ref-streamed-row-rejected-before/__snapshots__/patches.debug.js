@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding DAg
 [`packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-row-rejected-before/template.marko_1*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-row-rejected-before/template.marko_2*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-row-rejected-before/template.marko_2*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-row-rejected-before/template.marko_3*shell !#childScope/0>packages/runtime-tags/src/__tests__/fixtures/patch-bind-ref-streamed-row-rejected-before/tags/child.marko_0;/ Db%l&;<button class=hold>hold <!></button>`]
 {
   "PatchChild:BranchScopes:#text/0": [{

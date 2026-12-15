@@ -44,9 +44,9 @@
   xf: [1],
   Sa23: "f"
 }
-;Dzo
+;DzoC
 
-// PATCH holding Dzo
+// PATCH holding DzoC
 {
   ka: [{
     xh: 20,
@@ -99,7 +99,7 @@
   Sa23: "f"
 }
 
-// PATCH holding Dzo
+// PATCH holding DzoC
 `a4;D ;<p> </p>`
 {
   cAa: [{

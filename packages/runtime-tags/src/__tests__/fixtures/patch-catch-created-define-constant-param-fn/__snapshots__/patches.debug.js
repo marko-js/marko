@@ -12,4 +12,4 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-constant-param-fn/template.marko_3*content"]
 }
-;CQw
+;CSw

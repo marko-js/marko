@@ -1,10 +1,8 @@
 import type { TestConfig } from "../../main.test";
 import { navigate, wait } from "../../utils/resolve";
 
-// The client's own promise rejected, so its `<try>` shows its `@catch`; the server's copy
-// rejects before the try's body goes out, so the server's try catches too and the page
-// keeps its `@catch` (as in `patch-async-document-catch-then-patch`). The second `<try>`
-// awaits the same promise as the server's own, and renders its `@catch` from the patch.
+// The first try keeps its client error when the server copy rejects.
+// The second try catches the server rejection directly.
 export const config: TestConfig = {
   patches: true,
   // The client keeps its own promise, which a fresh render of the input lacks.

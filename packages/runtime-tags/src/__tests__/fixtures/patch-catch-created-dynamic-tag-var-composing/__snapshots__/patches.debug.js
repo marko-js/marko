@@ -21,9 +21,9 @@
   "PatchMarkedWrite:input_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-dynamic-tag-var-composing/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;DRE
+;DREI
 
-// PATCH holding DRE
+// PATCH holding DREI
 `^packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-dynamic-tag-var-composing/tags/tiny-label.marko`
 {
   "PatchCatch:#text/0": [{
@@ -43,9 +43,9 @@
   "PatchMarkedWrite:input_label": "c",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-dynamic-tag-var-composing/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;DRU
+;DRUI
 
-// PATCH holding DRU
+// PATCH holding DRUI
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "SHOWN_message",

@@ -9,9 +9,9 @@
     xd: "SHOWN_code1"
   }, "a6"]
 }
-;Cwo
+;C4oC
 
-// PATCH holding Cwo
+// PATCH holding C4oC
 {
   ka: [{
     xe: _.a = "SHOWN_message2",
@@ -22,7 +22,7 @@
   }, "a6"]
 }
 
-// PATCH holding Cwo
+// PATCH holding C4oC
 [`a3;D ;<p> </p>`, `a7;D ;<p> </p>`]
 {
   cAa: [{

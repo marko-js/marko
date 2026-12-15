@@ -1,7 +1,7 @@
 import { rawShells, shellCount } from "./shells";
 
-// The held-shell token, base64: a varint of the registry size × 2 + mode, then
-// the held indices into the sorted registry as delta varints (0) or a bitmap (1).
+// The token starts with the registry size × 2 + mode, followed by delta indices (0)
+// or a bitmap (1). Requested shells follow held shells so the budget drops them first.
 const TOKEN_BUDGET = 1024;
 let registry: { size: number; ids: string[]; at: Map<string, number> };
 function shellRegistry() {
@@ -22,17 +22,14 @@ function pushVarint(bytes: number[], n: number) {
   for (; n > 127; n >>>= 7) bytes.push((n & 127) | 128);
   bytes.push(n);
 }
-export function encodeHeld(ids: Set<string>) {
+export function encodeShellToken(shells: Map<string, boolean>) {
   const { size, at } = shellRegistry();
-  // The bitmap also orders the held indices for the deltas without a sort.
-  const bits = new Uint8Array((size >> 3) + 1);
+  const bits = new Uint8Array((size * 2 + 7) >> 3);
   let used = 0;
-  for (const id of ids) {
-    const index = at.get(id);
-    if (index !== undefined) {
-      bits[index >> 3] |= 1 << (index & 7);
-      used = Math.max(used, (index >> 3) + 1);
-    }
+  for (const [id, held] of shells) {
+    const index = at.get(id)! + (held ? 0 : size);
+    bits[index >> 3] |= 1 << (index & 7);
+    used = Math.max(used, (index >> 3) + 1);
   }
   return encodeBitmap(size, bits.subarray(0, used));
 }
@@ -71,11 +68,11 @@ export function encodeBitmap(size: number, bits: Uint8Array) {
 }
 // A bad token (unparsable, or naming another registry) holds nothing: the
 // header is the client's, so a bad one costs it shells, never the render.
-export function decodeHeld(held: string) {
+export function decodeShellToken(token: string) {
   const { size, ids } = shellRegistry();
   let bytes: string;
   try {
-    bytes = atob(held);
+    bytes = atob(token);
   } catch {
     return;
   }
@@ -90,22 +87,25 @@ export function decodeHeld(held: string) {
   };
   const head = next();
   if (head >> 1 !== size) return;
-  const held_ = new Set<string>();
+  const shells = new Map<string, boolean>();
   if (head & 1) {
     for (let index = 0; i < bytes.length; index += 8) {
       for (let byte = bytes.charCodeAt(i++), bit = 0; byte >> bit; bit++) {
-        if ((byte >> bit) & 1) {
-          if (index + bit >= size) return;
-          held_.add(ids[index + bit]);
-        }
+        if ((byte >> bit) & 1 && !add(index + bit)) return;
       }
     }
   } else {
     for (let index = -1; i < bytes.length;) {
       index += next() + 1;
-      if (index >= size) return;
-      held_.add(ids[index]);
+      if (!add(index)) return;
     }
   }
-  return held_;
+  return shells;
+
+  function add(index: number) {
+    if (index < 0 || index >= size * 2) return false;
+    const held = index < size;
+    shells.set(ids[held ? index : index - size], held);
+    return true;
+  }
 }

@@ -26,4 +26,4 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-structure/template.marko_1*content"]
 }
-;CwY
+;CwYB

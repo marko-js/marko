@@ -25,9 +25,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-created-child-global-const/template.marko_2*content"]
 }
-;DSI
+;DSIE
 
-// PATCH holding DSI
+// PATCH holding DSIE
 {
   "$global:": {
     data: {
@@ -54,7 +54,7 @@
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-created-child-global-const/template.marko_2*content"]
 }
 
-// PATCH holding DSI
+// PATCH holding DSIE
 {
   "$global:": {
     data: {

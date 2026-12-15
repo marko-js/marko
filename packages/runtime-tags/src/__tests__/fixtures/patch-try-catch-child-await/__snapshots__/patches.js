@@ -1,14 +1,15 @@
 // PATCH
-[`a2 a>Pa=b0;/D%l&;<div class=ld><!></div>`, `b0;D ;<em> </em>`, `a1`]
+`a1`
 {
   cAa: 0,
   ka: [{
     ta: "boom"
   }, "a1"]
 }
-;CxY
+;C4I
 
-// PATCH holding CxY
+// PATCH holding C4I
+[`a2 a>Pa=b0;/D%l&;<div class=ld><!></div>`, `b0;D ;<em> </em>`]
 {
   cAa: [{
       ca: {
@@ -21,3 +22,4 @@
     ["a2", "a1"]
   ]
 }
+;CxY

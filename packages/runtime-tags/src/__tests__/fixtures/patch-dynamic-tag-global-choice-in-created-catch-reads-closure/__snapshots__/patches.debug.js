@@ -19,9 +19,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_2*content"]
 }
-;Cxw
+;C1w
 
-// PATCH holding Cxw
+// PATCH holding C1w
 {
   "$global:": {
     p: !0
@@ -38,7 +38,7 @@
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-global-choice-in-created-catch-reads-closure/template.marko_2*content"]
 }
 
-// PATCH holding Cxw
+// PATCH holding C1w
 {
   "$global:": {
     p: !1

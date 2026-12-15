@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding DAk
 [`packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_3*content`]
 {
   "PatchCatch:#text/0": [{
@@ -34,9 +34,9 @@
   "PatchMarkedWrite:input_count": 1,
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_0_input_count#5/subscribers": "input_count"
 }
-;DRQ
+;DRQK
 
-// PATCH holding DRQ
+// PATCH holding DRQK
 {
   "PatchCatch:#text/0": [{
     "PatchMarkedWrite:err_message": "early",
@@ -72,7 +72,7 @@
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_0_input_count#5/subscribers": "input_count"
 }
 
-// PATCH holding DRQ
+// PATCH holding DRQK
 {
   "PatchCatch:#text/0": [{
     "PatchMarkedWrite:err_message": "early",

@@ -12,9 +12,9 @@
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-style-tag-nonce/tags/holder.marko_0_input_tint#3/subscribers": "input_tint"
   }
 }
-;CAE
+;CUI
 
-// PATCH holding CAE
+// PATCH holding CUI
 {
   "PatchChild:#childScope/0": {
     "PatchCatch:#text/0": [{

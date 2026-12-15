@@ -14,4 +14,4 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-try-catch-shares-client-await-count/template.marko_5*content"]
   }
 }
-;CgM
+;C4g

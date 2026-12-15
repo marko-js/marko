@@ -20,4 +20,4 @@
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-content-reads-unserialized-global/tags/wrapper.marko_1*content"]
   }
 }
-;DTI
+;DTIB

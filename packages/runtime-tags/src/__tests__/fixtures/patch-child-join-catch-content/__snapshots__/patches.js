@@ -36,9 +36,9 @@
     Sb5: "f"
   }
 }
-;DRQ
+;DRQI
 
-// PATCH holding DRQ
+// PATCH holding DRQI
 {
   ca: {
     ca: {
@@ -76,7 +76,7 @@
   }
 }
 
-// PATCH holding DRQ
+// PATCH holding DRQI
 `c3;D ;<p> </p>`
 {
   ca: {

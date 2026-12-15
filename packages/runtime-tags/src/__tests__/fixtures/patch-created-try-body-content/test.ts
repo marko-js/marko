@@ -3,8 +3,7 @@ import type { TestConfig } from "../../main.test";
 const click = (d: Document) =>
   d.querySelector<HTMLButtonElement>("button")!.click();
 
-// A patch creates a `<try>` body rendering content the server swaps; a client error's
-// `@catch` there is the page's, so the next patch rendering its body leaves it.
+// A client error can recur after a patch swaps the content of a created try.
 export const config: TestConfig = {
   patches: true,
   steps: [

@@ -1,8 +1,7 @@
 import type { TestConfig } from "../../main.test";
 
-// The document caught a throw in the dynamic tag client state names, which a
-// patch skips: the `@catch` is the page's, and the patch rendering the body leaves it.
+// The document catches the error. Restoring the body reruns the client branch and it throws again.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [{ data: {} }, { data: {}, n: 1 }],
 };

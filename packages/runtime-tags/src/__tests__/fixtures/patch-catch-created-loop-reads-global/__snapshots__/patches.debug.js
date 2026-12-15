@@ -21,9 +21,9 @@
   "PatchMarkedWrite:input_n": 2,
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-loop-reads-global/template.marko_0_input_n#3/subscribers": "input_n"
 }
-;CQo
+;CUo
 
-// PATCH holding CQo
+// PATCH holding CUo
 {
   "$global:": {
     label: "c"

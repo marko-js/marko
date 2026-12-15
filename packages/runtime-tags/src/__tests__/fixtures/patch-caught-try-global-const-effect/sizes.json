@@ -6,8 +6,8 @@
     }
   },
   "html": {
-    "min": 430,
-    "brotli": 293
+    "min": 443,
+    "brotli": 302
   },
   "patch": {
     "min": 106,

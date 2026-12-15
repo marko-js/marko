@@ -9,7 +9,7 @@ import {
 } from "../../common/types";
 import { type ServerRenderer, _template, startRender } from "../template";
 import { _peek_scope_id, getState } from "../writer";
-import { decodeHeld } from "./token";
+import { decodeShellToken } from "./token";
 import {
   PatchPageState,
   PatchRenderState,
@@ -65,12 +65,9 @@ function renderPatch(
       throw new Error("A patch render must start at the page root's scope.");
     }
     state.post = method === "POST";
-    // What the page holds, which this render adds to.
-    const held = headers && heldToken(headers);
-    if (held) {
-      state.heldShells = decodeHeld(held);
-      state.heldCount = state.heldShells?.size || 0;
-    }
+    const header = headers?.get("x-marko-patch");
+    const token = header && header.slice(header.indexOf(";") + 1);
+    if (token) state.shells = decodeShellToken(token);
     const globals = getPatchGlobal(state.$global);
     if (globals) {
       ensureScopePatch(state, ROOT_SCOPE_ID)[PatchKey.Global] = patchTreeNode(
@@ -95,11 +92,10 @@ export function patchRequestKind(
     : PatchRequestKind.Patch;
 }
 
-/** The headers to set on the answer to a patch request of `kind`, once its route has answered with `response` headers (an integration calls it then, once). Another build's request gets the uncached 412's. Otherwise the answer is kept from other sites (`cross-origin-resource-policy`) and keeps the route's caching, with `private, no-store` where the route names none; one the route caches varies on `x-marko-patch` too, after the route's `vary`, once the request's `headers` hold shells. The `content-type` given is the patch's: set it on the patch alone, so an answer other than the patch (the route's redirect or error) keeps its own type.
+/** Apply once after the route answers. Set the returned content type only on a patch.
  * @experimental The patch protocol may change in a minor release. */
 export function patchResponseHeaders(
   kind: PatchRequestKind,
-  headers: Headers,
   response = new Headers(),
 ): Record<string, string> {
   if (kind === PatchRequestKind.Stale) return { "cache-control": "no-store" };
@@ -109,19 +105,14 @@ export function patchResponseHeaders(
   };
   if (!response.get("cache-control")) {
     added["cache-control"] = "private, no-store";
-  } else if (heldToken(headers)) {
+  } else {
+    // Even the first response could hide a later request for a missing shell.
     const vary = response.get("vary");
     if (!vary) {
       added.vary = "x-marko-patch";
-    } else if (!/x-marko-patch/i.test(vary)) {
+    } else if (!/(?:^|,)\s*(?:x-marko-patch|\*)\s*(?:,|$)/i.test(vary)) {
       added.vary = vary + ", x-marko-patch";
     }
   }
   return added;
-}
-
-// The request's held-shell token: its `x-marko-patch` value after the build.
-function heldToken(headers: Headers) {
-  const value = headers.get("x-marko-patch");
-  return value && value.slice(value.indexOf(";") + 1);
 }

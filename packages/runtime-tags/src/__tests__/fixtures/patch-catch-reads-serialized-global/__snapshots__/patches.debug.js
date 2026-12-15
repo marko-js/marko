@@ -11,9 +11,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-serialized-global/template.marko_2*content"]
 }
-;BgI
+;BxQ
 
-// PATCH holding BgI
+// PATCH holding BxQ
 {
   "$global:": {
     label: "g3"

@@ -1,14 +1,11 @@
 import type { TestConfig } from "../../main.test";
-import { navigate } from "../../utils/resolve";
+import { navigate, rejectAfter } from "../../utils/resolve";
 
-// A new failure replaces the streamed error. A success needs the document.
+// A catch streamed after the document starts still requests its body.
 export const config: TestConfig = {
   patches: true,
-  expect_rejection: true,
-  // Debug reports why the document is needed.
-  skip_parity: true,
   steps: () => [
-    { promise: Promise.reject(new Error("a")) },
+    { promise: rejectAfter(new Error("a")) },
     navigate(() => ({ promise: Promise.reject(new Error("b")) })),
     { promise: Promise.resolve("hi") },
   ],

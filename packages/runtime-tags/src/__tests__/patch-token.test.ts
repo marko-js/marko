@@ -6,7 +6,11 @@ import {
   patchRequestKind,
   patchResponseHeaders,
 } from "../html/patches/template";
-import { decodeHeld, encodeBitmap, encodeHeld } from "../html/patches/token";
+import {
+  decodeShellToken,
+  encodeBitmap,
+  encodeShellToken,
+} from "../html/patches/token";
 import {
   _scope,
   PatchRenderState,
@@ -17,49 +21,54 @@ import {
 import { _scope_id, getState } from "../html/writer";
 
 describe("patch token", () => {
-  it("names held shells by registry index, as a bitmap when shorter", () => {
+  it("distinguishes held and requested shells in a bitmap", () => {
     _shells({ d: "d;;", d0: "d0;;", d2: "d2;;", b13: "b13;;", ab5: "ab5;;" });
-    const ids = new Set(["d", "d2", "ab5"]);
-    const token = encodeHeld(ids);
-    assert.deepEqual([...decodeHeld(token)!].sort(), [...ids].sort());
+    const ids = new Map([
+      ["d", true],
+      ["d2", false],
+      ["ab5", true],
+    ]);
+    const token = encodeShellToken(ids);
+    assert.deepEqual(decodeShellToken(token), ids);
   });
 
   it("voids a token of another registry size", () => {
-    const token = encodeHeld(new Set(["d"]));
+    const token = encodeShellToken(new Map([["d", true]]));
     _shells({ zz: "zz;;" });
-    assert.equal(decodeHeld(token), undefined);
+    assert.equal(decodeShellToken(token), undefined);
   });
 
   it("holds nothing for a token that does not parse", () => {
     _shells({ d: "d;;" });
-    assert.equal(decodeHeld("!!"), undefined);
-    assert.equal(decodeHeld("not base64 at all"), undefined);
+    assert.equal(decodeShellToken("!!"), undefined);
+    assert.equal(decodeShellToken("not base64 at all"), undefined);
   });
 
   it("holds nothing for an index outside the registry", () => {
     _shells({ d: "d;;" });
     const size = Object.keys(rawShells).length;
     assert.equal(
-      decodeHeld(btoa(String.fromCharCode(size * 2, size + 5))),
+      decodeShellToken(btoa(String.fromCharCode(size * 2, size * 2))),
       undefined,
     );
   });
 
   it("stays under budget by forgetting its highest indices", () => {
     const registered: Record<string, string> = {};
-    const ids = new Set<string>();
+    const ids = new Map<string, boolean>();
     // Larger than a bitmap within budget covers.
     for (let i = 0; i < 8000; i++) {
       const id = "t" + i.toString(36);
       registered[id] = id + ";;";
-      if (i % 2) ids.add(id);
+      ids.set(id, !!(i % 2));
     }
     _shells(registered);
-    const token = encodeHeld(ids);
+    const token = encodeShellToken(ids);
     assert.ok(token.length <= 1024, token.length + " > 1024");
-    const kept = decodeHeld(token)!;
+    const kept = decodeShellToken(token)!;
     assert.ok(kept.size > 500 && kept.size < ids.size, String(kept.size));
-    assert.ok(kept.has("t1"), "a low index stays");
+    assert.ok(kept.get("t1"), "a low held index stays");
+    assert.ok(!kept.has("t0"), "requested shells drop first");
   });
 
   it("encodes a sparse bitmap larger than the function argument limit", () => {
@@ -73,11 +82,15 @@ describe("patch token", () => {
     const registered: Record<string, string> = {};
     for (let i = 0; i < 100; i++) registered["s" + i] = "s" + i + ";;";
     _shells(registered);
-    const ids = new Set(["s1", "s50", "s99"]);
-    const token = encodeHeld(ids);
-    // Size × 2 as a two byte varint, then three deltas.
-    assert.equal(atob(token).length, 5);
-    assert.deepEqual([...decodeHeld(token)!].sort(), [...ids].sort());
+    const ids = new Map([
+      ["s1", true],
+      ["s50", true],
+      ["s99", false],
+    ]);
+    const token = encodeShellToken(ids);
+    // The last delta skips the rest of the held indices.
+    assert.equal(atob(token).length, 6);
+    assert.deepEqual(decodeShellToken(token), ids);
   });
 
   it("tells a patch request of another build", () => {
@@ -146,14 +159,14 @@ describe("patch token", () => {
     );
     assert.equal(patchRequestKind(new Headers()), "patch");
     assert.match(await page.patch({}, new Headers()), /<p>s1<\/p>/);
-    const held = "b1;" + encodeHeld(new Set(["s1"]));
+    const held = "b1;" + encodeShellToken(new Map([["s1", true]]));
     assert.doesNotMatch(
       await page.patch({}, new Headers({ "x-marko-patch": held })),
       /<p>s1<\/p>/,
     );
   });
 
-  it("keeps a patch's route caching, varying on the request's header once it holds shells, and refuses another build's uncached", () => {
+  it("varies cacheable patches from the first response and preserves the route's vary", () => {
     const type = "text/javascript;charset=UTF-8";
     const corp = "same-origin";
     const uncached = {
@@ -161,74 +174,32 @@ describe("patch token", () => {
       "cross-origin-resource-policy": corp,
       "cache-control": "private, no-store",
     };
-    const empty = new Headers({ "x-marko-patch": "b1;" });
-    const held = new Headers({ "x-marko-patch": "b1;CxU" });
-    const cache = "public, max-age=60";
-    // The route names no caching: nothing keeps the patch, held shells or not.
-    assert.deepEqual(patchResponseHeaders("patch", new Headers()), uncached);
-    assert.deepEqual(patchResponseHeaders("patch", empty), uncached);
-    assert.deepEqual(
-      patchResponseHeaders("patch", held, new Headers({ vary: "cookie" })),
-      uncached,
-    );
-    // The route caches it: the token varies it only once it holds shells.
+    assert.deepEqual(patchResponseHeaders("patch"), uncached);
     assert.deepEqual(
       patchResponseHeaders(
         "patch",
-        empty,
-        new Headers({ "cache-control": cache }),
-      ),
-      { "content-type": type, "cross-origin-resource-policy": corp },
-    );
-    assert.deepEqual(
-      patchResponseHeaders(
-        "patch",
-        held,
-        new Headers({ "cache-control": cache }),
-      ),
-      {
-        "content-type": type,
-        "cross-origin-resource-policy": corp,
-        vary: "x-marko-patch",
-      },
-    );
-    assert.deepEqual(
-      patchResponseHeaders(
-        "patch",
-        held,
-        new Headers({ "cache-control": cache, vary: "accept-language" }),
-      ),
-      {
-        "content-type": type,
-        "cross-origin-resource-policy": corp,
-        vary: "accept-language, x-marko-patch",
-      },
-    );
-    assert.deepEqual(
-      patchResponseHeaders(
-        "patch",
-        held,
-        new Headers({ "cache-control": cache, vary: "X-Marko-Patch, cookie" }),
-      ),
-      { "content-type": type, "cross-origin-resource-policy": corp },
-    );
-    // The patch's type replaces the one the route names for its document.
-    assert.deepEqual(
-      patchResponseHeaders(
-        "patch",
-        held,
-        new Headers({ "content-type": "text/html;charset=UTF-8" }),
+        new Headers({ vary: "cookie", "content-type": "text/html" }),
       ),
       uncached,
     );
-    assert.deepEqual(
-      patchResponseHeaders(
-        "stale",
-        held,
-        new Headers({ "cache-control": cache }),
-      ),
-      { "cache-control": "no-store" },
-    );
+    const headers = new Headers({ "cache-control": "public, max-age=60" });
+    for (const [route, vary] of [
+      ["", "x-marko-patch"],
+      ["accept-language", "accept-language, x-marko-patch"],
+      ["x-marko-patch-extra", "x-marko-patch-extra, x-marko-patch"],
+      ["cookie, X-Marko-Patch", undefined],
+      ["*", undefined],
+    ] as const) {
+      if (route) headers.set("vary", route);
+      const added = patchResponseHeaders("patch", headers);
+      assert.equal(added["content-type"], type);
+      assert.equal(added["cross-origin-resource-policy"], corp);
+      assert.equal(added["cache-control"], undefined);
+      assert.equal(added.vary, vary);
+    }
+    assert.deepEqual(patchResponseHeaders("stale"), {
+      "cache-control": "no-store",
+    });
   });
 
   it("opens a patch's body with its build", async () => {

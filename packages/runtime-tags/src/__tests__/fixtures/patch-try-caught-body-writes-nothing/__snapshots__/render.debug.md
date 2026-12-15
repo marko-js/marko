@@ -22,9 +22,15 @@ INSERT: main > b
 ```
 
 # Update `{"boom":false}`
-## Console
+```html
+<main>
+  <em>
+    ok
+  </em>
+</main>
 ```
-ERROR Error: The page needs the document to restore a caught `<try>` body.
+## Change
 ```
-
-## Patch rejected (navigate)
+REMOVE: main > b
+INSERT: main > em
+```

@@ -13,7 +13,7 @@ function check(page: string, text: string) {
 }
 
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [
     { label: "start" },
     { error: "first" },

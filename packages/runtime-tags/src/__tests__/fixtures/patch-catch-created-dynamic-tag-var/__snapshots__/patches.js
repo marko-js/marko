@@ -18,9 +18,9 @@
   xe: "b",
   Sa8: "e"
 }
-;Cwo
+;C4o
 
-// PATCH holding Cwo
+// PATCH holding C4o
 `c`
 {
   ka: [{
@@ -40,9 +40,9 @@
   xe: "c",
   Sa8: "e"
 }
-;Cxo
+;C5o
 
-// PATCH holding Cxo
+// PATCH holding C5o
 {
   ka: [{
     ta: "SHOWN_message",

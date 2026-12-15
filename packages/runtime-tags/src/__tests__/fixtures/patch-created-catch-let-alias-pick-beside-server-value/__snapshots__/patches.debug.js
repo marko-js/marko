@@ -21,9 +21,9 @@
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_0_input_a#4/subscribers": "input_a"
   }
 }
-;Cwo
+;C4o
 
-// PATCH holding Cwo
+// PATCH holding C4o
 {
   "PatchChild:#childScope/0": {
     "PatchCatch:#text/0": [{

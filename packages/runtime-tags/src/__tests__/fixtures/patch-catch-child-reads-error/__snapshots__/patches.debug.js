@@ -13,9 +13,9 @@
   "PatchMarkedWrite:input_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-child-reads-error/template.marko_0_input_label#5/subscribers": "input_label"
 }
-;CAI
+;CYQ
 
-// PATCH holding CAI
+// PATCH holding CYQ
 {
   "PatchCatch:#text/2": [{
     "PatchChild:#childScope/0": {
@@ -30,7 +30,7 @@
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-child-reads-error/template.marko_0_input_label#5/subscribers": "input_label"
 }
 
-// PATCH holding CAI
+// PATCH holding CYQ
 {
   "PatchCatch:#text/2": [{
     "PatchChild:#childScope/0": {
@@ -45,7 +45,7 @@
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-child-reads-error/template.marko_0_input_label#5/subscribers": "input_label"
 }
 
-// PATCH holding CAI
+// PATCH holding CYQ
 `packages/runtime-tags/src/__tests__/fixtures/patch-catch-child-reads-error/template.marko_2*content;D ;<p> </p>`
 {
   "PatchChild:BranchScopes:#text/2": [{

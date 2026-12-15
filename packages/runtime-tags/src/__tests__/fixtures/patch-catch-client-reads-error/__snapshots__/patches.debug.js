@@ -9,9 +9,9 @@
     "PatchMarkedWrite:err_cause_code": "SHOWN_code1"
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-client-reads-error/template.marko_4*content"]
 }
-;Cxg
+;C9g
 
-// PATCH holding Cxg
+// PATCH holding C9g
 {
   "PatchCatch:#text/0": [{
     "PatchMarkedWrite:err_message": _.a = "SHOWN_message2",
@@ -22,7 +22,7 @@
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-client-reads-error/template.marko_4*content"]
 }
 
-// PATCH holding Cxg
+// PATCH holding C9g
 [`packages/runtime-tags/src/__tests__/fixtures/patch-catch-client-reads-error/template.marko_1*content;D ;<p> </p>`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-client-reads-error/template.marko_2*content;D ;<p> </p>`]
 {
   "PatchChild:BranchScopes:#text/0": [{

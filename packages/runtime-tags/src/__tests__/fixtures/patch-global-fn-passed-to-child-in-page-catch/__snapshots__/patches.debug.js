@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding CAY
 `packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2*content`
 {
   "$global:": {
@@ -21,9 +21,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2*content"]
 }
-;CAM
+;CUg
 
-// PATCH holding CAM
+// PATCH holding CUg
 {
   "$global:": {
     brand: "q",
@@ -46,7 +46,7 @@
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2*content"]
 }
 
-// PATCH holding CAM
+// PATCH holding CUg
 {
   "$global:": {
     brand: "r",

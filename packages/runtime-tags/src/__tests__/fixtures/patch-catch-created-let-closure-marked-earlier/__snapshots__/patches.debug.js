@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding Cgc
 `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_1*content`
 {
   "PatchCatch:#text/0": [{
@@ -13,9 +13,9 @@
   "PatchMarkedWrite:input_label": "L",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;CgE
+;C4I
 
-// PATCH holding CgE
+// PATCH holding C4I
 `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_3*content !packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_3`
 {
   "PatchCatch:#text/0": [{
@@ -36,9 +36,9 @@
   "PatchMarkedWrite:input_label": "M",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;Cwo
+;C4oC
 
-// PATCH holding Cwo
+// PATCH holding C4oC
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "N",

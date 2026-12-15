@@ -6,11 +6,17 @@ const $setup = [[[
 	"Ta",
 	"a3",
 	"a2"
+], [
+	"Tb",
+	"a5",
+	"a4"
 ]]];
 _shells({
+	a4: "a4",
+	a5: "a5,<aside>unchanged</aside>",
 	a2: "a2",
 	a3: "a3;D%b%;<em><!><!></em>",
-	a: [$setup, ";D%;<main><!></main>"]
+	a: [$setup, ";D%b%;<main><!><!></main>"]
 });
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $cg__input_message = _client_guard($scope0_reason, 1), $wg__input_message = _write_guard($scope0_reason, 1), $wg__input_boom = _write_guard($scope0_reason, 2), $cg__input_boom = _client_guard($scope0_reason, 2);
@@ -32,9 +38,18 @@ var template_default = _template("a", (input) => {
 		_html(`<b>${_text_mark($scope2_id, "a", err.message, 1, 4, 0)}</b>`);
 		_scope($scope2_id, {});
 	}, 0, "a2", "a3");
+	_try($scope0_id, "b", () => {
+		_scope_reason();
+		_scope_id();
+		_html("<aside>unchanged</aside>");
+	}, void 0, () => {
+		_scope_reason();
+		_scope_id();
+		_html("unavailable");
+	}, 0, "a4", "a5");
 	_html("</main>");
 	_scope($scope0_id, {
-		f: _write_if($scope0_reason, 1) && _unfilled_if($scope0_reason, 1) && $input_message__closures,
-		g: _write_if($scope0_reason, 2) && _unfilled_if($scope0_reason, 2) && $input_boom__closures
+		g: _write_if($scope0_reason, 1) && _unfilled_if($scope0_reason, 1) && $input_message__closures,
+		h: _write_if($scope0_reason, 2) && _unfilled_if($scope0_reason, 2) && $input_boom__closures
 	});
 }, 1);

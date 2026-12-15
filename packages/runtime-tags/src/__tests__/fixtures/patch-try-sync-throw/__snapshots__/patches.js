@@ -5,12 +5,16 @@
     ta: "boom"
   }, "a2"]
 }
-;BgE
+;ByI
 
-// PATCH holding BgE
+// PATCH holding ByI
+`a3;D%b%;<em><!><!></em>`
 {
   cAa: [{
-    ta: "back",
-    tb: ""
-  }]
+      ta: "back",
+      tb: ""
+    },
+    ["a3", "a2"]
+  ]
 }
+;BwY

@@ -1,16 +1,22 @@
-// PATCH
+// PATCH holding Cgc
 `a2`
 {
   ka: [{
     ta: "boom"
-  }, "a2"]
+  }, "a2"],
+  cAb: [{}]
 }
-;BgE
+;C4I
 
-// PATCH holding BgE
+// PATCH holding C4I
+`a3;D%b%;<em><!><!></em>`
 {
   cAa: [{
-    ta: "ok",
-    tb: ""
-  }]
+      ta: "ok",
+      tb: ""
+    },
+    ["a3", "a2"]
+  ],
+  cAb: [{}]
 }
+;CwY

@@ -14,9 +14,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-child-const-in-created-catch/template.marko_2*content"]
 }
-;CAM
+;CUg
 
-// PATCH holding CAM
+// PATCH holding CUg
 {
   "$global:": {
     brand: "r"

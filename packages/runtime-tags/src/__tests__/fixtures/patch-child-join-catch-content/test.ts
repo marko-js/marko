@@ -4,10 +4,9 @@ const click = (container: Document) => {
   container.querySelector<HTMLButtonElement>("button.n")!.click();
 };
 
-// A written join in content a child renders in its `@catch`, which client code renders any
-// time: its members ship under their unpatched keys wherever filled, and later patches keep it.
+// The child renders the caller's content with the current values whenever it catches.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [
     { a: "x", b: "p", fail: false },
     { a: "y", b: "q", fail: true },

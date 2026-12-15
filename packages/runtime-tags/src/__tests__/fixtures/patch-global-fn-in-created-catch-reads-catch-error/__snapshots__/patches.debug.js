@@ -13,9 +13,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-catch-error/template.marko_2*content"]
 }
-;BgI
+;BxQ
 
-// PATCH holding BgI
+// PATCH holding BxQ
 {
   "$global:": {
     brand: "r"

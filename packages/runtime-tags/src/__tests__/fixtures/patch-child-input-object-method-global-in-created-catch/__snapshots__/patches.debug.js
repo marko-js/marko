@@ -20,9 +20,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/template.marko_2*content"]
 }
-;DSI
+;DSIE
 
-// PATCH holding DSI
+// PATCH holding DSIE
 {
   "$global:": {
     theme: "u"

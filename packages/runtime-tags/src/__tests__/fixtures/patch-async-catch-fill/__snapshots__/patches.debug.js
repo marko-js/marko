@@ -12,4 +12,4 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-async-catch-fill/template.marko_1*content"]
 }
-;CAE
+;CUI

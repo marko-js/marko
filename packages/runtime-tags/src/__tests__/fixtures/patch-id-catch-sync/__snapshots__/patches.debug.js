@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding EAk
 [`packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-sync/tags/a-tag.marko_2*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-sync/template.marko_1*shell #childScope/0>PatchTryBody:#text/2=packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-sync/tags/a-tag.marko_1*content=packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-sync/tags/a-tag.marko_2*content;//b&/ D l b&%c&/ D l b&;<span>plain</span><label> </label><input><!><!><label> </label><input>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-sync/tags/a-tag.marko_1*content;/D l&;<p> </p>`]
 {
   "PatchLoop:#text/0": [1, {

@@ -12,9 +12,9 @@
   xd: "b",
   Sa7: "d"
 }
-;Cwo
+;C4o
 
-// PATCH holding Cwo
+// PATCH holding C4o
 `a5;D ;<i> </i>`
 {
   ka: [{
@@ -28,9 +28,9 @@
   xd: "c",
   Sa7: "d"
 }
-;Cxo
+;C5o
 
-// PATCH holding Cxo
+// PATCH holding C5o
 `a3;D ;<p> </p>`
 {
   cAa: [{

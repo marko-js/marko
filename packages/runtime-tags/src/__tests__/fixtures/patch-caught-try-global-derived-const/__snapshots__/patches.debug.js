@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding BgQ
 `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-derived-const/template.marko_2*content`
 {
   "PatchCatch:#text/0": [{
@@ -10,9 +10,9 @@
   "PatchMarkedWrite:label": "b!",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-derived-const/template.marko_0_label#4/subscribers": "label"
 }
-;BgI
+;BxQ
 
-// PATCH holding BgI
+// PATCH holding BxQ
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "c!",

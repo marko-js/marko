@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding DAo
 [`packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-child-global-const/template.marko_2*content #childScope/0>PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-child-global-const/tags/show-label.marko_1*content=packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-child-global-const/tags/show-label.marko_2*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-child-global-const/tags/show-label.marko_1*content;E ;<span><button> </button></span>`]
 {
   "$global:": {
@@ -25,9 +25,9 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-child-global-const/template.marko_2*content"]
 }
-;DSI
+;DSIE
 
-// PATCH holding DSI
+// PATCH holding DSIE
 {
   "$global:": {
     data: {

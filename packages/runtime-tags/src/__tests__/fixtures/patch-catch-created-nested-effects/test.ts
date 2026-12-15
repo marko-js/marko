@@ -1,9 +1,8 @@
 import type { TestConfig } from "../../main.test";
 
-// Effects in an `<if>`, a `<for>` and content a created `@catch` holds read a param a caller
-// may pass client state, so their entries mount them; the caught `<try>` keeps its first error.
+// The new catch mounts effects in its conditional, rows and content.
 export const config: TestConfig = {
-  patches: "POST",
+  patches: true,
   steps: [
     { msg: "a", show: true, items: [1], v: 1 },
     { fail: true, msg: "b", show: true, items: [1], v: 1 },

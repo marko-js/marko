@@ -1,4 +1,4 @@
-// PATCH
+// PATCH holding BgU
 `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-define/template.marko_1*content #childScope/0>`
 {
   "PatchCatch:#text/0": [{
@@ -12,9 +12,9 @@
   "PatchMarkedWrite:filters_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-define/template.marko_0_filters_label#2/subscribers": "filters_label"
 }
-;BgE
+;ByI
 
-// PATCH holding BgE
+// PATCH holding ByI
 {
   "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
