@@ -12,7 +12,12 @@ import {
   renderCatch,
   startAwait,
 } from "./control-flow";
-import { queueAsyncRender, queueRender, runId } from "./queue";
+import {
+  lateRenderPriority,
+  queueAsyncRender,
+  queueRender,
+  runId,
+} from "./queue";
 import { _content, type Renderer, setupBranch, type SetupFn } from "./renderer";
 import { onReady } from "./resume";
 import { insertBranchBefore, syncGen } from "./scope";
@@ -106,14 +111,13 @@ function queueLoaded(
 ) {
   queueAsyncRender(branch, render);
   if (awaitCounter) {
-    // Use `queueLateRender`'s offset without a scope id so the load completes
-    // before pending awaits. A shared constant adds an import across lazy chunks.
+    // Complete at the start of the late priority, before pending awaits.
     queueRender(
       findTryWithPlaceholder(branch)!,
       completeLoad,
       SignalKey.Unkeyed,
       awaitCounter,
-      1e9,
+      lateRenderPriority * 1e9,
     );
   }
 }
