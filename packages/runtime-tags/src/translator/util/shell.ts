@@ -19,6 +19,7 @@ import { referencesByFn } from "./module-registrations";
 import { forEach, type SortedOpt, toArray } from "./optional";
 import { hasCallerGroupsAt, onReasonsSettled } from "./patch/decisions";
 import {
+  someFnValue,
   patchMayCreate,
   getCreatedSetup,
   getFilledReferences,
@@ -127,17 +128,9 @@ export function linkPatchFills() {
   recordPassedFilledFns();
   forEachSection((section) => {
     if (section.params && section.derives) {
-      const { tag } = section.derives;
-      if (isPassedFilledFn(section)) {
-        linkRuntimeFeature("patches/marked-bind");
-        linkRuntimeFeature("patches/content-owner");
-      } else if (
-        // A caller can pass the bound value beside the content that receives it.
-        tag.childSection &&
-        getParamGroupSources(tag)?.some(
-          ({ sources, params }) => sources && passesBoundContent(tag, params),
-        )
-      ) {
+      const receivesFn = isPassedFilledFn(section);
+      if (receivesFn) linkRuntimeFeature("patches/marked-bind");
+      if (receivesFn || passesBoundValueToContent(section.derives.tag)) {
         linkRuntimeFeature("patches/content-owner");
       }
     }
@@ -260,6 +253,24 @@ function isPassedFilledFn(content: Section) {
 
 function passesFilledFn(read: ReferencedExtra, reader: Binding) {
   return !!read[kPassesFilledFn] && isNamedBy(read, reader);
+}
+
+// A caller can pass a function or a second body alongside the content that
+// receives it. The receiving body alone needs no link to its owner.
+function passesBoundValueToContent(tag: t.MarkoTagExtra) {
+  return (
+    tag.childSection &&
+    getParamGroupSources(tag)?.some(
+      ({ sources, params, exprs }) =>
+        sources &&
+        passesBoundContent(tag, params) &&
+        (mayHoldScopeBoundFn(exprs) ||
+          someFnValue(
+            exprs,
+            (expr) => expr !== tag && getContentReaches().has(expr),
+          )),
+    )
+  );
 }
 
 // A patch's fills into the binding's scope: one a caller's param decides waits
@@ -404,7 +415,7 @@ function passesBoundContent(
 
 // Each call's child bindings its content reaches, along each content's property path.
 const getContentReaches = createAnalysisRecord(() => {
-  const reaches = new Map<t.MarkoTagExtra, Binding[]>();
+  const reaches = new Map<t.NodeExtra, Binding[]>();
   forEachSection(({ derives }) => {
     if (!derives) return;
     const path = toArray(derives.properties, identity);
