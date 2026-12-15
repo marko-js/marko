@@ -1,17 +1,11 @@
 // PATCH
-`a2,<b>static</b>`
 {
   ta: "b",
-  cAc: [{},
-    ["a2", "a1"]
-  ]
+  cAc: [{}]
 }
-;CAI
 
-// PATCH holding CAI
+// PATCH
 {
   ta: "c",
-  cAc: [{},
-    ["a2", "a1"]
-  ]
+  cAc: [{}]
 }

@@ -1,29 +1,23 @@
 // PATCH
-`b3,`
 {
   cb: {
     xe: "L",
     cAa: {
       cAb: [{
-          e: "b0"
-        },
-        ["b3", "b2"]
-      ]
+        e: "b0"
+      }]
     }
   }
 }
-;CgM
 
-// PATCH holding CgM
+// PATCH
 {
   cb: {
     xe: "M",
     cAa: {
       cAb: [{
-          e: "b0"
-        },
-        ["b3", "b2"]
-      ]
+        e: "b0"
+      }]
     }
   }
 }

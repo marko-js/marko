@@ -10,8 +10,8 @@
     },
     "child.mjs": {
       "total": {
-        "min": 2993,
-        "brotli": 1481
+        "min": 3010,
+        "brotli": 1482
       },
       "files": {
         "tags/wrap.marko": 496,

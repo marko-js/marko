@@ -3,7 +3,7 @@ import { navigate } from "../../utils/resolve";
 
 // A response that settles both awaits restores the body after the outer await rejected.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: () => [
     { a: Promise.resolve("a1"), b: Promise.resolve("b1") },
     navigate(() => ({

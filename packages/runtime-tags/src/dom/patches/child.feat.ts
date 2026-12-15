@@ -14,8 +14,9 @@ import {
 
 declare module "./apply" {
   interface PatchValues {
-    // A `<try>` with a `@catch` sends its setup ids once, then 1 in later flushes.
-    [PatchKey.Child]: Scope | 0 | [Scope, string[] | 1];
+    // A caught try restores from setup ids, waits on 1 or loads the document
+    // when the body succeeds without a renderer.
+    [PatchKey.Child]: Scope | 0 | [Scope, (string[] | 1)?];
   }
 }
 

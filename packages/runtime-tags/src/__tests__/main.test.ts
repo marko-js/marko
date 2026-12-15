@@ -142,8 +142,8 @@ export type TestConfig = {
   runtime_id?: string;
   /** Rejections a run leaves unhandled by design (`String(reason)`), by run. */
   unhandled_rejections?: Partial<Record<Run, string[]>>;
-  /** Compiles the fixture with the `patches` compiler option. */
-  patches?: boolean;
+  /** Compile for patches. Use GET by default, POST throughout or one method per navigation. */
+  patches?: boolean | "POST" | ("GET" | "POST")[];
   /** Patch: never compare a patched page with a fresh render of its input: a caught `<try>`
    * may belong to client state, or client effects leave state. */
   skip_fresh_render?: boolean;
@@ -746,7 +746,10 @@ function testFixtures(interop?: true) {
               // Patching the input the page shows again does to values the client computes what a
               // client update to it does; only the oracle's run asks (its renders reach no snapshot).
               let sameInputDiverged = false;
-              const assertSameInputLikeClient = async (input: Input) => {
+              const assertSameInputLikeClient = async (
+                input: Input,
+                method: string,
+              ) => {
                 // Repeating a catch is a new mount. Its effects and local state would
                 // change the starting point of the next step in this comparison.
                 if (
@@ -763,6 +766,7 @@ function testFixtures(interop?: true) {
                 for await (const flush of template.patch(
                   input,
                   new Headers(same.headers),
+                  method,
                 )) {
                   await same.send(flush);
                   const result = same.result();
@@ -824,6 +828,11 @@ function testFixtures(interop?: true) {
                         await drainFlushes();
                       }
                       const input = build();
+                      const method = Array.isArray(config.patches)
+                        ? config.patches[patches.length]
+                        : config.patches === "POST"
+                          ? "POST"
+                          : "GET";
                       // A step whose render throws has no fresh or client
                       // render to compare.
                       if (throwsError) client = undefined;
@@ -875,6 +884,7 @@ function testFixtures(interop?: true) {
                         for await (const flush of template.patch(
                           input,
                           new Headers(headers),
+                          method,
                         )) {
                           if (flushes.length && betweenFlushes) {
                             tracker.logUpdate(input);
@@ -992,7 +1002,7 @@ function testFixtures(interop?: true) {
                         await assertPatchedLikeClient(JSON.stringify(input));
                       }
                       if (applied && !abandoned) {
-                        await assertSameInputLikeClient(input);
+                        await assertSameInputLikeClient(input, method);
                       }
                       if (!applied) {
                         if (!config.expect_rejection) {

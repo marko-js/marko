@@ -1,5 +1,5 @@
 // PATCH
-[`b7 Pa=b10;b%;<!><!><!>`, `b10;D ;<em> </em>`, `b6 Pb=b11`, `b11;D ;<b> </b>`]
+[`b6 Pb=b11`, `b11;D ;<b> </b>`]
 {
   $: {
     brand: "bmce"
@@ -48,9 +48,9 @@
     }
   }
 }
-;GzAD
+;GgUC
 
-// PATCH holding GzAD
+// PATCH holding GgUC
 {
   $: {
     brand: "cmce"

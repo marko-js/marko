@@ -1012,8 +1012,7 @@ export function runsEffectOnPatch(binding: Binding) {
   );
 }
 
-// A patch writes a `@catch`'s error only where it creates the scope: a caught `<try>` keeps
-// its error until the `<try>` itself is replaced.
+// Each error mounts a new catch, so its error needs no later writes.
 function derivesOnlyCatchErrors(sources: Sources) {
   return !sources.global && every(sources.param, isCatchError);
 }

@@ -22,15 +22,5 @@ INSERT: main > b
 ```
 
 # Update `{"boom":false}`
-```html
-<main>
-  <em>
-    ok
-  </em>
-</main>
-```
-## Change
-```
-REMOVE: main > b
-INSERT: main > em
-```
+
+## Patch rejected (navigate)

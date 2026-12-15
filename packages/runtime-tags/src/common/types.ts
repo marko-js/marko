@@ -125,8 +125,9 @@ export interface Template {
   ): MountedTemplate;
   render(input?: Input): RenderedTemplate;
   /** Renders a patch for a request `patchRequestKind` reads as `PatchRequestKind.Patch`, under `patchResponseHeaders`.
+   * Pass the request method so a POST can restore caught content without a second request.
    * @experimental The patch protocol may change in a minor release. */
-  patch(input?: Input, headers?: Headers): RenderedTemplate;
+  patch(input?: Input, headers?: Headers, method?: string): RenderedTemplate;
 }
 
 export interface MountedTemplate {

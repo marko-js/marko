@@ -390,7 +390,7 @@ export interface PatchLink {
   parent: number;
   // A child accessor, or a loop item's index.
   hop: string | [accessor: string, index: number];
-  // A later flush of a `<try>` with a `@catch` must leave a caught try alone.
+  // A flush inside a pending try can only update a live body.
   catches?: 1;
   // A content body's owner (its client `_`) when not the rendering scope.
   owner?: number;
@@ -513,6 +513,7 @@ export function shipShell(
 // Serialize guards stay unset so the compiled resume payload drops at the
 // source: a flush carries only patch fills.
 export class PatchRenderState extends PatchPageState {
+  post = false;
   // Rejections of the server's copies of promises the client settles: a `<try>` catching
   // one writes `0` for its `@catch`, which only a page that caught it keeps.
   public settledRejections?: Set<unknown>;

@@ -94,19 +94,17 @@ patch, fill, structural param, shell).
   stopped response leaves none waiting; a module that fails rejects a response
   with a flush waiting on it. Its load makes the page ready once, unless
   the module's load entry did first (`dom/patch`'s `ready`).
-- **Caught tries.** A `<try>` whose `@catch` shows keeps it, as a client render
-  does (`patches/try` and `patches/catch`), whoever caught it: the document, a
-  client render or a patch. A caught try never reloads; it sticks with the page
-  until the try itself is removed or toggled by a parent's control flow, which
-  creates it anew. (A try still showing its body rejects a `0` catch entry:
-  CONTEXT.md › Client-settled `<await>`.) A patch never replaces its catch,
-  whose closures subscribe as unpatched structure's do. A body that throws again
-  in the patch render, before its entry flushes, sends none; one that renders,
-  or one still pending when a flush goes out, sends its entry `[patch, 1]`,
-  which a caught try leaves unapplied. Only a try a flush creates anew renders
-  its body, or its catch if that throws. A body is told from a catch by its
-  catch renderer, which a patch page's document writes with the try's marks,
-  before the body settles.
+- **Caught tries.** When a navigation reaches a `<try>` showing its `@catch`,
+  another server error replaces the catch. A navigation that skips the try
+  leaves it alone. A body with a registered renderer or a held shell sends
+  `[patch, ids]` so the client can restore it in place. A POST or a try inside
+  structure a patch may create also sends the ids and supplies any missing
+  shell. Other bodies send `[patch, 1]` while pending and `[patch]` on success.
+  A caught try waits for that success before loading the document. A try
+  still showing its body rejects a `0` catch entry (see **Client-settled
+  `<await>`** in CONTEXT.md). The client distinguishes the body from a catch
+  by the catch renderer the document writes with the try's marks before
+  the body settles.
 - **Client throws.** A throw from what only the browser renders (client state
   a fill seeds, which the patch render skips) reaches the nearest `@catch` as a
   throw in a `<try>`'s setup does: nothing more of that body's patch applies,
@@ -145,7 +143,8 @@ patch, fill, structural param, shell).
   patch request by its URL with `patchRequestKind(headers)`: another build's (`PatchRequestKind.Stale`) is answered before running
   anything, an uncached 412 with no body; its own, or one without the header
   (a crawler's, a static host's, a cache's, holding nothing), is
-  `PatchRequestKind.Patch`, rendered with `template.patch(input, headers)`; a
+  `PatchRequestKind.Patch`, rendered with `template.patch(input, headers, request.method)`.
+  A POST includes the setup to restore a caught try, preserving the form result. A
   browser's load of the URL as anything but a fetch (a `Sec-Fetch-Dest` other
   than `empty`: another site's `<script src>`, an iframe, a navigation) has no
   kind and gets no patch. `patchResponseHeaders(kind, headers,

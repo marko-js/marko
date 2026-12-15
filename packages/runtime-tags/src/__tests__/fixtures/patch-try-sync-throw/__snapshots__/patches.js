@@ -8,13 +8,9 @@
 ;BgE
 
 // PATCH holding BgE
-`a3;D%b%;<em><!><!></em>`
 {
   cAa: [{
-      ta: "back",
-      tb: ""
-    },
-    ["a3", "a2"]
-  ]
+    ta: "back",
+    tb: ""
+  }]
 }
-;BwY

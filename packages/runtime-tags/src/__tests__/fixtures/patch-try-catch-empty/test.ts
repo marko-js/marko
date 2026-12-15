@@ -1,12 +1,15 @@
 import type { TestConfig } from "../../main.test";
-import { navigate, rejectAfter } from "../../utils/resolve";
+import { navigate, rejectAfter, resolveAfter } from "../../utils/resolve";
 
-// A rejected await clears the body. A later success replaces the empty catch.
+// A GET keeps the empty catch until the server body succeeds.
 export const config: TestConfig = {
   patches: true,
+  expect_rejection: true,
+  // Debug reports why the document is needed.
+  skip_parity: true,
   steps: () => [
     { promise: Promise.resolve("hi") },
     navigate(() => ({ promise: rejectAfter(new Error("boom")) })),
-    { promise: Promise.resolve("back") },
+    navigate(() => ({ promise: resolveAfter("back") })),
   ],
 };

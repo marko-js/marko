@@ -15,7 +15,7 @@ const step = (early: boolean, brand: string, unit: string) => ({
 // A patch creates a `@catch` passing a child a function that reads a `<const>` of `$global`: the
 // patch binds the child's input to it, registered by the content that creates the `@catch`.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   // The caught try keeps its `@catch`, where a fresh document renders the body.
   skip_fresh_render: true,
   steps: [

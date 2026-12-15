@@ -6,7 +6,7 @@ const click = (container: Document) => {
 
 // The child renders the caller's content with the current parameters whenever it catches.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     { fail: false, label: "a" },
     { fail: true, label: "b" },

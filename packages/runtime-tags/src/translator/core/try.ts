@@ -196,6 +196,10 @@ export default {
           isPatch() &&
             catchTag &&
             t.stringLiteral(getResumeRegistryId(bodySection, "content")),
+          isPatch() &&
+            catchTag &&
+            registersTryBody(bodySection) &&
+            t.numericLiteral(1),
         ];
 
         replaceWithStatements(tag, [

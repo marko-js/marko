@@ -11,6 +11,6 @@ const click = (container: Document) => {
 
 // Each navigation supplies just the error members the handler and script read.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [{}, { error: error("1") }, click, { error: error("2") }, click, {}],
 };

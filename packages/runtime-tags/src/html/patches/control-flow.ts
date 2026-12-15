@@ -577,6 +577,7 @@ export function _try(
   placeholderId?: string,
   catchId?: string,
   bodyId?: string,
+  registered?: 1,
 ) {
   const state = getState();
   // Its catch renders at its depth: a throw skips the pops of the calls it
@@ -600,45 +601,65 @@ export function _try(
   const branchId = _peek_scope_id();
   linkBranch(state, scopeId, accessor, branchId, catchContent && 1);
   if (catchContent) {
-    // Its patch links unless the body threw as it rendered, so a body that
-    // throws leaves its patch out (or voids the entry it pended in).
+    // A GET can reuse a bundled renderer or a held shell. A POST and structure
+    // the patch may create must also work without a document load.
+    const recover =
+      registered ||
+      state.post ||
+      inCreatable() ||
+      state.heldShells?.has(bodyId!);
+    const key = PatchKey.Child + AccessorPrefix.BranchScopes + accessor;
     const body = openScopePatch(state, branchId);
+    const { boundary } = $chunk;
+    const pending = boundary.count;
     let caught = false;
     let returned = false;
-    const branchContent = () => withBranchId(branchId, content);
-    tryBoundary(branchContent, catchContent, branchId, NOOP, (err) => {
-      getIds().depth = depth;
-      caught = true;
-      // Still in the flush to go out (a flush sent it pending otherwise).
-      if (returned && peekScopePatch(state, branchId) === body) {
+    tryBoundary(
+      recover
+        ? () => withBranchId(branchId, content)
+        : () => withPairedBranchId(branchId, content),
+      catchContent,
+      branchId,
+      NOOP,
+      (err) => {
+        getIds().depth = depth;
+        caught = true;
+        // A throw before the first flush cancels its pending body.
+        if (returned && peekScopePatch(state, branchId) === body) {
+          writePatchEntry(state, scopeId, key, 0);
+        }
         writePatchEntry(
           state,
           scopeId,
-          PatchKey.Child + AccessorPrefix.BranchScopes + accessor,
-          0,
+          PatchKey.Catch + accessor,
+          state.settledRejections?.has(err)
+            ? 0
+            : writeCatch(state, scopeId, accessor, catchContent, err, catchId!),
         );
-      }
-      writePatchEntry(
-        state,
-        scopeId,
-        PatchKey.Catch + accessor,
-        state.settledRejections?.has(err)
-          ? 0
-          : writeCatch(state, scopeId, accessor, catchContent, err, catchId!),
-      );
-    });
+      },
+      // A caught page waits for success before requesting the document.
+      recover
+        ? undefined
+        : () =>
+            writePatchEntry(
+              state,
+              scopeId,
+              key,
+              patchTreeNode(state, [ensureScopePatch(state, branchId)]),
+            ),
+    );
     returned = true;
-    // A body still pending here links too, even one that later throws.
     if (!caught) {
-      shipShell(state, bodyId);
-      const ids = patchTreeNode(state, [bodyId!, catchId!]);
-      if (placeholderId) ids.push(placeholderId);
-      writePatchEntry(
-        state,
-        scopeId,
-        PatchKey.Child + AccessorPrefix.BranchScopes + accessor,
-        patchTreeNode(state, [body, ids]),
-      );
+      const entry = patchTreeNode<unknown[]>(state, [body]);
+      if (recover) {
+        shipShell(state, bodyId);
+        const ids = patchTreeNode(state, [bodyId!, catchId!]);
+        if (placeholderId) ids.push(placeholderId);
+        entry.push(ids);
+      } else if (boundary.count > pending) {
+        entry.push(1);
+      }
+      writePatchEntry(state, scopeId, key, entry);
     }
   } else {
     // Its body's own boundary passes a throw on to the enclosing `<try>`.

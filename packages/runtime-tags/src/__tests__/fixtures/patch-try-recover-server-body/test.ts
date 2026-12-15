@@ -10,7 +10,8 @@ function check(expected: string) {
 }
 
 export const config: TestConfig = {
-  patches: true,
+  // A later GET reuses the shell delivered with the form result.
+  patches: ["POST", "GET", "GET"],
   steps: [
     { value: "" },
     (document: Document) => document.querySelector("button")!.click(),

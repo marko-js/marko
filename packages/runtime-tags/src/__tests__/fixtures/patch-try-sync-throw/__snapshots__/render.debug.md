@@ -66,19 +66,9 @@ UPDATE: main > button::text "1" => "2"
 ```
 
 # Update `{"message":"back"}`
-```html
-<main>
-  <em>
-    back
-  </em>
-  <button>
-    2
-  </button>
-</main>
+## Console
 ```
-## Change
+ERROR Error: The page needs the document to restore a caught `<try>` body.
 ```
-REMOVE: main > b
-INSERT: main > em
-UPDATE: main > em::text "" => "back"
-```
+
+## Patch rejected (navigate)

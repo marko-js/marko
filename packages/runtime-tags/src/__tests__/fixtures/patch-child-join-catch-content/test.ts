@@ -7,7 +7,7 @@ const click = (container: Document) => {
 // A written join in content a child renders in its `@catch`, which client code renders any
 // time: its members ship under their unpatched keys wherever filled, and later patches keep it.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     { a: "x", b: "p", fail: false },
     { a: "y", b: "q", fail: true },

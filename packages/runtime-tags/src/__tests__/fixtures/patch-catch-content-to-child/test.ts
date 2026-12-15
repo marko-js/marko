@@ -9,7 +9,7 @@ const click = (container: Document) => {
 
 // The catch passes the current error, outer state and parameter through content to a scriptless child.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     { label: "a" },
     { error: error("1"), label: "b" },

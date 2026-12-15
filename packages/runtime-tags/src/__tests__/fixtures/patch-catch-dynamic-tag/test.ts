@@ -10,7 +10,7 @@ const click = (container: Document) => {
 // A dynamic tag a `@catch` renders reads its error, the page's state and a param: the first
 // error stays through later patches, throwing or not, as they switch the tag; the rest updates.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     { large: true, label: "a" },
     { large: true, error: error("1"), label: "b" },

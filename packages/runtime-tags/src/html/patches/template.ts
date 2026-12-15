@@ -42,6 +42,7 @@ function renderPatch(
   this: Template & ServerRenderer,
   input: TemplateInput = {},
   headers?: Headers,
+  method?: string,
 ): RenderedTemplate {
   if (MARKO_DEBUG) {
     // An embedded render (a micro-frame) has no page whose shells a token names.
@@ -63,6 +64,7 @@ function renderPatch(
     if (MARKO_DEBUG && _peek_scope_id() !== ROOT_SCOPE_ID) {
       throw new Error("A patch render must start at the page root's scope.");
     }
+    state.post = method === "POST";
     // What the page holds, which this render adds to.
     const held = headers && heldToken(headers);
     if (held) {

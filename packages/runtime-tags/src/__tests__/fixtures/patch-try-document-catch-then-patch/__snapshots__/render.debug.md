@@ -22,16 +22,9 @@ INSERT: main > b
 ```
 
 # Update `{"message":"ok"}`
-```html
-<main>
-  <em>
-    ok
-  </em>
-</main>
+## Console
 ```
-## Change
+ERROR Error: The page needs the document to restore a caught `<try>` body.
 ```
-REMOVE: main > b
-INSERT: main > em
-UPDATE: main > em::text "" => "ok"
-```
+
+## Patch rejected (navigate)

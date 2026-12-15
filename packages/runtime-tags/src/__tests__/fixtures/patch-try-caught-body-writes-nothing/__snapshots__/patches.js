@@ -8,10 +8,6 @@
 ;BgE
 
 // PATCH holding BgE
-`a2,<em>ok</em>`
 {
-  cAa: [{},
-    ["a2", "a1"]
-  ]
+  cAa: [{}]
 }
-;BwY

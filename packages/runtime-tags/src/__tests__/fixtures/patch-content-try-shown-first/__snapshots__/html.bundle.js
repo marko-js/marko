@@ -61,7 +61,7 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("failed");
-			}, 0, "a1", "a2");
+			}, 0, "a1", "a2", 1);
 			$wi__input_show__OR__input_id && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 		}, $scope0_id)
 	});

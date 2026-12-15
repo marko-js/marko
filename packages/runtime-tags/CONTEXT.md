@@ -604,13 +604,12 @@ taking it apart, it reads none (`guard ? 0 : value`, a falsy name rendering no t
 _Avoid_: fallback, stand-in, nullable read (of a value the client renders alone)
 
 **Caught try**:
-A `<try>` whose `@catch` took its body's place, in the document, on a client error
-or in a patch. Like a `<let>`, it is page state, whoever caught it: a caught try
-never reloads (one still showing its body can: **Client-settled `<await>`**), and it
-sticks with the page until the try itself is removed or toggled by a parent's
-control flow, which creates it anew. A patch never replaces its catch, which follows
-the page through fills as unpatched structure does, and a body entry the patch sends
-for it applies nothing.
+A `<try>` displaying its `@catch` after a document, client or patch error.
+A navigation that reaches it mounts a fresh catch on another server error.
+On success it restores the body from a registered renderer, a held shell or one inside
+structure a patch may create. A POST also supplies a missing shell so its result survives.
+Otherwise the page waits for the body to succeed before loading the document,
+which resets state outside the try too. Tries the navigation skips keep their state.
 _Avoid_: recovered try
 
 **`$global` signal**:

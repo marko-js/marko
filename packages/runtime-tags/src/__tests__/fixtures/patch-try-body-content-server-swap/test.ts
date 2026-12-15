@@ -6,7 +6,7 @@ const click = (d: Document) =>
 // The server swaps the content a `<try>` body renders, which a client throw renders in
 // the `@catch`: that `@catch` is the page's, so the next patch rendering the body leaves it.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     { alt: false, label: "a" },
     { alt: true, label: "b" },

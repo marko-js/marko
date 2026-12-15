@@ -1,5 +1,5 @@
 // PATCH
-[`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_4*content;D ;<p> </p>`]
+`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_1*content`
 {
   "PatchBranch:#text/0": 0,
   "PatchCatch:#text/1": [{
@@ -9,16 +9,14 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_1*content"],
   "PatchChild:BranchScopes:#text/2": [{
-      "PatchText:#text/0": "ok"
-    },
-    ["packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_4*content", "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_3*content"]
-  ],
+    "PatchText:#text/0": "ok"
+  }],
   "PatchMarkedWrite:input_label": "L",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_0_input_label#6/subscribers": "input_label"
 }
-;DRI
+;DAE
 
-// PATCH holding DRI
+// PATCH holding DAE
 `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_5*shell !;b%;<!><!><!>`
 {
   "PatchBranch:#text/0": [{
@@ -33,16 +31,14 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_1*content"],
   "PatchChild:BranchScopes:#text/2": [{
-      "PatchText:#text/0": "ok"
-    },
-    ["packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_4*content", "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_3*content"]
-  ],
+    "PatchText:#text/0": "ok"
+  }],
   "PatchMarkedWrite:input_label": "X",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_0_input_label#6/subscribers": "input_label"
 }
-;DTI
+;DSI
 
-// PATCH holding DRI
+// PATCH holding DAE
 `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_3*content !packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_3`
 {
   "PatchBranch:#text/0": 0,
@@ -64,4 +60,4 @@
   "PatchMarkedWrite:input_label": "M",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-before-rejection/template.marko_0_input_label#6/subscribers": "input_label"
 }
-;DRo
+;DQo

@@ -6,7 +6,7 @@ const click = (document: Document) => {
 
 // The catch passes its error through content, including after a click.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     { fail: false, label: "a" },
     { fail: true, label: "b" },

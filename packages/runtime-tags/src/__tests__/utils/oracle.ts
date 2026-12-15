@@ -26,7 +26,7 @@ export function observeTries(visited: Set<string>) {
     patchers[PatchKey.Child] = (scope, key, value) => {
       if (
         Array.isArray(value) &&
-        value[1] !== 1 &&
+        Array.isArray(value[1]) &&
         !scope[key]?.[AccessorProp.CatchContent]
       )
         visited.add(value[1][1]);

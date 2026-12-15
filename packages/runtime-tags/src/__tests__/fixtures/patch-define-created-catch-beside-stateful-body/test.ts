@@ -7,7 +7,7 @@ const click = (document: Document) => {
 // A `@catch` a patch creates calls, with a constant, a body another call renders stateful: the
 // patch creates the call's branch from its shell, and later patches keep the `@catch`.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     { fail: false, label: "a" },
     { fail: true, label: "b" },

@@ -1,5 +1,5 @@
 // PATCH
-[`packages/runtime-tags/src/__tests__/fixtures/patch-child-define-local-effect-catch/tags/wrap.marko_2*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-child-define-local-effect-catch/tags/wrap.marko_4*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-child-define-local-effect-catch/tags/wrap.marko_4*content;D ;<em> </em>`, `packages/runtime-tags/src/__tests__/fixtures/patch-child-define-local-effect-catch/tags/wrap.marko_3*content`]
+`packages/runtime-tags/src/__tests__/fixtures/patch-child-define-local-effect-catch/tags/wrap.marko_3*content`
 {
   "PatchChild:#childScope/0": {
     "PatchChild:#childScope/0": {
@@ -16,9 +16,9 @@
     }
   }
 }
-;Cw4
+;CgI
 
-// PATCH holding Cw4
+// PATCH holding CgI
 {
   "PatchChild:#childScope/0": {
     "PatchChild:#childScope/0": {

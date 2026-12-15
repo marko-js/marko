@@ -1,5 +1,5 @@
 // PATCH
-[`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_4*content;D ;<p> </p>`]
+`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_1*content`
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "L",
@@ -8,16 +8,14 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_1*content"],
   "PatchChild:BranchScopes:#text/1": [{
-      "PatchText:#text/0": "ok"
-    },
-    ["packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_4*content", "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_3*content"]
-  ],
+    "PatchText:#text/0": "ok"
+  }],
   "PatchMarkedWrite:input_label": "L",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;CxI
+;CgE
 
-// PATCH holding CxI
+// PATCH holding CgE
 `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_3*content !packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_3`
 {
   "PatchCatch:#text/0": [{
@@ -38,9 +36,9 @@
   "PatchMarkedWrite:input_label": "M",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-let-closure-marked-earlier/template.marko_0_input_label#4/subscribers": "input_label"
 }
-;Cxo
+;Cwo
 
-// PATCH holding Cxo
+// PATCH holding Cwo
 {
   "PatchCatch:#text/0": [{
     "PatchText:#text/0": "N",

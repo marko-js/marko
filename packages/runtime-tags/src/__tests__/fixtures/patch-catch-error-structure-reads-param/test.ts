@@ -6,7 +6,7 @@ const error = (status: number) =>
 // Structure a created `@catch`'s error selects reads a param: later patches, throwing another
 // error or not, keep the branch the first one selected and update the param.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     { label: "a" },
     { error: error(404), label: "b" },

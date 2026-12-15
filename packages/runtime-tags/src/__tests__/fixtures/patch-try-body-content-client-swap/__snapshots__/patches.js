@@ -1,32 +1,16 @@
 // PATCH
-`b4;D l%;<p> </p><!><!>`
 {
   cc: {
-    cAa: [{
-        s: {
-          ta: "ok",
-          i: "b1"
-        }
-      },
-      ["b4", "b3"]
-    ]
+    cAa: [{}]
   },
   xf: "b",
   Sa5: "f"
 }
-;DAU
 
-// PATCH holding DAU
+// PATCH
 {
   cc: {
-    cAa: [{
-        s: {
-          ta: "ok",
-          i: "b1"
-        }
-      },
-      ["b4", "b3"]
-    ]
+    cAa: [{}]
   },
   xf: "c",
   Sa5: "f"

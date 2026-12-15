@@ -13,7 +13,7 @@ const click = (container: Document) => {
 // A `@catch` a patch creates from its renderer: its setup mounts once, the structure its error
 // selects arrives as the patch's entries, and later patches keep it.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     {},
     { error: error("SHOWN_a", 404, ["SHOWN_x", "SHOWN_y"]) },

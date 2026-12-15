@@ -1,5 +1,5 @@
 // PATCH
-[`a3 Pa=a5;b%;<!><!><!>`, `a5;D ;<em> </em>`, `a2`]
+`a2`
 {
   cAa: 0,
   xd: "second",
@@ -11,9 +11,9 @@
     }
   }, "a2"]
 }
-;CQ4
+;CAE
 
-// PATCH holding CQ4
+// PATCH holding CAE
 {
   cAa: 0,
   xd: "third",

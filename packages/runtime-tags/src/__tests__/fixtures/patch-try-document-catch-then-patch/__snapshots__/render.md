@@ -22,16 +22,5 @@ INSERT: main > b
 ```
 
 # Update `{"message":"ok"}`
-```html
-<main>
-  <em>
-    ok
-  </em>
-</main>
-```
-## Change
-```
-REMOVE: main > b
-INSERT: main > em
-UPDATE: main > em::text "" => "ok"
-```
+
+## Patch rejected (navigate)

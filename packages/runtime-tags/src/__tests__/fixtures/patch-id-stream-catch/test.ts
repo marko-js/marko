@@ -4,7 +4,7 @@ import type { TestConfig } from "../../main.test";
 import { named, rejectAfter, wait } from "../../utils/resolve";
 // Ids in a document's `@catch` stay unique and linked; a successful patch restores the body.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   equivalent: false,
   steps: () => [
     { promise: rejectAfter(new Error("initial")) },

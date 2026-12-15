@@ -1,5 +1,5 @@
 // PATCH
-[`a5`, `a2;D ;<p> </p>`]
+`a5`
 {
   ba: 0,
   kb: [{
@@ -9,16 +9,14 @@
     }
   }, "a5"],
   cAc: [{
-      ta: "ok"
-    },
-    ["a2", "a3"]
-  ],
+    ta: "ok"
+  }],
   xg: "L",
   Sa13: "g"
 }
-;DSQ
+;DAU
 
-// PATCH holding DSQ
+// PATCH holding DAU
 `a1 !;b%;<!><!><!>`
 {
   ba: [{
@@ -33,16 +31,14 @@
     }
   }, "a5"],
   cAc: [{
-      ta: "ok"
-    },
-    ["a2", "a3"]
-  ],
+    ta: "ok"
+  }],
   xg: "X",
   Sa13: "g"
 }
-;DSY
+;DSI
 
-// PATCH holding DSQ
+// PATCH holding DAU
 `a3 !a9`
 {
   ba: 0,
@@ -64,4 +60,4 @@
   xg: "M",
   Sa13: "g"
 }
-;DSw
+;DSg

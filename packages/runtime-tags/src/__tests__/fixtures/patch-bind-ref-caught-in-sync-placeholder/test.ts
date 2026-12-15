@@ -13,7 +13,7 @@ const shows = (text: string) =>
 // The document catches a try inside a `<try @placeholder>` whose body never suspended, so it has
 // no await counter; a patch binds into the caught body's rows, and the page stays usable.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: () => [
     {
       show: true,

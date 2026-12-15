@@ -1,11 +1,8 @@
 // PATCH
-[`a4 Pa=a7;b%;<!><!><!>`, `a7;D ;<p> </p>`]
 {
   cAa: [{
-      pa: 1
-    },
-    ["a4", "a3", "a2"]
-  ],
+    pa: 1
+  }, 1],
   xf: "b",
   Sa6: "f"
 }
@@ -18,15 +15,13 @@
     }
   }, "a3"]
 }
-;CQ4
+;CAE
 
-// PATCH holding CQ4
+// PATCH holding CAE
 {
   cAa: [{
-      pa: 1
-    },
-    ["a4", "a3", "a2"]
-  ],
+    pa: 1
+  }, 1],
   xf: "c",
   Sa6: "f"
 }

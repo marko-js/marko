@@ -58,7 +58,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope_reason();
 			const $scope5_id = _scope_id();
 			_html("inner caught");
-		}, "__tests__/template.marko_4*content", "__tests__/template.marko_5*content", "__tests__/template.marko_3*content");
+		}, "__tests__/template.marko_4*content", "__tests__/template.marko_5*content", "__tests__/template.marko_3*content", 1);
 		$wi__err_message && _scope($scope2_id, { "ClosureScopes:err_message/7": _unfilled_if($scope2_reason, 0) && $catch_content__err_message__closures }, "__tests__/template.marko", "7:4");
 	}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_1*content");
 	_scope($scope0_id, {

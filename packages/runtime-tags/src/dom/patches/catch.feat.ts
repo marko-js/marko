@@ -99,10 +99,14 @@ patchers[PatchKey.Child] = (
       // while it waited (its owner destroyed); the root scope has no closest branch.
       if (scope[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] === 0) return;
       if (Array.isArray(value)) {
-        // Only a new navigation can retry a caught try. Later flushes
-        // leave a catch that took the body's place while it streamed.
         if (!scope[link][AccessorProp.CatchContent]) {
           if (value[1] === 1) return;
+          if (!value[1])
+            throw MARKO_DEBUG
+              ? new Error(
+                  "The page needs the document to restore a caught `<try>` body.",
+                )
+              : 0;
           setupPatchers[PatchKey.TryBody]!(
             scope,
             link.slice(AccessorPrefix.BranchScopes.length),

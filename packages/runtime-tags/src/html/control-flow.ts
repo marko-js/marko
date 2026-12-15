@@ -639,6 +639,7 @@ export function tryBoundary(
   // A patch's catch, writing its own entry: nothing of the body streams
   // once caught, and nothing reorders.
   onCatch?: (err: unknown) => void,
+  onAsyncSuccess?: () => void,
 ) {
   const chunk = $chunk;
   const { boundary } = chunk;
@@ -751,6 +752,7 @@ export function tryBoundary(
 
       boundary.endAsync();
     } else if (!bodyBoundary.count) {
+      if (onAsyncSuccess) chunk.fork(boundary, null).render(onAsyncSuccess);
       if (renderersAtSettle && bodyBoundary.resumeWrites) {
         bodyEnd.render(renderers);
       }

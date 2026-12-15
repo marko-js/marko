@@ -7,7 +7,7 @@ const click = (document: Document) => {
 // Content a spread renders in a `@catch` reading its error, reading none of it itself: the
 // created catch renders it, kept current through later patches, throwing or not.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     { fail: false, label: "a" },
     { fail: true, label: "b" },

@@ -56,7 +56,7 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("inner caught");
-		}, "a1", "a2", "a3");
+		}, "a1", "a2", "a3", 1);
 		$wi__err_message && _scope($scope2_id, { h: _unfilled_if($scope2_reason, 0) && $catch_content__err_message__closures });
 	}, 0, "a7", "a8");
 	_scope($scope0_id, {

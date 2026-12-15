@@ -12,7 +12,7 @@ const shows = (text: string) =>
 
 // A successful patch restores the rows and their function references after a document error.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: () => [
     { items: rejectAfter(new Error("lost"), 2) },
     navigate(() => ({

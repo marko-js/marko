@@ -22,15 +22,9 @@ INSERT: main > p
 ```
 
 # Update `{"promise":{}}`
-```html
-<main>
-  <em>
-    hi
-  </em>
-</main>
+## Console
 ```
-## Change
+ERROR Error: The page needs the document to restore a caught `<try>` body.
 ```
-REMOVE: main > p
-INSERT: main > em
-```
+
+## Patch rejected (navigate)

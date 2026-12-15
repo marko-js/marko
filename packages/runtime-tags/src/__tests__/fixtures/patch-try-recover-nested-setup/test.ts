@@ -9,7 +9,7 @@ const check = (text?: string) => (doc: Document) =>
   assert.equal(doc.querySelector(".kid")?.textContent, text);
 
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   steps: [
     { label: "a", show: true },
     click(".kid"),

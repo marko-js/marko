@@ -10,7 +10,7 @@ import {
 } from "../../utils/resolve";
 // Ids stay unique and linked as navigations stream rows, catch errors and recover.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   equivalent: false,
   steps: () => [
     { promise: resolveAfter([{ key: "a" }, { key: "b" }]) },

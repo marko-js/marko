@@ -1,27 +1,21 @@
 // PATCH
-`b3;D ;<b> </b>`
 {
   cb: {
     cAa: {
       cAa: [{
-          ta: "L"
-        },
-        ["b3", "b2"]
-      ]
+        ta: "L"
+      }]
     }
   }
 }
-;CgM
 
-// PATCH holding CgM
+// PATCH
 {
   cb: {
     cAa: {
       cAa: [{
-          ta: "M"
-        },
-        ["b3", "b2"]
-      ]
+        ta: "M"
+      }]
     }
   }
 }

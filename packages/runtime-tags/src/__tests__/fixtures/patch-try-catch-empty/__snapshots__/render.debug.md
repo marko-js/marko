@@ -23,18 +23,10 @@
 REMOVE: main > em
 ```
 
-# Update `{"promise":{}}`
-```html
-<main>
-  <em>
-    back
-  </em>
-  <button>
-    0
-  </button>
-</main>
+# Update `{"promise":{"value":"back"}}`
+## Console
 ```
-## Change
+ERROR Error: The page needs the document to restore a caught `<try>` body.
 ```
-INSERT: main > em
-```
+
+## Patch rejected (navigate)

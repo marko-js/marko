@@ -15,7 +15,7 @@ const step = (early: boolean, brand: string, unit: string) => ({
 // A patch creates a `@catch` whose function reads a `<const>` of `$global`, called with another key:
 // the created scope takes the function as a bind, and a later patch changing either key reruns it.
 export const config: TestConfig = {
-  patches: true,
+  patches: "POST",
   // The caught try keeps its `@catch`, where a fresh document renders the body.
   skip_fresh_render: true,
   steps: [
