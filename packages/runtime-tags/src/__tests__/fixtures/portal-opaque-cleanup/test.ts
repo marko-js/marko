@@ -23,7 +23,13 @@ export const config: TestConfig = {
     checkRemoved,
     toggle,
     update,
-    ({ body }: Document) => assert.equal(body.style.color, "blue"),
+    update,
+    ({ body }: Document) => {
+      assert.equal(body.style.color, "blue");
+      assert.equal(body.classList.contains("extra"), false);
+      assert.ok(body.classList.contains("keep"));
+      assert.ok(body.classList.contains("updated"));
+    },
     toggle,
     checkRemoved,
   ],

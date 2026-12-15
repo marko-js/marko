@@ -4,6 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let open = true;
 	let style = "color:red;--x:1";
+	let names = "extra";
 	_html(`<button id=toggle>toggle</button>${_el_mark($scope0_id, "a")}<button id=update>update</button>${_el_mark($scope0_id, "b")}`);
 	_if(() => {
 		{
@@ -14,13 +15,16 @@ var template_default = _template("a", (input) => {
 				"S1": $portal_mask,
 				"S0": $portal_style
 			}, 1);
+			const $portal_class = _portal_class("body", names);
+			_portal_resume($scope1_id, "a1", $portal_class, { "S2": $portal_class }, 1);
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "c");
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a2");
 	_scope($scope0_id, {
 		d: open,
-		e: style
+		e: style,
+		f: names
 	});
 }, 1);

@@ -4,12 +4,14 @@
   WALKER_RUNTIME("M")("_");
   M._.r = [_ => [1, {
     d: !0,
-    e: _.a = "color:red;--x:1"
+    e: _.a = "color:red;--x:1",
+    f: "extra"
   }, {
     S1: 1,
-    S0: _.a
-  }], "a0 2 a1 1"];
-  ((e = document.body) => (e.classList.add("one", "two"), e.style.setProperty(
-    "color", "red"), e.style.setProperty("--x", "1")))();
+    S0: _.a,
+    S2: "extra"
+  }], "a0 2 a1 2 a2 1"];
+  ((e = document.body) => (e.classList.add("one", "two", "extra"), e.style
+    .setProperty("color", "red"), e.style.setProperty("--x", "1")))();
   M._.w()
 </script>

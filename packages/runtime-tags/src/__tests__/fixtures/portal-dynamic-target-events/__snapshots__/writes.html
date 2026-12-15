@@ -1,10 +1,12 @@
 <button id=a>A</button><button id=b>B</button><button
-  id=swap>Swap</button><!--M_$1 a--><output>0<!--M_$1 b--></output>
+  id=swap>Swap</button><!--M_$1 a--><button
+  id=toggle>Toggle</button><!--M_$1 b--><output>0<!--M_$1 c--></output>
 <script>
   WALKER_RUNTIME("M")("_");
   M._.r = [_ => [1, {
-    d: "#a",
-    e: 0
+    e: "#a",
+    f: 0,
+    g: !0
   }], "a1 1 a2 1"];
   ((e = document.getElementById("a")) => ((M._.r ||= []).push(_ => [1, {
     "S1": ["#a", e]

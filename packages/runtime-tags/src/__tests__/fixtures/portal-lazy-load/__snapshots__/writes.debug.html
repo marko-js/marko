@@ -1,5 +1,5 @@
 <script async type=module src="child.marko.load.mjs"></script>
-<!--M_[--><!--M_]1 #text/0 2--><button
+<div id=slot></div><!--M_[--><!--M_]1 #text/0 2--><button
   id=inc>+</button><!--M_$1 #button/1--><button
   id=toggle>Toggle</button><!--M_$1 #button/2-->
 <t hidden M_=b><!--M_[-->
@@ -13,15 +13,17 @@
       _ => [3, {
         "Portal:0": 1,
         "#ClosestBranchId": 2,
-        "ClosureScopes:input_n/5": new Set
+        "Portal:1": 1,
+        "ClosureScopes:input_n/7": new Set
       }, 1, {
         _: _(3)
       }],
-      "packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/child.marko_0_#portal_resume#0/portal 3"
+      "packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/child.marko_0_#portal_resume#0/portal 3 packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/child.marko_0_#portal_resume#2/portal 3 packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/child.marko_0_#portal_resume#3/portal 3"
     ]
   };
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
+      "Portal:0": 1,
       n: 1,
       show: !0
     }, {
@@ -66,12 +68,37 @@
       "The attribute `data-n` is already set on `<portal=\"body\">`.");
     e.setAttribute("data-n", "1")
   })();
+  ((e = document.getElementById("slot")) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#slot\" did not match any element in the document."
+      );
+    if (e.hasAttribute("data-page")) throw new Error(
+      "The attribute `data-page` is already set on `<portal=\"#slot\">`.");
+    e.setAttribute("data-page", "1");
+    if (e.hasAttribute("data-child")) throw new Error(
+      "The attribute `data-child` is already set on `<portal=\"#slot\">`."
+      );
+    e.setAttribute("data-child", "1");
+    (M._.r ||= []).push(_ => [1, {
+      "Portal:1": ["#slot", e]
+    }], _ => [3, {
+      "Portal:2": ["#slot", e]
+    }])
+  })();
+  ((e = document.documentElement) => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"html\" did not match any element in the document."
+      );
+    if (e.hasAttribute("data-lazy")) throw new Error(
+      "The attribute `data-lazy` is already set on `<portal=\"html\">`.");
+    e.setAttribute("data-lazy", "yes")
+  })();
   M._.b[
     "ready:packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/child.marko"
     ].push(1);
   M._.j.b = _ => {
     (b => b.splice(b.indexOf(1), 1,
-      "packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/child.marko_1_input_n#0:4/subscribe 5 _portalBranch 4"
+      "packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/child.marko_1_input_n#0:6/subscribe 5 _portalBranch 4"
       ))(M._.b[
       "ready:packages/runtime-tags/src/__tests__/fixtures/portal-lazy-load/child.marko"
       ])

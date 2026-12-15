@@ -1,6 +1,6 @@
 <script async type=module src="child.marko.load.mjs"></script>
-<!--M_[--><!--M_]1 a 2--><button id=inc>+</button><!--M_$1 b--><button
-  id=toggle>Toggle</button><!--M_$1 c-->
+<div id=slot></div><!--M_[--><!--M_]1 a 2--><button
+  id=inc>+</button><!--M_$1 b--><button id=toggle>Toggle</button><!--M_$1 c-->
 <t hidden M_=b><!--M_[-->
   <div class=lazy-modal>Lazy <!>1<!--M_$5 a--></div><!--M_]3 b 4-->
 </t>
@@ -10,15 +10,17 @@
     _a: [_ => [3, {
       S0: 1,
       G: 2,
-      f: new Set
+      S1: 1,
+      h: new Set
     }, 1, {
       _: _(3)
-    }], "a0 3"]
+    }], "a0 3 a2 3 a3 3"]
   };
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
-    e: 1,
-    f: !0
+    S0: 1,
+    f: 1,
+    g: !0
   }, {
     b: _(3)
   }], "b0 1"];
@@ -36,6 +38,13 @@
   ((e = document.body) => (e.classList.add("root", "lazy-open"), e.style
     .setProperty("--base", "1"), e.style.setProperty("--child", "1"), e
     .setAttribute("data-root", "yes"), e.setAttribute("data-n", "1")))();
+  ((e = document.getElementById("slot")) => (e.setAttribute("data-page", "1"), e
+    .setAttribute("data-child", "1"), (M._.r ||= []).push(_ => [1, {
+      "S1": ["#slot", e]
+    }], _ => [3, {
+      "S2": ["#slot", e]
+    }])))();
+  document.documentElement.setAttribute("data-lazy", "yes");
   M._.b._a.push(1);
   M._.j.b = _ => {
     (b => b.splice(b.indexOf(1), 1, "a1 5 _p 4"))(M._.b._a)

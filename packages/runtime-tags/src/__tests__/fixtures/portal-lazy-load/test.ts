@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 
 import type { TestConfig } from "../../main.test";
-import { flushRAF } from "../../utils/resolve";
+import { flushRAF, wait } from "../../utils/resolve";
 
 function click(id: string) {
   return (document: Document) => document.getElementById(id)!.click();
@@ -21,10 +21,23 @@ export const config: TestConfig = {
   steps: [
     {},
     flushRAF,
+    wait,
     click("inc"),
     flushRAF,
+    (document: Document) => {
+      const { dataset } = document.getElementById("slot")!;
+      assert.equal(dataset.page, "2");
+      assert.equal(dataset.child, "2");
+      assert.equal(document.documentElement.dataset.lazy, "yes");
+    },
     click("toggle"),
     flushRAF,
     check,
+    (document: Document) => {
+      const { dataset } = document.getElementById("slot")!;
+      assert.equal(dataset.page, "2");
+      assert.equal(dataset.child, undefined);
+      assert.equal(document.documentElement.dataset.lazy, undefined);
+    },
   ],
 };

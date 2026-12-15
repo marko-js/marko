@@ -1,7 +1,9 @@
 <let/open=true/>
 <let/style="color:red;--x:1"/>
+<let/names="extra"/>
 <button id="toggle" onClick() { open = !open }>toggle</button>
-<button id="update" onClick() { style = "color:blue;--x:1" }>update</button>
+<button id="update" onClick() { style = "color:blue;--x:1"; names = names === "extra" ? "extra keep" : "keep updated" }>update</button>
 <if=open>
   <portal="body" class={ "one two": open } style=style/>
+  <portal="body" class=names/>
 </if>

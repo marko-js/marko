@@ -12,7 +12,14 @@ var child_default = _template("a", (input) => {
 		_html(`<div class=lazy-modal>Lazy ${_text_mark($scope1_id, "a", input.n, $wg__input_n * 2)}</div>`);
 		$wi__input_n && _subscribe($input_n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_n);
 	}, $scope0_id, "b");
-	$wi__input_n && _scope($scope0_id, { f: $input_n__closures });
+	const $portal_mask2 = _portal_attr("#slot", "data-child", input.n);
+	_portal_resume($scope0_id, "a2", $portal_mask2, {
+		"S2": "#slot",
+		"S1": $portal_mask2
+	}, $wg__input_n, "S2");
+	_portal_attr("html", "data-lazy", "yes");
+	_portal_resume($scope0_id, "a3", 1);
+	$wi__input_n && _scope($scope0_id, { h: $input_n__closures });
 });
 
 // template.marko
@@ -25,6 +32,12 @@ var template_default = _template("b", (input) => {
 	_portal_class("body", "root");
 	_portal_style_item("body", "--base", "1");
 	_portal_attr("body", "data-root", "yes");
+	_html("<div id=slot></div>");
+	const $portal_mask = _portal_attr("#slot", "data-page", n);
+	_portal_resume($scope0_id, 0, $portal_mask, {
+		"S1": "#slot",
+		"S0": $portal_mask
+	}, 1, "S1");
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
@@ -38,7 +51,7 @@ var template_default = _template("b", (input) => {
 	_html(`<button id=inc>+</button>${_el_mark($scope0_id, "b")}<button id=toggle>Toggle</button>${_el_mark($scope0_id, "c")}`);
 	_script($scope0_id, "b0");
 	_scope($scope0_id, {
-		e: n,
-		f: show
+		f: n,
+		g: show
 	});
 }, 1);

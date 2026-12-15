@@ -30,7 +30,8 @@ document.getElementById("toggle").click();
 ```
 ## Change
 ```
-UPDATE: body[class] "one two" => ""
+UPDATE: body[class] "extra" => ""
+UPDATE: body[class] "one two extra" => ""
 UPDATE: body[style] "--x: 1;" => ""
 UPDATE: body[style] "color: red; --x: 1;" => ""
 ```
@@ -60,7 +61,8 @@ document.getElementById("toggle").click();
 ```
 ## Change
 ```
-UPDATE: body[class] "" => "one two"
+UPDATE: body[class] "" => "one two extra"
+UPDATE: body[class] "one two" => "one two extra"
 UPDATE: body[style] "" => "color: red; --x: 1;"
 UPDATE: body[style] "color: red;" => "color: red; --x: 1;"
 ```
@@ -83,12 +85,38 @@ document.getElementById("update").click();
 ```
 ## Change
 ```
+UPDATE: body[class] "one two extra" => "one two extra keep"
 UPDATE: body[style] "color: red; --x: 1;" => "color: blue; --x: 1;"
 ```
 
 # Update
 ```js
+document.getElementById("update").click();
+```
+```html
+<button
+  id="toggle"
+>
+  toggle
+</button>
+<button
+  id="update"
+>
+  update
+</button>
+```
+## Change
+```
+UPDATE: body[class] "one two extra keep" => "one two keep updated"
+UPDATE: body[class] "one two keep" => "one two keep updated"
+```
+
+# Update
+```js
 assert.equal(body.style.color, "blue");
+assert.equal(body.classList.contains("extra"), false);
+assert.ok(body.classList.contains("keep"));
+assert.ok(body.classList.contains("updated"));
 ```
 
 # Update
@@ -109,7 +137,9 @@ document.getElementById("toggle").click();
 ```
 ## Change
 ```
-UPDATE: body[class] "one two" => ""
+UPDATE: body[class] "keep updated" => ""
+UPDATE: body[class] "one two keep updated" => ""
+UPDATE: body[class] "updated" => ""
 UPDATE: body[style] "--x: 1;" => ""
 UPDATE: body[style] "color: blue; --x: 1;" => ""
 ```

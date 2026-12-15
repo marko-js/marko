@@ -1,7 +1,9 @@
 <let/target="#a"/>
 <let/hits=0/>
+<let/enabled=true/>
 <button id="a">A</button>
 <button id="b">B</button>
-<button id="swap" onClick() { target = target === "#a" ? "#b" : "#a" }>Swap</button>
-<portal=target onClick() { hits++ }/>
+<button id="swap" onClick() { target = target === "#a" ? "#b" : "head" }>Swap</button>
+<button id="toggle" onClick() { enabled = !enabled }>Toggle</button>
+<portal=target onClick=(enabled && (() => hits++))/>
 <output>${hits}</output>

@@ -10,9 +10,16 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	_portal_body("body", () => {
 		const $scope1_id = _scope_id();
 		_html(`<div class=lazy-modal>Lazy ${_text_mark($scope1_id, "#text/0", input.n, $wg__input_n * 2)}</div>`);
-		$wi__input_n && _subscribe($input_n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/child.marko", "1:2"), "__tests__/child.marko_1_input_n#0:4/subscribe", $wg__input_n);
+		$wi__input_n && _subscribe($input_n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/child.marko", "1:2"), "__tests__/child.marko_1_input_n#0:6/subscribe", $wg__input_n);
 	}, $scope0_id, "#portal/1");
-	$wi__input_n && _scope($scope0_id, { "ClosureScopes:input_n/5": $input_n__closures }, "__tests__/child.marko", 0);
+	const $portal_mask2 = _portal_attr("#slot", "data-child", input.n);
+	_portal_resume($scope0_id, "__tests__/child.marko_0_#portal_resume#2/portal", $portal_mask2, {
+		"Portal:2": "#slot",
+		"Portal:1": $portal_mask2
+	}, $wg__input_n, "Portal:2");
+	_portal_attr("html", "data-lazy", "yes");
+	_portal_resume($scope0_id, "__tests__/child.marko_0_#portal_resume#3/portal", 1);
+	$wi__input_n && _scope($scope0_id, { "ClosureScopes:input_n/7": $input_n__closures }, "__tests__/child.marko", 0);
 });
 
 // template.marko
@@ -25,13 +32,19 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_portal_class("body", "root");
 	_portal_style_item("body", "--base", "1");
 	_portal_attr("body", "data-root", "yes");
+	_html("<div id=slot></div>");
+	const $portal_mask = _portal_attr("#slot", "data-page", n);
+	_portal_resume($scope0_id, 0, $portal_mask, {
+		"Portal:1": "#slot",
+		"Portal:0": $portal_mask
+	}, 1, "Portal:1");
 	_if(() => {
 		if (show) {
 			const $scope1_id = _scope_id();
 			_set_scope_reason(2);
 			const $childScope = _peek_scope_id();
 			$Child_withLoadAssets({ n });
-			_scope($scope1_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", "5:2");
+			_scope($scope1_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", "7:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/0");

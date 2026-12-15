@@ -1,5 +1,10 @@
 # Render
 ```html
+<div
+  data-child="1"
+  data-page="1"
+  id="slot"
+/>
 <button
   id="inc"
 >
@@ -22,6 +27,11 @@
 document.getElementById(id).click();
 ```
 ```html
+<div
+  data-child="2"
+  data-page="2"
+  id="slot"
+/>
 <button
   id="inc"
 >
@@ -41,7 +51,17 @@ document.getElementById(id).click();
 ## Change
 ```
 UPDATE: body[data-n] "1" => "2"
+UPDATE: #slot[data-child] "1" => "2"
+UPDATE: #slot[data-page] "1" => "2"
 UPDATE: .lazy-modal::text@5 "1" => "2"
+```
+
+# Update
+```js
+const { dataset } = document.getElementById("slot");
+assert.equal(dataset.page, "2");
+assert.equal(dataset.child, "2");
+assert.equal(document.documentElement.dataset.lazy, "yes");
 ```
 
 # Update
@@ -49,6 +69,10 @@ UPDATE: .lazy-modal::text@5 "1" => "2"
 document.getElementById(id).click();
 ```
 ```html
+<div
+  data-page="2"
+  id="slot"
+/>
 <button
   id="inc"
 >
@@ -62,10 +86,12 @@ document.getElementById(id).click();
 ```
 ## Change
 ```
+UPDATE: #document > html[data-lazy] "yes" => null
 UPDATE: body[class] "root lazy-open" => "root"
 UPDATE: body[data-n] "2" => null
 UPDATE: body[style] "--base: 1; --child: 1;" => "--base: 1;"
 REMOVE: div
+UPDATE: #slot[data-child] "2" => null
 ```
 
 # Update
@@ -76,4 +102,12 @@ assert.equal(body.dataset.root, "yes");
 assert.equal(body.dataset.n, undefined);
 assert.equal(body.style.getPropertyValue("--base"), "1");
 assert.equal(body.style.getPropertyValue("--child"), "");
+```
+
+# Update
+```js
+const { dataset } = document.getElementById("slot");
+assert.equal(dataset.page, "2");
+assert.equal(dataset.child, undefined);
+assert.equal(document.documentElement.dataset.lazy, undefined);
 ```

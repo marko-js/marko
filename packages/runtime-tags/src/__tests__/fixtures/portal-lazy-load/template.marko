@@ -2,6 +2,8 @@ import Child from "./child.marko" with { load: "render" }
 <let/n=1/>
 <let/show=true/>
 <portal="body" class="root" style="--base: 1" data-root="yes"/>
+<div id="slot"/>
+<portal="#slot" data-page=n/>
 <if=show>
   <Child n=n/>
 </if>

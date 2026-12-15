@@ -1,12 +1,14 @@
 <button id=a>A</button><button id=b>B</button><button
-  id=swap>Swap</button><!--M_$1 #button/0--><output>0<!--M_$1 #text/1--></output>
+  id=swap>Swap</button><!--M_$1 #button/0--><button
+  id=toggle>Toggle</button><!--M_$1 #button/1--><output>0<!--M_$1 #text/2--></output>
 <script>
   WALKER_RUNTIME("M")("_");
   M._.r = [_ => [1, {
       target: "#a",
-      hits: 0
+      hits: 0,
+      enabled: !0
     }],
-    "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target-events/template.marko_0_hits#4 1 packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target-events/template.marko_0 1"
+    "packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target-events/template.marko_0_hits#5_enabled#6 1 packages/runtime-tags/src/__tests__/fixtures/portal-dynamic-target-events/template.marko_0 1"
   ];
   ((e = document.getElementById("a")) => {
     if (!e) throw new Error(
