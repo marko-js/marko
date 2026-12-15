@@ -108,13 +108,13 @@ export function derivesRenderedContent(read: ReferencedExtra) {
   return some(read.derives, isRenderedContent);
 }
 
-// A read rendering the content where a patch may too: outside stateful structure.
+// A site depends on client state through the read itself or the surrounding structure.
 function isContentSiteWithoutState(read: ReferencedExtra) {
   return isContentRender(read) && !isStatefulRead(read);
 }
 
-// Which consumers render a tag body with client state (as its prop renders in the child):
-// some, or every one where no patched read or call outside stateful structure is left.
+// Every consumer renders the body with client state only if every content
+// site depends on state and every call sits in stateful structure.
 export const getStatefulConsumers = createPassMemo(
   (section: Section): "some" | "every" | undefined => {
     const { derives } = section;
@@ -181,7 +181,6 @@ function isLetPassed(
 }
 
 interface ContentSiteParams {
-  /** Whether the content reaches a content site a patch may render. */
   hasContentSiteWithoutState: boolean;
   /** Per such content site, the params any of which a `<let>` selects it by, in the
    * template's terms (`UNSELECTED` where none can); none where a `<let>` selects every one. */

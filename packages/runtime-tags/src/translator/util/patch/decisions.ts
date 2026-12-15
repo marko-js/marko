@@ -153,7 +153,7 @@ export function hasClientState(sources: Sources | undefined) {
   return !!sources?.state;
 }
 
-// The client renders a dynamic tag whose input reads client state.
+// The tag name and inputs share one expression. Either can read client state.
 export function isStatelessDynamicTagInput(expr: t.NodeExtra) {
   return (
     expr.tagNameType === TagNameType.DynamicTag &&
