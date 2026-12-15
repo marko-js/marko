@@ -2,8 +2,8 @@
   "dom": {
     "template.marko.page.mjs": {
       "total": {
-        "min": 2690,
-        "brotli": 1388
+        "min": 2688,
+        "brotli": 1383
       },
       "files": {
         "tags/number-stepper.marko": 309,

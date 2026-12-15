@@ -9,8 +9,8 @@
       "brotli": 69
     },
     "child.mjs": {
-      "min": 4884,
-      "brotli": 2239
+      "min": 4882,
+      "brotli": 2236
     },
     "shared": {
       "min": 6002,

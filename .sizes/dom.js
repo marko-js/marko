@@ -1,4 +1,4 @@
-// size: 25650 (min) 9600 (brotli)
+// size: 25648 (min) 9600 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -29,7 +29,7 @@ let catchEnabled;
 let abortsEnabled;
 let subscriptionsEnabled;
 let delegate = (type, handler) =>
-  (handler[1 + type] ||= (document.addEventListener(type, handler, !0), 1));
+  (handler[1 + type] ||= (document.addEventListener(type, handler, !0), 1 + type));
 let parsers = {};
 let nextScopeId = 1e6;
 let collectingScopes;
@@ -499,7 +499,7 @@ function push(opt, item) {
   return opt ? (Array.isArray(opt) ? (opt.push(item), opt) : [opt, item]) : item;
 }
 function _on(element, type, handler) {
-  (delegate(type, handleDelegated), (element[1 + type] = handler || null));
+  element[delegate(type, handleDelegated)] = handler || null;
 }
 function handleDelegated(ev) {
   let target = !rendering && ev.target;
