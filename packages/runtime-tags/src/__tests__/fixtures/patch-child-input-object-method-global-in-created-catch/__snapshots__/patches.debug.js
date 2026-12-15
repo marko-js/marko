@@ -4,7 +4,7 @@
   "$global:": {
     theme: "t"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchSetup:": {
         "PatchWrite:input_cursor": {
@@ -18,7 +18,7 @@
         "PatchHtml:#text/0": "a\x3Cb class=t>cursor\x3C/b>b\x3Cb class=t>cursor\x3C/b>"
       }, "packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/tags/code-block.marko_1*shell"]
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/template.marko_2*content"]
 }
 ;DSI
 
@@ -27,7 +27,7 @@
   "$global:": {
     theme: "u"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchSetup:": {
         "PatchWrite:input_cursor": {
@@ -41,5 +41,5 @@
         "PatchHtml:#text/0": "a\x3Cb class=u>cursor\x3C/b>b\x3Cb class=u>cursor\x3C/b>"
       }, "packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/tags/code-block.marko_1*shell"]
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-child-input-object-method-global-in-created-catch/template.marko_2*content"]
 }

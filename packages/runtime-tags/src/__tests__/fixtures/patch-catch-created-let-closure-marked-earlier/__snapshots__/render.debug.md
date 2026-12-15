@@ -19,7 +19,8 @@
 ```
 ## Change
 ```
-UPDATE: i::text "a" => "L"
+REMOVE: i
+INSERT: i
 ```
 
 # Update `{"failA":true,"failB":true,"label":"M"}`
@@ -36,8 +37,9 @@ UPDATE: i::text "a" => "L"
 ```
 ## Change
 ```
+REMOVE: i
 REMOVE: p
-UPDATE: i::text "L" => "M"
+INSERT: i
 INSERT: button, em
 ```
 ## Console
@@ -79,7 +81,7 @@ LOG "effect" "M!"
   N
 </i>
 <button>
-  M!
+  N
 </button>
 <em>
   N
@@ -87,8 +89,15 @@ LOG "effect" "M!"
 ```
 ## Change
 ```
-UPDATE: i::text "M" => "N"
-UPDATE: em::text "M" => "N"
+REMOVE: button
+REMOVE: em
+REMOVE: i
+INSERT: i
+INSERT: button, em
+```
+## Console
+```
+LOG "effect" "N"
 ```
 
 # Update assertEffectRuns
@@ -102,7 +111,7 @@ document.querySelector("button").click();
   N
 </i>
 <button>
-  M!!
+  N!
 </button>
 <em>
   N
@@ -110,11 +119,11 @@ document.querySelector("button").click();
 ```
 ## Change
 ```
-UPDATE: button::text "M!" => "M!!"
+UPDATE: button::text "N" => "N!"
 ```
 ## Console
 ```
-LOG "effect" "M!!"
+LOG "effect" "N!"
 ```
 
 # Update assertEffectRuns

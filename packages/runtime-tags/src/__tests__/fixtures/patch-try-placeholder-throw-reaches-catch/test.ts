@@ -4,5 +4,6 @@ import type { TestConfig } from "../../main.test";
 // `@catch`, which the patch creates, as a throw in a document does.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [{ err: "" }, { err: "e1" }],
 };

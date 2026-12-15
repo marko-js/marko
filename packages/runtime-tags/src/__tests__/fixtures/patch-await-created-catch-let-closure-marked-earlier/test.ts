@@ -16,6 +16,8 @@ const effectRuns = (count: number) =>
 // created by a later flush, holds a caught try: its `@catch`'s `<let>` and effect start once.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: () => [
     { failA: true, show: false, label: "a" },
     { failA: true, show: false, label: "L" },

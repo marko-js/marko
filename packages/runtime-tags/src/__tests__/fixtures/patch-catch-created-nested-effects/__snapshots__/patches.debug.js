@@ -1,7 +1,7 @@
 // PATCH
 [`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_2*shell;D ;<i> </i>`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_3*shell;D ;<u> </u>`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_4*content`]
 {
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:w": 10,
     "PatchText:#text/0": "b",
     "PatchBranch:#text/1": [{
@@ -36,7 +36,7 @@
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_1_input_show#0:4/subscribe": 0,
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_1_input_items#0:5/subscribe": 0
     }
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_1*content"],
   "PatchMarkedWrite:input_v": 1,
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_0_input_v#3/subscribers": "input_v",
   "PatchMarkedWrite:input_show": !0,
@@ -48,7 +48,7 @@
 
 // PATCH holding Dzw
 {
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:w": 20,
     "PatchText:#text/0": "c",
     "PatchBranch:#text/1": [{
@@ -90,7 +90,7 @@
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_1_input_show#0:4/subscribe": 0,
       "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_1_input_items#0:5/subscribe": 0
     }
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_1*content"],
   "PatchMarkedWrite:input_v": 2,
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_0_input_v#3/subscribers": "input_v",
   "PatchMarkedWrite:input_show": !0,
@@ -100,10 +100,13 @@
 }
 
 // PATCH holding Dzw
+`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_5*content;D ;<p> </p>`
 {
   "PatchChild:BranchScopes:#text/0": [{
-    "PatchText:#text/0": "d"
-  }, 1],
+      "PatchText:#text/0": "d"
+    },
+    ["packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_5*content", "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_1*content"]
+  ],
   "PatchMarkedWrite:input_v": 3,
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_0_input_v#3/subscribers": "input_v",
   "PatchMarkedWrite:input_show": !0,
@@ -111,3 +114,4 @@
   "PatchMarkedWrite:input_items": [1],
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-nested-effects/template.marko_0_input_items#5/subscribers": "input_items"
 }
+;D3w

@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 
 import type { TestConfig } from "../../main.test";
 import { named, rejectAfter, wait } from "../../utils/resolve";
-// Ids in a document's `@catch` stay unique and linked; a patch rendering the
-// body keeps it.
+// Ids in a document's `@catch` stay unique and linked; a successful patch restores the body.
 export const config: TestConfig = {
   patches: true,
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   equivalent: false,
   steps: () => [
     { promise: rejectAfter(new Error("initial")) },

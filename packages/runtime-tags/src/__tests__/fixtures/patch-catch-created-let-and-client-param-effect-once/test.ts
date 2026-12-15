@@ -17,14 +17,16 @@ const effectRuns = (count: number) =>
 // flush's setup render of it must not run it again.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { msg: "m1" },
     { msg: "m1", error: "x" },
     effectRuns(1),
     { msg: "m2", error: "x" },
-    effectRuns(1),
-    click,
     effectRuns(2),
+    click,
+    effectRuns(3),
   ],
 };
 

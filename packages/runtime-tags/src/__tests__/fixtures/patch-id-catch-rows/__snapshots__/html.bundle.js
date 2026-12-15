@@ -11,17 +11,17 @@ var field_default = _template("b", (input) => {
 
 // template.marko
 _shells({
-	a3: "a3;D ;<p> </p>",
-	a4: [[[["Pa", "a3"]]], ";b%;<!><!><!>"],
+	a4: "a4;D ;<p> </p>",
+	a2: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
 	a1: [[
 		[],
 		[],
 		["a>", $setup]
 	]],
 	a: "a; b%;<h1>Fields</h1><!><!>",
-	a2: [[[[
+	a3: [[[[
 		"Ta",
-		"a4",
+		"a2",
 		"a1"
 	]]], ";b%;<!><!><!>"]
 });
@@ -58,12 +58,12 @@ var template_default = _template("a", (input) => {
 				_: _scope_with_id($scope1_id),
 				a: _existing_scope($childScope)
 			});
-		}, 0, "a1");
+		}, 0, "a1", "a2");
 		_scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			h: $wi__input_rows && _unfilled_if($scope0_reason, 0) && $for_content__row_promise__closures
 		});
-	}, "key", $scope0_id, "b", 1, 1, 1, 0, 0, "a2", $scope0_reason, 0);
+	}, "key", $scope0_id, "b", 1, 1, 1, 0, 0, "a3", $scope0_reason, 0);
 	_patch_write($scope0_id, "wf", heading, 1);
 	_scope($scope0_id, { f: heading });
 }, 1);

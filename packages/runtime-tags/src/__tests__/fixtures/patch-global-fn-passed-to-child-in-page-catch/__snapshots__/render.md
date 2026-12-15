@@ -15,7 +15,8 @@
 ```
 ## Change
 ```
-UPDATE: em::text "pkm" => "qkm"
+REMOVE: em
+INSERT: em
 ```
 
 # Update assertText
@@ -28,7 +29,8 @@ UPDATE: em::text "pkm" => "qkm"
 ```
 ## Change
 ```
-UPDATE: em::text "qkm" => "qmi"
+REMOVE: em
+INSERT: em
 ```
 
 # Update assertText
@@ -41,7 +43,8 @@ UPDATE: em::text "qkm" => "qmi"
 ```
 ## Change
 ```
-UPDATE: em::text "qmi" => "rft"
+REMOVE: em
+INSERT: em
 ```
 
 # Update assertText

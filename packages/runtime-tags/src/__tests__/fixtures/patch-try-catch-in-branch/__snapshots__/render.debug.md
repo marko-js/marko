@@ -67,3 +67,16 @@ INSERT: main > b
 ```
 
 # Update `{"show":true,"message":"back"}`
+```html
+<main>
+  <em>
+    back
+  </em>
+</main>
+```
+## Change
+```
+REMOVE: main > b
+INSERT: main > em
+UPDATE: main > em::text "" => "back"
+```

@@ -39,11 +39,11 @@ function boom(error) {
 }
 const $setup = [[[
 	"Ta",
-	"b4",
+	"b3",
 	"b2"
 ]]];
 _shells({
-	b4: "b4;D ;<p> </p>",
+	b3: "b3;D ;<p> </p>",
 	b2: [[
 		[],
 		[],
@@ -76,10 +76,10 @@ var template_default = _template("b", (input) => {
 			_: _scope_with_id($scope0_id),
 			b: _existing_scope($childScope)
 		}), $cg__input_label && "b0");
-	}, 0, "b2");
+	}, 0, "b2", "b3");
 	_scope($scope0_id, {
 		d: input.label,
 		f: _write_if($scope0_reason, 0) && $input_label__closures,
 		g: $wi__input_error && _unfilled_if($scope0_reason, 1) && $input_error__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "b3", "d");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "b4", "d");
 }, 1);

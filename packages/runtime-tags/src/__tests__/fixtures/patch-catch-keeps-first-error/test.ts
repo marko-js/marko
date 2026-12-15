@@ -4,10 +4,11 @@ const click = (container: Document) => {
   container.querySelector("button")!.click();
 };
 
-// A child a `@catch` renders reads its error's message, the page's state and a param: later
-// patches, throwing another error or not, keep the first message as count and label update.
+// A new failure replaces the error while the counter outside the try stays live.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { fail: false, msg: "a", label: "L1" },
     { fail: true, msg: "b", label: "L2" },

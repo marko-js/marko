@@ -1,6 +1,6 @@
 // tags/panel.marko
 const $catch_content__input_label__OR__err_message = /*@__PURE__*/ _or(6, ($scope) => _text($scope.b, `${$scope._.d}: ${$scope.f}`), "b2");
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, $catch_content__input_label__OR__err_message, "b1", 0, "b6", 0);
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, $catch_content__input_label__OR__err_message, "b1", 0, "b7", 0);
 const $catch_content__n = /*@__PURE__*/ _fill_let("b3", 7, ($scope) => _text($scope.c, $scope.h));
 const $catch_content__setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
 	$catch_content__n($scope, +$scope.h + 1);

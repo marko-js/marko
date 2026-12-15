@@ -107,10 +107,10 @@ LOG "detail" "n2"
 ```html
 <main>
   <b>
-    SHOWN_x
+    SHOWN_y
   </b>
   <b>
-    SHOWN_x
+    SHOWN_y
   </b>
   <i>
     n2
@@ -122,20 +122,31 @@ LOG "detail" "n2"
 ```
 ## Change
 ```
+REMOVE: main > b
+REMOVE: main > b
 REMOVE: main > i
+REMOVE: main > i
+INSERT: main > b:nth-of-type(1)
+INSERT: main > b:nth-of-type(2)
+INSERT: main > i
+UPDATE: main > i::text " " => "n2"
+```
+## Console
+```
+LOG "detail" "n2"
 ```
 
 # Update `{"error":{},"detail":"c"}`
 ```html
 <main>
   <b>
-    SHOWN_x
+    SHOWN_z
   </b>
   <i>
     c
   </i>
   <b>
-    SHOWN_x
+    SHOWN_z
   </b>
   <i>
     n2
@@ -147,10 +158,16 @@ REMOVE: main > i
 ```
 ## Change
 ```
-INSERT: main > i:nth-of-type(1)
-UPDATE: main > i:nth-of-type(1)::text " " => "c"
+REMOVE: main > b
+REMOVE: main > b
+REMOVE: main > i
+INSERT: main > b:nth-of-type(1), main > i:nth-of-type(1)
+INSERT: main > b:nth-of-type(2)
+INSERT: main > i:nth-of-type(2)
+UPDATE: main > i:nth-of-type(2)::text " " => "n2"
 ```
 ## Console
 ```
 LOG "detail" "c"
+LOG "detail" "n2"
 ```

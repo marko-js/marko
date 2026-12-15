@@ -20,6 +20,9 @@
 ## Change
 ```
 UPDATE: body[data-label] "a" => "b"
+UPDATE: body[data-label] "b" => "b"
+REMOVE: div
+INSERT: div
 ```
 
 # Update assertLabel
@@ -35,6 +38,9 @@ UPDATE: body[data-label] "a" => "b"
 ## Change
 ```
 UPDATE: body[data-label] "b" => "c"
+UPDATE: body[data-label] "c" => "c"
+REMOVE: div
+INSERT: div
 ```
 
 # Update assertLabel

@@ -1,13 +1,13 @@
 // template.marko
 _shells({
 	a1: "a1",
-	a3: "a3;D%c%;<em><!>.<!></em>",
-	a4: [[[["Pa", "a3"]]], ";b%;<!><!><!>"],
+	a4: "a4;D%c%;<em><!>.<!></em>",
+	a2: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
 	a: "a !a6;D%b ;<main><!><button>interactive</button></main>",
 	a5: "a5; ;<section></section>",
-	a2: [[[[
+	a3: [[[[
 		"Ta",
-		"a4",
+		"a2",
 		"a1"
 	]]], ";b%;<!><!><!>"]
 });
@@ -37,12 +37,12 @@ var template_default = _template("a", (input) => {
 				const $scope5_id = _scope_id();
 				_html(`<b>${_text_mark($scope5_id, "a", err.message, 1, 4, 0)}</b>`);
 				_scope($scope5_id, {});
-			}, 0, "a1");
+			}, 0, "a1", "a2");
 			$wi__input_groups && _scope($scope2_id, {
 				_: _scope_with_id($scope1_id),
 				e: _unfilled_if($scope0_reason, 0) && $for_content2__item_promise__closures
 			});
-		}, 0, $scope1_id, "a", 1, 1, 1, 0, 0, "a2", $scope0_reason, 0);
+		}, 0, $scope1_id, "a", 1, 1, 1, 0, 0, "a3", $scope0_reason, 0);
 		_html(`</section>${_el_mark($scope1_id, "a")}`);
 		_scope($scope1_id, {});
 	}, "id", $scope0_id, "a", 1, 1, 1, 0, 0, "a5", $scope0_reason, 0);

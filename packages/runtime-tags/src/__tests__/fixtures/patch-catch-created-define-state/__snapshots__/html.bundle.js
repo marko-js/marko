@@ -45,7 +45,7 @@ function boom(error) {
 const $LazyChild_withLoadAssets = withLoadAssets(() => lazy_child_default, "b", flush, "_b");
 const $setup = [[[
 	"Ta",
-	"c13",
+	"c12",
 	"c11"
 ]]];
 _shells({
@@ -61,7 +61,7 @@ _shells({
 		[">e>>a>", [[""]]],
 		[">e>>a>b>", $setup$2]
 	], `;${/*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `D l/${_w0}&/${_w1}&/${_w2}&/${_w3}&b`)($LazyBody_content__walks, $ChildBody_content__walks, $OwnBody_content__walks, $Outer_content__walks)};${/*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `<b> </b>${_w0}${_w1}${_w2}${_w3}<!>`)($LazyBody_content__template, $ChildBody_content__template, $OwnBody_content__template, $Outer_content__template)}`],
-	c13: "c13;D ;<p> </p>",
+	c12: "c12;D ;<p> </p>",
 	c: [$setup, ";b%;<!><!><!>"]
 });
 var template_default = _template("c", (input) => {
@@ -163,10 +163,10 @@ var template_default = _template("c", (input) => {
 			d: _existing_scope($childScope7),
 			e: _existing_scope($childScope8)
 		});
-	}, 0, "c11");
+	}, 0, "c11", "c12");
 	_scope($scope0_id, {
 		d: input.label,
 		f: $wi__input_label && $input_label__closures,
 		g: $wi__input_error && _unfilled_if($scope0_reason, 1) && $input_error__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "c12", "d");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "c13", "d");
 }, 1);

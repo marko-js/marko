@@ -1,7 +1,7 @@
 // PATCH
 `a5`
 {
-  ka: {
+  ka: [{
     xh: "b",
     aa$title: "b",
     tb: "b",
@@ -11,8 +11,8 @@
     s: {
       Sa0: 0
     }
-  },
+  }, "a5"],
   xd: "b",
-  Sa6: "d"
+  Sa7: "d"
 }
 ;BgE

@@ -40,7 +40,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}, 0, $scope1_id, "#text/1", 1, 1, 1, 0, 0, "__tests__/template.marko_3*shell", $scope0_reason, 0);
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "__tests__/template.marko_1_input_n#0:3/subscribe", $cg__input_n);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:4"), $cg__input_n && "__tests__/template.marko_1_input_n#0:3/subscribe");
-	}, 0, "__tests__/template.marko_1*content");
+	}, 0, "__tests__/template.marko_1*content", "__tests__/template.marko_2*content");
 	_script($scope0_id, "__tests__/template.marko_0", 0);
 	_scope($scope0_id, {
 		input_n: input.n,

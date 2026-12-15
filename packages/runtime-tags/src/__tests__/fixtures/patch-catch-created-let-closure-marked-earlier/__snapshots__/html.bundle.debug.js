@@ -40,7 +40,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "__tests__/template.marko_1_input_label#0:4/subscribe", $cg__input_label);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:4"), $cg__input_label && "__tests__/template.marko_1_input_label#0:4/subscribe", $wg__input_label);
 		$wg__input_label || _resume_branch($scope1_id);
-	}, 0, "__tests__/template.marko_1*content");
+	}, 0, "__tests__/template.marko_1*content", "__tests__/template.marko_2*content");
 	_try($scope0_id, "#text/1", () => {
 		const $scope4_reason = _scope_reason();
 		const $scope4_id = _scope_id();
@@ -62,7 +62,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_: _scope_with_id($scope0_id),
 			"ClosureSignalIndex:input_label/7": $wi__input_label && 1
 		}, "__tests__/template.marko", "12:4", { q: "13:10" }), $cg__input_label && "__tests__/template.marko_3_input_label#0:4/subscribe");
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_4*content");
 	_scope($scope0_id, {
 		input_label: input.label,
 		"ClosureScopes:input_label/7": $wi__input_label && $input_label__closures,

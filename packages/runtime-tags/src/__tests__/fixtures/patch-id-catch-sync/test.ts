@@ -7,6 +7,7 @@ import { named } from "../../utils/resolve";
 // then a field: the throw leaves its call without popping its hop.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   equivalent: false,
   steps: [
     { rows: [{ id: 1 }] },

@@ -34,6 +34,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_fill_global_subscribe("__tests__/template.marko_2_$global_label#0:8", $scope2_id);
 		_script($scope2_id, "__tests__/template.marko_2_$global_label#0:8_err#2");
 		_scope($scope2_id, { err }, "__tests__/template.marko", "6:4", { err: "6:11" });
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_1*content");
 	_scope($scope0_id, { "ClosureScopes:input_error/4": $wi__input_error && _unfilled_if($scope0_reason, 0) && $input_error__closures }, "__tests__/template.marko", 0);
 }, 1);

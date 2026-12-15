@@ -4,7 +4,7 @@
   "$global:": {
     brand: "q"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchSetup:": {
         "PatchWrite:input_unit": "km",
@@ -17,7 +17,7 @@
         }
       }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input-in-branch/tags/panel.marko_1*shell"]
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input-in-branch/template.marko_2*content"]
 }
 ;CxI
 
@@ -26,7 +26,7 @@
   "$global:": {
     brand: "r"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchSetup:": {
         "PatchWrite:input_unit": "km",
@@ -39,5 +39,5 @@
         }
       }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input-in-branch/tags/panel.marko_1*shell"]
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input-in-branch/template.marko_2*content"]
 }

@@ -42,7 +42,7 @@ var show_await_default = _template("b", (input) => {
 				}
 			}, $scope3_id, "b", 1, _write_guard($scope3_reason, 0), 1, 0, 0, ["b1"]);
 			_scope($scope3_id, { _: _scope_with_id($scope1_id) });
-		}, 0, "b2");
+		}, 0, "b2", "b3");
 		_html(`<p>${_text_mark($scope1_id, "b", x, $wg__input_promise, $scope0_reason, 0)}</p>`);
 		_scope($scope1_id, {
 			d: x,

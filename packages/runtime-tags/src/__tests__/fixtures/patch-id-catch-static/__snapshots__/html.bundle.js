@@ -145,6 +145,6 @@ var template_default = _template("a", (input) => {
 			_scope($scope9_id, {});
 		}, 0, $scope2_id, "d", 1, 1, 1, 0, 0, "a9", 0, 0);
 		_scope($scope2_id, {});
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_scope($scope0_id, { e: $wi__input_promise && _unfilled_if($scope0_reason, 0) && $input_promise__closures });
 }, 1);

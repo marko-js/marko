@@ -26,12 +26,12 @@ var tiny_label_default = /*@__PURE__*/ _template("d", $template, "D l", 0, $inpu
 // template.marko
 const $catch_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(1, 0, ($_) => $catch_content__v);
 const $catch_content__input_big__OR__input_label = /*@__PURE__*/ _or(4, ($scope) => $catch_content__dynamicTag($scope, $scope._.d ? huge_label_default : tiny_label_default, ($_) => ({ label: $scope._.e })), "a3");
-const $catch_content__input_big = /*@__PURE__*/ _closure_get(6, $catch_content__input_big__OR__input_label, "a1", 0, "a6", 0);
+const $catch_content__input_big = /*@__PURE__*/ _closure_get(6, $catch_content__input_big__OR__input_label, "a1", 0, "a7", 0);
 const $catch_content__setup = ($scope) => {
 	$catch_content__input_big($scope);
 	$catch_content__input_label($scope);
 };
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(7, $catch_content__input_big__OR__input_label, "a2", 0, "a7", 0);
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(7, $catch_content__input_big__OR__input_label, "a2", 0, "a8", 0);
 const $catch_content__v = _fill_var_resume("a0", ($scope, v) => _text($scope.d, v));
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
 const $catch_content = _content$1("a5", "<b> </b><!><i> </i>", "D l1bD ", $catch_content__setup, $catch_content__$params);

@@ -4,14 +4,14 @@
   $: {
     brand: "q"
   },
-  ka: {
+  ka: [{
     ta: "qearly",
     s: {
       i: "a1",
       wd: "early",
       de: "a0"
     }
-  }
+  }, "a3"]
 }
 ;BgE
 
@@ -20,12 +20,12 @@
   $: {
     brand: "r"
   },
-  ka: {
+  ka: [{
     ta: "rearly",
     s: {
       i: "a1",
       wd: "early",
       de: "a0"
     }
-  }
+  }, "a3"]
 }

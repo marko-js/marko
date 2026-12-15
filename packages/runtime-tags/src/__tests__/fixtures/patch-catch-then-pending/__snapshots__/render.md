@@ -30,9 +30,9 @@ INSERT: main > p
 # Update `{"promise":{"value":2},"detail":"c"}`
 ```html
 <main>
-  <p>
-    c
-  </p>
+  <span>
+    ok
+  </span>
   <button>
     0
   </button>
@@ -40,5 +40,6 @@ INSERT: main > p
 ```
 ## Change
 ```
-UPDATE: main > p::text "b" => "c"
+REMOVE: main > p
+INSERT: main > span
 ```

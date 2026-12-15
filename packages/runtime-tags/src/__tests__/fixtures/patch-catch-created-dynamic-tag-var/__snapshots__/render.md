@@ -37,10 +37,10 @@ INSERT: b, em, i
 ```
 ## Change
 ```
+REMOVE: b
 REMOVE: em
-INSERT: b:nth-of-type(2)
-UPDATE: b:nth-of-type(2)::text " " => "c"
-UPDATE: i::text "b!" => "c?"
+REMOVE: i
+INSERT: b:nth-of-type(1), b:nth-of-type(2), i
 ```
 
 # Update `{"fail":true,"label":"d","big":false}`
@@ -57,6 +57,8 @@ UPDATE: i::text "b!" => "c?"
 ```
 ## Change
 ```
-UPDATE: b:nth-of-type(2)::text "c" => "d"
-UPDATE: i::text "c?" => "d?"
+REMOVE: b
+REMOVE: b
+REMOVE: i
+INSERT: b:nth-of-type(1), b:nth-of-type(2), i
 ```

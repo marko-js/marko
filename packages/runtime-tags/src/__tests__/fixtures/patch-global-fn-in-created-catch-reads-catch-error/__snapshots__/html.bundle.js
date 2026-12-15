@@ -36,6 +36,6 @@ var template_default = _template("a", (input) => {
 			d: ($ui__err_message || _unfilled_if()) && err?.message,
 			e: ($ui__err_message || _unfilled_if()) && fmt
 		});
-	}, 0, "a3");
+	}, 0, "a3", "a4");
 	_scope($scope0_id, { e: $wi__input_early && _unfilled_if($scope0_reason, 0) && $input_early__closures });
 }, 1);

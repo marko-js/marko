@@ -63,3 +63,46 @@ UPDATE: main > button::text "0" => "1"
 ```
 
 # Update `{"error":{"status":500,"items":["SHOWN_z"]}}`
+```html
+<main>
+  <i>
+    failed
+  </i>
+  <span>
+    SHOWN_z
+  </span>
+  <button>
+    1
+  </button>
+</main>
+```
+## Change
+```
+REMOVE: main > b
+REMOVE: main > span
+REMOVE: main > span
+INSERT: main > i, main > span
+```
+## Console
+```
+LOG "mounted"
+```
+
+# Update
+```html
+<main>
+  <p>
+    ok
+  </p>
+  <button>
+    1
+  </button>
+</main>
+```
+## Change
+```
+REMOVE: main > i
+REMOVE: main > span
+INSERT: main > p
+UPDATE: main > p::text " " => "ok"
+```

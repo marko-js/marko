@@ -8,6 +8,18 @@
 ```
 
 # Update `{"$global":{"data":{"filters":{"fail":true,"label":"b","reject":true}}}}`
+```html
+<div>
+  <button>
+    b
+  </button>
+</div>
+```
+## Change
+```
+REMOVE: div
+INSERT: div
+```
 
 ## Patch rejected (navigate)
 
@@ -21,7 +33,8 @@
 ```
 ## Change
 ```
-UPDATE: div > button::text "a" => "c"
+REMOVE: div
+INSERT: div
 ```
 
 # Update `{"$global":{"data":{"filters":{"fail":true,"label":"d"}}}}`
@@ -34,5 +47,6 @@ UPDATE: div > button::text "a" => "c"
 ```
 ## Change
 ```
-UPDATE: div > button::text "c" => "d"
+REMOVE: div
+INSERT: div
 ```

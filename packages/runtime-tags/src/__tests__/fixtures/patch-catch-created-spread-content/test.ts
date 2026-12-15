@@ -8,6 +8,8 @@ const click = (document: Document) => {
 // created catch renders it, kept current through later patches, throwing or not.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { fail: false, label: "a" },
     { fail: true, label: "b" },

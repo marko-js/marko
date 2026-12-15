@@ -11,7 +11,7 @@
           "PatchAttr:#input/2 aria-describedby": $
         }
       },
-      "PatchCatch:#text/2": {}
+      "PatchCatch:#text/2": [{}, _.d = "packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-sync/tags/a-tag.marko_2*content"]
     },
     "PatchChild:#childScope/1": {
       "PatchSetup:": {
@@ -31,13 +31,13 @@
           "PatchAttr:#input/2 aria-describedby": $
         }
       },
-      "PatchCatch:#text/2": {}
+      "PatchCatch:#text/2": [{}, _.d]
     },
     "PatchChild:#childScope/1": {
       "PatchSetup:": {
-        "PatchAttr:#label/0 for": _.d = "sM_-2-childScope1_1-uid",
+        "PatchAttr:#label/0 for": _.e = "sM_-2-childScope1_1-uid",
         "PatchText:#text/1": "row 2",
-        "PatchAttr:#input/2 id": _.d,
+        "PatchAttr:#input/2 id": _.e,
         "PatchAttr:#input/2 aria-describedby": $
       }
     }

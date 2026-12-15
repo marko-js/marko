@@ -1,11 +1,11 @@
 // PATCH
-[`a1`, `a3`]
+[`a1`, `a4`]
 {
-  ka: {
+  ka: [{
     ta: "Error: SHOWN_message"
-  },
-  kb: {
+  }, "a1"],
+  kb: [{
     ta: "SHOWN_message"
-  }
+  }, "a4"]
 }
-;CwY
+;Cwo

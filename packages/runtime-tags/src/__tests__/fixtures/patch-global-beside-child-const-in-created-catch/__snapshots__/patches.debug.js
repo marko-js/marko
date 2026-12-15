@@ -4,7 +4,7 @@
   "$global:": {
     brand: "q"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "qkm",
       "PatchSetup:": {
@@ -12,7 +12,7 @@
         "PatchWrite:unit": "km"
       }
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-child-const-in-created-catch/template.marko_2*content"]
 }
 ;CAM
 
@@ -21,7 +21,7 @@
   "$global:": {
     brand: "r"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "rkm",
       "PatchSetup:": {
@@ -29,5 +29,5 @@
         "PatchWrite:unit": "km"
       }
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-beside-child-const-in-created-catch/template.marko_2*content"]
 }

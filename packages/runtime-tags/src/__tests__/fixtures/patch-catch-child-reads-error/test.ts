@@ -7,13 +7,11 @@ const click = (container: Document) => {
   container.querySelector("button")!.click();
 };
 
-// A child a `@catch` renders reads its error, the page's state and a param: the first error stays
-// through later patches (throwing again, or rendering the body), before and after a click.
+// A child in the catch receives the latest error, outer state and parameter.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later
-  // input lacks.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { label: "a" },
     { error: error("1"), label: "b" },

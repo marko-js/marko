@@ -19,7 +19,8 @@
 ```
 ## Change
 ```
-UPDATE: i::text "a" => "L"
+REMOVE: i
+INSERT: i
 ```
 
 # Update `{"failA":true,"failB":false,"fail":true,"label":"X"}`
@@ -46,8 +47,9 @@ ERROR Error: client
 ```
 ## Change
 ```
+REMOVE: i
 REMOVE: p
-UPDATE: i::text "L" => "M"
+INSERT: i
 INSERT: .q, em
 ```
 ## Console

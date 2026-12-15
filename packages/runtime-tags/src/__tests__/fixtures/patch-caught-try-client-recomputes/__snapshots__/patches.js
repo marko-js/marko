@@ -1,7 +1,7 @@
 // PATCH
-[`a5`, `a11`]
+[`a5`, `a12`]
 {
-  ka: {
+  ka: [{
     xg: "early",
     ta: "aearly",
     s: {
@@ -14,31 +14,31 @@
       xd: 1
     },
     td: "a1"
-  },
-  kb: {
+  }, "a5"],
+  kb: [{
     xg: "late",
     ta: "alate",
     s: {
-      zb: "a6",
-      Sa7: 0,
-      Sa8: 0
+      zb: "a7",
+      Sa8: 0,
+      Sa9: 0
     },
     cb: {
       xc: "a",
       xd: 1
     },
     td: "a1"
-  },
+  }, "a12"],
   xe: "a",
-  Sa12: "e",
+  Sa14: "e",
   xf: 1,
-  Sa13: "f"
+  Sa15: "f"
 }
-;DRI
+;DQo
 
-// PATCH holding DRI
+// PATCH holding DQo
 {
-  ka: {
+  ka: [{
     xg: "early",
     ta: "bearly",
     s: {
@@ -51,30 +51,30 @@
       xd: 1
     },
     td: "b1"
-  },
-  kb: {
+  }, "a5"],
+  kb: [{
     xg: "late",
     ta: "blate",
     s: {
-      zb: "a6",
-      Sa7: 0,
-      Sa8: 0
+      zb: "a7",
+      Sa8: 0,
+      Sa9: 0
     },
     cb: {
       xc: "b",
       xd: 1
     },
     td: "b1"
-  },
+  }, "a12"],
   xe: "b",
-  Sa12: "e",
+  Sa14: "e",
   xf: 1,
-  Sa13: "f"
+  Sa15: "f"
 }
 
-// PATCH holding DRI
+// PATCH holding DQo
 {
-  ka: {
+  ka: [{
     xg: "early",
     ta: "bearly",
     s: {
@@ -87,23 +87,23 @@
       xd: 2
     },
     td: "b2"
-  },
-  kb: {
+  }, "a5"],
+  kb: [{
     xg: "late",
     ta: "blate",
     s: {
-      zb: "a6",
-      Sa7: 0,
-      Sa8: 0
+      zb: "a7",
+      Sa8: 0,
+      Sa9: 0
     },
     cb: {
       xc: "b",
       xd: 2
     },
     td: "b2"
-  },
+  }, "a12"],
   xe: "b",
-  Sa12: "e",
+  Sa14: "e",
   xf: 2,
-  Sa13: "f"
+  Sa15: "f"
 }

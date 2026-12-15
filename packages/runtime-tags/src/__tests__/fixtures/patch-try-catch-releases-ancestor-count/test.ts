@@ -5,6 +5,7 @@ import { navigate, rejectAfter, resolveAfter } from "../../utils/resolve";
 // outer `@placeholder`: the placeholder stays up until that await settles.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { a: Promise.resolve("a1"), b: Promise.resolve("b1") },
     navigate(

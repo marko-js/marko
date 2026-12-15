@@ -111,7 +111,7 @@ var template_default = _template("a", (input) => {
 			n: $wi__input_v && ($ui__input_v2 || $ui__input_show) && $catch_content__w__closures,
 			d: _existing_scope($childScope)
 		}), $cg__input_v && "a16"), $cg__input_show && "a17"), $cg__input_items && "a18");
-	}, 0, "a6");
+	}, 0, "a6", "a4");
 	_scope($scope0_id, {
 		d: input.v,
 		e: input.show,

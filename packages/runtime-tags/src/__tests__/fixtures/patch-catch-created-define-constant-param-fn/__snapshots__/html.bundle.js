@@ -48,6 +48,6 @@ var template_default = _template("a", (input) => {
 		D.content({ on: true });
 		_patch_child_end();
 		_scope($scope3_id, { b: _existing_scope($childScope) });
-	}, 0, "a1");
+	}, 0, "a1", "a2");
 	_scope($scope0_id, { e: $wi__input_error && _unfilled_if($scope0_reason, 0) && $input_error__closures });
 }, 1);

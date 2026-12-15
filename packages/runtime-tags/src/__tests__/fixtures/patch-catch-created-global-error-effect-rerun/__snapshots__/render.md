@@ -31,7 +31,8 @@ LOG "effect" "g1" "Error: x"
 ```
 ## Change
 ```
-UPDATE: em::text "g1" => "g2"
+REMOVE: em
+INSERT: em
 ```
 ## Console
 ```

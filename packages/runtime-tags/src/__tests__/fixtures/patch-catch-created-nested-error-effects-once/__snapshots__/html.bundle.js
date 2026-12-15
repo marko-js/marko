@@ -91,7 +91,7 @@ var panel_default = _template("b", (input) => {
 			h: $wi__err_message && $catch_content__message__closures,
 			c: _existing_scope($childScope)
 		});
-	}, 0, "b3");
+	}, 0, "b3", "b4");
 	_scope($scope0_id, {
 		d: $wi__input_label && $ui__input_error__OR__input_label && input.error,
 		e: $wi__input_error && $ui__input_error__OR__input_label && input.label,

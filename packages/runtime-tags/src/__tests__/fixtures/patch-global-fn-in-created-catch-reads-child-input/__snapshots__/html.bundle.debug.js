@@ -60,6 +60,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		panel_default({ unit: "km" });
 		_patch_child_end();
 		_scope($scope2_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", "6:4");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_1*content");
 	_scope($scope0_id, { "ClosureScopes:input_early/4": $wi__input_early && _unfilled_if($scope0_reason, 0) && $input_early__closures }, "__tests__/template.marko", 0);
 }, 1);

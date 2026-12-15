@@ -13,7 +13,8 @@
 ```
 ## Change
 ```
-UPDATE: i::text "a" => "L"
+REMOVE: i
+INSERT: i
 ```
 
 # Update `{"failA":true,"show":true,"label":"M","outer":{"value":"x"},"inner":{"value":"y"}}`
@@ -34,7 +35,8 @@ UPDATE: i::text "a" => "L"
 ```
 INSERT: ::text("loading")
 REMOVE: ::text("loading")
-UPDATE: i::text "L" => "M"
+REMOVE: i
+INSERT: i
 INSERT: .q, em
 ```
 ## Console

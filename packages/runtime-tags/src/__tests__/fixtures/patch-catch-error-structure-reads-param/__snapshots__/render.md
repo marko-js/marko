@@ -19,22 +19,25 @@ INSERT: b
 
 # Update `{"error":{"status":500},"label":"c"}`
 ```html
-<b>
+<i>
   c
-</b>
+</i>
 ```
 ## Change
 ```
-UPDATE: b::text "b" => "c"
+REMOVE: b
+INSERT: i
 ```
 
 # Update `{"label":"d"}`
 ```html
-<b>
-  d
-</b>
+<p>
+  ok
+</p>
 ```
 ## Change
 ```
-UPDATE: b::text "c" => "d"
+REMOVE: i
+INSERT: p
+UPDATE: p::text " " => "ok"
 ```

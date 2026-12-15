@@ -40,13 +40,15 @@ UPDATE: button::text@2 "0" => "1"
 # Update `{"error":{},"label":"c"}`
 ```html
 <b>
-  SHOWN_x
+  SHOWN_y
 </b>
 <button>
-  c:1
+  c:0
 </button>
 ```
 ## Change
 ```
-UPDATE: button::text@0 "b" => "c"
+REMOVE: b
+REMOVE: button
+INSERT: b, button
 ```

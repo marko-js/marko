@@ -1,9 +1,9 @@
 // PATCH
-[`a1`, `a2 Ta=a3=a1;b%;<!><!><!>`, `a3,<p>Ready</p>`]
+[`a1`, `a3 Ta=a2=a1;b%;<!><!><!>`, `a2,<p>Ready</p>`]
 {
   ba: [{
-    ka: {}
-  }, "a2"]
+    ka: [{}, "a1"]
+  }, "a3"]
 }
 ;CQ4
 
@@ -15,20 +15,22 @@
 // PATCH holding CQ4
 {
   ba: [{
-    cAa: [{}, 1]
-  }, "a2"]
+    cAa: [{},
+      ["a2", "a1"]
+    ]
+  }, "a3"]
 }
 
 // PATCH holding CQ4
 {
   ba: [{
-    ka: {}
-  }, "a2"]
+    ka: [{}, "a1"]
+  }, "a3"]
 }
 
 // PATCH holding CQ4
 {
   ba: [{
-    ka: {}
-  }, "a2"]
+    ka: [{}, "a1"]
+  }, "a3"]
 }

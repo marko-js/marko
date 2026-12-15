@@ -23,7 +23,7 @@ const $input_v = /*@__PURE__*/ _const(5, ($scope) => {
 });
 
 // tags/panel.marko
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $input_v($scope.a, $scope._.d), "c0", 0, "c3", 0);
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $input_v($scope.a, $scope._.d), "c0", 0, "c4", 0);
 const $catch_content__setup = ($scope) => {
 	$catch_content__input_label($scope);
 	$setup($scope.a);

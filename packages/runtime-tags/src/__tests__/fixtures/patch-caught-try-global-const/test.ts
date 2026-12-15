@@ -5,6 +5,7 @@ import { navigate } from "../../utils/resolve";
 // not serialize: a patch changing the key updates the `@catch`, as a fresh render shows it.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { $global: { data: { filters: { on: false, fail: true } } } },
     navigate(() => ({

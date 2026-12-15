@@ -1,12 +1,12 @@
 // PATCH
 `a2`
 {
-  ka: {
+  ka: [{
     ta: "L",
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   bb: 0,
   xe: "L",
   Sa12: "e"
@@ -14,49 +14,49 @@
 ;DAM
 
 // PATCH holding DAM
-[`a8 !a4`, `a9 Ta=a10=a8;b%;<!><!><!>`, `a10;D ;<p> </p>`]
+[`a9 !a5`, `a11 Ta=a10=a9;b%;<!><!><!>`, `a10;D ;<p> </p>`]
 {
-  ka: {
+  ka: [{
     ta: "M",
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   bb: [{
-    ka: {
+    ka: [{
       tc: "M",
       s: {
-        Sa5: 0
+        Sa6: 0
       },
       o: {
-        Fa6: "M"
+        Fa7: "M"
       }
-    }
-  }, "a9"],
+    }, "a9"]
+  }, "a11"],
   xe: "M",
   Sa12: "e"
 }
-;DTo
+;DS4
 
-// PATCH holding DTo
+// PATCH holding DS4
 {
-  ka: {
+  ka: [{
     ta: "N",
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   bb: [{
-    ka: {
+    ka: [{
       tc: "N",
       s: {
-        Sa5: 0
+        Sa6: 0
       },
       o: {
-        Fa6: "N"
+        Fa7: "N"
       }
-    }
-  }, "a9"],
+    }, "a9"]
+  }, "a11"],
   xe: "N",
   Sa12: "e"
 }

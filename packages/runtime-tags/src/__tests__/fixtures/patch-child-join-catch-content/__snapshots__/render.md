@@ -74,18 +74,21 @@ UPDATE: em:nth-of-type(1)::text "yk" => "ykk"
 ```
 ## Change
 ```
-UPDATE: em:nth-of-type(1)::text "ykk" => "zkk"
-UPDATE: em:nth-of-type(2)::text "yq" => "zr"
+REMOVE: em
+REMOVE: em
+INSERT: em:nth-of-type(1)
+UPDATE: em:nth-of-type(1)::text " " => "zkk"
+INSERT: em:nth-of-type(2)
 ```
 
 # Update `{"a":"w","b":"s","fail":false}`
 ```html
-<em>
-  wkk
-</em>
-<em>
-  ws
-</em>
+<p>
+  ok
+</p>
+<p>
+  ok
+</p>
 <button
   class="n"
 >
@@ -94,6 +97,10 @@ UPDATE: em:nth-of-type(2)::text "yq" => "zr"
 ```
 ## Change
 ```
-UPDATE: em:nth-of-type(1)::text "zkk" => "wkk"
-UPDATE: em:nth-of-type(2)::text "zr" => "ws"
+REMOVE: em
+REMOVE: em
+INSERT: p:nth-of-type(1)
+UPDATE: p:nth-of-type(1)::text " " => "ok"
+INSERT: p:nth-of-type(2)
+UPDATE: p:nth-of-type(2)::text " " => "ok"
 ```

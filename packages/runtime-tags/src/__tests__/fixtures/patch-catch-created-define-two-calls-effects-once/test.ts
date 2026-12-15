@@ -16,6 +16,8 @@ const effectRuns = (runs: Record<string, number>) =>
 // passes the body client state, and its effect and its rows' run once per call.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     {},
     { error: new Error("x") },

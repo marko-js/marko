@@ -11,5 +11,6 @@ const page = (label: string, late?: true) => ({
 // later `$global` changes; a read beside client state subscribes as it renders.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [page("a"), page("b", true), page("c", true)],
 };

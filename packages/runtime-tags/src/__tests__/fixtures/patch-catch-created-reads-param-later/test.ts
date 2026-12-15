@@ -1,12 +1,10 @@
 import type { TestConfig } from "../../main.test";
 
-// A `@catch` a patch created reads a param a later patch changes while the
-// `<try>` stays caught; a patch rendering the body keeps it.
+// Each navigation supplies the parameter for the branch it renders.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later
-  // input lacks.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { msg: "a" },
     { fail: true, msg: "b" },

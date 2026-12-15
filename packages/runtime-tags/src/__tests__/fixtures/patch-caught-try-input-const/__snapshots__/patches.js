@@ -1,25 +1,25 @@
 // PATCH
 `a2`
 {
-  ka: {
+  ka: [{
     ta: "b",
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   xf: "b",
-  Sa3: "f"
+  Sa4: "f"
 }
 ;BgE
 
 // PATCH holding BgE
 {
-  ka: {
+  ka: [{
     ta: "c",
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   xf: "c",
-  Sa3: "f"
+  Sa4: "f"
 }

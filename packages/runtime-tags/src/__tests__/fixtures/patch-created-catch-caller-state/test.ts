@@ -8,6 +8,8 @@ const click = (container: Document) => {
 // client state: the server data instance's created branch subscribes its owner's value.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { detail: "a" },
     click,

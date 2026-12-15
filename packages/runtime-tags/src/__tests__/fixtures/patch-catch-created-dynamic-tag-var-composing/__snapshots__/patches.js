@@ -1,7 +1,7 @@
 // PATCH
 [`a5`, `b`]
 {
-  ka: {
+  ka: [{
     ta: "SHOWN_message",
     fb: ["b", 0, 0, "a0"],
     cAb: {
@@ -15,18 +15,18 @@
       Sa1: 0,
       Sa2: 0
     }
-  },
+  }, "a5"],
   xd: !0,
-  Sa6: "d",
+  Sa7: "d",
   xe: "b",
-  Sa7: "e"
+  Sa8: "e"
 }
 ;DQo
 
 // PATCH holding DQo
 `d`
 {
-  ka: {
+  ka: [{
     ta: "SHOWN_message",
     fb: ["d", 0, 0, "a0"],
     cAb: {
@@ -37,17 +37,17 @@
       Sa1: 0,
       Sa2: 0
     }
-  },
+  }, "a5"],
   xd: !1,
-  Sa6: "d",
+  Sa7: "d",
   xe: "c",
-  Sa7: "e"
+  Sa8: "e"
 }
 ;DSo
 
 // PATCH holding DSo
 {
-  ka: {
+  ka: [{
     ta: "SHOWN_message",
     fb: ["b", 0, 0, "a0"],
     cAb: {
@@ -61,9 +61,9 @@
       Sa1: 0,
       Sa2: 0
     }
-  },
+  }, "a5"],
   xd: !0,
-  Sa6: "d",
+  Sa7: "d",
   xe: "d",
-  Sa7: "e"
+  Sa8: "e"
 }

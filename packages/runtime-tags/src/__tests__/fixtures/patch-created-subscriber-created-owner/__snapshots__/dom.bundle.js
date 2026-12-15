@@ -3,7 +3,7 @@ const $template = "<div><!></div>";
 const $input_content_direct = /*@__PURE__*/ _dynamic_tag_content(0);
 
 // tags/child.marko
-const $box_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.b, $scope._._.d), "c0", ($scope) => $scope._._, "c5", 0);
+const $box_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.b, $scope._._.d), "c0", ($scope) => $scope._._, "c6", 0);
 const $box_content__setup = ($scope) => {
 	$box_content__input_label($scope);
 	$box_content__err_message($scope);

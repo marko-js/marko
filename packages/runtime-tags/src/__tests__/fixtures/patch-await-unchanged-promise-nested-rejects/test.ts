@@ -5,5 +5,6 @@ import { flush, wait } from "../../utils/resolve";
 // nothing: its copy renders, so the inner promise's rejection reaches its `@catch`.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [{ fail: false }, wait, flush, { fail: true }, wait, flush],
 };

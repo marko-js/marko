@@ -121,7 +121,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			"ClosureSignalIndex:input_label/8": $wi__input_label && 1
 		}, "__tests__/tags/card.marko", "13:4"), $cg__input_label && "__tests__/tags/card.marko_3_input_label#0:4/subscribe", 0), _client_guard($scope0_reason, 2) && "__tests__/tags/card.marko_3_input_other#0:6/subscribe", 0);
 		_resume_branch($scope3_id);
-	}, 0, "__tests__/tags/card.marko_3*content");
+	}, 0, "__tests__/tags/card.marko_3*content", "__tests__/tags/card.marko_4*content");
 	_scope($scope0_id, {
 		input_label: input.label,
 		input_other: input.other,

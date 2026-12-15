@@ -37,20 +37,20 @@ const $setup$1 = [[[
 	"b2"
 ], [
 	"Tb",
-	"b12",
+	"b7",
 	"b6"
 ]]];
 _shells({
-	b9: "b9;D ;<em> </em>",
-	b10: "b10;D ;<b> </b>",
-	b11: "b11;D ;<em> </em>",
-	b12: [[[["Pa", "b9"]]], ";b%;<!><!><!>"],
+	b10: "b10;D ;<em> </em>",
+	b11: "b11;D ;<b> </b>",
+	b12: "b12;D ;<em> </em>",
+	b7: [[[["Pa", "b10"]]], ";b%;<!><!><!>"],
 	b6: [[
-		[["Pb", "b10"]],
+		[["Pb", "b11"]],
 		[],
 		["a>", $setup$2]
 	]],
-	b13: [[[["Pa", "b11"]]], ";b%;<!><!><!>"],
+	b13: [[[["Pa", "b12"]]], ";b%;<!><!><!>"],
 	b: [$setup$1, ";b%b%;<!><!><!><!>"]
 });
 var card_default = _template("b", (input) => {
@@ -116,7 +116,7 @@ var card_default = _template("b", (input) => {
 			Ci: $wi__input_label && 1
 		}), $cg__input_label && "b3", 0), _client_guard($scope0_reason, 2) && "b4", 0);
 		_resume_branch($scope3_id);
-	}, 0, "b6");
+	}, 0, "b6", "b7");
 	_scope($scope0_id, {
 		e: input.label,
 		g: input.other,
@@ -124,7 +124,7 @@ var card_default = _template("b", (input) => {
 		j: $wi__input_slow && _unfilled_if($scope0_reason, 1) && $input_slow__closures,
 		k: _write_if($scope0_reason, 2) && $input_other__closures,
 		l: $wi__input_failing && _unfilled_if($scope0_reason, 3) && $input_failing__closures
-	}) || (_filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "b7", "e"), _filled_guard($scope0_reason, 2) && _patch_write($scope0_id, "xg", input.other, !_server_guard($scope0_reason, 2)) && _patch_subscribers($scope0_id, "b8", "g"));
+	}) || (_filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "b8", "e"), _filled_guard($scope0_reason, 2) && _patch_write($scope0_id, "xg", input.other, !_server_guard($scope0_reason, 2)) && _patch_subscribers($scope0_id, "b9", "g"));
 });
 
 // template.marko

@@ -5,11 +5,11 @@ function boom(error) {
 }
 const $setup$1 = [[[
 	"Ta",
-	"b8",
+	"b7",
 	"b6"
 ]]];
 _shells({
-	b8: "b8;D ;<p> </p>",
+	b7: "b7;D ;<p> </p>",
 	b6: "b6",
 	b: [$setup$1, ";b%;<!><!><!>"]
 });
@@ -45,13 +45,13 @@ var panel_default = _template("b", (input) => {
 			f: text,
 			_: _scope_with_id($scope0_id)
 		}), $cg__input_label && "b1");
-	}, 0, "b6");
+	}, 0, "b6", "b7");
 	_scope($scope0_id, {
 		d: input.label,
 		e: $wi__input_label && $ui__input_label__OR__input_error && input.error,
 		f: $wi__input_label && $input_label__closures,
 		g: _write_if($scope0_reason, 2) && $ui__input_label__OR__input_error && $input_error__closures
-	}) || (_filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "xd", input.label, !_server_guard($scope0_reason, 1)) && _patch_subscribers($scope0_id, "b7", "d"), _filled_guard($scope0_reason, 2) && _unfilled_if($scope0_reason, 1) && _patch_write($scope0_id, "xe", input.error, !_server_guard($scope0_reason, 2)));
+	}) || (_filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "xd", input.label, !_server_guard($scope0_reason, 1)) && _patch_subscribers($scope0_id, "b8", "d"), _filled_guard($scope0_reason, 2) && _unfilled_if($scope0_reason, 1) && _patch_write($scope0_id, "xe", input.error, !_server_guard($scope0_reason, 2)));
 });
 
 // template.marko

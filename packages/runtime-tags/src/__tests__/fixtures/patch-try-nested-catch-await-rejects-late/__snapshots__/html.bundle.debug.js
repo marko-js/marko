@@ -50,14 +50,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope2_id, "__tests__/template.marko_2_input_detail#0:3/subscribe", 1);
 			_subscribe(_unfilled_if($scope0_reason, 0) && $input_detail__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "7:8"), _client_guard($scope0_reason, 0) && "__tests__/template.marko_2_input_detail#0:3/subscribe", 0);
 			_resume_branch($scope2_id);
-		}, 0, "__tests__/template.marko_2*content");
+		}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_3*content");
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:4");
 	}, void 0, (err) => {
 		const $scope4_reason = _scope_reason();
 		const $scope4_id = _scope_id();
 		_html(`<span>${_text_mark($scope4_id, "#text/0", err.message, 1, 4, 0)}</span>`);
 		_scope($scope4_id, {}, "__tests__/template.marko", "13:6");
-	}, 0, "__tests__/template.marko_4*content");
+	}, 0, "__tests__/template.marko_4*content", "__tests__/template.marko_1*content");
 	_html("</main>");
 	_scope($scope0_id, {
 		input_detail: input.detail,

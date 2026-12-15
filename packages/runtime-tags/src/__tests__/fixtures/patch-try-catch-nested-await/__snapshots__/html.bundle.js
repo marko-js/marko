@@ -1,14 +1,14 @@
 // template.marko
 const $setup = [[[
 	"Ta",
-	"a5",
+	"a3",
 	"a2"
 ]]];
 _shells({
-	a3: "a3;D ;<strong> </strong>",
+	a4: "a4;D ;<strong> </strong>",
 	a2: "a2",
-	a4: [[[["Pb", "a3"]]], ";D l%;<em> </em><!><!>"],
-	a5: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
+	a5: [[[["Pb", "a4"]]], ";D l%;<em> </em><!><!>"],
+	a3: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
 	a: [$setup, ";D%;<main><!></main>"]
 });
 var template_default = _template("a", (input) => {
@@ -40,7 +40,7 @@ var template_default = _template("a", (input) => {
 		const $scope3_id = _scope_id();
 		_html(`<span>${_text_mark($scope3_id, "a", err.message, 1, 4, 0)}</span>`);
 		_scope($scope3_id, {});
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_html("</main>");
 	_scope($scope0_id, {
 		g: _write_if($scope0_reason, 2) && _unfilled_if($scope0_reason, 2) && $input_b__closures,

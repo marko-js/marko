@@ -9,5 +9,6 @@ const click = (container: Document) => {
 // error), so each runs once.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [{ msg: "a" }, click, { fail: true, msg: "b" }],
 };

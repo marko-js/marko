@@ -7,7 +7,7 @@
     show: !0,
     list: [0]
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:unit": "km",
     "PatchBranch:#text/0": [{
       "PatchChild:#childScope/0": {
@@ -24,7 +24,7 @@
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2_$global_unit#0:6 packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2_$global_show#0:9",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2/fmt"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2*content"]
 }
 ;Cxg
 
@@ -36,7 +36,7 @@
     show: !0,
     list: [0]
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:unit": "km",
     "PatchBranch:#text/0": [{
       "PatchChild:#childScope/0": {
@@ -53,7 +53,7 @@
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2_$global_unit#0:6 packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2_$global_show#0:9",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2/fmt"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2*content"]
 }
 
 // PATCH holding Cxg
@@ -64,14 +64,14 @@
     show: !1,
     list: []
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:unit": "mi",
     "PatchBranch:#text/0": 0,
     "PatchSetup:": {
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2_$global_unit#0:6 packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2_$global_show#0:9",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2/fmt"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2*content"]
 }
 
 // PATCH holding Cxg
@@ -82,7 +82,7 @@
     show: !0,
     list: []
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:unit": "mi",
     "PatchBranch:#text/0": [{
       "PatchChild:#childScope/0": {
@@ -99,7 +99,7 @@
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2_$global_unit#0:6 packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2_$global_show#0:9",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2/fmt"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2*content"]
 }
 
 // PATCH holding Cxg
@@ -110,7 +110,7 @@
     show: !0,
     list: []
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:unit": "ft",
     "PatchBranch:#text/0": [{
       "PatchChild:#childScope/0": {
@@ -127,5 +127,5 @@
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2_$global_unit#0:6 packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2_$global_show#0:9",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2/fmt"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-branch-in-created-catch/template.marko_2*content"]
 }

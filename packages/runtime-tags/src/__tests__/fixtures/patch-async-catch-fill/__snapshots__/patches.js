@@ -1,15 +1,15 @@
 // PATCH
-`a2`
+[`a3 Pa=a7;b%;<!><!><!>`, `a7;D ;<em> </em>`, `a2`]
 {
   cAa: 0,
   xf: "second",
-  Sa4: "f",
-  ka: {
+  Sa5: "f",
+  ka: [{
     ta: "second",
     tb: "boom",
     s: {
       Sa0: 0
     }
-  }
+  }, "a2"]
 }
-;CAE
+;CQ4

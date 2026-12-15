@@ -3,12 +3,12 @@ function check(fail) {
 	if (fail) throw new Error("down");
 }
 _shells({
-	a3: "a3;D%b%;<p><!><!></p>",
+	a2: "a2;D%b%;<p><!><!></p>",
 	a1: "a1",
 	a: "a; ;<main></main>",
-	a2: [[[[
+	a3: [[[[
 		"Ta",
-		"a3",
+		"a2",
 		"a1"
 	]]], ";b%;<!><!><!>"]
 });
@@ -31,12 +31,12 @@ var template_default = _template("a", (input) => {
 			const $scope2_id = _scope_id();
 			_html(`Unavailable ${_text_mark($scope2_id, "a", row.key, $wg__input_rows * 2, $scope0_reason, 0)}`);
 			_scope($scope2_id, { _: _scope_with_id($scope1_id) });
-		}, 0, "a1");
+		}, 0, "a1", "a2");
 		_scope($scope1_id, {
 			M: row?.key,
 			f: $wi__input_rows && _unfilled_if($scope0_reason, 0) && $for_content__row_fail__closures
 		});
-	}, "key", $scope0_id, "a", 1, 1, 1, 0, 0, "a2", $scope0_reason, 0);
+	}, "key", $scope0_id, "a", 1, 1, 1, 0, 0, "a3", $scope0_reason, 0);
 	_html(`</main>${_el_mark($scope0_id, "a")}`);
 	_scope($scope0_id, {});
 }, 1);

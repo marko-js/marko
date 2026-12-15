@@ -11,6 +11,7 @@ const click = (document: Document) => {
 // pairs it, so nothing forces its writes; the patch creating a `@catch` writes them.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     {
       label: "a",

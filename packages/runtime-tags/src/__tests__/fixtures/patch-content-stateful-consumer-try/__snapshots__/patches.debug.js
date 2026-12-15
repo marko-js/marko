@@ -3,9 +3,9 @@
 {
   "PatchChild:#childScope/0": {
     "PatchChild:BranchScopes:#text/1": {
-      "PatchCatch:#text/0": {
+      "PatchCatch:#text/0": [{
         "PatchText:#text/0": "boom two"
-      }
+      }, "packages/runtime-tags/src/__tests__/fixtures/patch-content-stateful-consumer-try/template.marko_3*content"]
     }
   },
   "PatchMarkedWrite:input_fail": !0,

@@ -42,7 +42,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`</div>${_el_mark($scope1_id, "#div/0", $scope1_page)}`);
 		_unfilled_if() && _patch_subscribe($scope1_id, "__tests__/template.marko_1_filters_label#0:2/subscribe", 0, 1);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:4");
-	}, 0, "__tests__/template.marko_1*content");
+	}, 0, "__tests__/template.marko_1*content", "__tests__/template.marko_3*content");
 	_fill_global_subscribe("__tests__/template.marko_0_$global_data#6", $scope0_id);
 	_scope($scope0_id, { filters_label: filters?.label }, "__tests__/template.marko", 0, { filters_label: ["filters.label", "4:8"] }) || _patch_write($scope0_id, "PatchMarkedWrite:filters_label", filters?.label) && _patch_subscribers($scope0_id, "__tests__/template.marko_0_filters_label#2/subscribers", "filters_label");
 }, 1);

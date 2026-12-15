@@ -65,7 +65,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			"#childScope/0": _existing_scope($childScope)
 		}, "__tests__/template.marko", "6:4"), $cg__input_label && "__tests__/template.marko_1_input_label#0:5/subscribe", 0), "__tests__/template.marko_1_n#0:8/subscribe", 0);
 		_resume_branch($scope1_id);
-	}, 0, "__tests__/template.marko_1*content");
+	}, 0, "__tests__/template.marko_1*content", "__tests__/template.marko_2*content");
 	_script($scope0_id, "__tests__/template.marko_0");
 	_patch_let($scope0_id, "__tests__/template.marko_0_n#8/fill", n);
 	_scope($scope0_id, {

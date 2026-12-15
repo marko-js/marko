@@ -6,7 +6,7 @@ const $catch_content__input_label__script = _script_patch("b0 ^d", ($scope) => {
 const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => {
 	_text($scope.a, $scope._.d);
 	$catch_content__input_label__script($scope);
-}, "b1", 0, "b4", 0);
+}, "b1", 0, "b5", 0);
 const $catch_content = _content$1("b3", "<em> </em>", "D ", $catch_content__input_label);
 const $input_label__closure = /*@__PURE__*/ _closure($catch_content__input_label);
 const $input_label = /*@__PURE__*/ _const(3, $input_label__closure);

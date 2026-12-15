@@ -1,7 +1,7 @@
 // PATCH
 a, `b2 !c>a0;D l%b/ D%c%l&b;<b> </b><!><button><!>:<!></button><!>`
 {
-  ka: {
+  ka: [{
     ta: "SHOWN_x",
     cc: {
       tb: "b",
@@ -12,15 +12,15 @@ a, `b2 !c>a0;D l%b/ D%c%l&b;<b> </b><!><button><!>:<!></button><!>`
     s: {
       Sb0: 0
     }
-  },
+  }, "b2"],
   xd: "b",
-  Sb3: "d"
+  Sb4: "d"
 }
 ;CAI
 
 // PATCH holding CAI
 a, {
-  ka: {
+  ka: [{
     ta: "SHOWN_y",
     cc: {
       tb: "c",
@@ -31,7 +31,7 @@ a, {
     s: {
       Sb0: 0
     }
-  },
+  }, "b2"],
   xd: "c",
-  Sb3: "d"
+  Sb4: "d"
 }

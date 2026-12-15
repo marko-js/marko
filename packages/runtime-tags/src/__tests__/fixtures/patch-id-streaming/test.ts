@@ -8,11 +8,11 @@ import {
   rejectAfter,
   wait,
 } from "../../utils/resolve";
-// Ids stay unique and linked across navigations that stream rows, catch
-// them, and render the body again, which the caught try leaves.
+// Ids stay unique and linked as navigations stream rows, catch errors and recover.
 export const config: TestConfig = {
   patches: true,
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   equivalent: false,
   steps: () => [
     { promise: resolveAfter([{ key: "a" }, { key: "b" }]) },

@@ -3,7 +3,7 @@ const $template = "<div><!></div>";
 const $input_content_direct = /*@__PURE__*/ _dynamic_tag_content(0);
 
 // template.marko
-const $box_content__input_label = /*@__PURE__*/ _closure_get(8, ($scope) => _text($scope.c, $scope._._.f), "a0", ($scope) => $scope._._, "a7", 0);
+const $box_content__input_label = /*@__PURE__*/ _closure_get(8, ($scope) => _text($scope.c, $scope._._.f), "a0", ($scope) => $scope._._, "a8", 0);
 const $box_content__setup = ($scope) => {
 	$box_content__input_label($scope);
 	$box_content__count($scope);
@@ -17,10 +17,10 @@ const $catch_content__$params = ($scope, err) => $catch_content__err_message($sc
 const $catch_content__err_message = /*@__PURE__*/ _const(3, /* @__PURE__ */ _closure($box_content__err_message));
 const $catch_content = _content$1("a5", $template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D%l"), $catch_content__setup, $catch_content__$params);
 const $count__closure = /*@__PURE__*/ _closure($box_content__count);
-const $count = /*@__PURE__*/ _fill_let("a8", 7, ($scope) => {
+const $count = /*@__PURE__*/ _fill_let("a9", 7, ($scope) => {
 	_text($scope.b, $scope.h);
 	$count__closure($scope);
 });
-const $setup__script = _script("a6", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a7", ($scope) => _on($scope.a, "click", function() {
 	$count($scope, +$scope.h + 1);
 }));

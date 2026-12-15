@@ -14,4 +14,4 @@ const $catch_content2__setup = ($scope) => {
 };
 const $catch_content2 = _content$1("a3", "<button>toggle</button><!><!>", " b%", $catch_content2__setup);
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
-const $catch_content = _content$1("a4", "<b> </b>", "D ", 0, $catch_content__$params);
+const $catch_content = _content$1("a5", "<b> </b>", "D ", 0, $catch_content__$params);

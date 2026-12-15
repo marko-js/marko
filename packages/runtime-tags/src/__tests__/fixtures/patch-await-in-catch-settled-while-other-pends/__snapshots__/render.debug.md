@@ -99,14 +99,17 @@ INSERT: em:nth-of-type(2)::text("s1")
 ```
 ## Change
 ```
+REMOVE: b
 REMOVE: em
 REMOVE: em
+REMOVE: p
 INSERT: p:nth-of-type(1), p:nth-of-type(2)
 UPDATE: p:nth-of-type(1)::text " " => "bmce!"
 UPDATE: p:nth-of-type(2)::text " " => "0 b"
 INSERT: p:nth-of-type(3)
 UPDATE: p:nth-of-type(3)::text " " => "fixed"
-UPDATE: b::text "o1" => "o2"
+INSERT: p:nth-of-type(4)
+INSERT: b
 ```
 
 # Update
@@ -163,7 +166,10 @@ INSERT: em:nth-of-type(2)
 ```
 ## Change
 ```
+REMOVE: b
+REMOVE: p
 UPDATE: em:nth-of-type(1)::text "s2" => "s3"
 UPDATE: em:nth-of-type(2)::text "s2" => "s3"
-UPDATE: b::text "o2" => "o3"
+INSERT: p
+INSERT: b
 ```

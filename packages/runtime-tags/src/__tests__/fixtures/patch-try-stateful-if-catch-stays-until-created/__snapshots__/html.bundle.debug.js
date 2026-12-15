@@ -46,7 +46,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_scope_reason();
 				const $scope4_id = _scope_id();
 				_html("caught");
-			}, 0, "__tests__/template.marko_4*content");
+			}, 0, "__tests__/template.marko_4*content", "__tests__/template.marko_2*content");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:2");
 			return 0;
 		}

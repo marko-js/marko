@@ -90,7 +90,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 			"#childScope/1": _existing_scope($childScope2)
 		}, "__tests__/tags/panel.marko", "14:4"), $cg__input_label && "__tests__/tags/panel.marko_1_input_label#0:3/subscribe", $wg__input_content), $cg__input_content && "__tests__/tags/panel.marko_1_input_content#0:4/subscribe", $wg__input_content);
 		$wg__input_content || _resume_branch($scope1_id);
-	}, 0, "__tests__/tags/panel.marko_1*content");
+	}, 0, "__tests__/tags/panel.marko_1*content", "__tests__/tags/panel.marko_2*content");
 	_scope($scope0_id, {
 		input_label: input.label,
 		input_content: input.content,

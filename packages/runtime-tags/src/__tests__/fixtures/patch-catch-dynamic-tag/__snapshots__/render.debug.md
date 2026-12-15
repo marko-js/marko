@@ -32,14 +32,14 @@ UPDATE: strong::text@17 "" => "b"
   0
 </button>
 <small>
-  SHOWN_message1 0 c
+  SHOWN_message2 0 c
 </small>
 ```
 ## Change
 ```
 REMOVE: strong
 INSERT: small
-UPDATE: small::text@0 "" => "SHOWN_message1"
+UPDATE: small::text@0 "" => "SHOWN_message2"
 UPDATE: small::text@15 "" => "0"
 UPDATE: small::text@17 "" => "c"
 ```
@@ -53,7 +53,7 @@ container.querySelector("button").click();
   1
 </button>
 <small>
-  SHOWN_message1 1 c
+  SHOWN_message2 1 c
 </small>
 ```
 ## Change
@@ -68,14 +68,14 @@ UPDATE: small::text@15 "0" => "1"
   1
 </button>
 <strong>
-  SHOWN_message1 1 e
+  SHOWN_message3 1 e
 </strong>
 ```
 ## Change
 ```
 REMOVE: small
 INSERT: strong
-UPDATE: strong::text@0 "" => "SHOWN_message1"
+UPDATE: strong::text@0 "" => "SHOWN_message3"
 UPDATE: strong::text@15 "" => "1"
 UPDATE: strong::text@17 "" => "e"
 ```
@@ -85,15 +85,13 @@ UPDATE: strong::text@17 "" => "e"
 <button>
   1
 </button>
-<small>
-  SHOWN_message1 1 d
-</small>
+<p>
+  ok
+</p>
 ```
 ## Change
 ```
 REMOVE: strong
-INSERT: small
-UPDATE: small::text@0 "" => "SHOWN_message1"
-UPDATE: small::text@15 "" => "1"
-UPDATE: small::text@17 "" => "d"
+INSERT: p
+UPDATE: p::text " " => "ok"
 ```

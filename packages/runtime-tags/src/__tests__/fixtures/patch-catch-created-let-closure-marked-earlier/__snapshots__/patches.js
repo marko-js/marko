@@ -1,60 +1,62 @@
 // PATCH
-`a2`
+[`a2`, `a10;D ;<p> </p>`]
 {
-  ka: {
+  ka: [{
     ta: "L",
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   cAb: [{
-    ta: "ok"
-  }, 1],
+      ta: "ok"
+    },
+    ["a10", "a9"]
+  ],
   xe: "L",
-  Sa9: "e"
+  Sa11: "e"
 }
-;CgM
+;CwY
 
-// PATCH holding CgM
-`a8 !a4`
+// PATCH holding CwY
+`a9 !a5`
 {
-  ka: {
+  ka: [{
     ta: "M",
     s: {
       Sa0: 0
     }
-  },
-  kb: {
+  }, "a2"],
+  kb: [{
     tc: "M",
     s: {
-      Sa5: 0
+      Sa6: 0
     },
     o: {
-      Fa6: "M"
+      Fa7: "M"
     }
-  },
+  }, "a9"],
   xe: "M",
-  Sa9: "e"
+  Sa11: "e"
 }
-;Cxg
+;CxY
 
-// PATCH holding Cxg
+// PATCH holding CxY
 {
-  ka: {
+  ka: [{
     ta: "N",
     s: {
       Sa0: 0
     }
-  },
-  kb: {
+  }, "a2"],
+  kb: [{
     tc: "N",
     s: {
-      Sa5: 0
+      Sa6: 0
     },
     o: {
-      Fa6: "N"
+      Fa7: "N"
     }
-  },
+  }, "a9"],
   xe: "N",
-  Sa9: "e"
+  Sa11: "e"
 }

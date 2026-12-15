@@ -30,8 +30,8 @@ INSERT: em
 ```
 ## Change
 ```
-INSERT: em:nth-of-type(2)
-UPDATE: em:nth-of-type(2)::text " " => "qkm"
+REMOVE: em
+INSERT: em:nth-of-type(1), em:nth-of-type(2)
 ```
 
 # Update assertText
@@ -47,8 +47,9 @@ UPDATE: em:nth-of-type(2)::text " " => "qkm"
 ```
 ## Change
 ```
-UPDATE: em:nth-of-type(1)::text "qkm" => "rkm"
-UPDATE: em:nth-of-type(2)::text "qkm" => "rkm"
+REMOVE: em
+REMOVE: em
+INSERT: em:nth-of-type(1), em:nth-of-type(2)
 ```
 
 # Update assertText

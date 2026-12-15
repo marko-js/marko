@@ -13,9 +13,11 @@ const effectRuns = (count: number) =>
   });
 
 // A caught try's `@catch` marks the label changed; a later patch creates another `@catch`,
-// whose `<let>` and effect start from that patch's label once, and which later patches update.
+// whose `<let>` and effect start from that patch's label once, and which the next failure replaces.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: () => [
     { failA: true, failB: false, label: "a" },
     { failA: true, failB: false, label: "L" },
@@ -24,9 +26,9 @@ export const config: TestConfig = {
     click,
     effectRuns(2),
     { failA: true, failB: true, label: "N" },
-    effectRuns(2),
-    click,
     effectRuns(3),
+    click,
+    effectRuns(4),
   ],
 };
 

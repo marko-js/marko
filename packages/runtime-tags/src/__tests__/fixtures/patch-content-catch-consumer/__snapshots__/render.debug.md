@@ -53,8 +53,13 @@ UPDATE: i::text@2 "" => "0"
 ```
 ## Change
 ```
-UPDATE: em::text@0 "b" => "c"
-UPDATE: i::text@0 "b" => "c"
+REMOVE: b
+REMOVE: em
+REMOVE: i
+INSERT: em
+UPDATE: em::text@2 "" => "0"
+INSERT: b, i
+UPDATE: i::text@2 "" => "0"
 ```
 
 # Update
@@ -99,8 +104,13 @@ UPDATE: i::text@2 "0" => "1"
 ```
 ## Change
 ```
-UPDATE: em::text@0 "c" => "e"
-UPDATE: i::text@0 "c" => "e"
+REMOVE: b
+REMOVE: em
+REMOVE: i
+INSERT: em
+UPDATE: em::text@2 "" => "1"
+INSERT: b, i
+UPDATE: i::text@2 "" => "1"
 ```
 
 # Update `{"fail":false,"label":"d"}`
@@ -108,18 +118,20 @@ UPDATE: i::text@0 "c" => "e"
 <button>
   1
 </button>
-<em>
-  d 1
-</em>
-<b>
-  SHOWN_message
-</b>
-<i>
-  d 1
-</i>
+<p>
+  ok
+</p>
+<p>
+  ok
+</p>
 ```
 ## Change
 ```
-UPDATE: em::text@0 "e" => "d"
-UPDATE: i::text@0 "e" => "d"
+REMOVE: b
+REMOVE: em
+REMOVE: i
+INSERT: p:nth-of-type(1)
+UPDATE: p:nth-of-type(1)::text " " => "ok"
+INSERT: p:nth-of-type(2)
+UPDATE: p:nth-of-type(2)::text " " => "ok"
 ```

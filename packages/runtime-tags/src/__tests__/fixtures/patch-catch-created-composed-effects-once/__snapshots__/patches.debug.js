@@ -2,7 +2,7 @@
 [`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-composed-effects-once/tags/panel.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-composed-effects-once/tags/rows.marko_1*shell;D ;<u> </u>`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-composed-effects-once/template.marko_1*content packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-composed-effects-once/template.marko_1_label#0:5/subscribe`]
 {
   "PatchChild:#childScope/1": {
-    "PatchCatch:#text/0": {
+    "PatchCatch:#text/0": [{
       "PatchChild:#childScope/0": {
         "PatchLoop:#text/0": [{
           "PatchSetup:": {
@@ -28,7 +28,7 @@
       "PatchSetup:": {
         "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-composed-effects-once/tags/panel.marko_1_input_label#0:3/subscribe"
       }
-    }
+    }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-composed-effects-once/tags/panel.marko_1*content"]
   }
 }
 ;D1I
@@ -36,7 +36,7 @@
 // PATCH holding D1I
 {
   "PatchChild:#childScope/1": {
-    "PatchCatch:#text/0": {
+    "PatchCatch:#text/0": [{
       "PatchChild:#childScope/0": {
         "PatchLoop:#text/0": [{
           "PatchSetup:": {
@@ -62,6 +62,6 @@
       "PatchSetup:": {
         "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-composed-effects-once/tags/panel.marko_1_input_label#0:3/subscribe"
       }
-    }
+    }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-composed-effects-once/tags/panel.marko_1*content"]
   }
 }

@@ -23,5 +23,7 @@
 ```
 ## Change
 ```
+REMOVE: main > p
 UPDATE: main > p:nth-of-type(1)::text "a" => "b"
+INSERT: main > p:nth-of-type(2)
 ```

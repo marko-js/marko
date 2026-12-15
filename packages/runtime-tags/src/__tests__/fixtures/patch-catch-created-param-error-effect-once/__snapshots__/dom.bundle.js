@@ -4,7 +4,7 @@ const $catch_content__input_label__OR__err_message__script = _script_patch("b0 ^
 	console.log("effect", $scope._.d, $scope.d);
 });
 const $catch_content__input_label__OR__err_message = /*@__PURE__*/ _or(4, $catch_content__input_label__OR__err_message__script, "b2");
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, $catch_content__input_label__OR__err_message, "b1", 0, "b5", 0);
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, $catch_content__input_label__OR__err_message, "b1", 0, "b6", 0);
 const $catch_content__setup = $catch_content__input_label;
 const $catch_content__err_message = /*@__PURE__*/ _const(3, ($scope) => {
 	_text($scope.a, $scope.d);

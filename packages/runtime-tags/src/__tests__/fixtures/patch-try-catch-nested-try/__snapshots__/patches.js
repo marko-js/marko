@@ -1,21 +1,27 @@
 // PATCH
-`a3`
+`a4`
 {
-  ka: {
+  ka: [{
     ta: "boom"
-  }
+  }, "a4"]
 }
-;DAI
+;DAM
 
-// PATCH holding DAI
+// PATCH holding DAM
+[`a2 Pa=a6;b%;<!><!><!>`, `a6;D ;<strong> </strong>`, `a5 Tb=a2=a1;D l%;<em> </em><!><!>`]
 {
   cAa: [{
-    ta: "ok",
-    cAb: [{
-      pa: 1,
-      cAa: {
-        ta: "v3"
-      }
-    }, 1]
-  }, 1]
+      ta: "ok",
+      cAb: [{
+          pa: 1,
+          cAa: {
+            ta: "v3"
+          }
+        },
+        ["a2", "a1"]
+      ]
+    },
+    ["a5", "a4"]
+  ]
 }
+;DTw

@@ -40,6 +40,32 @@ LOG "effect" 0 "label"
 # Update assertEffectRuns
 
 # Update `{"msg":"m2","error":"x"}`
+```html
+<button
+  class="rename"
+>
+  rename
+</button>
+<button
+  class="inc"
+>
+  0
+</button>
+<em>
+  label
+</em>
+```
+## Change
+```
+REMOVE: .inc
+REMOVE: em
+INSERT: .inc, em
+UPDATE: em::text " " => "label"
+```
+## Console
+```
+LOG "effect" 0 "label"
+```
 
 # Update assertEffectRuns
 

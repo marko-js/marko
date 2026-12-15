@@ -80,7 +80,7 @@ var a_tag_default = _template("__tests__/tags/a-tag.marko", (input) => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("caught");
-	}, 0, "__tests__/tags/a-tag.marko_2*content");
+	}, 0, "__tests__/tags/a-tag.marko_2*content", "__tests__/tags/a-tag.marko_1*content");
 	_scope($scope0_id, {
 		"#childScope/0": _existing_scope($childScope),
 		"#childScope/1": _existing_scope($childScope2)

@@ -6,6 +6,16 @@
 ```
 
 # Update `{"show":true,"fail":true}`
+```html
+<main>
+  Unavailable
+</main>
+```
+## Change
+```
+REMOVE: main::text("Unavailable")
+INSERT: main::text("Unavailable")
+```
 
 # Update
 ```html
@@ -42,3 +52,13 @@ INSERT: main::text("Unavailable")
 ```
 
 # Update `{"show":true,"fail":true}`
+```html
+<main>
+  Unavailable
+</main>
+```
+## Change
+```
+REMOVE: main::text("Unavailable")
+INSERT: main::text("Unavailable")
+```

@@ -5,7 +5,7 @@
     brand: "q",
     unit: "km"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:unit": "km",
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "qkm",
@@ -19,7 +19,7 @@
     "PatchSetup:": {
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2_$global_unit#0:6"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2*content"]
 }
 ;CAM
 
@@ -29,7 +29,7 @@
     brand: "q",
     unit: "mi"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:unit": "mi",
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "qmi",
@@ -43,7 +43,7 @@
     "PatchSetup:": {
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2_$global_unit#0:6"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2*content"]
 }
 
 // PATCH holding CAM
@@ -52,7 +52,7 @@
     brand: "r",
     unit: "ft"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:unit": "ft",
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "rft",
@@ -66,5 +66,5 @@
     "PatchSetup:": {
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2_$global_unit#0:6"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-passed-to-child-in-page-catch/template.marko_2*content"]
 }

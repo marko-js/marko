@@ -4,11 +4,11 @@ function boom() {
 }
 const $setup = [[[
 	"Ta",
-	"a6",
+	"a4",
 	"a3"
 ]]];
 _shells({
-	a6: "a6;D ;<p> </p>",
+	a4: "a4;D ;<p> </p>",
 	a3: "a3",
 	a: [$setup, ";b%;<!><!><!>"]
 });
@@ -29,7 +29,7 @@ var template_default = _template("a", (input) => {
 		_script($scope1_id, "a0", 0, 1);
 		_unfilled_if() && _patch_subscribe($scope1_id, "a1", 0, 1);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
-	}, 0, "a3");
-	_fill_global_subscribe("a4", $scope0_id);
-	_scope($scope0_id, { c: filters?.label }) || _patch_write($scope0_id, "xc", filters?.label) && _patch_subscribers($scope0_id, "a5", "c");
+	}, 0, "a3", "a4");
+	_fill_global_subscribe("a5", $scope0_id);
+	_scope($scope0_id, { c: filters?.label }) || _patch_write($scope0_id, "xc", filters?.label) && _patch_subscribers($scope0_id, "a6", "c");
 }, 1);

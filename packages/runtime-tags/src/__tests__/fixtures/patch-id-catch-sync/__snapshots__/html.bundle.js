@@ -78,7 +78,7 @@ var a_tag_default = _template("b", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("caught");
-	}, 0, "b0");
+	}, 0, "b0", "b1");
 	_scope($scope0_id, {
 		a: _existing_scope($childScope),
 		b: _existing_scope($childScope2)

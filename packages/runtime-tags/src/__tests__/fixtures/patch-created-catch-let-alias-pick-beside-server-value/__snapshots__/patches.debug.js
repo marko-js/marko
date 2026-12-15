@@ -2,7 +2,7 @@
 [`packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_1*content !packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_1`, `packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_3*shell packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_3_out#1:8/setup;D ;<b> </b>`]
 {
   "PatchChild:#childScope/0": {
-    "PatchCatch:#text/0": {
+    "PatchCatch:#text/0": [{
       "PatchMarkedWrite:a": "A",
       "PatchBranch:#text/0": "packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_3*shell",
       "PatchSetup:": {
@@ -11,7 +11,7 @@
         "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_1_input_a#0:4/subscribe": 0
       },
       "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_1_m#5_a#6/setup": "a"
-    },
+    }, "packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_1*content"],
     "PatchMarkedWrite:input_o": {
       k: "k",
       v: !0
@@ -26,7 +26,7 @@
 // PATCH holding Cwo
 {
   "PatchChild:#childScope/0": {
-    "PatchCatch:#text/0": {
+    "PatchCatch:#text/0": [{
       "PatchMarkedWrite:a": "B",
       "PatchBranch:#text/0": "packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_3*shell",
       "PatchSetup:": {
@@ -35,7 +35,7 @@
         "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_1_input_a#0:4/subscribe": 0
       },
       "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_1_m#5_a#6/setup": "a"
-    },
+    }, "packages/runtime-tags/src/__tests__/fixtures/patch-created-catch-let-alias-pick-beside-server-value/tags/pick-panel.marko_1*content"],
     "PatchMarkedWrite:input_o": {
       k: "j",
       v: !0

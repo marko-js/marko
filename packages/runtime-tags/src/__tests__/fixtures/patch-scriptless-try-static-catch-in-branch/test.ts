@@ -5,6 +5,7 @@ import { navigate } from "../../utils/resolve";
 // try names it by id.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { show: false },
     { show: true, promise: Promise.resolve("hi") },

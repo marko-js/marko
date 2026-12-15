@@ -2,7 +2,7 @@
 [`b3`, `b1 !b0;D ;<i> </i>`, `b5 !b6;D ;<u> </u>`, `b2 !b9`]
 {
   cb: {
-    ka: {
+    ka: [{
       xg: "x",
       ba: [{
         ta: "x"
@@ -28,7 +28,7 @@
           ta: "x"
         }
       }
-    },
+    }, "b3"],
     xd: new Error("x")
   }
 }
@@ -37,7 +37,7 @@
 // PATCH holding EVw
 {
   cb: {
-    ka: {
+    ka: [{
       xg: "y",
       ba: [{
         ta: "y"
@@ -63,7 +63,7 @@
           ta: "y"
         }
       }
-    },
+    }, "b3"],
     xd: new Error("y")
   }
 }

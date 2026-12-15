@@ -5,6 +5,7 @@ import { navigate } from "../../utils/resolve";
 // nothing reloading; created anew, it renders its body.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { show: true, value: Promise.reject(new Error("down")) },
     navigate(() => ({ show: true, value: Promise.reject(new Error("down")) })),

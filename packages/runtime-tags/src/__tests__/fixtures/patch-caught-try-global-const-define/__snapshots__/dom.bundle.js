@@ -1,7 +1,7 @@
 // template.marko
 const $Label_content__walks = "D l";
 const $Label_content__template = "<button> </button>";
-const $Label_content__filters_label = /*@__PURE__*/ _closure_get(4, ($scope) => _text($scope.a, $scope._._.c), "a1", ($scope) => $scope._._, "a5", 0);
+const $Label_content__filters_label = /*@__PURE__*/ _closure_get(4, ($scope) => _text($scope.a, $scope._._.c), "a1", ($scope) => $scope._._, "a6", 0);
 const $Label_content__setup = $Label_content__filters_label;
 const $catch_content__setup = ($scope) => {
 	$scope.a._ = $scope;

@@ -102,7 +102,7 @@ var template_default = _template("a", (input) => {
 			_: _scope_with_id($scope0_id),
 			a: _existing_scope($childScope)
 		});
-	}, "a5", "a2");
+	}, "a5", "a2", "a3");
 	_patch_write($scope0_id, "wf", heading, 1);
 	_scope($scope0_id, {
 		f: heading,

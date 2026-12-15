@@ -38,7 +38,7 @@ var template_default = _template("a", (input) => {
 		}, 0, $scope1_id, "b", 1, 1, 1, 0, 0, "a1", $scope0_reason, 0);
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "a4", $cg__input_n);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_n && "a4");
-	}, 0, "a3");
+	}, 0, "a3", "a2");
 	_script($scope0_id, "a6", 0);
 	_scope($scope0_id, {
 		d: input.n,

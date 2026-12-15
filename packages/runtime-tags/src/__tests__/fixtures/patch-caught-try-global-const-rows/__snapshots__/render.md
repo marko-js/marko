@@ -19,8 +19,9 @@
 ```
 ## Change
 ```
-UPDATE: b:nth-of-type(1)::text@1 "a" => "b"
-UPDATE: b:nth-of-type(2)::text@1 "a" => "b"
+REMOVE: b
+REMOVE: b
+INSERT: b:nth-of-type(1), b:nth-of-type(2)
 ```
 
 # Update `{"$global":{"data":{"filters":{"fail":true,"label":"c"}}}}`
@@ -34,6 +35,7 @@ UPDATE: b:nth-of-type(2)::text@1 "a" => "b"
 ```
 ## Change
 ```
-UPDATE: b:nth-of-type(1)::text@1 "b" => "c"
-UPDATE: b:nth-of-type(2)::text@1 "b" => "c"
+REMOVE: b
+REMOVE: b
+INSERT: b:nth-of-type(1), b:nth-of-type(2)
 ```

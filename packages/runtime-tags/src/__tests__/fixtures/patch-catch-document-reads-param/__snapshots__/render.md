@@ -8,21 +8,24 @@
 # Update `{"error":{},"label":"b"}`
 ```html
 <b>
-  SHOWN_one b
+  SHOWN_two b
 </b>
 ```
 ## Change
 ```
-UPDATE: b::text@10 "a" => "b"
+REMOVE: b
+INSERT: b
 ```
 
 # Update `{"label":"c"}`
 ```html
-<b>
-  SHOWN_one c
-</b>
+<p>
+  ok
+</p>
 ```
 ## Change
 ```
-UPDATE: b::text@10 "b" => "c"
+REMOVE: b
+INSERT: p
+UPDATE: p::text " " => "ok"
 ```

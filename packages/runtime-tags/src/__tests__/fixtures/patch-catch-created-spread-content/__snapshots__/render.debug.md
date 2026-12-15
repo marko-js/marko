@@ -45,7 +45,10 @@ UPDATE: div > i::text@2 "" => "0"
 ```
 ## Change
 ```
-UPDATE: div > i::text@0 "b" => "c"
+REMOVE: b
+REMOVE: div
+INSERT: b, div
+UPDATE: div > i::text@2 "" => "0"
 ```
 
 # Update
@@ -87,7 +90,10 @@ UPDATE: div > i::text@2 "0" => "1"
 ```
 ## Change
 ```
-UPDATE: div > i::text@0 "c" => "e"
+REMOVE: b
+REMOVE: div
+INSERT: b, div
+UPDATE: div > i::text@2 "" => "1"
 ```
 
 # Update `{"fail":false,"label":"d"}`
@@ -95,16 +101,14 @@ UPDATE: div > i::text@0 "c" => "e"
 <button>
   1
 </button>
-<b>
-  SHOWN_message
-</b>
-<div>
-  <i>
-    d 1
-  </i>
-</div>
+<p>
+  ok
+</p>
 ```
 ## Change
 ```
-UPDATE: div > i::text@0 "e" => "d"
+REMOVE: b
+REMOVE: div
+INSERT: p
+UPDATE: p::text " " => "ok"
 ```

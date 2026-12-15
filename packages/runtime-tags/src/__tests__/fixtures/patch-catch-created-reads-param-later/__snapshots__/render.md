@@ -20,21 +20,24 @@ INSERT: b
 # Update `{"fail":true,"msg":"c"}`
 ```html
 <b>
-  b c
+  c c
 </b>
 ```
 ## Change
 ```
-UPDATE: b::text@2 "b" => "c"
+REMOVE: b
+INSERT: b
 ```
 
 # Update `{"msg":"d"}`
 ```html
-<b>
-  b d
-</b>
+<p>
+  d
+</p>
 ```
 ## Change
 ```
-UPDATE: b::text@2 "c" => "d"
+REMOVE: b
+INSERT: p
+UPDATE: p::text " " => "d"
 ```

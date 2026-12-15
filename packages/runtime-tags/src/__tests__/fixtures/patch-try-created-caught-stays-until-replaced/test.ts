@@ -1,11 +1,10 @@
 import type { TestConfig } from "../../main.test";
 
-// A fill's throw catches a `<try>`: later patches leave its `@catch`, even once the body would
-// render, until the `<try>` is created anew, whose body renders.
+// A try created by a patch recovers from a failed fill while its parent stays mounted.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later input lacks.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { show: false, fail: true, label: "a" },
     { show: true, fail: true, label: "b" },

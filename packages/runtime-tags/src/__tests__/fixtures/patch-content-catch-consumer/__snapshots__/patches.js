@@ -2,7 +2,7 @@
 [`c2`, `a2 a1`, `b2`, `a5 a4`]
 {
   cc: {
-    ka: {
+    ka: [{
       fa: "^^^a2",
       cAa: {
         ta: "b",
@@ -10,10 +10,10 @@
           Sa0: 0
         }
       }
-    }
+    }, "c2"]
   },
   cd: {
-    ka: {
+    ka: [{
       ta: "SHOWN_message",
       fb: "^^^a5",
       cAb: {
@@ -22,7 +22,7 @@
           Sa3: 0
         }
       }
-    }
+    }, "b2"]
   },
   xh: "b",
   Sa7: "h"
@@ -32,7 +32,7 @@
 // PATCH holding E5Y
 {
   cc: {
-    ka: {
+    ka: [{
       fa: "^^^a2",
       cAa: {
         ta: "c",
@@ -40,10 +40,10 @@
           Sa0: 0
         }
       }
-    }
+    }, "c2"]
   },
   cd: {
-    ka: {
+    ka: [{
       ta: "SHOWN_message",
       fb: "^^^a5",
       cAb: {
@@ -52,7 +52,7 @@
           Sa3: 0
         }
       }
-    }
+    }, "b2"]
   },
   xh: "c",
   Sa7: "h"
@@ -61,7 +61,7 @@
 // PATCH holding E5Y
 {
   cc: {
-    ka: {
+    ka: [{
       fa: "^^^a2",
       cAa: {
         ta: "e",
@@ -69,10 +69,10 @@
           Sa0: 0
         }
       }
-    }
+    }, "c2"]
   },
   cd: {
-    ka: {
+    ka: [{
       ta: "SHOWN_message",
       fb: "^^^a5",
       cAb: {
@@ -81,24 +81,30 @@
           Sa3: 0
         }
       }
-    }
+    }, "b2"]
   },
   xh: "e",
   Sa7: "h"
 }
 
 // PATCH holding E5Y
+[`c3;D ;<p> </p>`, `b3;D ;<p> </p>`]
 {
   cc: {
     cAa: [{
-      ta: "ok"
-    }, 1]
+        ta: "ok"
+      },
+      ["c3", "c2"]
+    ]
   },
   cd: {
     cAa: [{
-      ta: "ok"
-    }, 1]
+        ta: "ok"
+      },
+      ["b3", "b2"]
+    ]
   },
   xh: "d",
   Sa7: "h"
 }
+;E7YB

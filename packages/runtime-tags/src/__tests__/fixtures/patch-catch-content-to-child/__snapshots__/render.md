@@ -33,13 +33,15 @@ UPDATE: div > span::text@15 "" => "0"
 </button>
 <div>
   <span>
-    SHOWN_message1 0 c
+    SHOWN_message2 0 c
   </span>
 </div>
 ```
 ## Change
 ```
-UPDATE: div > span::text@17 "b" => "c"
+REMOVE: div
+INSERT: div
+UPDATE: div > span::text@15 "" => "0"
 ```
 
 # Update
@@ -52,7 +54,7 @@ container.querySelector("button").click();
 </button>
 <div>
   <span>
-    SHOWN_message1 1 c
+    SHOWN_message2 1 c
   </span>
 </div>
 ```
@@ -69,13 +71,15 @@ UPDATE: div > span::text@15 "0" => "1"
 </button>
 <div>
   <span>
-    SHOWN_message1 1 e
+    SHOWN_message3 1 e
   </span>
 </div>
 ```
 ## Change
 ```
-UPDATE: div > span::text@17 "c" => "e"
+REMOVE: div
+INSERT: div
+UPDATE: div > span::text@15 "" => "1"
 ```
 
 # Update `{"label":"d"}`
@@ -83,13 +87,13 @@ UPDATE: div > span::text@17 "c" => "e"
 <button>
   1
 </button>
-<div>
-  <span>
-    SHOWN_message1 1 d
-  </span>
-</div>
+<p>
+  ok
+</p>
 ```
 ## Change
 ```
-UPDATE: div > span::text@17 "e" => "d"
+REMOVE: div
+INSERT: p
+UPDATE: p::text " " => "ok"
 ```

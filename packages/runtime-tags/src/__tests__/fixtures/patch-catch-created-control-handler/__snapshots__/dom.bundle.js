@@ -1,5 +1,5 @@
 // template.marko
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _attr_input_value($scope, "b", $scope._.d, $valueChange), "a2", 0, "a5", 0);
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _attr_input_value($scope, "b", $scope._.d, $valueChange), "a2", 0, "a6", 0);
 const $catch_content__setup__script = _script("a1", ($scope) => _attr_input_value_script($scope, "b"));
 const $catch_content__setup = ($scope) => {
 	$catch_content__input_label($scope);

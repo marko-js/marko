@@ -29,7 +29,8 @@ INSERT: span
 ```
 ## Change
 ```
-UPDATE: span > button::text "b" => "c"
+REMOVE: span
+INSERT: span
 ```
 
 # Update `{"$global":{"data":{"filters":{"fail":true,"label":"d"}},"serializedGlobals":["data"]}}`
@@ -42,5 +43,6 @@ UPDATE: span > button::text "b" => "c"
 ```
 ## Change
 ```
-UPDATE: span > button::text "c" => "d"
+REMOVE: span
+INSERT: span
 ```

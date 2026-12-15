@@ -7,7 +7,7 @@
     show: !0,
     list: [0]
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchBind:fmt": _.a = "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt",
     "PatchLoop:#text/0": [{
       "PatchChild:#childScope/0": {
@@ -25,7 +25,7 @@
       "PatchWrite:unit": "km",
       "PatchBind:fmt": _.a
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2*content"]
 }
 ;Cxg
 
@@ -37,7 +37,7 @@
     show: !0,
     list: [0, 1]
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchBind:fmt": _.c = "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt",
     "PatchLoop:#text/0": [{
       "PatchChild:#childScope/0": {
@@ -65,7 +65,7 @@
       "PatchWrite:unit": "km",
       "PatchBind:fmt": _.c
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2*content"]
 }
 
 // PATCH holding Cxg
@@ -76,7 +76,7 @@
     show: !0,
     list: [0, 1]
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchBind:fmt": _.c = "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt",
     "PatchLoop:#text/0": [{
       "PatchChild:#childScope/0": {
@@ -104,7 +104,7 @@
       "PatchWrite:unit": "km",
       "PatchBind:fmt": _.c
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2*content"]
 }
 
 // PATCH holding Cxg
@@ -115,12 +115,12 @@
     show: !0,
     list: []
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchLoop:#text/0": [],
     "PatchSetup:": {
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2_$global_list#0:10",
       "PatchWrite:unit": "km",
       "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2/fmt"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-global-rows-in-created-catch/template.marko_2*content"]
 }

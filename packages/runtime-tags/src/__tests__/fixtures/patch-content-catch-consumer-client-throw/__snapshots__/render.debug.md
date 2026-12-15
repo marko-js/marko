@@ -80,6 +80,16 @@ UPDATE: i::text " " => "b"
 ```
 ## Change
 ```
-UPDATE: em::text "b" => "c"
-UPDATE: i::text "b" => "c"
+INSERT: p
+INSERT: p
+REMOVE: b
+REMOVE: em
+REMOVE: i
+REMOVE: p
+REMOVE: p
+INSERT: em
+UPDATE: em::text " " => "c"
+INSERT: b
+INSERT: i
+UPDATE: i::text " " => "c"
 ```

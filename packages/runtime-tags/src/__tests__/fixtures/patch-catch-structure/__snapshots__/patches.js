@@ -1,20 +1,24 @@
 // PATCH
+[`a3 Pa=a2;b%;<!><!><!>`, `a2,<span>ok</span>`]
 {
   cAa: [{
-    pa: 1,
-    cAa: {}
-  }, 1],
+      pa: 1,
+      cAa: {}
+    },
+    ["a3", "a4"]
+  ],
   xf: "b",
   Sa8: "f"
 }
+;Cww
 
-// PATCH
+// PATCH holding Cww
 [`a4`, `a1;D ;<p> </p>`]
 {
   cAa: 0,
   xf: "c",
   Sa8: "f",
-  ka: {
+  ka: [{
     ba: [{
       ta: "c",
       s: {
@@ -24,6 +28,6 @@
     s: {
       Sa5: 0
     }
-  }
+  }, "a4"]
 }
-;CxI
+;Cx4

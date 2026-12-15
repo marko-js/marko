@@ -96,7 +96,7 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("<strong>caught</strong>");
-		}, 0, "a4");
+		}, 0, "a4", "a5");
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, () => {
 		_scope_reason();

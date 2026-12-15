@@ -1,7 +1,7 @@
 // PATCH
 [`a1 !a5`, `a0;Db%;<b>missing <!></b>`, `a4;D ;<span> </span>`]
 {
-  ka: {
+  ka: [{
     ba: [{
       ta: "SHOWN_a"
     }, "a0"],
@@ -10,25 +10,29 @@
     }, {
       ta: "SHOWN_y"
     }, "a4"]
-  }
+  }, "a1"]
 }
 ;DSY
 
 // PATCH holding DSY
 `a3,<i>failed</i>`
 {
-  ka: {
+  ka: [{
     ba: [1, 0, "a3"],
     lb: [{
       ta: "SHOWN_z"
     }, "a4"]
-  }
+  }, "a1"]
 }
 ;DTY
 
 // PATCH holding DTY
+`a2;D ;<p> </p>`
 {
   cAa: [{
-    ta: "ok"
-  }, 1]
+      ta: "ok"
+    },
+    ["a2", "a1"]
+  ]
 }
+;DT4

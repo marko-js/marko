@@ -17,24 +17,25 @@ INSERT: div
 ```html
 <div>
   <span>
-    SHOWN_message1 b
+    SHOWN_message2 b
   </span>
 </div>
 ```
 ## Change
 ```
-UPDATE: div > span::text@15 "a" => "b"
+REMOVE: div
+INSERT: div
 ```
 
 # Update `{"show":true,"label":"c"}`
 ```html
-<div>
-  <span>
-    SHOWN_message1 c
-  </span>
-</div>
+<p>
+  ok
+</p>
 ```
 ## Change
 ```
-UPDATE: div > span::text@15 "b" => "c"
+REMOVE: div
+INSERT: p
+UPDATE: p::text " " => "ok"
 ```

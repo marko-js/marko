@@ -8,5 +8,6 @@ const click = (document: Document) => {
 // rendering the body leaves it.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [{ message: "a" }, click, { message: "b" }],
 };

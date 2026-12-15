@@ -14,6 +14,8 @@ const click = (container: Document) => {
 // selects arrives as the patch's entries, and later patches keep it.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     {},
     { error: error("SHOWN_a", 404, ["SHOWN_x", "SHOWN_y"]) },

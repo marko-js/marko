@@ -5,11 +5,11 @@ function boom() {
 }
 const $setup$1 = [[[
 	"Ta",
-	"b4",
+	"b3",
 	"b2"
 ]]];
 _shells({
-	b4: "b4;D ;<p> </p>",
+	b3: "b3;D ;<p> </p>",
 	b2: "b2",
 	b: [$setup$1, ";b%;<!><!><!>"]
 });
@@ -33,12 +33,12 @@ var error_wrapper_default = _template("b", (input) => {
 		_html(`</div>${_el_mark($scope1_id, "b", _write_guard($scope0_reason, 0))}`);
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "b0", $cg__input_fallback);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_fallback__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_fallback && "b0");
-	}, 0, "b2");
+	}, 0, "b2", "b3");
 	_scope($scope0_id, {
 		d: input.fallback,
 		f: _write_if($scope0_reason, 0) && $input_fallback__closures,
 		g: $wi__input_fail && _unfilled_if($scope0_reason, 1) && $input_fail__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.fallback, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "b3", "d");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.fallback, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "b4", "d");
 });
 
 // template.marko

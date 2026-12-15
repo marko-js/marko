@@ -1,8 +1,8 @@
 // PATCH
-`a1`
+[`a2 Pa=a3;b%;<!><!><!>`, `a3,<em>static</em>`, `a1`]
 {
   ta: "b",
   cAb: 0,
-  kb: {}
+  kb: [{}, "a1"]
 }
-;CAE
+;CQ4

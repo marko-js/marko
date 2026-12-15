@@ -5,6 +5,7 @@ import { navigate, rejectAfter, resolveAfter } from "../../utils/resolve";
 // rejection into a `@catch`.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     {
       groups: [{ id: "a", items: [{ promise: Promise.resolve("1") }] }],

@@ -34,7 +34,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_html(`<b>${_text_mark($scope2_id, "#text/0", n, 0, 0, 0)}${_text_mark($scope2_id, "#text/1", filters.label, 2, 4, 0)}</b>`);
 			_unfilled_if() && _patch_subscribe($scope2_id, "__tests__/template.marko_2_filters_label#0:2/subscribe", 0, 1);
 			_scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "8:6");
-		}, 0, "__tests__/template.marko_2*content");
+		}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_3*content");
 		_patch_write($scope1_id, "PatchWrite:n", n, 1);
 		_scope($scope1_id, {
 			n,

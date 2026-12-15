@@ -4,6 +4,7 @@ import type { TestConfig } from "../../main.test";
 import { named, wait, navigate, rejectAfter } from "../../utils/resolve";
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   equivalent: false,
   steps: () => [
     { promise: Promise.resolve("ok") },

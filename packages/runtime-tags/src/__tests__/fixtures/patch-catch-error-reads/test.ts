@@ -10,6 +10,7 @@ const error = (id: string) =>
 // reads, never the `Error` or the rest of its `cause`.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { promise: Promise.resolve("ok") },
     navigate(() => ({

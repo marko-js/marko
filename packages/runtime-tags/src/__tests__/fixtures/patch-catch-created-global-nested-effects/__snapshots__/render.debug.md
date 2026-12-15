@@ -57,15 +57,17 @@ LOG "catch" 1
 ```
 ## Change
 ```
-UPDATE: i::text "10" => "20"
-INSERT: u:nth-of-type(2)
-UPDATE: div > s::text "10" => "20"
+REMOVE: b
+REMOVE: div
+REMOVE: i
+REMOVE: u
+INSERT: b, i, u:nth-of-type(1), u:nth-of-type(2), div
 ```
 ## Console
 ```
-LOG "catch" 2
 LOG "if" 2
 LOG "for" 1 2
-LOG "content" 2
 LOG "for" 2 2
+LOG "content" 2
+LOG "catch" 2
 ```

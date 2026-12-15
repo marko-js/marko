@@ -7,7 +7,7 @@
     show: !0,
     list: [0]
   },
-  ka: {
+  ka: [{
     xb: "km",
     ba: [{
       ca: {
@@ -24,7 +24,7 @@
       i: "a4 a5",
       dc: "a0"
     }
-  }
+  }, "a2"]
 }
 ;CwY
 
@@ -36,7 +36,7 @@
     show: !0,
     list: [0]
   },
-  ka: {
+  ka: [{
     xb: "km",
     ba: [{
       ca: {
@@ -53,7 +53,7 @@
       i: "a4 a5",
       dc: "a0"
     }
-  }
+  }, "a2"]
 }
 
 // PATCH holding CwY
@@ -64,14 +64,14 @@
     show: !1,
     list: []
   },
-  ka: {
+  ka: [{
     xb: "mi",
     ba: 0,
     s: {
       i: "a4 a5",
       dc: "a0"
     }
-  }
+  }, "a2"]
 }
 
 // PATCH holding CwY
@@ -82,7 +82,7 @@
     show: !0,
     list: []
   },
-  ka: {
+  ka: [{
     xb: "mi",
     ba: [{
       ca: {
@@ -99,7 +99,7 @@
       i: "a4 a5",
       dc: "a0"
     }
-  }
+  }, "a2"]
 }
 
 // PATCH holding CwY
@@ -110,7 +110,7 @@
     show: !0,
     list: []
   },
-  ka: {
+  ka: [{
     xb: "ft",
     ba: [{
       ca: {
@@ -127,5 +127,5 @@
       i: "a4 a5",
       dc: "a0"
     }
-  }
+  }, "a2"]
 }

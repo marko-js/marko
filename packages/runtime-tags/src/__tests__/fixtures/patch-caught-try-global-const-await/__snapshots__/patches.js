@@ -1,7 +1,7 @@
 // PATCH
 [`a3 Pa=a8`, `a8;E%b%;<div><button><!><!></button></div>`]
 {
-  ka: {
+  ka: [{
     pa: 1,
     s: {
       i: "a1"
@@ -13,7 +13,7 @@
         Sa0: 0
       }
     }
-  },
+  }, "a3"],
   xd: (p => p = new Promise((f, r) => _.a = {
     f,
     r(e) {
@@ -21,16 +21,16 @@
       r(e)
     }
   }))(),
-  Sa5: "d",
+  Sa6: "d",
   xf: "b",
-  Sa6: "f"
+  Sa7: "f"
 }
 (_.a.f("v"), 0)
 ;CQo
 
 // PATCH holding CQo
 {
-  ka: {
+  ka: [{
     pa: 1,
     s: {
       i: "a1"
@@ -42,7 +42,7 @@
         Sa0: 0
       }
     }
-  },
+  }, "a3"],
   xd: (p => p = new Promise((f, r) => _.a = {
     f,
     r(e) {
@@ -50,8 +50,8 @@
       r(e)
     }
   }))(),
-  Sa5: "d",
+  Sa6: "d",
   xf: "c",
-  Sa6: "f"
+  Sa7: "f"
 }
 (_.a.f("v"), 0)

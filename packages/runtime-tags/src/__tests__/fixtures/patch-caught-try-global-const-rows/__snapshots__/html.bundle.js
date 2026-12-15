@@ -33,7 +33,7 @@ var template_default = _template("a", (input) => {
 			_scope($scope2_id, { _: _scope_with_id($scope1_id) });
 		}, 0, $scope1_id, "a", 1, 1, 1, 0, 0, "a1", 0, 0);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
-	}, 0, "a3");
+	}, 0, "a3", "a2");
 	_fill_global_subscribe("a5", $scope0_id);
 	_scope($scope0_id, { c: filters?.label }) || _patch_write($scope0_id, "xc", filters?.label) && _patch_subscribers($scope0_id, "a6", "c");
 }, 1);

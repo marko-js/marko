@@ -1,8 +1,8 @@
 // PATCH
 `a3`
 {
-  ka: {
+  ka: [{
     ta: "boom"
-  }
+  }, "a3"]
 }
 ;BgE

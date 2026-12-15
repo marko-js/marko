@@ -10,12 +10,11 @@ const shows = (text: string) =>
     assert.equal(document.querySelector(".call")!.textContent, text);
   });
 
-// The document shows the try's `@catch` before a patch binds into the body's rows, which the
-// caught try never renders: the references find no body to wait for, and the page stays usable.
+// A successful patch restores the rows and their function references after a document error.
 export const config: TestConfig = {
   patches: true,
-  // The caught try keeps its `@catch`, where a fresh document renders the body.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: () => [
     { items: rejectAfter(new Error("lost"), 2) },
     navigate(() => ({

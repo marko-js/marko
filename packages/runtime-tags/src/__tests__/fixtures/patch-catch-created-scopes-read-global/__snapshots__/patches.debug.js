@@ -4,7 +4,7 @@
   "$global:": {
     label: "b"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchText:#text/0": "late",
     "PatchChild:#childScope/3": {
       "PatchText:#text/0": "b",
@@ -39,7 +39,7 @@
     "PatchSetupValues:": {
       "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_1_count#9/fill": 0
     }
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_1*content"],
   "PatchMarkedWrite:input_show": !0,
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_0_input_show#3/subscribers": "input_show",
   "PatchMarkedWrite:input_n": 2,
@@ -52,7 +52,7 @@
   "$global:": {
     label: "c"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchText:#text/0": "late",
     "PatchChild:#childScope/3": {
       "PatchText:#text/0": "c",
@@ -87,7 +87,7 @@
     "PatchSetupValues:": {
       "PatchFill:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_1_count#9/fill": 0
     }
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_1*content"],
   "PatchMarkedWrite:input_show": !0,
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-scopes-read-global/template.marko_0_input_show#3/subscribers": "input_show",
   "PatchMarkedWrite:input_n": 2,

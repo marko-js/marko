@@ -48,12 +48,14 @@ UPDATE: span::text@2 "0" => "1"
   1
 </button>
 <span>
-  b|1|L3
+  c|1|L3
 </span>
 ```
 ## Change
 ```
-UPDATE: span::text@4 "L2" => "L3"
+REMOVE: span
+INSERT: span
+UPDATE: span::text@2 "" => "1"
 ```
 
 # Update
@@ -65,7 +67,7 @@ container.querySelector("button").click();
   2
 </button>
 <span>
-  b|2|L3
+  c|2|L3
 </span>
 ```
 ## Change
@@ -79,11 +81,13 @@ UPDATE: span::text@2 "1" => "2"
 <button>
   2
 </button>
-<span>
-  b|2|L4
-</span>
+<p>
+  ok
+</p>
 ```
 ## Change
 ```
-UPDATE: span::text@4 "L3" => "L4"
+REMOVE: span
+INSERT: p
+UPDATE: p::text " " => "ok"
 ```

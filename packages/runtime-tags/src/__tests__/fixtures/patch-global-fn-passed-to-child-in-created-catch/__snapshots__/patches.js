@@ -5,7 +5,7 @@
     brand: "q",
     unit: "km"
   },
-  ka: {
+  ka: [{
     xb: "km",
     ca: {
       ta: "qkm",
@@ -19,7 +19,7 @@
     s: {
       i: "a1"
     }
-  }
+  }, "a3"]
 }
 ;CAE
 
@@ -29,7 +29,7 @@
     brand: "q",
     unit: "mi"
   },
-  ka: {
+  ka: [{
     xb: "mi",
     ca: {
       ta: "qmi",
@@ -43,7 +43,7 @@
     s: {
       i: "a1"
     }
-  }
+  }, "a3"]
 }
 
 // PATCH holding CAE
@@ -52,7 +52,7 @@
     brand: "r",
     unit: "mi"
   },
-  ka: {
+  ka: [{
     xb: "mi",
     ca: {
       ta: "rmi",
@@ -66,27 +66,31 @@
     s: {
       i: "a1"
     }
-  }
+  }, "a3"]
 }
 
 // PATCH holding CAE
+`a4;D ;<p> </p>`
 {
   $: {
     brand: "r",
     unit: "mi"
   },
   cAa: [{
-    ta: "ok"
-  }, 1]
+      ta: "ok"
+    },
+    ["a4", "a3"]
+  ]
 }
+;CQY
 
-// PATCH holding CAE
+// PATCH holding CQY
 {
   $: {
     brand: "s",
     unit: "ft"
   },
-  ka: {
+  ka: [{
     xb: "ft",
     ca: {
       ta: "sft",
@@ -100,5 +104,5 @@
     s: {
       i: "a1"
     }
-  }
+  }, "a3"]
 }

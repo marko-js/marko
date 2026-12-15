@@ -13,7 +13,7 @@ const $catch_content__text = /*@__PURE__*/ _const(5, ($scope) => {
 	$catch_content__text__script($scope);
 });
 const $catch_content__input_label__OR__err_message = /*@__PURE__*/ _or(4, ($scope) => $catch_content__text($scope, `${$scope._.d}: ${$scope.d}`), "b2");
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, $catch_content__input_label__OR__err_message, "b1", 0, "b7", 0);
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, $catch_content__input_label__OR__err_message, "b1", 0, "b8", 0);
 const $catch_content__setup = $catch_content__input_label;
 const $catch_content__err_message = /*@__PURE__*/ _const(3, $catch_content__input_label__OR__err_message);
 const $catch_content__$params = ($scope, err) => $catch_content__err_message($scope, err?.message);

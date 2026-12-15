@@ -16,6 +16,7 @@ const step = (early: boolean, brand: string, unit: string) => ({
 // the created scope takes the function as a bind, and a later patch changing either key reruns it.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   // The caught try keeps its `@catch`, where a fresh document renders the body.
   skip_fresh_render: true,
   steps: [

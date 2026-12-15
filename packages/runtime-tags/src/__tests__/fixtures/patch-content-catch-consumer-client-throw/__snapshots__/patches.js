@@ -1,22 +1,48 @@
 // PATCH
+[`c3;D ;<p> </p>`, `b3;D ;<p> </p>`]
 {
   cc: {
-    cAa: [{}, 1]
+    cAa: [{
+        s: {
+          i: "c1"
+        }
+      },
+      ["c3", "c2"]
+    ]
   },
   cd: {
-    cAa: [{}, 1]
+    cAa: [{
+        s: {
+          i: "b1"
+        }
+      },
+      ["b3", "b2"]
+    ]
   },
   xg: "b",
   Sa5: "g"
 }
+;EgUC
 
-// PATCH
+// PATCH holding EgUC
 {
   cc: {
-    cAa: [{}, 1]
+    cAa: [{
+        s: {
+          i: "c1"
+        }
+      },
+      ["c3", "c2"]
+    ]
   },
   cd: {
-    cAa: [{}, 1]
+    cAa: [{
+        s: {
+          i: "b1"
+        }
+      },
+      ["b3", "b2"]
+    ]
   },
   xg: "c",
   Sa5: "g"

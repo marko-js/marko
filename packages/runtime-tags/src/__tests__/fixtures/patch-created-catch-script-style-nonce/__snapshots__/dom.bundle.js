@@ -6,7 +6,7 @@ const $catch_content__input_attrs = /*@__PURE__*/ _closure_get(5, ($scope) => {
 		...$scope._.d
 	});
 	$catch_content__input_attrs__script($scope);
-}, "b1", 0, "b4", 0);
+}, "b1", 0, "b5", 0);
 const $catch_content__setup = ($scope) => {
 	$catch_content__input_attrs($scope);
 	_attr_nonce($scope, "a");

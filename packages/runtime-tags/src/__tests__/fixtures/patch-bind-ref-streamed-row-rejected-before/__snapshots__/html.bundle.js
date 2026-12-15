@@ -73,7 +73,7 @@ var template_default = _template("a", (input) => {
 		const $scope5_id = _scope_id();
 		_html(`<strong>${_text_mark($scope5_id, "a", err.message, 1, 4, 0)}</strong>`);
 		_scope($scope5_id, {});
-	}, "a7", "a3");
+	}, "a7", "a3", "a5");
 	_html(`<button class=call>${_text_mark($scope0_id, "c", shown, 1, 0, 0)}</button>${_el_mark($scope0_id, "b")}`);
 	_script($scope0_id, "a8");
 	_patch_let($scope0_id, "a9", held);

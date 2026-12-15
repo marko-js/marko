@@ -59,7 +59,7 @@ var pick_panel_default = _template("__tests__/tags/pick-panel.marko", (input) =>
 			m: "10:12",
 			a: "11:12"
 		}), $cg__input_o && "__tests__/tags/pick-panel.marko_1_input_o#0:3/subscribe"), $cg__input_a && "__tests__/tags/pick-panel.marko_1_input_a#0:4/subscribe");
-	}, 0, "__tests__/tags/pick-panel.marko_1*content");
+	}, 0, "__tests__/tags/pick-panel.marko_1*content", "__tests__/tags/pick-panel.marko_2*content");
 	_patch_write($scope0_id, "PatchWrite:on", on, 1);
 	_scope($scope0_id, {
 		input_o: input.o,

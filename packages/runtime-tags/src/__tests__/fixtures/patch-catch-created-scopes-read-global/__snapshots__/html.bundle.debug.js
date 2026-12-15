@@ -93,7 +93,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			"#childScope/3": _existing_scope($childScope),
 			"#childScope/4": _existing_scope($childScope2)
 		}, "__tests__/template.marko", "6:4", { count: "8:10" }), $cg__input_show && "__tests__/template.marko_1_input_show#0:3/subscribe");
-	}, 0, "__tests__/template.marko_1*content");
+	}, 0, "__tests__/template.marko_1*content", "__tests__/template.marko_3*content");
 	_scope($scope0_id, {
 		input_show: input.show,
 		input_n: input.n,

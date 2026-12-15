@@ -4,6 +4,7 @@ import type { TestConfig } from "../../main.test";
 // `<if>`, its `<for>` and its content from their entries (each reads a param), and follows later fills.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { msg: "a", show: true, items: [1], v: 1, $global: { label: "g1" } },
     {

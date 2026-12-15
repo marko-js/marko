@@ -45,7 +45,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 			}, "__tests__/tags/panel.marko", "7:6", { item: "7:10" });
 		}, 0, $scope2_id, "#text/0", 1, 1, 1, 0, 0, "__tests__/tags/panel.marko_3*shell", 0, 0);
 		_scope($scope2_id, { err_message: err?.message }, "__tests__/tags/panel.marko", "6:4", { err_message: ["err.message", "6:11"] });
-	}, 0, "__tests__/tags/panel.marko_2*content");
+	}, 0, "__tests__/tags/panel.marko_2*content", "__tests__/tags/panel.marko_1*content");
 	_scope($scope0_id, {
 		input_error: $wi__input_label && $ui__input_error__OR__input_label && input.error,
 		input_label: $wi__input_error && $ui__input_error__OR__input_label && input.label,

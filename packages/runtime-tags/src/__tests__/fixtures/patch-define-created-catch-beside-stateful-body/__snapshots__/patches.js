@@ -1,7 +1,7 @@
 // PATCH
 [`a4`, `a1;D ;<em> </em>`]
 {
-  ka: {
+  ka: [{
     ca: {
       ba: [{
         ta: "b"
@@ -10,7 +10,7 @@
     s: {
       Sa6: 0
     }
-  },
+  }, "a4"],
   ia11: "f l",
   xf: "b",
   Sa9: "f",
@@ -22,7 +22,7 @@
 
 // PATCH holding DRI
 {
-  ka: {
+  ka: [{
     ca: {
       ba: [{
         ta: "c"
@@ -31,7 +31,7 @@
     s: {
       Sa6: 0
     }
-  },
+  }, "a4"],
   ia11: "f l",
   xf: "c",
   Sa9: "f",
@@ -42,7 +42,7 @@
 
 // PATCH holding DRI
 {
-  ka: {
+  ka: [{
     ca: {
       ba: [{
         ta: "e"
@@ -51,7 +51,7 @@
     s: {
       Sa6: 0
     }
-  },
+  }, "a4"],
   ia11: "f l",
   xf: "e",
   Sa9: "f",
@@ -61,10 +61,13 @@
 }
 
 // PATCH holding DRI
+`a3;b%;<!><!><span>ok</span>`
 {
   cAa: [{
-    ba: 0
-  }, 1],
+      ba: 0
+    },
+    ["a3", "a4"]
+  ],
   ia11: "f l",
   xf: "d",
   Sa9: "f",
@@ -72,3 +75,4 @@
     content: _([], "a2", 1)
   }
 }
+;DRo

@@ -4,15 +4,15 @@ function boom(m) {
 }
 const $setup = [[[
 	"Ta",
-	"a4",
+	"a3",
 	"a2"
 ]]];
 _shells({
 	a2: "a2",
-	a3: "a3;D ;<p> </p>",
-	a4: [[[[
+	a4: "a4;D ;<p> </p>",
+	a3: [[[[
 		"Ta",
-		"a3",
+		"a4",
 		"",
 		"a1"
 	]]], ";b%;<!><!><!>"],
@@ -42,6 +42,6 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>caught</em>");
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_scope($scope0_id, { e: $wi__input_err && _unfilled_if($scope0_reason, 0) && $input_err__closures });
 }, 1);

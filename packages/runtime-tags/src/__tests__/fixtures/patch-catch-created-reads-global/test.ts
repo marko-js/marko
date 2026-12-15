@@ -5,6 +5,7 @@ import { wait } from "../../utils/resolve";
 // `$global` changes, in a template with client work: a text reading the error, and an `<await>`.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { early: true, $global: globals("g1", "x") },
     { early: true, late: true, $global: globals("g2", "y") },

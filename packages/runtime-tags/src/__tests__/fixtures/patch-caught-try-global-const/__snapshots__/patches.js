@@ -1,13 +1,13 @@
 // PATCH
 `a2`
 {
-  ka: {
+  ka: [{
     ta: "true",
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   xc: !0,
-  Sa4: "c"
+  Sa5: "c"
 }
 ;BgE

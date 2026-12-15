@@ -4,14 +4,14 @@ function boom() {
 }
 const $setup = [[[
 	"Ta",
-	"a5",
+	"a3",
 	"a2"
 ]]];
 _shells({
-	a5: "a5;D ;<p> </p>",
+	a3: "a3;D ;<p> </p>",
 	a2: "a2",
 	a: [$setup, ";b%b%;<!><!><!><!>"],
-	a4: "a4 !;b%;<!><!><!>"
+	a5: "a5 !;b%;<!><!><!>"
 });
 var template_default = _template("a", (input) => {
 	_scope_reason();
@@ -29,7 +29,7 @@ var template_default = _template("a", (input) => {
 		_html(`<div><button>${_text_mark($scope1_id, "a", filters.label, 1, 4, 0)}</button></div>`);
 		_unfilled_if() && _patch_subscribe($scope1_id, "a0", 0, 1);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_if(() => {
 		if (filters.reject) {
 			const $scope3_id = _scope_id();
@@ -42,11 +42,11 @@ var template_default = _template("a", (input) => {
 					return 0;
 				}
 			}, $scope3_id, "a", 1, 1, 0, 0, 1);
-			_patch_let($scope3_id, "a3", open);
+			_patch_let($scope3_id, "a4", open);
 			_scope($scope3_id, {});
 			return 0;
 		}
-	}, $scope0_id, "b", 1, $scope0_page, 1, 0, 0, ["a4"]);
+	}, $scope0_id, "b", 1, $scope0_page, 1, 0, 0, ["a5"]);
 	_fill_global_subscribe("a6", $scope0_id);
 	_scope($scope0_id, { d: filters?.label }) || _patch_write($scope0_id, "xd", filters?.label) && _patch_subscribers($scope0_id, "a7", "d");
 }, 1);

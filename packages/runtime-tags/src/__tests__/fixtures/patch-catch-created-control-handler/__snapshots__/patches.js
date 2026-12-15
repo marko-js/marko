@@ -1,15 +1,15 @@
 // PATCH
 `a4 !a1`
 {
-  ka: {
+  ka: [{
     ta: "SHOWN_message",
     wEb: _._.a0,
     n2b: "b",
     s: {
       Sa2: 0
     }
-  },
+  }, "a4"],
   xd: "b",
-  Sa5: "d"
+  Sa6: "d"
 }
 ;BgE

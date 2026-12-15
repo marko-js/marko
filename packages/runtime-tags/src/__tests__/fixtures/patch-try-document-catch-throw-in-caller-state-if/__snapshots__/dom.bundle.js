@@ -9,7 +9,7 @@ const $input_open = ($scope, input_open) => $if($scope, input_open ? 0 : 1);
 // template.marko
 const $catch_content = _content$1("a2", "caught");
 const $try_content__open = /*@__PURE__*/ _closure_get(7, ($scope) => $input_open($scope.a, $scope._.f), "a1");
-const $open = /*@__PURE__*/ _fill_let("a4", 5, /* @__PURE__ */ _closure($try_content__open));
-const $setup__script = _script("a3", ($scope) => _on($scope.a, "click", function() {
+const $open = /*@__PURE__*/ _fill_let("a5", 5, /* @__PURE__ */ _closure($try_content__open));
+const $setup__script = _script("a4", ($scope) => _on($scope.a, "click", function() {
 	$open($scope, !$scope.f);
 }));

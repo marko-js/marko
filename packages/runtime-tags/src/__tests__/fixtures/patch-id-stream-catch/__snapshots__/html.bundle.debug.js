@@ -104,7 +104,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_: _scope_with_id($scope0_id),
 			"#childScope/0": _existing_scope($childScope)
 		}, "__tests__/template.marko", "8:3");
-	}, "__tests__/template.marko_2*content", "__tests__/template.marko_3*content");
+	}, "__tests__/template.marko_2*content", "__tests__/template.marko_3*content", "__tests__/template.marko_1*content");
 	_patch_write($scope0_id, "PatchWrite:heading", heading, 1);
 	_scope($scope0_id, {
 		heading,

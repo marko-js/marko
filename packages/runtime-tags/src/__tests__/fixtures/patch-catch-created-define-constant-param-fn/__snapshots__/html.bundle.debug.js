@@ -50,6 +50,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		D.content({ on: true });
 		_patch_child_end();
 		_scope($scope3_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", "10:4");
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_1*content");
 	_scope($scope0_id, { "ClosureScopes:input_error/4": $wi__input_error && _unfilled_if($scope0_reason, 0) && $input_error__closures }, "__tests__/template.marko", 0);
 }, 1);

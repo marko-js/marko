@@ -43,7 +43,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 				}
 			}, $scope3_id, "#text/1", 1, _write_guard($scope3_reason, 0), 1, 0, 0, ["__tests__/tags/show-await.marko_4*shell"]);
 			_scope($scope3_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/show-await.marko", "4:6");
-		}, 0, "__tests__/tags/show-await.marko_3*content");
+		}, 0, "__tests__/tags/show-await.marko_3*content", "__tests__/tags/show-await.marko_2*content");
 		_html(`<p>${_text_mark($scope1_id, "#text/1", x, $wg__input_promise, $scope0_reason, 0)}</p>`);
 		_scope($scope1_id, {
 			x,

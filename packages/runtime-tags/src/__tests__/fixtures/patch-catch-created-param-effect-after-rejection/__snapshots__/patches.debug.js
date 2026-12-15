@@ -7,11 +7,11 @@
     }
   }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-effect-after-rejection/template.marko_1*shell"],
   "PatchChild:#childScope/2": {
-    "PatchCatch:#text/0": {
+    "PatchCatch:#text/0": [{
       "PatchSetup:": {
         "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-effect-after-rejection/tags/panel.marko_1_input_label#0:3/subscribe"
       }
-    }
+    }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-effect-after-rejection/tags/panel.marko_1*content"]
   }
 }
 ;CxI
@@ -21,11 +21,11 @@
 {
   "PatchBranch:#text/1": 0,
   "PatchChild:#childScope/2": {
-    "PatchCatch:#text/0": {
+    "PatchCatch:#text/0": [{
       "PatchSetup:": {
         "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-effect-after-rejection/tags/panel.marko_1_input_label#0:3/subscribe"
       }
-    }
+    }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-param-effect-after-rejection/tags/panel.marko_1*content"]
   }
 }
 ;CgE

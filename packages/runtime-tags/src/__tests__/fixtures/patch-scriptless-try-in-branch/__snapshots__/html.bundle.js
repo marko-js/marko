@@ -1,12 +1,12 @@
 // template.marko
 _shells({
-	a3: "a3;D ;<em> </em>",
+	a4: "a4;D ;<em> </em>",
 	a1: "a1",
-	a4: [[[["Pa", "a3"]]], ";b%;<!><!><!>"],
+	a2: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
 	a: "a; ;<main></main>",
-	a2: [[[[
+	a3: [[[[
 		"Ta",
-		"a4",
+		"a2",
 		"a1"
 	]]], ";b%;<!><!><!>"]
 });
@@ -34,11 +34,11 @@ var template_default = _template("a", (input) => {
 				const $scope3_id = _scope_id();
 				_html(`<p>${_text_mark($scope3_id, "a", err.message, 1, 4, 0)}</p>`);
 				_scope($scope3_id, {});
-			}, 0, "a1");
+			}, 0, "a1", "a2");
 			$wi__input_show__OR__input_promise && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
-	}, $scope0_id, "a", 1, $wg__input_show, 1, 0, 0, ["a2"], $scope0_reason, 1);
+	}, $scope0_id, "a", 1, $wg__input_show, 1, 0, 0, ["a3"], $scope0_reason, 1);
 	_html(`</main>${_el_mark($scope0_id, "a", $wg__input_show)}`);
 	_scope($scope0_id, {
 		e: _write_if($scope0_reason, 1) && ($ui__input_show || $ui__input_promise) && input.promise,

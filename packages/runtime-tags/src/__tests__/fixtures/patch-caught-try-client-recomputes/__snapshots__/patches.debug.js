@@ -1,7 +1,7 @@
 // PATCH
 [`packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_3*content`]
 {
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:err_message": "early",
     "PatchText:#text/0": "aearly",
     "PatchSetup:": {
@@ -14,8 +14,8 @@
       "PatchMarkedWrite:input_count": 1
     },
     "PatchText:#text/3": "a1"
-  },
-  "PatchCatch:#text/1": {
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_1*content"],
+  "PatchCatch:#text/1": [{
     "PatchMarkedWrite:err_message": "late",
     "PatchText:#text/0": "alate",
     "PatchSetup:": {
@@ -28,7 +28,7 @@
       "PatchMarkedWrite:input_count": 1
     },
     "PatchText:#text/3": "a1"
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_3*content"],
   "PatchMarkedWrite:input_label": "a",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_0_input_label#4/subscribers": "input_label",
   "PatchMarkedWrite:input_count": 1,
@@ -38,7 +38,7 @@
 
 // PATCH holding DRQ
 {
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:err_message": "early",
     "PatchText:#text/0": "bearly",
     "PatchSetup:": {
@@ -51,8 +51,8 @@
       "PatchMarkedWrite:input_count": 1
     },
     "PatchText:#text/3": "b1"
-  },
-  "PatchCatch:#text/1": {
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_1*content"],
+  "PatchCatch:#text/1": [{
     "PatchMarkedWrite:err_message": "late",
     "PatchText:#text/0": "blate",
     "PatchSetup:": {
@@ -65,7 +65,7 @@
       "PatchMarkedWrite:input_count": 1
     },
     "PatchText:#text/3": "b1"
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_3*content"],
   "PatchMarkedWrite:input_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_0_input_label#4/subscribers": "input_label",
   "PatchMarkedWrite:input_count": 1,
@@ -74,7 +74,7 @@
 
 // PATCH holding DRQ
 {
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchMarkedWrite:err_message": "early",
     "PatchText:#text/0": "bearly",
     "PatchSetup:": {
@@ -87,8 +87,8 @@
       "PatchMarkedWrite:input_count": 2
     },
     "PatchText:#text/3": "b2"
-  },
-  "PatchCatch:#text/1": {
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_1*content"],
+  "PatchCatch:#text/1": [{
     "PatchMarkedWrite:err_message": "late",
     "PatchText:#text/0": "blate",
     "PatchSetup:": {
@@ -101,7 +101,7 @@
       "PatchMarkedWrite:input_count": 2
     },
     "PatchText:#text/3": "b2"
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_3*content"],
   "PatchMarkedWrite:input_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-client-recomputes/template.marko_0_input_label#4/subscribers": "input_label",
   "PatchMarkedWrite:input_count": 2,

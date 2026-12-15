@@ -4,26 +4,26 @@ function boom(message) {
 }
 const $setup = [[[
 	"Ta",
-	"a15",
+	"a3",
 	"a2"
 ]]];
 _shells({
-	a12: "a12;D ;<p> </p>",
-	a8: "a8 !a4",
-	a13: [[[[
+	a10: "a10;D ;<p> </p>",
+	a9: "a9 !a5",
+	a14: [[[[
 		"Ta",
-		"a12",
-		"a8"
+		"a10",
+		"a9"
 	]]], ";b%;<!><!><!>"],
-	a14: [[[["Pa", "a13"]]], ";b%;<!><!><!>"],
-	a15: "a15;D ;<p> </p>",
+	a15: [[[["Pa", "a14"]]], ";b%;<!><!><!>"],
+	a3: "a3;D ;<p> </p>",
 	a2: "a2",
 	a: [$setup, ";b%b%;<!><!><!><!>"],
-	a11: [[[[
+	a13: [[[[
 		"Ta",
-		"a14",
+		"a15",
 		"",
-		"a10"
+		"a12"
 	]]], ";b%;<!><!><!>"]
 });
 var template_default = _template("a", (input) => {
@@ -46,7 +46,7 @@ var template_default = _template("a", (input) => {
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "a0", $cg__input_label);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_label && "a0", $wg__input_label);
 		$wg__input_label || _resume_branch($scope1_id);
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_if(() => {
 		if (input.show) {
 			const $scope3_id = _scope_id();
@@ -60,38 +60,38 @@ var template_default = _template("a", (input) => {
 						_scope_reason();
 						const $scope8_id = _scope_id();
 						_html(`<p>${_text_mark($scope8_id, "a", v === "fail" ? boom("b") : "ok", $wg__input_promise, $scope0_reason, 3)}</p>`);
-						_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope8_id, "a7", $cg__input_promise);
-						_subscribe(_unfilled_if($scope0_reason, 3) && $await_content__v__closures, _scope($scope8_id, { _: $wi__input_promise && _scope_with_id($scope5_id) }), $cg__input_promise && "a7", $wg__input_promise);
+						_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope8_id, "a8", $cg__input_promise);
+						_subscribe(_unfilled_if($scope0_reason, 3) && $await_content__v__closures, _scope($scope8_id, { _: $wi__input_promise && _scope_with_id($scope5_id) }), $cg__input_promise && "a8", $wg__input_promise);
 						$wg__input_promise || _resume_branch($scope8_id);
 					}, void 0, () => {
 						_scope_reason();
 						const $scope6_id = _scope_id();
 						let q = input.label;
 						_html(`<button class=q>${_text_mark($scope6_id, "b", q)}</button>${_el_mark($scope6_id, "a")}<em>${_text_mark($scope6_id, "c", input.label, $wg__input_label, $scope0_reason, 0)}</em>`);
-						_script($scope6_id, "a3");
 						_script($scope6_id, "a4");
-						_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope6_id, "a5", $cg__input_label);
-						_filled_guard($scope0_reason, 0) && _patch_let($scope6_id, "a6", q);
+						_script($scope6_id, "a5");
+						_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope6_id, "a6", $cg__input_label);
+						_filled_guard($scope0_reason, 0) && _patch_let($scope6_id, "a7", q);
 						_subscribe(_unfilled_if($scope0_reason, 0) && $input_label__closures, _scope($scope6_id, {
 							d: q,
 							_: _scope_with_id($scope5_id),
 							Ci: $wi__input_label && 1
-						}), $cg__input_label && "a5");
-					}, 0, "a8");
+						}), $cg__input_label && "a6");
+					}, 0, "a9", "a10");
 					_scope($scope5_id, { l: $wi__input_promise && (_unfilled_if($scope0_reason, 3) || _unfilled_if($scope0_reason, 2)) && $await_content__v__closures });
 				}, 1, 0, 0, 0, $scope0_reason, 3);
-				_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope4_id, "a9", 1);
-				_subscribe(_unfilled_if($scope0_reason, 3) && $input_promise__closures, _scope($scope4_id, { _: _scope_with_id($scope3_id) }), $cg__input_promise && "a9", 0);
+				_unfilled_if($scope0_reason, 3) && _patch_subscribe($scope4_id, "a11", 1);
+				_subscribe(_unfilled_if($scope0_reason, 3) && $input_promise__closures, _scope($scope4_id, { _: _scope_with_id($scope3_id) }), $cg__input_promise && "a11", 0);
 				_resume_branch($scope4_id);
 			}, () => {
 				_scope_reason();
 				_scope_id();
 				_html("loading");
-			}, void 0, "a10");
+			}, void 0, "a12");
 			_scope($scope3_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
-	}, $scope0_id, "b", 1, _write_guard($scope0_reason, 2), 1, 0, 0, ["a11"], $scope0_reason, 2);
+	}, $scope0_id, "b", 1, _write_guard($scope0_reason, 2), 1, 0, 0, ["a13"], $scope0_reason, 2);
 	_scope($scope0_id, {
 		e: input.label,
 		h: _write_if($scope0_reason, 2) && ($ui__input_show || $ui__input_promise) && input.promise,

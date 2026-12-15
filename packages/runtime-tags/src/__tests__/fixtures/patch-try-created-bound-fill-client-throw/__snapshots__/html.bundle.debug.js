@@ -49,7 +49,7 @@ var outer_default = _template("__tests__/tags/outer.marko", (input) => {
 		const $scope3_id = _scope_id();
 		_html(`<b>${_text_mark($scope3_id, "#text/0", err.message, 1, 4, 0)}</b>`);
 		_scope($scope3_id, {}, "__tests__/tags/outer.marko", "9:4");
-	}, 0, "__tests__/tags/outer.marko_3*content");
+	}, 0, "__tests__/tags/outer.marko_3*content", "__tests__/tags/outer.marko_1*content");
 	_scope($scope0_id, {
 		input_content: $wi__input_show && ($ui__input_show || $ui__input_content) && input.content,
 		"ClosureScopes:input_content/6": _write_if($scope0_reason, 2) && ($ui__input_content || $ui__input_show) && $input_content__closures,

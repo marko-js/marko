@@ -2,7 +2,7 @@
 [`packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-two-calls-effects-once/tags/panel.marko_2*content #childScope/0> #childScope/1>`, `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-two-calls-effects-once/tags/panel.marko_4*shell;D ;<u> </u>`]
 {
   "PatchChild:#childScope/1": {
-    "PatchCatch:#text/0": {
+    "PatchCatch:#text/0": [{
       "PatchChild:#childScope/0": {
         "PatchText:#text/0": "x: x",
         "PatchLoop:#text/1": [{
@@ -43,7 +43,7 @@
         },
         "PatchMarkedWrite:detail": "k: x"
       }
-    }
+    }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-two-calls-effects-once/tags/panel.marko_2*content"]
   }
 }
 ;Cww

@@ -32,6 +32,6 @@ var template_default = _template("a", (input) => {
 		_fill_global_subscribe("a1", $scope2_id);
 		_script($scope2_id, "a0");
 		_scope($scope2_id, { c: err });
-	}, 0, "a3");
+	}, 0, "a3", "a4");
 	_scope($scope0_id, { e: $wi__input_error && _unfilled_if($scope0_reason, 0) && $input_error__closures });
 }, 1);

@@ -4,10 +4,11 @@ const click = (container: Document) => {
   container.querySelector("button")!.click();
 };
 
-// Content a child renders in its `@catch`, read or not, follows the page's params through later
-// patches, throwing or not, before and after a click, keeping the first throw's `@catch`.
+// The child renders the caller's content with the current parameters whenever it catches.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { fail: false, label: "a" },
     { fail: true, label: "b" },

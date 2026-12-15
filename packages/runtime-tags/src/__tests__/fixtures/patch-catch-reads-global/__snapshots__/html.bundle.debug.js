@@ -48,7 +48,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_fill_global_subscribe("__tests__/template.marko_3_$global_p#0:14", $scope3_id);
 		_unfilled_if() && _patch_write($scope3_id, "PatchWrite:err_message", err?.message, 1);
 		_scope($scope3_id, { err_message: (_unfilled_if($scope3_reason, 0) || _unfilled_if()) && err?.message }, "__tests__/template.marko", "6:4", { err_message: ["err.message", "6:11"] });
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_1*content");
 	_try($scope0_id, "#text/1", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
@@ -69,7 +69,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_fill_global_subscribe("__tests__/template.marko_5_$global_p#0:14", $scope5_id);
 		_unfilled_if() && _patch_write($scope5_id, "PatchWrite:err_message", err?.message, 1);
 		_scope($scope5_id, { err_message: (_unfilled_if($scope5_reason, 0) || _unfilled_if()) && err?.message }, "__tests__/template.marko", "13:4", { err_message: ["err.message", "13:11"] });
-	}, 0, "__tests__/template.marko_5*content");
+	}, 0, "__tests__/template.marko_5*content", "__tests__/template.marko_2*content");
 	_scope($scope0_id, {
 		"ClosureScopes:input_early/6": $wi__input_early && _unfilled_if($scope0_reason, 1) && $input_early__closures,
 		"ClosureScopes:input_late/7": $wi__input_late && _unfilled_if($scope0_reason, 2) && $input_late__closures

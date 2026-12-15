@@ -5,6 +5,7 @@ import { navigate } from "../../utils/resolve";
 // rejection flush names it by id.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { promise: Promise.resolve("hi") },
     navigate(() => ({ promise: Promise.reject(new Error("boom")) })),

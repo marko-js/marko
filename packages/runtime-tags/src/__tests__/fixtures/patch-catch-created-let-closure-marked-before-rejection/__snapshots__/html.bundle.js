@@ -56,7 +56,7 @@ var template_default = _template("a", (input) => {
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope1_id, "a6", $cg__input_label);
 		_subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_label && "a6", $wg__input_label);
 		$wg__input_label || _resume_branch($scope1_id);
-	}, 0, "a5");
+	}, 0, "a5", "a4");
 	_try($scope0_id, "c", () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
@@ -78,7 +78,7 @@ var template_default = _template("a", (input) => {
 			_: _scope_with_id($scope0_id),
 			Cj: $wi__input_label && 1
 		}), $cg__input_label && "a10");
-	}, 0, "a3");
+	}, 0, "a3", "a2");
 	_scope($scope0_id, {
 		g: input.label,
 		j: $wi__input_label && $input_label__closures,

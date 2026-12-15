@@ -4,5 +4,6 @@ import type { TestConfig } from "../../main.test";
 // body's shell builds its `<await>` body before the patch reaches the `<await>`.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [{ msg: "a" }, { fail: true, msg: "b" }],
 };

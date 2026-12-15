@@ -1,12 +1,12 @@
 // template.marko
 _shells({
-	a4: "a4,done",
-	a5: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
+	a5: "a5,done",
+	a3: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
 	a2: "a2",
 	a: "a !a6; D l%;<button> </button><!><!>",
-	a3: [[[[
+	a4: [[[[
 		"Ta",
-		"a5",
+		"a3",
 		"a2"
 	]]], ";b%;<!><!><!>"]
 });
@@ -36,11 +36,11 @@ var template_default = _template("a", (input) => {
 				_html(`<em>${_text_mark($scope2_id, "a", err.message, 1, 4, 0)} ${_text_mark($scope2_id, "b", input.title, _write_guard($scope0_reason, 2) * 2, $scope0_reason, 2)}</em>`);
 				_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope2_id, "a0", $cg__input_title);
 				_subscribe(_unfilled_if($scope0_reason, 2) && $input_title__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), $cg__input_title && "a0");
-			}, 0, "a2");
+			}, 0, "a2", "a3");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
-	}, $scope0_id, "c", 1, _write_guard($scope0_reason, 1), 1, 0, 0, ["a3"], $scope0_reason, 1);
+	}, $scope0_id, "c", 1, _write_guard($scope0_reason, 1), 1, 0, 0, ["a4"], $scope0_reason, 1);
 	_script($scope0_id, "a6");
 	_patch_let($scope0_id, "a9", count);
 	_scope($scope0_id, {

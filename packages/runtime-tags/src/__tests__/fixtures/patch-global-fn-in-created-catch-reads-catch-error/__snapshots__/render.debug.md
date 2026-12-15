@@ -27,7 +27,8 @@ INSERT: em
 ```
 ## Change
 ```
-UPDATE: em::text "qearly" => "rearly"
+REMOVE: em
+INSERT: em
 ```
 
 # Update assertText

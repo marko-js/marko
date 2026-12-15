@@ -16,6 +16,8 @@ const effectRuns = (count: number) =>
 // `<if>` holding a caught try, whose `@catch`'s `<let>` and effect start from its label once.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { failA: true, failB: true, show: false, label: "a" },
     { failA: true, failB: true, show: false, label: "L" },
@@ -24,9 +26,9 @@ export const config: TestConfig = {
     click,
     effectRuns(2),
     { failA: true, failB: true, show: true, label: "N" },
-    effectRuns(2),
-    click,
     effectRuns(3),
+    click,
+    effectRuns(4),
   ],
 };
 

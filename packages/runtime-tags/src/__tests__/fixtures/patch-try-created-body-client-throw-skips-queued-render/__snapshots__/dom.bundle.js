@@ -17,7 +17,7 @@ function log(message) {
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
 const $catch_content = _content$1("a1", "<b> </b>", "D ", 0, $catch_content__$params);
 const $try_content__outerOn = /*@__PURE__*/ _closure_get(3, ($scope) => _text($scope.b, log(`in body ${$scope._.c}`)), "a0");
-const $if_content__outerOn = /*@__PURE__*/ _fill_let("a3", 2, /* @__PURE__ */ _closure($try_content__outerOn));
-const $if_content__setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $if_content__outerOn = /*@__PURE__*/ _fill_let("a4", 2, /* @__PURE__ */ _closure($try_content__outerOn));
+const $if_content__setup__script = _script("a3", ($scope) => _on($scope.a, "click", function() {
 	$if_content__outerOn($scope, !$scope.c);
 }));

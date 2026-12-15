@@ -63,7 +63,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_: _scope_with_id($scope1_id),
 				"#childScope/0": _existing_scope($childScope)
 			}, "__tests__/template.marko", "5:4");
-		}, 0, "__tests__/template.marko_2*content");
+		}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_3*content");
 		_scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			"ClosureScopes:row_promise/7": $wi__input_rows && _unfilled_if($scope0_reason, 0) && $for_content__row_promise__closures

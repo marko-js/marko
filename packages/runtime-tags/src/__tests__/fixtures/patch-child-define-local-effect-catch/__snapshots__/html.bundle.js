@@ -5,13 +5,13 @@ const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Card_content__templat
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Card_content__walks);
 const $setup$1 = [[[
 	"a>Ta",
-	"b8",
+	"b4",
 	"b3"
 ]]];
 _shells({
-	b7: "b7;D ;<em> </em>",
+	b8: "b8;D ;<em> </em>",
 	b3: "b3",
-	b8: [[[["Pa", "b7"]]], ";b%;<!><!><!>"],
+	b4: [[[["Pa", "b8"]]], ";b%;<!><!><!>"],
 	b: [$setup$1, `;${((_w0) => `b/${_w0}&b`)($Card_content__walks)};${((_w0) => `<!>${_w0}<!>`)($Card_content__template)}`]
 });
 var wrap_default = _template("b", (input) => {
@@ -19,7 +19,7 @@ var wrap_default = _template("b", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_promise__closures = /* @__PURE__ */ new Set();
 	const $input_label__closures = /* @__PURE__ */ new Set();
-	const Card = { content: _content("b4", () => {
+	const Card = { content: _content("b5", () => {
 		const $scope1_id = _scope_id();
 		const $Card_content__x__closures = /* @__PURE__ */ new Set();
 		_scope_reason();
@@ -42,13 +42,13 @@ var wrap_default = _template("b", (input) => {
 			_script($scope3_id, "b0", 1, _filled_guard($scope0_reason, 1));
 			_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope3_id, "b1", $cg__input_label);
 			_subscribe(_unfilled_if($scope0_reason, 1) && $Card_content__x__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }), $cg__input_label && "b1");
-		}, 0, "b3");
-		$cg__input_label && _patch_render($scope1_id, "b6");
+		}, 0, "b3", "b4");
+		$cg__input_label && _patch_render($scope1_id, "b7");
 		_subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope1_id, {
 			b: x,
 			_: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id),
 			h: $wi__input_label && $Card_content__x__closures
-		}), $cg__input_label && "b6", 0) || _filled_guard($scope0_reason, 1) && _patch_write($scope1_id, "xb", x, !_server_guard($scope0_reason, 1)) && _patch_subscribers($scope1_id, "b5", "b");
+		}), $cg__input_label && "b7", 0) || _filled_guard($scope0_reason, 1) && _patch_write($scope1_id, "xb", x, !_server_guard($scope0_reason, 1)) && _patch_subscribers($scope1_id, "b6", "b");
 		_resume_branch($scope1_id);
 	}, $scope0_id) };
 	const $childScope = _peek_scope_id($scope0_id, "a", 0);

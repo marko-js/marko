@@ -1,5 +1,5 @@
 // PATCH
-[`a1 a>Ta=b3=b1`, `b3;E ;<span><button> </button></span>`]
+[`a1 a>Ta=b2=b1`, `b2;E ;<span><button> </button></span>`]
 {
   $: {
     data: {
@@ -9,19 +9,21 @@
       }
     }
   },
-  ka: {
+  ka: [{
     ca: {
       cAa: [{
-        ta: "b",
-        s: {
-          Sb0: 0
-        }
-      }, 1],
+          ta: "b",
+          s: {
+            Sb0: 0
+          }
+        },
+        ["b2", "b1"]
+      ],
       s: {
-        i: "b2"
+        i: "b3"
       }
     }
-  }
+  }, "a1"]
 }
 ;DSI
 
@@ -35,17 +37,19 @@
       }
     }
   },
-  ka: {
+  ka: [{
     ca: {
       cAa: [{
-        ta: "c",
-        s: {
-          Sb0: 0
-        }
-      }, 1],
+          ta: "c",
+          s: {
+            Sb0: 0
+          }
+        },
+        ["b2", "b1"]
+      ],
       s: {
-        i: "b2"
+        i: "b3"
       }
     }
-  }
+  }, "a1"]
 }

@@ -14,11 +14,11 @@ function boom(error) {
 }
 const $setup = [[[
 	"Tc",
-	"a7",
+	"a4",
 	"a3"
-]], ["a4"]];
+]], ["a5"]];
 _shells({
-	a7: "a7;D ;<p> </p>",
+	a4: "a4;D ;<p> </p>",
 	a3: [[
 		["a1"],
 		[],
@@ -58,14 +58,14 @@ var template_default = _template("a", (input) => {
 			a: _existing_scope($childScope)
 		}), $cg__input_label && "a0", 0), "a1", 0);
 		_resume_branch($scope1_id);
-	}, 0, "a3");
-	_script($scope0_id, "a4");
-	_patch_let($scope0_id, "a6", count);
+	}, 0, "a3", "a4");
+	_script($scope0_id, "a5");
+	_patch_let($scope0_id, "a7", count);
 	_scope($scope0_id, {
 		f: input.label,
 		h: count,
 		i: _write_if($scope0_reason, 0) && $input_label__closures,
 		k: $count__closures,
 		j: $wi__input_error && _unfilled_if($scope0_reason, 1) && $input_error__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xf", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a5", "f");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xf", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a6", "f");
 }, 1);

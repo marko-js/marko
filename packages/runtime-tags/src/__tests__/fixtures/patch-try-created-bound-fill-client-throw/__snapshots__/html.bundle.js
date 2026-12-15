@@ -48,7 +48,7 @@ var outer_default = _template("b", (input) => {
 		const $scope3_id = _scope_id();
 		_html(`<b>${_text_mark($scope3_id, "a", err.message, 1, 4, 0)}</b>`);
 		_scope($scope3_id, {});
-	}, 0, "b3");
+	}, 0, "b3", "b4");
 	_scope($scope0_id, {
 		e: $wi__input_show && ($ui__input_show || $ui__input_content) && input.content,
 		g: _write_if($scope0_reason, 2) && ($ui__input_content || $ui__input_show) && $input_content__closures,

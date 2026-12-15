@@ -5,6 +5,7 @@ import { wait } from "../../utils/resolve";
 // copy renders it.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   skip_fresh_render: true,
   steps: () => [
     { promise: Promise.resolve("a"), json: '{"v":1}' },

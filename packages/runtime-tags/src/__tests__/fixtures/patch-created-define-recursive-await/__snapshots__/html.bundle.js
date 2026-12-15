@@ -20,30 +20,30 @@ const $setup = [
 	["a>a>", $setup$1],
 	["a>", [[[
 		"Tb",
-		"b6",
+		"b4",
 		"b3"
 	]]]]
 ];
 _shells({
 	b3: "b3",
 	b1: "b1;D ;<b> </b>",
-	b5: [[
+	b6: [[
 		[],
 		[],
 		["a>a>", $setup$1],
 		["a>", [[[
 			"Tb",
-			"b6",
+			"b4",
 			"b3"
 		]]]]
 	], `;${/*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Tree_content__walks$1)};${/*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Tree_content__template$1)}`],
-	b6: [[[["Pa", "b5"]]], ";b%;<!><!><!>"],
+	b4: [[[["Pa", "b6"]]], ";b%;<!><!><!>"],
 	b: [$setup, `;${((_w0) => `b/${_w0}&b`)($Tree_content__walks$1)};${((_w0) => `<!>${_w0}<!>`)($Tree_content__template$1)}`]
 });
 var tree_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $uf__input_item = _updates_from($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Tree = { content: _content("b4", ({ item }) => {
+	const Tree = { content: _content("b5", ({ item }) => {
 		const $scope1_id = _scope_id();
 		const $Tree_content__item_label__closures = /* @__PURE__ */ new Set();
 		const $Tree_content__item_next__closures = /* @__PURE__ */ new Set();
@@ -77,7 +77,7 @@ var tree_default = _template("b", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html(".");
-		}, 0, "b3");
+		}, 0, "b3", "b4");
 		_scope($scope1_id, {
 			h: $wi__item_label && _unfilled_if($scope1_reason, 0) && $Tree_content__item_label__closures,
 			a: _existing_scope($childScope),
@@ -97,25 +97,25 @@ const $Tree_content__template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><!>`)($temp
 _shells({
 	a3: "a3",
 	a1: "a1;D ;<em> </em>",
+	a8: [[
+		[],
+		[],
+		["a>a>", $setup$1],
+		["a>", [[[
+			"Tb",
+			"a4",
+			"a3"
+		]]]]
+	], `;${/*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Tree_content__walks)};${/*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Tree_content__template)}`],
+	a4: [[[["Pa", "a8"]]], ";b%;<!><!><!>"],
+	a: "a;b%;<!><!><!>",
 	a7: [[
 		[],
 		[],
 		["a>a>", $setup$1],
 		["a>", [[[
 			"Tb",
-			"a8",
-			"a3"
-		]]]]
-	], `;${/*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Tree_content__walks)};${/*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Tree_content__template)}`],
-	a8: [[[["Pa", "a7"]]], ";b%;<!><!><!>"],
-	a: "a;b%;<!><!><!>",
-	a6: [[
-		[],
-		[],
-		["a>a>", $setup$1],
-		["a>", [[[
-			"Tb",
-			"a8",
+			"a4",
 			"a3"
 		]]]],
 		["b>", $setup]
@@ -124,7 +124,7 @@ _shells({
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $uf__input_item = _updates_from($scope0_reason, 1), $ui__input_show2 = _unfilled_if($scope0_reason, 0), $fg__input_item = _filled_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const Tree = { content: _content("a4", ({ item }) => {
+	const Tree = { content: _content("a5", ({ item }) => {
 		const $scope2_id = _scope_id(), $ui__input_show = _unfilled_if($scope0_reason, 0);
 		const $Tree_content__item_label__closures = /* @__PURE__ */ new Set();
 		const $Tree_content__item_next__closures = /* @__PURE__ */ new Set();
@@ -158,7 +158,7 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html(".");
-		}, 0, "a3");
+		}, 0, "a3", "a4");
 		_scope($scope2_id, {
 			h: $wi__item_label && (_unfilled_if($scope2_reason, 0) || $ui__input_show) && $Tree_content__item_label__closures,
 			a: _existing_scope($childScope),
@@ -176,7 +176,7 @@ var template_default = _template("a", (input) => {
 			const $childScope4 = _peek_scope_id($scope1_id, "b", 3);
 			tree_default({ item: input.item });
 			_patch_child_end();
-			_client_guard($scope0_reason, 1) && _patch_render($scope1_id, "a5");
+			_client_guard($scope0_reason, 1) && _patch_render($scope1_id, "a6");
 			_scope($scope1_id, {
 				_: _write_if($scope0_reason, 1) && _scope_with_id($scope0_id),
 				a: _existing_scope($childScope3),
@@ -184,7 +184,7 @@ var template_default = _template("a", (input) => {
 			});
 			return 0;
 		}
-	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a6"], $scope0_reason, 0);
-	$fg__input_item && _client_guard($scope0_reason, 0) && _patch_render($scope0_id, "a5", "e");
+	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a7"], $scope0_reason, 0);
+	$fg__input_item && _client_guard($scope0_reason, 0) && _patch_render($scope0_id, "a6", "e");
 	_scope($scope0_id, { e: _write_if($scope0_reason, 0) && ($ui__input_show2 || _unfilled_if($scope0_reason, 1)) && input.item }) || $fg__input_item && $ui__input_show2 && _patch_write($scope0_id, "xe", input.item, !_server_guard($scope0_reason, 1));
 }, 1);

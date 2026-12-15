@@ -1,5 +1,5 @@
 // PATCH
-[`packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_3*content PatchAwaitBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_6*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_6*content;D ;<b> </b>`]
+[`packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_4*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_7*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_7*content;D ;<em> </em>`, `packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_3*content PatchAwaitBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_6*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_6*content;D ;<b> </b>`]
 {
   "$global:": {
     brand: "bmce"
@@ -14,7 +14,7 @@
     "PatchChild:BranchScopes:#text/1": 0,
     "PatchMarkedWrite:input_other": "o2",
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_0_input_other#6/subscribers": "input_other",
-    "PatchCatch:#text/1": {
+    "PatchCatch:#text/1": [{
       "PatchChild:#childScope/0": {
         "PatchSetup:": {
           "PatchText:#text/0": "fixed"
@@ -27,7 +27,7 @@
       "PatchSetup:": {
         "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_3_input_other#0:6/subscribe"
       }
-    }
+    }, "packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_3*content"]
   },
   "PatchMarkedWrite:input_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/template.marko_0_input_label#6/subscribers": "input_label",
@@ -48,9 +48,9 @@
     }
   }
 }
-;GyQ
+;G2w
 
-// PATCH holding GyQ
+// PATCH holding G2w
 {
   "$global:": {
     brand: "cmce"
@@ -77,7 +77,7 @@
       }
     }))(),
     "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_0_input_other#6/subscribers": "input_other",
-    "PatchCatch:#text/1": {
+    "PatchCatch:#text/1": [{
       "PatchChild:#childScope/0": {
         "PatchSetup:": {
           "PatchText:#text/0": "fixed"
@@ -90,7 +90,7 @@
       "PatchChild:BranchScopes:#text/1": {
         "PatchText:#text/0": "o3"
       }
-    }
+    }, "packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/tags/card.marko_3*content"]
   },
   "PatchMarkedWrite:input_label": "c",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-child-off-branch-path/template.marko_0_input_label#6/subscribers": "input_label",

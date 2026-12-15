@@ -5,6 +5,7 @@ import { navigate } from "../../utils/resolve";
 // derives from the child's input: a flush creates the catch from its holes.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { label: "a", promise: Promise.resolve("ok") },
     navigate(() => ({

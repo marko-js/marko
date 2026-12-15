@@ -65,7 +65,7 @@ var template_default = _template("a", (input) => {
 			a: _existing_scope($childScope)
 		}), $cg__input_label && "a6", 0);
 		_resume_branch($scope1_id);
-	}, 0, "a4");
+	}, 0, "a4", "a3");
 	const Tag = input.other ? "div" : Panel;
 	_dynamic_tag($scope0_id, "b", _client_renders($scope0_reason, 0) ? 0 : Tag, {
 		isOpen: true,

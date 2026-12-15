@@ -4,12 +4,12 @@ function len(data) {
 }
 const $setup = [[[
 	"Tb",
-	"a8",
+	"a5",
 	"a4"
-]], ["a5"]];
+]], ["a6"]];
 _shells({
 	a4: "a4",
-	a8: "a8 a3 a9;b%;<!><!><!>",
+	a5: "a5 a3 a9;b%;<!><!><!>",
 	a: [$setup, "; b%;<button>toggle</button><!><!>"]
 });
 var template_default = _template("a", (input) => {
@@ -40,11 +40,11 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("caught");
-	}, 0, "a4");
-	_script($scope0_id, "a5");
+	}, 0, "a4", "a5");
+	_script($scope0_id, "a6");
 	_patch_write($scope0_id, "wf", Full, 1);
 	_patch_write($scope0_id, "wg", Short, 1);
-	_patch_let($scope0_id, "a7", full);
+	_patch_let($scope0_id, "a8", full);
 	_scope($scope0_id, {
 		e: input.data,
 		f: Full,
@@ -52,5 +52,5 @@ var template_default = _template("a", (input) => {
 		h: full,
 		i: $wi__input_data && $input_data__closures,
 		l: $full__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.data, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a6", "e");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xe", input.data, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a7", "e");
 }, 1);

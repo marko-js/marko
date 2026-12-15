@@ -1,12 +1,12 @@
 // tags/show-label.marko
 const $setup$1 = [[[
 	"Ta",
-	"b3",
+	"b2",
 	"b1"
 ]]];
 _shells({
 	b1: "b1",
-	b3: "b3;E ;<span><button> </button></span>",
+	b2: "b2;E ;<span><button> </button></span>",
 	b: [$setup$1, ";b%;<!><!><!>"]
 });
 var show_label_default = _template("b", (input) => {
@@ -23,8 +23,8 @@ var show_label_default = _template("b", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("x");
-	}, 0, "b1");
-	_fill_global_subscribe("b2", $scope0_id);
+	}, 0, "b1", "b2");
+	_fill_global_subscribe("b3", $scope0_id);
 });
 
 // template.marko
@@ -62,5 +62,5 @@ var template_default = _template("a", (input) => {
 		show_label_default({});
 		_patch_child_end();
 		_scope($scope2_id, { a: _existing_scope($childScope) });
-	}, 0, "a1");
+	}, 0, "a1", "a2");
 }, 1);

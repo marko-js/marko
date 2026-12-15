@@ -5,11 +5,11 @@ function boom(message) {
 }
 const $setup$1 = [[[
 	"Ta",
-	"b8",
+	"b7",
 	"b6"
 ]]];
 _shells({
-	b8: "b8;D ;<p> </p>",
+	b7: "b7;D ;<p> </p>",
 	b6: "b6 !b1",
 	b: [$setup$1, ";b%;<!><!><!>"]
 });
@@ -38,12 +38,12 @@ var panel_default = _template("b", (input) => {
 			d: n,
 			_: _scope_with_id($scope0_id)
 		}), $cg__input_label && "b2");
-	}, 0, "b6");
+	}, 0, "b6", "b7");
 	_scope($scope0_id, {
 		d: input.label,
 		f: _write_if($scope0_reason, 0) && $input_label__closures,
 		g: $wi__input_error && _unfilled_if($scope0_reason, 1) && $input_error__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "b7", "d");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "b8", "d");
 });
 
 // template.marko

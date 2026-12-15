@@ -2,13 +2,13 @@
 `b6`
 {
   cb: {
-    ka: {
+    ka: [{
       xd: "x",
       s: {
         Sb1: 0
       },
       ib2: "d"
-    },
+    }, "b6"],
     xe: new Error("x")
   }
 }
@@ -17,13 +17,13 @@
 // PATCH holding CAI
 {
   cb: {
-    ka: {
+    ka: [{
       xd: "y",
       s: {
         Sb1: 0
       },
       ib2: "d"
-    },
+    }, "b6"],
     xe: new Error("y")
   }
 }

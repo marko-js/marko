@@ -45,7 +45,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			"ClosureScopes:err_message/9": $wi__err_message && _unfilled_if($scope2_reason, 0) && $catch_content__err_message__closures
 		}, "__tests__/template.marko", "7:4"), "__tests__/template.marko_2_p#0:5/subscribe", 0);
 		_resume_branch($scope2_id);
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_1*content");
 	_patch_let($scope0_id, "__tests__/template.marko_0_p#5/fill", p);
 	_scope($scope0_id, {
 		input_fail: $wi__input_msg && $ui__input_fail__OR__input_msg && input.fail,

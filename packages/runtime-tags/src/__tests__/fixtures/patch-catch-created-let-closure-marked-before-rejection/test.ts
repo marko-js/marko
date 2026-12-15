@@ -16,6 +16,8 @@ const effectRuns = (count: number) =>
 // page stays: the patch after it creates a `@catch`, whose `<let>` and effect start once.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   expect_rejection: true,
   stay_on_rejection: true,
   // Debug logs the rejection's reason, which optimize cannot.

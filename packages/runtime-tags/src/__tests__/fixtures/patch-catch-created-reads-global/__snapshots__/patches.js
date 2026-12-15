@@ -1,5 +1,5 @@
 // PATCH
-[`a3 Pb=a10`, `a10;D ;<i> </i>`, `a7 Pb=a9`, `a9;D ;<i> </i>`]
+[`a3 Pb=a12`, `a12;D ;<i> </i>`, `a8 Pb=a11`, `a11;D ;<i> </i>`]
 {
   $: {
     label: "g2",
@@ -11,7 +11,7 @@
       }
     }))()
   },
-  ka: {
+  ka: [{
     ta: "g2 early",
     pb: 1,
     s: {
@@ -21,23 +21,23 @@
     cAb: {
       ta: "y"
     }
-  },
-  kb: {
+  }, "a3"],
+  kb: [{
     ta: "g2 late",
     pb: 1,
     s: {
-      i: "a4 a5",
+      i: "a5 a6",
       we: "late"
     },
     cAb: {
       ta: "y"
     }
-  }
+  }, "a8"]
 }
 (_.a.f("y"), 0)
-;D3I
+;Dy4
 
-// PATCH holding D3I
+// PATCH holding Dy4
 {
   $: {
     label: "g3",
@@ -49,7 +49,7 @@
       }
     }))()
   },
-  ka: {
+  ka: [{
     ta: "g3 early",
     pb: 1,
     s: {
@@ -59,17 +59,17 @@
     cAb: {
       ta: "z"
     }
-  },
-  kb: {
+  }, "a3"],
+  kb: [{
     ta: "g3 late",
     pb: 1,
     s: {
-      i: "a4 a5",
+      i: "a5 a6",
       we: "late"
     },
     cAb: {
       ta: "z"
     }
-  }
+  }, "a8"]
 }
 (_.a.f("z"), 0)

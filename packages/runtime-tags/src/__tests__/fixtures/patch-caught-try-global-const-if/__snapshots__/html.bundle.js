@@ -39,7 +39,7 @@ var template_default = _template("a", (input) => {
 		_html(`</div>${_el_mark($scope1_id, "a", $scope1_page)}`);
 		_unfilled_if() && _patch_subscribe($scope1_id, "a4", 0, 1);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
-	}, 0, "a3");
+	}, 0, "a3", "a2");
 	_fill_global_subscribe("a6", $scope0_id);
 	_scope($scope0_id, { c: filters?.label }) || _patch_write($scope0_id, "xc", filters?.label) && _patch_subscribers($scope0_id, "a7", "c");
 }, 1);

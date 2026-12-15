@@ -4,7 +4,7 @@ function boom$1() {
 }
 const $try_content__input_fail$1 = /*@__PURE__*/ _closure_get(6, ($scope) => _text($scope.a, $scope._.e ? boom$1() : "ok"), "c1");
 const $catch_content__dynamicTag$1 = /*@__PURE__*/ _dynamic_tag(0);
-const $catch_content__input_fallback$1 = /*@__PURE__*/ _closure_get(5, ($scope) => $catch_content__dynamicTag$1($scope, $scope._.d), "c0", 0, "c3", 0);
+const $catch_content__input_fallback$1 = /*@__PURE__*/ _closure_get(5, ($scope) => $catch_content__dynamicTag$1($scope, $scope._.d), "c0", 0, "c4", 0);
 const $catch_content$1 = _content$1("c2", "<!><!><!>", "b%", $catch_content__input_fallback$1);
 const $input_fail__closure$1 = /*@__PURE__*/ _closure($try_content__input_fail$1);
 const $input_fail$1 = /*@__PURE__*/ _const(4, $input_fail__closure$1);
@@ -15,7 +15,7 @@ function boom() {
 }
 const $try_content__input_fail = /*@__PURE__*/ _closure_get(6, ($scope) => _text($scope.a, $scope._.e ? boom() : "ok"), "b1");
 const $catch_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(1);
-const $catch_content__input_fallback = /*@__PURE__*/ _closure_get(5, ($scope) => $catch_content__dynamicTag($scope, $scope._.d), "b0", 0, "b3", 0);
+const $catch_content__input_fallback = /*@__PURE__*/ _closure_get(5, ($scope) => $catch_content__dynamicTag($scope, $scope._.d), "b0", 0, "b4", 0);
 const $catch_content__setup = $catch_content__input_fallback;
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
 const $catch_content = _content$1("b2", "<b> </b><!><!>", "D l%", $catch_content__setup, $catch_content__$params);

@@ -10,12 +10,12 @@ const $catch_content__input_label__OR__input_name = /*@__PURE__*/ _or(1, $catch_
 const $catch_content__input_label = /*@__PURE__*/ _closure_get(6, ($scope) => {
 	_text($scope.a, $scope._.d);
 	$catch_content__input_label__OR__input_name($scope);
-}, "b1", 0, "b6", 0);
+}, "b1", 0, "b7", 0);
 const $catch_content__setup = ($scope) => {
 	$catch_content__input_label($scope);
 	$catch_content__input_name($scope);
 };
-const $catch_content__input_name = /*@__PURE__*/ _closure_get(7, $catch_content__input_label__OR__input_name, "b2", 0, "b7", 0);
+const $catch_content__input_name = /*@__PURE__*/ _closure_get(7, $catch_content__input_label__OR__input_name, "b2", 0, "b8", 0);
 const $catch_content = _content$1("b5", "<em> </em>", "D ", $catch_content__setup);
 const $input_label__closure = /*@__PURE__*/ _closure($catch_content__input_label);
 const $input_label = /*@__PURE__*/ _const(3, $input_label__closure);

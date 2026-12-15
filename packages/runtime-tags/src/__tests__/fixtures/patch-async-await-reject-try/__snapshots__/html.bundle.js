@@ -1,14 +1,14 @@
 // template.marko
 const $setup = [[[
 	"Ta",
-	"a4",
+	"a3",
 	"a2",
 	"a1"
 ]]];
 _shells({
-	a3: "a3;D ;<em> </em>",
+	a4: "a4;D ;<em> </em>",
 	a2: "a2",
-	a4: [[[["Pa", "a3"]]], ";b%;<!><!><!>"],
+	a3: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
 	a: [$setup, ";D%;<main><!></main>"]
 });
 var template_default = _template("a", (input) => {
@@ -36,7 +36,7 @@ var template_default = _template("a", (input) => {
 		const $scope3_id = _scope_id();
 		_html(`<em>${_text_mark($scope3_id, "a", err.message, 1, 4, 0)}</em>`);
 		_scope($scope3_id, {});
-	}, "a1", "a2");
+	}, "a1", "a2", "a3");
 	_html("</main>");
 	_scope($scope0_id, { e: $wi__input_promise && _unfilled_if($scope0_reason, 0) && $input_promise__closures });
 }, 1);

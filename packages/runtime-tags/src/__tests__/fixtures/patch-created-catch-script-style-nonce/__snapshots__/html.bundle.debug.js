@@ -36,7 +36,7 @@ var holder_default = _template("__tests__/tags/holder.marko", (input) => {
 		_script($scope1_id, "__tests__/tags/holder.marko_1_input_attrs#0:3");
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "__tests__/tags/holder.marko_1_input_attrs#0:3/subscribe", $cg__input_attrs);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_attrs__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/holder.marko", "6:4", { "EventAttributes:#style/2": ["...input.attrs", "9:20"] }), $cg__input_attrs && "__tests__/tags/holder.marko_1_input_attrs#0:3/subscribe");
-	}, 0, "__tests__/tags/holder.marko_1*content");
+	}, 0, "__tests__/tags/holder.marko_1*content", "__tests__/tags/holder.marko_2*content");
 	_scope($scope0_id, {
 		input_attrs: input.attrs,
 		"ClosureScopes:input_attrs/5": _write_if($scope0_reason, 0) && $input_attrs__closures,

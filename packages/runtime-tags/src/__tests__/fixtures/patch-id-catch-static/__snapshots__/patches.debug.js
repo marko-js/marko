@@ -1,12 +1,15 @@
 // PATCH
+[`packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_1*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_11*content;b%;<!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_11*content;D ;<p> </p>`]
 {
   "PatchChild:BranchScopes:#text/0": [{
-    "PatchPending:#text/0": 1
-  }, 1]
+      "PatchPending:#text/0": 1
+    },
+    ["packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_1*content", "packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_2*content"]
+  ]
 }
 [`packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_2*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_4*shell; b b/ D l b&;<label>branch</label><input><label> </label><input>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_3*shell; b b%;<label>row</label><input><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_6*shell; b b/ D l b&;<label>branch</label><input><label> </label><input>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_5*shell; b b%;<label>row</label><input><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_8*shell; b b/ D l b&;<label>branch</label><input><label> </label><input>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_7*shell; b b%;<label>row</label><input><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_10*shell; b b/ D l b&;<label>branch</label><input><label> </label><input>`, `packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_9*shell; b b%;<label>row</label><input><!><!>`]
 {
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchLoop:#text/0": [{
       "PatchSetup:": {
         "PatchAttr:#label/0 for": "sM_-0-rowId",
@@ -163,6 +166,6 @@
         }
       }, _.z]
     }, "packages/runtime-tags/src/__tests__/fixtures/patch-id-catch-static/template.marko_9*shell"]
-  }
+  }, _(0)["PatchChild:BranchScopes:#text/0"][1][1]]
 }
-;G+gf
+;G/wf

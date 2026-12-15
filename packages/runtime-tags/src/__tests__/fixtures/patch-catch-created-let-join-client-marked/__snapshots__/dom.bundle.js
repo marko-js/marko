@@ -12,7 +12,7 @@ const $catch_content__input_label__OR__n = /*@__PURE__*/ _or(3, ($scope) => {
 	_text($scope.b, $scope._.d + $scope.c);
 	$catch_content__input_label__OR__n__script($scope);
 }, "b3");
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, $catch_content__input_label__OR__n, "b2", 0, "b9", 0);
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, $catch_content__input_label__OR__n, "b2", 0, "b10", 0);
 const $catch_content__n = /*@__PURE__*/ _fill_let("b4", 2, $catch_content__input_label__OR__n);
 const $catch_content__setup__script = _script("b1", ($scope) => _on($scope.a, "click", function() {
 	$catch_content__n($scope, +$scope.c + 1);

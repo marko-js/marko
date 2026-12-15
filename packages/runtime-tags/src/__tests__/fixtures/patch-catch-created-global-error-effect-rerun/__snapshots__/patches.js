@@ -4,13 +4,13 @@
   $: {
     label: "g1"
   },
-  ka: {
+  ka: [{
     xc: new Error("x"),
     ta: "g1",
     s: {
       i: "a1"
     }
-  }
+  }, "a3"]
 }
 ;BgE
 
@@ -19,11 +19,11 @@
   $: {
     label: "g2"
   },
-  ka: {
+  ka: [{
     xc: new Error("x"),
     ta: "g2",
     s: {
       i: "a1"
     }
-  }
+  }, "a3"]
 }

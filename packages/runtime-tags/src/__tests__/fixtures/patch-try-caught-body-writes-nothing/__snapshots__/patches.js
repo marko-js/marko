@@ -1,13 +1,17 @@
 // PATCH
 `a1`
 {
-  ka: {
+  ka: [{
     ta: "boom"
-  }
+  }, "a1"]
 }
 ;BgE
 
 // PATCH holding BgE
+`a2,<em>ok</em>`
 {
-  cAa: [{}, 1]
+  cAa: [{},
+    ["a2", "a1"]
+  ]
 }
+;BwY

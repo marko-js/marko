@@ -2,21 +2,21 @@
 `a2`
 {
   la: [{
-    ka: {
+    ka: [{
       s: {
         ta: 1,
         Sa0: 0
       },
       tb: "b"
-    }
+    }, "a2"]
   }, {
-    ka: {
+    ka: [{
       s: {
         ta: 2,
         Sa0: 0
       },
       tb: "b"
-    }
+    }, "a2"]
   }],
   xc: "b",
   Sa6: "c"
@@ -26,21 +26,21 @@
 // PATCH holding CAE
 {
   la: [{
-    ka: {
+    ka: [{
       s: {
         ta: 1,
         Sa0: 0
       },
       tb: "c"
-    }
+    }, "a2"]
   }, {
-    ka: {
+    ka: [{
       s: {
         ta: 2,
         Sa0: 0
       },
       tb: "c"
-    }
+    }, "a2"]
   }],
   xc: "c",
   Sa6: "c"

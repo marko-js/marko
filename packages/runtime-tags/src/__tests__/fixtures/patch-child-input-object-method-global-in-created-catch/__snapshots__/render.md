@@ -49,11 +49,8 @@ INSERT: div
 ```
 ## Change
 ```
-REMOVE: div > b
-REMOVE: div > b
-REMOVE: div::text("a")
-REMOVE: div::text("b")
-INSERT: div::text("a"), div > b:nth-of-type(1), div::text("b"), div > b:nth-of-type(2)
+REMOVE: div
+INSERT: div
 ```
 
 # Update assertTheme

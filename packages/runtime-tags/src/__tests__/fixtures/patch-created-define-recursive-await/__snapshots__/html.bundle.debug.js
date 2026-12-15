@@ -78,7 +78,7 @@ var tree_default = _template("__tests__/tags/tree.marko", (input) => {
 			_scope_reason();
 			const $scope5_id = _scope_id();
 			_html(".");
-		}, 0, "__tests__/tags/tree.marko_5*content");
+		}, 0, "__tests__/tags/tree.marko_5*content", "__tests__/tags/tree.marko_2*content");
 		_scope($scope1_id, {
 			"ClosureScopes:item_label/7": $wi__item_label && _unfilled_if($scope1_reason, 0) && $Tree_content__item_label__closures,
 			"#childScope/0": _existing_scope($childScope),
@@ -162,7 +162,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope_reason();
 			const $scope6_id = _scope_id();
 			_html(".");
-		}, 0, "__tests__/template.marko_6*content");
+		}, 0, "__tests__/template.marko_6*content", "__tests__/template.marko_3*content");
 		_scope($scope2_id, {
 			"ClosureScopes:item_label/7": $wi__item_label && (_unfilled_if($scope2_reason, 0) || $ui__input_show) && $Tree_content__item_label__closures,
 			"#childScope/0": _existing_scope($childScope),

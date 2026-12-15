@@ -38,7 +38,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html("<span>caught</span>");
-		}, 0, "__tests__/tags/show-await.marko_4*content");
+		}, 0, "__tests__/tags/show-await.marko_4*content", "__tests__/tags/show-await.marko_2*content");
 		_scope($scope1_id, { "ClosureScopes:x/6": _write_if($scope0_reason, 1) && _unfilled_if($scope0_reason, 1) && $await_content__x__closures }, "__tests__/tags/show-await.marko", "1:2");
 	}, 1, 0, 1, 0, $scope0_reason, 1);
 	_scope($scope0_id, { "ClosureScopes:input_other/5": _write_if($scope0_reason, 2) && _unfilled_if($scope0_reason, 2) && $input_other__closures }, "__tests__/tags/show-await.marko", 0);

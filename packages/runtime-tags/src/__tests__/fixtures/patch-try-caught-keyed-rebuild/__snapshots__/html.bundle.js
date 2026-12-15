@@ -67,7 +67,7 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("caught");
-		}, 0, "a1");
+		}, 0, "a1", "a2");
 		$wi__input_pages && _scope($scope1_id, {
 			f: $ui__input_pages && $for_content__page_title__closures,
 			g: $ui__input_pages && $for_content__page_fail__closures

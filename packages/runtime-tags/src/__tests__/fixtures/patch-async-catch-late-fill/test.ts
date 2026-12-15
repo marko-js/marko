@@ -7,6 +7,7 @@ const later = () =>
   new Promise((_, reject) => setTimeout(() => reject(new Error("boom")), 5));
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { title: "first", promise: later() },
     wait,

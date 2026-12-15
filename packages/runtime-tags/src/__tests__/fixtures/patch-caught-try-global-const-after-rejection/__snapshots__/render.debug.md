@@ -8,6 +8,18 @@
 ```
 
 # Update `{"$global":{"data":{"filters":{"fail":true,"label":"b","reject":true}}}}`
+```html
+<div>
+  <button>
+    b
+  </button>
+</div>
+```
+## Change
+```
+REMOVE: div
+INSERT: div
+```
 ## Console
 ```
 ERROR Error: boom
@@ -25,7 +37,8 @@ ERROR Error: boom
 ```
 ## Change
 ```
-UPDATE: div > button::text "a" => "c"
+REMOVE: div
+INSERT: div
 ```
 
 # Update `{"$global":{"data":{"filters":{"fail":true,"label":"d"}}}}`
@@ -38,5 +51,6 @@ UPDATE: div > button::text "a" => "c"
 ```
 ## Change
 ```
-UPDATE: div > button::text "c" => "d"
+REMOVE: div
+INSERT: div
 ```

@@ -8,7 +8,7 @@ const $catch_content__input_msg = /*@__PURE__*/ _closure_get(5, ($scope) => {
 	_attr($scope.a, "title", $scope._.d);
 	_text($scope.c, $scope._.d);
 	$catch_content__upper($scope, $scope._.d.toUpperCase());
-}, "a0", 0, "a6", 0);
+}, "a0", 0, "a7", 0);
 const $catch_content__setup = $catch_content__input_msg;
 const $catch_content__err_message = /*@__PURE__*/ _const(7, ($scope) => {
 	_text($scope.b, $scope.h);

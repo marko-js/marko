@@ -58,7 +58,8 @@ REMOVE: em
 ```
 ## Change
 ```
-UPDATE: em::text "b" => "c"
+REMOVE: em
+INSERT: em
 ```
 
 # Update `{"fail":true,"label":"e"}`
@@ -72,19 +73,21 @@ UPDATE: em::text "b" => "c"
 ```
 ## Change
 ```
-UPDATE: em::text "c" => "e"
+REMOVE: em
+INSERT: em
 ```
 
 # Update `{"fail":false,"label":"d"}`
 ```html
-<em>
-  d
-</em>
+<span>
+  ok
+</span>
 <button>
   toggle
 </button>
 ```
 ## Change
 ```
-UPDATE: em::text "e" => "d"
+REMOVE: em
+INSERT: span
 ```

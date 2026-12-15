@@ -25,23 +25,23 @@ function boom() {
 const $setup = [[
 	[
 		"Ta",
-		"a13",
+		"a4",
 		"a3"
 	],
 	[
 		"Tb",
-		"a12",
-		"a5"
+		"a7",
+		"a6"
 	],
 	[
 		"Tc",
-		"a10",
-		"a11"
+		"a12",
+		"a13"
 	],
 	[
 		"Td",
-		"a8",
-		"a9"
+		"a10",
+		"a11"
 	]
 ]];
 _shells({
@@ -50,15 +50,15 @@ _shells({
 		[],
 		["a>", $setup$1]
 	]],
-	a5: "a5",
-	a8: "a8;D ;<p> </p>",
-	a9: "a9",
+	a6: "a6",
 	a10: "a10;D ;<p> </p>",
 	a11: "a11",
 	a12: "a12;D ;<p> </p>",
-	a13: "a13;D ;<p> </p>",
+	a13: "a13",
+	a7: "a7;D ;<p> </p>",
+	a4: "a4;D ;<p> </p>",
 	a: [$setup, ";b%b%b%b%;<!><!><!><!><!><!>"],
-	a7: "a7;D ;<b> </b>"
+	a9: "a9;D ;<b> </b>"
 });
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $cg__input_fail = _client_guard($scope0_reason, 0), $wg__input_fail = _write_guard($scope0_reason, 0), $wi__input_fail = _write_if($scope0_reason, 0), $cg__input_other = _client_guard($scope0_reason, 1), $wg__input_other = _write_guard($scope0_reason, 1);
@@ -87,16 +87,16 @@ var template_default = _template("a", (input) => {
 		global_label_default({});
 		_patch_child_end();
 		_scope($scope9_id, { a: _existing_scope($childScope) });
-	}, 0, "a3");
+	}, 0, "a3", "a4");
 	_try($scope0_id, "b", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`<p>${_text_mark($scope2_id, "a", input.fail ? boom() : "ok", $wg__input_fail, $scope0_reason, 0)}</p>`);
-		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope2_id, "a4", $cg__input_fail);
+		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope2_id, "a5", $cg__input_fail);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_fail__closures, _scope($scope2_id, {
 			_: $wi__input_fail && _scope_with_id($scope0_id),
 			Ci: $wi__input_fail && 1
-		}), $cg__input_fail && "a4", $wg__input_fail);
+		}), $cg__input_fail && "a5", $wg__input_fail);
 		$wg__input_fail || _resume_branch($scope2_id);
 	}, void 0, () => {
 		_scope_reason();
@@ -105,7 +105,7 @@ var template_default = _template("a", (input) => {
 		Label.content({});
 		_patch_child_end();
 		_scope($scope8_id, { a: _existing_scope($childScope2) });
-	}, 0, "a5");
+	}, 0, "a6", "a7");
 	_try($scope0_id, "c", () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
@@ -123,18 +123,18 @@ var template_default = _template("a", (input) => {
 			if (input.fail) {
 				const $scope10_id = _scope_id();
 				_html(`<b>${_text_mark($scope10_id, "a", $global$1.label, 1, 4, 0)}</b>`);
-				_fill_global_subscribe("a6", $scope10_id);
+				_fill_global_subscribe("a8", $scope10_id);
 				_scope($scope10_id, {});
 				return 0;
 			}
-		}, $scope3_id, "a", 1, $wg__input_fail, 1, 0, 0, ["a7"], $scope0_reason, 0);
+		}, $scope3_id, "a", 1, $wg__input_fail, 1, 0, 0, ["a9"], $scope0_reason, 0);
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope3_id, "a14", $cg__input_fail);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_fail__closures, _scope($scope3_id, {
 			_: _scope_with_id($scope0_id),
 			Ci: $wi__input_fail && 2
 		}), $cg__input_fail && "a14", $wg__input_fail);
 		$wg__input_fail || _resume_branch($scope3_id);
-	}, 0, "a11");
+	}, 0, "a13", "a12");
 	_try($scope0_id, "d", () => {
 		_scope_reason();
 		const $scope6_id = _scope_id();
@@ -152,7 +152,7 @@ var template_default = _template("a", (input) => {
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope5_id, "a16", $cg__input_other);
 		_subscribe(_unfilled_if($scope0_reason, 1) && $input_other__closures, _scope($scope5_id, { _: _scope_with_id($scope0_id) }), $cg__input_other && "a16", $wg__input_other);
 		$wg__input_other || _resume_branch($scope5_id);
-	}, 0, "a9");
+	}, 0, "a11", "a10");
 	_scope($scope0_id, {
 		g: input.fail,
 		h: input.other,

@@ -44,7 +44,7 @@ var panel_default = _template("b", (input) => {
 			});
 		}, 0, $scope2_id, "a", 1, 1, 1, 0, 0, "b2", 0, 0);
 		_scope($scope2_id, { d: err?.message });
-	}, 0, "b3");
+	}, 0, "b3", "b4");
 	_scope($scope0_id, {
 		d: $wi__input_label && $ui__input_error__OR__input_label && input.error,
 		e: $wi__input_error && $ui__input_error__OR__input_label && input.label,

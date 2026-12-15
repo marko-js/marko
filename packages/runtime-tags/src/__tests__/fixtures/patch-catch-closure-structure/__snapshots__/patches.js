@@ -1,7 +1,7 @@
 // PATCH
 [`a4`, `a2;D ;<i> </i>`]
 {
-  ka: {
+  ka: [{
     ta: "SHOWN_x",
     bb: [{
       ta: "b",
@@ -13,7 +13,7 @@
     s: {
       Sa5: 0
     }
-  },
+  }, "a4"],
   xf: "b",
   Sa8: "f"
 }
@@ -21,20 +21,20 @@
 
 // PATCH holding CQo
 {
-  ka: {
+  ka: [{
     ta: "SHOWN_y",
     bb: 0,
     s: {
       Sa5: 0
     }
-  },
+  }, "a4"],
   xf: "",
   Sa8: "f"
 }
 
 // PATCH holding CQo
 {
-  ka: {
+  ka: [{
     ta: "SHOWN_z",
     bb: [{
       ta: "c",
@@ -46,7 +46,7 @@
     s: {
       Sa5: 0
     }
-  },
+  }, "a4"],
   xf: "c",
   Sa8: "f"
 }

@@ -1,7 +1,7 @@
 // PATCH
 [`packages/runtime-tags/src/__tests__/fixtures/patch-await-in-created-catch-child-computes-on-value/template.marko_1*content PatchAwaitBody:#text/1=packages/runtime-tags/src/__tests__/fixtures/patch-await-in-created-catch-child-computes-on-value/template.marko_2*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-await-in-created-catch-child-computes-on-value/template.marko_2*content;/D lD l&;<span> </span><b> </b>`]
 {
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchText:#text/0": "M",
     "PatchPending:#text/1": 1,
     "PatchSetup:": {
@@ -16,7 +16,7 @@
         "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-await-in-created-catch-child-computes-on-value/template.marko_2_input_label#0:4/subscribe": 0
       }
     }
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-await-in-created-catch-child-computes-on-value/template.marko_1*content"],
   "PatchMarkedWrite:input_promise": (p => p = new Promise((f, r) => _.a = {
     f,
     r(e) {

@@ -55,7 +55,7 @@ var pick_panel_default = _template("b", (input) => {
 			g: a,
 			_: _scope_with_id($scope0_id)
 		}), $cg__input_o && "b4"), $cg__input_a && "b5");
-	}, 0, "b2");
+	}, 0, "b2", "b1");
 	_patch_write($scope0_id, "wg", on, 1);
 	_scope($scope0_id, {
 		d: input.o,

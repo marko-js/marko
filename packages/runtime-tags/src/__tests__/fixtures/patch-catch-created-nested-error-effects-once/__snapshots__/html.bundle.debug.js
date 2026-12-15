@@ -97,7 +97,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 			"ClosureScopes:message/7": $wi__err_message && $catch_content__message__closures,
 			"#childScope/2": _existing_scope($childScope)
 		}, "__tests__/tags/panel.marko", "6:4", { message: "7:12" });
-	}, 0, "__tests__/tags/panel.marko_2*content");
+	}, 0, "__tests__/tags/panel.marko_2*content", "__tests__/tags/panel.marko_1*content");
 	_scope($scope0_id, {
 		input_error: $wi__input_label && $ui__input_error__OR__input_label && input.error,
 		input_label: $wi__input_error && $ui__input_error__OR__input_label && input.label,

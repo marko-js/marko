@@ -72,5 +72,33 @@ INSERT: main::text("caught")
 ```
 
 # Update `{"pages":[{"key":3,"title":"f","fail":true}]}`
+```html
+<main>
+  caught
+</main>
+```
+## Change
+```
+REMOVE: main::text("caught")
+INSERT: main::text("caught")
+```
 
 # Update `{"pages":[{"key":3,"title":"g"}]}`
+```html
+<main>
+  <p>
+    Shop g
+  </p>
+  <button>
+    0
+  </button>
+</main>
+```
+## Change
+```
+REMOVE: main::text("caught")
+INSERT: main > p, main > button
+UPDATE: main > p::text@0 "" => "Shop"
+UPDATE: main > p::text@5 "" => "g"
+UPDATE: main > button::text " " => "0"
+```

@@ -19,21 +19,21 @@ function boom(message) {
 }
 const $setup = [[[
 	"Ta",
-	"a15",
+	"a6",
 	"a5"
 ], [
 	"Tb",
-	"a14",
-	"a11"
+	"a13",
+	"a12"
 ]]];
 _shells({
-	a14: "a14;D ;<p> </p>",
-	a11: [[
+	a13: "a13;D ;<p> </p>",
+	a12: [[
 		[],
 		[],
 		["b>", $setup$1]
 	]],
-	a15: "a15;D ;<p> </p>",
+	a6: "a6;D ;<p> </p>",
 	a5: [[
 		[],
 		[],
@@ -77,13 +77,13 @@ var template_default = _template("a", (input) => {
 			_: _scope_with_id($scope0_id),
 			b: _existing_scope($childScope)
 		}), $cg__input_label && "a1"), $cg__input_count && "a2");
-	}, 0, "a5");
+	}, 0, "a5", "a6");
 	_try($scope0_id, "b", () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html(`<p>${_text_mark($scope4_id, "a", input.late ? boom("late") : "ok", $wg__input_late, $scope0_reason, 4)}</p>`);
-		_unfilled_if($scope0_reason, 4) && _patch_subscribe($scope4_id, "a10", $cg__input_late);
-		_subscribe(_unfilled_if($scope0_reason, 4) && $input_late__closures, _scope($scope4_id, { _: $wi__input_late && _scope_with_id($scope0_id) }), $cg__input_late && "a10", $wg__input_late);
+		_unfilled_if($scope0_reason, 4) && _patch_subscribe($scope4_id, "a11", $cg__input_late);
+		_subscribe(_unfilled_if($scope0_reason, 4) && $input_late__closures, _scope($scope4_id, { _: $wi__input_late && _scope_with_id($scope0_id) }), $cg__input_late && "a11", $wg__input_late);
 		$wg__input_late || _resume_branch($scope4_id);
 	}, void 0, (err) => {
 		_scope_reason();
@@ -96,20 +96,20 @@ var template_default = _template("a", (input) => {
 			label: input.label,
 			count: input.count
 		});
-		$ui__input_label__OR__input_count2 && _var($scope3_id, "c", $childScope2, "a6");
+		$ui__input_label__OR__input_count2 && _var($scope3_id, "c", $childScope2, "a7");
 		_patch_child_end();
 		_html(`<i>${_text_mark($scope3_id, "d", text, $wg__input_label__OR__input_count, $scope0_reason, 0)}</i>`);
-		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope3_id, "a7", $cg__input_label);
-		_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope3_id, "a8", $cg__input_count);
-		_patch_render($scope3_id, "a9", "g" + (_filled_guard($scope0_reason, 1) ? " ^e" : ""), (2 | $uf__input_label) << 1, 0);
+		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope3_id, "a8", $cg__input_label);
+		_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope3_id, "a9", $cg__input_count);
+		_patch_render($scope3_id, "a10", "g" + (_filled_guard($scope0_reason, 1) ? " ^e" : ""), (2 | $uf__input_label) << 1, 0);
 		_subscribe(_unfilled_if($scope0_reason, 2) && $input_count__closures, _subscribe($ui__input_label2 && $input_label__closures, _scope($scope3_id, {
 			g: $ui__input_label2 && err?.message,
 			_: _scope_with_id($scope0_id),
 			b: _existing_scope($childScope2),
 			Ci: $wi__input_label && 1,
 			Cj: $wi__input_count && 1
-		}), $cg__input_label && "a7"), $cg__input_count && "a8");
-	}, 0, "a11");
+		}), $cg__input_label && "a8"), $cg__input_count && "a9");
+	}, 0, "a12", "a13");
 	_scope($scope0_id, {
 		e: input.label,
 		f: input.count,
@@ -117,5 +117,5 @@ var template_default = _template("a", (input) => {
 		j: $wi__input_count && $input_count__closures,
 		k: $wi__input_early && _unfilled_if($scope0_reason, 3) && $input_early__closures,
 		l: $wi__input_late && _unfilled_if($scope0_reason, 4) && $input_late__closures
-	}) || (_filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "xe", input.label, !_server_guard($scope0_reason, 1)) && _patch_subscribers($scope0_id, "a12", "e"), _filled_guard($scope0_reason, 2) && _patch_write($scope0_id, "xf", input.count, !_server_guard($scope0_reason, 2)) && _patch_subscribers($scope0_id, "a13", "f"));
+	}) || (_filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "xe", input.label, !_server_guard($scope0_reason, 1)) && _patch_subscribers($scope0_id, "a14", "e"), _filled_guard($scope0_reason, 2) && _patch_write($scope0_id, "xf", input.count, !_server_guard($scope0_reason, 2)) && _patch_subscribers($scope0_id, "a15", "f"));
 }, 1);

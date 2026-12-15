@@ -43,7 +43,7 @@ var show_await_default = _template("b", (input) => {
 				g: _unfilled_if($scope2_reason, 0) && err?.message,
 				_: _scope_with_id($scope1_id)
 			}), $cg__input_label && "b4");
-		}, 0, "b2");
+		}, 0, "b2", "b1");
 		_html(`<p>${_text_mark($scope1_id, "b", x, _write_guard($scope0_reason, 0), $scope0_reason, 0)}</p>`);
 		_scope($scope1_id, {});
 	}, 1, 0, 1, 0, $scope0_reason, 0);

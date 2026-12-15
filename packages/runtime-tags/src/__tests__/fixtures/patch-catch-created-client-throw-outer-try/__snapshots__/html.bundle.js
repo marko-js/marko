@@ -5,15 +5,15 @@ function boom(message) {
 const $setup = [[[
 	"Ta",
 	"a6",
-	"a4"
+	"a5"
 ]]];
 _shells({
 	a3: "a3 !a0",
-	a4: "a4",
-	a5: "a5;D ;<p> </p>",
+	a5: "a5",
+	a4: "a4;D ;<p> </p>",
 	a6: [[[[
 		"Ta",
-		"a5",
+		"a4",
 		"a3"
 	]]], ";b%;<!><!><!>"],
 	a: [$setup, ";b%;<!><!><!>"]
@@ -48,13 +48,13 @@ var template_default = _template("a", (input) => {
 			_script($scope4_id, "a0");
 			_patch_let($scope4_id, "a1", open);
 			_scope($scope4_id, { c: open });
-		}, 0, "a3");
+		}, 0, "a3", "a4");
 		$wi__input_fail && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, void 0, (err) => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html(`<b>${_text_mark($scope3_id, "a", err.message, 1, 4, 0)}</b>`);
 		_scope($scope3_id, {});
-	}, 0, "a4");
+	}, 0, "a5", "a6");
 	_scope($scope0_id, { e: $wi__input_fail && _unfilled_if($scope0_reason, 0) && $input_fail__closures });
 }, 1);

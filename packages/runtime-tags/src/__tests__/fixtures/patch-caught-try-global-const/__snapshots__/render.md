@@ -15,5 +15,6 @@
 ```
 ## Change
 ```
-UPDATE: div > button::text "" => "true"
+REMOVE: div
+INSERT: div
 ```

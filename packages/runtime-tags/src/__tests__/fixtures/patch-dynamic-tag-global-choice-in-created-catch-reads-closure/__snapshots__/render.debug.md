@@ -55,8 +55,6 @@ INSERT: p
 ```
 REMOVE: p
 INSERT: .wrap
-UPDATE: .wrap[data-label] null => "early!"
-INSERT: .wrap > em
 ```
 
 # Update assertParent

@@ -94,7 +94,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		global_label_default({});
 		_patch_child_end();
 		_scope($scope9_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", "9:4");
-	}, 0, "__tests__/template.marko_9*content");
+	}, 0, "__tests__/template.marko_9*content", "__tests__/template.marko_1*content");
 	_try($scope0_id, "#text/1", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
@@ -112,7 +112,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		Label.content({});
 		_patch_child_end();
 		_scope($scope8_id, { "#childScope/0": _existing_scope($childScope2) }, "__tests__/template.marko", "13:4");
-	}, 0, "__tests__/template.marko_8*content");
+	}, 0, "__tests__/template.marko_8*content", "__tests__/template.marko_2*content");
 	_try($scope0_id, "#text/2", () => {
 		const $scope4_reason = _scope_reason();
 		const $scope4_id = _scope_id();
@@ -141,7 +141,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			"ClosureSignalIndex:input_fail/8": $wi__input_fail && 2
 		}, "__tests__/template.marko", "17:4"), $cg__input_fail && "__tests__/template.marko_3_input_fail#0:6/subscribe", $wg__input_fail);
 		$wg__input_fail || _resume_branch($scope3_id);
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_4*content");
 	_try($scope0_id, "#text/3", () => {
 		const $scope6_reason = _scope_reason();
 		const $scope6_id = _scope_id();
@@ -159,7 +159,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope5_id, "__tests__/template.marko_5_input_other#0:7/subscribe", $cg__input_other);
 		_subscribe(_unfilled_if($scope0_reason, 1) && $input_other__closures, _scope($scope5_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "21:4"), $cg__input_other && "__tests__/template.marko_5_input_other#0:7/subscribe", $wg__input_other);
 		$wg__input_other || _resume_branch($scope5_id);
-	}, 0, "__tests__/template.marko_5*content");
+	}, 0, "__tests__/template.marko_5*content", "__tests__/template.marko_6*content");
 	_scope($scope0_id, {
 		input_fail: input.fail,
 		input_other: input.other,

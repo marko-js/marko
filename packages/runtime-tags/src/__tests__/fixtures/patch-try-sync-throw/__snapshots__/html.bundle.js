@@ -4,12 +4,12 @@ function boom() {
 }
 const $setup = [[[
 	"Ta",
-	"a5",
+	"a3",
 	"a2"
-]], ["a3"]];
+]], ["a4"]];
 _shells({
 	a2: "a2",
-	a5: "a5;D%b%;<em><!><!></em>",
+	a3: "a3;D%b%;<em><!><!></em>",
 	a: [$setup, ";D%b D ;<main><!><button> </button></main>"]
 });
 var template_default = _template("a", (input) => {
@@ -32,10 +32,10 @@ var template_default = _template("a", (input) => {
 		const $scope2_id = _scope_id();
 		_html(`<b>${_text_mark($scope2_id, "a", err.message, 1, 4, 0)}</b>`);
 		_scope($scope2_id, {});
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_html(`<button>${_text_mark($scope0_id, "c", count)}</button>${_el_mark($scope0_id, "b")}</main>`);
-	_script($scope0_id, "a3");
-	_patch_let($scope0_id, "a4", count);
+	_script($scope0_id, "a4");
+	_patch_let($scope0_id, "a5", count);
 	_scope($scope0_id, {
 		h: count,
 		i: _write_if($scope0_reason, 1) && _unfilled_if($scope0_reason, 1) && $input_message__closures,

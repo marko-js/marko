@@ -26,7 +26,7 @@ var show_label_default = _template("__tests__/tags/show-label.marko", (input) =>
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("x");
-	}, 0, "__tests__/tags/show-label.marko_2*content");
+	}, 0, "__tests__/tags/show-label.marko_2*content", "__tests__/tags/show-label.marko_1*content");
 	_fill_global_subscribe("__tests__/tags/show-label.marko_0_$global_data#5", $scope0_id);
 });
 
@@ -67,5 +67,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		show_label_default({});
 		_patch_child_end();
 		_scope($scope2_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", "6:4");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_1*content");
 }, 1);

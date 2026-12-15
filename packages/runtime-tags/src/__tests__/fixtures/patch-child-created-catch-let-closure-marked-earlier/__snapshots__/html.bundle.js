@@ -6,19 +6,19 @@ function boom(message) {
 }
 const $setup$1 = [[[
 	"Ta",
-	"b11",
+	"b3",
 	"b2"
 ]]];
 _shells({
 	b10: "b10;D ;<p> </p>",
-	b8: "b8 !b4",
-	b11: "b11;D ;<p> </p>",
+	b9: "b9 !b5",
+	b3: "b3;D ;<p> </p>",
 	b2: "b2",
 	b: [$setup$1, ";b%b%;<!><!><!><!>"],
-	b9: [[[[
+	b11: [[[[
 		"Ta",
 		"b10",
-		"b8"
+		"b9"
 	]]], ";b%;<!><!><!>"]
 });
 var panel_default = _template("b", (input) => {
@@ -41,7 +41,7 @@ var panel_default = _template("b", (input) => {
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope1_id, "b0", $cg__input_label);
 		_subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_label && "b0", $wg__input_label);
 		$wg__input_label || _resume_branch($scope1_id);
-	}, 0, "b2");
+	}, 0, "b2", "b3");
 	_if(() => {
 		if (input.show) {
 			const $scope3_id = _scope_id();
@@ -49,28 +49,28 @@ var panel_default = _template("b", (input) => {
 				_scope_reason();
 				const $scope5_id = _scope_id();
 				_html(`<p>${_text_mark($scope5_id, "a", input.failB ? boom("b") : "ok", $wg__input_failB, $scope0_reason, 4)}</p>`);
-				_unfilled_if($scope0_reason, 4) && _patch_subscribe($scope5_id, "b7", $cg__input_failB);
-				_subscribe(_unfilled_if($scope0_reason, 4) && $input_failB__closures, _scope($scope5_id, { _: _write_if($scope0_reason, 0) && _scope_with_id($scope3_id) }), $cg__input_failB && "b7", $wg__input_failB);
+				_unfilled_if($scope0_reason, 4) && _patch_subscribe($scope5_id, "b8", $cg__input_failB);
+				_subscribe(_unfilled_if($scope0_reason, 4) && $input_failB__closures, _scope($scope5_id, { _: _write_if($scope0_reason, 0) && _scope_with_id($scope3_id) }), $cg__input_failB && "b8", $wg__input_failB);
 				$wg__input_failB || _resume_branch($scope5_id);
 			}, void 0, () => {
 				_scope_reason();
 				const $scope4_id = _scope_id();
 				let q = input.label;
 				_html(`<button class=q>${_text_mark($scope4_id, "b", q)}</button>${_el_mark($scope4_id, "a")}<em>${_text_mark($scope4_id, "c", input.label, $wg__input_label, $scope0_reason, 1)}</em>`);
-				_script($scope4_id, "b3");
 				_script($scope4_id, "b4");
-				_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope4_id, "b5", $cg__input_label);
-				_filled_guard($scope0_reason, 1) && _patch_let($scope4_id, "b6", q);
+				_script($scope4_id, "b5");
+				_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope4_id, "b6", $cg__input_label);
+				_filled_guard($scope0_reason, 1) && _patch_let($scope4_id, "b7", q);
 				_subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope4_id, {
 					d: q,
 					_: _scope_with_id($scope3_id),
 					Ci: $wi__input_label && 1
-				}), $cg__input_label && "b5");
-			}, 0, "b8");
+				}), $cg__input_label && "b6");
+			}, 0, "b9", "b10");
 			_scope($scope3_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
-	}, $scope0_id, "b", 1, _write_guard($scope0_reason, 3), 1, 0, 0, ["b9"], $scope0_reason, 3);
+	}, $scope0_id, "b", 1, _write_guard($scope0_reason, 3), 1, 0, 0, ["b11"], $scope0_reason, 3);
 	_scope($scope0_id, {
 		e: input.label,
 		h: _write_if($scope0_reason, 3) && ($ui__input_show || $ui__input_failB) && input.failB,

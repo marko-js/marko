@@ -12,10 +12,11 @@ const effectRuns = (count: number) =>
     assert.equal(document.defaultView!.effectRuns || 0, count);
   });
 
-// A patch creates a `@catch` whose effect reads its error and `$global`: it runs once, and once
-// more where a later patch changes `$global`, which, unlike the error, the patch writes in place.
+// Each new catch runs the effect once with the current error and global value.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { $global: globals("g1") },
     { error: "x", $global: globals("g1") },

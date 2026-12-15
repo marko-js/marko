@@ -1,12 +1,14 @@
 // PATCH
-[`a3 Ta=a4=a2;b%;<!><!><!>`, `a4 !a0; b%;<button>toggle</button><!><!>`]
+[`a3 !a0; b%;<button>toggle</button><!><!>`, `a4 Ta=a3=a2;b%;<!><!><!>`]
 {
   ba: [{
     cAa: [{
-      o: {
-        Fa1: !0
-      }
-    }, 1]
-  }, "a3"]
+        o: {
+          Fa1: !0
+        }
+      },
+      ["a3", "a2"]
+    ]
+  }, "a4"]
 }
 ;CQw

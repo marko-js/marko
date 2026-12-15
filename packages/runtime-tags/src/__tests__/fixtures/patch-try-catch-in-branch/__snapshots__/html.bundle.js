@@ -4,11 +4,11 @@ function boom() {
 }
 _shells({
 	a2: "a2",
-	a4: "a4;D%b%;<em><!><!></em>",
+	a3: "a3;D%b%;<em><!><!></em>",
 	a: "a; ;<main></main>",
-	a3: [[[[
+	a4: [[[[
 		"Ta",
-		"a4",
+		"a3",
 		"a2"
 	]]], ";b%;<!><!><!>"]
 });
@@ -34,11 +34,11 @@ var template_default = _template("a", (input) => {
 				const $scope3_id = _scope_id();
 				_html(`<b>${_text_mark($scope3_id, "a", err.message, 1, 4, 0)}</b>`);
 				_scope($scope3_id, {});
-			}, 0, "a2");
+			}, 0, "a2", "a3");
 			$wi__input_show__OR__input_message__OR__input_boom && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
-	}, $scope0_id, "a", 1, $wg__input_show, 1, 0, 0, ["a3"], $scope0_reason, 1);
+	}, $scope0_id, "a", 1, $wg__input_show, 1, 0, 0, ["a4"], $scope0_reason, 1);
 	_html(`</main>${_el_mark($scope0_id, "a", $wg__input_show)}`);
 	_scope($scope0_id, {
 		e: $wi__input_show && ($ui__input_show || $ui__input_message) && input.message,

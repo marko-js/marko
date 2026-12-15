@@ -1,7 +1,7 @@
 // PATCH
 [`a5`, `a3 a1`]
 {
-  kc: {
+  kc: [{
     ca: {
       fa: "^^a3",
       cAa: {
@@ -12,15 +12,15 @@
         }
       }
     }
-  },
+  }, "a5"],
   xf: "b",
-  Sa7: "f"
+  Sa8: "f"
 }
 ;CwY
 
 // PATCH holding CwY
 {
-  kc: {
+  kc: [{
     ca: {
       fa: "^^a3",
       cAa: {
@@ -31,14 +31,14 @@
         }
       }
     }
-  },
+  }, "a5"],
   xf: "c",
-  Sa7: "f"
+  Sa8: "f"
 }
 
 // PATCH holding CwY
 {
-  kc: {
+  kc: [{
     ca: {
       fa: "^^a3",
       cAa: {
@@ -49,16 +49,20 @@
         }
       }
     }
-  },
+  }, "a5"],
   xf: "e",
-  Sa7: "f"
+  Sa8: "f"
 }
 
 // PATCH holding CwY
+`a6;D ;<p> </p>`
 {
   cAc: [{
-    ta: "ok"
-  }, 1],
+      ta: "ok"
+    },
+    ["a6", "a5"]
+  ],
   xf: "d",
-  Sa7: "f"
+  Sa8: "f"
 }
+;Cw4

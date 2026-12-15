@@ -33,3 +33,15 @@ INSERT: main > b
 ```
 
 # Update `{"show":true,"p":{}}`
+```html
+<main>
+  <em>
+    c
+  </em>
+</main>
+```
+## Change
+```
+REMOVE: main > b
+INSERT: main > em
+```

@@ -1,74 +1,80 @@
 // PATCH
-[`a2`, `a9 Ta=a10=a8;b%;<!><!><!>`, `a10;D ;<p> </p>`]
+[`a2`, `a10;D ;<p> </p>`, `a11 Ta=a10=a9;b%;<!><!><!>`]
 {
-  ka: {
+  ka: [{
     ta: "L",
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   lb: ["1", {
     cAa: [{
-      ta: "ok"
-    }, 1]
-  }, "a9"],
+        ta: "ok"
+      },
+      ["a10", "a9"]
+    ]
+  }, "a11"],
   xe: "L",
   Sa12: "e"
 }
-;DSo
+;DQ4
 
-// PATCH holding DSo
-`a8 !a4`
+// PATCH holding DQ4
+`a9 !a5`
 {
-  ka: {
+  ka: [{
     ta: "M",
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   lb: ["1", {
     cAa: [{
-      ta: "ok"
-    }, 1]
+        ta: "ok"
+      },
+      ["a10", "a9"]
+    ]
   }, "2", {
-    ka: {
+    ka: [{
       tc: "M",
       s: {
-        Sa5: 0
+        Sa6: 0
       },
       o: {
-        Fa6: "M"
+        Fa7: "M"
       }
-    }
-  }, "a9"],
+    }, "a9"]
+  }, "a11"],
   xe: "M",
   Sa12: "e"
 }
-;DTo
+;DS4
 
-// PATCH holding DTo
+// PATCH holding DS4
 {
-  ka: {
+  ka: [{
     ta: "N",
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   lb: ["1", {
     cAa: [{
-      ta: "ok"
-    }, 1]
+        ta: "ok"
+      },
+      ["a10", "a9"]
+    ]
   }, "2", {
-    ka: {
+    ka: [{
       tc: "N",
       s: {
-        Sa5: 0
+        Sa6: 0
       },
       o: {
-        Fa6: "N"
+        Fa7: "N"
       }
-    }
-  }, "a9"],
+    }, "a9"]
+  }, "a11"],
   xe: "N",
   Sa12: "e"
 }

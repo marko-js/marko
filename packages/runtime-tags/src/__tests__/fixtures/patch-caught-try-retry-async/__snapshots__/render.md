@@ -6,6 +6,16 @@
 ```
 
 # Update `{"show":true,"value":{}}`
+```html
+<main>
+  Unavailable
+</main>
+```
+## Change
+```
+REMOVE: main::text("Unavailable")
+INSERT: main::text("Unavailable")
+```
 
 # Update
 ```html

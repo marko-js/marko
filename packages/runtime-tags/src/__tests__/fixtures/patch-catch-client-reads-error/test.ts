@@ -9,9 +9,10 @@ const click = (container: Document) => {
   container.querySelector("button")!.click();
 };
 
-// A `@catch` whose handler and script read members of its error: the creating patch ships
-// those members alone, as a document writes them; later patches, throwing or not, keep it.
+// Each navigation supplies just the error members the handler and script read.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [{}, { error: error("1") }, click, { error: error("2") }, click, {}],
 };

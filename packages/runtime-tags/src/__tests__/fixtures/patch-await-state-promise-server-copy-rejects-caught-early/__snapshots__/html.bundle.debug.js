@@ -42,7 +42,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html("<em>caught</em>");
-	}, 0, "__tests__/template.marko_4*content");
+	}, 0, "__tests__/template.marko_4*content", "__tests__/template.marko_1*content");
 	_html(`<b>${_text_mark($scope0_id, "#text/2", input.label, $wg__input_label, $scope0_reason, 1)}</b>`);
 	_try($scope0_id, "#text/3", () => {
 		const $scope3_reason = _scope_reason();
@@ -59,7 +59,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope5_id = _scope_id();
 		_html("<i>server caught</i>");
-	}, 0, "__tests__/template.marko_5*content");
+	}, 0, "__tests__/template.marko_5*content", "__tests__/template.marko_3*content");
 	_script($scope0_id, "__tests__/template.marko_0");
 	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "__tests__/template.marko_0_p#8/fill", p);
 	_scope($scope0_id, {

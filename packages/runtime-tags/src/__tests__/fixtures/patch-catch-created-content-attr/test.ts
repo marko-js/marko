@@ -4,10 +4,11 @@ const click = (document: Document) => {
   document.querySelector("button")!.click();
 };
 
-// A `content=` in a `@catch` reading its error, reading none of it itself: the created catch
-// renders it, kept current through later patches, throwing or not, before and after a click.
+// The catch passes its error through content, including after a click.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { fail: false, label: "a" },
     { fail: true, label: "b" },

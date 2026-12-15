@@ -5,6 +5,7 @@ import { wait } from "../../utils/resolve";
 // a patch catches read `$global` beside their error and in an `<await>`: their module loads.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: () => [
     { early: true, $global: globals("g1", "x") },
     { early: true, late: true, $global: globals("g1", "x") },

@@ -4,7 +4,7 @@ function boom() {
 }
 const $try_content__input_fail = /*@__PURE__*/ _closure_get(6, ($scope) => _text($scope.a, $scope._.e ? boom() : "ok"), "b2");
 const $catch_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(0);
-const $catch_content__input_content = /*@__PURE__*/ _closure_get(5, ($scope) => $catch_content__dynamicTag($scope, $scope._.d), "b0", 0, "b4", 0);
+const $catch_content__input_content = /*@__PURE__*/ _closure_get(5, ($scope) => $catch_content__dynamicTag($scope, $scope._.d), "b0", 0, "b5", 0);
 const $catch_content = _content$1("b3", "<!><!><!>", "b%", $catch_content__input_content);
 const $input_fail__closure = /*@__PURE__*/ _closure($try_content__input_fail);
 const $input_fail = /*@__PURE__*/ _const(4, $input_fail__closure);

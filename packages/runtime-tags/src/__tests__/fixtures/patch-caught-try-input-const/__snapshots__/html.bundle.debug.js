@@ -34,7 +34,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "__tests__/template.marko_1_filters_label#0:5/subscribe", $cg__input_filters);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $filters_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:4"), $cg__input_filters && "__tests__/template.marko_1_filters_label#0:5/subscribe", $wg__input_filters);
 		$wg__input_filters || _resume_branch($scope1_id);
-	}, 0, "__tests__/template.marko_1*content");
+	}, 0, "__tests__/template.marko_1*content", "__tests__/template.marko_2*content");
 	_scope($scope0_id, {
 		filters_label: filters?.label,
 		"ClosureScopes:filters_label/7": $wi__input_filters && $filters_label__closures,

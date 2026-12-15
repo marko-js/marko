@@ -1,20 +1,20 @@
 // template.marko
 const $setup = [[[
 	"Tb",
-	"a10",
+	"a3",
 	"a2"
 ], [
 	"Td",
-	"a8",
-	"a4"
-]], ["a5"]];
+	"a6",
+	"a5"
+]], ["a7"]];
 _shells({
-	a7: "a7;D ;<s> </s>",
-	a4: "a4",
+	a9: "a9;D ;<s> </s>",
+	a5: "a5",
 	a2: "a2",
-	a8: [[[["Pa", "a7"]]], ";b%;<!><!><!>"],
-	a9: "a9;D%c%;<p><!>:<!></p>",
-	a10: [[[["Pa", "a9"], "a1"]], ";b%;<!><!><!>"],
+	a6: [[[["Pa", "a9"]]], ";b%;<!><!><!>"],
+	a10: "a10;D%c%;<p><!>:<!></p>",
+	a3: [[[["Pa", "a10"], "a1"]], ";b%;<!><!><!>"],
 	a: [$setup, "; b%bD l%;<button>fail</button><!><b> </b><!><!>"]
 });
 var template_default = _template("a", (input) => {
@@ -40,7 +40,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>caught</em>");
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_html(`<b>${_text_mark($scope0_id, "c", input.label, $wg__input_label, $scope0_reason, 1)}</b>`);
 	_try($scope0_id, "d", () => {
 		_scope_reason();
@@ -50,16 +50,16 @@ var template_default = _template("a", (input) => {
 			_html(`<s>${_text_mark($scope6_id, "a", x, _write_guard($scope0_reason, 0), $scope0_reason, 0)}</s>`);
 			_scope($scope6_id, {});
 		}, 1, 0, 1, 0, $scope0_reason, 0);
-		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope3_id, "a3", 1);
-		$wi__input_promise && _subscribe(_unfilled_if($scope0_reason, 0) && $input_promise__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 0) && "a3", 0);
+		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope3_id, "a4", 1);
+		$wi__input_promise && _subscribe(_unfilled_if($scope0_reason, 0) && $input_promise__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 0) && "a4", 0);
 		$wi__input_promise && _resume_branch($scope3_id);
 	}, void 0, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<i>server caught</i>");
-	}, 0, "a4");
-	_script($scope0_id, "a5");
-	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "a6", p);
+	}, 0, "a5", "a6");
+	_script($scope0_id, "a7");
+	_filled_guard($scope0_reason, 0) && _patch_let($scope0_id, "a8", p);
 	_scope($scope0_id, {
 		k: _write_if($scope0_reason, 1) && _unfilled_if($scope0_reason, 1) && $input_label__closures,
 		l: $p__closures,

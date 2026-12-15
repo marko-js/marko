@@ -4,11 +4,11 @@ function boom() {
 }
 const $setup = [[[
 	"Ta",
-	"a4",
+	"a3",
 	"a2"
 ]]];
 _shells({
-	a4: "a4;D ;<p> </p>",
+	a3: "a3;D ;<p> </p>",
 	a2: "a2",
 	a: [$setup, ";b%;<!><!><!>"]
 });
@@ -32,10 +32,10 @@ var template_default = _template("a", (input) => {
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "a0", $cg__input_filters);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $filters_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_filters && "a0", $wg__input_filters);
 		$wg__input_filters || _resume_branch($scope1_id);
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_scope($scope0_id, {
 		f: filters?.label,
 		h: $wi__input_filters && $filters_label__closures,
 		i: $wi__input_filters && _unfilled_if($scope0_reason, 0) && $filters_fail__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xf", filters?.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a3", "f");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xf", filters?.label, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a4", "f");
 }, 1);

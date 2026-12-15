@@ -1,10 +1,10 @@
 import type { TestConfig } from "../../main.test";
 import { navigate } from "../../utils/resolve";
 
-// A `@catch` reading a request value and none of its error: the first rejection
-// creates it from its shell; a later one keeps it, updating the value.
+// A failure renders the catch with the server value from that response.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     { promise: Promise.resolve("ok"), title: "first" },
     navigate(() => ({

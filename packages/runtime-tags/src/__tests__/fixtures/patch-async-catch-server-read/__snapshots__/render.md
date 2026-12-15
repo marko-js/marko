@@ -31,5 +31,6 @@ INSERT: main > em
 ```
 ## Change
 ```
-UPDATE: main > em::text "second" => "third"
+REMOVE: main > em
+INSERT: main > em
 ```

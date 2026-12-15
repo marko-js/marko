@@ -31,22 +31,22 @@ const $catch_content__input_large__OR__input_label__OR__count__OR__err_message =
 	count: $scope._.i,
 	label: $scope._.g
 })), "a2", 3);
-const $catch_content__input_large = /*@__PURE__*/ _closure_get(9, $catch_content__input_large__OR__input_label__OR__count__OR__err_message, "a0", 0, "a7", 0);
+const $catch_content__input_large = /*@__PURE__*/ _closure_get(9, $catch_content__input_large__OR__input_label__OR__count__OR__err_message, "a0", 0, "a8", 0);
 const $catch_content__setup = ($scope) => {
 	$catch_content__input_large($scope);
 	$catch_content__input_label($scope);
 	$catch_content__count($scope);
 };
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(10, $catch_content__input_large__OR__input_label__OR__count__OR__err_message, "a1", 0, "a8", 0);
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(10, $catch_content__input_large__OR__input_label__OR__count__OR__err_message, "a1", 0, "a9", 0);
 const $catch_content__count = /*@__PURE__*/ _closure_get(12, $catch_content__input_large__OR__input_label__OR__count__OR__err_message, "a3");
 const $catch_content__err_message = /*@__PURE__*/ _const(3, $catch_content__input_large__OR__input_label__OR__count__OR__err_message);
 const $catch_content__$params = ($scope, err) => $catch_content__err_message($scope, err?.message);
 const $catch_content = _content$1("a5", "<!><!><!>", "b%", $catch_content__setup, $catch_content__$params);
 const $count__closure = /*@__PURE__*/ _closure($catch_content__count);
-const $count = /*@__PURE__*/ _fill_let("a9", 8, ($scope) => {
+const $count = /*@__PURE__*/ _fill_let("a10", 8, ($scope) => {
 	_text($scope.b, $scope.i);
 	$count__closure($scope);
 });
-const $setup__script = _script("a6", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a7", ($scope) => _on($scope.a, "click", function() {
 	$count($scope, +$scope.i + 1);
 }));

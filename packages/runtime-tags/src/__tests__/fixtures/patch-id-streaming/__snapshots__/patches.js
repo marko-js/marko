@@ -1,8 +1,19 @@
 // PATCH
+[`a3 Pb=a1;/ D l b&%c;<label> </label><input><!><!>`, `a1;b%;<!><!><!>`]
 {
   cAb: [{
-    pb: 1
-  }, 1]
+      ca: {
+        s: {
+          aa$for: "sM_VA",
+          tb: "before",
+          ac$id: "sM_VA",
+          "ac$aria-describedby": "sM_A"
+        }
+      },
+      pb: 1
+    },
+    ["a3", "a2", "a5"]
+  ]
 }
 `a0;/ D l b&;<label> </label><input>`
 {
@@ -30,17 +41,27 @@
     }
   }, 1]
 }
-;DAE
+;DRY
 
-// PATCH holding DAE
+// PATCH holding DRY
 {
   cAb: [{
-    pb: 1
-  }, 1]
+      ca: {
+        s: {
+          aa$for: "sM_VA",
+          tb: "before",
+          ac$id: "sM_VA",
+          "ac$aria-describedby": "sM_A"
+        }
+      },
+      pb: 1
+    },
+    ["a3", "a2", "a5"]
+  ]
 }
 `a2`
 {
-  kb: {
+  kb: [{
     ca: {
       s: {
         aa$for: "sM_UA",
@@ -49,15 +70,25 @@
       },
       tb: "caught"
     }
-  }
+  }, "a2"]
 }
-;DQo
+;DR4
 
-// PATCH holding DQo
+// PATCH holding DR4
 {
   cAb: [{
-    pb: 1
-  }, 1]
+      ca: {
+        s: {
+          aa$for: "sM_VA",
+          tb: "before",
+          ac$id: "sM_VA",
+          "ac$aria-describedby": "sM_A"
+        }
+      },
+      pb: 1
+    },
+    ["a3", "a2", "a5"]
+  ]
 }
 {
   cAb: [{

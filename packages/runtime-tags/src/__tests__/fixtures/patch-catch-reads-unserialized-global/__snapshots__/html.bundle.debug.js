@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`<b>caught ${_text_mark($scope2_id, "#text/0", $global$1.label, 2, 4, 0)}</b>`);
 		_fill_global_subscribe("__tests__/template.marko_2_$global_label#0:7", $scope2_id);
 		_scope($scope2_id, {}, "__tests__/template.marko", "6:4");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_1*content");
 	_scope($scope0_id, {
 		input_fail: $wi__input_msg && $ui__input_fail__OR__input_msg && input.fail,
 		input_msg: $wi__input_fail && $ui__input_fail__OR__input_msg && input.msg,

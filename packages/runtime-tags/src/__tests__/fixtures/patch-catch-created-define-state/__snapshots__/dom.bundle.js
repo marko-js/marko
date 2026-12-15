@@ -47,17 +47,17 @@ const $catch_content__setup = ($scope) => {
 };
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
 const $catch_content = _content$1("c11", /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `<b> </b>${_w0}${_w1}${_w2}${_w3}<!>`)($LazyBody_content__template, $ChildBody_content__template, $OwnBody_content__template, $Outer_content__template), /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `D l/${_w0}&/${_w1}&/${_w2}&/${_w3}&b`)($LazyBody_content__walks, $ChildBody_content__walks, $OwnBody_content__walks, $Outer_content__walks), $catch_content__setup, $catch_content__$params);
-const $Inner_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $load_LazyChild_tag_input_label($scope.b, $scope._.d), "c8", 0, "c12", 2);
+const $Inner_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $load_LazyChild_tag_input_label($scope.b, $scope._.d), "c8", 0, "c13", 2);
 const $Inner_content__setup = ($scope) => {
 	$Inner_content__input_label($scope);
 	$load_LazyChild_setup($scope, $scope.b, $scope.a);
 };
-const $ChildBody_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $input_label($scope.a, $scope._.d), "c3", 0, "c12", 1);
+const $ChildBody_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $input_label($scope.a, $scope._.d), "c3", 0, "c13", 1);
 const $ChildBody_content__setup = ($scope) => {
 	$ChildBody_content__input_label($scope);
 	$setup($scope.a);
 };
-const $LazyBody_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $load_LazyChild_tag_input_label($scope.b, $scope._.d), "c1", 0, "c12", 0);
+const $LazyBody_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $load_LazyChild_tag_input_label($scope.b, $scope._.d), "c1", 0, "c13", 0);
 const $LazyBody_content__setup = ($scope) => {
 	$LazyBody_content__input_label($scope);
 	$load_LazyChild_setup($scope, $scope.b, $scope.a);

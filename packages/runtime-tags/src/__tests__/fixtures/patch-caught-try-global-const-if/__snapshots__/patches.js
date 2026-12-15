@@ -1,7 +1,7 @@
 // PATCH
 [`a3`, `a1;D ;<button> </button>`]
 {
-  ka: {
+  ka: [{
     ba: [{
       ta: "b",
       s: {
@@ -11,7 +11,7 @@
     s: {
       Sa4: 0
     }
-  },
+  }, "a3"],
   xc: "b",
   Sa7: "c"
 }
@@ -19,7 +19,7 @@
 
 // PATCH holding CQo
 {
-  ka: {
+  ka: [{
     ba: [{
       ta: "c",
       s: {
@@ -29,7 +29,7 @@
     s: {
       Sa4: 0
     }
-  },
+  }, "a3"],
   xc: "c",
   Sa7: "c"
 }

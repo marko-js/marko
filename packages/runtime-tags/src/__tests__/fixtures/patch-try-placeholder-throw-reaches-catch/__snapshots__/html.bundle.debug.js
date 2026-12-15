@@ -44,6 +44,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("<em>caught</em>");
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_1*content");
 	_scope($scope0_id, { "ClosureScopes:input_err/4": $wi__input_err && _unfilled_if($scope0_reason, 0) && $input_err__closures }, "__tests__/template.marko", 0);
 }, 1);

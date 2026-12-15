@@ -1,11 +1,9 @@
 import type { TestConfig } from "../../main.test";
 
-// The scriptless form: the page still loads the module registering the `@catch`, so the flush
-// sends only the error for the client to render, and the next patch keeps it.
+// A scriptless page loads the catch registration and can return to the body on success.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later
-  // input lacks.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [{ message: "ok" }, { message: "x", boom: true }, { message: "back" }],
 };

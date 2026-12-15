@@ -19,7 +19,8 @@
 ```
 ## Change
 ```
-UPDATE: i::text "a" => "L"
+REMOVE: i
+INSERT: i
 ```
 
 # Update `{"failA":true,"failB":false,"fail":true,"label":"X"}`
@@ -42,8 +43,9 @@ UPDATE: i::text "a" => "L"
 ```
 ## Change
 ```
+REMOVE: i
 REMOVE: p
-UPDATE: i::text "L" => "M"
+INSERT: i
 INSERT: .q, em
 ```
 ## Console

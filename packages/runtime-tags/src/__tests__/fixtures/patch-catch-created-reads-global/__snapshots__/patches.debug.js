@@ -11,7 +11,7 @@
       }
     }))()
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchText:#text/0": "g2 early",
     "PatchPending:#text/1": 1,
     "PatchSetup:": {
@@ -21,8 +21,8 @@
     "PatchChild:BranchScopes:#text/1": {
       "PatchText:#text/0": "y"
     }
-  },
-  "PatchCatch:#text/1": {
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_3*content"],
+  "PatchCatch:#text/1": [{
     "PatchText:#text/0": "g2 late",
     "PatchPending:#text/1": 1,
     "PatchSetup:": {
@@ -32,7 +32,7 @@
     "PatchChild:BranchScopes:#text/1": {
       "PatchText:#text/0": "y"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_5*content"]
 }
 (_.a.f("y"), 0)
 ;D3g
@@ -49,7 +49,7 @@
       }
     }))()
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchText:#text/0": "g3 early",
     "PatchPending:#text/1": 1,
     "PatchSetup:": {
@@ -59,8 +59,8 @@
     "PatchChild:BranchScopes:#text/1": {
       "PatchText:#text/0": "z"
     }
-  },
-  "PatchCatch:#text/1": {
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_3*content"],
+  "PatchCatch:#text/1": [{
     "PatchText:#text/0": "g3 late",
     "PatchPending:#text/1": 1,
     "PatchSetup:": {
@@ -70,6 +70,6 @@
     "PatchChild:BranchScopes:#text/1": {
       "PatchText:#text/0": "z"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-reads-global/template.marko_5*content"]
 }
 (_.a.f("z"), 0)

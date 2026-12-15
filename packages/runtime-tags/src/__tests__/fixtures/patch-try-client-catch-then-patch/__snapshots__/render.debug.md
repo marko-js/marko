@@ -45,5 +45,10 @@ UPDATE: main > button::text "0" => "1"
 ```
 ## Change
 ```
-UPDATE: main > b::text@5 "a" => "b"
+INSERT: main > em
+REMOVE: main > b
+REMOVE: main > em
+INSERT: main > b
+UPDATE: main > b::text@5 "" => "b"
+UPDATE: em::text "" => "b"
 ```

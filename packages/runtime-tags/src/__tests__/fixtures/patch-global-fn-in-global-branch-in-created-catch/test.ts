@@ -32,6 +32,7 @@ const step = (
 // `<const>` of `$global`: later patches flip the branch and change both keys.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     step(false, "p", "km", true, 1),
     step(true, "q", "km", true, 1),

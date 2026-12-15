@@ -66,3 +66,19 @@ UPDATE: main > button::text "1" => "2"
 ```
 
 # Update `{"message":"back"}`
+```html
+<main>
+  <em>
+    back
+  </em>
+  <button>
+    2
+  </button>
+</main>
+```
+## Change
+```
+REMOVE: main > b
+INSERT: main > em
+UPDATE: main > em::text "" => "back"
+```

@@ -33,7 +33,7 @@ var template_default = _template("a", (input) => {
 		_html(`<b>caught ${_text_mark($scope2_id, "a", $global$1.label, 2, 4, 0)}</b>`);
 		_fill_global_subscribe("a0", $scope2_id);
 		_scope($scope2_id, {});
-	}, 0, "a4");
+	}, 0, "a4", "a5");
 	_scope($scope0_id, {
 		d: $wi__input_msg && $ui__input_fail__OR__input_msg && input.fail,
 		e: $wi__input_fail && $ui__input_fail__OR__input_msg && input.msg,

@@ -4,7 +4,7 @@
   $: {
     theme: "t"
   },
-  ka: {
+  ka: [{
     ca: {
       s: {
         wd: {
@@ -18,7 +18,7 @@
         qa: "a\x3Cb class=t>cursor\x3C/b>b\x3Cb class=t>cursor\x3C/b>"
       }, "b3"]
     }
-  }
+  }, "a2"]
 }
 ;DRI
 
@@ -27,7 +27,7 @@
   $: {
     theme: "u"
   },
-  ka: {
+  ka: [{
     ca: {
       s: {
         wd: {
@@ -41,5 +41,5 @@
         qa: "a\x3Cb class=u>cursor\x3C/b>b\x3Cb class=u>cursor\x3C/b>"
       }, "b3"]
     }
-  }
+  }, "a2"]
 }

@@ -32,7 +32,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`<div><button>${_text_mark($scope2_id, "#text/0", label, 1, 4, 0)}</button></div>`);
 		_unfilled_if() && _patch_subscribe($scope2_id, "__tests__/template.marko_2_label#0:4/subscribe", 0, 1);
 		_scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "8:4");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_1*content");
 	_fill_global_subscribe("__tests__/template.marko_0_$global_data#6", $scope0_id);
 	_scope($scope0_id, { label }, "__tests__/template.marko", 0, { label: "5:8" }) || _patch_write($scope0_id, "PatchMarkedWrite:label", label) && _patch_subscribers($scope0_id, "__tests__/template.marko_0_label#4/subscribers", "label");
 }, 1);

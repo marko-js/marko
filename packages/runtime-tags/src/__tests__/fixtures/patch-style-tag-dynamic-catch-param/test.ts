@@ -4,5 +4,6 @@ import type { TestConfig } from "../../main.test";
 // the error.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [{ show: false }, { show: true }],
 };

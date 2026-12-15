@@ -32,7 +32,7 @@ var template_default = _template("a", (input) => {
 		_script($scope2_id, "a0");
 		_patch_let($scope2_id, "a1", shown);
 		_scope($scope2_id, { f: shown });
-	}, 0, "a3");
+	}, 0, "a3", "a4");
 	_html("</main>");
 	_scope($scope0_id, { e: $wi__input_error && _unfilled_if($scope0_reason, 0) && $input_error__closures });
 }, 1);

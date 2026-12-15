@@ -5,9 +5,8 @@ import { navigate, rejectAfter } from "../../utils/resolve";
 // id once the child's module registers them, and a patch resolving after the catch keeps it.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later
-  // input lacks.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: () => [
     { show: false },
     { show: true, p: Promise.resolve("a") },

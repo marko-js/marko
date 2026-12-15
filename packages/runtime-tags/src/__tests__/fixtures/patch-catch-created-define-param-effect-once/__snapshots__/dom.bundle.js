@@ -6,7 +6,7 @@ const $Message_content__input_label__OR__text__script = _script_patch("b1 ^^d d"
 	console.log("effect", $scope.d, $scope._._.d);
 });
 const $Message_content__input_label__OR__text = /*@__PURE__*/ _or(4, $Message_content__input_label__OR__text__script, "b3");
-const $Message_content__input_label = /*@__PURE__*/ _closure_get(5, $Message_content__input_label__OR__text, "b2", ($scope) => $scope._._, "b6", 0);
+const $Message_content__input_label = /*@__PURE__*/ _closure_get(5, $Message_content__input_label__OR__text, "b2", ($scope) => $scope._._, "b7", 0);
 const $Message_content__setup = $Message_content__input_label;
 const $Message_content__text = /*@__PURE__*/ _const(3, ($scope) => {
 	_text($scope.a, $scope.d);

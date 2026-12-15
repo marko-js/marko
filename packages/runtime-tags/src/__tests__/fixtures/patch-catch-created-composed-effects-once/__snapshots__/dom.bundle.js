@@ -38,14 +38,14 @@ const $Message_content__text = /*@__PURE__*/ _const(3, ($scope) => {
 	_text($scope.a, $scope.d);
 	$Message_content__text__script($scope);
 });
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(6, ($scope) => $input_label$1($scope.a, $scope._.d), "b2", 0, "b6", 0);
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(6, ($scope) => $input_label$1($scope.a, $scope._.d), "b2", 0, "b7", 0);
 const $catch_content__setup = ($scope) => {
 	$catch_content__input_label($scope);
 	$catch_content__input_content($scope);
 	$setup($scope.a);
 };
 const $catch_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(2);
-const $catch_content__input_content = /*@__PURE__*/ _closure_get(7, ($scope) => $catch_content__dynamicTag($scope, $scope._.e), "b3", 0, "b7", 0);
+const $catch_content__input_content = /*@__PURE__*/ _closure_get(7, ($scope) => $catch_content__dynamicTag($scope, $scope._.e), "b3", 0, "b8", 0);
 const $catch_content__err = ($scope, err) => {
 	$input_error($scope.a, err);
 	$Message_content__text($scope.b, String(err));

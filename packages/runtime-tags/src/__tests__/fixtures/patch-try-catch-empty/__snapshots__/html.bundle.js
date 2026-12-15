@@ -1,12 +1,12 @@
 // template.marko
 const $setup = [[[
 	"Ta",
-	"a5",
+	"a2",
 	"a1"
-]], ["a2"]];
+]], ["a3"]];
 _shells({
-	a4: "a4;D ;<em> </em>",
-	a5: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
+	a5: "a5;D ;<em> </em>",
+	a2: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
 	a: [$setup, ";D%b D ;<main><!><button> </button></main>"]
 });
 var template_default = _template("a", (input) => {
@@ -26,10 +26,10 @@ var template_default = _template("a", (input) => {
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "a0", 1);
 		$wi__input_promise && _subscribe(_unfilled_if($scope0_reason, 0) && $input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), _client_guard($scope0_reason, 0) && "a0", 0);
 		$wi__input_promise && _resume_branch($scope1_id);
-	}, void 0, () => {}, 0, "a1");
+	}, void 0, () => {}, 0, "a1", "a2");
 	_html(`<button>${_text_mark($scope0_id, "c", n)}</button>${_el_mark($scope0_id, "b")}</main>`);
-	_script($scope0_id, "a2");
-	_patch_let($scope0_id, "a3", n);
+	_script($scope0_id, "a3");
+	_patch_let($scope0_id, "a4", n);
 	_scope($scope0_id, {
 		g: n,
 		h: $wi__input_promise && _unfilled_if($scope0_reason, 0) && $input_promise__closures

@@ -38,7 +38,7 @@ LOG "catch" 1
 # Update `{"fail":true,"msg":"c","show":true,"items":[1,2],"v":2}`
 ```html
 <b>
-  b
+  c
 </b>
 <i>
   20
@@ -57,46 +57,34 @@ LOG "catch" 1
 ```
 ## Change
 ```
-UPDATE: i::text "10" => "20"
-INSERT: u:nth-of-type(2)
-UPDATE: div > s::text "10" => "20"
+REMOVE: b
+REMOVE: div
+REMOVE: i
+REMOVE: u
+INSERT: b, i, u:nth-of-type(1), u:nth-of-type(2), div
 ```
 ## Console
 ```
-LOG "catch" 2
 LOG "if" 2
 LOG "for" 1 2
-LOG "content" 2
 LOG "for" 2 2
+LOG "content" 2
+LOG "catch" 2
 ```
 
 # Update `{"msg":"d","show":true,"items":[1],"v":3}`
 ```html
-<b>
-  b
-</b>
-<i>
-  30
-</i>
-<u>
-  1
-</u>
-<div>
-  <s>
-    30
-  </s>
-</div>
+<p>
+  d
+</p>
 ```
 ## Change
 ```
+REMOVE: b
+REMOVE: div
+REMOVE: i
 REMOVE: u
-UPDATE: i::text "20" => "30"
-UPDATE: div > s::text "20" => "30"
-```
-## Console
-```
-LOG "catch" 3
-LOG "if" 3
-LOG "for" 1 3
-LOG "content" 3
+REMOVE: u
+INSERT: p
+UPDATE: p::text " " => "d"
 ```

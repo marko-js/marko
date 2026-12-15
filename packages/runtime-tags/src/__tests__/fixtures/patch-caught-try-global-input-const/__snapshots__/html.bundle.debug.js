@@ -33,7 +33,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`<div><button>${_text_mark($scope2_id, "#text/0", text, 1, (2 | $uf__input_suffix) << 1, 0)}</button></div>`);
 		_unfilled_if((2 | $uf__input_suffix) << 1, 0) && _patch_subscribe($scope2_id, "__tests__/template.marko_2_text#0:8/subscribe", _client_guard((2 | $uf__input_suffix) << 1, 0));
 		_subscribe(_unfilled_if((2 | $uf__input_suffix) << 1, 0) && $text__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "8:4"), _client_guard((2 | $uf__input_suffix) << 1, 0) && "__tests__/template.marko_2_text#0:8/subscribe");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_1*content");
 	_fill_global_subscribe("__tests__/template.marko_0_$global_data#7", $scope0_id);
 	_patch_render($scope0_id, "__tests__/template.marko_0_input_suffix#3_filters_label#5/setup", "filters_label", (2 | $uf__input_suffix) << 1, 0);
 	_scope($scope0_id, {

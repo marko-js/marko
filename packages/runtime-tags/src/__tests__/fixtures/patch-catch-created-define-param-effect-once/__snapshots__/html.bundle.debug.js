@@ -48,7 +48,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 			_: _scope_with_id($scope0_id),
 			"#childScope/0": _existing_scope($childScope)
 		}, "__tests__/tags/panel.marko", "6:4");
-	}, 0, "__tests__/tags/panel.marko_1*content");
+	}, 0, "__tests__/tags/panel.marko_1*content", "__tests__/tags/panel.marko_3*content");
 	_scope($scope0_id, {
 		input_label: input.label,
 		"ClosureScopes:input_label/5": $wi__input_label && $input_label__closures,

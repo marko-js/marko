@@ -32,6 +32,6 @@ var template_default = _template("a", (input) => {
 		_fill_global_subscribe("a0", $scope2_id);
 		_unfilled_if() && _patch_write($scope2_id, "we", message, 1);
 		_scope($scope2_id, { e: (_unfilled_if($scope2_reason, 0) || _unfilled_if()) && message });
-	}, 0, "a2");
+	}, 0, "a2", "a3");
 	_scope($scope0_id, { e: $wi__input_early && _unfilled_if($scope0_reason, 0) && $input_early__closures });
 }, 1);

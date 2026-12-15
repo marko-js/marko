@@ -25,5 +25,6 @@ INSERT: b
 ```
 ## Change
 ```
-UPDATE: b::text@7 "g2" => "g3"
+REMOVE: b
+INSERT: b
 ```

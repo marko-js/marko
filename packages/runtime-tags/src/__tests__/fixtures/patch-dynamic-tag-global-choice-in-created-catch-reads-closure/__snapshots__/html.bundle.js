@@ -52,6 +52,6 @@ var template_default = _template("a", (input) => {
 			f: _unfilled_if() && Wrap,
 			h: $wi__err_message && $catch_content__label__closures
 		});
-	}, 0, "a5");
+	}, 0, "a5", "a6");
 	_scope($scope0_id, { e: $wi__input_early && _unfilled_if($scope0_reason, 0) && $input_early__closures });
 }, 1);

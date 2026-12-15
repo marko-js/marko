@@ -31,17 +31,17 @@ function log(message) {
 }
 _shells({
 	a1: "a1",
-	a5: [[
+	a2: [[
 		["a0"],
 		[],
 		["a>", $setup]
 	], `;${/*@__PURE__*/ ((_w0) => `/${_w0}&D l`)($walks)};${/*@__PURE__*/ ((_w0) => `${_w0}<span> </span>`)($template)}`],
 	a: "a;b%;<!><!><!>",
-	a4: [[[[
+	a5: [[[[
 		"Tb",
-		"a5",
+		"a2",
 		"a1"
-	]], ["a2"]], "; b%;<button>outer</button><!><!>"]
+	]], ["a3"]], "; b%;<button>outer</button><!><!>"]
 });
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason();
@@ -68,15 +68,15 @@ var template_default = _template("a", (input) => {
 				const $scope3_id = _scope_id();
 				_html(`<b>${_text_mark($scope3_id, "a", err.message, 1, 4, 0)}</b>`);
 				_scope($scope3_id, {});
-			}, 0, "a1");
-			_script($scope1_id, "a2");
-			_patch_let($scope1_id, "a3", outerOn);
+			}, 0, "a1", "a2");
+			_script($scope1_id, "a3");
+			_patch_let($scope1_id, "a4", outerOn);
 			_scope($scope1_id, {
 				c: outerOn,
 				d: $if_content__outerOn__closures
 			});
 			return 0;
 		}
-	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a4"], $scope0_reason, 0);
+	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a5"], $scope0_reason, 0);
 	_scope($scope0_id, {});
 }, 1);

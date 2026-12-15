@@ -48,7 +48,7 @@ UPDATE: main > b::text "kA" => "xA"
 ```html
 <main>
   <b>
-    xB
+    jB
   </b>
   <button>
     flip
@@ -57,5 +57,8 @@ UPDATE: main > b::text "kA" => "xA"
 ```
 ## Change
 ```
-UPDATE: main > b::text "xA" => "xB"
+REMOVE: main > b
+REMOVE: main > button
+INSERT: main > b, main > button
+UPDATE: main > b::text " " => "jB"
 ```

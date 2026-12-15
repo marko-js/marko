@@ -47,16 +47,16 @@ var later_default = _template("b", (input) => {
 // template.marko
 _shells({
 	a0: "a0",
-	a2: [[
+	a1: [[
 		[],
 		[],
 		["a>", $setup$1],
 		["b>", $setup]
 	], `;${/*@__PURE__*/ ((_w0, _w1) => `/${_w0}&/${_w1}&`)($walks$1, $walks)};${/*@__PURE__*/ ((_w0, _w1) => `${_w0}${_w1}`)($template$1, $template)}`],
 	a: "a;b%;<!><!><!>",
-	a1: [[[[
+	a2: [[[[
 		"Ta",
-		"a2",
+		"a1",
 		"a0"
 	]]], ";b%;<!><!><!>"]
 });
@@ -84,10 +84,10 @@ var template_default = _template("a", (input) => {
 				const $scope3_id = _scope_id();
 				_html(`<b>${_text_mark($scope3_id, "a", err.message, 1, 4, 0)}</b>`);
 				_scope($scope3_id, {});
-			}, 0, "a0");
+			}, 0, "a0", "a1");
 			_write_if($scope0_reason, 0) && _scope($scope1_id, {});
 			return 0;
 		}
-	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a1"], $scope0_reason, 0);
+	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a2"], $scope0_reason, 0);
 	_scope($scope0_id, {});
 }, 1);

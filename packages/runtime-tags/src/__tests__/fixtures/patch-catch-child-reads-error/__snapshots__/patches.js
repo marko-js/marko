@@ -1,7 +1,7 @@
 // PATCH
 `a3 a1`
 {
-  kc: {
+  kc: [{
     ca: {
       ta: "SHOWN_message1",
       tc: "b"
@@ -9,15 +9,15 @@
     s: {
       Sa0: 0
     }
-  },
+  }, "a3"],
   xf: "b",
-  Sa5: "f"
+  Sa6: "f"
 }
 ;CAE
 
 // PATCH holding CAE
 {
-  kc: {
+  kc: [{
     ca: {
       ta: "SHOWN_message2",
       tc: "c"
@@ -25,14 +25,14 @@
     s: {
       Sa0: 0
     }
-  },
+  }, "a3"],
   xf: "c",
-  Sa5: "f"
+  Sa6: "f"
 }
 
 // PATCH holding CAE
 {
-  kc: {
+  kc: [{
     ca: {
       ta: "SHOWN_message3",
       tc: "e"
@@ -40,16 +40,20 @@
     s: {
       Sa0: 0
     }
-  },
+  }, "a3"],
   xf: "e",
-  Sa5: "f"
+  Sa6: "f"
 }
 
 // PATCH holding CAE
+`a4;D ;<p> </p>`
 {
   cAc: [{
-    ta: "ok"
-  }, 1],
+      ta: "ok"
+    },
+    ["a4", "a3"]
+  ],
   xf: "d",
-  Sa5: "f"
+  Sa6: "f"
 }
+;CQY

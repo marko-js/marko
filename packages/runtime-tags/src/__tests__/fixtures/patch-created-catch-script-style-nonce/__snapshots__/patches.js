@@ -2,7 +2,7 @@
 `b3 N=a=b=c!b0`
 {
   ca: {
-    ka: {
+    ka: [{
       jc: [{
         "data-x": "x1"
       }, {
@@ -11,11 +11,11 @@
       s: {
         Sb1: 0
       }
-    },
+    }, "b3"],
     xd: {
       "data-x": "x1"
     },
-    Sb4: "d"
+    Sb5: "d"
   }
 }
 ;CAI
@@ -23,7 +23,7 @@
 // PATCH holding CAI
 {
   ca: {
-    ka: {
+    ka: [{
       jc: [{
         "data-x": "x2"
       }, {
@@ -32,10 +32,10 @@
       s: {
         Sb1: 0
       }
-    },
+    }, "b3"],
     xd: {
       "data-x": "x2"
     },
-    Sb4: "d"
+    Sb5: "d"
   }
 }

@@ -29,15 +29,44 @@ INSERT: strong::text("lost")
 ```
 
 # Update `{"items":{}}`
+```html
+<button
+  class="hold"
+>
+  hold A2
+</button>
+<button
+  class="hold"
+>
+  hold B2
+</button>
+<button
+  class="call"
+>
+  none
+</button>
+```
+## Change
+```
+REMOVE: strong
+INSERT: button:nth-of-type(1), button:nth-of-type(2)
+```
 
 # Update
 ```js
 document.querySelectorAll(selector)[row].click();
 ```
 ```html
-<strong>
-  lost
-</strong>
+<button
+  class="hold"
+>
+  hold A2
+</button>
+<button
+  class="hold"
+>
+  hold B2
+</button>
 <button
   class="call"
 >

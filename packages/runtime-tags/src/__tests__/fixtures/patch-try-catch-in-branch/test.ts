@@ -1,12 +1,10 @@
 import type { TestConfig } from "../../main.test";
 
-// A `<try>` in a branch, built by the branch's shell (`key=id…`): a throw shows the `@catch`,
-// which later patches keep, and hiding then showing the branch creates the try anew with its body.
+// A try inside a branch recovers in place and also works after the branch is recreated.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later
-  // input lacks.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: () => [
     { show: false },
     { show: true, message: "ok" },

@@ -1,12 +1,10 @@
 import type { TestConfig } from "../../main.test";
 
-// The document rendered the `@catch` (a sync throw): a patch throwing again
-// keeps it, and so does one rendering the body.
+// A document error can be replaced by another error and then by a successful body.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later
-  // input lacks.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { message: "x", boom: true },
     { message: "y", boom: true },

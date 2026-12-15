@@ -16,6 +16,8 @@ const effectRuns = (runs: Record<string, number>) =>
 // and one a server value: each effect runs once, and the client's once more for its change.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { label: "a" },
     { label: "a", error: new Error("x") },

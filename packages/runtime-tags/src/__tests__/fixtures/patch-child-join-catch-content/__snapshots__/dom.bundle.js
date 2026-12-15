@@ -1,6 +1,6 @@
 // tags/wrapper.marko
 const $catch_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(0);
-const $catch_content__input_fallback = /*@__PURE__*/ _closure_get(5, ($scope) => $catch_content__dynamicTag($scope, $scope._.d), "c0", 0, "c3", 0);
+const $catch_content__input_fallback = /*@__PURE__*/ _closure_get(5, ($scope) => $catch_content__dynamicTag($scope, $scope._.d), "c0", 0, "c4", 0);
 const $catch_content = _content$1("c2", "<!><!><!>", "b%", $catch_content__input_fallback);
 
 // tags/panel.marko

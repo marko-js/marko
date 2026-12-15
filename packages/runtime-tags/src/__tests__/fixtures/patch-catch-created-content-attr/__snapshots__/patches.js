@@ -2,7 +2,7 @@
 [`b2`, `a2 a1`]
 {
   cc: {
-    ka: {
+    ka: [{
       ta: "SHOWN_message",
       Cb: "^^^a2",
       cAb: {
@@ -11,7 +11,7 @@
           Sa0: 0
         }
       }
-    }
+    }, "b2"]
   },
   xg: "b",
   Sa4: "g"
@@ -21,7 +21,7 @@
 // PATCH holding Cwo
 {
   cc: {
-    ka: {
+    ka: [{
       ta: "SHOWN_message",
       Cb: "^^^a2",
       cAb: {
@@ -30,7 +30,7 @@
           Sa0: 0
         }
       }
-    }
+    }, "b2"]
   },
   xg: "c",
   Sa4: "g"
@@ -39,7 +39,7 @@
 // PATCH holding Cwo
 {
   cc: {
-    ka: {
+    ka: [{
       ta: "SHOWN_message",
       Cb: "^^^a2",
       cAb: {
@@ -48,19 +48,23 @@
           Sa0: 0
         }
       }
-    }
+    }, "b2"]
   },
   xg: "e",
   Sa4: "g"
 }
 
 // PATCH holding Cwo
+`b3;D ;<p> </p>`
 {
   cc: {
     cAa: [{
-      ta: "ok"
-    }, 1]
+        ta: "ok"
+      },
+      ["b3", "b2"]
+    ]
   },
   xg: "d",
   Sa4: "g"
 }
+;Cxo

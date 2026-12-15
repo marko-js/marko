@@ -5,11 +5,11 @@ function boom() {
 }
 const $setup$1 = [[[
 	"Ta",
-	"b5",
+	"b4",
 	"b3"
 ]]];
 _shells({
-	b5: "b5;D ;<p> </p>",
+	b4: "b4;D ;<p> </p>",
 	b3: "b3 N=a=b=c!b0",
 	b: [$setup$1, ";b%;<!><!><!>"]
 });
@@ -35,12 +35,12 @@ var holder_default = _template("b", (input) => {
 		_script($scope1_id, "b0");
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "b1", $cg__input_attrs);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_attrs__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_attrs && "b1");
-	}, 0, "b3");
+	}, 0, "b3", "b4");
 	_scope($scope0_id, {
 		d: input.attrs,
 		f: _write_if($scope0_reason, 0) && $input_attrs__closures,
 		g: $wi__input_fail && _unfilled_if($scope0_reason, 1) && $input_fail__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.attrs, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "b4", "d");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.attrs, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "b5", "d");
 });
 
 // template.marko

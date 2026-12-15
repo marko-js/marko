@@ -144,7 +144,7 @@ export type TestConfig = {
   /** Compiles the fixture with the `patches` compiler option. */
   patches?: boolean;
   /** Patch: never compare a patched page with a fresh render of its input: a caught `<try>`
-   * keeps its `@catch`, or client effects leave state. */
+   * may belong to client state, or client effects leave state. */
   skip_fresh_render?: boolean;
   /** Patch: a step's input has no document that finishes, as with a promise the server never
    * settles: skips the fresh-render comparison and the size check. */

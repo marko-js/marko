@@ -61,10 +61,12 @@ INSERT: b, em, i:nth-of-type(1), i:nth-of-type(2), u, s:nth-of-type(1), s:nth-of
 ```
 ## Change
 ```
-UPDATE: em::text "0:b" => "0:c"
-UPDATE: i:nth-of-type(1)::text "b" => "c"
-UPDATE: i:nth-of-type(2)::text@2 "b" => "c"
-UPDATE: u::text "b" => "c"
-UPDATE: s:nth-of-type(1)::text@2 "b" => "c"
-UPDATE: s:nth-of-type(2)::text@2 "b" => "c"
+REMOVE: b
+REMOVE: em
+REMOVE: i
+REMOVE: i
+REMOVE: s
+REMOVE: s
+REMOVE: u
+INSERT: b, em, i:nth-of-type(1), i:nth-of-type(2), u, s:nth-of-type(1), s:nth-of-type(2)
 ```

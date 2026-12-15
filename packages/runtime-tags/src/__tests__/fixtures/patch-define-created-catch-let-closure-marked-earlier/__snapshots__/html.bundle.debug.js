@@ -43,7 +43,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope1_id, "__tests__/template.marko_1_input_label#0:4/subscribe", $cg__input_label);
 		_subscribe(_unfilled_if($scope0_reason, 1) && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:4"), $cg__input_label && "__tests__/template.marko_1_input_label#0:4/subscribe", $wg__input_label);
 		$wg__input_label || _resume_branch($scope1_id);
-	}, 0, "__tests__/template.marko_1*content");
+	}, 0, "__tests__/template.marko_1*content", "__tests__/template.marko_2*content");
 	const Info = { content: _content("__tests__/template.marko_3*content", () => {
 		const $scope3_id = _scope_id();
 		_scope_reason();
@@ -68,7 +68,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_: _scope_with_id($scope3_id),
 				"ClosureSignalIndex:input_label/8": $wi__input_label && 1
 			}, "__tests__/template.marko", "13:6", { q: "14:12" }), $cg__input_label && "__tests__/template.marko_4_input_label#0:4/subscribe");
-		}, 0, "__tests__/template.marko_4*content");
+		}, 0, "__tests__/template.marko_4*content", "__tests__/template.marko_5*content");
 		_scope($scope3_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "10:2");
 	}, $scope0_id) };
 	_if(() => {

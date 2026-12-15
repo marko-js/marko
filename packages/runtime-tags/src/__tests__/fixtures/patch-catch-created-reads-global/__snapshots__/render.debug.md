@@ -28,9 +28,11 @@
 ```
 ## Change
 ```
+REMOVE: b
+REMOVE: i
 REMOVE: p
-UPDATE: b:nth-of-type(1)::text "g1 early" => "g2 early"
-UPDATE: i:nth-of-type(1)::text "x" => "y"
+INSERT: b:nth-of-type(1)
+INSERT: i:nth-of-type(1)
 INSERT: b:nth-of-type(2)
 INSERT: i:nth-of-type(2)
 ```
@@ -52,8 +54,12 @@ INSERT: i:nth-of-type(2)
 ```
 ## Change
 ```
-UPDATE: b:nth-of-type(1)::text "g2 early" => "g3 early"
-UPDATE: i:nth-of-type(1)::text "y" => "z"
-UPDATE: b:nth-of-type(2)::text "g2 late" => "g3 late"
-UPDATE: i:nth-of-type(2)::text "y" => "z"
+REMOVE: b
+REMOVE: b
+REMOVE: i
+REMOVE: i
+INSERT: b:nth-of-type(1)
+INSERT: i:nth-of-type(1)
+INSERT: b:nth-of-type(2)
+INSERT: i:nth-of-type(2)
 ```

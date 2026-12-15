@@ -69,6 +69,8 @@ caught
 ```
 ## Change
 ```
+REMOVE: ::text("caught")
+INSERT: ::text("caught")
 INSERT: span:nth-of-type(2), label:nth-of-type(3), #sM_-2-childScope0_0-childScope1_1-uid, ::text("caught"), label:nth-of-type(4), #sM_-2-childScope1_1-uid
 ```
 

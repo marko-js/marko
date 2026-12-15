@@ -5,7 +5,7 @@
     xe: "M",
     Sb6: "e",
     cAa: {
-      ka: {
+      ka: [{
         ta: "SyntaxError",
         tb: "M",
         bc: [{
@@ -14,7 +14,7 @@
         s: {
           Sb4: 0
         }
-      }
+      }, "b2"]
     }
   }
 }

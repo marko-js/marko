@@ -36,7 +36,7 @@ var holder_default = _template("__tests__/tags/holder.marko", (input) => {
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "__tests__/tags/holder.marko_1_input_tint#0:3/subscribe", $cg__input_tint);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_tint__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/holder.marko", "6:4"), $cg__input_tint && "__tests__/tags/holder.marko_1_input_tint#0:3/subscribe", $wg__input_tint);
 		$wg__input_tint || _resume_branch($scope1_id);
-	}, 0, "__tests__/tags/holder.marko_1*content");
+	}, 0, "__tests__/tags/holder.marko_1*content", "__tests__/tags/holder.marko_2*content");
 	_scope($scope0_id, {
 		input_tint: input.tint,
 		"ClosureScopes:input_tint/5": _write_if($scope0_reason, 0) && $input_tint__closures,

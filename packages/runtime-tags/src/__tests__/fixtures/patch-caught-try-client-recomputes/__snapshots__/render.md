@@ -28,7 +28,10 @@
 ```
 ## Change
 ```
+REMOVE: b
+REMOVE: i
 REMOVE: p
+INSERT: b:nth-of-type(1), i:nth-of-type(1)
 INSERT: b:nth-of-type(2), i:nth-of-type(2)
 ```
 
@@ -49,10 +52,12 @@ INSERT: b:nth-of-type(2), i:nth-of-type(2)
 ```
 ## Change
 ```
-UPDATE: b:nth-of-type(1)::text "aearly" => "bearly"
-UPDATE: i:nth-of-type(1)::text "a1" => "b1"
-UPDATE: b:nth-of-type(2)::text "alate" => "blate"
-UPDATE: i:nth-of-type(2)::text "a1" => "b1"
+REMOVE: b
+REMOVE: b
+REMOVE: i
+REMOVE: i
+INSERT: b:nth-of-type(1), i:nth-of-type(1)
+INSERT: b:nth-of-type(2), i:nth-of-type(2)
 ```
 
 # Update `{"early":true,"late":true,"label":"b","count":2}`
@@ -72,6 +77,10 @@ UPDATE: i:nth-of-type(2)::text "a1" => "b1"
 ```
 ## Change
 ```
-UPDATE: i:nth-of-type(1)::text "b1" => "b2"
-UPDATE: i:nth-of-type(2)::text "b1" => "b2"
+REMOVE: b
+REMOVE: b
+REMOVE: i
+REMOVE: i
+INSERT: b:nth-of-type(1), i:nth-of-type(1)
+INSERT: b:nth-of-type(2), i:nth-of-type(2)
 ```

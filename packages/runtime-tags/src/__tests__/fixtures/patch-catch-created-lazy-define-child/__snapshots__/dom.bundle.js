@@ -9,7 +9,7 @@ const $catch_content__setup = ($scope) => {
 };
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
 const $catch_content = _content$1("b3", /*@__PURE__*/ ((_w0) => `<b> </b>${_w0}<!>`)($Lazy_content__template), /*@__PURE__*/ ((_w0) => `D l/${_w0}&b`)($Lazy_content__walks), $catch_content__setup, $catch_content__$params);
-const $Lazy_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $load_Child_tag_input_label($scope.b, $scope._.d), "b1", 0, "b4", 0);
+const $Lazy_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $load_Child_tag_input_label($scope.b, $scope._.d), "b1", 0, "b5", 0);
 const $Lazy_content__setup = ($scope) => {
 	$Lazy_content__input_label($scope);
 	$load_Child_setup($scope, $scope.b, $scope.a);

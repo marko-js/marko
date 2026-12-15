@@ -1,13 +1,11 @@
 import type { TestConfig } from "../../main.test";
 import { navigate } from "../../utils/resolve";
 
-// An await inside an await inside a `<try>`: once the outer await rejects
-// into the `@catch`, a patch settling both keeps it.
+// A response that settles both awaits restores the body after the outer await rejected.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later
-  // input lacks.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: () => [
     { a: Promise.resolve("a1"), b: Promise.resolve("b1") },
     navigate(() => ({

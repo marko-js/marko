@@ -1,17 +1,19 @@
 // PATCH
-[`packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_3*shell #childScope/0>PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2*content=packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_1*content packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_3_count#0:8/setup;b/b%c&b;<!><!><!><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2*content;D l%;<p> </p><!><!>`]
+[`packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_1*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2*content;D l%;<p> </p><!><!>`, `packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_3*shell #childScope/0>PatchTryBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2*content=packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_1*content packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_3_count#0:8/setup;b/b%c&b;<!><!><!><!><!>`]
 {
   "PatchBranch:#text/2": [{
     "PatchChild:#childScope/0": {
       "PatchChild:BranchScopes:#text/0": [{
-        "PatchDynamicTag:#text/1": "^^^^packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_1*content",
-        "PatchChild:BranchScopes:#text/1": {
-          "PatchText:#text/0": "b"
+          "PatchDynamicTag:#text/1": "^^^^packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_1*content",
+          "PatchChild:BranchScopes:#text/1": {
+            "PatchText:#text/0": "b"
+          },
+          "PatchSetup:": {
+            "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2_input_fail#0:4/subscribe"
+          }
         },
-        "PatchSetup:": {
-          "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2_input_fail#0:4/subscribe"
-        }
-      }, 1],
+        ["packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2*content", "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_1*content"]
+      ],
       "PatchMarkedWrite:input_content": {
         content: _([], "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_1*content", 1)
       },
@@ -29,14 +31,16 @@
   "PatchBranch:#text/2": [{
     "PatchChild:#childScope/0": {
       "PatchChild:BranchScopes:#text/0": [{
-        "PatchDynamicTag:#text/1": "^^^^packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_2*content",
-        "PatchChild:BranchScopes:#text/1": {
-          "PatchText:#text/0": "c"
+          "PatchDynamicTag:#text/1": "^^^^packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_2*content",
+          "PatchChild:BranchScopes:#text/1": {
+            "PatchText:#text/0": "c"
+          },
+          "PatchSetup:": {
+            "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2_input_fail#0:4/subscribe"
+          }
         },
-        "PatchSetup:": {
-          "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2_input_fail#0:4/subscribe"
-        }
-      }, 1],
+        ["packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2*content", "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_1*content"]
+      ],
       "PatchMarkedWrite:input_content": {
         content: _([], "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_2*content", 1)
       },
@@ -60,14 +64,16 @@
   "PatchBranch:#text/2": [{
     "PatchChild:#childScope/0": {
       "PatchChild:BranchScopes:#text/0": [{
-        "PatchDynamicTag:#text/1": "^^^^packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_1*content",
-        "PatchChild:BranchScopes:#text/1": {
-          "PatchText:#text/0": "e"
+          "PatchDynamicTag:#text/1": "^^^^packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_1*content",
+          "PatchChild:BranchScopes:#text/1": {
+            "PatchText:#text/0": "e"
+          },
+          "PatchSetup:": {
+            "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2_input_fail#0:4/subscribe"
+          }
         },
-        "PatchSetup:": {
-          "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2_input_fail#0:4/subscribe"
-        }
-      }, 1],
+        ["packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2*content", "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_1*content"]
+      ],
       "PatchMarkedWrite:input_content": {
         content: _([], "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_1*content", 1)
       },
@@ -83,14 +89,16 @@
   "PatchBranch:#text/2": [{
     "PatchChild:#childScope/0": {
       "PatchChild:BranchScopes:#text/0": [{
-        "PatchDynamicTag:#text/1": "^^^^packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_2*content",
-        "PatchChild:BranchScopes:#text/1": {
-          "PatchText:#text/0": "f"
+          "PatchDynamicTag:#text/1": "^^^^packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_2*content",
+          "PatchChild:BranchScopes:#text/1": {
+            "PatchText:#text/0": "f"
+          },
+          "PatchSetup:": {
+            "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2_input_fail#0:4/subscribe"
+          }
         },
-        "PatchSetup:": {
-          "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2_input_fail#0:4/subscribe"
-        }
-      }, 1],
+        ["packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_2*content", "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/tags/wrapper.marko_1*content"]
+      ],
       "PatchMarkedWrite:input_content": {
         content: _([], "packages/runtime-tags/src/__tests__/fixtures/patch-created-try-body-content/template.marko_2*content", 1)
       },

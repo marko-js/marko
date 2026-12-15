@@ -3,11 +3,11 @@ const $template = "<!><!><!>";
 const $setup$1 = [[["Pa", "b5"]]];
 _shells({
 	b2: "b2",
-	b3: "b3;D ;<b> </b>",
-	b4: [[[["Pa", "b3"]]], ";b%;<!><!><!>"],
+	b4: "b4;D ;<b> </b>",
+	b3: [[[["Pa", "b4"]]], ";b%;<!><!><!>"],
 	b5: [[[[
 		"Tb",
-		"b4",
+		"b3",
 		"b2"
 	]]], ";D l%;<p> </p><!><!>"],
 	b: [$setup$1, ";b%;<!><!><!>"]
@@ -37,7 +37,7 @@ var show_await_default = _template("b", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("<span>caught</span>");
-		}, 0, "b2");
+		}, 0, "b2", "b3");
 		_scope($scope1_id, { g: _write_if($scope0_reason, 1) && _unfilled_if($scope0_reason, 1) && $await_content__x__closures });
 	}, 1, 0, 1, 0, $scope0_reason, 1);
 	_scope($scope0_id, { f: _write_if($scope0_reason, 2) && _unfilled_if($scope0_reason, 2) && $input_other__closures });

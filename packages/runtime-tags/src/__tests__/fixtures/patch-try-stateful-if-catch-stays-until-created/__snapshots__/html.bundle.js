@@ -4,11 +4,11 @@ function len(data) {
 }
 _shells({
 	a4: "a4",
-	a6: "a6 a3!a1;D l b%;<h2> </h2><button>log</button><!><!>",
+	a5: "a5 a3!a1;D l b%;<h2> </h2><button>log</button><!><!>",
 	a: "a !a7; b%;<button>toggle</button><!><!>",
-	a5: [[[[
+	a6: [[[[
 		"Ta",
-		"a6",
+		"a5",
 		"a4"
 	]]], ";b%;<!><!><!>"]
 });
@@ -43,11 +43,11 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("caught");
-			}, 0, "a4");
+			}, 0, "a4", "a5");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
-	}, $scope0_id, "b", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a5"], $scope0_reason, 0);
+	}, $scope0_id, "b", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["a6"], $scope0_reason, 0);
 	_script($scope0_id, "a7");
 	_patch_let($scope0_id, "a10", open);
 	_scope($scope0_id, {

@@ -53,6 +53,6 @@ var template_default = _template("a", (input) => {
 		panel_default({ unit: "km" });
 		_patch_child_end();
 		_scope($scope2_id, { a: _existing_scope($childScope) });
-	}, 0, "a1");
+	}, 0, "a1", "a2");
 	_scope($scope0_id, { e: $wi__input_early && _unfilled_if($scope0_reason, 0) && $input_early__closures });
 }, 1);

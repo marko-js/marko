@@ -17,7 +17,8 @@
 ```
 ## Change
 ```
-UPDATE: div > button::text "a1" => "b1"
+REMOVE: div
+INSERT: div
 ```
 
 # Update `{"suffix":"2","$global":{"data":{"filters":{"fail":true,"label":"b"}}}}`
@@ -30,7 +31,8 @@ UPDATE: div > button::text "a1" => "b1"
 ```
 ## Change
 ```
-UPDATE: div > button::text "b1" => "b2"
+REMOVE: div
+INSERT: div
 ```
 
 # Update `{"suffix":"3","$global":{"data":{"filters":{"fail":true,"label":"c"}}}}`
@@ -43,5 +45,6 @@ UPDATE: div > button::text "b1" => "b2"
 ```
 ## Change
 ```
-UPDATE: div > button::text "b2" => "c3"
+REMOVE: div
+INSERT: div
 ```

@@ -5,7 +5,7 @@
     brand: "q",
     unit: "km"
   },
-  ka: {
+  ka: [{
     xb: "km",
     ca: {
       ta: "qkm",
@@ -19,7 +19,7 @@
     s: {
       i: "a1"
     }
-  }
+  }, "a3"]
 }
 ;CAE
 
@@ -29,7 +29,7 @@
     brand: "q",
     unit: "mi"
   },
-  ka: {
+  ka: [{
     xb: "mi",
     ca: {
       ta: "qmi",
@@ -43,7 +43,7 @@
     s: {
       i: "a1"
     }
-  }
+  }, "a3"]
 }
 
 // PATCH holding CAE
@@ -52,7 +52,7 @@
     brand: "r",
     unit: "ft"
   },
-  ka: {
+  ka: [{
     xb: "ft",
     ca: {
       ta: "rft",
@@ -66,5 +66,5 @@
     s: {
       i: "a1"
     }
-  }
+  }, "a3"]
 }

@@ -124,7 +124,12 @@ UPDATE: em::text@2 "" => "e"
 ```
 ## Change
 ```
-REMOVE: em
 INSERT: i
+INSERT: p
+REMOVE: em
+REMOVE: i
+REMOVE: p
+INSERT: i
+UPDATE: i::text@2 "" => "f"
 UPDATE: i::text@2 "" => "f"
 ```

@@ -16,6 +16,7 @@ const step = (early: boolean, brand: string, unit: string) => ({
 // only a changed key leads client code to read: the page writes `unit` under unpatched structure.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [
     step(true, "p", "km"),
     shows("pkm"),

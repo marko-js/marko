@@ -50,13 +50,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_script($scope4_id, "__tests__/template.marko_4");
 			_patch_let($scope4_id, "__tests__/template.marko_4_open#2/fill", open);
 			_scope($scope4_id, { open }, "__tests__/template.marko", "7:6", { open: "8:12" });
-		}, 0, "__tests__/template.marko_4*content");
+		}, 0, "__tests__/template.marko_4*content", "__tests__/template.marko_2*content");
 		$wi__input_fail && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2");
 	}, void 0, (err) => {
 		const $scope3_reason = _scope_reason();
 		const $scope3_id = _scope_id();
 		_html(`<b>${_text_mark($scope3_id, "#text/0", err.message, 1, 4, 0)}</b>`);
 		_scope($scope3_id, {}, "__tests__/template.marko", "13:4");
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_1*content");
 	_scope($scope0_id, { "ClosureScopes:input_fail/4": $wi__input_fail && _unfilled_if($scope0_reason, 0) && $input_fail__closures }, "__tests__/template.marko", 0);
 }, 1);

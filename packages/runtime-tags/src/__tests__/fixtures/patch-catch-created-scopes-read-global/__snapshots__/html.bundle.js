@@ -89,7 +89,7 @@ var template_default = _template("a", (input) => {
 			d: _existing_scope($childScope),
 			e: _existing_scope($childScope2)
 		}), $cg__input_show && "a11");
-	}, 0, "a5");
+	}, 0, "a5", "a4");
 	_scope($scope0_id, {
 		d: input.show,
 		e: input.n,

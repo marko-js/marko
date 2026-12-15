@@ -1,7 +1,7 @@
 // PATCH
 "ready:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-state/lazy-child.marko", `packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-state/template.marko_5*content >#childScope/1> >#childScope/2> >#childScope/4> >#childScope/4>>#childScope/0>!>#childScope/1>#childScope/1>packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-state/lazy-child.marko_0 >#childScope/2>#childScope/0>packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-state/child.marko_0 #childScope/3>packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-state/template.marko_6 >#childScope/4>>#childScope/0>#childScope/1>packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-state/lazy-child.marko_0;D l/b%b/ D%c%l&b&// D%c%l&&/ Db%l&/b/b%b/ D%c%l&b&b&b;<b> </b><!><!><button><!>:<!></button><!><button><!>:<!></button><button>own:<!></button><!><!><!><button><!>:<!></button><!><!><!>`
 {
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchText:#text/0": "SHOWN_x",
     "PatchChild:#childScope/1": {
       "PatchChild:#childScope/1": {
@@ -43,7 +43,7 @@
         }
       }
     }
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-state/template.marko_5*content"],
   "PatchMarkedWrite:input_label": "b",
   "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-catch-created-define-state/template.marko_0_input_label#3/subscribers": "input_label"
 }

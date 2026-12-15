@@ -17,7 +17,8 @@
 ```
 ## Change
 ```
-UPDATE: div > button::text "a" => "b"
+REMOVE: div
+INSERT: div
 ```
 
 # Update `{"$global":{"fail":true,"label":"c","serializedGlobals":["label"]}}`
@@ -30,5 +31,6 @@ UPDATE: div > button::text "a" => "b"
 ```
 ## Change
 ```
-UPDATE: div > button::text "b" => "c"
+REMOVE: div
+INSERT: div
 ```

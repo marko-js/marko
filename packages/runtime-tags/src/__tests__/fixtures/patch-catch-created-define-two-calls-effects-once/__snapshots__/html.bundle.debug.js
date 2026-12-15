@@ -68,7 +68,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 			"#childScope/0": _existing_scope($childScope),
 			"#childScope/1": _existing_scope($childScope2)
 		}, "__tests__/tags/panel.marko", "6:4", { err_message: ["err.message", "6:11"] });
-	}, 0, "__tests__/tags/panel.marko_2*content");
+	}, 0, "__tests__/tags/panel.marko_2*content", "__tests__/tags/panel.marko_1*content");
 	_scope($scope0_id, { "ClosureScopes:input_error/4": $wi__input_error && _unfilled_if($scope0_reason, 0) && $input_error__closures }, "__tests__/tags/panel.marko", 0);
 });
 

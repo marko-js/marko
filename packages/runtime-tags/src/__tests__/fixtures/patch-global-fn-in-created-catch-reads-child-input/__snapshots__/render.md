@@ -27,7 +27,8 @@ INSERT: em
 ```
 ## Change
 ```
-UPDATE: em::text "qkm" => "rkm"
+REMOVE: em
+INSERT: em
 ```
 
 # Update assertText

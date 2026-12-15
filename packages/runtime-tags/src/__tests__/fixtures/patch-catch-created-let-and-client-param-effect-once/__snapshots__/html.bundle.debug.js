@@ -39,7 +39,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 			n,
 			_: _scope_with_id($scope0_id)
 		}, "__tests__/tags/panel.marko", "6:4", { n: "7:10" }), $cg__input_label && "__tests__/tags/panel.marko_1_input_label#0:3/subscribe");
-	}, 0, "__tests__/tags/panel.marko_1*content");
+	}, 0, "__tests__/tags/panel.marko_1*content", "__tests__/tags/panel.marko_2*content");
 	_scope($scope0_id, {
 		input_label: input.label,
 		"ClosureScopes:input_label/5": _write_if($scope0_reason, 0) && $input_label__closures,

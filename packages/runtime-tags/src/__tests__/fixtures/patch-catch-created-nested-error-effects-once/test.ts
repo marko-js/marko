@@ -18,14 +18,15 @@ const once = { if: 1, 1: 1, 2: 1, "1:x": 1, "2:x": 1, content: 1 };
 // their shells mount their effects, but each row's render the one reading its item beside it.
 export const config: TestConfig = {
   patches: true,
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     {},
     { error: new Error("x") },
     effectRuns(once),
     rename,
     { error: new Error("y") },
-    effectRuns(once),
+    effectRuns({ ...once, if: 2, 1: 2, 2: 2, "1:y": 1, "2:y": 1, content: 2 }),
   ],
 };
 

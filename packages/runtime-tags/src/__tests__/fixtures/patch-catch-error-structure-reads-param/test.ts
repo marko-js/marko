@@ -7,9 +7,8 @@ const error = (status: number) =>
 // error or not, keep the branch the first one selected and update the param.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later
-  // input lacks.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { label: "a" },
     { error: error(404), label: "b" },

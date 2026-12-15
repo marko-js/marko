@@ -27,7 +27,8 @@ INSERT: em
 ```
 ## Change
 ```
-UPDATE: em::text "qkm" => "qmi"
+REMOVE: em
+INSERT: em
 ```
 
 # Update assertText
@@ -40,12 +41,24 @@ UPDATE: em::text "qkm" => "qmi"
 ```
 ## Change
 ```
-UPDATE: em::text "qmi" => "rmi"
+REMOVE: em
+INSERT: em
 ```
 
 # Update assertText
 
 # Update `{"early":false,"$global":{"brand":"r","unit":"mi","serializedGlobals":["brand","unit"]}}`
+```html
+<p>
+  ok
+</p>
+```
+## Change
+```
+REMOVE: em
+INSERT: p
+UPDATE: p::text " " => "ok"
+```
 
 # Update `{"early":true,"$global":{"brand":"s","unit":"ft","serializedGlobals":["brand","unit"]}}`
 ```html
@@ -55,7 +68,8 @@ UPDATE: em::text "qmi" => "rmi"
 ```
 ## Change
 ```
-UPDATE: em::text "rmi" => "sft"
+REMOVE: p
+INSERT: em
 ```
 
 # Update assertText

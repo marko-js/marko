@@ -1,7 +1,7 @@
 // PATCH
 [`a1`, `a0;D ;<span> </span>`]
 {
-  ka: {
+  ka: [{
     ta: "SHOWN_x",
     cb: {
       ba: [{
@@ -10,6 +10,6 @@
         }
       }, "a0"]
     }
-  }
+  }, "a1"]
 }
 ;CQY

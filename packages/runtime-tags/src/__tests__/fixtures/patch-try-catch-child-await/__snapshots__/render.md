@@ -26,3 +26,20 @@ INSERT: main > b
 ```
 
 # Update `{"promise":{}}`
+```html
+<main>
+  <div
+    class="ld"
+  >
+    <em>
+      three
+    </em>
+  </div>
+</main>
+```
+## Change
+```
+REMOVE: main > b
+INSERT: .ld
+INSERT: .ld > em
+```

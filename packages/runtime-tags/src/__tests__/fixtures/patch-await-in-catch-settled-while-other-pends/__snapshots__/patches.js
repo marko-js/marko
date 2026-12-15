@@ -1,5 +1,5 @@
 // PATCH
-[`b6 Pb=b10`, `b10;D ;<b> </b>`]
+[`b7 Pa=b10;b%;<!><!><!>`, `b10;D ;<em> </em>`, `b6 Pb=b11`, `b11;D ;<b> </b>`]
 {
   $: {
     brand: "bmce"
@@ -19,8 +19,8 @@
         r(e)
       }
     }))(),
-    Sb8: "g",
-    kb: {
+    Sb9: "g",
+    kb: [{
       ca: {
         s: {
           ta: "fixed"
@@ -33,7 +33,7 @@
       cAb: {
         ta: "o2"
       }
-    }
+    }, "b6"]
   },
   xg: "b",
   Sa7: "g",
@@ -55,9 +55,9 @@
     }
   }
 }
-;GgQD
+;GzAD
 
-// PATCH holding GgQD
+// PATCH holding GzAD
 {
   $: {
     brand: "cmce"
@@ -83,8 +83,8 @@
         r(e)
       }
     }))(),
-    Sb8: "g",
-    kb: {
+    Sb9: "g",
+    kb: [{
       ca: {
         s: {
           ta: "fixed"
@@ -97,7 +97,7 @@
       cAb: {
         ta: "o3"
       }
-    }
+    }, "b6"]
   },
   xg: "c",
   Sa7: "g",

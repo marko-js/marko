@@ -3,14 +3,14 @@
 {
   ca: {
     cAb: {
-      ka: {
+      ka: [{
         ta: "boom two"
-      }
+      }, "a3"]
     }
   },
   xd: !0,
-  Sa5: "d",
+  Sa6: "d",
   xe: "two",
-  Sa6: "e"
+  Sa7: "e"
 }
 ;CgE

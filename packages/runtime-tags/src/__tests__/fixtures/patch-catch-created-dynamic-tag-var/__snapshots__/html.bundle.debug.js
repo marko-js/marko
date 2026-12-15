@@ -67,7 +67,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_unfilled_if($scope0_reason, 2) && _patch_subscribe($scope1_id, "__tests__/template.marko_1_input_label#0:4/subscribe");
 		_patch_render($scope1_id, "__tests__/template.marko_1_input_big#0:3_input_label#0:4/setup", ((_filled_guard($scope0_reason, 1) ? " ^input_big" : "") + (_filled_guard($scope0_reason, 2) ? " ^input_label" : "")).slice(1), $scope0_reason, 0);
 		_subscribe(_unfilled_if($scope0_reason, 2) && $input_label__closures, _subscribe(_unfilled_if($scope0_reason, 1) && $input_big__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "8:4"), $cg__input_big && "__tests__/template.marko_1_input_big#0:3/subscribe"), $cg__input_label && "__tests__/template.marko_1_input_label#0:4/subscribe");
-	}, 0, "__tests__/template.marko_1*content");
+	}, 0, "__tests__/template.marko_1*content", "__tests__/template.marko_2*content");
 	_scope($scope0_id, {
 		input_big: input.big,
 		input_label: input.label,

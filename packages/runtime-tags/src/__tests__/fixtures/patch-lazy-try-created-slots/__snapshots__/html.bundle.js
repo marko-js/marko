@@ -2,14 +2,14 @@
 const $template = "<!><!><!>";
 const $setup = [[[
 	"Ta",
-	"a4",
+	"a3",
 	"a2",
 	"a1"
 ]]];
 _shells({
-	a3: "a3;D ;<em> </em>",
+	a4: "a4;D ;<em> </em>",
 	a2: "a2",
-	a4: [[[["Pa", "a3"]]], ";b%;<!><!><!>"],
+	a3: [[[["Pa", "a4"]]], ";b%;<!><!><!>"],
 	a: [$setup, ";b%;<!><!><!>"]
 });
 var child_default = _template("a", (input) => {
@@ -36,7 +36,7 @@ var child_default = _template("a", (input) => {
 		const $scope3_id = _scope_id();
 		_html(`<b>${_text_mark($scope3_id, "a", e.message, 1, 4, 0)}</b>`);
 		_scope($scope3_id, {});
-	}, "a1", "a2");
+	}, "a1", "a2", "a3");
 	_scope($scope0_id, { e: $wi__input_p && _unfilled_if($scope0_reason, 0) && $input_p__closures });
 });
 

@@ -16,6 +16,7 @@ const step = (early: boolean, brand: string, unit: string) => ({
 // patch binds the child's input to it, registered by the content that creates the `@catch`.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   // The caught try keeps its `@catch`, where a fresh document renders the body.
   skip_fresh_render: true,
   steps: [

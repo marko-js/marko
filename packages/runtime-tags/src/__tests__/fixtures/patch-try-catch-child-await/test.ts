@@ -1,13 +1,11 @@
 import type { TestConfig } from "../../main.test";
 import { navigate } from "../../utils/resolve";
 
-// A child template's await under the page's `<try>`: once a rejection shows
-// the `@catch`, a patch whose await resolves keeps it.
+// A successful navigation restores the child after its await rejected.
 export const config: TestConfig = {
   patches: true,
-  // A caught `<try>` keeps its `@catch`, which a fresh render of a later
-  // input lacks.
-  skip_fresh_render: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: () => [
     { promise: Promise.resolve("one") },
     navigate(() => ({ promise: Promise.reject(new Error("boom")) })),

@@ -1,5 +1,5 @@
 // PATCH
-[`a3 Pb=a9`, `a9;D ;<i> </i>`, `a7 Pb=a8`, `a8;D ;<i> </i>`]
+[`a3 Pb=a11`, `a11;D ;<i> </i>`, `a8 Pb=a10`, `a10;D ;<i> </i>`]
 {
   $: {
     label: "g1",
@@ -11,7 +11,7 @@
       }
     }))()
   },
-  ka: {
+  ka: [{
     ta: "g1 early",
     pb: 1,
     s: {
@@ -21,18 +21,18 @@
     cAb: {
       ta: "x"
     }
-  },
-  kb: {
+  }, "a3"],
+  kb: [{
     ta: "g1 late",
     pb: 1,
     s: {
-      i: "a4 a5",
+      i: "a5 a6",
       we: "late"
     },
     cAb: {
       ta: "x"
     }
-  }
+  }, "a8"]
 }
 (_.a.f("x"), 0)
-;D3g
+;Dy4

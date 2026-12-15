@@ -3,14 +3,14 @@
 {
   cb: {
     cAa: {
-      ka: {
+      ka: [{
         ta: "SyntaxError",
         bb: [{
           s: {
             i: "b0"
           }
         }, "b1"]
-      }
+      }, "b2"]
     }
   }
 }

@@ -33,7 +33,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope_reason();
 			const $scope3_id = _scope_id();
 			_html("<b>oops</b>");
-		}, 0, "__tests__/template.marko_3*content");
+		}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_2*content");
 		$wi__input_fail && _scope($scope1_id, {}, "__tests__/template.marko", "2:2");
 	}, 1, 0, 1, 0, 0, 0);
 	_scope($scope0_id, { "ClosureScopes:input_fail/4": $wi__input_fail && _unfilled_if($scope0_reason, 0) && $input_fail__closures }, "__tests__/template.marko", 0);

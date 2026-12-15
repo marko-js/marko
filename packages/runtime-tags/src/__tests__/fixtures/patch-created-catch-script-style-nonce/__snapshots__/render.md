@@ -19,7 +19,9 @@ INSERT: style, style
 # Update `{"fail":true,"attrs":{"data-x":"x2"},"$global":{"cspNonce":"SECRET_patch2"}}`
 ## Change
 ```
-UPDATE: style[data-x] "x1" => "x2"
+REMOVE: style
+REMOVE: style
+INSERT: style, style
 ```
 
 # Update connectedWithNonce

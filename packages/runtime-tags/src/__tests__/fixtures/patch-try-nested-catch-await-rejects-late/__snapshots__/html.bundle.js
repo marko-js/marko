@@ -1,18 +1,18 @@
 // template.marko
 const $setup = [[[
 	"Ta",
-	"a8",
-	"a3"
+	"a5",
+	"a4"
 ]]];
 _shells({
-	a5: "a5;D ;<em> </em>",
-	a6: "a6;D ;<b> </b>",
-	a3: "a3",
-	a7: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
-	a2: [[[["Pa", "a6"]]]],
-	a8: [[[[
+	a7: "a7;D ;<em> </em>",
+	a8: "a8;D ;<b> </b>",
+	a4: "a4",
+	a3: [[[["Pa", "a7"]]], ";b%;<!><!><!>"],
+	a2: [[[["Pa", "a8"]]]],
+	a5: [[[[
 		"Ta",
-		"a7",
+		"a3",
 		"a2"
 	]]], ";b%;<!><!><!>"],
 	a: [$setup, ";D%;<main><!></main>"]
@@ -48,18 +48,18 @@ var template_default = _template("a", (input) => {
 			_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope2_id, "a0", 1);
 			_subscribe(_unfilled_if($scope0_reason, 0) && $input_detail__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), _client_guard($scope0_reason, 0) && "a0", 0);
 			_resume_branch($scope2_id);
-		}, 0, "a2");
+		}, 0, "a2", "a3");
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, void 0, (err) => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html(`<span>${_text_mark($scope4_id, "a", err.message, 1, 4, 0)}</span>`);
 		_scope($scope4_id, {});
-	}, 0, "a3");
+	}, 0, "a4", "a5");
 	_html("</main>");
 	_scope($scope0_id, {
 		d: input.detail,
 		f: _write_if($scope0_reason, 0) && $input_detail__closures,
 		g: $wi__input_value && _unfilled_if($scope0_reason, 1) && $input_value__closures
-	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.detail, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a4", "d");
+	}) || _filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xd", input.detail, !_server_guard($scope0_reason, 0)) && _patch_subscribers($scope0_id, "a6", "d");
 }, 1);

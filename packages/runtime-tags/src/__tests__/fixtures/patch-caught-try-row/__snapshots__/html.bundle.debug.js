@@ -34,7 +34,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope2_id = _scope_id();
 			_html(`Unavailable ${_text_mark($scope2_id, "#text/0", row.key, $wg__input_rows * 2, $scope0_reason, 0)}`);
 			_scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "8:8");
-		}, 0, "__tests__/template.marko_2*content");
+		}, 0, "__tests__/template.marko_2*content", "__tests__/template.marko_3*content");
 		_scope($scope1_id, {
 			"#LoopKey": row?.key,
 			"ClosureScopes:row_fail/5": $wi__input_rows && _unfilled_if($scope0_reason, 0) && $for_content__row_fail__closures

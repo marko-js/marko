@@ -36,7 +36,7 @@ var wrapper_default = _template("__tests__/tags/wrapper.marko", (input) => {
 		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope1_id, "__tests__/tags/wrapper.marko_1_input_content#0:4/subscribe", $cg__input_content);
 		_subscribe(_unfilled_if($scope0_reason, 1) && $input_content__closures, _subscribe(_unfilled_if($scope0_reason, 0) && $input_fallback__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/wrapper.marko", "6:4"), $cg__input_fallback && "__tests__/tags/wrapper.marko_1_input_fallback#0:3/subscribe", $wg__input_fallback || $wg__input_content), $cg__input_content && "__tests__/tags/wrapper.marko_1_input_content#0:4/subscribe", $wg__input_fallback || $wg__input_content);
 		$wg__input_fallback || $wg__input_content || _resume_branch($scope1_id);
-	}, 0, "__tests__/tags/wrapper.marko_1*content");
+	}, 0, "__tests__/tags/wrapper.marko_1*content", "__tests__/tags/wrapper.marko_2*content");
 	_scope($scope0_id, {
 		input_fallback: input.fallback,
 		input_content: input.content,

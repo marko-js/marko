@@ -7,7 +7,7 @@ const $catch_content__input_label__OR__n = /*@__PURE__*/ _or(4, $catch_content__
 const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => {
 	_text($scope.c, $scope._.d);
 	$catch_content__input_label__OR__n($scope);
-}, "b2", 0, "b7", 0);
+}, "b2", 0, "b8", 0);
 const $catch_content__n = /*@__PURE__*/ _fill_let("b4", 3, ($scope) => {
 	_text($scope.b, $scope.d);
 	$catch_content__input_label__OR__n($scope);

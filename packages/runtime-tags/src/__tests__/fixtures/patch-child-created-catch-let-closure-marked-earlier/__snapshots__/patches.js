@@ -2,12 +2,12 @@
 `b2`
 {
   ca: {
-    ka: {
+    ka: [{
       ta: "L",
       s: {
         Sb0: 0
       }
-    },
+    }, "b2"],
     bb: 0,
     xe: "L",
     Sb12: "e"
@@ -16,52 +16,52 @@
 ;DgQ
 
 // PATCH holding DgQ
-[`b8 !b4`, `b9 Ta=b10=b8;b%;<!><!><!>`, `b10;D ;<p> </p>`]
+[`b9 !b5`, `b11 Ta=b10=b9;b%;<!><!><!>`, `b10;D ;<p> </p>`]
 {
   ca: {
-    ka: {
+    ka: [{
       ta: "M",
       s: {
         Sb0: 0
       }
-    },
+    }, "b2"],
     bb: [{
-      ka: {
+      ka: [{
         tc: "M",
         s: {
-          Sb5: 0
+          Sb6: 0
         },
         o: {
-          Fb6: "M"
+          Fb7: "M"
         }
-      }
-    }, "b9"],
+      }, "b9"]
+    }, "b11"],
     xe: "M",
     Sb12: "e"
   }
 }
-;D3Q
+;D1w
 
-// PATCH holding D3Q
+// PATCH holding D1w
 {
   ca: {
-    ka: {
+    ka: [{
       ta: "N",
       s: {
         Sb0: 0
       }
-    },
+    }, "b2"],
     bb: [{
-      ka: {
+      ka: [{
         tc: "N",
         s: {
-          Sb5: 0
+          Sb6: 0
         },
         o: {
-          Fb6: "N"
+          Fb7: "N"
         }
-      }
-    }, "b9"],
+      }, "b9"]
+    }, "b11"],
     xe: "N",
     Sb12: "e"
   }

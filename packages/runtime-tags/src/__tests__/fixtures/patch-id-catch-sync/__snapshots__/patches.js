@@ -11,7 +11,7 @@
           "ac$aria-describedby": $
         }
       },
-      kc: {}
+      kc: [{}, "b0"]
     },
     cb: {
       s: {
@@ -31,7 +31,7 @@
           "ac$aria-describedby": $
         }
       },
-      kc: {}
+      kc: [{}, "b0"]
     },
     cb: {
       s: {

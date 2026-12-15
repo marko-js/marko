@@ -69,6 +69,8 @@ caught
 ```
 ## Change
 ```
+REMOVE: ::text("caught")
+INSERT: ::text("caught")
 INSERT: span:nth-of-type(2), label:nth-of-type(3), #sM_2TUA, ::text("caught"), label:nth-of-type(4), #sM_2UA
 ```
 

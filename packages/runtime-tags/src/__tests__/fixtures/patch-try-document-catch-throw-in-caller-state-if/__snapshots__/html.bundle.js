@@ -27,12 +27,12 @@ var panel_default = _template("b", (input) => {
 // template.marko
 const $setup = [[[
 	"Tb",
-	"a5",
+	"a3",
 	"a2"
-]], ["a3"]];
+]], ["a4"]];
 _shells({
 	a2: "a2",
-	a5: [[
+	a3: [[
 		["a1"],
 		[],
 		["a>", $setup$1]
@@ -66,9 +66,9 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("caught");
-	}, 0, "a2");
-	_script($scope0_id, "a3");
-	_patch_let($scope0_id, "a4", open);
+	}, 0, "a2", "a3");
+	_script($scope0_id, "a4");
+	_patch_let($scope0_id, "a5", open);
 	_scope($scope0_id, {
 		f: open,
 		g: _write_if($scope0_reason, 0) && _unfilled_if($scope0_reason, 0) && $input_data__closures,

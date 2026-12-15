@@ -11,7 +11,7 @@
       }
     }))()
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchText:#text/0": "g1 early",
     "PatchPending:#text/1": 1,
     "PatchSetup:": {
@@ -21,8 +21,8 @@
     "PatchChild:BranchScopes:#text/1": {
       "PatchText:#text/0": "x"
     }
-  },
-  "PatchCatch:#text/1": {
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-global/template.marko_3*content"],
+  "PatchCatch:#text/1": [{
     "PatchText:#text/0": "g1 late",
     "PatchPending:#text/1": 1,
     "PatchSetup:": {
@@ -32,7 +32,7 @@
     "PatchChild:BranchScopes:#text/1": {
       "PatchText:#text/0": "x"
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-catch-reads-global/template.marko_5*content"]
 }
 (_.a.f("x"), 0)
 ;D3g

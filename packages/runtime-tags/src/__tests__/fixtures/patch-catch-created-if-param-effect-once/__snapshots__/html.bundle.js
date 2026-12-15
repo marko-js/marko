@@ -44,7 +44,7 @@ var panel_default = _template("b", (input) => {
 		}, $scope1_id, "b", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["b2"], $scope0_reason, 0);
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "b5", $cg__input_show);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), $cg__input_show && "b5");
-	}, 0, "b4");
+	}, 0, "b4", "b3");
 	_scope($scope0_id, {
 		d: input.show,
 		e: input.label,

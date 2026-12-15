@@ -64,7 +64,7 @@ var panel_default = _template("b", (input) => {
 			a: _existing_scope($childScope),
 			b: _existing_scope($childScope2)
 		});
-	}, 0, "b3");
+	}, 0, "b3", "b4");
 	_scope($scope0_id, { e: $wi__input_error && _unfilled_if($scope0_reason, 0) && $input_error__closures });
 });
 

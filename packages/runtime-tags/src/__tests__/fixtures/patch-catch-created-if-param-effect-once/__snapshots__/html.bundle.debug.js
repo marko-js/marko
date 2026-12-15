@@ -45,7 +45,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 		}, $scope1_id, "#text/1", 1, _write_guard($scope0_reason, 0), 1, 0, 0, ["__tests__/tags/panel.marko_2*shell"], $scope0_reason, 0);
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "__tests__/tags/panel.marko_1_input_show#0:3/subscribe", $cg__input_show);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/panel.marko", "6:4"), $cg__input_show && "__tests__/tags/panel.marko_1_input_show#0:3/subscribe");
-	}, 0, "__tests__/tags/panel.marko_1*content");
+	}, 0, "__tests__/tags/panel.marko_1*content", "__tests__/tags/panel.marko_3*content");
 	_scope($scope0_id, {
 		input_show: input.show,
 		input_label: input.label,

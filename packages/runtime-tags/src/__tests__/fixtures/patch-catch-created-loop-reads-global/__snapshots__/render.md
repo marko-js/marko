@@ -37,6 +37,8 @@ INSERT: b, i:nth-of-type(1), i:nth-of-type(2)
 ```
 ## Change
 ```
-UPDATE: i:nth-of-type(1)::text@2 "b" => "c"
-UPDATE: i:nth-of-type(2)::text@2 "b" => "c"
+REMOVE: b
+REMOVE: i
+REMOVE: i
+INSERT: b, i:nth-of-type(1), i:nth-of-type(2)
 ```

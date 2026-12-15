@@ -33,7 +33,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $scope3_id = _scope_id();
 				_html(`${_style_html(`${_escape_style_value(err.message, $scope3_id, "#style/0", "--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bpatch-19style-19tag-19dynamic-19catch-19param-1btemplate-1amarko_0", 4, 0)};`)}${_el_mark($scope3_id, "#style/0")}<div class=caught></div>`);
 				_scope($scope3_id, {}, "__tests__/template.marko", "4:6");
-			}, 0, "__tests__/template.marko_3*content");
+			}, 0, "__tests__/template.marko_3*content", "__tests__/template.marko_2*content");
 			_write_if($scope0_reason, 0) && _scope($scope1_id, {}, "__tests__/template.marko", "1:2");
 			return 0;
 		}

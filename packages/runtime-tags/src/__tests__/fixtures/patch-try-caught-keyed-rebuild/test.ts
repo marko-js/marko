@@ -4,10 +4,11 @@ const click = (container: Document) => {
   container.querySelector("button")!.click();
 };
 
-// A caught `<try>` in a keyed `<for>` row: a patch changing the key creates the row's try anew
-// from its shell and seeds, body or `@catch`; one keeping a caught row's key keeps its `@catch`.
+// A successful navigation restores the body for both retained and replaced row keys.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { pages: [{ key: 1, title: "a" }] },
     { pages: [{ key: 1, title: "b", fail: true }] },

@@ -1,13 +1,19 @@
 // PATCH
+`a3 a1;b%;<!><!><!>`
 {
-  cAb: [{}, 1],
+  cAb: [{},
+    ["a3", "a2"]
+  ],
   xe: {},
-  Sa4: "e"
+  Sa5: "e"
 }
+;BgI
 
-// PATCH
+// PATCH holding BgI
 {
-  cAb: [{}, 1],
+  cAb: [{},
+    ["a3", "a2"]
+  ],
   xe: {},
-  Sa4: "e"
+  Sa5: "e"
 }

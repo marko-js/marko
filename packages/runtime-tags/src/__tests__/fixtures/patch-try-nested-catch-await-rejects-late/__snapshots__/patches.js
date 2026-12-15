@@ -1,15 +1,17 @@
 // PATCH
-[`a2 Pa=a6`, `a6;D ;<b> </b>`]
+[`a3 Pa=a7;b%;<!><!><!>`, `a7;D ;<em> </em>`, `a5 Ta=a3=a2;b%;<!><!><!>`, `a2 Pa=a8`, `a8;D ;<b> </b>`]
 {
   cAa: [{
-    cAa: 0,
-    ka: {
-      pa: 1,
-      s: {
-        i: "a0"
-      }
-    }
-  }, 1],
+      cAa: 0,
+      ka: [{
+        pa: 1,
+        s: {
+          i: "a0"
+        }
+      }, "a2"]
+    },
+    ["a5", "a4"]
+  ],
   xd: (p => p = new Promise((f, r) => _.a = {
     f,
     r(e) {
@@ -17,12 +19,12 @@
       r(e)
     }
   }))(),
-  Sa4: "d"
+  Sa6: "d"
 }
-`a3`
+`a4`
 [{
-  ka: {
+  ka: [{
     ta: "outer"
-  }
+  }, "a4"]
 }, _.a.r(_.a = new Error("outer"))][0]
-;DxY
+;D34

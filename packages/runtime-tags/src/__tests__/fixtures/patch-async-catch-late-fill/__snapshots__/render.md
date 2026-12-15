@@ -37,5 +37,6 @@ INSERT: main > button::text("0")
 ```
 ## Change
 ```
-UPDATE: main > p::text@0 "first" => "second"
+REMOVE: main > p
+INSERT: main > p
 ```

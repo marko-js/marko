@@ -57,7 +57,7 @@ var pick_panel_default = _template("__tests__/tags/pick-panel.marko", (input) =>
 			one: "9:12",
 			two: "10:12"
 		}), $cg__input_start && "__tests__/tags/pick-panel.marko_1_input_start#0:3/subscribe");
-	}, 0, "__tests__/tags/pick-panel.marko_1*content");
+	}, 0, "__tests__/tags/pick-panel.marko_1*content", "__tests__/tags/pick-panel.marko_2*content");
 	_patch_write($scope0_id, "PatchWrite:on", on, 1);
 	_scope($scope0_id, {
 		input_start: input.start,

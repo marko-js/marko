@@ -4,7 +4,7 @@ const $catch_content__attrs = /*@__PURE__*/ _const(5, ($scope) => {
 	_attrs_content($scope, "b", $scope.f);
 	$catch_content__attrs__script($scope);
 });
-const $catch_content__input_fallback = /*@__PURE__*/ _closure_get(5, ($scope) => $catch_content__attrs($scope, { content: $scope._.d }), "b1", 0, "b4", 0);
+const $catch_content__input_fallback = /*@__PURE__*/ _closure_get(5, ($scope) => $catch_content__attrs($scope, { content: $scope._.d }), "b1", 0, "b5", 0);
 const $catch_content__setup = $catch_content__input_fallback;
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
 const $catch_content = _content$1("b3", "<b> </b><div></div>", "D l ", $catch_content__setup, $catch_content__$params);

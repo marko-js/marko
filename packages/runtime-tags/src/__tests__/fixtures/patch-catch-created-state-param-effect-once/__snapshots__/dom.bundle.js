@@ -8,7 +8,7 @@ const $catch_content__text = /*@__PURE__*/ _const(4, ($scope) => {
 	$catch_content__text__script($scope);
 });
 const $catch_content__input_label__OR__count = /*@__PURE__*/ _or(3, ($scope) => $catch_content__text($scope, `${$scope._.d}: ${$scope.c}`), "b3");
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, $catch_content__input_label__OR__count, "b2", 0, "b7", 0);
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, $catch_content__input_label__OR__count, "b2", 0, "b8", 0);
 const $catch_content__count = /*@__PURE__*/ _fill_let("b4", 2, $catch_content__input_label__OR__count);
 const $catch_content__setup__script = _script("b1", ($scope) => _on($scope.a, "click", function() {
 	$catch_content__count($scope, +$scope.c + 1);

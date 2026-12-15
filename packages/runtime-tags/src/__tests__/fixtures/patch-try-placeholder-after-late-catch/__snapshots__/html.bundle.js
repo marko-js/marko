@@ -1,22 +1,22 @@
 // template.marko
 const $setup = [[[
 	"Ta",
-	"a10",
+	"a2",
 	"a1"
-], ["Pb", "a9"]]];
+], ["Pb", "a10"]]];
 _shells({
-	a5: "a5;D ;<span> </span>",
-	a6: "a6;D ;<p> </p>",
-	a7: "a7;D ;<b> </b>",
+	a6: "a6;D ;<span> </span>",
+	a7: "a7;D ;<p> </p>",
+	a8: "a8;D ;<b> </b>",
 	a1: "a1",
-	a8: [[[["Pa", "a5"]]], ";b%;<!><!><!>"],
-	a9: [[[[
+	a9: [[[["Pa", "a6"]]], ";b%;<!><!><!>"],
+	a10: [[[[
 		"Tb",
-		"a8",
+		"a9",
 		"",
-		"a3"
-	], ["Pa", "a6"]]], ";b%b%;<!><!><!><!>"],
-	a10: [[[["Pa", "a7"]]], ";b%;<!><!><!>"],
+		"a4"
+	], ["Pa", "a7"]]], ";b%b%;<!><!><!><!>"],
+	a2: [[[["Pa", "a8"]]], ";b%;<!><!><!>"],
 	a: [$setup, ";D%b%;<main><!><!></main>"]
 });
 var template_default = _template("a", (input) => {
@@ -42,7 +42,7 @@ var template_default = _template("a", (input) => {
 		const $scope4_id = _scope_id();
 		_html(`<em>${_text_mark($scope4_id, "a", err.message, 1, 4, 0)}</em>`);
 		_scope($scope4_id, {});
-	}, 0, "a1");
+	}, 0, "a1", "a2");
 	_await($scope0_id, "b", input.x, (x) => {
 		const $scope2_id = _scope_id();
 		_await($scope2_id, "a", input.c, (c) => {
@@ -58,16 +58,16 @@ var template_default = _template("a", (input) => {
 				_html(`<span>${_text_mark($scope8_id, "a", d, _write_guard($scope0_reason, 5), $scope0_reason, 5)}</span>`);
 				_scope($scope8_id, {});
 			}, 1, 0, 1, 0, $scope0_reason, 5);
-			_unfilled_if($scope0_reason, 5) && _patch_subscribe($scope3_id, "a2", 1);
-			$wi__input_d && _subscribe(_unfilled_if($scope0_reason, 5) && $input_d__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), _client_guard($scope0_reason, 5) && "a2", 0);
+			_unfilled_if($scope0_reason, 5) && _patch_subscribe($scope3_id, "a3", 1);
+			$wi__input_d && _subscribe(_unfilled_if($scope0_reason, 5) && $input_d__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), _client_guard($scope0_reason, 5) && "a3", 0);
 			$wi__input_d && _resume_branch($scope3_id);
 		}, () => {
 			_scope_reason();
 			_scope_id();
 			_html("<i>loading</i>");
-		}, void 0, "a3");
-		_unfilled_if($scope0_reason, 4) && _patch_subscribe($scope2_id, "a4", 1);
-		$wi__input_c__OR__input_d && _subscribe(_unfilled_if($scope0_reason, 4) && $input_c__closures, _scope($scope2_id, {}), _client_guard($scope0_reason, 4) && "a4", 0);
+		}, void 0, "a4");
+		_unfilled_if($scope0_reason, 4) && _patch_subscribe($scope2_id, "a5", 1);
+		$wi__input_c__OR__input_d && _subscribe(_unfilled_if($scope0_reason, 4) && $input_c__closures, _scope($scope2_id, {}), _client_guard($scope0_reason, 4) && "a5", 0);
 		$wi__input_c__OR__input_d && _resume_branch($scope2_id);
 	}, 1, 0, 1, 0, $scope0_reason, 3);
 	_html("</main>");

@@ -195,7 +195,77 @@ INSERT: label, #sM_UA
 # Update checkIds
 
 # Update `{"promise":{"value":[{"key":"d"},{"key":"b"}]}}`
+```html
+<h1
+  id="sM_A"
+>
+  Fields
+</h1>
+<label
+  for="cM_2"
+>
+  loading
+</label>
+<input
+  aria-describedby="sM_A"
+  id="cM_2"
+/>
+```
+## Change
+```
+INSERT: label, #sM_VA
+REMOVE: #sM_UA
+REMOVE: #sM_VA
+REMOVE: label
+REMOVE: label
+INSERT: label, #cM_2
+UPDATE: #cM_2[aria-describedby] null => "sM_A"
+UPDATE: #sM_VA[aria-describedby] null => "sM_A"
+UPDATE: #sM_VA[id] null => "sM_VA"
+UPDATE: #document-fragment > label::text " " => "before"
+UPDATE: #document-fragment > label[for] null => "sM_VA"
+```
 
 # Update checkIds
 
 # Update `{"promise":{"value":[{"key":"d"},{"key":"b"}]}}`
+```html
+<h1
+  id="sM_A"
+>
+  Fields
+</h1>
+<label
+  for="sM_VA"
+>
+  before
+</label>
+<input
+  aria-describedby="sM_A"
+  id="sM_VA"
+/>
+<label
+  for="sM_gdWA"
+>
+  d
+</label>
+<input
+  aria-describedby="sM_A"
+  id="sM_gdWA"
+/>
+<label
+  for="sM_gbWA"
+>
+  b
+</label>
+<input
+  aria-describedby="sM_A"
+  id="sM_gbWA"
+/>
+```
+## Change
+```
+REMOVE: #cM_2
+REMOVE: label
+INSERT: label:nth-of-type(1), #sM_VA, label:nth-of-type(2), #sM_gdWA, label:nth-of-type(3), #sM_gbWA
+```

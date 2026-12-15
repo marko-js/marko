@@ -29,7 +29,8 @@ INSERT: div
 ```
 ## Change
 ```
-UPDATE: div > button::text "b" => "c"
+REMOVE: div
+INSERT: div
 ```
 
 # Update `{"$global":{"data":{"filters":{"fail":true,"label":"d"}}}}`
@@ -42,5 +43,6 @@ UPDATE: div > button::text "b" => "c"
 ```
 ## Change
 ```
-UPDATE: div > button::text "c" => "d"
+REMOVE: div
+INSERT: div
 ```

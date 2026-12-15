@@ -8,6 +8,8 @@ const click = (container: Document) => {
 // time: its members ship under their unpatched keys wherever filled, and later patches keep it.
 export const config: TestConfig = {
   patches: true,
+  // A client update keeps the catch. Navigation remounts it or restores the body.
+  skip_csr: true,
   steps: [
     { a: "x", b: "p", fail: false },
     { a: "y", b: "q", fail: true },

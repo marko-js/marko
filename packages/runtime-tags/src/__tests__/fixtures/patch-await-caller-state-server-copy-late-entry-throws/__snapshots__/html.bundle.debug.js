@@ -44,7 +44,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 				err_message: _unfilled_if($scope2_reason, 0) && err?.message,
 				_: _scope_with_id($scope1_id)
 			}, "__tests__/tags/show-await.marko", "4:6", { err_message: ["err.message", "4:13"] }), $cg__input_label && "__tests__/tags/show-await.marko_2_input_label#0:4/subscribe");
-		}, 0, "__tests__/tags/show-await.marko_2*content");
+		}, 0, "__tests__/tags/show-await.marko_2*content", "__tests__/tags/show-await.marko_3*content");
 		_html(`<p>${_text_mark($scope1_id, "#text/1", x, _write_guard($scope0_reason, 0), $scope0_reason, 0)}</p>`);
 		_scope($scope1_id, {}, "__tests__/tags/show-await.marko", "1:2");
 	}, 1, 0, 1, 0, $scope0_reason, 0);

@@ -1,29 +1,29 @@
 // PATCH
 `a2`
 {
-  ka: {
+  ka: [{
     ca: {
       ta: "b"
     },
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   xc: "b",
-  Sa4: "c"
+  Sa5: "c"
 }
 ;CAE
 
 // PATCH holding CAE
 {
-  ka: {
+  ka: [{
     ca: {
       ta: "c"
     },
     s: {
       Sa0: 0
     }
-  },
+  }, "a2"],
   xc: "c",
-  Sa4: "c"
+  Sa5: "c"
 }

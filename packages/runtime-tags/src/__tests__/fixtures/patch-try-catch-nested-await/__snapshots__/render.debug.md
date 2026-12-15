@@ -26,3 +26,19 @@ INSERT: main > span
 ```
 
 # Update `{"a":{},"b":{}}`
+```html
+<main>
+  <em>
+    a3
+  </em>
+  <strong>
+    b3
+  </strong>
+</main>
+```
+## Change
+```
+REMOVE: main > span
+INSERT: main > em
+INSERT: main > strong
+```

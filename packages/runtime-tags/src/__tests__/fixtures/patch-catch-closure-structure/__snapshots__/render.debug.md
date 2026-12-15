@@ -60,7 +60,7 @@ UPDATE: main > button::text "0" => "1"
 ```html
 <main>
   <b>
-    SHOWN_x
+    SHOWN_y
   </b>
   <button>
     1
@@ -69,14 +69,16 @@ UPDATE: main > button::text "0" => "1"
 ```
 ## Change
 ```
+REMOVE: main > b
 REMOVE: main > i
+INSERT: main > b
 ```
 
 # Update `{"error":{},"detail":"c"}`
 ```html
 <main>
   <b>
-    SHOWN_x
+    SHOWN_z
   </b>
   <i>
     c
@@ -88,8 +90,8 @@ REMOVE: main > i
 ```
 ## Change
 ```
-INSERT: main > i
-UPDATE: main > i::text " " => "c"
+REMOVE: main > b
+INSERT: main > b, main > i
 ```
 ## Console
 ```

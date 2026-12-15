@@ -4,6 +4,7 @@ import type { TestConfig } from "../../main.test";
 // whose shell joins its setup at load, as one composing a child's does.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   // A caught `<try>` keeps its `@catch`, which a fresh render of a later
   // input lacks.
   skip_fresh_render: true,

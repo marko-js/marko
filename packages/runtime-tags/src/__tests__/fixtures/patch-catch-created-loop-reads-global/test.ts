@@ -10,5 +10,6 @@ const page = (label: string, late?: true) => ({
 // the catch, so the rows follow `$global` by its walk from the catch's scope.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [page("a"), page("b", true), page("c", true)],
 };

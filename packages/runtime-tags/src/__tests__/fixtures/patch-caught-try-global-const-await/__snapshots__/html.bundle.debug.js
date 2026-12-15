@@ -39,7 +39,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_unfilled_if($scope0_reason, 0) && _patch_subscribe($scope1_id, "__tests__/template.marko_1_input_p#0:3/subscribe", 1);
 		_subscribe(_unfilled_if($scope0_reason, 0) && $input_p__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:4"), _client_guard($scope0_reason, 0) && "__tests__/template.marko_1_input_p#0:3/subscribe", 0);
 		_resume_branch($scope1_id);
-	}, 0, "__tests__/template.marko_1*content");
+	}, 0, "__tests__/template.marko_1*content", "__tests__/template.marko_3*content");
 	_fill_global_subscribe("__tests__/template.marko_0_$global_data#7", $scope0_id);
 	_scope($scope0_id, {
 		input_p: input.p,

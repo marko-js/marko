@@ -4,13 +4,13 @@ function fail() {
 }
 const $setup = [[[
 	"Tb",
-	"a2",
+	"a1",
 	"a0"
 ]]];
 _shells({
-	a1: "a1;D ;<em> </em>",
+	a2: "a2;D ;<em> </em>",
 	a0: "a0",
-	a2: [[[["Pa", "a1"]]], ";b%;<!><!><!>"],
+	a1: [[[["Pa", "a2"]]], ";b%;<!><!><!>"],
 	a: [$setup, ";E l%;<main><p> </p><!></main>"]
 });
 var template_default = _template("a", (input) => {
@@ -29,7 +29,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<p>oops</p>");
-	}, 0, "a0");
+	}, 0, "a0", "a1");
 	_html("</main>");
 	_scope($scope0_id, {});
 }, 1);

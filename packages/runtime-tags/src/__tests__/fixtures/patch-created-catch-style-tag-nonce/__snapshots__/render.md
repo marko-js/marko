@@ -29,7 +29,9 @@ INSERT: .cM_0, .zCatch
 ```
 ## Change
 ```
-UPDATE: .cM_0::text ".cM_0~*{--M_b0:c1;}" => ".cM_0~*{--M_b0:c2;}"
+REMOVE: .zCatch
+REMOVE: style
+INSERT: .cM_1, .zCatch
 ```
 
 # Update connectedWithNonce

@@ -4,7 +4,7 @@
   "$global:": {
     brand: "q"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "qkm",
       "PatchSetup:": {
@@ -13,7 +13,7 @@
         "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/tags/panel.marko_0/fmt"
       }
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/template.marko_2*content"]
 }
 ;CAM
 
@@ -22,7 +22,7 @@
   "$global:": {
     brand: "r"
   },
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchChild:#childScope/0": {
       "PatchText:#text/0": "rkm",
       "PatchSetup:": {
@@ -31,5 +31,5 @@
         "PatchBind:fmt": "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/tags/panel.marko_0/fmt"
       }
     }
-  }
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-global-fn-in-created-catch-reads-child-input/template.marko_2*content"]
 }

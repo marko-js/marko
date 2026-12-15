@@ -1,7 +1,7 @@
 // PATCH
 [`packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-await/template.marko_1*content PatchAwaitBody:#text/0=packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-await/template.marko_2*content`, `packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-await/template.marko_2*content;E%b%;<div><button><!><!></button></div>`]
 {
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchPending:#text/0": 1,
     "PatchSetup:": {
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-await/template.marko_1_input_p#0:3/subscribe"
@@ -13,7 +13,7 @@
         "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-await/template.marko_2_filters_label#0:5/subscribe": 0
       }
     }
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-await/template.marko_1*content"],
   "PatchMarkedWrite:input_p": (p => p = new Promise((f, r) => _.a = {
     f,
     r(e) {
@@ -30,7 +30,7 @@
 
 // PATCH holding CQY
 {
-  "PatchCatch:#text/0": {
+  "PatchCatch:#text/0": [{
     "PatchPending:#text/0": 1,
     "PatchSetup:": {
       "PatchRender:": "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-await/template.marko_1_input_p#0:3/subscribe"
@@ -42,7 +42,7 @@
         "PatchSubscribers:packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-await/template.marko_2_filters_label#0:5/subscribe": 0
       }
     }
-  },
+  }, "packages/runtime-tags/src/__tests__/fixtures/patch-caught-try-global-const-await/template.marko_1*content"],
   "PatchMarkedWrite:input_p": (p => p = new Promise((f, r) => _.a = {
     f,
     r(e) {

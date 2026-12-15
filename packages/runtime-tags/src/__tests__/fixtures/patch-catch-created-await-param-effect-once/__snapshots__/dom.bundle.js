@@ -4,7 +4,7 @@ const $await_content__input_label__OR__message__script = _script_patch("b0 ^^d",
 	console.log("effect", $scope.c, $scope._._.d);
 });
 const $await_content__input_label__OR__message = /*@__PURE__*/ _or(3, $await_content__input_label__OR__message__script, "b2");
-const $await_content__input_label = /*@__PURE__*/ _closure_get(5, $await_content__input_label__OR__message, "b1", ($scope) => $scope._._, "b5", 0);
+const $await_content__input_label = /*@__PURE__*/ _closure_get(5, $await_content__input_label__OR__message, "b1", ($scope) => $scope._._, "b6", 0);
 const $await_content__setup = $await_content__input_label;
 const $await_content__$params = /* @__PURE__ */ _const(2, ($scope) => {
 	_text($scope.a, $scope.c);

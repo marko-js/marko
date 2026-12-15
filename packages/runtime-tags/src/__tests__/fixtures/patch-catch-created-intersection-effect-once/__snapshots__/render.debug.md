@@ -60,5 +60,25 @@ LOG "effect" "label!: x"
 # Update assertEffectRuns
 
 # Update `{"error":{}}`
+```html
+<button
+  class="rename"
+>
+  rename
+</button>
+<b>
+  label!: y
+</b>
+```
+## Change
+```
+REMOVE: b
+INSERT: b
+UPDATE: b::text " " => "label!: y"
+```
+## Console
+```
+LOG "effect" "label!: y"
+```
 
 # Update assertEffectRuns

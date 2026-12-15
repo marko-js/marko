@@ -3,12 +3,12 @@ function boom() {
 	throw new Error("boom");
 }
 _shells({
-	a4: "a4;D ;<p> </p>",
+	a3: "a3;D ;<p> </p>",
 	a2: "a2",
 	a: "a;b%;<!><!><!>",
-	a3: [[[[
+	a4: [[[[
 		"Ta",
-		"a4",
+		"a3",
 		"a2"
 	]]], ";b%;<!><!><!>"]
 });
@@ -30,13 +30,13 @@ var template_default = _template("a", (input) => {
 			_html(`<b>${_text_mark($scope2_id, "a", n, 0, 0, 0)}${_text_mark($scope2_id, "b", filters.label, 2, 4, 0)}</b>`);
 			_unfilled_if() && _patch_subscribe($scope2_id, "a0", 0, 1);
 			_scope($scope2_id, { _: _scope_with_id($scope1_id) });
-		}, 0, "a2");
+		}, 0, "a2", "a3");
 		_patch_write($scope1_id, "wc", n, 1);
 		_scope($scope1_id, {
 			c: n,
 			_: _scope_with_id($scope0_id)
 		});
-	}, 0, $scope0_id, "a", 1, 1, 1, 0, 0, "a3", 0, 0);
+	}, 0, $scope0_id, "a", 1, 1, 1, 0, 0, "a4", 0, 0);
 	_fill_global_subscribe("a5", $scope0_id);
 	_scope($scope0_id, { c: filters?.label }) || _patch_write($scope0_id, "xc", filters?.label) && _patch_subscribers($scope0_id, "a6", "c");
 }, 1);

@@ -1,7 +1,7 @@
 // PATCH
 a, `b3 >b>!>b>b>a0;D l/b%b/ D%c%l&b&b;<b> </b><!><!><button><!>:<!></button><!><!>`
 {
-  ka: {
+  ka: [{
     ta: "SHOWN_x",
     cb: {
       cb: {
@@ -14,8 +14,8 @@ a, `b3 >b>!>b>b>a0;D l/b%b/ D%c%l&b&b;<b> </b><!><!><button><!>:<!></button><!><
         Sb1: 0
       }
     }
-  },
+  }, "b3"],
   xd: "b",
-  Sb4: "d"
+  Sb5: "d"
 }
 ;CAI

@@ -7,7 +7,7 @@
     show: !0,
     list: [0]
   },
-  ka: {
+  ka: [{
     dc: "a0",
     la: [{
       ca: {
@@ -25,7 +25,7 @@
       wb: "km",
       dc: "a0"
     }
-  }
+  }, "a2"]
 }
 ;CwY
 
@@ -37,7 +37,7 @@
     show: !0,
     list: [0, 1]
   },
-  ka: {
+  ka: [{
     dc: "a0",
     la: [{
       ca: {
@@ -65,7 +65,7 @@
       wb: "km",
       dc: "a0"
     }
-  }
+  }, "a2"]
 }
 
 // PATCH holding CwY
@@ -76,7 +76,7 @@
     show: !0,
     list: [0, 1]
   },
-  ka: {
+  ka: [{
     dc: "a0",
     la: [{
       ca: {
@@ -104,7 +104,7 @@
       wb: "km",
       dc: "a0"
     }
-  }
+  }, "a2"]
 }
 
 // PATCH holding CwY
@@ -115,12 +115,12 @@
     show: !0,
     list: []
   },
-  ka: {
+  ka: [{
     la: [],
     s: {
       i: "a4",
       wb: "km",
       dc: "a0"
     }
-  }
+  }, "a2"]
 }

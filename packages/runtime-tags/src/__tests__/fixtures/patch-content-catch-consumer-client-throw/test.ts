@@ -8,5 +8,6 @@ const click = (container: Document) => {
 // param a patch changed while the body rendered; that `@catch` is the page's, kept on patches.
 export const config: TestConfig = {
   patches: true,
+  same_input_divergence: "A repeated failure remounts the catch.",
   steps: [{ label: "a" }, { label: "b" }, click, click, { label: "c" }],
 };
