@@ -4,14 +4,14 @@ _shells({ b: "b !b0; D ;<button class=call> </button>" });
 var counter_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $fg__input_fmt = _filled_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	let count = 0;
-	_html(`<button class=call>${_text_mark($scope0_id, "b", input.fmt(count))}</button>${_el_mark($scope0_id, "a")}`);
+	let indexOf = 0;
+	_html(`<button class=call>${_text_mark($scope0_id, "b", input.fmt(indexOf))}</button>${_el_mark($scope0_id, "a")}`);
 	_script($scope0_id, "b0");
 	!_client_guard($scope0_reason, 0) && _patch_render($scope0_id, "b1", $fg__input_fmt && "e");
-	_patch_let($scope0_id, "b2", count);
+	_patch_let($scope0_id, "b2", indexOf);
 	_scope($scope0_id, {
 		e: input.fmt,
-		f: count
+		f: indexOf
 	}) || $fg__input_fmt && _patch_write($scope0_id, "xe", input.fmt, !_server_guard($scope0_reason, 0));
 });
 

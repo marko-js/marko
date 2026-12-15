@@ -6,17 +6,17 @@ _shells({ "__tests__/tags/counter.marko": "__tests__/tags/counter.marko !__tests
 var counter_default = _template("__tests__/tags/counter.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $fg__input_fmt = _filled_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	let count = 0;
-	_html(`<button class=call>${_text_mark($scope0_id, "#text/1", input.fmt(count))}</button>${_el_mark($scope0_id, "#button/0")}`);
+	let indexOf = 0;
+	_html(`<button class=call>${_text_mark($scope0_id, "#text/1", input.fmt(indexOf))}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_script($scope0_id, "__tests__/tags/counter.marko_0");
-	!_client_guard($scope0_reason, 0) && _patch_render($scope0_id, "__tests__/tags/counter.marko_0_fmt#4_count#5/setup", $fg__input_fmt && "fmt");
-	_patch_let($scope0_id, "__tests__/tags/counter.marko_0_count#5/fill", count);
+	!_client_guard($scope0_reason, 0) && _patch_render($scope0_id, "__tests__/tags/counter.marko_0_fmt#4_indexOf#5/setup", $fg__input_fmt && "fmt");
+	_patch_let($scope0_id, "__tests__/tags/counter.marko_0_indexOf#5/fill", indexOf);
 	_scope($scope0_id, {
 		fmt: input.fmt,
-		count
+		indexOf
 	}, "__tests__/tags/counter.marko", 0, {
 		fmt: "1:10",
-		count: "2:6"
+		indexOf: "2:6"
 	}) || $fg__input_fmt && _patch_write($scope0_id, "PatchMarkedWrite:fmt", input.fmt, !_server_guard($scope0_reason, 0));
 });
 

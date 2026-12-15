@@ -1,16 +1,16 @@
 // tags/counter.marko
 const $template = "<button class=call> </button>";
 const $walks = " D l";
-const $input_fmt__OR__count = /*@__PURE__*/ _or(6, ($scope) => _text($scope.b, $scope.e($scope.f)), "b1");
-const $count = /*@__PURE__*/ _fill_let("b2", 5, $input_fmt__OR__count);
+const $input_fmt__OR__indexOf = /*@__PURE__*/ _or(6, ($scope) => _text($scope.b, $scope.e($scope.f)), "b1");
+const $indexOf = /*@__PURE__*/ _fill_let("b2", 5, $input_fmt__OR__indexOf);
 const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
-	$count($scope, +$scope.f + 1);
+	$indexOf($scope, +$scope.f + 1);
 }));
 function $setup($scope) {
-	$count($scope, 0);
+	$indexOf($scope, 0);
 	$setup__script($scope);
 }
-const $fmt$1 = /*@__PURE__*/ _const(4, $input_fmt__OR__count);
+const $fmt$1 = /*@__PURE__*/ _const(4, $input_fmt__OR__indexOf);
 
 // tags/wrap.marko
 const $fmt = ($scope) => (value) => $scope.e + ":" + value;

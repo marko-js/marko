@@ -1,16 +1,16 @@
 // tags/counter.marko
 const $template$2 = "<button class=call> </button>";
 const $walks$2 = " D l";
-const $input_fmt__OR__count = /*@__PURE__*/ _or(6, ($scope) => _text($scope["#text/1"], $scope.fmt($scope.count)), "__tests__/tags/counter.marko_0_fmt#4_count#5/setup");
-const $count = /*@__PURE__*/ _fill_let("__tests__/tags/counter.marko_0_count#5/fill", "count/5", $input_fmt__OR__count);
+const $input_fmt__OR__indexOf = /*@__PURE__*/ _or(6, ($scope) => _text($scope["#text/1"], $scope.fmt($scope.indexOf)), "__tests__/tags/counter.marko_0_fmt#4_indexOf#5/setup");
+const $indexOf = /*@__PURE__*/ _fill_let("__tests__/tags/counter.marko_0_indexOf#5/fill", "indexOf/5", $input_fmt__OR__indexOf);
 const $setup__script = _script("__tests__/tags/counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
-	$count($scope, +$scope.count + 1);
+	$indexOf($scope, +$scope.indexOf + 1);
 }));
 function $setup$2($scope) {
-	$count($scope, 0);
+	$indexOf($scope, 0);
 	$setup__script($scope);
 }
-const $fmt$1 = /*@__PURE__*/ _const("fmt", $input_fmt__OR__count);
+const $fmt$1 = /*@__PURE__*/ _const("fmt", $input_fmt__OR__indexOf);
 const $input$2 = ($scope, input) => $fmt$1($scope, input.fmt);
 var counter_default = /*@__PURE__*/ _template("__tests__/tags/counter.marko", $template$2, $walks$2, $setup$2, $input$2);
 
