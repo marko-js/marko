@@ -50,6 +50,7 @@ const pureDOMFunctions = new Set<string>([
   "_or",
   "_for_closure",
   "_for_selector",
+  "_for_selector_class",
   "_for_in",
   "_for_of",
   "_for_of_unkeyed",
