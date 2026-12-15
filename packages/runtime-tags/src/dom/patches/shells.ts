@@ -12,8 +12,6 @@ import { _content as content } from "../renderer";
 import { _resumed } from "../resume";
 import {
   creating,
-  getDelayedSetup,
-  pendingSince,
   installPatchShells,
   setupPatchers,
   patchers,
@@ -52,6 +50,10 @@ setupPatchers[PatchKey.Render] = (scope, _key, ids) =>
   runSetup(resolveSetupIds(ids), scope);
 
 type SetupFn = (branch: Scope) => void;
+let recordSetup: ((scope: Scope, fn: SetupFn) => void) | undefined;
+export function installSetupRecorder(record: NonNullable<typeof recordSetup>) {
+  recordSetup = record;
+}
 // Each id resolves as the scope sets up, on the scope its hops reach (`accessor>…id`, a `>`
 // per owner up; an id-less hop only sets the owner); a setup id runs a registration's `._`.
 const resolveSetupIds = (ids: string) =>
@@ -88,7 +90,7 @@ const resolveSetupIds = (ids: string) =>
               }
             }
             if (fn) {
-              if (pendingSince && fn._) getDelayedSetup(scope)?.add(fn);
+              if (recordSetup && fn._) recordSetup(scope, fn);
               if (script) queueEffect(scope, fn);
               else (fn._ || fn)(scope);
             } else if (setupEntries && last) {

@@ -149,9 +149,9 @@ export function _or(
 
 // A branch that sets up after an owner update may need that update too,
 // except for closures its setup already queued.
-export let delayedSetups: WeakMap<Scope, Set<SignalFn>> | undefined;
-export function enableDelayedSetups() {
-  delayedSetups = new WeakMap();
+let delayedSetups: WeakMap<Scope, Set<SignalFn>> | undefined;
+export function setDelayedSetups(setups: NonNullable<typeof delayedSetups>) {
+  delayedSetups = setups;
 }
 
 export function _for_closure(

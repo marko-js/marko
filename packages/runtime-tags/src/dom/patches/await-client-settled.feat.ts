@@ -24,19 +24,19 @@ import {
   runId,
 } from "../queue";
 import type { PatchResponse } from "../resume";
-import { enableDelayedSetups } from "../signals";
+import { setDelayedSetups, type SignalFn } from "../signals";
 import {
-  pendingSince,
-  setPendingSince,
+  enablePendingPatches,
   patchers,
   type PatchValues,
   renderData,
   setupPatchers,
 } from "./apply";
 import { createAwaitBranch } from "./await.feat";
-import "./fill.feat";
 import { installSetupEntry } from "./setup-entry";
-import { fillIds } from "./signals";
+import "./fill.feat";
+import { installSetupRecorder } from "./shells";
+import { fillIds, pendingSince, setPendingSince } from "./signals";
 
 declare module "../../common/types" {
   interface BranchScope {
@@ -50,7 +50,20 @@ declare module "../../common/types" {
 
 // Module evaluation is the enablement: the compiler links it where a patch may create the
 // scope of an `<await>` the client settles.
-enableDelayedSetups();
+const setups = new WeakMap<Scope, Set<SignalFn>>();
+setDelayedSetups(setups);
+enablePendingPatches(setups, recordScope);
+installSetupRecorder(recordScope);
+
+// A branch created from an older response still needs later changes, except
+// for the closures that its own setup already scheduled.
+function recordScope(scope: Scope, fn?: SignalFn) {
+  if (pendingSince) {
+    let setup = setups.get(scope);
+    if (!setup) setups.set(scope, (setup = new Set()));
+    if (fn) setup.add(fn);
+  }
+}
 
 // A created scope's setup names each of its `<await>`s' bodies (`key=id`), created from that
 // shell as its entry lands: a value the client settles first waits for it, as for a streamed body.
