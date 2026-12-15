@@ -20,7 +20,7 @@ import {
 import { isOwnerResumedByMarker } from "./branch-tag";
 import { getLastOwnSourceReturn } from "./finalize-references";
 import { forEachIdentifier } from "./for-each-identifier";
-import { isForSelectorClosure } from "./for-selector";
+import { isForSelectorClosure, isSelectionToggle } from "./for-selector";
 import {
   generateUid,
   generateUidIdentifier,
@@ -150,6 +150,9 @@ export interface Signal {
   /** Signals this one forwards into: they must declare first when the
    * forward simplifies to a bare, eagerly evaluated reference. */
   forwards: Opt<Signal>;
+  initiallyNullish?: true;
+  /** A single class token controlled by an equality test in this render. */
+  classTest?: t.BinaryExpression;
   render: t.Statement[];
   /** The `$signal` controller resets each run makes before its render. */
   abortResets: t.Statement[] | undefined;
@@ -463,6 +466,10 @@ export function getSignal(
             ownerValueAccessor,
             render,
             getValueScope,
+            signal.render.length === 1 &&
+              getSignals(owner).get(closure)?.initiallyNullish &&
+              isSelectionToggle(closure, signal.classTest) &&
+              t.numericLiteral(1),
           );
         }
 

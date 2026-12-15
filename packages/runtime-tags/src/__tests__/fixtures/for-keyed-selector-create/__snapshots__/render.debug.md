@@ -1,0 +1,248 @@
+# Render
+```html
+<button
+  class="fill"
+>
+  fill
+</button>
+<button
+  class="select"
+>
+  select
+</button>
+<button
+  class="clear"
+>
+  clear
+</button>
+<button
+  class="prepend"
+>
+  prepend
+</button>
+<ul />
+```
+
+# Update countToggles
+
+# Update
+```js
+document.querySelector(selector).click();
+```
+```html
+<button
+  class="fill"
+>
+  fill
+</button>
+<button
+  class="select"
+>
+  select
+</button>
+<button
+  class="clear"
+>
+  clear
+</button>
+<button
+  class="prepend"
+>
+  prepend
+</button>
+<ul>
+  <li
+    class="row"
+  >
+    0
+  </li>
+  <li
+    class="row"
+  >
+    1
+  </li>
+</ul>
+```
+## Change
+```
+INSERT: ul > li:nth-of-type(1)
+INSERT: ul > li:nth-of-type(2)
+```
+
+# Update checkToggles
+
+# Update
+```js
+document.querySelector(selector).click();
+```
+```html
+<button
+  class="fill"
+>
+  fill
+</button>
+<button
+  class="select"
+>
+  select
+</button>
+<button
+  class="clear"
+>
+  clear
+</button>
+<button
+  class="prepend"
+>
+  prepend
+</button>
+<ul>
+  <li
+    class="row active"
+  >
+    0
+  </li>
+  <li
+    class="row"
+  >
+    1
+  </li>
+</ul>
+```
+## Change
+```
+UPDATE: .row.active[class] "row" => "row active"
+```
+
+# Update checkToggles
+
+# Update
+```js
+document.querySelector(selector).click();
+```
+```html
+<button
+  class="fill"
+>
+  fill
+</button>
+<button
+  class="select"
+>
+  select
+</button>
+<button
+  class="clear"
+>
+  clear
+</button>
+<button
+  class="prepend"
+>
+  prepend
+</button>
+<ul />
+```
+## Change
+```
+REMOVE: ul > :is(li, li)
+```
+
+# Update
+```js
+document.querySelector(selector).click();
+```
+```html
+<button
+  class="fill"
+>
+  fill
+</button>
+<button
+  class="select"
+>
+  select
+</button>
+<button
+  class="clear"
+>
+  clear
+</button>
+<button
+  class="prepend"
+>
+  prepend
+</button>
+<ul>
+  <li
+    class="row active"
+  >
+    0
+  </li>
+  <li
+    class="row"
+  >
+    1
+  </li>
+</ul>
+```
+## Change
+```
+INSERT: .row.active
+UPDATE: .row.active[class] "row" => "row active"
+INSERT: ul > li:nth-of-type(2)
+```
+
+# Update checkToggles
+
+# Update
+```js
+document.querySelector(selector).click();
+```
+```html
+<button
+  class="fill"
+>
+  fill
+</button>
+<button
+  class="select"
+>
+  select
+</button>
+<button
+  class="clear"
+>
+  clear
+</button>
+<button
+  class="prepend"
+>
+  prepend
+</button>
+<ul>
+  <li
+    class="row active"
+  >
+    2
+  </li>
+  <li
+    class="row"
+  >
+    0
+  </li>
+  <li
+    class="row"
+  >
+    1
+  </li>
+</ul>
+```
+## Change
+```
+INSERT: .row.active
+UPDATE: .row.active[class] "row" => "row active"
+UPDATE: ul > li:nth-of-type(2)[class] "row active" => "row"
+```
+
+# Update checkToggles

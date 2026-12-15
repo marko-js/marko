@@ -96,6 +96,7 @@ import { addSetupExpr, addSetupWork } from "../../util/setup-work";
 import {
   addHTMLEffectCall,
   addStatement,
+  getSignal,
   setSectionDebugVar,
   writeSlot,
 } from "../../util/signals";
@@ -1027,6 +1028,18 @@ export default {
               }
 
               if (single.length === 1) {
+                const test = single[0].value;
+                if (
+                  tagSection.selector &&
+                  name === "class" &&
+                  t.isBinaryExpression(test, { operator: "===" })
+                ) {
+                  const signal = getSignal(
+                    tagSection,
+                    getReferencedBindings(value.extra),
+                  );
+                  signal.classTest = test;
+                }
                 calls.push(
                   callRuntime(
                     `_attr_${name}_item`,

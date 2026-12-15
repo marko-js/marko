@@ -1,4 +1,4 @@
-// size: 25648 (min) 9600 (brotli)
+// size: 25674 (min) 9626 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -631,7 +631,7 @@ function _for_closure(ownerLoopNodeAccessor, fn, id, scopeIdAccessor) {
       queueRender(ownerScope, render, id, 0, ownerScope[scopeIdAccessor]);
   return ((ownerSignal._ = (scope) => queueRender(scope, fn, -1)), ownerSignal);
 }
-function _for_selector(ownerLoopNodeAccessor, ownerValueAccessor, fn, getValueScope) {
+function _for_selector(ownerLoopNodeAccessor, ownerValueAccessor, fn, getValueScope, selectedOnly) {
   ((ownerLoopNodeAccessor = decodeAccessor(ownerLoopNodeAccessor)),
     (ownerValueAccessor = decodeAccessor(ownerValueAccessor)));
   let scopeAccessor = "A" + ownerLoopNodeAccessor,
@@ -641,7 +641,7 @@ function _for_selector(ownerLoopNodeAccessor, ownerValueAccessor, fn, getValueSc
       if (ownerScope.H < runId) {
         let nextKey = (getValueScope ? getValueScope(ownerScope) : ownerScope)[ownerValueAccessor],
           map = keyedScopes(ownerScope, scopeAccessor, mapAccessor);
-        if (map && prevKey in ownerScope) {
+        if (map && (selectedOnly || prevKey in ownerScope)) {
           let prevScope = map.get(ownerScope[prevKey]),
             nextScope = map.get(nextKey);
           prevScope !== nextScope &&
@@ -650,7 +650,12 @@ function _for_selector(ownerLoopNodeAccessor, ownerValueAccessor, fn, getValueSc
         ownerScope[prevKey] = nextKey;
       }
     };
-  return ((ownerSignal._ = (scope) => queueRender(scope, fn, -1)), ownerSignal);
+  return (
+    (ownerSignal._ = (scope) => {
+      (selectedOnly && scope._[ownerValueAccessor] !== scope.M) || queueRender(scope, fn, -1);
+    }),
+    ownerSignal
+  );
 }
 function keyedScopes(ownerScope, scopeAccessor, mapAccessor) {
   let map = (ownerScope[mapAccessor] ||= /* @__PURE__ */ new Map());

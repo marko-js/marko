@@ -189,7 +189,8 @@ export function _for_selector(
   ownerLoopNodeAccessor: EncodedAccessor,
   ownerValueAccessor: EncodedAccessor,
   fn: SignalFn,
-  getValueScope?: (scope: Scope) => Scope,
+  getValueScope?: ((scope: Scope) => Scope) | 0,
+  selectedOnly?: 1,
 ): SignalFn {
   if (!MARKO_DEBUG) {
     ownerLoopNodeAccessor = decodeAccessor(ownerLoopNodeAccessor as number);
@@ -206,7 +207,8 @@ export function _for_selector(
         ownerValueAccessor
       ];
       const map = keyedScopes(ownerScope, scopeAccessor, mapAccessor);
-      if (map && prevKey in ownerScope) {
+      // An initially unselected loop has no previous row, even after resume.
+      if (map && (selectedOnly || prevKey in ownerScope)) {
         const prevScope = map.get(ownerScope[prevKey]);
         const nextScope = map.get(nextKey);
         if (prevScope !== nextScope) {
@@ -223,7 +225,16 @@ export function _for_selector(
       ownerScope[prevKey] = nextKey;
     }
   };
-  ownerSignal._ = (scope: Scope) => queueRender(scope, fn, SignalKey.Unkeyed);
+  ownerSignal._ = (scope: Scope) => {
+    // Only a matching row needs its class added. The local let stores writes before rendering.
+    if (
+      !selectedOnly ||
+      scope[AccessorProp.Owner]![ownerValueAccessor] ===
+        scope[AccessorProp.LoopKey]
+    ) {
+      queueRender(scope, fn, SignalKey.Unkeyed);
+    }
+  };
   return ownerSignal;
 }
 
