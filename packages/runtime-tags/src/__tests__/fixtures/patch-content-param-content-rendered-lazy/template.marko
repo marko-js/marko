@@ -1,0 +1,13 @@
+import Lazy from "./lazy.marko" with { load: "render" }
+<output id="out"></output>
+<define/Shown>
+  <button class="call" onClick() { document.getElementById("out").textContent = "v:" + input.title }>
+    ${input.title}
+  </button>
+</define>
+<define/Hidden>
+  <p>hidden</p>
+</define>
+<Lazy|{ body }| title=input.title body=(input.title === "b" ? Hidden : Shown)>
+  <${body}/>
+</Lazy>

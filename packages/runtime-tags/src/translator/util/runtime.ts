@@ -152,6 +152,7 @@ export const domPatchRuntimeFeatures = [
   "patches/global-or",
   "patches/marked-write",
   "patches/marked-bind",
+  "patches/content-owner",
   "patches/hoist",
   "patches/html",
   "patches/nonce",

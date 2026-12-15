@@ -19,6 +19,13 @@ declare module "./apply" {
   }
 }
 
+let contentOwner:
+  | ((scope: Scope, accessor: string) => Scope | undefined)
+  | undefined;
+export function installContentOwner(resolve: NonNullable<typeof contentOwner>) {
+  contentOwner = resolve;
+}
+
 // Pairs a custom tag's child, live at the same accessor, with its patch;
 // boundary features unwrap their own entries before delegating here.
 patchers[PatchKey.Child] = (scope, accessor, value) => {
@@ -39,6 +46,13 @@ patchers[PatchKey.Child] = (scope, accessor, value) => {
         );
   }
   child[AccessorProp.Owner] ??= scope;
+  if (
+    contentOwner &&
+    child[AccessorProp.Gen] === 1 &&
+    child[AccessorProp.Owner] === scope
+  ) {
+    child[AccessorProp.Owner] = contentOwner(scope, accessor) || scope;
+  }
   // A scope this flush's shell walk created is bare (no render set it up):
   // its entries create, like the branch's own; a live one pairs.
   if (child[AccessorProp.Gen] === runId) {

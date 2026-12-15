@@ -88,6 +88,7 @@ export const patchScope = <P extends Scope | 0 | undefined>(
 // The render a flush is applying against (set by `runFlush`); its response
 // marks a change, which counts for all of that response's flushes.
 export let renderData!: RenderData;
+export let documentScope: SerializeContext;
 // Set while a patch applies to a tree a shell's walk just created: created
 // scopes met then have no renderer to set them up (see `PatchKey.Setup`).
 export let creating = 0;
@@ -264,6 +265,7 @@ export function patch(
       runFlush(render, (_?: never) => {
         render.r = [
           (ctx: SerializeContext) => {
+            documentScope = ctx;
             root = ctx(ROOT_SCOPE_ID) as Scope;
             // Trusted resume data from the server that rendered the document, run
             // as its resume scripts are: a script carrying the page's nonce.

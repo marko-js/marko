@@ -90,7 +90,7 @@ import {
   type Section,
   StructureKind,
 } from "../../util/sections";
-import { namesRegisteredTemplates } from "../../util/shell";
+import { namesRegisteredTemplates, recordTagNameKind } from "../../util/shell";
 import {
   addValue,
   getResumeRegistryId,
@@ -169,6 +169,7 @@ export default {
         ) {
           linkRuntimeFeature("patches/form-reset");
         }
+        recordTagNameKind(node.extra!, name);
       }
       // A class API template fails its own patch compile (`isTagsAPI`), so
       // only a legacy taglib `renderer` reaches here.

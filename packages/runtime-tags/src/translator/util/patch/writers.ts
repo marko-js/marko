@@ -135,6 +135,7 @@ import {
   getWriteGroups,
   getFillSources,
   getMaskGroups,
+  hasClientState,
   intersectsClientState,
   type WriteGroups,
 } from "./decisions";
@@ -1657,8 +1658,8 @@ function bindsLive(holder: Binding, own: boolean, expr?: t.NodeExtra) {
         intersectsClientState(holder, expr!.callSiteExprs);
 }
 
-// A function reaches a holder `test` accepts (`own`: in its template, not a
-// call's), or a dynamic tag's input, a template this one cannot see.
+// A function reaches a holder `test` accepts (`own`: in its template, not a call's), or one
+// that a dynamic tag's input reads, a template this one cannot see.
 function reachesBoundHolder(
   fn: t.NodeExtra,
   test: (holder: Binding, own: boolean, expr?: t.NodeExtra) => boolean,
@@ -1690,7 +1691,7 @@ function reachesBoundHolder(
   };
   // Its holders are what its root expression derives, as main registers it
   // (`trackFunction`).
-  return isDynamicTagInput(fn) || some((fn.exprRoot || fn).derives, reaches);
+  return some((fn.exprRoot || fn).derives, reaches);
 }
 
 // A value that may be or hold a function its template registers with a scope,
@@ -1715,6 +1716,11 @@ export function getClosureRenderGroups(closure: Binding, section: Section) {
       (sources) => getCallerParamGroupsAt(sources.param, own),
     ),
   };
+}
+
+// The client renders a dynamic tag that reads client state. A patch sends the other inputs.
+export function isPatchedDynamicTagInput(expr: t.NodeExtra) {
+  return isDynamicTagInput(expr) && !hasClientState(getSourcesForExpr(expr));
 }
 
 function isDynamicTagInput(expr: t.NodeExtra) {

@@ -11,14 +11,17 @@ import { type Binding, bindingUtil, compareReferences } from "./bindings";
 import buildStringExpression from "./build-string-expression";
 import { createOutputMemo } from "./cyclic-memo";
 import { hasClientWork } from "./entry-builder";
+import { getKinds, type getValueKind, KIND_TEMPLATE } from "./evaluate";
 import { getPatchKey } from "./get-accessor-enums";
 import { getParamGroupSources } from "./known-tag";
 import { isOptimize, isPatch } from "./marko-config";
+import { referencesByFn } from "./module-registrations";
 import { forEach, type SortedOpt, toArray } from "./optional";
 import { hasCallerGroupsAt, onReasonsSettled } from "./patch/decisions";
 import {
   patchMayCreate,
   getCreatedSetup,
+  getFilledReferences,
   getPatchFill,
   namesBodyOwner,
   patchComposes,
@@ -38,6 +41,7 @@ import {
   shellEffects,
   getClosureContents,
   getClosureRenderGroups,
+  isPatchedDynamicTagInput,
   mayHoldScopeBoundFn,
   writesConstantClosure,
 } from "./patch/writers";
@@ -47,6 +51,7 @@ import {
   type KnownExprs,
   mapParamReasonToExpr,
 } from "./reasons";
+import { getCanonicalExpr, type ReferencedExtra } from "./references";
 import { linkRuntimeFeature } from "./runtime";
 import {
   getScopeAccessor,
@@ -119,7 +124,12 @@ export const getShells = createOutputRecord(() => {
 // At analyze exit, what a page links for the module's patches: the fills a
 // caller's params decide (read in its compile) and the module's registrations.
 export function linkPatchFills() {
+  recordPassedFilledFns();
   forEachSection((section) => {
+    if (section.params && section.derives && isPassedFilledFn(section)) {
+      linkRuntimeFeature("patches/marked-bind");
+      linkRuntimeFeature("patches/content-owner");
+    }
     forEach(section.bindings, recordPatchEntries);
     // A created scope's write of an enclosing constant links its own patcher, unless only a changed
     // `$global` key reads it, which lands where a seed of one does (`recordPatchEntries`).
@@ -196,9 +206,54 @@ function linkSectionEntries(section: Section) {
         linkRuntimeFeature(marked ? "patches/marked-write" : "patches/write");
       }
       // A bound value a marked slot takes keeps its identity record.
-      if (marked && binds) linkRuntimeFeature("patches/marked-bind");
+      if (marked && binds) {
+        linkRuntimeFeature("patches/marked-bind");
+        // A caller can pass the bound value beside the content that receives it.
+        if (sources && passesBoundContent(tagExtra, params))
+          linkRuntimeFeature("patches/content-owner");
+      }
     }
   }
+}
+
+const kNamesTemplate = Symbol("dynamic tag names a template");
+const kPassesFilledFn = Symbol("dynamic tag passes a filled function");
+declare module "@marko/compiler/dist/types" {
+  export interface NodeExtra {
+    [kNamesTemplate]?: true;
+    [kPassesFilledFn]?: true;
+  }
+}
+
+// A dynamic tag's name, as the template shows it, may be an imported template, whose input
+// holds what the tag passes: asked while the name's path is at hand, kept for `linkPatchFills`.
+export function recordTagNameKind(
+  tagExtra: t.NodeExtra,
+  name: ReturnType<typeof getValueKind>,
+) {
+  if (getKinds(name) & KIND_TEMPLATE) tagExtra[kNamesTemplate] = true;
+}
+
+// Marks each dynamic tag whose input a patch sends and that holds a function with filled
+// references, and links the record where its name shows a template.
+function recordPassedFilledFns() {
+  for (const fn of referencesByFn.keys()) {
+    const tag = getCanonicalExpr(fn.exprRoot);
+    if (isPatchedDynamicTagInput(tag) && getFilledReferences(fn)) {
+      tag[kPassesFilledFn] = true;
+      if (tag[kNamesTemplate]) linkRuntimeFeature("patches/marked-bind");
+    }
+  }
+}
+
+// A dynamic tag naming the content, here or past a call in a child it is handed to, passes its
+// params such a function: the tag cannot follow what it renders, so the content links the record.
+function isPassedFilledFn(content: Section) {
+  return someContentRead(content, passesFilledFn);
+}
+
+function passesFilledFn(read: ReferencedExtra, reader: Binding) {
+  return !!read[kPassesFilledFn] && isNamedBy(read, reader);
 }
 
 // A patch's fills into the binding's scope: one a caller's param decides waits
