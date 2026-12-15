@@ -27,10 +27,11 @@
 // PATCH holding BgE
 `a7 a5;D ;<p> </p>`
 {
-  Tc: ["a7", "a6"],
   cAc: [{
-    ia4: "^f ^g"
-  }, 1],
+      ia4: "^f ^g"
+    },
+    ["a7", "a6"]
+  ],
   xf: $,
   xg: "ready"
 }
@@ -38,20 +39,22 @@
 
 // PATCH holding BwY
 {
-  Tc: ["a7", "a6"],
   cAc: [{
-    ia4: "^f ^g"
-  }, 1],
+      ia4: "^f ^g"
+    },
+    ["a7", "a6"]
+  ],
   xf: $,
   xg: "pending"
 }
 
 // PATCH holding BwY
 {
-  Tc: ["a7", "a6"],
   cAc: [{
-    ia4: "^f ^g"
-  }, 1],
+      ia4: "^f ^g"
+    },
+    ["a7", "a6"]
+  ],
   xf: $,
   xg: "done"
 }

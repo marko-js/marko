@@ -14,8 +14,8 @@ import {
 
 declare module "./apply" {
   interface PatchValues {
-    // A `<try>` with a `@catch` sends `[patch, 1]`, and `0` for a body that threw.
-    [PatchKey.Child]: Scope | 0 | [Scope, 1];
+    // A `<try>` with a `@catch` sends its setup ids once, then 1 in later flushes.
+    [PatchKey.Child]: Scope | 0 | [Scope, string[] | 1];
   }
 }
 

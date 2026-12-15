@@ -8,7 +8,6 @@ import { setBranch } from "../control-flow";
 import "./child.feat";
 import { createAndSetupBranch } from "../renderer";
 import { _resumed } from "../resume";
-import { patchers } from "./apply";
 import { installSetupEntry } from "./setup-entry";
 import { getContent } from "./shells";
 
@@ -31,12 +30,3 @@ installSetupEntry(
     branch[AccessorProp.PlaceholderContent] = _resumed[placeholderId];
   },
 );
-
-// A try sends its setup once. A later body entry cannot replace a catch
-// the page showed while this response was streaming.
-const applyChild = patchers[PatchKey.Child]!;
-patchers[PatchKey.Child] = (scope, link, value) => {
-  if (Array.isArray(value))
-    value = scope[link][AccessorProp.CatchContent] && value[0];
-  applyChild(scope, link, value);
-};

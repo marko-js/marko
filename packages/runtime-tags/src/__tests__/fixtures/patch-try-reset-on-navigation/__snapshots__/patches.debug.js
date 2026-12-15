@@ -27,10 +27,11 @@
 // PATCH holding BgI
 `packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1*content packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1_count#0:7/subscribe;D ;<p> </p>`
 {
-  "PatchTryBody:#text/2": ["packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1*content", "packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_2*content"],
   "PatchChild:BranchScopes:#text/2": [{
-    "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1_input_error#0:5_input_label#0:6_count#0:7/setup": "^input_error ^input_label"
-  }, 1],
+      "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1_input_error#0:5_input_label#0:6_count#0:7/setup": "^input_error ^input_label"
+    },
+    ["packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1*content", "packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_2*content"]
+  ],
   "PatchMarkedWrite:input_error": $,
   "PatchMarkedWrite:input_label": "ready"
 }
@@ -38,20 +39,22 @@
 
 // PATCH holding BwY
 {
-  "PatchTryBody:#text/2": ["packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1*content", "packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_2*content"],
   "PatchChild:BranchScopes:#text/2": [{
-    "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1_input_error#0:5_input_label#0:6_count#0:7/setup": "^input_error ^input_label"
-  }, 1],
+      "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1_input_error#0:5_input_label#0:6_count#0:7/setup": "^input_error ^input_label"
+    },
+    ["packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1*content", "packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_2*content"]
+  ],
   "PatchMarkedWrite:input_error": $,
   "PatchMarkedWrite:input_label": "pending"
 }
 
 // PATCH holding BwY
 {
-  "PatchTryBody:#text/2": ["packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1*content", "packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_2*content"],
   "PatchChild:BranchScopes:#text/2": [{
-    "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1_input_error#0:5_input_label#0:6_count#0:7/setup": "^input_error ^input_label"
-  }, 1],
+      "PatchRender:packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1_input_error#0:5_input_label#0:6_count#0:7/setup": "^input_error ^input_label"
+    },
+    ["packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_1*content", "packages/runtime-tags/src/__tests__/fixtures/patch-try-reset-on-navigation/template.marko_2*content"]
+  ],
   "PatchMarkedWrite:input_error": $,
   "PatchMarkedWrite:input_label": "done"
 }

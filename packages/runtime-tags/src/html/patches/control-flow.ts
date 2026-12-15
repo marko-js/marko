@@ -40,7 +40,6 @@ import {
   inCreatable,
   pairedBranch,
   openScopePatch,
-  linkScopePatch,
   linkBranch,
   peekScopePatch,
   ensureFills,
@@ -634,8 +633,12 @@ export function _try(
       shipShell(state, bodyId);
       const ids = patchTreeNode(state, [bodyId!, catchId!]);
       if (placeholderId) ids.push(placeholderId);
-      writePatchEntry(state, scopeId, PatchKey.TryBody + accessor, ids);
-      linkScopePatch(state, branchId, body);
+      writePatchEntry(
+        state,
+        scopeId,
+        PatchKey.Child + AccessorPrefix.BranchScopes + accessor,
+        patchTreeNode(state, [body, ids]),
+      );
     }
   } else {
     // Its body's own boundary passes a throw on to the enclosing `<try>`.

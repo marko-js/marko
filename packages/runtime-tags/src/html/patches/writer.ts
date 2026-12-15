@@ -390,8 +390,7 @@ export interface PatchLink {
   parent: number;
   // A child accessor, or a loop item's index.
   hop: string | [accessor: string, index: number];
-  // A `<try>` with a `@catch`: its entry `[patch, 1]` lets the client leave the
-  // body of a try it caught.
+  // A later flush of a `<try>` with a `@catch` must leave a caught try alone.
   catches?: 1;
   // A content body's owner (its client `_`) when not the rendering scope.
   owner?: number;

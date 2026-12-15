@@ -30,13 +30,6 @@ declare module "./apply" {
   }
 }
 
-// A new response can retry a caught body. A later flush of the same
-// response never retries a body the page already caught.
-patchers[PatchKey.TryBody] = (scope, accessor, ids) => {
-  if (!scope[AccessorPrefix.BranchScopes + accessor][AccessorProp.CatchContent])
-    setupPatchers[PatchKey.TryBody]!(scope, accessor, ids);
-};
-
 // Each server error creates its own catch, including consecutive failures.
 patchers[PatchKey.Catch] = withBranches((scope, accessor, value) => {
   const link = AccessorPrefix.BranchScopes + accessor;
@@ -104,8 +97,21 @@ patchers[PatchKey.Child] = (
     try {
       // A body the document still streams applies nothing once a client throw caught its `<try>`
       // while it waited (its owner destroyed); the root scope has no closest branch.
-      scope[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] === 0 ||
-        applyChild(scope, link, value);
+      if (scope[AccessorProp.ClosestBranch]?.[AccessorProp.Gen] === 0) return;
+      if (Array.isArray(value)) {
+        // Only a new navigation can retry a caught try. Later flushes
+        // leave a catch that took the body's place while it streamed.
+        if (!scope[link][AccessorProp.CatchContent]) {
+          if (value[1] === 1) return;
+          setupPatchers[PatchKey.TryBody]!(
+            scope,
+            link.slice(AccessorPrefix.BranchScopes.length),
+            value[1],
+          );
+        }
+        value = value[0];
+      }
+      applyChild(scope, link, value);
     } catch (error) {
       if (
         fillThrew !== runId ||
