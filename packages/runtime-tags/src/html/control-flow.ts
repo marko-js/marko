@@ -717,7 +717,7 @@ export function tryBoundary(
       // A reordered catch names the try's branch for the client to adopt it into.
       if (bodyEnd.consumed || !inOrder) catchChunk.reorderBranch = branchId;
       if (portalsEnabled) {
-        const undo = flushBoundaryPortalUndo(bodyBoundary, state);
+        const undo = flushBoundaryPortalUndo(bodyBoundary, catchChunk);
         if (undo) (catchChunk.portals ||= new PortalWrites()).undo = undo;
         // The catch renders against the parent boundary, but still replaces
         // the same removable placeholder as a successful resolution.

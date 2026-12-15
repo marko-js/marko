@@ -85,10 +85,14 @@ export function recordFlushedPortalBody(boundary: Boundary, id: string) {
   }
 }
 
-export function flushBoundaryPortalUndo(boundary: Boundary, state: State) {
-  const attrUndo = boundary.flushedPortals
-    ? serializePortalUndo(boundary.flushedPortals, state.runtimePrefix)
-    : "";
+export function flushBoundaryPortalUndo(boundary: Boundary, catchChunk: Chunk) {
+  const { state } = catchChunk.boundary;
+  const pending = boundary.pendingTry;
+  const attrUndo = serializePortalUndo(
+    boundary.flushedPortals,
+    state.runtimePrefix,
+    pending?.stateful && catchChunk.portals ? pending.id : undefined,
+  );
   const bodyUndo = boundary.flushedPortalBodies
     ? serializePortalBodyUndo(state.runtimePrefix, boundary.flushedPortalBodies)
     : "";
@@ -271,10 +275,7 @@ export function flushPortalReorder(
       portalScripts = "";
       collectedPortalBodies = undefined;
     }
-    if (
-      ownTry.stateful &&
-      (portalScripts || collectedPortalBodies || ownTry.boundary.aborted)
-    ) {
+    if (ownTry.stateful && (portalScripts || collectedPortalBodies)) {
       portalScripts = concatScripts(
         serializePortalUndo(undefined, runtimePrefix, ownTry.id),
         portalScripts,
