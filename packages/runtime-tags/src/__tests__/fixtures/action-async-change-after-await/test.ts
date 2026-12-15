@@ -1,23 +1,36 @@
+import assert from "node:assert/strict";
+
 import type { TestConfig } from "../../main.test";
+import { named } from "../../utils/resolve";
+
+async function frames(document: Document) {
+  for (let i = 3; i--;) {
+    await new Promise(document.defaultView!.requestAnimationFrame);
+    await new Promise(setImmediate);
+  }
+}
 
 async function save(document: Document) {
   document.querySelector("button")!.click();
-  await new Promise(document.defaultView!.requestAnimationFrame);
-  await new Promise(document.defaultView!.requestAnimationFrame);
+  await frames(document);
 }
 
-function call(name: string) {
-  return async (document: Document) => {
-    (document.defaultView as any)[name]("second");
-    await new Promise(document.defaultView!.requestAnimationFrame);
-    await new Promise(document.defaultView!.requestAnimationFrame);
-    await new Promise(setImmediate);
-  };
+// Clicking plain text while the action waits must not claim its next render.
+const resume = named(async function resume(document: Document) {
+  document.querySelector("p")!.click();
+  await frames(document);
+  (document.defaultView as any).resume();
+  await frames(document);
+  assert.equal(document.querySelector("p")!.textContent, "saved pending");
+  assert.equal(document.querySelector("b")?.textContent, "first");
+  assert.equal(document.querySelector("i"), null);
+});
+
+async function settle(document: Document) {
+  (document.defaultView as any).settle("second");
+  await frames(document);
 }
 
-// What an `async` action changes after an `await`, while its promise is pending,
-// is the action's: the draft's later change holds with the act, and the `<await>`
-// its render makes pending keeps its body and the act open until it settles.
 export const config: TestConfig = {
-  steps: [{}, save, call("resume"), call("settle")],
+  steps: [{}, save, resume, settle],
 };

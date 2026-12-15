@@ -49,9 +49,19 @@ function handleDelegated(ev: GlobalEventHandlersEventMap[EventNames]) {
     });
   }
 
-  const close = openDispatch?.(ev);
+  let close: undefined | (() => void);
   while (target) {
-    (target as any)[1 + ev.type]?.(ev, target);
+    if (openDispatch && (target as any)[1 + ev.type]) {
+      close ||= openDispatch(ev);
+      try {
+        (target as any)[1 + ev.type](ev, target);
+      } catch (error) {
+        close?.();
+        throw error;
+      }
+    } else {
+      (target as any)[1 + ev.type]?.(ev, target);
+    }
     target = ev.bubbles && !ev.cancelBubble && target.parentNode;
   }
   close?.();

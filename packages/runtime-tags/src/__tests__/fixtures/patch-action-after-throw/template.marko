@@ -1,0 +1,6 @@
+<draft/page=input.page/>
+<action/[save]() {}/>
+<a.bad href="/x" onClick(ev) { ev.preventDefault(); throw new Error("handler"); }>bad</a>
+<button onClick() { save() }>save</button>
+<a.stay href="/next" onClick(ev) { ev.preventDefault(); page = page + 1; }>stay</a>
+<p>${page}</p>

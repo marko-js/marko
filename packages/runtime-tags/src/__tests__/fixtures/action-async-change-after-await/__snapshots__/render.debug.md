@@ -14,8 +14,7 @@
 # Update
 ```js
 document.querySelector("button").click();
-await new Promise(document.defaultView.requestAnimationFrame);
-await new Promise(document.defaultView.requestAnimationFrame);
+await frames(document);
 ```
 ```html
 <p>
@@ -34,13 +33,7 @@ UPDATE: p::text@0 "idle" => "saving"
 UPDATE: p::text@7 "idle" => "pending"
 ```
 
-# Update
-```js
-(document.defaultView)[name]("second");
-await new Promise(document.defaultView.requestAnimationFrame);
-await new Promise(document.defaultView.requestAnimationFrame);
-await new Promise(setImmediate);
-```
+# Update resume
 ```html
 <p>
   saved pending
@@ -59,10 +52,8 @@ UPDATE: p::text@0 "saving" => "saved"
 
 # Update
 ```js
-(document.defaultView)[name]("second");
-await new Promise(document.defaultView.requestAnimationFrame);
-await new Promise(document.defaultView.requestAnimationFrame);
-await new Promise(setImmediate);
+(document.defaultView).settle("second");
+await frames(document);
 ```
 ```html
 <p>
