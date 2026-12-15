@@ -7,14 +7,18 @@ const $for_content__setup = ($scope) => {
 	_text($scope["#text/1"], $scope["#LoopKey"]);
 };
 const $for = /*@__PURE__*/ _for_of("#ul/4", "<li class=row> </li>", " D ", $for_content__setup);
-const $rows = /*@__PURE__*/ _let("rows/5", ($scope) => $for($scope, [$scope.rows, "id"]));
-const $selected = /*@__PURE__*/ _let("selected/6", $for_content__selected);
+const $rows__OR__selected = /*@__PURE__*/ _or(7, ($scope) => $for($scope, [$scope.selected == null ? $scope.rows : $scope.rows.slice(0, 2), "id"]));
+const $rows = /*@__PURE__*/ _let("rows/5", $rows__OR__selected);
+const $selected = /*@__PURE__*/ _let("selected/6", ($scope) => {
+	$rows__OR__selected($scope);
+	$for_content__selected($scope);
+});
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
-		$rows($scope, [{ id: 0 }, { id: 1 }]);
+		$rows($scope, [{ id: 1 }, { id: 0 }]);
 	});
 	_on($scope["#button/1"], "click", function() {
-		$selected($scope, 0);
+		$selected($scope, $scope.selected === 1 ? null : 1);
 	});
 	_on($scope["#button/2"], "click", function() {
 		$rows($scope, []);
@@ -25,7 +29,11 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	});
 });
 function $setup($scope) {
-	$rows($scope, []);
+	$rows($scope, [
+		{ id: "" },
+		{ id: 1 },
+		{ id: 2 }
+	]);
 	$selected($scope, null);
 	$setup__script($scope);
 }

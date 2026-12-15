@@ -20,7 +20,21 @@
 >
   prepend
 </button>
-<ul />
+<ul>
+  <li
+    class="row"
+  />
+  <li
+    class="row"
+  >
+    1
+  </li>
+  <li
+    class="row"
+  >
+    2
+  </li>
+</ul>
 ```
 
 # Update countToggles
@@ -53,13 +67,138 @@ document.querySelector(selector).click();
 <ul>
   <li
     class="row"
+  />
+  <li
+    class="row active"
   >
-    0
+    1
   </li>
+</ul>
+```
+## Change
+```
+REMOVE: ul > li
+UPDATE: .row.active[class] "row" => "row active"
+```
+
+# Update checkToggles
+
+# Update
+```js
+document.querySelector(selector).click();
+```
+```html
+<button
+  class="fill"
+>
+  fill
+</button>
+<button
+  class="select"
+>
+  select
+</button>
+<button
+  class="clear"
+>
+  clear
+</button>
+<button
+  class="prepend"
+>
+  prepend
+</button>
+<ul>
+  <li
+    class="row"
+  />
   <li
     class="row"
   >
     1
+  </li>
+  <li
+    class="row"
+  >
+    2
+  </li>
+</ul>
+```
+## Change
+```
+UPDATE: ul > li:nth-of-type(2)[class] "row active" => "row"
+INSERT: ul > li:nth-of-type(3)
+```
+
+# Update checkToggles
+
+# Update
+```js
+document.querySelector(selector).click();
+```
+```html
+<button
+  class="fill"
+>
+  fill
+</button>
+<button
+  class="select"
+>
+  select
+</button>
+<button
+  class="clear"
+>
+  clear
+</button>
+<button
+  class="prepend"
+>
+  prepend
+</button>
+<ul />
+```
+## Change
+```
+REMOVE: ul > :is(li, li, li)
+```
+
+# Update
+```js
+document.querySelector(selector).click();
+```
+```html
+<button
+  class="fill"
+>
+  fill
+</button>
+<button
+  class="select"
+>
+  select
+</button>
+<button
+  class="clear"
+>
+  clear
+</button>
+<button
+  class="prepend"
+>
+  prepend
+</button>
+<ul>
+  <li
+    class="row"
+  >
+    1
+  </li>
+  <li
+    class="row"
+  >
+    0
   </li>
 </ul>
 ```
@@ -100,12 +239,12 @@ document.querySelector(selector).click();
   <li
     class="row active"
   >
-    0
+    1
   </li>
   <li
     class="row"
   >
-    1
+    0
   </li>
 </ul>
 ```
@@ -177,12 +316,12 @@ document.querySelector(selector).click();
   <li
     class="row active"
   >
-    0
+    1
   </li>
   <li
     class="row"
   >
-    1
+    0
   </li>
 </ul>
 ```
@@ -229,17 +368,13 @@ document.querySelector(selector).click();
   <li
     class="row"
   >
-    0
-  </li>
-  <li
-    class="row"
-  >
     1
   </li>
 </ul>
 ```
 ## Change
 ```
+REMOVE: ul > li
 INSERT: .row.active
 UPDATE: .row.active[class] "row" => "row active"
 UPDATE: ul > li:nth-of-type(2)[class] "row active" => "row"

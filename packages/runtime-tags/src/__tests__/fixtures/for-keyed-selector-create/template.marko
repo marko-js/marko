@@ -1,14 +1,14 @@
-<let/rows=[]/>
+<let/rows=[{ id: "" }, { id: 1 }, { id: 2 }]/>
 <let/selected=null/>
-<button.fill onClick() { rows = [{ id: 0 }, { id: 1 }] }>fill</button>
-<button.select onClick() { selected = 0 }>select</button>
+<button.fill onClick() { rows = [{ id: 1 }, { id: 0 }] }>fill</button>
+<button.select onClick() { selected = selected === 1 ? null : 1 }>select</button>
 <button.clear onClick() { rows = [] }>clear</button>
 <button.prepend onClick() {
   rows = [{ id: 2 }, ...rows];
   selected = 2;
 }>prepend</button>
 <ul>
-  <for|row| of=rows by="id">
+  <for|row| of=(selected == null ? rows : rows.slice(0, 2)) by="id">
     <li class=["row", row.id === selected && "active"]>${row.id}</li>
   </for>
 </ul>

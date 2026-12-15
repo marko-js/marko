@@ -33,7 +33,6 @@ export type Signal<T = unknown, U extends Scope = Scope> = (
   scope: U,
   value: T,
 ) => void;
-type KeyedScopes = Map<unknown, BranchScope>;
 export type ClosureScopes = Set<Scope> & {
   [ClosureScopesProp.Changed]?: 1;
 };
@@ -206,9 +205,19 @@ export function _for_selector(
       const nextKey = (getValueScope ? getValueScope(ownerScope) : ownerScope)[
         ownerValueAccessor
       ];
-      const map = keyedScopes(ownerScope, scopeAccessor, mapAccessor);
+      const map = (ownerScope[mapAccessor] ||= new Map()) as Map<
+        unknown,
+        BranchScope
+      >;
+      if (!map.size) {
+        for (const scope of toArray(ownerScope[scopeAccessor] as BranchScope)) {
+          // As in loop reconciliation, an omitted key is the row index.
+          // Keys are unique, so the map size is the next index.
+          map.set(scope[AccessorProp.LoopKey] ?? map.size, scope);
+        }
+      }
       // An initially unselected loop has no previous row, even after resume.
-      if (map && (selectedOnly || prevKey in ownerScope)) {
+      if (selectedOnly || prevKey in ownerScope) {
         const prevScope = map.get(ownerScope[prevKey]);
         const nextScope = map.get(nextKey);
         if (prevScope !== nextScope) {
@@ -225,35 +234,13 @@ export function _for_selector(
       ownerScope[prevKey] = nextKey;
     }
   };
-  ownerSignal._ = (scope: Scope) => {
-    // Only a matching row needs its class added. The local let stores writes before rendering.
-    if (
-      !selectedOnly ||
-      scope[AccessorProp.Owner]![ownerValueAccessor] ===
-        scope[AccessorProp.LoopKey]
-    ) {
-      queueRender(scope, fn, SignalKey.Unkeyed);
-    }
-  };
+  // A local let stores writes before rendering. Skip unmatched new rows.
+  ownerSignal._ = (scope: Scope) =>
+    (selectedOnly &&
+      scope[AccessorProp.Owner]![ownerValueAccessor] !==
+        scope[AccessorProp.LoopKey]) ||
+    queueRender(scope, fn, SignalKey.Unkeyed);
   return ownerSignal;
-}
-
-function keyedScopes(
-  ownerScope: Scope,
-  scopeAccessor: string,
-  mapAccessor: string,
-): KeyedScopes | null {
-  const map = (ownerScope[mapAccessor] ||= new Map()) as KeyedScopes;
-  if (!map.size) {
-    for (const scope of toArray(ownerScope[scopeAccessor] as BranchScope)) {
-      const key = scope[AccessorProp.LoopKey];
-      if (key == null) {
-        return (ownerScope[mapAccessor] = null);
-      }
-      map.set(key, scope);
-    }
-  }
-  return map;
 }
 
 // Queued, a row the loop removes later in this update never renders; one it
