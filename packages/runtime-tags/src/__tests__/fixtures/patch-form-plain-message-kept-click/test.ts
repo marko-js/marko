@@ -5,7 +5,7 @@ function open(document: Document) {
   document.querySelector<HTMLButtonElement>(".open")!.click();
 }
 
-// The same message box, rendered by the client once a click opens it, keeps the sent text too.
+// A form opened on click also keeps its draft across a patch without a submission.
 export const config: TestConfig = {
   patches: true,
   steps: [{ messages: [] }, open, type, sent, keepsText],

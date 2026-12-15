@@ -16,8 +16,7 @@ export const keepsText = named(function assertSent(document: Document) {
 });
 export const sent = { messages: [{ id: 1, text: "hello" }] };
 
-// A plain message box keeps the sent text after the send, whose page lists the message:
-// no navigation resets a form.
+// A patch that lists a new message leaves the draft in an unsubmitted form alone.
 export const config: TestConfig = {
   patches: true,
   steps: [{ messages: [] }, type, sent, keepsText],
