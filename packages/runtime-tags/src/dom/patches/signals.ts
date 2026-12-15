@@ -113,7 +113,7 @@ export {
 // changed one on its owner (in the response `response` names).
 export const filledReferences: Record<
   string,
-  (owner: Scope, response?: Parameters<typeof readChanged>[2]) => unknown
+  (owner: Scope, response: Parameters<typeof readChanged>[2]) => unknown
 > = {};
 
 // Records a registration's filled references (`id read …`) under its id, which it returns.

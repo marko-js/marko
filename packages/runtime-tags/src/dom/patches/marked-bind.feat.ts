@@ -60,12 +60,12 @@ function resolveBoundFn(owner: Scope, entry: OwnerBound) {
     change?: unknown,
     fn?: unknown,
   ];
+  const response = renderData[RenderDataProp.PatchResponse];
   if (
     !bound[1] ||
-    (bound[0] !== renderData[RenderDataProp.PatchResponse] &&
-      filledReferences[registryId]?.(owner))
+    (bound[0] !== response && filledReferences[registryId]?.(owner, response))
   ) {
-    bound[0] = renderData[RenderDataProp.PatchResponse];
+    bound[0] = response;
     bound[1] = (_resumed[registryId] as (owner: Scope) => unknown)(owner);
   }
   return bound[1];

@@ -430,7 +430,7 @@ export function assignGlobals(
 export function readChanged(
   scope: Scope,
   reads: string,
-  response = renderData[RenderDataProp.PatchResponse],
+  response: PatchResponse | undefined,
 ) {
   for (let end = reads.length, start; ~end; end = start) {
     let owner = scope;

@@ -3,7 +3,7 @@
     "template.marko.page.mjs": {
       "total": {
         "min": 11376,
-        "brotli": 5031
+        "brotli": 5036
       },
       "files": {
         "tags/color-picker-header/index.marko": 144,
