@@ -1677,7 +1677,7 @@ function reachesBoundHolder(
         reached,
         (part) =>
           test(part, part.section.program === program, expr) ||
-          someBindingRead(part, isDynamicTagInput) ||
+          someBindingRead(part, isStatelessDynamicTagInput) ||
           someDirectAlias(part, (alias) =>
             someDerivedRead(
               alias,
@@ -1720,11 +1720,10 @@ export function getClosureRenderGroups(closure: Binding, section: Section) {
 
 // The client renders a dynamic tag that reads client state. A patch sends the other inputs.
 export function isStatelessDynamicTagInput(expr: t.NodeExtra) {
-  return isDynamicTagInput(expr) && !hasClientState(getSourcesForExpr(expr));
-}
-
-function isDynamicTagInput(expr: t.NodeExtra) {
-  return expr.tagNameType === TagNameType.DynamicTag;
+  return (
+    expr.tagNameType === TagNameType.DynamicTag &&
+    !hasClientState(getSourcesForExpr(expr))
+  );
 }
 
 function toCanonical(binding: Binding) {
