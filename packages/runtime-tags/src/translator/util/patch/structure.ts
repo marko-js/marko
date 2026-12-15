@@ -109,7 +109,7 @@ export function derivesRenderedContent(read: ReferencedExtra) {
 }
 
 // A read rendering the content where a patch may too: outside stateful structure.
-function isPatchedContentSite(read: ReferencedExtra) {
+function isContentSiteWithoutState(read: ReferencedExtra) {
   return isContentRender(read) && !isStatefulRead(read);
 }
 
@@ -119,8 +119,8 @@ export const getStatefulConsumers = createPassMemo(
   (section: Section): "some" | "every" | undefined => {
     const { derives } = section;
     if (!derives || !someReaches(derives, reachesStatefulRead)) return;
-    return some(section.renderedBy, isPatchedCall) ||
-      some(derives.binding, reachesPatchedContentSite, derives.properties)
+    return some(section.renderedBy, isCallOutsideStatefulStructure) ||
+      some(derives.binding, reachesContentSiteWithoutState, derives.properties)
       ? "some"
       : "every";
   },
@@ -135,11 +135,12 @@ const reachesStatefulRead = createPassMemo(
   false,
 );
 
-export function reachesPatchedContentSite(
+export function reachesContentSiteWithoutState(
   part: Binding,
   properties: Opt<string> | true,
 ) {
-  return getContentSiteParams(getWalkKey(part, properties)).patchedContentSites;
+  return getContentSiteParams(getWalkKey(part, properties))
+    .hasContentSiteWithoutState;
 }
 
 // Content no patch creates: at every content site rendering it, a `<let>` passed through each
@@ -149,8 +150,8 @@ function isStatefulAtEveryContentSite(section: Section) {
   return (
     !!derives &&
     isPatch() &&
-    !some(section.renderedBy, isPatchedCall) &&
-    some(derives.binding, reachesPatchedContentSite, derives.properties) &&
+    !some(section.renderedBy, isCallOutsideStatefulStructure) &&
+    some(derives.binding, reachesContentSiteWithoutState, derives.properties) &&
     (derives.exprs
       ? every(derives.binding, isLetPassedAtEveryContentSite, derives)
       : !some(derives.binding, hasContentSiteParams, derives.properties))
@@ -181,7 +182,7 @@ function isLetPassed(
 
 interface ContentSiteParams {
   /** Whether the content reaches a content site a patch may render. */
-  patchedContentSites: boolean;
+  hasContentSiteWithoutState: boolean;
   /** Per such content site, the params any of which a `<let>` selects it by, in the
    * template's terms (`UNSELECTED` where none can); none where a `<let>` selects every one. */
   paramSets: SortedOpt<Sources>;
@@ -201,14 +202,14 @@ const UNSELECTED: Sources = {
 };
 
 const NO_CONTENT_SITES: ContentSiteParams = {
-  patchedContentSites: false,
+  hasContentSiteWithoutState: false,
   paramSets: undefined,
 };
 
 // The cycle answer: a binding and path asked again past a call is a body passing the content
 // to itself, whose inner content site the client renders only where that call is selected.
 const CYCLE_CONTENT_SITES: ContentSiteParams = {
-  patchedContentSites: false,
+  hasContentSiteWithoutState: false,
   paramSets: undefined,
 };
 
@@ -218,7 +219,7 @@ const getContentSiteParams = createPassMemo(
   ([binding, path]: [Binding, Opt<string> | true]): ContentSiteParams => {
     if (isLeftOut(binding, path)) return NO_CONTENT_SITES;
     const walk: ContentSiteParamsWalk = {
-      patchedContentSites: false,
+      hasContentSiteWithoutState: false,
       paramSets: undefined,
       read: undefined,
     };
@@ -231,8 +232,8 @@ const getContentSiteParams = createPassMemo(
 const CONTENT_SITES_STEP: Step<ContentSiteParamsWalk> = {
   land(walk, read) {
     walk.read = read;
-    if (isPatchedContentSite(read)) {
-      walk.patchedContentSites = true;
+    if (isContentSiteWithoutState(read)) {
+      walk.hasContentSiteWithoutState = true;
       walk.paramSets = sourcesUtil.union(
         walk.paramSets,
         getSelectingParamsAround(read.section),
@@ -244,7 +245,7 @@ const CONTENT_SITES_STEP: Step<ContentSiteParamsWalk> = {
   // it on, or a branch around the call selects it (none needed in stateful structure).
   reach(walk, binding, path, exprs) {
     const reached = getContentSiteParams(getWalkKey(binding, path));
-    walk.patchedContentSites ||= reached.patchedContentSites;
+    walk.hasContentSiteWithoutState ||= reached.hasContentSiteWithoutState;
     if (!exprs) {
       walk.paramSets = sourcesUtil.union(walk.paramSets, reached.paramSets);
       return;
@@ -340,7 +341,7 @@ function someReaches(
   return some(binding, (part) => reaches(getWalkKey(part, properties)));
 }
 
-function isPatchedCall(call: KnownTagExtra) {
+function isCallOutsideStatefulStructure(call: KnownTagExtra) {
   return !inStatefulStructure(call.childScopeBinding.section);
 }
 

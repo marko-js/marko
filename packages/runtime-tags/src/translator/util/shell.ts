@@ -36,7 +36,7 @@ import {
   runsSubscribersByWrite,
 } from "./patch/refresh";
 import {
-  reachesPatchedContentSite,
+  reachesContentSiteWithoutState,
   inStatefulStructure,
   isStatefulStructure,
   patchFillsSection,
@@ -254,7 +254,7 @@ function passesFilledFn(read: ReferencedExtra, reader: Binding) {
 function passesBoundValueToContent(tag: t.MarkoTagExtra, binding: Binding) {
   return (
     tag.childSection &&
-    (reachesPatchedContentSite(binding, true) ||
+    (reachesContentSiteWithoutState(binding, true) ||
       getParamGroupSources(tag)?.some(
         ({ sources, params, exprs }) =>
           sources &&
