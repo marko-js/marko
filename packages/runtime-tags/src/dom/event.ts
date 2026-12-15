@@ -51,22 +51,28 @@ function handleDelegated(ev: GlobalEventHandlersEventMap[EventNames]) {
 
   let close: undefined | (() => void);
   while (target) {
-    if (openDispatch && (target as any)[1 + ev.type]) {
-      close ||= openDispatch(ev);
-      try {
-        (target as any)[1 + ev.type](ev, target);
-      } catch (error) {
-        close?.();
-        throw error;
-      }
-    } else {
-      (target as any)[1 + ev.type]?.(ev, target);
-    }
+    if (openDispatch && (target as any)[1 + ev.type])
+      dispatchWithActions(target, ev, (close ||= openDispatch(ev)));
+    else (target as any)[1 + ev.type]?.(ev, target);
     target = ev.bubbles && !ev.cancelBubble && target.parentNode;
   }
   close?.();
 
   if (MARKO_DEBUG) {
     delete (ev as any).currentTarget;
+  }
+}
+
+// A throwing handler must end its dispatch before another action can start.
+function dispatchWithActions(
+  target: ParentNode,
+  ev: Event,
+  close?: () => void,
+) {
+  try {
+    (target as any)[1 + ev.type](ev, target);
+  } catch (error) {
+    close?.();
+    throw error;
   }
 }
