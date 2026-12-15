@@ -4,7 +4,6 @@ import {
   AccessorProp,
   type BranchScope,
   PatchKey,
-  RendererProp,
   type Scope,
   SignalKey,
 } from "../../common/types";
@@ -27,25 +26,30 @@ import { getContent } from "./shells";
 declare module "./apply" {
   interface PatchValues {
     // `0` where the server caught a rejection of a promise the page settles.
-    [PatchKey.Catch]: Scope | 0;
+    [PatchKey.Catch]: [Scope, string] | 0;
   }
 }
 
-// A patch creates a `@catch` from its shell and its patch, which stands in for the unsent
-// error; the try's catch content names the shell (an empty `@catch`, its own renderer).
+// A new response can retry a caught body. A later flush of the same
+// response never retries a body the page already caught.
+patchers[PatchKey.TryBody] = (scope, accessor, ids) => {
+  if (!scope[AccessorPrefix.BranchScopes + accessor][AccessorProp.CatchContent])
+    setupPatchers[PatchKey.TryBody]!(scope, accessor, ids);
+};
+
+// Each server error creates its own catch, including consecutive failures.
 patchers[PatchKey.Catch] = withBranches((scope, accessor, value) => {
   const link = AccessorPrefix.BranchScopes + accessor;
   const tryBranch = scope[link] as BranchScope;
-  // A caught try keeps the `@catch` it shows; one showing its body shows none for a
-  // rejection of a promise the page settles (`0`), so the URL loads.
-  if (tryBranch[AccessorProp.CatchContent]) {
-    if (!value) {
+  // The page owns the promise. Only a catch it already shows can take this rejection.
+  if (!value) {
+    if (tryBranch[AccessorProp.CatchContent])
       throw MARKO_DEBUG
         ? new Error(
             "The server caught a rejection of a promise this page settles, whose `@catch` the page does not show: the page loads the URL as a document instead.",
           )
         : 0;
-    }
+  } else {
     // As `renderCatch` does: a try showing its `@placeholder` is destroyed, its await
     // counter zeroed, and the catch takes the placeholder's place.
     if (tryBranch[AccessorProp.PlaceholderBranch]) {
@@ -56,13 +60,13 @@ patchers[PatchKey.Catch] = withBranches((scope, accessor, value) => {
     setBranch(
       scope,
       accessor,
-      getContent(tryBranch[AccessorProp.CatchContent]()[RendererProp.Id])!,
+      getContent(value[1])!,
       (global, renderer, scope, parentNode) => {
         // Its patch fills the `@catch` before it connects, linked first as a created
         // branch is (`patches/branch`), as a client render sets one up with its error.
         withCreating(
           patchScope,
-          value,
+          value[0],
           (scope[link] = createAndSetupBranch(
             global,
             renderer,

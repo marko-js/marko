@@ -41,6 +41,7 @@ import { getTryCatchId, getTryPlaceholderId } from "../util/shell";
 import {
   addValue,
   getSignal,
+  getResumeRegistryId,
   trimEmptyArgs,
   writeHTMLResumeStatements,
 } from "../util/signals";
@@ -188,6 +189,9 @@ export default {
             t.stringLiteral(getTryPlaceholderId(bodySection)!)) ||
             absentArg(0),
           catchTag && t.stringLiteral(getTryCatchId(bodySection)!),
+          isPatch() &&
+            catchTag &&
+            t.stringLiteral(getResumeRegistryId(bodySection, "content")),
         ];
 
         replaceWithStatements(tag, [

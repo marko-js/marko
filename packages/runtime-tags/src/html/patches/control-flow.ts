@@ -568,8 +568,7 @@ export function _await<T>(
   );
 }
 
-// A patch pairs the try's body with the live branch, where a created scope's shell
-// built it (`key=id…`), and a body that throws writes its catch.
+// A successful response can replace a catch with its body.
 export function _try(
   scopeId: number,
   accessor: Accessor,
@@ -578,6 +577,7 @@ export function _try(
   catchContent?: ServerRenderer,
   placeholderId?: string,
   catchId?: string,
+  bodyId?: string,
 ) {
   const state = getState();
   // Its catch renders at its depth: a throw skips the pops of the calls it
@@ -599,23 +599,14 @@ export function _try(
     );
   }
   const branchId = _peek_scope_id();
-  // In its branch, the body's own setup rides its shell; it is creatable
-  // only where the try's scope is.
-  const creatable = inCreatable();
-  const branchContent = creatable
-    ? content
-    : () => withPairedBranchId(branchId, content);
-  // A try with a catch marks its entry, so one the page caught leaves its body: a
-  // scope the flush may create can pair instead.
   linkBranch(state, scopeId, accessor, branchId, catchContent && 1);
-  // The client renders `@placeholder` by its module's renderer and a flush creates
-  // `@catch` by its entry, so nothing reorders and no renderers are written.
   if (catchContent) {
     // Its patch links unless the body threw as it rendered, so a body that
     // throws leaves its patch out (or voids the entry it pended in).
     const body = openScopePatch(state, branchId);
     let caught = false;
     let returned = false;
+    const branchContent = () => withBranchId(branchId, content);
     tryBoundary(branchContent, catchContent, branchId, NOOP, (err) => {
       getIds().depth = depth;
       caught = true;
@@ -639,10 +630,21 @@ export function _try(
     });
     returned = true;
     // A body still pending here links too, even one that later throws.
-    if (!caught) linkScopePatch(state, branchId, body);
+    if (!caught) {
+      shipShell(state, bodyId);
+      const ids = patchTreeNode(state, [bodyId!, catchId!]);
+      if (placeholderId) ids.push(placeholderId);
+      writePatchEntry(state, scopeId, PatchKey.TryBody + accessor, ids);
+      linkScopePatch(state, branchId, body);
+    }
   } else {
     // Its body's own boundary passes a throw on to the enclosing `<try>`.
-    tryBoundary(branchContent, catchContent, branchId, NOOP);
+    tryBoundary(
+      inCreatable() ? content : () => withPairedBranchId(branchId, content),
+      catchContent,
+      branchId,
+      NOOP,
+    );
   }
 }
 
@@ -661,7 +663,7 @@ function writeCatch(
   linkBranch(state, scopeId, accessor, catchBranchId);
   const patch = openScopePatch(state, catchBranchId);
   withBranchId(catchBranchId, withUnpatched, catchContent, err);
-  return patch;
+  return patchTreeNode(state, [patch, catchId]);
 }
 
 // Each row enters its key, with no closure per loop: a loop renders its rows

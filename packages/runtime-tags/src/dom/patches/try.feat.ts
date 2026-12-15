@@ -32,8 +32,8 @@ installSetupEntry(
   },
 );
 
-// A try with a `@catch` sends `[patch, 1]`: a caught one (no `CatchContent`) keeps its
-// `@catch` until the try is created anew, so its body's entry applies nothing.
+// A try sends its setup once. A later body entry cannot replace a catch
+// the page showed while this response was streaming.
 const applyChild = patchers[PatchKey.Child]!;
 patchers[PatchKey.Child] = (scope, link, value) => {
   if (Array.isArray(value))
