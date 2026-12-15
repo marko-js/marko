@@ -11,7 +11,7 @@ import {
 } from "../common/types";
 import * as Mark from "./constants/mark";
 import { forInBy, forOfBy, forStepBy } from "./for";
-import { portalsEnabled } from "./portal";
+import { portalsEnabled, PortalWrites } from "./portal";
 import { flushBoundaryPortalUndo } from "./portal-stream";
 import { register } from "./serializer";
 import type { ServerRenderer } from "./template";
@@ -26,7 +26,6 @@ import {
   type AsyncContent,
   Boundary,
   Chunk,
-  concatScripts,
   deferBranchStart,
   enterShowContext,
   exitShowContext,
@@ -706,8 +705,6 @@ export function tryBoundary(
       }
 
       const streamed = !chunk.catchRange;
-      const portalUndo =
-        portalsEnabled && flushBoundaryPortalUndo(bodyBoundary, state);
       const catchChunk = chunk.fork(boundary, null);
       chunk.catchRange = null;
       if (!renderersAtSettle) catchChunk.render(clearTryRenderers, branchId);
@@ -718,17 +715,13 @@ export function tryBoundary(
       // A throw in the catch reached the enclosing `<try>`, whose catch cut this one.
       if (boundary.aborted) return;
       // A reordered catch names the try's branch for the client to adopt it into.
-      if (bodyEnd.consumed || !inOrder) {
-        catchChunk.reorderBranch = branchId;
+      if (bodyEnd.consumed || !inOrder) catchChunk.reorderBranch = branchId;
+      if (portalsEnabled) {
+        const undo = flushBoundaryPortalUndo(bodyBoundary, state);
+        if (undo) (catchChunk.portals ||= new PortalWrites()).undo = undo;
       }
 
       if (bodyEnd.consumed) {
-        if (portalUndo) {
-          catchChunk.portalUndo = concatScripts(
-            portalUndo,
-            catchChunk.portalUndo,
-          );
-        }
         catchChunk.reorderId = reorderId;
         state.reorder(catchChunk);
       } else {
@@ -754,22 +747,8 @@ export function tryBoundary(
             ? ""
             : state.mark(Mark.Placeholder, reorderId) + endMarker;
         cut.scripts = cut.effects = cut.lastEffect = "";
-        if (portalsEnabled) {
-          cut.portalUndo = "";
-          cut.portals = undefined;
-          cut.portalBodies = null;
-        }
+        if (portalsEnabled) cut.portals = undefined;
         cut.placeholder = cut.reorderId = cut.catchRange = null;
-        if (portalUndo) {
-          if (!inOrder) {
-            reorder!.portalUndo = concatScripts(
-              portalUndo,
-              reorder!.portalUndo,
-            );
-          } else if (streamed) {
-            cut.portalUndo = portalUndo;
-          }
-        }
         cut.deferredReorder = reorder;
         if (inOrder) catchChunk.next = bodyNext;
       }

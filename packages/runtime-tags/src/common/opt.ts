@@ -42,6 +42,9 @@ export function push<T>(opt: Opt<T>, item: T): OneMany<T> {
     : item;
 }
 
+export function concat<T>(opt: T[], other: Opt<T>): T[];
+export function concat<T>(opt: Opt<T>, other: T[]): T[];
+export function concat<T>(opt: Opt<T>, other: Opt<T>): Opt<T>;
 export function concat<T>(opt: Opt<T>, other: Opt<T>): Opt<T> {
   if (!opt) return other;
   if (!other) return opt;

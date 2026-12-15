@@ -14,7 +14,7 @@ import {
   toDelimitedString,
 } from "../common/helpers";
 import { PORTAL_BRANCH_REGISTER_ID } from "../common/meta";
-import { concat, push } from "../common/opt";
+import { concat, type Opt, push } from "../common/opt";
 import { type Accessor, AccessorProp, ResumeSymbol } from "../common/types";
 import { _escape_script } from "./content";
 import { toAccess } from "./serializer";
@@ -25,6 +25,7 @@ import {
   _scope_id,
   _script,
   Chunk,
+  concatScripts,
   getContext,
   isInResumedBranch,
   kBranchId,
@@ -44,6 +45,27 @@ export let portalsEnabled: 1 | undefined;
 function withPortals<T>(fn: T) {
   portalsEnabled = 1;
   return fn;
+}
+
+// Writes follow their chunk through forks, lazy channels and reorders.
+// Only a chunk with external work allocates this record.
+export class PortalWrites {
+  ops?: Map<string, PortalOps>;
+  bodies: Opt<Chunk>;
+  undo = "";
+  entry?: PortalOps;
+}
+
+export function mergePortals(
+  before: PortalWrites | undefined,
+  after: PortalWrites | undefined,
+) {
+  if (!before) return after;
+  if (!after) return before;
+  before.ops = mergePortalMaps(before.ops, after.ops);
+  before.bodies = concat(before.bodies, after.bodies);
+  before.undo = concatScripts(before.undo, after.undo);
+  return before;
 }
 
 export interface PortalOps {
@@ -76,13 +98,14 @@ export function portalTargetExpr(target: string) {
 }
 
 function getOps(target: string): PortalOps {
-  const map = ($chunk.portals ||= new Map());
+  const portals = ($chunk.portals ||= new PortalWrites());
+  const map = (portals.ops ||= new Map());
   // A streamed owner must be independently dismissible. A scope can own
   // several portals but their lifetime ends together.
   if ($chunk.boundary.withinCatch || getContext(kInPlaceholder)) {
-    if ($chunk.portalEntry) return $chunk.portalEntry;
+    if (portals.entry) return portals.entry;
     const owner = $chunk.boundary.state.nextReorderId();
-    const entry = ($chunk.portalEntry = { target, owner });
+    const entry = (portals.entry = { target, owner });
     map.set("\0" + owner, entry);
     return entry;
   }
@@ -118,17 +141,9 @@ export function mergePortalMaps(
             assertAvailable(destOps, "attribute", name);
       }
       if (srcOps.classes)
-        destOps.classes = concat(destOps.classes, srcOps.classes) as string[];
-      if (srcOps.styles)
-        destOps.styles = concat(
-          destOps.styles,
-          srcOps.styles,
-        ) as typeof srcOps.styles;
-      if (srcOps.attrs)
-        destOps.attrs = concat(
-          destOps.attrs,
-          srcOps.attrs,
-        ) as typeof srcOps.attrs;
+        destOps.classes = concat(destOps.classes, srcOps.classes);
+      if (srcOps.styles) destOps.styles = concat(destOps.styles, srcOps.styles);
+      if (srcOps.attrs) destOps.attrs = concat(destOps.attrs, srcOps.attrs);
     }
   }
   return dest;
@@ -304,7 +319,7 @@ function addPortalClasses(target: string, tokens: string[]) {
   const ops = getOps(target);
   if (MARKO_DEBUG)
     for (const name of tokens) assertAvailable(ops, "class", name);
-  ops.classes = concat(ops.classes, tokens) as string[];
+  ops.classes = concat(ops.classes, tokens);
 }
 
 export const _portal_class_item = /*@__PURE__*/ withPortals(
@@ -426,8 +441,8 @@ export const _portal_resume = /*@__PURE__*/ withPortals(function _portal_resume(
       } else if (scopeProps[k]) (nonEmpty ||= {})[k] = scopeProps[k];
     }
   }
-  const entry = $chunk.portalEntry;
-  $chunk.portalEntry = undefined;
+  const entry = $chunk.portals?.entry;
+  if (entry) $chunk.portals!.entry = undefined;
   if (removable && registryId && (hasWork || writeForUpdate)) {
     if (entry) entry.owner = scopeId + "";
     if (nonEmpty) _scope(scopeId, nonEmpty);
@@ -498,11 +513,13 @@ export const _portal_body = /*@__PURE__*/ withPortals(function _portal_body(
     }
   }
 
-  chunk.portalBodies = push(chunk.portalBodies, portalChunk);
+  const portals = (chunk.portals ||= new PortalWrites());
+  portals.bodies = push(portals.bodies, portalChunk);
   // A synchronous nested portal appends immediately after its parent.
-  if (portalChunk.portalBodies) {
-    chunk.portalBodies = concat(chunk.portalBodies, portalChunk.portalBodies);
-    portalChunk.portalBodies = null;
+  const nested = portalChunk.portals;
+  if (nested?.bodies) {
+    portals.bodies = concat(portals.bodies, nested.bodies);
+    nested.bodies = undefined;
   }
 });
 

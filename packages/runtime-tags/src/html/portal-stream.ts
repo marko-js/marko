@@ -1,7 +1,9 @@
-import { concat, type Opt, toArray } from "../common/opt";
+import { concat, type OneMany, type Opt, toArray } from "../common/opt";
 import * as Mark from "./constants/mark";
 import {
   mergePortalMaps,
+  mergePortals,
+  type PortalWrites,
   mergePortalUndo,
   type PortalOps,
   portalTargetExpr,
@@ -33,24 +35,9 @@ export interface PendingTry {
   bodyPortals?: Opt<Chunk>;
 }
 
-export function appendOptToArray(arr: Chunk[] | null, opt: Opt<Chunk>) {
-  arr ||= [];
-  if (Array.isArray(opt)) {
-    for (let i = 0; i < opt.length; i++) arr.push(opt[i]);
-  } else if (opt) {
-    arr.push(opt);
-  }
-  return arr;
-}
-
-function hasPortalResumeOrAsync(portals: Opt<Chunk>): boolean {
+function hasPortalResumeOrAsync(portals: OneMany<Chunk>): boolean {
   for (const portalChunk of toArray(portals)) {
-    if (
-      !portalChunk ||
-      !portalChunk.portalTarget ||
-      portalChunk.boundary.aborted
-    )
-      continue;
+    if (!portalChunk.portalTarget || portalChunk.boundary.aborted) continue;
     if (portalChunk.boundary.withinCatch) return true;
     for (let cur: Chunk | null = portalChunk; cur; cur = cur.next) {
       if (
@@ -59,7 +46,7 @@ function hasPortalResumeOrAsync(portals: Opt<Chunk>): boolean {
         cur.effects ||
         cur.scripts ||
         cur.deferredReady ||
-        (cur.portalBodies && hasPortalResumeOrAsync(cur.portalBodies))
+        (cur.portals?.bodies && hasPortalResumeOrAsync(cur.portals.bodies))
       ) {
         return true;
       }
@@ -68,17 +55,21 @@ function hasPortalResumeOrAsync(portals: Opt<Chunk>): boolean {
   return false;
 }
 
-export function recordFlushedPortals(
-  boundary: Boundary,
-  portals: Map<string, PortalOps>,
+export function takeFlushedPortals(
+  before: PortalWrites | undefined,
+  chunk: Chunk,
 ) {
-  for (
-    let b: Boundary | undefined = boundary;
-    b && b.withinCatch;
-    b = b.parent
-  ) {
-    b.flushedPortals = mergePortalUndo(b.flushedPortals, portals);
+  const writes = chunk.portals;
+  if (writes?.ops) {
+    for (
+      let b: Boundary | undefined = chunk.boundary;
+      b?.withinCatch;
+      b = b.parent
+    )
+      b.flushedPortals = mergePortalUndo(b.flushedPortals, writes.ops);
   }
+  chunk.portals = undefined;
+  return mergePortals(before, writes);
 }
 
 export function recordFlushedPortalBody(boundary: Boundary, id: string) {
@@ -112,9 +103,7 @@ export function markPortalPlaceholder(
   const reorderId = body.reorderId!;
   const { effects } = chunk;
   const prevPortals = chunk.portals;
-  const prevPortalBodies = chunk.portalBodies;
   chunk.portals = undefined;
-  chunk.portalBodies = null;
   const pending: PendingTry = {
     id: reorderId,
     boundary: body.boundary,
@@ -131,10 +120,10 @@ export function markPortalPlaceholder(
     ),
   );
   if (end !== chunk || chunk.boundary.aborted) return end;
-  let placeholderUndoPortals = mergePortalUndo(undefined, chunk.portals);
-  chunk.portals = mergePortalMaps(prevPortals, chunk.portals);
-  const placeholderBodies = chunk.portalBodies;
-  chunk.portalBodies = concat(prevPortalBodies, placeholderBodies);
+  const writes = chunk.portals as PortalWrites | undefined;
+  let placeholderUndoPortals = mergePortalUndo(undefined, writes?.ops);
+  const placeholderBodies = writes?.bodies;
+  chunk.portals = mergePortals(prevPortals, writes);
   let placeholderBodyIds: string[] | undefined;
   let trackedBodies: Chunk[] | undefined;
   if (placeholderBodies) {
@@ -148,11 +137,11 @@ export function markPortalPlaceholder(
         if (tail.portals) {
           placeholderUndoPortals = mergePortalUndo(
             placeholderUndoPortals,
-            tail.portals,
+            tail.portals.ops,
           );
         }
-        if (tail.portalBodies) {
-          for (const nested of toArray(tail.portalBodies)) {
+        if (tail.portals?.bodies) {
+          for (const nested of toArray(tail.portals.bodies)) {
             markPlaceholderBody(nested);
           }
         }
@@ -180,9 +169,8 @@ export function markPortalPlaceholder(
 }
 
 export function collectPortalBodies(chunk: Chunk, state: State) {
-  if (!chunk.portalBodies && !state.heldPortalBodies) return;
-  const bodies = concat(state.heldPortalBodies, chunk.portalBodies)!;
-  chunk.portalBodies = undefined;
+  const bodies = concat(state.heldPortalBodies, chunk.portals?.bodies);
+  if (!bodies) return;
   if (chunk.async) {
     state.heldPortalBodies = bodies;
     return;
@@ -249,16 +237,17 @@ export function flushPortalReorder(
   reorderedChunk: Chunk,
   reorderId: string,
   async: boolean,
-  reorderPortals: Map<string, PortalOps> | undefined,
-  reorderPortalUndo: string,
-  collectedPortalBodies: Opt<Chunk>,
+  writes: PortalWrites | undefined,
 ) {
   const { runtimePrefix } = state;
   const { ownTry } = reorderedChunk;
-  let portalScripts = concatScripts(
-    reorderPortalUndo,
-    reorderPortals ? serializePortalOps(reorderPortals, state) : "",
-  );
+  let collectedPortalBodies = writes?.bodies;
+  let portalScripts = writes
+    ? concatScripts(
+        writes.undo,
+        writes.ops ? serializePortalOps(writes.ops, state) : "",
+      )
+    : "";
   // The walker commits a placeholder's reorders together. Hold external
   // writes on that same try until its last hole is ready.
   if (ownTry) {
@@ -345,16 +334,11 @@ export function writeStaticPortals(
     let bodyHTML = "";
     for (let cur: Chunk | null = portalChunk; cur; cur = cur.next) {
       bodyHTML += cur.html;
-      if (cur.portals) {
-        staticPortalsOps = mergePortalMaps(staticPortalsOps, cur.portals);
-        cur.portals = undefined;
-      }
-      if (cur.portalBodies) {
-        for (const nested of toArray(cur.portalBodies)) {
+      if (cur.portals?.ops)
+        staticPortalsOps = mergePortalMaps(staticPortalsOps, cur.portals.ops);
+      if (cur.portals?.bodies)
+        for (const nested of toArray(cur.portals.bodies))
           staticPortals.push(nested);
-        }
-        cur.portalBodies = null;
-      }
     }
     if (targets[targets.length - 1] !== portalChunk.portalTarget) {
       html += targets.length ? "</t><t hidden>" : "<t hidden>";

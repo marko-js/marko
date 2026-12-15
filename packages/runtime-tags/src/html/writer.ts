@@ -25,18 +25,17 @@ import {
   WALKER_RUNTIME_CODE,
 } from "./inlined-runtimes.debug";
 import {
-  mergePortalMaps,
-  type PortalOps,
+  mergePortals,
+  type PortalWrites,
   portalsEnabled,
   serializePortalOps,
 } from "./portal";
 import {
-  appendOptToArray,
   collectPortalBodies,
   flushPortalReorder,
   markPortalPlaceholder,
   type PendingTry,
-  recordFlushedPortals,
+  takeFlushedPortals,
   recordFlushedPortalBody,
   PortalTargets,
   writeStaticPortals,
@@ -619,17 +618,9 @@ export function writeWaitReady(
 
   if (body === bodyEnd) {
     chunk.writeHTML(body.html);
-    if (portalsEnabled && body.portalUndo) {
-      chunk.portalUndo = concatScripts(chunk.portalUndo, body.portalUndo);
-      body.portalUndo = "";
-    }
     if (portalsEnabled && body.portals) {
-      chunk.portals = mergePortalMaps(chunk.portals, body.portals);
+      chunk.portals = mergePortals(chunk.portals, body.portals);
       body.portals = undefined;
-    }
-    if (portalsEnabled && body.portalBodies) {
-      chunk.portalBodies = concat(chunk.portalBodies, body.portalBodies);
-      body.portalBodies = null;
     }
     body.deferOwnReady();
     chunk.deferredReady = push(chunk.deferredReady, body);
@@ -1012,12 +1003,9 @@ export class Chunk {
   public consumed = false;
   public reorderId: string | null = null;
   declare portalGuard?: string;
-  declare portalEntry?: PortalOps;
   declare portalWalk?: boolean;
   declare portalTarget?: string | null;
-  declare portalUndo: string;
-  declare portals?: Map<string, PortalOps>;
-  declare portalBodies: Opt<Chunk>;
+  declare portals?: PortalWrites;
   // The branch its reorder's content joins when its id does not name it: a
   // `@catch`'s try branch, or the branch around a hole in another reorder.
   public reorderBranch = 0;
@@ -1090,19 +1078,11 @@ export class Chunk {
     this.html += chunk.html;
     this.effects = concatEffects(this.effects, chunk.effects);
     this.scripts = concatScripts(this.scripts, chunk.scripts);
-    if (portalsEnabled && chunk.portalUndo) {
-      this.portalUndo = concatScripts(this.portalUndo, chunk.portalUndo);
-      chunk.portalUndo = "";
-    }
     this.lastEffect = chunk.lastEffect || this.lastEffect;
     this.deferredReady = concat(this.deferredReady, chunk.takeDeferredReady());
     if (portalsEnabled && chunk.portals) {
-      this.portals = mergePortalMaps(this.portals, chunk.portals);
+      this.portals = mergePortals(this.portals, chunk.portals);
       chunk.portals = undefined;
-    }
-    if (portalsEnabled && chunk.portalBodies) {
-      this.portalBodies = concat(this.portalBodies, chunk.portalBodies);
-      chunk.portalBodies = null;
     }
   }
 
@@ -1143,12 +1123,12 @@ export class Chunk {
           continue restart;
         }
         if (cur.deferredReorder) (reorders ||= []).push(cur.deferredReorder);
-        if (portalsEnabled && cur.portalBodies) {
-          reorders = appendOptToArray(reorders, cur.portalBodies);
+        if (portalsEnabled && cur.portals?.bodies) {
+          reorders = concat(reorders || [], cur.portals.bodies);
         }
       }
       if (portalsEnabled && state.heldPortalBodies) {
-        reorders = appendOptToArray(reorders, state.heldPortalBodies);
+        reorders = concat(reorders || [], state.heldPortalBodies);
       }
 
       // Then the reorders the walk streams, in the order it takes them.
@@ -1281,9 +1261,7 @@ export class Chunk {
     let html = "";
     let effects = "";
     let scripts = "";
-    let portalUndo = "";
-    let portals: Map<string, PortalOps> | undefined;
-    let portalBodies: Opt<Chunk> = null;
+    let portals: PortalWrites | undefined;
     // The chunk ending the effects of one boundary that `effects` holds.
     let effectsEnd: Chunk | undefined;
     let heldEffects = this.heldEffects;
@@ -1310,21 +1288,8 @@ export class Chunk {
         }
         scripts = concatScripts(scripts, cur.scripts);
       }
-      if (portalsEnabled && cur.portalUndo) {
-        portalUndo = concatScripts(portalUndo, cur.portalUndo);
-        cur.portalUndo = "";
-      }
-      if (portalsEnabled && cur.portals) {
-        if (cur.boundary.withinCatch) {
-          recordFlushedPortals(cur.boundary, cur.portals);
-        }
-        portals = mergePortalMaps(portals, cur.portals);
-        cur.portals = undefined;
-      }
-      if (portalsEnabled && cur.portalBodies) {
-        portalBodies = concat(portalBodies, cur.portalBodies);
-        cur.portalBodies = null;
-      }
+      if (portalsEnabled && cur.portals)
+        portals = takeFlushedPortals(portals, cur);
       deferredReady = concat(deferredReady, cur.takeDeferredReady());
       cur.consumed = true;
       cur = cur.next;
@@ -1351,17 +1316,8 @@ export class Chunk {
     cur.deferredReady = concat(deferredReady, cur.deferredReady);
     cur.html = html + cur.html;
     cur.scripts = concatScripts(scripts, cur.scripts);
-    if (portalsEnabled && portalUndo) {
-      cur.portalUndo = concatScripts(portalUndo, cur.portalUndo);
-    }
-    if (portalsEnabled && cur.portals && cur.boundary.withinCatch) {
-      recordFlushedPortals(cur.boundary, cur.portals);
-    }
-    if (portalsEnabled && portals)
-      cur.portals = mergePortalMaps(portals, cur.portals);
-    if (portalsEnabled && portalBodies) {
-      cur.portalBodies = concat(portalBodies, cur.portalBodies);
-    }
+    if (portalsEnabled && (portals || cur.portals))
+      cur.portals = takeFlushedPortals(portals, cur);
     return cur;
   }
 
@@ -1500,11 +1456,8 @@ export class Chunk {
       ? ""
       : joinHeldEffects(this.takeHeldEffects(), this.effects);
     let { html, scripts } = this;
-    if (portalsEnabled && this.portalUndo) {
-      scripts = concatScripts(this.portalUndo, scripts);
-      this.portalUndo = "";
-    }
-
+    if (portalsEnabled && this.portals?.undo)
+      scripts = concatScripts(this.portals.undo, scripts);
     const staticPortals = portalsEnabled && collectPortalBodies(this, state);
 
     // A reorder streamed before leaves its adoption open until here when the
@@ -1557,9 +1510,7 @@ export class Chunk {
         // While in-order content holds them, one boundary's effects at a time.
         let effectsBoundary = reorderedChunk.boundary;
         let reorderScripts = "";
-        let reorderPortalUndo = "";
-        let reorderPortals: Map<string, PortalOps> | undefined;
-        let collectedPortalBodies: Opt<Chunk> = null;
+        let reorderPortals: PortalWrites | undefined;
         // A caught one streams empty, so the reorder around it still completes.
         let cur: Chunk | null = reorderedChunk.boundary.aborted
           ? null
@@ -1593,27 +1544,8 @@ export class Chunk {
           );
           cur.consumed = true;
           reorderHTML += cur.html;
-          if (portalsEnabled && cur.portalUndo) {
-            reorderPortalUndo = concatScripts(
-              reorderPortalUndo,
-              cur.portalUndo,
-            );
-            cur.portalUndo = "";
-          }
-          if (portalsEnabled && cur.portals) {
-            if (cur.boundary.withinCatch) {
-              recordFlushedPortals(cur.boundary, cur.portals);
-            }
-            reorderPortals = mergePortalMaps(reorderPortals, cur.portals);
-            cur.portals = undefined;
-          }
-          if (portalsEnabled && cur.portalBodies) {
-            collectedPortalBodies = concat(
-              collectedPortalBodies,
-              cur.portalBodies,
-            );
-            cur.portalBodies = null;
-          }
+          if (portalsEnabled && cur.portals)
+            reorderPortals = takeFlushedPortals(reorderPortals, cur);
           if (this.async && cur.effects && cur.boundary !== effectsBoundary) {
             if (reorderEffects) {
               holdReorderEffects(this, effectsBoundary, reorderEffects);
@@ -1650,21 +1582,13 @@ export class Chunk {
           cur = next;
         }
 
-        if (
-          portalsEnabled &&
-          (ownTry ||
-            reorderPortals ||
-            reorderPortalUndo ||
-            collectedPortalBodies)
-        ) {
+        if (portalsEnabled && (ownTry || reorderPortals)) {
           const external = flushPortalReorder(
             state,
             reorderedChunk,
             reorderId!,
             this.async,
             reorderPortals,
-            reorderPortalUndo,
-            collectedPortalBodies,
           );
           if (external) {
             scripts = concatScripts(scripts, external.scripts);
@@ -1743,12 +1667,14 @@ export class Chunk {
         html += bodies.html;
         moves = bodies.scripts;
       }
-      scripts = concatScripts(
-        scripts,
-        targets
-          ? targets.flush(state, this.portals, moves)
-          : serializePortalOps(this.portals!, state),
-      );
+      const ops = this.portals?.ops;
+      if (targets || ops)
+        scripts = concatScripts(
+          scripts,
+          targets
+            ? targets.flush(state, ops, moves)
+            : serializePortalOps(ops!, state),
+        );
       this.portals = undefined;
     }
 
@@ -1785,8 +1711,8 @@ function renderReorderPlaceholders(
     for (let cur: Chunk | null = reorder; cur; cur = cur.next) {
       if (cur.renderPlaceholder(reorder.boundary.state)) return false;
       if (cur.deferredReorder) (reorders ||= []).push(cur.deferredReorder);
-      if (portalsEnabled && cur.portalBodies) {
-        reorders = appendOptToArray(reorders, cur.portalBodies);
+      if (portalsEnabled && cur.portals?.bodies) {
+        reorders = concat(reorders || [], cur.portals.bodies);
       }
     }
   }
