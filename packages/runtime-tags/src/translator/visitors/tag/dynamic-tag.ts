@@ -14,11 +14,12 @@ import { ReservedId } from "../../../common/types";
 import { assertNoNativeAttrTags } from "../../util/assert";
 import { type Binding, BindingType, reserveId } from "../../util/bindings";
 import { setTagContentDerives } from "../../util/content-derives";
-import {
+import evaluate, {
   getKinds,
   getValueKind,
   isConfident,
   KIND_STRING,
+  KIND_TEMPLATE,
 } from "../../util/evaluate";
 import {
   generateUidIdentifier,
@@ -90,7 +91,7 @@ import {
   type Section,
   StructureKind,
 } from "../../util/sections";
-import { namesRegisteredTemplates, recordTagNameKind } from "../../util/shell";
+import { namesRegisteredTemplates } from "../../util/shell";
 import {
   addValue,
   getResumeRegistryId,
@@ -169,7 +170,6 @@ export default {
         ) {
           linkRuntimeFeature("patches/form-reset");
         }
-        recordTagNameKind(node.extra!, name);
       }
       // A class API template fails its own patch compile (`isTagsAPI`), so
       // only a legacy taglib `renderer` reaches here.
@@ -299,6 +299,12 @@ export default {
         // A tag client state names is the patch's to create alone: its entry
         // rides a created scope's setup, with the child entry of what it renders.
         onReasonsSettled(() => {
+          if (
+            tagExtra.passesFilledFn &&
+            getKinds(evaluate(node.name)) & KIND_TEMPLATE
+          ) {
+            linkRuntimeFeature("patches/marked-bind");
+          }
           if (keepsSeededMarker(tagSection, tagExtra)) {
             linkRuntimeFeature("patches/setup-child");
           }

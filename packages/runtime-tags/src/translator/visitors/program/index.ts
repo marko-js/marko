@@ -37,7 +37,11 @@ import { createScopeIdentifiers } from "../../util/scope-read";
 import { isSectionRendererElided } from "../../util/section-renderer";
 import { ensureBodySection, settleContent } from "../../util/sections";
 import { finalizeSetupWork } from "../../util/setup-work";
-import { linkKnownTagPatchEntries, linkPatchFills } from "../../util/shell";
+import {
+  linkKnownTagPatchEntries,
+  linkPatchFills,
+  recordPassedFilledFns,
+} from "../../util/shell";
 import { solveReasons } from "../../util/solve-reasons";
 import type { TemplateVisitor } from "../../util/visitors";
 import { compat } from "../tag/dynamic-tag";
@@ -140,6 +144,7 @@ export default {
         // What a page with this module links, once reasons and setup work settle:
         // the runtime features its patches apply through.
         if (isPatch()) {
+          recordPassedFilledFns();
           finalizeReasonsSettled();
           linkPatchFills();
           linkKnownTagPatchEntries();

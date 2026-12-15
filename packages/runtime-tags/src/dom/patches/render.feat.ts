@@ -20,9 +20,8 @@ declare module "./apply" {
   }
 }
 
-// A pending await can hold either render past the flush that queued it.
-// A filled intersection a scope renders where its group mixes, valued by the writes it depends
-// on: a live scope re-renders it once one changed, checked ahead of the scope's renders.
+// An await can delay both renders past the flush. Check the writes of
+// the response that queued them, even if another patch has started.
 patchers[PatchKey.Render] = (scope, id, reads) => {
   if (scope[AccessorProp.Gen] === runId) {
     (_resumed[id] as SignalFn)(scope);
