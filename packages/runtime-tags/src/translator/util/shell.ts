@@ -41,7 +41,7 @@ import {
   shellEffects,
   getClosureContents,
   getClosureRenderGroups,
-  isPatchedDynamicTagInput,
+  isDynamicTagInputWithoutState,
   mayHoldScopeBoundFn,
   writesConstantClosure,
 } from "./patch/writers";
@@ -223,7 +223,7 @@ declare module "@marko/compiler/dist/types" {
 export function recordPassedFilledFns() {
   for (const fn of referencesByFn.keys()) {
     const tag = getCanonicalExpr(fn.exprRoot);
-    if (isPatchedDynamicTagInput(tag) && getFilledReferences(fn)) {
+    if (isDynamicTagInputWithoutState(tag) && getFilledReferences(fn)) {
       tag.passesFilledFn = true;
     }
   }
