@@ -2,12 +2,24 @@
   class=select>select</button><!--M_$1 b--><button
   class=clear>clear</button><!--M_$1 c--><button
   class=prepend>prepend</button><!--M_$1 d-->
-<ul><!--M_}1 e--></ul>
+<ul>
+  <li class=row></li><!--M_$2 a-->
+  <li class=row>1</li><!--M_$3 a-->
+  <li class=row>2</li><!--M_$4 a--><!--M_}1 e 4 3 2-->
+</ul>
 <script>
   WALKER_RUNTIME("M")("_");
   M._.r = [_ => [1, {
-    f: [],
+    f: [{
+      id: ""
+    }, {
+      id: 1
+    }, {
+      id: 2
+    }],
     g: null
+  }, {
+    M: ""
   }], "a0 1"];
   M._.w()
 </script>

@@ -25,6 +25,12 @@ export const config: TestConfig = {
           return toggle.call(this, token, force);
         };
       }),
+      // The selector runs before the queued loop restores the omitted key 1.
+      click(".select"),
+      expectToggles(1),
+      click(".select"),
+      expectToggles(1),
+      click(".clear"),
       click(".fill"),
       expectToggles(0),
       click(".select"),

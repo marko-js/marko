@@ -1,4 +1,4 @@
-// size: 25674 (min) 9626 (brotli)
+// size: 25595 (min) 9585 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -640,8 +640,10 @@ function _for_selector(ownerLoopNodeAccessor, ownerValueAccessor, fn, getValueSc
     ownerSignal = (ownerScope) => {
       if (ownerScope.H < runId) {
         let nextKey = (getValueScope ? getValueScope(ownerScope) : ownerScope)[ownerValueAccessor],
-          map = keyedScopes(ownerScope, scopeAccessor, mapAccessor);
-        if (map && (selectedOnly || prevKey in ownerScope)) {
+          map = (ownerScope[mapAccessor] ||= /* @__PURE__ */ new Map());
+        if (!map.size)
+          for (let scope of toArray(ownerScope[scopeAccessor])) map.set(scope.M ?? map.size, scope);
+        if (selectedOnly || prevKey in ownerScope) {
           let prevScope = map.get(ownerScope[prevKey]),
             nextScope = map.get(nextKey);
           prevScope !== nextScope &&
@@ -651,21 +653,10 @@ function _for_selector(ownerLoopNodeAccessor, ownerValueAccessor, fn, getValueSc
       }
     };
   return (
-    (ownerSignal._ = (scope) => {
-      (selectedOnly && scope._[ownerValueAccessor] !== scope.M) || queueRender(scope, fn, -1);
-    }),
+    (ownerSignal._ = (scope) =>
+      (selectedOnly && scope._[ownerValueAccessor] !== scope.M) || queueRender(scope, fn, -1)),
     ownerSignal
   );
-}
-function keyedScopes(ownerScope, scopeAccessor, mapAccessor) {
-  let map = (ownerScope[mapAccessor] ||= /* @__PURE__ */ new Map());
-  if (!map.size)
-    for (let scope of toArray(ownerScope[scopeAccessor])) {
-      let key = scope.M;
-      if (key == null) return (ownerScope[mapAccessor] = null);
-      map.set(key, scope);
-    }
-  return map;
 }
 function queueLiveBranch(scope, fn) {
   scope?.H < runId && queueRender(scope, fn, -1);

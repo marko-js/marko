@@ -2,12 +2,24 @@
   class=select>select</button><!--M_$1 #button/1--><button
   class=clear>clear</button><!--M_$1 #button/2--><button
   class=prepend>prepend</button><!--M_$1 #button/3-->
-<ul><!--M_}1 #ul/4--></ul>
+<ul>
+  <li class=row></li><!--M_$2 #li/0-->
+  <li class=row>1</li><!--M_$3 #li/0-->
+  <li class=row>2</li><!--M_$4 #li/0--><!--M_}1 #ul/4 4 3 2-->
+</ul>
 <script>
   WALKER_RUNTIME("M")("_");
   M._.r = [_ => [1, {
-      rows: [],
+      rows: [{
+        id: ""
+      }, {
+        id: 1
+      }, {
+        id: 2
+      }],
       selected: null
+    }, {
+      "#LoopKey": ""
     }],
     "packages/runtime-tags/src/__tests__/fixtures/for-keyed-selector-create/template.marko_0 1"
   ];
