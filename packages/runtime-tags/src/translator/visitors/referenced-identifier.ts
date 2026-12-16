@@ -13,6 +13,7 @@ import { scopeIdentifier } from "../util/scope-read";
 import { ensureSection, getSection } from "../util/sections";
 import { addAbortReset } from "../util/signals";
 import type { TemplateVisitor } from "../util/visitors";
+import { assertReadOnTarget } from "./scriptlet";
 
 const kAbortCleanupOnly = Symbol("abort cleanup only");
 const kAbortReset = Symbol("abort reset");
@@ -37,12 +38,12 @@ declare module "@marko/compiler/dist/types" {
 export default {
   analyze(identifier) {
     const { name } = identifier.node;
-    if (
-      (name !== "$global" && name !== "$signal") ||
-      identifier.scope.hasBinding(name)
-    ) {
+    const binding = identifier.scope.getBinding(name);
+    if (binding) {
+      assertReadOnTarget(identifier, binding);
       return;
     }
+    if (name !== "$global" && name !== "$signal") return;
     assertReferencedInRender(identifier, name);
     setReferencesScope(identifier);
     const section = ensureSection(identifier);

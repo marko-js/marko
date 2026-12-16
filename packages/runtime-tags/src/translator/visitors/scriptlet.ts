@@ -2,8 +2,9 @@ import { types as t } from "@marko/compiler";
 import { getProgram } from "@marko/compiler/babel-utils";
 
 import { reportAnalyzeError } from "../util/analyze-errors";
+import { getMarkoRoot } from "../util/get-root";
 import { isOutputHTML } from "../util/marko-config";
-import { mergeReferences } from "../util/references";
+import { getCanonicalExpr, mergeReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import { ensureSection } from "../util/sections";
 import { replaceRegisteredFunctionNode } from "../util/signals";
@@ -60,3 +61,31 @@ export default {
     },
   },
 } satisfies TemplateVisitor<t.MarkoScriptlet>;
+
+// The other platform declares a `client` or `server` binding with no value, so
+// code only it runs always reads `undefined`.
+export function assertReadOnTarget(
+  ref: t.NodePath<t.Identifier>,
+  binding: t.Binding,
+) {
+  if (binding.scope.block.type !== "Program") return;
+  const target = getOnlyPlatform(getMarkoRoot(binding.path));
+  if (!target) return;
+  const runsOn = getOnlyPlatform(getMarkoRoot(ref));
+  if (runsOn && runsOn !== target) {
+    reportAnalyzeError(
+      ref,
+      ref.buildCodeFrameError(
+        `\`${ref.node.name}\` is a \`${target}\` binding, so it is always \`undefined\` in code only the ${runsOn} runs.`,
+      ),
+    );
+  }
+}
+
+function getOnlyPlatform(root: t.NodePath | null) {
+  if (root?.isMarkoScriptlet()) return root.node.target;
+  if (root?.isMarkoAttribute()) {
+    const { extra } = root.node.value;
+    if (extra && getCanonicalExpr(extra).isEffect) return "client";
+  }
+}

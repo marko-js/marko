@@ -1,0 +1,9 @@
+client const c = 1;
+server const s = 1;
+static const n = 1;
+server const fromServer = c;
+
+<let/count=0>
+<p data-x=s>${s}</p>
+<button onClick() { count += c + s + n }>${count}</button>
+<lifecycle onMount() { console.log(s) }/>
