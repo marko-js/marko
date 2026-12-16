@@ -569,7 +569,9 @@ function handleChange(ev: Event) {
 
 function handleFormReset(ev: Event) {
   const handlers: (() => void)[] = [];
-  for (const el of (ev.target as HTMLFormElement).elements || []) {
+  let i = 0;
+  let el;
+  while ((el = (ev.target as HTMLFormElement)[i++])) {
     if ((el as any)._ && (el as any).c(el)) {
       handlers.push((el as any)._);
     }

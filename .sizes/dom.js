@@ -1,4 +1,4 @@
-// size: 25791 (min) 9664 (brotli)
+// size: 25784 (min) 9645 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -1639,8 +1639,10 @@ function handleChange(ev) {
   ev.target._?.(ev);
 }
 function handleFormReset(ev) {
-  let handlers = [];
-  for (let el of ev.target.elements || []) el._ && el.c(el) && handlers.push(el._);
+  let handlers = [],
+    i = 0,
+    el;
+  for (; (el = ev.target[i++]);) el._ && el.c(el) && handlers.push(el._);
   requestAnimationFrame((_) => ev.defaultPrevented || handlers.forEach((change) => change()));
 }
 function hasValueChanged(el) {
