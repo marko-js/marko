@@ -65,6 +65,13 @@ export function setPendingPatchValue(pending: object) {
   pendingPatchValue = pending;
 }
 
+// Installed by acts (`actAwaits`): a value an act's update makes pending keeps the act
+// open until it settles, and one that shows it pending keeps the `<await>` body shown.
+let actAwaits: undefined | ((promise: PromiseLike<unknown>) => unknown);
+export function installActAwaits(awaits: NonNullable<typeof actAwaits>) {
+  actAwaits = awaits;
+}
+
 export function _await_promise(
   nodeAccessor: EncodedAccessor,
   params?: Signal<unknown>,
@@ -106,6 +113,12 @@ export function _await_promise(
     // A newer value supersedes one deferred until the branch exists.
     if (!isPromise(scope[promiseAccessor])) scope[promiseAccessor] = 0;
     let awaitBranch = scope[branchAccessor] as BranchScope;
+    const keepsBody =
+      actAwaits &&
+      isPromise(promise) &&
+      actAwaits(promise) &&
+      awaitBranch &&
+      !awaitBranch[AccessorProp.DetachedAwait];
     // A patch may have walked the anchor before the body arrives. Hold any
     // placeholder even for a plain value, and otherwise defer that value as is.
     const waitingForBody =
@@ -113,6 +126,7 @@ export function _await_promise(
     const tryBranch: BranchScope | undefined =
       scope[tryAccessor] ||
       ((waitingForBody || isPromise(promise)) &&
+        !keepsBody &&
         findTryWithPlaceholder(scope)) ||
       awaitBranch;
     if (!tryBranch) {
