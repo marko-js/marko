@@ -3,7 +3,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 1), $wi__input_label = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
 	const $count__closures = /* @__PURE__ */ new Set();
-	const $input_label__closures = /* @__PURE__ */ new Set();
+	let $input_label__closures;
 	let count = 0;
 	const Wrap = { content: _content("a0", ({ content }) => {
 		const $scope3_id = _scope_id();
@@ -16,6 +16,7 @@ var template_default = _template("a", (input) => {
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_label__closures ||= /* @__PURE__ */ new Set();
 			const $if_content__n__closures = /* @__PURE__ */ new Set();
 			let n = 0;
 			Wrap.content({ content: _content("a5", () => {

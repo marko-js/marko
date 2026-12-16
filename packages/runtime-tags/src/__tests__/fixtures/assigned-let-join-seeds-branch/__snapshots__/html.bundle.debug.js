@@ -2,12 +2,11 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_a = _write_guard($scope0_reason, 3), $wg__input_show = _write_guard($scope0_reason, 2), $wi__input_a = _write_if($scope0_reason, 3);
 	const $scope0_id = _scope_id();
-	const $input_a__closures = new Set();
-	let $rendered;
+	let $input_a__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
-			$rendered = 1;
+			$input_a__closures ||= new Set();
 			let x = 1;
 			let y = x;
 			if (y) {
@@ -26,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id, "#text/0", _write_guard($scope0_reason, 1), $wg__input_show);
 	_scope($scope0_id, {
 		input_a: _write_if($scope0_reason, 2) && input.a,
-		input_b: ($wg__input_show || $rendered) && input.b,
+		input_b: ($wg__input_show || $input_a__closures) && input.b,
 		"ClosureScopes:input_a/6": $wi__input_a && $input_a__closures
 	}, "__tests__/template.marko", 0, {
 		input_a: ["input.a"],

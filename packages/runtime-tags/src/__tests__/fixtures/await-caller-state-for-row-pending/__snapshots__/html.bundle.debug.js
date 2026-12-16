@@ -2,9 +2,10 @@
 var show_await_default = _template("__tests__/tags/show-await.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_items = _write_guard($scope0_reason, 3), $wg__input_promise = _write_guard($scope0_reason, 4), $wg__input_label = _write_guard($scope0_reason, 5), $wi__input_items = _write_if($scope0_reason, 3), $wi__input_items__OR__input_promise__OR__input_label = _write_if($scope0_reason, 2), $wi__input_label = _write_if($scope0_reason, 5);
 	const $scope0_id = _scope_id();
-	const $input_label__closures = new Set();
+	let $input_label__closures;
 	_for_of(input.items, (item) => {
 		const $scope1_id = _scope_id();
+		$input_label__closures ||= new Set();
 		const $for_content__item__closures = new Set();
 		_await($scope1_id, "#text/0", input.promise, (x) => {
 			const $scope2_id = _scope_id();

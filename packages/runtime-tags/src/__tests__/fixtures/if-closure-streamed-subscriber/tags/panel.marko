@@ -1,0 +1,8 @@
+<if=input.show>
+  <try>
+    <await|label|=input.promise>
+      <span>${label} ${input.value}</span>
+    </await>
+    <@placeholder>loading</@placeholder>
+  </try>
+</if>

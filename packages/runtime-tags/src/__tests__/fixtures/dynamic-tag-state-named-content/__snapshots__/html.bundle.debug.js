@@ -14,11 +14,10 @@ var keep_default = _template("__tests__/tags/keep.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_bs = _write_guard($scope0_reason, 0), $wg__input_note = _write_guard($scope0_reason, 1), $wi__input_bs = _write_if($scope0_reason, 0), $wi__input_note = _write_if($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	let $rendered;
-	const $input_note__closures = new Set();
+	let $input_note__closures;
 	_for_of(input.bs, (b) => {
 		const $scope1_id = _scope_id();
-		$rendered = 1;
+		$input_note__closures ||= new Set();
 		const $for_content__b__closures = new Set();
 		keep_default({ content: _content_resume("__tests__/template.marko_2*content", () => {
 			const $scope2_reason = _scope_reason();
@@ -33,7 +32,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}, "__tests__/template.marko", "1:2", { b: "1:6" });
 	}, 0, $scope0_id, "#text/0", $wg__input_bs, $wg__input_bs);
 	_scope($scope0_id, {
-		input_note: ($wg__input_bs || $rendered) && input.note,
+		input_note: ($wg__input_bs || $input_note__closures) && input.note,
 		"ClosureScopes:input_note/5": $wi__input_note && $input_note__closures
 	}, "__tests__/template.marko", 0, { input_note: ["input.note"] });
 }, 1);

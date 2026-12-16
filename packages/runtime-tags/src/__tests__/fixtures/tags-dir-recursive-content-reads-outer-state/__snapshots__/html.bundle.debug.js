@@ -2,8 +2,7 @@
 const $content = (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_depth = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	let $rendered;
-	const $label__closures = new Set();
+	let $label__closures;
 	let shown = false;
 	const label = shown ? "on" : "off";
 	_html(`<button>${_text_mark($scope0_id, "#text/1", input.depth, $wg__input_depth)}</button>${_el_mark($scope0_id, "#button/0")}`);
@@ -18,7 +17,7 @@ const $content = (input) => {
 	_if(() => {
 		if (input.depth < 1) {
 			const $scope2_id = _scope_id();
-			$rendered = 1;
+			$label__closures ||= new Set();
 			_set_scope_reason($wg__input_depth << 1);
 			const $childScope = _peek_scope_id();
 			$content({
@@ -41,7 +40,7 @@ const $content = (input) => {
 	_scope($scope0_id, {
 		input_content: input.content,
 		shown,
-		label: ($wg__input_depth || $rendered) && label,
+		label: ($wg__input_depth || $label__closures) && label,
 		"ClosureScopes:label/12": $label__closures
 	}, "__tests__/tags/rec.marko", 0, {
 		input_content: ["input.content"],

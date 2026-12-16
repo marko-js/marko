@@ -2,12 +2,13 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_x = _write_guard($scope0_reason, 0), $wi__input_x = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $b__closures = new Set();
+	let $b__closures;
 	let open = true;
 	const b = { value: input.x };
 	_if(() => {
 		if (open) {
 			const $scope1_id = _scope_id();
+			$b__closures ||= new Set();
 			_html("<div>");
 			_if(() => {
 				if (open) {

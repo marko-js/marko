@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $selected__closures = new Set();
+	let $selected__closures;
 	let selected = 1;
 	let groups = [{
 		id: 1,
@@ -13,6 +13,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}];
 	_for_of(groups, (group) => {
 		const $scope1_id = _scope_id();
+		$selected__closures ||= new Set();
 		_html(`<ul${selected === group.id ? " class=group" : ""}>`);
 		forOf(group.rows, (row) => {
 			const $scope2_id = _scope_id();

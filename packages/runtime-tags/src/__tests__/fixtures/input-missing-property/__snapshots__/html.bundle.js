@@ -6,10 +6,12 @@ var template_default = _template("a", (input) => {
 	_html(`<button>${_text_mark($scope0_id, "b", count)}</button>${_el_mark($scope0_id, "a")}`);
 	const Child = { content: _content("a0", (input) => {
 		const $scope1_id = _scope_id();
+		let $Child_content__input_name__closures;
 		_scope_reason();
 		_if(() => {
 			if (input.count) {
 				const $scope2_id = _scope_id();
+				$Child_content__input_name__closures ||= /* @__PURE__ */ new Set();
 				{
 					const $scope3_id = _scope_id();
 					_html(`<div>${_escape(input.name || "Fallback")}</div>`);

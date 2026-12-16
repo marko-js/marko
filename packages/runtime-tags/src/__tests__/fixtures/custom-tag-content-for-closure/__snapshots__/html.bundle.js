@@ -2,12 +2,13 @@
 var menu_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $input_content__closures = /* @__PURE__ */ new Set();
+	let $input_content__closures;
 	let open = true;
 	_html(`<button>${_text_mark($scope0_id, "b", "collapse")}</button>${_el_mark($scope0_id, "a")}`);
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
+			$input_content__closures ||= /* @__PURE__ */ new Set();
 			_if(() => {
 				if (input.content) {
 					const $scope2_id = _scope_id();

@@ -2,7 +2,7 @@
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $selected__closures = /* @__PURE__ */ new Set();
+	let $selected__closures;
 	let selected = 1;
 	_for_of([{
 		id: 1,
@@ -12,6 +12,7 @@ var template_default = _template("a", (input) => {
 		rows: [{ id: 3 }, { id: 4 }]
 	}], (group) => {
 		const $scope1_id = _scope_id();
+		$selected__closures ||= /* @__PURE__ */ new Set();
 		_html(`<ul${selected === group.id ? " class=group" : ""}>`);
 		forOf(group.rows, (row) => {
 			const $scope2_id = _scope_id();

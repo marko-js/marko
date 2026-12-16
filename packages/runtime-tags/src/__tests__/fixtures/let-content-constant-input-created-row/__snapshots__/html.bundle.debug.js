@@ -22,9 +22,10 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 2), $wi__input_rows__OR__input_label = _write_if($scope0_reason, 0), $wg__input_rows = _write_guard($scope0_reason, 1), $wi__input_label = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
-	const $input_label__closures = new Set();
+	let $input_label__closures;
 	_for_of(input.rows, (row) => {
 		const $scope1_id = _scope_id();
+		$input_label__closures ||= new Set();
 		card_default({ content: _content("__tests__/template.marko_2*content", () => {
 			const $scope2_reason = _scope_reason();
 			const $scope2_id = _scope_id();

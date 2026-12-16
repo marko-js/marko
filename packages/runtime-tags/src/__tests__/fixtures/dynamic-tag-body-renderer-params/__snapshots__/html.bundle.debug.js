@@ -2,7 +2,7 @@
 var host_default = _template("__tests__/tags/host.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 6), $wi__input_wrap__OR__input_show__OR__input_native__OR__input_label = _write_if($scope0_reason, 3), $wi__input_label = _write_if($scope0_reason, 6);
 	const $scope0_id = _scope_id();
-	const $input_label__closures = new Set();
+	let $input_label__closures;
 	let flag = false;
 	_html(`<button class=flag>f</button>${_el_mark($scope0_id, "#button/0")}`);
 	_if(() => {
@@ -16,6 +16,7 @@ var host_default = _template("__tests__/tags/host.marko", (input) => {
 	_if(() => {
 		if (input.show) {
 			const $scope2_id = _scope_id();
+			$input_label__closures ||= new Set();
 			_dynamic_tag($scope2_id, "#text/0", input.native ? "section" : input.wrap, {}, _content_resume("__tests__/tags/host.marko_3*content", () => {
 				const $scope3_id = _scope_id();
 				const $scope3_reason = _scope_reason();

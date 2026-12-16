@@ -2,12 +2,11 @@
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_a = _write_guard($scope0_reason, 3), $wg__input_show = _write_guard($scope0_reason, 2), $wi__input_a = _write_if($scope0_reason, 3);
 	const $scope0_id = _scope_id();
-	const $input_a__closures = /* @__PURE__ */ new Set();
-	let $rendered;
+	let $input_a__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
-			$rendered = 1;
+			$input_a__closures ||= /* @__PURE__ */ new Set();
 			let x = 1;
 			{
 				const $scope2_id = _scope_id();
@@ -25,7 +24,7 @@ var template_default = _template("a", (input) => {
 	}, $scope0_id, "a", _write_guard($scope0_reason, 1), $wg__input_show);
 	_scope($scope0_id, {
 		e: _write_if($scope0_reason, 2) && input.a,
-		f: ($wg__input_show || $rendered) && input.b,
+		f: ($wg__input_show || $input_a__closures) && input.b,
 		g: $wi__input_a && $input_a__closures
 	});
 }, 1);

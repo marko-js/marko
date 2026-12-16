@@ -23,9 +23,10 @@ var card_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_rows = _write_guard($scope0_reason, 2), $wg__input_suffix = _write_guard($scope0_reason, 4), $wi__input_rows = _write_if($scope0_reason, 2), $wi__input_rows__OR__input_wrap__OR__input_suffix = _write_if($scope0_reason, 1), $wi__input_suffix = _write_if($scope0_reason, 4);
 	const $scope0_id = _scope_id();
-	const $input_suffix__closures = /* @__PURE__ */ new Set();
+	let $input_suffix__closures;
 	_for_of(input.rows, (row) => {
 		const $scope1_id = _scope_id();
+		$input_suffix__closures ||= /* @__PURE__ */ new Set();
 		const $for_content__row_label__closures = /* @__PURE__ */ new Set();
 		_dynamic_tag($scope1_id, "a", input.wrap ? card_default : "div", {}, _content_resume("a0", () => {
 			const $scope2_id = _scope_id();

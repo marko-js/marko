@@ -5,13 +5,15 @@ function check(fail) {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0), $wg__input_fail = _write_guard($scope0_reason, 1), $wi__input_label = _write_if($scope0_reason, 0), $wi__input_fail = _write_if($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const $input_label__closures = /* @__PURE__ */ new Set();
-	const $input_fail__closures = /* @__PURE__ */ new Set();
+	let $input_label__closures;
+	let $input_fail__closures;
 	let open = true;
 	_html("<main>");
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
+			$input_label__closures ||= /* @__PURE__ */ new Set();
+			$input_fail__closures ||= /* @__PURE__ */ new Set();
 			_try($scope1_id, "a", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();

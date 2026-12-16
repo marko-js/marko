@@ -26,10 +26,11 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_rows = _write_guard($scope0_reason, 2), $wg__input_note = _write_guard($scope0_reason, 4), $wi__input_rows = _write_if($scope0_reason, 2), $wi__input_rows__OR__input_on__OR__input_note = _write_if($scope0_reason, 1), $wi__input_note = _write_if($scope0_reason, 4);
 	const $scope0_id = _scope_id();
-	const $input_note__closures = new Set();
+	let $input_note__closures;
 	_html("<main>");
 	_for_of(input.rows, (row) => {
 		const $scope1_id = _scope_id();
+		$input_note__closures ||= new Set();
 		const $for_content__row_label__closures = new Set();
 		_dynamic_tag($scope1_id, "#text/0", input.on ? card_default : "div", {}, _content_resume("__tests__/template.marko_2*content", () => {
 			const $scope2_id = _scope_id();

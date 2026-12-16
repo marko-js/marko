@@ -2,13 +2,12 @@
 var sub_default = _template("c", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_items = _write_guard($scope0_reason, 0), $wi__input_n = _write_if($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	let $rendered;
-	const $input_n__closures = /* @__PURE__ */ new Set();
+	let $input_n__closures;
 	const $g__closures = /* @__PURE__ */ new Set();
 	let g = 10;
 	_for_of(input.items, (t) => {
 		const $scope1_id = _scope_id();
-		$rendered = 1;
+		$input_n__closures ||= /* @__PURE__ */ new Set();
 		_if(() => {
 			if (t.on) {
 				const $scope2_id = _scope_id();
@@ -23,7 +22,7 @@ var sub_default = _template("c", (input) => {
 	_html(`<button class=inc>+</button>${_el_mark($scope0_id, "b")}`);
 	_script($scope0_id, "c2");
 	_scope($scope0_id, {
-		f: ($wg__input_items || $rendered) && input.n,
+		f: ($wg__input_items || $input_n__closures) && input.n,
 		g,
 		h: $wi__input_n && $input_n__closures,
 		i: $g__closures

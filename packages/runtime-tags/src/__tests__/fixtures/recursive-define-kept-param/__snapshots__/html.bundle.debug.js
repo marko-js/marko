@@ -29,13 +29,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const Level = { content: _content("__tests__/template.marko_1*content", ({ n, label, content }) => {
 		const $scope1_id = _scope_id();
 		const $Level_content__n__closures = new Set();
-		let $rendered;
-		const $Level_content__label__closures = new Set();
+		let $Level_content__label__closures;
 		const $scope1_reason = _scope_reason(), $wg__label = _write_guard($scope1_reason, 2), $wg__n__OR__label = _write_guard($scope1_reason, 0), $wi__label = _write_if($scope1_reason, 2);
 		_if(() => {
 			if (n) {
 				const $scope2_id = _scope_id();
-				$rendered = 1;
+				$Level_content__label__closures ||= new Set();
 				_set_scope_reason($wg__n__OR__label << 1 | $wg__label << 5);
 				const $childScope = _peek_scope_id();
 				Level.content({
@@ -59,7 +58,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		keeper_default({ content });
 		_scope($scope1_id, {
 			n,
-			label: $rendered && label,
+			label: $Level_content__label__closures && label,
 			"ClosureScopes:label/8": $wi__label && $Level_content__label__closures
 		}, "__tests__/template.marko", "1:2", {
 			n: "1:17",

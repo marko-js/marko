@@ -2,8 +2,7 @@
 var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_y = _write_guard($scope0_reason, 1), $wi__input_a = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	let $rendered;
-	const $f2__closures = new Set();
+	let $f2__closures;
 	const f = _resume_scoped(function() {
 		return input.a;
 	}, "__tests__/tags/panel.marko_0/f", $scope0_id);
@@ -11,7 +10,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 	_if(() => {
 		if (input.y) {
 			const $scope1_id = _scope_id();
-			$rendered = 1;
+			$f2__closures ||= new Set();
 			forOf([1], (i) => {
 				const $scope2_id = _scope_id();
 				_html(`<button class=read>${_text_mark($scope2_id, "#text/1", f(), _write_guard($scope0_reason, 0))}</button>${_el_mark($scope2_id, "#button/0")}`);
@@ -25,7 +24,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 	_html(`<output>${_text_mark($scope0_id, "#text/1", out)}</output>`);
 	_scope($scope0_id, {
 		input_a: input.a,
-		f: ($wg__input_y || $rendered) && f,
+		f: ($wg__input_y || $f2__closures) && f,
 		"ClosureScopes:f/8": $wi__input_a && $f2__closures
 	}, "__tests__/tags/panel.marko", 0, {
 		input_a: ["input.a"],

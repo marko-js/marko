@@ -2,12 +2,14 @@
 var panel_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_b = _write_if($scope0_reason, 4), $wg__input_b = _write_guard($scope0_reason, 4), $wg__input_show = _write_guard($scope0_reason, 5), $wg__input_b__OR__input_a = _write_guard($scope0_reason, 1), $wi__input_b__OR__input_show__OR__input_a = _write_if($scope0_reason, 3), $wi__input_b__OR__input_show = _write_if($scope0_reason, 0), $wi__input_a = _write_if($scope0_reason, 6);
 	const $scope0_id = _scope_id();
-	const $b__closures = /* @__PURE__ */ new Set();
-	const $input_a__closures = /* @__PURE__ */ new Set();
+	let $b__closures;
+	let $input_a__closures;
 	const b = { value: input.b };
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$b__closures ||= /* @__PURE__ */ new Set();
+			$input_a__closures ||= /* @__PURE__ */ new Set();
 			_html("<div>");
 			_if(() => {
 				if (input.show) {

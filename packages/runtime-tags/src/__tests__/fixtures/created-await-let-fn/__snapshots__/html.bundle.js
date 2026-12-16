@@ -12,10 +12,11 @@ var card_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_label = _write_if($scope0_reason, 2), $wi__input_show__OR__input_label = _write_if($scope0_reason, 0), $wg__input_show = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const $input_label__closures = /* @__PURE__ */ new Set();
+	let $input_label__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_label__closures ||= /* @__PURE__ */ new Set();
 			_await($scope1_id, "a", resolveAfter("v", 1), (v) => {
 				const $scope2_id = _scope_id();
 				const $childScope = _peek_scope_id();

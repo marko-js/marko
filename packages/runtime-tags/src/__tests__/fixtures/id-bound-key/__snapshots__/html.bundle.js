@@ -15,10 +15,11 @@ var store_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 2), $wi__input_show = _write_if($scope0_reason, 2), $wg__input_keys = _write_guard($scope0_reason, 1), $wi__input_keys__OR__input_show = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $input_show__closures = /* @__PURE__ */ new Set();
+	let $input_show__closures;
 	_for_of(input.keys, (name) => {
 		const $scope1_id = _scope_id();
-		const $for_content__store_set__closures = /* @__PURE__ */ new Set();
+		let $for_content__store_set__closures;
+		$input_show__closures ||= /* @__PURE__ */ new Set();
 		const $childScope = _peek_scope_id();
 		let store = store_default({});
 		_var($scope1_id, "b", $childScope, "a0");
@@ -26,6 +27,7 @@ var template_default = _template("a", (input) => {
 		_html(`<label${_attr("for", uid)}>${_escape(name)}</label><input${_attr("id", uid)}><p>${_escape(name)}:${_text_mark($scope1_id, "g", store.last, 2)}</p>`);
 		_for_of(input.keys.toReversed(), (other) => {
 			const $scope2_id = _scope_id();
+			$for_content__store_set__closures ||= /* @__PURE__ */ new Set();
 			_if(() => {
 				if (input.show && other === name) {
 					const $scope3_id = _scope_id();

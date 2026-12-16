@@ -4,8 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const Rec = { content: _content("a2", ({ depth, content }) => {
 		const $scope1_id = _scope_id();
-		let $rendered;
-		const $Rec_content__label__closures = /* @__PURE__ */ new Set();
+		let $Rec_content__label__closures;
 		_scope_reason();
 		let shown = false;
 		const label = "off";
@@ -14,7 +13,7 @@ var template_default = _template("a", (input) => {
 		_if(() => {
 			if (depth < 1) {
 				const $scope2_id = _scope_id();
-				$rendered = 1;
+				$Rec_content__label__closures ||= /* @__PURE__ */ new Set();
 				_set_scope_reason(0);
 				Rec.content({
 					depth: depth + 1,
@@ -33,7 +32,7 @@ var template_default = _template("a", (input) => {
 		_scope($scope1_id, {
 			h: content,
 			i: shown,
-			j: $rendered && label,
+			j: $Rec_content__label__closures && label,
 			m: $Rec_content__label__closures
 		});
 	}, $scope0_id) };

@@ -110,6 +110,7 @@ import {
   createOutputMap,
   createOutputSectionArray,
   createOutputSectionRecord,
+  createOutputSectionValue,
 } from "./state";
 import { toOnlyExpressionOrBlock } from "./to-only-or-block";
 import { toMemberExpression, toObjectProperty } from "./to-property-name";
@@ -1416,7 +1417,7 @@ export function writeHTMLResumeStatements(
   let linkReasons: Reasons | undefined;
   forEach(section.referencedClosures, (closure) => {
     if (closure.sources) {
-      closureWriteConditions.ensure(closure, getClosureWriteCondition);
+      const branch = closureBranches.ensure(closure, getClosureBranch);
       if (isDynamicClosure(section, closure)) {
         const closureScopes = findSlot(closure, SlotKind.ClosureScopes);
         const closureSignal = getSignal(closure.section, closure);
@@ -1430,15 +1431,24 @@ export function writeHTMLResumeStatements(
             )),
           );
 
+          const set = t.newExpression(t.identifier("Set"), []);
+
           htmlSectionStatements.push(
             closure.section,
-            t.variableDeclaration("const", [
-              t.variableDeclarator(
-                identifier,
-                t.newExpression(t.identifier("Set"), []),
-              ),
+            t.variableDeclaration(branch ? "let" : "const", [
+              t.variableDeclarator(identifier, branch ? null : set),
             ]),
           );
+          if (branch) {
+            // The set also tells value writes that the branch ran.
+            branchSubscribers.set(branch, identifier);
+            htmlSectionStatements.push(
+              branch,
+              t.expressionStatement(
+                t.assignmentExpression("||=", identifier, set),
+              ),
+            );
+          }
           writeSlot(closureScopes, identifier);
         }
 
@@ -1478,6 +1488,8 @@ export function writeHTMLResumeStatements(
           });
         }
       }
+      if (branch && getWriteBit(closure.section, getWriteReason(closure)) === 1)
+        closureWriteConditions.set(closure, getBranchRenderCondition(branch));
     }
   });
 
@@ -1672,39 +1684,44 @@ export function writeHTMLResumeStatements(
 
 const closureWriteConditions = createOutputMap<Binding, t.Expression | false>();
 
-// An absent branch needs its closure values only if the client can create it.
-function getClosureWriteCondition(binding: Binding) {
+const branchSubscribers = createOutputSectionValue<t.Identifier | undefined>();
+const closureBranches = createOutputMap<
+  Binding,
+  ReturnType<typeof getClosureBranch>
+>();
+
+// A skipped branch needs no subscriber set. If it opens on the client,
+// subscribeToScopeSet creates one when the first scope subscribes.
+function getClosureBranch(binding: Binding) {
   const owner = binding.section;
-  if (
-    binding.aliases ||
-    binding.propertyAliases ||
-    getWriteBit(owner, getWriteReason(binding)) !== 1
-  )
-    return false;
+  if (binding.aliases || binding.propertyAliases) return false;
   let branch = first(binding.closureSections!);
   while (branch.parent !== owner) branch = branch.parent!;
+  if (!isOptionalBranch(branch)) return false;
   for (const read of binding.reads!.keys()) {
     if (!isSameOrAncestorSection(branch, read.section)) return false;
   }
-  return getBranchRenderCondition(branch);
+  return branch;
 }
 
 const getBranchRenderCondition = createOutputSectionRecord((branch) => {
-  if (!isOptionalBranch(branch)) return false;
-  const canRender = getMarkerGuard(branch.branch.tag.nodeBinding);
+  const canRender = getMarkerGuard(branch.branch!.tag.nodeBinding);
   // An unconditional marker lets every caller render this branch on the client.
   if (canRender === undefined) return false;
-  const didRender = generateUidIdentifier("rendered");
-  htmlSectionStatements.push(
-    branch.parent!,
-    t.variableDeclaration("let", [t.variableDeclarator(didRender)]),
-  );
-  htmlSectionStatements.push(
-    branch,
-    t.expressionStatement(
-      t.assignmentExpression("=", didRender, t.numericLiteral(1)),
-    ),
-  );
+  let didRender = branchSubscribers.get(branch);
+  if (!didRender) {
+    didRender = generateUidIdentifier("rendered");
+    htmlSectionStatements.push(
+      branch.parent!,
+      t.variableDeclaration("let", [t.variableDeclarator(didRender)]),
+    );
+    htmlSectionStatements.push(
+      branch,
+      t.expressionStatement(
+        t.assignmentExpression("=", didRender, t.numericLiteral(1)),
+      ),
+    );
+  }
   return canRender.type === "NumericLiteral"
     ? didRender
     : t.logicalExpression("||", canRender, didRender);

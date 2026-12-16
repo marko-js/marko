@@ -3,7 +3,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 1), $wi__input_label = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
 	const $count__closures = new Set();
-	const $input_label__closures = new Set();
+	let $input_label__closures;
 	let count = 0;
 	const Wrap = { content: _content("__tests__/template.marko_3*content", ({ content }) => {
 		const $scope3_id = _scope_id();
@@ -16,6 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_label__closures ||= new Set();
 			const $if_content__n__closures = new Set();
 			let n = 0;
 			Wrap.content({ content: _content("__tests__/template.marko_2*content", () => {

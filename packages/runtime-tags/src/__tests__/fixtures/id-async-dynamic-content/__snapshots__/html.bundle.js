@@ -22,9 +22,10 @@ var loaded_default = _template("c", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_loaded = _write_if($scope0_reason, 2), $wg__input_items__OR__input_loaded = _write_guard($scope0_reason, 0), $wi__input_items__OR__input_loaded = _write_if($scope0_reason, 0), $wi__input_items = _write_if($scope0_reason, 1), $wg__input_items = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const $input_loaded__closures = /* @__PURE__ */ new Set();
+	let $input_loaded__closures;
 	_for_of(input.items, (item) => {
 		const $scope1_id = _scope_id();
+		$input_loaded__closures ||= /* @__PURE__ */ new Set();
 		const $for_content__item_promise__closures = /* @__PURE__ */ new Set();
 		_try($scope1_id, "a", () => {
 			_scope_reason();

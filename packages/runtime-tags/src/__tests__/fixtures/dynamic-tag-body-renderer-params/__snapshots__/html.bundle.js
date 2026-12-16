@@ -2,13 +2,14 @@
 var host_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 6), $wi__input_wrap__OR__input_show__OR__input_native__OR__input_label = _write_if($scope0_reason, 3), $wi__input_label = _write_if($scope0_reason, 6);
 	const $scope0_id = _scope_id();
-	const $input_label__closures = /* @__PURE__ */ new Set();
+	let $input_label__closures;
 	let flag = false;
 	_html(`<button class=flag>f</button>${_el_mark($scope0_id, "a")}`);
 	_if(() => {}, $scope0_id, "b");
 	_if(() => {
 		if (input.show) {
 			const $scope2_id = _scope_id();
+			$input_label__closures ||= /* @__PURE__ */ new Set();
 			_dynamic_tag($scope2_id, "a", input.native ? "section" : input.wrap, {}, _content_resume("b0", () => {
 				const $scope3_id = _scope_id();
 				_scope_reason();
