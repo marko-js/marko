@@ -24,10 +24,12 @@ const $content = (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_n = _write_guard($scope0_reason, 1), $wg__input_label = _write_guard($scope0_reason, 2), $wg__input_n__OR__input_label = _write_guard($scope0_reason, 0), $wi__input_n = _write_if($scope0_reason, 1), $wi__input_label = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
 	const $input_n__closures = /* @__PURE__ */ new Set();
+	let $rendered;
 	const $input_label__closures = /* @__PURE__ */ new Set();
 	_if(() => {
 		if (input.n) {
 			const $scope1_id = _scope_id();
+			$rendered = 1;
 			_set_scope_reason($wg__input_n__OR__input_label << 1 | $wg__input_n << 3 | $wg__input_label << 5);
 			const $childScope = _peek_scope_id();
 			$content({
@@ -52,7 +54,7 @@ const $content = (input) => {
 	keeper_default({ content: input.content });
 	_scope($scope0_id, {
 		e: input.n,
-		f: input.label,
+		f: ($wg__input_n || $rendered) && input.label,
 		h: $wi__input_n && $input_n__closures,
 		i: $wi__input_label && $input_label__closures,
 		b: _write_if($scope0_reason, 3) && _existing_scope($childScope2)

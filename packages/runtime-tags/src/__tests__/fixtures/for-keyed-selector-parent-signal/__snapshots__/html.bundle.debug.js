@@ -2,6 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
+	let $rendered;
 	let selected = undefined;
 	let enabled = true;
 	let rows = [
@@ -21,6 +22,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("<table><tbody>");
 	_for_of(rows, (row) => {
 		const $scope1_id = _scope_id();
+		$rendered = 1;
 		_html(`<tr${enabled && selected === row.id ? " class=danger" : ""}><td><button class=select>${_escape(row.label)}</button>${_el_mark($scope1_id, "#button/1")}</td></tr>${_el_mark($scope1_id, "#tr/0")}`);
 		_script($scope1_id, "__tests__/template.marko_1");
 		_scope($scope1_id, {
@@ -31,7 +33,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`</tbody></table><button class=toggle>toggle</button>${_el_mark($scope0_id, "#button/1")}`);
 	_script($scope0_id, "__tests__/template.marko_0");
 	_scope($scope0_id, {
-		selected,
+		selected: $rendered && selected,
 		enabled
 	}, "__tests__/template.marko", 0, {
 		selected: "1:6",

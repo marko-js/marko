@@ -1,17 +1,19 @@
 // tags/child.marko
 var child_default = _template("b", (input) => {
-	const $scope0_reason = _scope_reason(), $wg__input_items__OR__input_a = _write_guard($scope0_reason, 0);
+	const $scope0_reason = _scope_reason(), $wg__input_items__OR__input_a = _write_guard($scope0_reason, 0), $wg__input_items = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
+	let $rendered;
 	_for_of(input.items, (item) => {
 		const $scope1_id = _scope_id();
+		$rendered = 1;
 		_html(`<p>${_text_mark($scope1_id, "a", input.a + item, $wg__input_items__OR__input_a)}</p>`);
 		_script($scope1_id, "b0", $wg__input_items__OR__input_a);
 		_scope($scope1_id, {
 			c: item,
 			_: _scope_with_id($scope0_id)
 		});
-	}, 0, $scope0_id, "a", $wg__input_items__OR__input_a, _write_guard($scope0_reason, 1), 0, 0, 1);
-	_scope($scope0_id, { e: input.a });
+	}, 0, $scope0_id, "a", $wg__input_items__OR__input_a, $wg__input_items, 0, 0, 1);
+	_scope($scope0_id, { e: ($wg__input_items || $rendered) && input.a });
 });
 
 // template.marko

@@ -17,11 +17,13 @@ var my_for_default = _template("__tests__/tags/my-for.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
+	let $rendered;
 	const $count__closures = new Set();
 	let count = 0;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$rendered = 1;
 			my_for_default({
 				to: 2,
 				content: _content("__tests__/template.marko_2*content", (i) => {
@@ -40,7 +42,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0", $wg__input_show, $wg__input_show);
 	_scope($scope0_id, {
-		count,
+		count: ($wg__input_show || $rendered) && count,
 		"ClosureScopes:count/5": $count__closures
 	}, "__tests__/template.marko", 0, { count: "1:6" });
 	$wg__input_show || _resume_branch($scope0_id);

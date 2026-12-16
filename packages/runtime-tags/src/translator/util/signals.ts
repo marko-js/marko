@@ -30,7 +30,15 @@ import { getAccessorPrefix, getAccessorProp } from "./get-accessor-enums";
 import { getDeclaredBindingExpression } from "./get-declared-binding-expression";
 import { isOptimize, isOutputHTML } from "./marko-config";
 import { buildRegistration } from "./module-registrations";
-import { every, forEach, type Opt, push, reduce, some } from "./optional";
+import {
+  every,
+  first,
+  forEach,
+  type Opt,
+  push,
+  reduce,
+  some,
+} from "./optional";
 import { getReadReplacement } from "./read-replacement";
 import {
   getNodeReasons,
@@ -89,6 +97,8 @@ import {
   isDirectClosure,
   isDynamicClosure,
   isInParentSection,
+  isOptionalBranch,
+  isSameOrAncestorSection,
   type Section,
   sectionUtil,
 } from "./sections";
@@ -113,6 +123,7 @@ import { withLeadingComment } from "./with-comment";
 import {
   andGuard,
   getExprIfWritten,
+  getMarkerGuard,
   getWriteBit,
   getWriteGuardForAny,
   getWriteReason,
@@ -1404,6 +1415,7 @@ export function writeHTMLResumeStatements(
   let linkReasons: Reasons | undefined;
   forEach(section.referencedClosures, (closure) => {
     if (closure.sources) {
+      closureWriteConditions.ensure(closure, getClosureWriteCondition);
       if (isDynamicClosure(section, closure)) {
         const closureScopes = findSlot(closure, SlotKind.ClosureScopes);
         const closureSignal = getSignal(closure.section, closure);
@@ -1498,7 +1510,13 @@ export function writeHTMLResumeStatements(
     if (!reason) return;
     const accessor = getScopeAccessor(binding);
     pendingProperties.delete(accessor);
-    const value = ifWritten(reason, getDeclaredBindingExpression(binding));
+    const value = ifWritten(
+      reason,
+      andGuard(
+        binding.closureSections && closureWriteConditions.get(binding),
+        getDeclaredBindingExpression(binding),
+      ),
+    );
     if (value) scopeProperties.push(toObjectProperty(accessor, value));
 
     if (debug) {
@@ -1650,6 +1668,46 @@ export function writeHTMLResumeStatements(
     body.push(t.returnStatement(getReturnValueIdentifier(section)));
   }
 }
+
+const closureWriteConditions = createOutputMap<Binding, t.Expression | false>();
+
+// An absent branch needs its closure values only if the client can create it.
+function getClosureWriteCondition(binding: Binding) {
+  const owner = binding.section;
+  if (
+    binding.aliases ||
+    binding.propertyAliases ||
+    getWriteBit(owner, getWriteReason(binding)) !== 1
+  )
+    return false;
+  let branch = first(binding.closureSections!);
+  while (branch.parent !== owner) branch = branch.parent!;
+  for (const read of binding.reads!.keys()) {
+    if (!isSameOrAncestorSection(branch, read.section)) return false;
+  }
+  return getBranchRenderCondition(branch);
+}
+
+const getBranchRenderCondition = createOutputSectionRecord((branch) => {
+  if (!isOptionalBranch(branch)) return false;
+  const canRender = getMarkerGuard(branch.branch.tag.nodeBinding);
+  // An unconditional marker lets every caller render this branch on the client.
+  if (canRender === undefined) return false;
+  const didRender = generateUidIdentifier("rendered");
+  htmlSectionStatements.push(
+    branch.parent!,
+    t.variableDeclaration("let", [t.variableDeclarator(didRender)]),
+  );
+  htmlSectionStatements.push(
+    branch,
+    t.expressionStatement(
+      t.assignmentExpression("=", didRender, t.numericLiteral(1)),
+    ),
+  );
+  return canRender.type === "NumericLiteral"
+    ? didRender
+    : t.logicalExpression("||", canRender, didRender);
+});
 
 function isAlwaysWritten(reason: Reason, section: Section) {
   return getWriteBit(section, reason) === 1;

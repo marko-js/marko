@@ -1,11 +1,13 @@
 // template.marko
 var template_default = _template("__tests__/template.marko", (input) => {
-	const $scope0_reason = _scope_reason(), $wg__input_w = _write_guard($scope0_reason, 3), $wi__input_w = _write_if($scope0_reason, 3);
+	const $scope0_reason = _scope_reason(), $wg__input_w = _write_guard($scope0_reason, 3), $wg__input_on = _write_guard($scope0_reason, 2), $wi__input_w = _write_if($scope0_reason, 3);
 	const $scope0_id = _scope_id();
+	let $rendered;
 	const $input_w__closures = new Set();
 	_if(() => {
 		if (input.on) {
 			const $scope1_id = _scope_id();
+			$rendered = 1;
 			let k = input.n;
 			const Panel = { content: _content("__tests__/template.marko_2*content", ({ open }) => {
 				const $scope2_id = _scope_id();
@@ -31,10 +33,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			}, "__tests__/template.marko", "1:2");
 			return 0;
 		}
-	}, $scope0_id, "#text/0", _write_guard($scope0_reason, 0), _write_guard($scope0_reason, 2));
+	}, $scope0_id, "#text/0", _write_guard($scope0_reason, 0), $wg__input_on);
 	_scope($scope0_id, {
 		input_n: _write_if($scope0_reason, 2) && input.n,
-		input_w: input.w,
+		input_w: ($wg__input_on || $rendered) && input.w,
 		"ClosureScopes:input_w/7": $wi__input_w && $input_w__closures
 	}, "__tests__/template.marko", 0, {
 		input_n: ["input.n"],

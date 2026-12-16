@@ -4,6 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const Rec = { content: _content("__tests__/template.marko_1*content", ({ depth, content }) => {
 		const $scope1_id = _scope_id();
+		let $rendered;
 		const $Rec_content__label__closures = new Set();
 		const $scope1_reason = _scope_reason();
 		let shown = false;
@@ -20,6 +21,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_if(() => {
 			if (depth < 1) {
 				const $scope2_id = _scope_id();
+				$rendered = 1;
 				_set_scope_reason(0);
 				Rec.content({
 					depth: depth + 1,
@@ -38,7 +40,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope($scope1_id, {
 			content,
 			shown,
-			label,
+			label: $rendered && label,
 			"ClosureScopes:label/12": $Rec_content__label__closures
 		}, "__tests__/template.marko", "1:2", {
 			content: "1:22",

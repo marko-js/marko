@@ -4,6 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const Outer = { content: _content("__tests__/template.marko_1*content", (input) => {
 		const $scope1_id = _scope_id();
+		let $rendered;
 		const $Outer_content__label__closures = new Set();
 		const $scope1_reason = _scope_reason(), $wg__input_depth = _write_guard($scope1_reason, 0);
 		const Inner = { content: _content("__tests__/template.marko_2*content", (inner) => {
@@ -31,6 +32,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_if(() => {
 			if (input.depth < 1) {
 				const $scope4_id = _scope_id();
+				$rendered = 1;
 				_set_scope_reason($wg__input_depth << 1 | $wg__input_depth << 3);
 				const $childScope2 = _peek_scope_id();
 				Inner.content({
@@ -53,7 +55,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope($scope1_id, {
 			input_content: input.content,
 			shown,
-			label,
+			label: ($wg__input_depth || $rendered) && label,
 			"ClosureScopes:label/12": $Outer_content__label__closures
 		}, "__tests__/template.marko", "1:2", {
 			input_content: ["input.content", "1:15"],

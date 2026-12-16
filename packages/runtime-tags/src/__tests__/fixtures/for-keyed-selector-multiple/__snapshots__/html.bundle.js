@@ -8,6 +8,7 @@ const $class = [
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
+	let $rendered;
 	let selected = 1;
 	let hovered = 2;
 	let rows = [
@@ -27,6 +28,7 @@ var template_default = _template("a", (input) => {
 	_html(`<button class=select>select</button>${_el_mark($scope0_id, "a")}<button class=hover>hover</button>${_el_mark($scope0_id, "b")}<ul>`);
 	_for_of(rows, (row) => {
 		const $scope1_id = _scope_id();
+		$rendered = 1;
 		_html(`<li${$class[(selected === row.id ? 1 : 0) + (hovered === row.id ? 2 : 0)]}>${_escape(row.label)}</li>${_el_mark($scope1_id, "a")}`);
 		_scope($scope1_id, {
 			M: row?.id,
@@ -36,7 +38,7 @@ var template_default = _template("a", (input) => {
 	_html("</ul>");
 	_script($scope0_id, "a0");
 	_scope($scope0_id, {
-		d: selected,
-		e: hovered
+		d: $rendered && selected,
+		e: $rendered && hovered
 	});
 }, 1);

@@ -2,11 +2,13 @@
 var sub_default = _template("__tests__/tags/sub.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_items = _write_guard($scope0_reason, 0), $wi__input_n = _write_if($scope0_reason, 1);
 	const $scope0_id = _scope_id();
+	let $rendered;
 	const $input_n__closures = new Set();
 	const $g__closures = new Set();
 	let g = 10;
 	_for_of(input.items, (t) => {
 		const $scope1_id = _scope_id();
+		$rendered = 1;
 		_if(() => {
 			if (t.on) {
 				const $scope2_id = _scope_id();
@@ -21,7 +23,7 @@ var sub_default = _template("__tests__/tags/sub.marko", (input) => {
 	_html(`<button class=inc>+</button>${_el_mark($scope0_id, "#button/1")}`);
 	_script($scope0_id, "__tests__/tags/sub.marko_0");
 	_scope($scope0_id, {
-		input_n: input.n,
+		input_n: ($wg__input_items || $rendered) && input.n,
 		g,
 		"ClosureScopes:input_n/7": $wi__input_n && $input_n__closures,
 		"ClosureScopes:g/8": $g__closures

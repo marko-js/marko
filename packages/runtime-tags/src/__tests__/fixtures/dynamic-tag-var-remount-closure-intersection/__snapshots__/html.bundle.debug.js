@@ -18,6 +18,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
+	let $rendered;
 	let b = 0;
 	let Tag = child_default;
 	let items = [1, 2];
@@ -27,6 +28,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const c = (v ? v.n : 0) + b;
 	_for_of(items, (item) => {
 		const $scope1_id = _scope_id();
+		$rendered = 1;
 		let m = 0;
 		_html(`<button${_attr_class("row" + item)}>${_text_mark($scope1_id, "#text/1", m + ":" + c)}</button>${_el_mark($scope1_id, "#button/0")}`);
 		_script($scope1_id, "__tests__/template.marko_1");
@@ -41,7 +43,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		b,
 		Tag,
 		v,
-		c
+		c: $rendered && c
 	}, "__tests__/template.marko", 0, {
 		b: "2:6",
 		Tag: "3:6",

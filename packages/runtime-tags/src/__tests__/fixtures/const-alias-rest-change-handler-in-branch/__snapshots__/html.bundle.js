@@ -2,9 +2,11 @@
 var child_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
+	let $rendered;
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
+			$rendered = 1;
 			const { value: $value2, valueChange: $valueChange3, ...rest } = input;
 			_html(`<button${_attrs_partial(rest, { "on-click": 1 }, "a", $scope1_id, "button")}>${_text_mark($scope1_id, "b", input.value, _write_guard($scope0_reason, 1))}</button>${_el_mark($scope1_id, "a")}`);
 			_script($scope1_id, "b0");
@@ -14,8 +16,8 @@ var child_default = _template("b", (input) => {
 		}
 	}, $scope0_id, "a", _write_guard($scope0_reason, 0), 0, 0, 0, 1);
 	_scope($scope0_id, {
-		d: input.value,
-		e: input.valueChange
+		d: $rendered && input.value,
+		e: $rendered && input.valueChange
 	});
 });
 

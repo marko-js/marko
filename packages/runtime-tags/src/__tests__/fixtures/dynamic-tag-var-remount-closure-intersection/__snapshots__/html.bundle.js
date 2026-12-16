@@ -18,6 +18,7 @@ var child_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
+	let $rendered;
 	let b = 0;
 	let Tag = child_default;
 	let items = [1, 2];
@@ -27,6 +28,7 @@ var template_default = _template("a", (input) => {
 	const c = (v ? v.n : 0) + b;
 	_for_of(items, (item) => {
 		const $scope1_id = _scope_id();
+		$rendered = 1;
 		let m = 0;
 		_html(`<button${_attr_class("row" + item)}>${_text_mark($scope1_id, "b", "0:" + c)}</button>${_el_mark($scope1_id, "a")}`);
 		_script($scope1_id, "a1");
@@ -41,6 +43,6 @@ var template_default = _template("a", (input) => {
 		e: b,
 		f: Tag,
 		h: v,
-		j: c
+		j: $rendered && c
 	});
 }, 1);
