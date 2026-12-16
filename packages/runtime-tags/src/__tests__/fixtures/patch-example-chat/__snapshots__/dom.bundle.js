@@ -1,5 +1,5 @@
 // template.marko
-const $msg = /*@__PURE__*/ _draft(11, ($scope) => _attr_input_value($scope, "b", $scope.l, $valueChange($scope)), "a7");
+const $msg = /*@__PURE__*/ _fill_draft("a7", 11, ($scope) => _attr_input_value($scope, "b", $scope.l, $valueChange($scope)));
 const $pattern2 = _action(_let(14, ($scope) => {
 	$send($scope, $scope.o[0]);
 	$pending($scope, $scope.o[1]);

@@ -7,11 +7,11 @@ const $pattern2 = _action_resume(_let("$pattern/9", ($scope) => {
 	$pending($scope, $scope.$pattern[1]);
 }), "__tests__/template.marko_0_$pattern#9/action", ($scope) => $scope.$nextFn, 1);
 const $nextFn3 = /*@__PURE__*/ _const("$nextFn", ($scope) => $pattern2($scope, $scope.$nextFn));
-const $page = /*@__PURE__*/ _draft("page/6", ($scope) => {
+const $page = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_page#6/fill", "page/6", ($scope) => {
 	_attr($scope["#a/0"], "href", `?page=${$scope.page + 1}`);
 	_text($scope["#text/2"], $scope.page);
 	$nextFn3($scope, $nextFn2($scope));
-}, "__tests__/template.marko_0_page#6/fill");
+});
 const $input_page = $page;
 const $next__script = _script("__tests__/template.marko_0_next#10", ($scope) => _on($scope["#a/0"], "click", $scope.next));
 const $next = /*@__PURE__*/ _const("next", $next__script);

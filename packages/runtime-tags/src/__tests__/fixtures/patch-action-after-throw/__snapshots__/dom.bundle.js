@@ -1,5 +1,5 @@
 // template.marko
-const $page = /*@__PURE__*/ _draft(7, ($scope) => _text($scope.d, $scope.h), "a3");
+const $page = /*@__PURE__*/ _fill_draft("a3", 7, ($scope) => _text($scope.d, $scope.h));
 const $pattern2 = _action(_let(10, ($scope) => $save($scope, $scope.k[0])), "a1", ($scope) => $scope.j);
 const $setup__script = _script("a2", ($scope) => {
 	_on($scope.a, "click", function(ev) {

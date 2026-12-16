@@ -10,7 +10,7 @@ const $try_content__setup = ($scope) => {
 	$try_content__input_wait($scope);
 	$await_content($scope);
 };
-const $msg = /*@__PURE__*/ _draft("msg/8", ($scope) => _text($scope["#text/2"], $scope.msg), "__tests__/template.marko_0_msg#8/fill");
+const $msg = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_msg#8/fill", "msg/8", ($scope) => _text($scope["#text/2"], $scope.msg));
 const $input_msg = $msg;
 const $pattern2 = _action_resume(_let("$pattern/11", ($scope) => {
 	$send($scope, $scope.$pattern[0]);

@@ -1,10 +1,10 @@
 // template.marko
 const $template = "<form method=POST action=/send><input name=msg><input name=plain></form><p> </p>";
 const $walks = " D b lD l";
-const $msg = /*@__PURE__*/ _draft("msg/8", ($scope) => {
+const $msg = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_msg#8/fill", "msg/8", ($scope) => {
 	_attr_input_value($scope, "#input/1", $scope.msg, $valueChange($scope));
 	_text($scope["#text/3"], $scope.msg);
-}, "__tests__/template.marko_0_msg#8/fill");
+});
 const $input_msg = $msg;
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_on($scope["#form/0"], "submit", function(ev) {

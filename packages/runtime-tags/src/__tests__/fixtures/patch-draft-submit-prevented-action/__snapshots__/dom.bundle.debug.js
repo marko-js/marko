@@ -1,10 +1,10 @@
 // template.marko
 const $template = "<form method=POST action=/send><input name=msg></form><p> </p><a href=/x>link</a>";
 const $walks = " D lD l b";
-const $msg = /*@__PURE__*/ _draft("msg/7", ($scope) => {
+const $msg = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_msg#7/fill", "msg/7", ($scope) => {
 	_attr_input_value($scope, "#input/1", $scope.msg, $valueChange($scope));
 	_text($scope["#text/2"], $scope.msg);
-}, "__tests__/template.marko_0_msg#7/fill");
+});
 const $input_msg = $msg;
 const $pattern2 = _action_resume(_let("$pattern/10", ($scope) => $send($scope, $scope.$pattern[0])), "__tests__/template.marko_0_$pattern#10/action", ($scope) => $scope.$sendFn);
 const $sendFn3 = /*@__PURE__*/ _const("$sendFn", ($scope) => $pattern2($scope, $scope.$sendFn));

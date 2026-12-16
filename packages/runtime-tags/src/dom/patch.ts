@@ -6,7 +6,8 @@ export {
   _action,
   _action_resume,
   _draft,
-  _draft_resume,
+  _fill_draft,
+  _fill_draft_resume,
 } from "./patches/action";
 export { patch } from "./patches/apply";
 // Main's helpers, as a patch build runs them: each also takes what a flush names.

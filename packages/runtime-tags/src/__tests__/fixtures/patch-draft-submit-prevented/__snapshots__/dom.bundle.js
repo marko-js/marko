@@ -1,8 +1,8 @@
 // template.marko
-const $msg = /*@__PURE__*/ _draft(8, ($scope) => {
+const $msg = /*@__PURE__*/ _fill_draft("a2", 8, ($scope) => {
 	_attr_input_value($scope, "b", $scope.i, $valueChange($scope));
 	_text($scope.d, $scope.i);
-}, "a2");
+});
 const $setup__script = _script("a1", ($scope) => {
 	_on($scope.a, "submit", function(ev) {
 		ev.preventDefault();

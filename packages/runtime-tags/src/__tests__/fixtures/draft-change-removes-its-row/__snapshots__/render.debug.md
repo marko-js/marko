@@ -13,7 +13,9 @@
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent.startsWith("b")) 
   .click();
 await new Promise(document.defaultView.requestAnimationFrame);

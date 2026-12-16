@@ -1,6 +1,6 @@
 // template.marko
 const $placeholder_content = _content$1("a3", "<i>loading</i>");
-const $msg = /*@__PURE__*/ _draft(8, ($scope) => _text($scope.c, $scope.i), "a5");
+const $msg = /*@__PURE__*/ _fill_draft("a5", 8, ($scope) => _text($scope.c, $scope.i));
 const $pattern2 = _action(_let(11, ($scope) => {
 	$send($scope, $scope.l[0]);
 	$pending($scope, $scope.l[1]);

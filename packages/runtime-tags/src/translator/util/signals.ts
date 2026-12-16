@@ -801,22 +801,15 @@ export function initValue(binding: Binding, store?: "_let" | "_draft") {
       const { ownRegistration } = getPatchFill(binding);
       const key = t.stringLiteral(getPatchFillKey(binding));
       const accessor = getScopeAccessorLiteral(binding, true, true);
-      // Where only the key reaches it, the fill's registration ships it; elsewhere what
-      // reaches the signal does. A draft's is main's `_draft`, taking the key last.
-      return letHelper === "_draft"
-        ? callRuntime(
-            ownRegistration ? "_draft_resume" : "_draft",
-            accessor,
-            fn,
-            key,
-          )
-        : callRuntime(
-            `_fill${letHelper}${ownRegistration ? "_resume" : ""}`,
-            key,
-            accessor,
-            fn,
-            signal.fillFn,
-          );
+      // Where only the key reaches it, the fill's registration ships it and
+      // its value signal stays pure; elsewhere what reaches the signal does.
+      return callRuntime(
+        `_fill${letHelper}${ownRegistration ? "_resume" : ""}`,
+        key,
+        accessor,
+        fn,
+        signal.fillFn,
+      );
     }
     if (!buildsStore(binding, signal)) {
       return fn;

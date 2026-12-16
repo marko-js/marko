@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<a href=/next> </a><p> </p>";
 const $walks = " D lD l";
-const $msg = /*@__PURE__*/ _draft("msg/6", ($scope) => _text($scope["#text/2"], $scope.msg), "__tests__/template.marko_0_msg#6/fill");
+const $msg = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_msg#6/fill", "msg/6", ($scope) => _text($scope["#text/2"], $scope.msg));
 const $input_msg = $msg;
 const $pattern2 = _action_resume(_let("$pattern/9", ($scope) => {
 	$send($scope, $scope.$pattern[0]);

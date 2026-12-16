@@ -11,7 +11,7 @@ const $setup__script = _script("b0", ($scope) => {
 		$status($scope, "loading");
 	});
 });
-const $status = /*@__PURE__*/ _draft(8, ($scope) => _text($scope.c, $scope.i), "b2");
+const $status = /*@__PURE__*/ _fill_draft("b2", 8, ($scope) => _text($scope.c, $scope.i));
 
 // child.marko
 const $template = "<button class=go> </button>";

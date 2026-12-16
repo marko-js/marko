@@ -30,7 +30,7 @@ function $setup($scope) {
 	$open($scope, false);
 	$setup__script($scope);
 }
-const $status = /*@__PURE__*/ _draft("status/8", ($scope) => _text($scope["#text/2"], $scope.status), "__tests__/template.marko_0_status#8/fill");
+const $status = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_status#8/fill", "status/8", ($scope) => _text($scope["#text/2"], $scope.status));
 const $input_status = $status;
 const $input = ($scope, input) => $input_status($scope, input.status);
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

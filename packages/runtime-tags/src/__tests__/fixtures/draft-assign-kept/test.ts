@@ -5,7 +5,9 @@ import { named } from "../../utils/resolve";
 
 function click(text: string) {
   return (document: Document) =>
-    [...document.querySelectorAll("button")]
+    document
+      .querySelectorAll("button")
+      .values()
       .find((button) => button.textContent === text)!
       .click();
 }

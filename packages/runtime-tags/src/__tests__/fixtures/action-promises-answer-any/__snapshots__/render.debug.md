@@ -16,7 +16,9 @@
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent === text) 
   .click();
 await new Promise(document.defaultView.requestAnimationFrame);
@@ -42,7 +44,9 @@ UPDATE: p::text "a" => "typed"
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent === text) 
   .click();
 await new Promise(document.defaultView.requestAnimationFrame);
@@ -68,7 +72,9 @@ UPDATE: p::text "typed" => "b"
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent === text) 
   .click();
 await new Promise(document.defaultView.requestAnimationFrame);
@@ -124,7 +130,9 @@ UPDATE: p::text "c" => "b"
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent === text) 
   .click();
 await new Promise(document.defaultView.requestAnimationFrame);
@@ -150,7 +158,9 @@ UPDATE: p::text "b" => "typed"
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent === text) 
   .click();
 await new Promise(document.defaultView.requestAnimationFrame);

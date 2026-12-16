@@ -10,7 +10,7 @@ const $try_content__setup = ($scope) => {
 	$try_content__input_results($scope);
 	$await_content($scope);
 };
-const $q = /*@__PURE__*/ _draft("q/9", ($scope) => _attr_input_value($scope, "#input/1", $scope.q, $valueChange($scope)), "__tests__/template.marko_0_q#9/fill");
+const $q = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_q#9/fill", "q/9", ($scope) => _attr_input_value($scope, "#input/1", $scope.q, $valueChange($scope)));
 const $input_q = ($scope, input_q) => {
 	_text($scope["#text/3"], input_q);
 	$q($scope, input_q ?? "");

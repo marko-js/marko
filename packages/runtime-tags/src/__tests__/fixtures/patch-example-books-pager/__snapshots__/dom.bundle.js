@@ -4,11 +4,11 @@ const $pattern2 = _action(_let(9, ($scope) => {
 	$pending($scope, $scope.j[1]);
 }), "a1", ($scope) => $scope.i, 1);
 const $nextFn3 = /*@__PURE__*/ _const(8, ($scope) => $pattern2($scope, $scope.i));
-const $page = /*@__PURE__*/ _draft(6, ($scope) => {
+const $page = /*@__PURE__*/ _fill_draft("a3", 6, ($scope) => {
 	_attr($scope.a, "href", `?page=${$scope.g + 1}`);
 	_text($scope.c, $scope.g);
 	$nextFn3($scope, $nextFn2($scope));
-}, "a3");
+});
 const $next__script = _script("a2", ($scope) => _on($scope.a, "click", $scope.k));
 const $next = /*@__PURE__*/ _const(10, $next__script);
 const $pending = /*@__PURE__*/ _const(11, ($scope) => _attr_class_item($scope.b, "pending", $scope.l));

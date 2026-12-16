@@ -63,8 +63,7 @@ let dispatchAction: Act | undefined;
 // The run a page's event handlers last queued work for: a pending `async` action's
 // continuation renders in a run no handler fed.
 let handled: 1 | undefined;
-// The live patch's signal and the acts it claimed (`claimActs`).
-let claimer: AbortSignal | undefined;
+// An array belongs to one patch. Its replacement takes over the same acts.
 let claimed: Act[] = [];
 
 // An `<action>`'s variable: its callable, whose each call is an act, and whether one is
@@ -107,7 +106,7 @@ export const _action = /*@__PURE__*/ withActs(
               asyncActs.splice(asyncActs.indexOf(mine), 1);
               end(mine, answered);
             };
-            // The caller gets its settling once the act has ended with it.
+            // Release this wait before the caller sees the result.
             return result.then(
               (value) => (settled(1), value),
               (error) => {
@@ -212,9 +211,12 @@ function runReset(changes: (() => void)[]) {
     [ActProp.Answered]: 0,
     [ActProp.OnEnd]: [],
   });
-  for (const change of changes) change();
-  act = prev;
-  end(mine, 1);
+  try {
+    for (const change of changes) change();
+  } finally {
+    act = prev;
+    end(mine, 1);
+  }
 }
 
 // A link click's or submit's handlers make their changes in the last action they started,
@@ -244,16 +246,17 @@ export function openDispatchAct(ev: Event) {
 
 // A patch claims the acts its dispatch's frame has not ended, a replaced patch's too:
 // they end with it, answered at its end, unanswered if it stops (`stop`) with none after.
-export function claimActs(signal: AbortSignal) {
-  const endClaimed = (answered: unknown) => {
-    if (claimer === signal) {
-      claimer = undefined;
-      for (const mine of claimed.splice(0)) end(mine, answered);
-    }
-  };
-  claimed = claimed.concat(dispatched.splice(0));
-  claimer = signal;
-  return endClaimed;
+export function claimActs() {
+  if (claimed.length || dispatched.length) {
+    const acts = (claimed = claimed.concat(dispatched));
+    dispatched.length = 0;
+    return (answered: unknown) => {
+      if (claimed === acts) {
+        for (const mine of acts) end(mine, answered);
+      }
+      acts.length = 0;
+    };
+  }
 }
 
 // A flush of the live patch renders its claimed acts' update.

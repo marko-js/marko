@@ -19,7 +19,9 @@
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent === text) 
   .click();
 // The flush's frame, then the frame a placeholder shows in.
@@ -87,7 +89,9 @@ INSERT: u
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent === text) 
   .click();
 // The flush's frame, then the frame a placeholder shows in.
@@ -157,7 +161,9 @@ INSERT: u
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent === text) 
   .click();
 // The flush's frame, then the frame a placeholder shows in.

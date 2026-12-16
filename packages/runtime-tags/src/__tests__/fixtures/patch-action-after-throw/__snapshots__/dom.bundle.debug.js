@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<a href=/x class=bad>bad</a><button>save</button><a href=/next class=stay>stay</a><p> </p>";
 const $walks = " b b bD l";
-const $page = /*@__PURE__*/ _draft("page/7", ($scope) => _text($scope["#text/3"], $scope.page), "__tests__/template.marko_0_page#7/fill");
+const $page = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_page#7/fill", "page/7", ($scope) => _text($scope["#text/3"], $scope.page));
 const $input_page = $page;
 const $pattern2 = _action_resume(_let("$pattern/10", ($scope) => $save($scope, $scope.$pattern[0])), "__tests__/template.marko_0_$pattern#10/action", ($scope) => $scope.$saveFn);
 const $saveFn3 = /*@__PURE__*/ _const("$saveFn", ($scope) => $pattern2($scope, $scope.$saveFn));

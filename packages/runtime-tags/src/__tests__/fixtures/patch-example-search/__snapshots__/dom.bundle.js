@@ -1,6 +1,6 @@
 // template.marko
 const $placeholder_content = _content$1("a3", "<i>loading</i>");
-const $q = /*@__PURE__*/ _draft(9, ($scope) => _attr_input_value($scope, "b", $scope.j, $valueChange($scope)), "a6");
+const $q = /*@__PURE__*/ _fill_draft("a6", 9, ($scope) => _attr_input_value($scope, "b", $scope.j, $valueChange($scope)));
 const $pattern2 = _action(_let(11, ($scope) => {
 	$search($scope, $scope.l[0]);
 	$pending($scope, $scope.l[1]);

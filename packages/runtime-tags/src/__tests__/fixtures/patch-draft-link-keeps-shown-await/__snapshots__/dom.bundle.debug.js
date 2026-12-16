@@ -10,12 +10,12 @@ const $try_content__setup = ($scope) => {
 	$try_content__input_books($scope);
 	$await_content($scope);
 };
-const $page = /*@__PURE__*/ _draft("page/9", ($scope) => {
+const $page = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_page#9/fill", "page/9", ($scope) => {
 	_attr($scope["#a/0"], "href", `?page=${$scope.page + 1}`);
 	_text($scope["#text/1"], $scope.page);
-}, "__tests__/template.marko_0_page#9/fill");
+});
 const $input_page = $page;
-const $status = /*@__PURE__*/ _draft("status/11", ($scope) => _text($scope["#text/2"], $scope.status), "__tests__/template.marko_0_status#11/fill");
+const $status = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_status#11/fill", "status/11", ($scope) => _text($scope["#text/2"], $scope.status));
 const $input_status = $status;
 const $try = /*@__PURE__*/ _try("#text/3", "<!><!><!>", "b%", $try_content__setup, $placeholder_content);
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#a/0"], "click", function() {

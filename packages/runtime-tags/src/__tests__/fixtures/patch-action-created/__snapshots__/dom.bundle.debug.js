@@ -2,7 +2,7 @@
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $if_content__msg = /*@__PURE__*/ _draft("msg/3", ($scope) => _text($scope["#text/2"], $scope.msg), "__tests__/template.marko_1_msg#3/fill");
+const $if_content__msg = /*@__PURE__*/ _fill_draft("__tests__/template.marko_1_msg#3/fill", "msg/3", ($scope) => _text($scope["#text/2"], $scope.msg));
 const $if_content__input_msg = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__msg($scope, $scope._.input_msg), "__tests__/template.marko_1_input_msg#0:4/setup");
 const $if_content__$pattern = _action_resume(_let("$pattern/6", ($scope) => {
 	$if_content__send($scope, $scope.$pattern[0]);

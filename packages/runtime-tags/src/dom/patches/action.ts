@@ -21,10 +21,10 @@ function withPatchActs<T>(helper: T) {
 }
 
 export const _action = /*@__PURE__*/ withPatchActs(action);
-// A draft registers its signal as the fill under its key: one no patch fills has none and
-// registers under `undefined`, which no entry names. The signal takes a source as a render.
-export const _draft = /*@__PURE__*/ withPatchActs(
-  (id: EncodedAccessor, fn?: SignalFn, key?: string) =>
-    (patchFills[key!] = draft<unknown>(id, fn)),
+export const _draft = /*@__PURE__*/ withPatchActs(draft);
+// A draft that follows client state has no fill.
+export const _fill_draft = /*@__PURE__*/ withPatchActs(
+  (key: string, id: EncodedAccessor, fn?: SignalFn) =>
+    (patchFills[key] = draft<unknown>(id, fn)),
 );
-export { _action as _action_resume, _draft as _draft_resume };
+export { _action as _action_resume, _fill_draft as _fill_draft_resume };

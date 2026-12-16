@@ -1,10 +1,10 @@
 // template.marko
 const $template = "<p> </p><input>";
 const $walks = "D l b";
-const $d = /*@__PURE__*/ _draft("d/5", ($scope) => {
+const $d = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_d#5/fill", "d/5", ($scope) => {
 	_text($scope["#text/0"], $scope.d);
 	_attr_input_value($scope, "#input/1", $scope.d, $valueChange($scope));
-}, "__tests__/template.marko_0_d#5/fill");
+});
 const $input_x = $d;
 const $setup__script = _script("__tests__/template.marko_0", ($scope) => _attr_input_value_script($scope, "#input/1"));
 const $setup = $setup__script;

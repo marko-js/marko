@@ -2,7 +2,9 @@ import type { TestConfig } from "../../main.test";
 
 function click(selector: string) {
   return async (document: Document) => {
-    [...document.querySelectorAll<HTMLElement>("button")]
+    document
+      .querySelectorAll("button")
+      .values()
       .find((el) => el.textContent === selector)!
       .click();
     await new Promise(document.defaultView!.requestAnimationFrame);

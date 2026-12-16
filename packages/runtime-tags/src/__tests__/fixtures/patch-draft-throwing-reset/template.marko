@@ -1,0 +1,10 @@
+<draft/title=input.title/>
+<form>
+  <input value=title valueChange(next) {
+    title = next;
+    if (next === "start") throw new Error("reset");
+  }/>
+</form>
+<p>${title}</p>
+<action/[change]=(() => { title = "temporary" })/>
+<button onClick() { change() }>change</button>

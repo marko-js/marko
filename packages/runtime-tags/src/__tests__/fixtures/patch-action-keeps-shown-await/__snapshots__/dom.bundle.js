@@ -14,7 +14,7 @@ const $value = /*@__PURE__*/ _fill_let("a7", 5, ($scope) => {
 	$value__closure($scope);
 });
 const $other = /*@__PURE__*/ _fill_let("a8", 6, /* @__PURE__ */ _closure($try_content__other));
-const $label = /*@__PURE__*/ _draft(7, ($scope) => _text($scope.a, $scope.h), "a9");
+const $label = /*@__PURE__*/ _fill_draft("a9", 7, ($scope) => _text($scope.a, $scope.h));
 const $pattern2 = _action(_let(10, ($scope) => $load($scope, $scope.k[0])), "a1", ($scope) => $scope.j);
 const $setup__script = _script("a5", ($scope) => _on($scope.c, "click", function() {
 	$label($scope, "typed");

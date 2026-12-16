@@ -1,7 +1,7 @@
 // child.marko
 const $template = "<a href=/next>next</a><p> </p>";
 const $walks = " bD l";
-const $status = /*@__PURE__*/ _draft("status/5", ($scope) => _text($scope["#text/1"], $scope.status), "__tests__/child.marko_0_status#5/fill");
+const $status = /*@__PURE__*/ _fill_draft("__tests__/child.marko_0_status#5/fill", "status/5", ($scope) => _text($scope["#text/1"], $scope.status));
 const $input_status = $status;
 const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#a/0"], "click", function() {
 	$status($scope, "loading");

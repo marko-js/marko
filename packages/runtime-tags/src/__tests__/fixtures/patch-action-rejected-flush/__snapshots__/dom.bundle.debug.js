@@ -8,10 +8,10 @@ const $pattern2 = _action_resume(_let("$pattern/10", ($scope) => {
 	$pending($scope, $scope.$pattern[1]);
 }), "__tests__/template.marko_0_$pattern#10/action", ($scope) => $scope.$nextFn, 1);
 const $nextFn3 = /*@__PURE__*/ _const("$nextFn", ($scope) => $pattern2($scope, $scope.$nextFn));
-const $page = /*@__PURE__*/ _draft("page/7", ($scope) => {
+const $page = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_page#7/fill", "page/7", ($scope) => {
 	_text($scope["#text/2"], $scope.page);
 	$nextFn3($scope, $nextFn2($scope));
-}, "__tests__/template.marko_0_page#7/fill");
+});
 const $if = /*@__PURE__*/ _if("#text/3", "<b> </b>", "D ", $if_content__setup);
 function $setup($scope) {
 	$page($scope, 1);

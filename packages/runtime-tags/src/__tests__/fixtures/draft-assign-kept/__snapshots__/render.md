@@ -13,7 +13,9 @@
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+.querySelectorAll("button")
+.values()
 .find((button) => button.textContent === text) 
 .click();
 ```
@@ -35,7 +37,9 @@ UPDATE: p::text "1" => "0"
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+.querySelectorAll("button")
+.values()
 .find((button) => button.textContent === text) 
 .click();
 ```
@@ -57,7 +61,9 @@ UPDATE: p::text "0" => "9"
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+.querySelectorAll("button")
+.values()
 .find((button) => button.textContent === text) 
 .click();
 ```

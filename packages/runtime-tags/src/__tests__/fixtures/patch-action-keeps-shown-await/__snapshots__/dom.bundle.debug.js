@@ -26,7 +26,7 @@ const $value = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_value#5/fill"
 });
 const $other__closure = /*@__PURE__*/ _closure($try_content__other);
 const $other = /*@__PURE__*/ _fill_let("__tests__/template.marko_0_other#6/fill", "other/6", $other__closure);
-const $label = /*@__PURE__*/ _draft("label/7", ($scope) => _text($scope["#text/0"], $scope.label), "__tests__/template.marko_0_label#7/fill");
+const $label = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_label#7/fill", "label/7", ($scope) => _text($scope["#text/0"], $scope.label));
 const $pattern2 = _action_resume(_let("$pattern/10", ($scope) => $load($scope, $scope.$pattern[0])), "__tests__/template.marko_0_$pattern#10/action", ($scope) => $scope.$loadFn);
 const $loadFn3 = /*@__PURE__*/ _const("$loadFn", ($scope) => $pattern2($scope, $scope.$loadFn));
 const $try = /*@__PURE__*/ _try("#text/3", "<!><!><!><!>", "b%b%", $try_content__setup, $placeholder_content);

@@ -41,6 +41,7 @@ const patchPureDOMFunctions = new Set<string>([
   "_fill_global",
   "_fill_global_path_for",
   "_fill_global_path",
+  "_fill_draft",
   "_fill_let",
   "_fill_let_change",
   "_await_content",

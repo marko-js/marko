@@ -104,7 +104,7 @@ let waitFlush:
   | undefined;
 // Installed with a patch build's `<action>` and `<draft>` (`patches/action`): a patch
 // claims the acts its dispatch opened, which end with it, and its flushes render theirs.
-let claimActs: ((signal: AbortSignal) => (answered: 0 | 1) => void) | undefined;
+let claimActs: typeof import("../action").claimActs | undefined;
 let renderClaimed: undefined | (() => void);
 export function installActs(
   claim: NonNullable<typeof claimActs>,
@@ -206,7 +206,7 @@ export function patch(
   let reader: ReadableStreamDefaultReader<Uint8Array> | 0 | undefined;
   const render = curRenders[$global.renderId];
   // The acts its navigation's dispatch started, which end with it.
-  const endActs = claimActs?.(signal);
+  const endActs = claimActs?.();
   // The signal, a failure or the next `patch()` stops the response at once:
   // it stops reading, nothing it left waiting applies or reports, and its acts end.
   const stop = (_?: Event) => {

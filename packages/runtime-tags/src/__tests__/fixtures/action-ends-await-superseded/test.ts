@@ -10,7 +10,9 @@ async function frames(document: Document) {
 }
 
 function click(document: Document, text: string) {
-  [...document.querySelectorAll("button")]
+  document
+    .querySelectorAll("button")
+    .values()
     .find((button) => button.textContent === text)!
     .click();
 }

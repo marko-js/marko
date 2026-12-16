@@ -3,7 +3,7 @@ const $template = "<form method=POST action=/chat><input name=msg><button>Send</
 const $walks = " D b b%l";
 const $if_content__input_flash_issues_msg = /*@__PURE__*/ _if_closure("#text/3", 0, ($scope) => _text($scope["#text/0"], $scope._.input_flash_issues_msg), "__tests__/template.marko_1_input_flash_issues_msg#0:10/setup");
 const $if_content__setup = $if_content__input_flash_issues_msg;
-const $msg = /*@__PURE__*/ _draft("msg/11", ($scope) => _attr_input_value($scope, "#input/1", $scope.msg, $valueChange($scope)), "__tests__/template.marko_0_msg#11/fill");
+const $msg = /*@__PURE__*/ _fill_draft("__tests__/template.marko_0_msg#11/fill", "msg/11", ($scope) => _attr_input_value($scope, "#input/1", $scope.msg, $valueChange($scope)));
 const $input_flash_values_msg = ($scope, input_flash_values_msg) => $msg($scope, input_flash_values_msg ?? "");
 const $pattern2 = _action_resume(_let("$pattern/14", ($scope) => {
 	$send($scope, $scope.$pattern[0]);

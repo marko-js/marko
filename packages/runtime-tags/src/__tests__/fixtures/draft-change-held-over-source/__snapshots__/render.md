@@ -13,7 +13,9 @@
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent === text) 
   .click();
 await new Promise(document.defaultView.requestAnimationFrame);
@@ -37,7 +39,9 @@ UPDATE: p::text@2 "0" => "6"
 
 # Update
 ```js
-[...document.querySelectorAll("button")]
+document
+  .querySelectorAll("button")
+  .values()
   .find((button) => button.textContent === text) 
   .click();
 await new Promise(document.defaultView.requestAnimationFrame);
