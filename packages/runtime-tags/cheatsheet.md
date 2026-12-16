@@ -107,10 +107,27 @@ The browser submits the current message before the action clears the field. If t
 
 - Use `<draft/x=source>` for an editable value that follows its source again after a successful action. Typing outside an action keeps a local edit. A manual form reset releases the edits its handlers reach.
 - Use `<action/[send]>` for the callable alone or `<action/[send, pending]>` to track outstanding calls. Put `onSubmit=send` on the form so keyboard submission works too.
-- Make draft edits before the first `await` when calls can overlap. After that point a draft edit can be attributed to another pending call.
-- A call waits for its returned promise, its navigation and any `<await>`s its render starts. A fulfilled promise or await, or a page that finishes applying, counts as an answer. With no answer the draft restores its previous edit.
-- When an action changes a draft or the template reads `pending`, the awaits it updates keep their visible content. A newly created body can still show its `@placeholder`.
+- Make temporary edits before the first `await`. A direct draft assignment after that stays local, even on success. Put confirmed values in the source, or let the patch supply them.
+- A call waits for its returned promise, its navigation and any `<await>`s started by the render it requested before its first wait. A fulfilled promise or await, or a page that finishes applying, counts as an answer. With no answer the draft restores its previous edit.
+- When an action changes a draft or the template reads `pending`, the awaits its render updates keep their visible content. A newly created body can still show its `@placeholder`.
 - A normal uncontrolled field already resets when its submitted form receives new content. Use a draft here because the field should clear immediately and recover on failure.
+
+If Save starts Publish after a wait, give Publish its own action. Move the temporary assignment to the start of that action.
+
+```marko
+<draft/status="idle"/>
+<action/[publish]() {
+  status = "publishing";
+  return sendPublish();
+}/>
+<action/[save, saving]=(async () => {
+  status = "saving";
+  await saveRequest();
+  await publish();
+})/>
+```
+
+Save waits for the promise Publish returns. A new render started directly after the wait can show a placeholder. To keep a preview visible, start its `<await>` from Publish, read `[publish, publishing]` and show progress while `saving || publishing`.
 
 ## Components
 

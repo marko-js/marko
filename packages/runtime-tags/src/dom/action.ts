@@ -13,7 +13,6 @@ import {
 } from "../common/types";
 import { installActAwaits } from "./control-flow";
 import { installResetAct } from "./controllable";
-import { installDispatchActs } from "./event";
 import {
   installEndActs,
   pendingEffects,
@@ -47,14 +46,10 @@ let act: Act | undefined;
 // An unrelated placeholder can advance runId while this batch waits for a frame.
 const runActs: Act[] = [];
 let actEffects: unknown[] | undefined;
-// Outside a handler, a change after an await belongs to the latest open action.
-let asyncActs: Act[] | undefined;
 // A patch can claim the actions in its dispatch until the next frame.
 const dispatched: Act[] = [];
 // A link or submit handler can start an action that outlives the event.
 let dispatchAction: Act | undefined;
-// A handler's changes take precedence over a pending async action.
-let handled: 1 | undefined;
 // An array belongs to one patch. Its replacement takes over the same acts.
 let claimed: Act[] = [];
 
@@ -88,16 +83,11 @@ export const _action = /*@__PURE__*/ withActs(
           if (result instanceof Promise) {
             // A returned promise extends the action past its synchronous call.
             mine[ActProp.Open]++;
-            (asyncActs ||= []).push(mine);
-            const settled = (answered: unknown) => {
-              asyncActs!.splice(asyncActs!.indexOf(mine), 1);
-              end(mine, answered);
-            };
             // Release this wait before the caller sees the result.
             return result.then(
-              (value) => (settled(1), value),
+              (value) => (end(mine, 1), value),
               (error) => {
-                settled(0);
+                end(mine);
                 throw error;
               },
             );
@@ -141,8 +131,7 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
       if (hold) hold[HoldProp.Source] = value;
       else follow(scope, value);
     } else {
-      // Only a change outside an event can belong to an async continuation.
-      const owner = act || (asyncActs && !window.event && asyncActs.at(-1));
+      const owner = act;
       // Actions share the original value for rollback. An independent edit
       // replaces the hold so older actions cannot undo it.
       const joined: Hold =
@@ -195,7 +184,6 @@ function runReset(changes: (() => void)[]) {
 // A link or submit handler can change a draft more than once. All its writes
 // share one hold, even when the handler starts an action after its first write.
 export function openDispatchAct(ev: Event) {
-  markHandled();
   if (
     ev.type === "submit" ||
     (ev.type === "click" && (ev.target as Element).closest?.("a[href]"))
@@ -245,14 +233,11 @@ export function withActs<T>(helper: T) {
   installEndActs(endRunActs);
   installFlush(flushActs);
   installActAwaits(actAwaits);
-  installDispatchActs(markHandled);
   return helper;
 }
 
 // Let the browser read the form or link before rendering its changes.
 function flushActs() {
-  // A render outside an event can continue an async action.
-  if (!handled) asyncActs?.forEach(renders);
   if (dispatched.length) requestAnimationFrame(flushInFrame);
   else flush();
 }
@@ -269,7 +254,7 @@ function renders(mine: Act) {
 }
 
 function endRunActs() {
-  actEffects = handled = undefined;
+  actEffects = undefined;
   for (const mine of runActs) end(mine);
   runActs.length = 0;
 }
@@ -294,11 +279,6 @@ function actAwaits(promise: PromiseLike<unknown>) {
 
 function isShowing(mine: Act) {
   return mine[ActProp.ShowsPending];
-}
-
-// Attribute this render to a handler.
-function markHandled(_?: unknown): undefined {
-  handled = 1;
 }
 
 // Give the router until the next frame to claim this action.

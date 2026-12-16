@@ -137,9 +137,10 @@ returns, its navigation and the render it started, including nested
 as an answer. If the action changes a draft or the template reads `pending`,
 the awaits it updates keep their visible bodies until they settle.
 
-After an `await`, the runtime attributes writes outside event handlers to the
-newest pending async call. Concurrent calls and timers can make this
-ambiguous. Prefer writing drafts before the first await.
+An act owns the draft edits made during its synchronous call. Returning
+a promise keeps the act open. A direct assignment after an `await` is a
+local edit, even if another call is pending. A second action can make
+temporary edits of its own after the wait.
 
 A form reset runs its handlers in an act that ends answered. On patch pages,
 a link click or submit gives its handlers one act. If they call actions,

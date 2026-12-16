@@ -1,0 +1,16 @@
+<draft/title="original"/>
+<action/[save]=(async () => {
+  title = "saving";
+  await new Promise<void>((resolve) => {
+    (globalThis as any).saved = resolve;
+  });
+  title = "edited";
+})/>
+<action/[refresh]() {
+  return new Promise<void>((resolve) => {
+    (globalThis as any).refreshed = resolve;
+  });
+}/>
+<button.save onClick=save>Save</button>
+<button.refresh onClick=refresh>Refresh</button>
+<p>${title}</p>

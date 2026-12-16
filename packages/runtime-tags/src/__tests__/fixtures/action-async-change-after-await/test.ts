@@ -19,7 +19,7 @@ async function save(document: Document) {
   await frames(document);
 }
 
-// Clicking plain text while the action waits must not claim its next render.
+// The preview keeps its previous content after Save finishes.
 async function resume(document: Document) {
   document.querySelector("p")!.click();
   await frames(document);

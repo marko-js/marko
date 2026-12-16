@@ -1,9 +1,10 @@
 /* File for types only, not actual implementation */
 
 /**
- * Returns `[fn, pending]`. Each call of `fn` holds the drafts it changes
- * through its promise, navigation and render. `pending` stays true while
- * any call is open.
+ * Returns `[fn, pending]`. Each call holds the drafts it edits before its
+ * first `await`. Its promise, navigation and the renders it starts can
+ * keep it pending. Use a second action for temporary edits after a wait.
+ * `pending` stays true while any call is open.
  *
  * [Marko docs](https://markojs.com/docs/reference/core-tag#action)
  */
