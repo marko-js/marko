@@ -1,0 +1,11 @@
+<draft/page=input.page/>
+<action/[save, saving]/>
+<a.one href="/1" onClick() { save(); page = page + 1 }>1</a>
+<a.plain href="/3">3</a>
+<p>${page}|${saving ? "saving" : "idle"}</p>
+<if=input.slow>
+  <try>
+    <await|v|=input.slow><b>${v}</b></await>
+    <@placeholder>wait</@placeholder>
+  </try>
+</if>
