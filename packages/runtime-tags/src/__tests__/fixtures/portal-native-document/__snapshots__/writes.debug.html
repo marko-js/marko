@@ -15,8 +15,8 @@
       if (!e) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
         );
-      e["0c"] ||= Array.from(e.classList);
-      e["0s"] ||= Array.from(e.style);
+      e["0c"] ||= new Set(e.classList);
+      e["0s"] ||= new Set(e.style);
       if (e.classList.contains("extra")) throw new Error(
         "The class `extra` is already present on `<portal=\"body\">`.");
       e.classList.add("extra");

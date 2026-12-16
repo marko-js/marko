@@ -58,6 +58,7 @@
   ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
     if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
       " did not match any element in the document.");
+    t["0p"] = 1;
     d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
     d.p[i] = o = {
       i: 1,

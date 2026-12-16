@@ -11,6 +11,7 @@
   {
     let $0 = document.getElementById("sM_1");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
+      t["0p"] = 1;
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
         i: 1,
@@ -21,10 +22,10 @@
       for (; p.previousSibling?.hasAttribute?.("M_");) p = p.previousSibling;
       m($0, "b", 2);
     })();
-    ((e = $0) => (e["0c"] ||= Array.from(e.classList), e.classList.add("ready"),
-      (M._.r ||= []).push(_ => [2, {
-        S0: ["#sM_1", e]
-      }])))()
+    ((e = $0) => (e["0c"] ||= new Set(e.classList), e.classList.add("ready"), (M
+      ._.r ||= []).push(_ => [2, {
+      S0: ["#sM_1", e]
+    }])))()
   };
   M._.j.b = _ => {
     _.push("_p 3")

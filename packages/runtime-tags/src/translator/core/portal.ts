@@ -440,6 +440,7 @@ export default {
       maskSlots.push(portalSlotCounter.next(section.name));
     }
     tagExtra[kMaskSlots] = maskSlots;
+    if (hasAttrs) getProgram().node.extra.hasAttributePortal = true;
     tagExtra[kHasAttrs] = hasAttrs;
     tagExtra[kHasEvents] = hasEvents;
 
@@ -806,7 +807,7 @@ export default {
           collectPortalEntries(tag, valueAttr, maskSlots);
         const fastTarget = getFastTargetExpr(staticTarget);
         if (hasBody) importRuntimeFeature("shared-children");
-        if (hasAttrs) importRuntimeFeature("shared");
+        if (hasAttrs) importRuntimeFeature("portal-target");
 
         const removable = canUnmount(section);
         let bodySignal: ReturnType<typeof getSignal> | undefined;

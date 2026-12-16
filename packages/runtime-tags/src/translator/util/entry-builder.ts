@@ -20,6 +20,7 @@ declare module "@marko/compiler/dist/types" {
     hasClientStatement?: boolean;
     hasUnmountCleanup?: boolean;
     hasBodyPortal?: boolean;
+    hasAttributePortal?: boolean;
     page?: boolean;
   }
 }
@@ -29,6 +30,8 @@ interface EntryState {
   hasClientStatement: boolean;
   /** Whether a reached template lazily imports another. */
   lazy: boolean;
+  portalChildren: boolean;
+  portalAttributes: boolean;
   /** Depth of enclosing templates whose modules the bundle already loads:
    * below a root everything arrives through its imports, and a lazy subtree
    * is loaded by its own load entry. */
@@ -83,6 +86,10 @@ const builder = {
           ),
         );
         if (state.lazy) body.push(getRuntimeFeatureImport("lazy"));
+        if (state.portalChildren)
+          body.push(getRuntimeFeatureImport("shared-children"));
+        if (state.portalAttributes)
+          body.push(getRuntimeFeatureImport("portal-target"));
       }
 
       // The topmost templates with client side work or resumes; everything
@@ -158,6 +165,8 @@ const builder = {
       init: false,
       hasClientStatement: false,
       lazy: false,
+      portalChildren: false,
+      portalAttributes: false,
       bundledDepth: 0,
       lazyDepth: 0,
       roots: [],
@@ -183,6 +192,10 @@ const builder = {
     state.init ||= init;
     state.hasClientStatement ||= hasClientStatement;
     state.lazy ||= !!loadImports;
+    // A native update can precede the portal module that owns part of
+    // its target. Load just the guards for server-only and lazy templates.
+    state.portalChildren ||= !!programExtra.hasBodyPortal;
+    state.portalAttributes ||= !!programExtra.hasAttributePortal;
     if (isRoot) {
       state.roots.push(resolveRelativePath(entryFile, file.filename));
     }

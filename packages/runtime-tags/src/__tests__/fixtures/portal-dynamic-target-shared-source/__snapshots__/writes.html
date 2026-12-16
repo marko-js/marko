@@ -23,6 +23,7 @@
   {
     let $0 = document.getElementById("a");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
+      t["0p"] = 1;
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
         i: 1,
@@ -34,8 +35,8 @@
       m($0, "b", "");
       m($0, "c", "");
     })();
-    ((e = $0) => (e["0c"] ||= Array.from(e.classList), e.classList.add("in-a"),
-      e.setAttribute("data-mode", "a"), e.setAttribute("data-t", "#a"), (M._
+    ((e = $0) => (e["0c"] ||= new Set(e.classList), e.classList.add("in-a"), e
+      .setAttribute("data-mode", "a"), e.setAttribute("data-t", "#a"), (M._
         .r ||= []).push(_ => [1, {
         S2: ["#a", e]
       }], _ => [1, {

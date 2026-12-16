@@ -29,8 +29,8 @@
     if (!e) throw new Error(
       "The `<portal>` target \"#target\" did not match any element in the document."
       );
-    e["0c"] ||= Array.from(e.classList);
-    e["0s"] ||= Array.from(e.style);
+    e["0c"] ||= new Set(e.classList);
+    e["0s"] ||= new Set(e.style);
     if (e.classList.contains("enabled")) throw new Error(
       "The class `enabled` is already present on `<portal=\"#target\">`.");
     e.classList.add("enabled");

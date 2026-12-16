@@ -1,0 +1,20 @@
+<script>
+  ((f, e = document.getElementById("footer")) => e ? f(e) : (document
+    .documentElement["0pM_"] ||= []).push(() => f(document.getElementById(
+    "footer"))))(e => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#footer\" did not match any element in the document."
+      );
+    if (e.classList.contains("extra")) throw new Error(
+      "The class `extra` is already present on `<portal=\"#footer\">`.");
+    e.classList.add("extra")
+  })
+</script>
+
+<!-- FLUSH -->
+
+ready<div id=footer></div>
+<script>
+  document.documentElement["0pM_"]?.forEach(f => f());
+  document.documentElement["0pM_"] = null
+</script>

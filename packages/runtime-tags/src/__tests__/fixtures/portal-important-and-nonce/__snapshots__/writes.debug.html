@@ -21,7 +21,7 @@
       if (!e) throw new Error(
         "The `<portal>` target \".target-box\" did not match any element in the document."
         );
-      e["0s"] ||= Array.from(e.style);
+      e["0s"] ||= new Set(e.style);
       if (e.style.getPropertyValue("--x")) throw new Error(
         "The style property `--x` is already set on `<portal=\".target-box\">`."
         );

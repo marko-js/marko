@@ -17,6 +17,7 @@
       if (!t) throw new Error(
         "The `<portal>` target \"body\" did not match any element in the document."
         );
+      t["0p"] = 1;
       for (; p.firstChild;) t.insertBefore(p.firstChild, t === s.parentNode ?
         p : null);
       p.remove()

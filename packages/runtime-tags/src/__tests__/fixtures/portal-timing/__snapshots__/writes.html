@@ -1,0 +1,15 @@
+<script>
+  ((f, e = document.getElementById("footer")) => e ? f(e) : (document
+    .documentElement["0pM_"] ||= []).push(() => f(document.getElementById(
+    "footer"))))(e => {
+    e.classList.add("extra")
+  })
+</script>
+
+<!-- FLUSH -->
+
+ready<div id=footer></div>
+<script>
+  document.documentElement["0pM_"]?.forEach(f => f());
+  document.documentElement["0pM_"] = null
+</script>

@@ -9,9 +9,9 @@
       d: !1,
       a: document.body
     }], "a0 1"];
-    ((e = document.body) => (e["0c"] ||= Array.from(e.classList), e["0s"] ||=
-      Array.from(e.style), e.classList.add("extra"), e.style.setProperty(
-        "--x", "1")))();
+    ((e = document.body) => (e["0c"] ||= new Set(e.classList), e["0s"] ||=
+      new Set(e.style), e.classList.add("extra"), e.style.setProperty("--x",
+        "1")))();
     M._.w()
   </script>
 </body>

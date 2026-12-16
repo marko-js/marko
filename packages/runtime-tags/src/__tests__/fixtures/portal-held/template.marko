@@ -1,0 +1,18 @@
+import { resolveAfter, rejectAfter } from "../../utils/resolve";
+<div id="early"/>
+<portal="#early" class="early"/>
+<try>
+  <portal="#footer" class="removed"/>
+  <await=rejectAfter("no",1)>a</await>
+  <@catch>failed</@catch>
+</try>
+<try>
+  <await=resolveAfter(0,2)>
+    <portal="#footer" class="done"/>
+  </await>
+  <@placeholder>
+    <portal="#footer" class="loading"/>
+  </@placeholder>
+</try>
+<await=resolveAfter(0,3)>late</await>
+<div id="footer"/>

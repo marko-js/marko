@@ -33,13 +33,13 @@ import {
 } from "./controllable";
 import { _on } from "./event";
 import { parseHTML } from "./parse-html";
-import { createAndSetupBranch, type Renderer } from "./renderer";
 import {
   mergeClass,
   type SharedElement,
   sharedTargets,
   withWholeAttrs,
-} from "./shared";
+} from "./portal-target";
+import { createAndSetupBranch, type Renderer } from "./renderer";
 import { _id, subscribeToScopeSet } from "./signals";
 
 export function _to_text(value: unknown) {
@@ -136,7 +136,7 @@ const setSharedStyle = /*@__PURE__*/ withWholeAttrs(function (
   let style = str;
   for (let i = 0; i < el.style.length; i++) {
     const name = el.style[i];
-    if (!prev.includes(name)) {
+    if (!prev.has(name)) {
       extra.push(name);
       style +=
         (style && ";") +
@@ -147,7 +147,8 @@ const setSharedStyle = /*@__PURE__*/ withWholeAttrs(function (
     }
   }
   setAttribute(el, "style", style || undefined);
-  el["0s"] = Array.from(el.style).filter((name) => !extra.includes(name));
+  const owned = (el["0s"] = new Set(el.style));
+  for (const name of extra) owned.delete(name);
 });
 
 export function _attr_style_items(

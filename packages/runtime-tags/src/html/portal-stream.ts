@@ -228,7 +228,7 @@ export class PortalTargets {
       const check = MARKO_DEBUG
         ? 'if(!t)throw new Error("The \u0060<portal>\u0060 target "+JSON.stringify(k)+" did not match any element in the document.");'
         : "";
-      moves = `((s=document.currentScript,p=s,d=${portalRuntimePrefix(state)},m=(t,i,r${MARKO_DEBUG ? ",k" : ""},o)=>{${check}d.l[i]=t.insertBefore(new Text(),t===s.parentNode?p:null);d.p[i]=o={i:1,r,c:_=>--o.i}})=>{for(;p.previousSibling?.hasAttribute?.(${quoteScriptString(state.commentPrefix)});)p=p.previousSibling;${this.seeds}})()`;
+      moves = `((s=document.currentScript,p=s,d=${portalRuntimePrefix(state)},m=(t,i,r${MARKO_DEBUG ? ",k" : ""},o)=>{${check}t["0p"]=1;d.l[i]=t.insertBefore(new Text(),t===s.parentNode?p:null);d.p[i]=o={i:1,r,c:_=>--o.i}})=>{for(;p.previousSibling?.hasAttribute?.(${quoteScriptString(state.commentPrefix)});)p=p.previousSibling;${this.seeds}})()`;
     }
     if (ops)
       moves = concatScripts(
@@ -256,7 +256,9 @@ export function flushPortalReorder(
   let portalScripts = writes
     ? concatScripts(
         writes.undo,
-        writes.ops ? serializePortalOps(writes.ops, state) : "",
+        writes.ops
+          ? serializePortalOps(writes.ops, state, undefined, async)
+          : "",
       )
     : "";
   // The walker commits a placeholder's reorders together. Hold external
@@ -364,6 +366,7 @@ export function writeStaticPortals(
   // Consecutive bodies can share a very large wrapper. Moving one node
   // at a time avoids the engine's call argument limit on childNodes.
   const move =
+    (state.needsWalkerRuntime ? 't["0p"]=1;' : "") +
     "for(;p.firstChild;)t.insertBefore(p.firstChild,t===s.parentNode?p:null);p.remove()";
   if (count === 1) {
     const target = targets[0];

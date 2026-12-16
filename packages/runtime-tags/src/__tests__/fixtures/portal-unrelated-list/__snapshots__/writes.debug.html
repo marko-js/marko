@@ -1,0 +1,24 @@
+<button>clear</button><!--M_$1 #button/0-->
+<ul>
+  <li>1<!--M_$2 #text/0--></li>
+  <li>2<!--M_$3 #text/0--></li><!--M_}1 #ul/1 3 2-->
+</ul>
+<t hidden>
+  <aside>unrelated</aside>
+</t>
+<script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [
+    "packages/runtime-tags/src/__tests__/fixtures/portal-unrelated-list/template.marko_0 1"
+  ];
+  ((s = document.currentScript, p = s.previousSibling, t = document.body) => {
+    if (!t) throw new Error(
+      "The `<portal>` target \"body\" did not match any element in the document."
+      );
+    t["0p"] = 1;
+    for (; p.firstChild;) t.insertBefore(p.firstChild, t === s.parentNode ?
+      p : null);
+    p.remove()
+  })();
+  M._.w()
+</script>

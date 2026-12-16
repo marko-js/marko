@@ -116,7 +116,7 @@ export const domRuntimeFeatures = [
   "lazy",
   "placeholder",
   "portal",
-  "shared",
+  "portal-target",
   "shared-children",
 ] as const;
 export type DOMRuntimeFeature = (typeof domRuntimeFeatures)[number];

@@ -7,12 +7,12 @@
     Ec: _(1, "a0"),
     f: !0
   }], "a1 1 a2 1"];
-  ((e = document.getElementById("a")) => (e["0c"] ||= Array.from(e.classList),
-    e["0s"] ||= Array.from(e.style), e["0a"] ||= new Set(e
-    .getAttributeNames()), e.classList.add("extra"), e.style.setProperty(
-      "--x", "1", "important"), e.setAttribute("data-mode", "extra")))();
-  ((e = document.getElementById("partial")) => (e["0c"] ||= Array.from(e
-      .classList), e["0a"] ||= new Set(e.getAttributeNames()), e.classList
-    .add("keep"), e.setAttribute("data-other", "yes")))();
+  ((e = document.getElementById("a")) => (e["0c"] ||= new Set(e.classList), e[
+      "0s"] ||= new Set(e.style), e["0a"] ||= new Set(e.getAttributeNames()),
+    e.classList.add("extra"), e.style.setProperty("--x", "1", "important"), e
+    .setAttribute("data-mode", "extra")))();
+  ((e = document.getElementById("partial")) => (e["0c"] ||= new Set(e
+    .classList), e["0a"] ||= new Set(e.getAttributeNames()), e.classList.add(
+      "keep"), e.setAttribute("data-other", "yes")))();
   M._.w()
 </script>

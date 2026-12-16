@@ -165,22 +165,7 @@ export function findRepeatedName<T>(groups: T[][]) {
 // quotes, an escape or parentheses is part of a value.
 export function getStyleProperties(declarations: string) {
   const properties: string[] = [];
-  let depth = 0;
-  let start = 0;
-  for (const { 0: token, index } of declarations.matchAll(styleTokenReg)) {
-    if (token === "(") {
-      depth++;
-    } else if (token === ")") {
-      depth--;
-    } else if (!depth) {
-      if (token === ";") {
-        start = index + 1;
-      } else if (token === ":" && start >= 0) {
-        properties.push(declarations.slice(start, index).trim());
-        start = -1;
-      }
-    }
-  }
+  scanStyle(declarations, (property) => properties.push(property));
   return properties;
 }
 
@@ -194,6 +179,17 @@ export const SIMPLE_ID_REG = /^#[a-zA-Z_][a-zA-Z0-9_-]*$/;
 // just as we do when diffing an opaque style update on the client.
 export function parseStyleDecls(declarations: string) {
   const result = new Map<string, string>();
+  scanStyle(declarations, (property, start, end) => {
+    const value = declarations.slice(start, end).trim();
+    if (property && value) result.set(property, value);
+  });
+  return result;
+}
+
+function scanStyle(
+  declarations: string,
+  visit: (property: string, start: number, end: number) => void,
+) {
   let depth = 0;
   let start = 0;
   let colon = -1;
@@ -205,23 +201,19 @@ export function parseStyleDecls(declarations: string) {
     } else if (!depth) {
       if (token === ";") {
         if (colon >= 0) {
-          const prop = declarations.slice(start, colon).trim();
-          const val = declarations.slice(colon + 1, index).trim();
-          if (prop && val) result.set(prop, val);
+          visit(declarations.slice(start, colon).trim(), colon + 1, index);
           colon = -1;
         }
         start = index + 1;
-      } else if (token === ":" && colon < 0) {
-        colon = index;
-      }
+      } else if (token === ":" && colon < 0) colon = index;
     }
   }
-  if (colon >= 0) {
-    const prop = declarations.slice(start, colon).trim();
-    const val = declarations.slice(colon + 1).trim();
-    if (prop && val) result.set(prop, val);
-  }
-  return result;
+  if (colon >= 0)
+    visit(
+      declarations.slice(start, colon).trim(),
+      colon + 1,
+      declarations.length,
+    );
 }
 
 // The runtime lowercases event names, but the types accept only the exact DOM

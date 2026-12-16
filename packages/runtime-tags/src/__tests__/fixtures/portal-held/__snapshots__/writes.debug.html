@@ -1,0 +1,115 @@
+<div id=early></div><!--M_[--><!--M_!^c-->
+<script>
+  WALKER_RUNTIME("M")("_");
+  M._.r = [_ => [2, {
+    "#CatchContent": _._[
+      "packages/runtime-tags/src/__tests__/fixtures/portal-held/template.marko_2*content"
+      ]
+  }]];
+  ((f, e = document.getElementById("early")) => e ? f(e) : (document
+    .documentElement["0pM_"] ||= []).push(() => f(document.getElementById(
+    "early"))))(e => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#early\" did not match any element in the document."
+      );
+    e["0c"] ||= new Set(e.classList);
+    if (e.classList.contains("early")) throw new Error(
+      "The class `early` is already present on `<portal=\"#early\">`.");
+    e.classList.add("early")
+  });
+  ((f, e = document.getElementById("footer")) => e ? f(e) : (document
+    .documentElement["0pM_"] ||= []).push(() => M._.d?.["2"] !== null && f(
+    document.getElementById("footer"))))(e => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#footer\" did not match any element in the document."
+      );
+    e["0c"] ||= new Set(e.classList);
+    if (e.classList.contains("removed")) throw new Error(
+      "The class `removed` is already present on `<portal=\"#footer\">`.");
+    e.classList.add("removed");
+    ((M._.d ||= {})[2] ||= []).push(() => {
+      e.classList.remove("removed")
+    });
+    (M._.r ||= []).push(_ => [2, {
+      "Portal:0": ["#footer", e]
+    }])
+  })
+</script>
+
+<!-- FLUSH -->
+
+<!--M_!c-->failed<!--M_]1 #text/0 2--><!--M_[--><!--M_!^4--><!--M_!4--><!--M_]1 #text/1 4-->
+<t hidden M_=c></t>
+<t hidden M_=4><!--M_#e--></t>
+<script>
+  ((u = M._.d ||= {}) => {
+    u[2]?.forEach(f => f());
+    u[2] = null;
+  })();
+  REORDER_RUNTIME(M._);
+  M._.r.push(_ => [2, {
+    "#CatchContent": 0
+  }]);
+  ((f, e = document.getElementById("footer")) => e ? f(e) : (document
+    .documentElement["0pM_"] ||= []).push(() => M._.d?.["d"] !== null && f(
+    document.getElementById("footer"))))(e => {
+    if (!e) throw new Error(
+      "The `<portal>` target \"#footer\" did not match any element in the document."
+      );
+    e["0c"] ||= new Set(e.classList);
+    if (e.classList.contains("loading")) throw new Error(
+      "The class `loading` is already present on `<portal=\"#footer\">`.");
+    e.classList.add("loading");
+    ((M._.d ||= {}).d ||= []).push(() => {
+      e.classList.remove("loading")
+    })
+  });
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=e></t>
+<script>
+  M._.r.push(_ => [4, {
+    "#PlaceholderContent": _._[
+      "packages/runtime-tags/src/__tests__/fixtures/portal-held/template.marko_5*content"
+      ]
+  }, 2, {
+    "#ClosestBranchId": 4
+  }]);
+  M._.j.e = _ => {
+    ((u = M._.d ||= {}) => {
+      u.d?.forEach(f => f());
+      u.d = null;
+    })();
+    ((f, e = document.getElementById("footer")) => e ? f(e) : (document
+      .documentElement["0pM_"] ||= []).push(() => f(document.getElementById(
+      "footer"))))(e => {
+      if (!e) throw new Error(
+        "The `<portal>` target \"#footer\" did not match any element in the document."
+        );
+      e["0c"] ||= new Set(e.classList);
+      if (e.classList.contains("done")) throw new Error(
+        "The class `done` is already present on `<portal=\"#footer\">`."
+        );
+      e.classList.add("done");
+      (M._.r ||= []).push(_ => [7, {
+        "Portal:0": ["#footer", e]
+      }])
+    })
+  };
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<!--M_*-->late<div id=footer></div>
+<script>
+  M._.r.push(
+    "packages/runtime-tags/src/__tests__/fixtures/portal-held/template.marko_6_#portal_resume#0/portal 7"
+    );
+  document.documentElement["0pM_"]?.forEach(f => f());
+  document.documentElement["0pM_"] = null;
+  M._.w()
+</script>

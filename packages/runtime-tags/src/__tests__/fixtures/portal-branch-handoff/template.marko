@@ -1,0 +1,6 @@
+import Modal from "<modal>";
+<let/open=false>
+<button onClick() { open = !open }>toggle</button>
+<${input.show && Modal}/m open=open/>
+<output>${m}</output>
+<sibling open=open show=input.show/>

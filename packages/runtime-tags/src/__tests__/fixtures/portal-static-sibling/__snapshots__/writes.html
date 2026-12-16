@@ -1,0 +1,33 @@
+<html>
+
+<body><button>toggle</button><!--M_$2 a-->
+  <div id=list class=open>
+    <p>1<!--M_$3 a--></p>
+    <p>2<!--M_$4 a--></p><!--M_}2 b 4 3-->
+  </div>
+  <t hidden><b>after</b></t>
+  <script>
+    ((h, d, l = $ => {
+      d || document.head.append(new Range().createContextualFragment(d = h))
+    }) => (self.requestIdleCallback || l)(l))(
+      `\x3Cscript async type=module src="footer.marko.load.mjs">\x3C/script>`);
+    WALKER_RUNTIME("M")("_");
+    M._.r = [_ => [2, {
+      c: !0
+    }], "d0 2"];
+    {
+      let $0 = document.getElementById("list");
+      ((s = document.currentScript, p = s.previousSibling, t = $0) => {
+        t["0p"] = 1;
+        for (; p.firstChild;) t.insertBefore(p.firstChild, t === s
+          .parentNode ? p : null);
+        p.remove()
+      })();
+      ((e = $0) => (e["0c"] ||= new Set(e.classList), e.classList.add("extra")))
+      ()
+    };
+    M._.w()
+  </script>
+</body>
+
+</html>

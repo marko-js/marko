@@ -1,0 +1,4 @@
+import { resolveAfter } from "../../utils/resolve";
+<portal="#footer" class="extra"/>
+<await|v|=resolveAfter("ready", 1)>${v}</await>
+<div id="footer"/>

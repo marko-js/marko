@@ -1,0 +1,4 @@
+<let/open=true>
+<button onClick() { open = false }>clear</button>
+<ul><for|i| of=(open ? [1,2] : [])><li>${i}</li></for></ul>
+<portal="body"><aside>unrelated</aside></portal>

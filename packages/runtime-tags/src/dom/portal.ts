@@ -21,7 +21,6 @@ import {
   AccessorProp,
   type BranchScope,
   type Scope,
-  SignalKey,
 } from "../common/types";
 import { trackCleanup } from "./abort-signal";
 import {
@@ -32,18 +31,18 @@ import {
   removeChildNodes,
 } from "./dom";
 import { type EventSlot, setEventTarget } from "./event";
+import { _portal_claim, type SharedElement } from "./portal-target";
 import {
   catchEnabled,
   prepareEffects,
   queueEffect,
-  queueRender,
+  queueExternalRender,
   rendering,
   runEffects,
 } from "./queue";
 import { _content, createBranch, setupBranch, type SetupFn } from "./renderer";
 import type { RenderData } from "./resume";
 import { insertBranchBefore } from "./scope";
-import { _portal_claim } from "./shared";
 
 function query(target: unknown): Element | null {
   if (MARKO_DEBUG) {
@@ -65,18 +64,17 @@ function query(target: unknown): Element | null {
 
 // Release outgoing writes during render. New owners commit in enqueue order
 // after branch replacement, keyed moves and await completion, before effects.
-let order = 0;
 let committing: 1 | undefined;
 export function _portal_commit(scope: Scope, fn: () => void) {
   // A newly mounted portal owns its nested portals before its next sibling.
   if (committing) commit(scope, fn);
-  else queueRender(scope, commit, SignalKey.Unkeyed, fn, 2e9 + ++order);
+  else queueExternalRender(scope, commit, 2e15, fn);
 }
 
 // A conditional name may change hands without either portal unmounting.
 // Release inactive names during the update and acquire new ones last.
 function acquire(scope: Scope, write: () => void) {
-  queueRender(scope, write, SignalKey.Unkeyed, undefined, 3e9 + ++order);
+  queueExternalRender(scope, write, 3e15);
 }
 
 function commit(scope: Scope, fn: () => void) {
@@ -246,20 +244,26 @@ export function _portal_class(
   if (MARKO_DEBUG) assertUniqueClassNames(value);
   const accessor = AccessorPrefix.Portal + index;
   const str = toDelimitedString(value, " ", stringifyClassEntry);
-  const next = str ? str.split(/\s+/).filter(Boolean) : [];
-  const raw = scope[accessor] as string | string[] | undefined;
-  const prev = typeof raw === "string" ? raw.split(" ") : raw;
+  const next = new Set(str.match(/\S+/g));
+  const raw = scope[accessor] as string | Set<string> | undefined;
+  const prev = typeof raw === "string" ? new Set(raw.split(" ")) : raw;
+  let kept = 0;
   if (prev) {
-    for (const c of prev) if (!next.includes(c)) el.classList.remove(c);
-  }
-  for (const c of next) {
-    if (!prev?.includes(c)) {
-      acquire(scope, () => {
-        if (MARKO_DEBUG) checkClassOverlap(el, c);
-        _portal_claim(el);
-        el.classList.add(c);
-      });
+    for (const c of prev) {
+      if (next.has(c)) kept++;
+      else el.classList.remove(c);
     }
+  }
+  if (next.size > kept) {
+    acquire(scope, () => {
+      _portal_claim(el);
+      for (const c of next) {
+        if (!prev?.has(c)) {
+          if (MARKO_DEBUG) checkClassOverlap(el, c);
+          el.classList.add(c);
+        }
+      }
+    });
   }
   scope[accessor] = next;
 }
@@ -270,7 +274,7 @@ export function _portal_class_cleanup(
   el: Element,
 ) {
   const accessor = AccessorPrefix.Portal + index;
-  const cur = scope[accessor] as string | string[] | undefined;
+  const cur = scope[accessor] as string | Set<string> | undefined;
   if (typeof cur === "string") _attr_class_names(el, cur, 0);
   else if (cur) for (const c of cur) el.classList.remove(c);
   scope[accessor] = undefined;
@@ -452,6 +456,7 @@ export const _portal = /*@__PURE__*/ withBranches(function _portal(
   const renderer = _content("", template, walks, setup)();
   return (scope: Scope, el: Element) => {
     if (MARKO_DEBUG) assertPortalBodyTarget(el);
+    (el as SharedElement)["0p"] = 1;
     const branch = createBranch(
       scope[AccessorProp.Global],
       renderer,
@@ -481,6 +486,7 @@ export const _portal_move = /*@__PURE__*/ withBranches(function _portal_move(
     scope[accessor] = branch(scope, el);
   } else if (branch[AccessorProp.StartNode].parentNode !== el) {
     if (MARKO_DEBUG) assertPortalBodyTarget(el);
+    (el as SharedElement)["0p"] = 1;
     insertChildNodes(
       el,
       null,

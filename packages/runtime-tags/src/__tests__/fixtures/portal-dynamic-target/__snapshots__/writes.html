@@ -22,6 +22,7 @@
     {
       let $0 = document.getElementById("a");
       ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
+        t["0p"] = 1;
         d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
         d.p[i] = o = {
           i: 1,
@@ -33,9 +34,8 @@
         .previousSibling;
         m($0, "b", "");
       })();
-      ((e = $0) => (e["0c"] ||= Array.from(e.classList), e.classList.add(
-        "active"), e.setAttribute("data-slot", "yes"), (M._.r ||= []).push(
-        _ => [1, {
+      ((e = $0) => (e["0c"] ||= new Set(e.classList), e.classList.add("active"),
+        e.setAttribute("data-slot", "yes"), (M._.r ||= []).push(_ => [1, {
           S0: ["#a", e]
         }])))()
     };

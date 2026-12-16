@@ -34,6 +34,7 @@
   {
     let $0 = document.getElementById("list");
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, o) => {
+      t["0p"] = 1;
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
         i: 1,
@@ -45,7 +46,7 @@
       m($0, "b", 2);
       m($0, "c", 5);
     })();
-    ((e = $0) => (e["0c"] ||= Array.from(e.classList), e.classList.add("item-1",
+    ((e = $0) => (e["0c"] ||= new Set(e.classList), e.classList.add("item-1",
       "item-2"), e.setAttribute("data-first", "yes"), (M._.r ||= []).push(
       _ => [2, {
         S2: ["#list", e]

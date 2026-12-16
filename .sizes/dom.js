@@ -1,4 +1,4 @@
-// size: 29233 (min) 10842 (brotli)
+// size: 29297 (min) 10853 (brotli)
 function _portal_claim(element) {}
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
@@ -23,6 +23,7 @@ let queuePendingRender = (render) => {
   }
   pendingRenders[i] = render;
 };
+let externalOrder = 0;
 let runEffects = (effects) => {
   for (let i = 0; i < effects.length;) effects[i++](effects[i++]);
 };
@@ -357,29 +358,31 @@ function toDelimitedString(val, delimiter, stringify) {
   return str;
 }
 function parseStyleDecls(declarations) {
-  let result = /* @__PURE__ */ new Map(),
-    depth = 0,
+  let result = /* @__PURE__ */ new Map();
+  return (
+    scanStyle(declarations, (property, start, end) => {
+      let value = declarations.slice(start, end).trim();
+      property && value && result.set(property, value);
+    }),
+    result
+  );
+}
+function scanStyle(declarations, visit) {
+  let depth = 0,
     start = 0,
     colon = -1;
   for (let { 0: token, index } of declarations.matchAll(styleTokenReg))
-    if (token === "(") depth++;
-    else if (token === ")") depth--;
-    else if (!depth) {
-      if (token === ";") {
-        if (colon >= 0) {
-          let prop = declarations.slice(start, colon).trim(),
-            val = declarations.slice(colon + 1, index).trim();
-          (prop && val && result.set(prop, val), (colon = -1));
-        }
-        start = index + 1;
-      } else token === ":" && colon < 0 && (colon = index);
-    }
-  if (colon >= 0) {
-    let prop = declarations.slice(start, colon).trim(),
-      val = declarations.slice(colon + 1).trim();
-    prop && val && result.set(prop, val);
-  }
-  return result;
+    token === "("
+      ? depth++
+      : token === ")"
+        ? depth--
+        : depth ||
+          (token === ";"
+            ? (colon >= 0 &&
+                (visit(declarations.slice(start, colon).trim(), colon + 1, index), (colon = -1)),
+              (start = index + 1))
+            : token === ":" && colon < 0 && (colon = index));
+  colon >= 0 && visit(declarations.slice(start, colon).trim(), colon + 1, declarations.length);
 }
 function isEventHandler(name) {
   return /^on[A-Z-]/.test(name);
@@ -440,6 +443,15 @@ function queueRender(scope, signal, signalKey, value, scopeKey = scope.L) {
     }),
       signalKey >= 0 && (scope[signalKey] = render));
   queuePendingRender(render);
+}
+function queueExternalRender(scope, signal, priority, value) {
+  queuePendingRender({
+    a: priority + ++externalOrder,
+    b: scope,
+    c: signal,
+    d: value,
+    e: runId,
+  });
 }
 function queueEffect(scope, fn) {
   pendingEffects.push(fn, scope);
@@ -2018,7 +2030,6 @@ function byFirstArg(name) {
   return name;
 }
 // packages/runtime-tags/dist/dom.mjs
-let order = 0;
 let committing;
 let portalBranchCleanup = {
   delete(branch) {
@@ -2028,6 +2039,7 @@ let portalBranchCleanup = {
 let _portal = /*@__PURE__*/ withBranches(function (template, walks, setup) {
   let renderer = _content("", template, walks, setup)();
   return (scope, el) => {
+    el["0p"] = 1;
     let branch = createBranch(scope.$, renderer, scope, el);
     (insertBranchBefore(branch, el, null), trackCleanup(branch, portalBranchCleanup));
     let prev = committing;
@@ -2043,7 +2055,8 @@ let _portal_move = /*@__PURE__*/ withBranches(function (scope, accessor, el) {
   let branch = scope[accessor];
   typeof branch == "function"
     ? (scope[accessor] = branch(scope, el))
-    : branch.S.parentNode !== el && insertChildNodes(el, null, branch.S, branch.K);
+    : branch.S.parentNode !== el &&
+      ((el["0p"] = 1), insertChildNodes(el, null, branch.S, branch.K));
 });
 function query(target) {
   switch (target) {
@@ -2060,10 +2073,10 @@ function query(target) {
   }
 }
 function _portal_commit(scope, fn) {
-  committing ? commit(scope, fn) : queueRender(scope, commit, -1, fn, 2e9 + ++order);
+  committing ? commit(scope, fn) : queueExternalRender(scope, commit, 0x71afd498d0000, fn);
 }
 function acquire(scope, write) {
-  queueRender(scope, write, -1, void 0, 3e9 + ++order);
+  queueExternalRender(scope, write, 0xaa87bee538000);
 }
 function commit(scope, fn) {
   fn();
@@ -2125,16 +2138,16 @@ function _portal_class_item(scope, maskIndex, bit, el, names, value) {
 function _portal_class(scope, index, el, value) {
   let accessor = "S" + index,
     str = toDelimitedString(value, " ", stringifyClassEntry),
-    next = str ? str.split(/\s+/).filter(Boolean) : [],
+    next = new Set(str.match(/\S+/g)),
     raw = scope[accessor],
-    prev = typeof raw == "string" ? raw.split(" ") : raw;
-  if (prev) for (let c of prev) next.includes(c) || el.classList.remove(c);
-  for (let c of next)
-    prev?.includes(c) ||
-      acquire(scope, () => {
-        el.classList.add(c);
-      });
-  scope[accessor] = next;
+    prev = typeof raw == "string" ? new Set(raw.split(" ")) : raw,
+    kept = 0;
+  if (prev) for (let c of prev) next.has(c) ? kept++ : el.classList.remove(c);
+  (next.size > kept &&
+    acquire(scope, () => {
+      for (let c of next) prev?.has(c) || el.classList.add(c);
+    }),
+    (scope[accessor] = next));
 }
 function _portal_class_cleanup(scope, index, el) {
   let accessor = "S" + index,

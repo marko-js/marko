@@ -80,6 +80,24 @@ export let queuePendingRender = (render: PendingRender) => {
   pendingRenders[i] = render;
 };
 
+// External writes wait for releases across the whole render. Each priority
+// has 1e15 keys (1e9 scopes times 1e6 signals), ordered by enqueue time.
+let externalOrder = 0;
+export function queueExternalRender<T>(
+  scope: Scope,
+  signal: Signal<T>,
+  priority: number,
+  value?: T,
+) {
+  queuePendingRender({
+    [PendingRenderProp.Key]: priority + ++externalOrder,
+    [PendingRenderProp.Scope]: scope,
+    [PendingRenderProp.Signal]: signal,
+    [PendingRenderProp.Value]: value,
+    [PendingRenderProp.Gen]: runId,
+  });
+}
+
 // A dynamic tag's branch, or the scopes a lazy tag's module clones, come after
 // the owner's walk and sort after the variable's readers; their renders run
 // from a heap of their own instead, as one render where a static child's sort.
@@ -104,7 +122,12 @@ export function installBranchRenders() {
       render[PendingRenderProp.Scope][AccessorProp.ClosestBranch]?.[
         AccessorProp.BranchRenders
       ];
-    if (branchRenders) {
+    // An await requeues held renders here too. Keep external writes in
+    // the root heap even after that second enqueue.
+    if (
+      branchRenders &&
+      (!externalOrder || render[PendingRenderProp.Key] < 2e15)
+    ) {
       // A heap a thrown update left is dropped like `pendingRenders`, unless
       // a pending `<try>` holds its render.
       if (

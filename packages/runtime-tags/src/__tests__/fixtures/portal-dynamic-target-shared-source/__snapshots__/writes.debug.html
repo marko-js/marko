@@ -27,6 +27,7 @@
     ((s = document.currentScript, p = s, d = M._, m = (t, i, r, k, o) => {
       if (!t) throw new Error("The `<portal>` target " + JSON.stringify(k) +
         " did not match any element in the document.");
+      t["0p"] = 1;
       d.l[i] = t.insertBefore(new Text(), t === s.parentNode ? p : null);
       d.p[i] = o = {
         i: 1,
@@ -42,7 +43,7 @@
       if (!e) throw new Error(
         "The `<portal>` target \"#a\" did not match any element in the document."
         );
-      e["0c"] ||= Array.from(e.classList);
+      e["0c"] ||= new Set(e.classList);
       if (e.classList.contains("in-a")) throw new Error(
         "The class `in-a` is already present on `<portal=\"#a\">`.");
       e.classList.add("in-a");

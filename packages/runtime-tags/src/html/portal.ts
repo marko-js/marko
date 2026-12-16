@@ -158,10 +158,27 @@ export function portalRuntimePrefix(state: State) {
     : runtimePrefix;
 }
 
+// Most selector writes can apply immediately. Only a selector that hasn't
+// matched yet needs another lookup when the in-order stream completes.
+// Static pages have no walker, so use a render-local slot on the root element.
+function portalRetries(state: State) {
+  return (
+    "document.documentElement[" +
+    quoteScriptString("0p" + state.commentPrefix) +
+    "]"
+  );
+}
+
+export function flushPortalRetries(state: State) {
+  const queue = portalRetries(state);
+  return `${queue}?.forEach(f=>f());${queue}=null`;
+}
+
 export function serializePortalOps(
   map: Map<string, PortalOps>,
   state: State,
   selectors?: Map<string, string>,
+  async = false,
 ): string {
   const runtimePrefix = portalRuntimePrefix(state);
   let result = "";
@@ -176,8 +193,8 @@ export function serializePortalOps(
           ? state.serializer.documentElement
           : state.needsWalkerRuntime;
     if (shared) {
-      if (ops.classes) stmts.push('e["0c"]||=Array.from(e.classList)');
-      if (ops.styles) stmts.push('e["0s"]||=Array.from(e.style)');
+      if (ops.classes) stmts.push('e["0c"]||=new Set(e.classList)');
+      if (ops.styles) stmts.push('e["0s"]||=new Set(e.style)');
       if (state.hasSpread)
         stmts.push('e["0a"]||=new Set(e.getAttributeNames())');
     }
@@ -245,8 +262,22 @@ export function serializePortalOps(
       stmts.push(`(${runtimePrefix}.r||=[]).push(${ops.refs.slice(1)})`);
 
     let snippet: string;
-    if (MARKO_DEBUG) {
-      const check = `if(!e)throw new Error(${quoteScriptString(`The \`<portal>\` target ${JSON.stringify(ops.target)} did not match any element in the document.`)});`;
+    const check = MARKO_DEBUG
+      ? `if(!e)throw new Error(${quoteScriptString(`The \`<portal>\` target ${JSON.stringify(ops.target)} did not match any element in the document.`)});`
+      : "";
+    if (
+      async &&
+      ops.target !== "html" &&
+      ops.target !== "head" &&
+      ops.target !== "body"
+    ) {
+      state.retryPortals = true;
+      // A placeholder or caught owner may be gone before the retry.
+      const live = ops.undo
+        ? `${runtimePrefix}.d?.[${quoteScriptString(ops.owner!)}]!==null&&`
+        : "";
+      snippet = `((f,e=${targetCode})=>e?f(e):(${portalRetries(state)}||=[]).push(()=>${live}f(${targetCode})))(e=>{${check}${stmts.join(";")}})`;
+    } else if (MARKO_DEBUG) {
       snippet = `((e=${targetCode})=>{${check}${stmts.join(";")}})()`;
     } else if (!ops.refs && stmts.length === 1) {
       snippet = targetCode + stmts[0].slice(1);

@@ -10,11 +10,12 @@ export function enableSharedChildren() {
   sharedChildren = 1;
 }
 
-// The first external write snapshots just the names the native tag owns.
-// The same three expandos are seeded by the server's trailing script.
+// A body portal marks its parent. Attribute portals snapshot the names
+// the native tag owns. The trailing script seeds the same fields on resume.
 export interface SharedElement extends HTMLElement {
-  "0c"?: string[];
-  "0s"?: string[];
+  "0p"?: 1;
+  "0c"?: Set<string>;
+  "0s"?: Set<string>;
   "0a"?: Set<string>;
 }
 
@@ -29,8 +30,8 @@ export function withWholeAttrs<T>(fn: T) {
 export function _portal_claim(element: Element) {
   if (sharedTargets && wholeAttrs) {
     const el = element as SharedElement;
-    el["0c"] ||= Array.from(el.classList);
-    el["0s"] ||= Array.from(el.style);
+    el["0c"] ||= new Set(el.classList);
+    el["0s"] ||= new Set(el.style);
     el["0a"] ||= new Set(el.getAttributeNames());
   }
 }
@@ -40,9 +41,9 @@ export const mergeClass = /*@__PURE__*/ withWholeAttrs(function (
   value: string,
 ) {
   const prev = el["0c"]!;
-  el["0c"] = value.split(/\s+/);
+  el["0c"] = new Set(value.match(/\S+/g));
   for (const token of el.classList) {
-    if (!prev.includes(token)) value += (value && " ") + token;
+    if (!prev.has(token)) value += (value && " ") + token;
   }
   return value;
 });

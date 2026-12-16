@@ -1,0 +1,48 @@
+<html>
+
+<body><button>toggle</button><!--M_$2 #button/0-->
+  <div id=list class=open>
+    <p>1<!--M_$3 #text/0--></p>
+    <p>2<!--M_$4 #text/0--></p><!--M_}2 #div/1 4 3-->
+  </div>
+  <t hidden><b>after</b></t>
+  <script>
+    ((h, d, l = $ => {
+      d || (d = new Range().createContextualFragment(h), d.querySelectorAll(
+        "script").forEach(s => s.onerror = () => console.error(
+        `The lazy module for "ready:packages/runtime-tags/src/__tests__/fixtures/portal-static-sibling/footer.marko" failed to load; its server-rendered content cannot become interactive.`
+        )), document.head.append(d))
+    }) => (self.requestIdleCallback || l)(l))(
+      `\x3Cscript async type=module src="footer.marko.load.mjs">\x3C/script>`);
+    WALKER_RUNTIME("M")("_");
+    M._.r = [_ => [2, {
+        open: !0
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/portal-static-sibling/tags/todo-list.marko_0 2"
+    ];
+    {
+      let $0 = document.getElementById("list");
+      ((s = document.currentScript, p = s.previousSibling, t = $0) => {
+        if (!t) throw new Error(
+          "The `<portal>` target \"#list\" did not match any element in the document."
+          );
+        t["0p"] = 1;
+        for (; p.firstChild;) t.insertBefore(p.firstChild, t === s
+          .parentNode ? p : null);
+        p.remove()
+      })();
+      ((e = $0) => {
+        if (!e) throw new Error(
+          "The `<portal>` target \"#list\" did not match any element in the document."
+          );
+        e["0c"] ||= new Set(e.classList);
+        if (e.classList.contains("extra")) throw new Error(
+          "The class `extra` is already present on `<portal=\"#list\">`.");
+        e.classList.add("extra")
+      })()
+    };
+    M._.w()
+  </script>
+</body>
+
+</html>

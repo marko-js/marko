@@ -26,6 +26,7 @@ import {
 } from "./inlined-runtimes.debug";
 import {
   mergePortals,
+  flushPortalRetries,
   type PortalWrites,
   portalsEnabled,
   serializePortalOps,
@@ -709,20 +710,21 @@ export class State implements Channel {
   public reorderId = 1;
   public readyGate = 1;
   public hasWrittenGlobals = false;
-  declare hasSpread?: boolean;
+  public hasSpread?: boolean;
   public needsWalkerRuntime = false;
   public hasWalkerRuntime = false;
   public hasWrittenReady = false;
   public hasReorderRuntime = false;
   public hasWrittenResume = false;
   public walkOnNextFlush = false;
-  declare embedState?: 1 | 2;
+  public embedState?: 1 | 2;
   public trailerHTML = "";
   public resumes = "";
   public nonceAttr = "";
   public serializer = new SerializerState();
   public writeReorders: Chunk[] | null = null;
-  declare heldPortalBodies: Opt<Chunk>;
+  public heldPortalBodies: Opt<Chunk>;
+  public retryPortals = false;
   public scopes = new Map<number, ScopeInternals>();
   // A scope by id, for the locals of registered content once it is sent.
   public scope = (scopeId: number) => scopeWithId(this, scopeId);
@@ -917,9 +919,9 @@ export class Boundary {
   public children?: Boundary[];
   // In a `<try>` body with a `@catch`, which may remove what streamed of it.
   public withinCatch = false;
-  declare pendingTry?: PendingTry;
-  declare flushedPortals?: Set<string>;
-  declare flushedPortalBodies?: string[];
+  public pendingTry?: PendingTry;
+  public flushedPortals?: Set<string>;
+  public flushedPortalBodies?: string[];
   constructor(state: State, signal?: AbortSignal, parent?: Boundary) {
     this.state = state;
     this.parent = parent;
@@ -1002,15 +1004,15 @@ export class Chunk {
   public async = false;
   public consumed = false;
   public reorderId: string | null = null;
-  declare portalGuard?: string;
-  declare portalWalk?: boolean;
-  declare portalTarget?: string | null;
-  declare portals?: PortalWrites;
+  public portalGuard?: string;
+  public portalWalk?: boolean;
+  public portalTarget?: string | null;
+  public portals?: PortalWrites;
   // The branch its reorder's content joins when its id does not name it: a
   // `@catch`'s try branch, or the branch around a hole in another reorder.
   public reorderBranch = 0;
   // The pending `<try>` whose `@placeholder` this reorder chunk completes.
-  declare ownTry?: PendingTry | null;
+  public ownTry?: PendingTry | null;
   public deferredReady: Opt<Chunk> = null;
   // Effects held for the in-order content this chunk heads, in stream order, on
   // chunks of the boundary each came from, so a `@catch` drops only its own.
@@ -1673,9 +1675,14 @@ export class Chunk {
           scripts,
           targets
             ? targets.flush(state, ops, moves)
-            : serializePortalOps(ops!, state),
+            : serializePortalOps(ops!, state, undefined, this.async),
         );
       this.portals = undefined;
+    }
+
+    if (portalsEnabled && state.retryPortals && !this.async) {
+      state.retryPortals = false;
+      scripts = concatScripts(scripts, flushPortalRetries(state));
     }
 
     // Reordered scripts follow the resume data they push after.

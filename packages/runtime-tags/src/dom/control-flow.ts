@@ -28,6 +28,7 @@ import {
 import { onAbort } from "./abort-signal";
 import { controllableSpreadHelpers } from "./controllable";
 import { _attr_content, _attrs, _attrs_content, _attrs_script } from "./dom";
+import { sharedChildren, type SharedElement } from "./portal-target";
 import {
   runEffects,
   pendingEffects,
@@ -56,7 +57,6 @@ import {
   removeAndDestroyBranch,
   syncGen,
 } from "./scope";
-import { sharedChildren } from "./shared";
 import { type Signal, subscribeToScopeSet } from "./signals";
 import { getDebugKey } from "./walker";
 
@@ -859,7 +859,7 @@ export function setBranch<T>(
     newRenderer &&
     createBranch(scope[AccessorProp.Global], newRenderer, scope, parentNode));
   if (referenceNode === parentNode) {
-    if (sharedChildren) {
+    if (sharedChildren && (parentNode as SharedElement)["0p"]) {
       // Portal ranges follow the element's own content. Replace just the
       // native branch even when analysis found no syntactic siblings.
       if (newBranch)
@@ -973,7 +973,7 @@ const loop = /*@__PURE__*/ withBranches(
         scope[scopesAccessor] = newScopes;
 
         const newLen = newScopes.length;
-        const hasSiblings = referenceNode !== parentNode;
+        let hasSiblings = referenceNode !== parentNode;
         let afterReference: null | Node = null;
         let oldEnd = oldLen - 1;
         let newEnd = newLen - 1;
@@ -989,23 +989,20 @@ const loop = /*@__PURE__*/ withBranches(
             afterReference = referenceNode.nextSibling;
             referenceNode.remove();
           }
-        }
-
-        if (sharedChildren && !hasSiblings) {
+        } else if (sharedChildren && (parentNode as SharedElement)["0p"]) {
           afterReference = oldLen
             ? oldScopes[oldEnd][AccessorProp.EndNode].nextSibling
             : parentNode.firstChild;
+          hasSiblings = !!afterReference;
         }
 
         if (!hasPotentialMoves) {
           // Fast path: if we never match an existing branch, we can directly add or remove all scopes.
           if (oldLen) {
             oldScopes.forEach(
-              sharedChildren || hasSiblings
-                ? removeAndDestroyBranch
-                : destroyBranch,
+              hasSiblings ? removeAndDestroyBranch : destroyBranch,
             );
-            if (!(sharedChildren || hasSiblings)) {
+            if (!hasSiblings) {
               parentNode.textContent = "";
             }
           }

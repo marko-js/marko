@@ -11,7 +11,7 @@
     if (!e) throw new Error(
       "The `<portal>` target \"#a\" did not match any element in the document."
       );
-    e["0c"] ||= Array.from(e.classList);
+    e["0c"] ||= new Set(e.classList);
     if (e.classList.contains("on")) throw new Error(
       "The class `on` is already present on `<portal=\"#a\">`.");
     e.classList.add("on");
