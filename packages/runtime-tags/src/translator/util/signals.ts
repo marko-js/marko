@@ -439,18 +439,17 @@ export function getSignal(
         // is in, or to the loop's selector reading it there.
         const branch = section.branch!;
         const owner = section.parent!;
-        const node = branch.tag.nodeBinding;
+        const accessor = getScopeAccessorLiteral(branch.tag.nodeBinding, true);
         if (branch.kind === "if") {
           return callRuntime(
             "_if_closure",
-            getScopeAccessorLiteral(node, true),
+            accessor,
             t.numericLiteral(branch.index),
             render,
           );
         }
 
         if (isForSelectorClosure(section, closure)) {
-          const selected = canSkipUnselected(closure, owner, signal.render);
           const getValueScope =
             closure.section !== owner &&
             t.arrowFunctionExpression(
@@ -458,9 +457,11 @@ export function getSignal(
               getScopeExpression(owner, closure.section),
             );
           return callRuntime(
-            selected ? "_for_selected" : "_for_selector",
-            getScopeAccessorLiteral(node, !selected),
-            getScopeAccessorLiteral(closure, !selected),
+            canSkipUnselected(closure, owner, signal.render)
+              ? "_for_selected"
+              : "_for_selector",
+            accessor,
+            getScopeAccessorLiteral(closure, true),
             render,
             getValueScope,
           );
@@ -479,7 +480,7 @@ export function getSignal(
           returnedBy && getScopeOffsetAccessorLiteral(returnedBy, true);
         return callRuntime(
           "_for_closure",
-          getScopeAccessorLiteral(node, true),
+          accessor,
           render,
           id,
           scopeIdAccessor,
