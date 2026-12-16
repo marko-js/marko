@@ -85,7 +85,8 @@ export default {
     ]);
 
     setDerivedFrom(binding, tagExtra);
-    tagExtra.pure = !valueAttr || isPure(evaluate(valueAttr.value));
+    const initial = valueAttr && evaluate(valueAttr.value);
+    tagExtra.pure = !initial || isPure(initial);
 
     if (valueChangeAttr) {
       const changeSlot = ensureSlot(binding, SlotKind.ChangeHandler);
@@ -103,7 +104,9 @@ export default {
     } else {
       // An uncontrolled `<let>` keeps its state, yet its initializer re-runs and
       // keeps its reads (serialized) as any value does; an unread let drops it.
-      tagExtra.initialValue = true;
+      tagExtra.initialValueKinds = initial
+        ? getAllKinds(initial)
+        : KIND_NULLISH;
     }
   },
   translate: {
@@ -142,9 +145,6 @@ export default {
 
         if (valueChange) {
           signal.extraArgs = [valueChange];
-        } else if (!value || getAllKinds(evaluate(value)) === KIND_NULLISH) {
-          // An uncontrolled let starting with no value cannot match a loop key.
-          signal.initiallyNullish = true;
         }
 
         signal.buildAssignment = (valueSection, assignedValue) => {

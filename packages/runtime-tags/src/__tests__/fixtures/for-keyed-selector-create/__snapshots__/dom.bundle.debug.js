@@ -1,7 +1,10 @@
 // template.marko
 const $template = "<button class=fill>fill</button><button class=select>select</button><button class=clear>clear</button><button class=prepend>prepend</button><ul></ul>";
 const $walks = " b b b b b";
-const $for_content__selected = /*@__PURE__*/ _for_selector_class("#ul/4", "selected", "#li/0", "active");
+const $for_content__selected = /*@__PURE__*/ _for_selected("#ul/4", "selected", ($scope) => {
+	_attr_class_item($scope["#li/0"], "active", $scope["#LoopKey"] === $scope._.selected);
+	_attr($scope["#li/0"], "data-active", $scope._.selected === $scope["#LoopKey"]);
+});
 const $for_content__setup = ($scope) => {
 	$for_content__selected._($scope);
 	_text($scope["#text/1"], $scope["#LoopKey"]);

@@ -20,7 +20,7 @@ import {
 import { isOwnerResumedByMarker } from "./branch-tag";
 import { getLastOwnSourceReturn } from "./finalize-references";
 import { forEachIdentifier } from "./for-each-identifier";
-import { isForSelectorClosure, isSelectionToggle } from "./for-selector";
+import { canSkipUnselected, isForSelectorClosure } from "./for-selector";
 import {
   generateUid,
   generateUidIdentifier,
@@ -150,13 +150,6 @@ export interface Signal {
   /** Signals this one forwards into: they must declare first when the
    * forward simplifies to a bare, eagerly evaluated reference. */
   forwards: Opt<Signal>;
-  initiallyNullish?: true;
-  /** A single class token controlled by an equality test in this render. */
-  classToggle?: {
-    test: t.BinaryExpression;
-    node: t.Expression;
-    name: t.StringLiteral;
-  };
   render: t.Statement[];
   /** The `$signal` controller resets each run makes before its render. */
   abortResets: t.Statement[] | undefined;
@@ -457,22 +450,7 @@ export function getSignal(
         }
 
         if (isForSelectorClosure(section, closure)) {
-          const toggle = signal.classToggle;
-          if (
-            toggle &&
-            signal.render.length === 1 &&
-            getSignals(owner).get(closure)?.initiallyNullish &&
-            isSelectionToggle(closure, toggle.test)
-          ) {
-            return callRuntime(
-              "_for_selector_class",
-              getScopeAccessorLiteral(node),
-              getScopeAccessorLiteral(closure),
-              toggle.node,
-              toggle.name,
-            );
-          }
-          const ownerValueAccessor = getScopeAccessorLiteral(closure, true);
+          const selected = canSkipUnselected(closure, owner, signal.render);
           const getValueScope =
             closure.section !== owner &&
             t.arrowFunctionExpression(
@@ -480,9 +458,9 @@ export function getSignal(
               getScopeExpression(owner, closure.section),
             );
           return callRuntime(
-            "_for_selector",
-            getScopeAccessorLiteral(node, true),
-            ownerValueAccessor,
+            selected ? "_for_selected" : "_for_selector",
+            getScopeAccessorLiteral(node, !selected),
+            getScopeAccessorLiteral(closure, !selected),
             render,
             getValueScope,
           );

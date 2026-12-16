@@ -1,6 +1,7 @@
 import type { types as t } from "@marko/compiler";
 
 import { type Binding, bindingUtil, getPropertyAlias } from "./bindings";
+import { KIND_NULLISH } from "./evaluate";
 import { forEach } from "./optional";
 import { getReferencedBindings } from "./references";
 import type { Section } from "./sections";
@@ -12,14 +13,44 @@ export function isForSelectorClosure(
   return !!bodySection.selector?.has(closure.canonical);
 }
 
-// onlyComparesKey already proves the other operand is the key. The toggle
-// must use that comparison as its entire condition.
-export function isSelectionToggle(closure: Binding, test: t.BinaryExpression) {
-  const left = test.left.extra?.read;
-  const right = test.right.extra?.read;
-  return (
-    (left && resolvesTo(left, closure)) || (right && resolvesTo(right, closure))
-  );
+// These writes leave a fresh template alone when their condition is false.
+const conditions = new WeakMap<t.Statement, t.BinaryExpression>();
+
+export function recordConditionalWrite(write: t.Statement, test: t.Expression) {
+  if (test.type === "BinaryExpression" && test.operator === "===") {
+    conditions.set(write, test);
+  }
+}
+
+export function canSkipUnselected(
+  closure: Binding,
+  owner: Section,
+  render: t.Statement[],
+) {
+  // Only a local initializer known to match no key starts with an empty
+  // selection and supplies the current key when a new row is set up.
+  const source = closure.derivedFrom;
+  if (
+    closure.section !== owner ||
+    !source ||
+    Array.isArray(source) ||
+    source.initialValueKinds !== KIND_NULLISH
+  ) {
+    return false;
+  }
+
+  for (const statement of render) {
+    const test = conditions.get(statement);
+    if (!test) return false;
+    // onlyComparesKey proves the other operand is the key. The comparison
+    // must be the entire condition, not e.g. (selected === id) === false.
+    const left = test.left.extra?.read;
+    const right = test.right.extra?.read;
+    if (left && resolvesTo(left, closure)) continue;
+    if (right && resolvesTo(right, closure)) continue;
+    return false;
+  }
+  return true;
 }
 
 export function detectForSelector(

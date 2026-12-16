@@ -105,9 +105,9 @@ declare module "@marko/compiler/dist/types" {
     /** The bindings it derives, in the order it derives them: call sites
      * derive a child template's, so no one template's order sorts them. */
     derives?: Opt<Binding>;
-    /** The initial value of the binding it derives, which keeps it rather than
-     * following it, so the binding derives no sources from it. */
-    initialValue?: true;
+    /** The possible kinds of an initializer the binding keeps without
+     * following it, so it derives no sources from that expression. */
+    initialValueKinds?: number;
     /** Its value has no side effect to evaluate, so an unread one can go and
      * a read one can move: an expression's from `evaluate`, a tag's from its
      * value attributes. */
@@ -1437,7 +1437,8 @@ export function isPureExpr(expr: t.NodeExtra) {
 
 function addValueReferences(refs: ReferencedBindings, expr: t.NodeExtra) {
   // An attribute tag's expression is read through the group it merged into.
-  return isReferencedExtra(getCanonicalExpr(expr)) && !expr.initialValue
+  return isReferencedExtra(getCanonicalExpr(expr)) &&
+    expr.initialValueKinds === undefined
     ? bindingUtil.union(refs, getReferencedBindings(expr))
     : refs;
 }
