@@ -1,5 +1,28 @@
 # @marko/runtime-tags
 
+## 6.5.7
+
+### Patch Changes
+
+- [#4821](https://github.com/marko-js/marko/pull/4821) [`048e719`](https://github.com/marko-js/marko/commit/048e719297188a80e4a6988dea2d00a19d484fb8) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Stop inline SSR walker at document.currentScript instead of walking past it and rewinding
+
+- [#4820](https://github.com/marko-js/marko/pull/4820) [`8c2303d`](https://github.com/marko-js/marko/commit/8c2303d580e27207464d2af615abd822be35b8db) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Make a camelCased key in a native tag's `style=` object (`{ backgroundColor: c }`) a compile error suggesting the CSS property name (`"background-color"`), since keys are written as-is and render invalid CSS.
+
+- [#4828](https://github.com/marko-js/marko/pull/4828) [`61895f2`](https://github.com/marko-js/marko/commit/61895f296a9145fc70a90ef0c4594083ff71d3e2) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Dismiss a streaming placeholder when a client promise rejects inside a nested `<try>`, and keep the resumed body interactive after an uncaught rejection.
+
+- [#4832](https://github.com/marko-js/marko/pull/4832) [`b05169f`](https://github.com/marko-js/marko/commit/b05169f7b12cb523f76f436d06513f44c304aef0) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Omit values from the initial HTML when only a skipped branch uses them and the client cannot open it.
+
+- [#4819](https://github.com/marko-js/marko/pull/4819) [`477a020`](https://github.com/marko-js/marko/commit/477a020f8c63972d29abf065392a8919e01993b1) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Report a compile error when a Tags API template reads `renderBody`, the Marko 5 name for body content, instead of `content`.
+
+- [#4816](https://github.com/marko-js/marko/pull/4816) [`f417960`](https://github.com/marko-js/marko/commit/f417960bd0683e08aa6deb8c926aa0c3522041d0) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Stop registering a function a template only calls for its result, and serializing what it reads for that function alone.
+  A tag variable read before its declaration only from inside its own content no longer makes the `<if>` or `<for>` holding it write its branch scopes on every server render.
+
+- [#4833](https://github.com/marko-js/marko/pull/4833) [`f8b9b0a`](https://github.com/marko-js/marko/commit/f8b9b0a5339150fc8ec7ddeec90b636681f06b24) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Skip unnecessary class and attribute updates in keyed loops when the selection starts empty.
+
+- [#4830](https://github.com/marko-js/marko/pull/4830) [`9cb9c1b`](https://github.com/marko-js/marko/commit/9cb9c1bec130e3b732f204bc2b4e4d2fdc856f3a) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Reuse the delegated event key when attaching handlers to elements.
+
+- [#4829](https://github.com/marko-js/marko/pull/4829) [`f19bb45`](https://github.com/marko-js/marko/commit/f19bb4568e3fae80615fed1f0552350761d0f048) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Shrink the client runtime by skipping redundant writes when ordering pending renders.
+
 ## 6.5.6
 
 ### Patch Changes
