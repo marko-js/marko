@@ -2,10 +2,11 @@
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_value = _write_guard($scope0_reason, 0), $wi__input_value = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $value__closures = /* @__PURE__ */ new Set();
+	let $value__closures;
 	const value = input.value;
 	{
 		const $scope1_id = _scope_id();
+		$value__closures ||= /* @__PURE__ */ new Set();
 		forOf([1], (input) => {
 			const $scope2_id = _scope_id();
 			_html(`<span>${_text_mark($scope2_id, "a", value, $wg__input_value)}${_escape(input)}</span>`);

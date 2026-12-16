@@ -6,13 +6,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const Tree = { content: _content("__tests__/template.marko_2*content", (input) => {
 		const $scope2_id = _scope_id();
 		const $Tree_content2__input_depth__closures = new Set();
-		const $Tree_content2__input_content__closures = new Set();
+		let $Tree_content2__input_content__closures;
 		const $scope2_reason = _scope_reason();
 		let open = false;
 		_html(`<button>${_escape(input.depth)}</button>${_el_mark($scope2_id, "#button/0")}`);
 		_if(() => {
 			if (open) {
 				const $scope3_id = _scope_id();
+				$Tree_content2__input_content__closures ||= new Set();
 				_dynamic_tag($scope3_id, "#text/0", input.content, {}, 0, 0, 0);
 				_if(() => {
 					if (input.depth) {

@@ -34,12 +34,11 @@ var relay_default = _template("c", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 1), $wi__input_label = _write_if($scope0_reason, 1), $wg__input_show = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	let $rendered;
-	const $input_label__closures = /* @__PURE__ */ new Set();
+	let $input_label__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
-			$rendered = 1;
+			$input_label__closures ||= /* @__PURE__ */ new Set();
 			card_default({ content: _content_resume("a1", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
@@ -60,7 +59,7 @@ var template_default = _template("a", (input) => {
 		}
 	}, $scope0_id, "a", $wg__input_show, $wg__input_show);
 	_scope($scope0_id, {
-		e: ($wg__input_show || $rendered) && input.label,
+		e: ($wg__input_show || $input_label__closures) && input.label,
 		f: $wi__input_label && $input_label__closures
 	});
 }, 1);

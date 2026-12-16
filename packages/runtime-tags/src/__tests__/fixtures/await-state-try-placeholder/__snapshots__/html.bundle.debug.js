@@ -2,13 +2,14 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 1), $wi__input_label = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
-	const $input_label__closures = new Set();
+	let $input_label__closures;
 	const $n__closures = new Set();
 	let n = 0;
 	_html(`<button class=open>inc</button>${_el_mark($scope0_id, "#button/0")}`);
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_label__closures ||= new Set();
 			_try($scope1_id, "#text/0", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();

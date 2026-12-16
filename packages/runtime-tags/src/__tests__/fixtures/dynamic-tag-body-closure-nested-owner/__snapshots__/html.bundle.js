@@ -16,10 +16,11 @@ var card_default = _template("b", (input) => {
 var heading_default = _template("c", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_depth = _write_guard($scope0_reason, 4), $wi__input_show__OR__input_type__OR__input_depth = _write_if($scope0_reason, 1), $wi__input_depth = _write_if($scope0_reason, 4);
 	const $scope0_id = _scope_id();
-	const $input_depth__closures = /* @__PURE__ */ new Set();
+	let $input_depth__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_depth__closures ||= /* @__PURE__ */ new Set();
 			_dynamic_tag($scope1_id, "a", input.type, {}, _content_resume("c0", () => {
 				const $scope2_id = _scope_id();
 				_scope_reason();

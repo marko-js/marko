@@ -2,13 +2,13 @@
 var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 1), $wg__input_suffix = _write_guard($scope0_reason, 2), $wg__input_show = _write_guard($scope0_reason, 0), $wi__input_label = _write_if($scope0_reason, 1), $wi__input_suffix = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
-	let $rendered;
-	const $input_label__closures = new Set();
-	const $input_suffix__closures = new Set();
+	let $input_label__closures;
+	let $input_suffix__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
-			$rendered = 1;
+			$input_label__closures ||= new Set();
+			$input_suffix__closures ||= new Set();
 			let open = true;
 			_html(`<button>toggle</button>${_el_mark($scope1_id, "#button/0")}`);
 			_if(() => {
@@ -28,8 +28,8 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0", $wg__input_show, $wg__input_show);
 	_scope($scope0_id, {
-		input_label: ($wg__input_show || $rendered) && input.label,
-		input_suffix: ($wg__input_show || $rendered) && input.suffix,
+		input_label: ($wg__input_show || $input_label__closures) && input.label,
+		input_suffix: ($wg__input_show || $input_label__closures) && input.suffix,
 		"ClosureScopes:input_label/6": $wi__input_label && $input_label__closures,
 		"ClosureScopes:input_suffix/7": $wi__input_suffix && $input_suffix__closures
 	}, "__tests__/tags/panel.marko", 0, {

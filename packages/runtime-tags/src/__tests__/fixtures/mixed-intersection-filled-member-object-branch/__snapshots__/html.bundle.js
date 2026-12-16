@@ -2,10 +2,11 @@
 var panel_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 4), $wg__input_b__OR__input_a = _write_guard($scope0_reason, 2), $wg__input_show__OR__input_b = _write_guard($scope0_reason, 0), $wi__input_show__OR__input_b__OR__input_a = _write_if($scope0_reason, 3), $wi__input_show__OR__input_b = _write_if($scope0_reason, 0), $wi__input_a = _write_if($scope0_reason, 6);
 	const $scope0_id = _scope_id();
-	const $input_a__closures = /* @__PURE__ */ new Set();
+	let $input_a__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_a__closures ||= /* @__PURE__ */ new Set();
 			const b = { value: input.b };
 			_html("<div>");
 			_if(() => {

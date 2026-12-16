@@ -13,14 +13,13 @@ const $Lazy_withLoadAssets = withLoadAssets(() => lazy_default, "__tests__/lazy.
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 0), $wi__input_label = _write_if($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	let $rendered;
-	const $input_label__closures = new Set();
+	let $input_label__closures;
 	let n = 0;
 	_html(`<button class=open>inc</button>${_el_mark($scope0_id, "#button/0")}`);
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
-			$rendered = 1;
+			$input_label__closures ||= new Set();
 			_await($scope1_id, "#text/0", Promise.resolve(n), (x) => {
 				const $scope2_id = _scope_id();
 				_set_scope_reason(2);
@@ -39,7 +38,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id, "#text/1", 1, $wg__input_show);
 	_script($scope0_id, "__tests__/template.marko_0");
 	_scope($scope0_id, {
-		input_label: ($wg__input_show || $rendered) && input.label,
+		input_label: ($wg__input_show || $input_label__closures) && input.label,
 		n,
 		"ClosureScopes:input_label/7": $wi__input_label && $input_label__closures
 	}, "__tests__/template.marko", 0, {

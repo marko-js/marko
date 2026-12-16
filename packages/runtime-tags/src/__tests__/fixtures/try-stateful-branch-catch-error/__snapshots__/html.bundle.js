@@ -2,13 +2,15 @@
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_title = _write_guard($scope0_reason, 0), $wg__input_p = _write_guard($scope0_reason, 1), $wi__input_p = _write_if($scope0_reason, 1), $wi__input_title = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $input_title__closures = /* @__PURE__ */ new Set();
-	const $input_p__closures = /* @__PURE__ */ new Set();
+	let $input_title__closures;
+	let $input_p__closures;
 	let show = true;
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "a")}`);
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
+			$input_title__closures ||= /* @__PURE__ */ new Set();
+			$input_p__closures ||= /* @__PURE__ */ new Set();
 			_try($scope1_id, "a", () => {
 				_scope_reason();
 				const $scope3_id = _scope_id();

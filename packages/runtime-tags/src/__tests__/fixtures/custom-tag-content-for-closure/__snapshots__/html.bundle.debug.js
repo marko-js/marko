@@ -2,12 +2,13 @@
 var menu_default = _template("__tests__/tags/menu.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $input_content__closures = new Set();
+	let $input_content__closures;
 	let open = true;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", open ? "collapse" : "expand")}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_if(() => {
 		if (open) {
 			const $scope1_id = _scope_id();
+			$input_content__closures ||= new Set();
 			_if(() => {
 				if (input.content) {
 					const $scope2_id = _scope_id();

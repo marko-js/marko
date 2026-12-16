@@ -23,9 +23,10 @@ var card_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_items = _write_guard($scope0_reason, 2), $wg__input_note = _write_guard($scope0_reason, 3), $wi__input_on = _write_if($scope0_reason, 4), $wi__input_items = _write_if($scope0_reason, 2), $wi__input_items__OR__input_note__OR__input_on = _write_if($scope0_reason, 1), $wi__input_note = _write_if($scope0_reason, 3);
 	const $scope0_id = _scope_id();
-	const $input_note__closures = /* @__PURE__ */ new Set();
+	let $input_note__closures;
 	_for_of(input.items, (item) => {
 		const $scope1_id = _scope_id();
+		$input_note__closures ||= /* @__PURE__ */ new Set();
 		const $for_content__item__closures = /* @__PURE__ */ new Set();
 		const Label = { content: _content_resume("a0", () => {
 			const $scope2_id = _scope_id();

@@ -35,11 +35,12 @@ var counter_default = _template("c", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 2), $wi__input_note = _write_if($scope0_reason, 4), $wi__input_show__OR__input_on__OR__input_note = _write_if($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const $input_note__closures = /* @__PURE__ */ new Set();
+	let $input_note__closures;
 	_html("<main>");
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_note__closures ||= /* @__PURE__ */ new Set();
 			const $if_content__v__closures = /* @__PURE__ */ new Set();
 			const $childScope = _peek_scope_id();
 			let v = counter_default({});

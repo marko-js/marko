@@ -16,10 +16,11 @@ var store_default = _template("__tests__/tags/store.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 0), $wi__input_show = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $input_show__closures = new Set();
+	let $input_show__closures;
 	forOf(["x", "y"], (name) => {
 		const $scope1_id = _scope_id();
-		const $for_content__store_set__closures = new Set();
+		let $for_content__store_set__closures;
+		$input_show__closures ||= new Set();
 		const $childScope = _peek_scope_id();
 		let store = store_default({});
 		_var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_1_store#10/var");
@@ -27,6 +28,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`<label${_attr("for", uid)}>${_escape(name)}</label><input${_attr("id", uid)}><p>${_escape(name)}:${_text_mark($scope1_id, "#text/6", store.last, 2)}</p>`);
 		forOf(["y", "x"], (other) => {
 			const $scope2_id = _scope_id();
+			$for_content__store_set__closures ||= new Set();
 			_if(() => {
 				if (input.show && other === name) {
 					const $scope3_id = _scope_id();

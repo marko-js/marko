@@ -2,7 +2,7 @@
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_a = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $out__closures = /* @__PURE__ */ new Set();
+	let $out__closures;
 	let out = "";
 	_if(() => {
 		if (input.a) {
@@ -12,6 +12,7 @@ var template_default = _template("a", (input) => {
 			return 0;
 		} else {
 			const $scope1_id = _scope_id();
+			$out__closures ||= /* @__PURE__ */ new Set();
 			{
 				const $scope2_id = _scope_id();
 				_html(`<button>${_text_mark($scope2_id, "b", out)}</button>${_el_mark($scope2_id, "a")}`);

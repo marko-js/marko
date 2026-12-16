@@ -5,10 +5,11 @@ function fail() {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $failing__closures = new Set();
+	let $failing__closures;
 	let failing = false;
 	forOf(["a", "b"], (item, index) => {
 		const $scope1_id = _scope_id();
+		$failing__closures ||= new Set();
 		_try($scope1_id, "#text/0", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();

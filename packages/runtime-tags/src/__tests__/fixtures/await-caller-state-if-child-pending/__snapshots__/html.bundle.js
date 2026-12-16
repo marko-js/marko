@@ -2,10 +2,11 @@
 var show_await_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_promise = _write_guard($scope0_reason, 4), $wg__input_label = _write_guard($scope0_reason, 5), $wi__input_show__OR__input_promise__OR__input_label = _write_if($scope0_reason, 2), $wi__input_show = _write_if($scope0_reason, 3), $wi__input_label = _write_if($scope0_reason, 5);
 	const $scope0_id = _scope_id();
-	const $input_label__closures = /* @__PURE__ */ new Set();
+	let $input_label__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_label__closures ||= /* @__PURE__ */ new Set();
 			_await($scope1_id, "a", input.promise, (x) => {
 				const $scope2_id = _scope_id();
 				_html(`<p>${_text_mark($scope2_id, "a", input.label, $wg__input_label)}:${_text_mark($scope2_id, "b", x, $wg__input_promise * 2)}</p>`);

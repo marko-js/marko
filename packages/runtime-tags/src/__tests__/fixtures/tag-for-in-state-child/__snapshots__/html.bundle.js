@@ -10,18 +10,17 @@ var child_default = _template("b", (input) => {
 var shape_default = _template("c", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_sel = _write_guard($scope0_reason, 2), $wg__input_obj = _write_guard($scope0_reason, 1), $wg__input_obj__OR__input_sel = _write_guard($scope0_reason, 0), $wi__input_b = _write_if($scope0_reason, 3);
 	const $scope0_id = _scope_id();
-	let $rendered;
-	const $input_b__closures = /* @__PURE__ */ new Set();
+	let $input_b__closures;
 	const $s__closures = /* @__PURE__ */ new Set();
 	let s = 0;
 	_for_in(input.obj, (k, v) => {
 		const $scope1_id = _scope_id();
-		$rendered = 1;
-		let $rendered2;
+		$input_b__closures ||= /* @__PURE__ */ new Set();
+		let $rendered;
 		_if(() => {
 			if (k === input.sel) {
 				const $scope2_id = _scope_id();
-				$rendered2 = 1;
+				$rendered = 1;
 				_set_scope_reason(42);
 				const $childScope = _peek_scope_id();
 				child_default({
@@ -38,7 +37,7 @@ var shape_default = _template("c", (input) => {
 		}, $scope1_id, "a", $wg__input_obj__OR__input_sel, $wg__input_sel, 0, 0, 1);
 		_scope($scope1_id, {
 			M: _write_if($scope0_reason, 2) && k,
-			e: ($wg__input_sel || $rendered2) && v,
+			e: ($wg__input_sel || $rendered) && v,
 			_: _scope_with_id($scope0_id)
 		});
 	}, 0, $scope0_id, "a", $wg__input_obj__OR__input_sel, $wg__input_obj);
@@ -46,7 +45,7 @@ var shape_default = _template("c", (input) => {
 	_script($scope0_id, "c2");
 	_scope($scope0_id, {
 		f: _write_if($scope0_reason, 1) && input.sel,
-		g: ($wg__input_obj || $rendered) && input.b,
+		g: ($wg__input_obj || $input_b__closures) && input.b,
 		h: s,
 		j: $wi__input_b && $input_b__closures,
 		k: $s__closures

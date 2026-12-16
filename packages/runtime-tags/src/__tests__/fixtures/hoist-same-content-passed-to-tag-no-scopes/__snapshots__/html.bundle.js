@@ -10,7 +10,7 @@ var child_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_label = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $input_label__closures = /* @__PURE__ */ new Set();
+	let $input_label__closures;
 	_html(`<button></button>${_el_mark($scope0_id, "a")}`);
 	_if(() => {}, $scope0_id, "b");
 	_script($scope0_id, "a3");

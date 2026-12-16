@@ -11,10 +11,11 @@ var reader_default = _template("__tests__/tags/reader.marko", (input) => {
 var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_b__OR__input_a = _write_guard($scope0_reason, 0), $wg__input_b = _write_guard($scope0_reason, 4), $wg__input_mode = _write_guard($scope0_reason, 6), $wi__input_show__OR__input_b__OR__input_a__OR__input_mode = _write_if($scope0_reason, 2), $wi__input_b = _write_if($scope0_reason, 4), $wi__input_show = _write_if($scope0_reason, 3), $wi__input_a = _write_if($scope0_reason, 5);
 	const $scope0_id = _scope_id();
-	const $input_a__closures = new Set();
+	let $input_a__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_a__closures ||= new Set();
 			const $if_content__c__closures = new Set();
 			const c = input.b + "!";
 			const frag = { content: _content_resume("__tests__/tags/child.marko_2*content", () => {

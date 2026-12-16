@@ -6,10 +6,11 @@ _resume("a0", $f);
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_w = _write_if($scope0_reason, 6), $wg__input_w = _write_guard($scope0_reason, 6), $wg__input_inner = _write_guard($scope0_reason, 5), $wi__input_inner = _write_if($scope0_reason, 5), $wi__input_show = _write_if($scope0_reason, 4), $wi__input_show__OR__input_inner__OR__input_w = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
-	const $input_w__closures = /* @__PURE__ */ new Set();
+	let $input_w__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_w__closures ||= /* @__PURE__ */ new Set();
 			let x = input.v;
 			const f = $f;
 			_if(() => {

@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $count__closures = new Set();
+	let $count__closures;
 	let outer = true;
 	let inner = true;
 	let count = 0;
@@ -10,6 +10,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_if(() => {
 		if (outer) {
 			const $scope1_id = _scope_id();
+			$count__closures ||= new Set();
 			_html(`<button id=inner></button>${_el_mark($scope1_id, "#button/0")}`);
 			_if(() => {
 				if (inner) {

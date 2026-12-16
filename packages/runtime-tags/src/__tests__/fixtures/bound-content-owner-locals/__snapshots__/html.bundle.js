@@ -2,10 +2,11 @@
 var host_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 6), $wi__input_show__OR__input_wrap__OR__input_items__OR__input_label = _write_if($scope0_reason, 4), $wi__input_label = _write_if($scope0_reason, 6);
 	const $scope0_id = _scope_id();
-	const $input_label__closures = /* @__PURE__ */ new Set();
+	let $input_label__closures;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$input_label__closures ||= /* @__PURE__ */ new Set();
 			let $item;
 			forOf(input.items, (entry) => $item = attrTags($item, { content: _content_resume("b1", () => {
 				const $scope2_reason = _scope_reason(), $wg__entry_text = _write_guard($scope2_reason, 0);

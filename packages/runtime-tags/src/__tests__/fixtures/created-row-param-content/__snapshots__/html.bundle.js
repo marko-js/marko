@@ -17,13 +17,12 @@ var my_for_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	let $rendered;
-	const $count__closures = /* @__PURE__ */ new Set();
+	let $count__closures;
 	let count = 0;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
-			$rendered = 1;
+			$count__closures ||= /* @__PURE__ */ new Set();
 			my_for_default({
 				to: 2,
 				content: _content("a2", (i) => {
@@ -42,7 +41,7 @@ var template_default = _template("a", (input) => {
 		}
 	}, $scope0_id, "a", $wg__input_show, $wg__input_show);
 	_scope($scope0_id, {
-		e: ($wg__input_show || $rendered) && count,
+		e: ($wg__input_show || $count__closures) && count,
 		f: $count__closures
 	});
 	$wg__input_show || _resume_branch($scope0_id);

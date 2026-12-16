@@ -22,9 +22,10 @@ var loaded_default = _template("__tests__/tags/loaded.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_loaded = _write_if($scope0_reason, 2), $wg__input_items__OR__input_loaded = _write_guard($scope0_reason, 0), $wi__input_items__OR__input_loaded = _write_if($scope0_reason, 0), $wi__input_items = _write_if($scope0_reason, 1), $wg__input_items = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const $input_loaded__closures = new Set();
+	let $input_loaded__closures;
 	_for_of(input.items, (item) => {
 		const $scope1_id = _scope_id();
+		$input_loaded__closures ||= new Set();
 		const $for_content__item_promise__closures = new Set();
 		_try($scope1_id, "#text/0", () => {
 			const $scope2_reason = _scope_reason();

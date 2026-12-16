@@ -2,12 +2,14 @@
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_value = _write_guard($scope0_reason, 4), $wg__input_value2 = _write_guard($scope0_reason, 5), $wg__input_show = _write_guard($scope0_reason, 3), $wi__input_show = _write_if($scope0_reason, 3), $wi__input_value = _write_if($scope0_reason, 4), $wi__input_value2 = _write_if($scope0_reason, 5), $wi__input_show__OR__input_value1__OR__input_value = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
-	const $value__closures = /* @__PURE__ */ new Set();
-	const $value2__closures = /* @__PURE__ */ new Set();
+	let $value__closures;
+	let $value2__closures;
 	_html("<div>");
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$value__closures ||= /* @__PURE__ */ new Set();
+			$value2__closures ||= /* @__PURE__ */ new Set();
 			_if(() => {
 				if (input.value1) {
 					const $scope2_id = _scope_id();

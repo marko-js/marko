@@ -2,9 +2,10 @@
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $failing__closures = /* @__PURE__ */ new Set();
+	let $failing__closures;
 	forOf(["a", "b"], (item, index) => {
 		const $scope1_id = _scope_id();
+		$failing__closures ||= /* @__PURE__ */ new Set();
 		_try($scope1_id, "a", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();

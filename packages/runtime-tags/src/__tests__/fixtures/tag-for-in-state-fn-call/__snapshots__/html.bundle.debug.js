@@ -3,18 +3,17 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_sel = _write_guard($scope0_reason, 3), $wg__input_obj = _write_guard($scope0_reason, 2), $wg__input_obj__OR__input_sel = _write_guard($scope0_reason, 0), $wi__input_prefix = _write_if($scope0_reason, 1);
 	const $scope0_id = _scope_id();
 	const $s__closures = new Set();
-	let $rendered;
-	const $fmt2__closures = new Set();
+	let $fmt2__closures;
 	let s = 0;
 	const fmt = _resume_scoped((v) => input.prefix + v, "__tests__/tags/card.marko_0/fmt", $scope0_id);
 	_for_in(input.obj, (k, v) => {
 		const $scope1_id = _scope_id();
-		$rendered = 1;
-		let $rendered2;
+		$fmt2__closures ||= new Set();
+		let $rendered;
 		_if(() => {
 			if (k === input.sel) {
 				const $scope2_id = _scope_id();
-				$rendered2 = 1;
+				$rendered = 1;
 				_html(`<span>${_text_mark($scope2_id, "#text/0", fmt(v + s))}</span>`);
 				_subscribe($wi__input_prefix && $fmt2__closures, _subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/card.marko", "3:26"), "__tests__/tags/card.marko_2_s#0:7/subscribe"), "__tests__/tags/card.marko_2_fmt#0:8/subscribe");
 				return 0;
@@ -22,7 +21,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 		}, $scope1_id, "#text/0", $wg__input_obj__OR__input_sel, $wg__input_sel, 0, 0, 1);
 		_scope($scope1_id, {
 			"#LoopKey": _write_if($scope0_reason, 3) && k,
-			v: ($wg__input_sel || $rendered2) && v,
+			v: ($wg__input_sel || $rendered) && v,
 			_: _scope_with_id($scope0_id)
 		}, "__tests__/tags/card.marko", "3:2", {
 			"#LoopKey": "3:6",
@@ -35,7 +34,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 		input_prefix: input.prefix,
 		input_sel: _write_if($scope0_reason, 2) && input.sel,
 		s,
-		fmt: ($wg__input_obj || $rendered) && fmt,
+		fmt: ($wg__input_obj || $fmt2__closures) && fmt,
 		"ClosureScopes:s/10": $s__closures,
 		"ClosureScopes:fmt/11": $wi__input_prefix && $fmt2__closures
 	}, "__tests__/tags/card.marko", 0, {
