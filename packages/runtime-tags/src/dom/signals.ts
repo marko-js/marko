@@ -216,17 +216,11 @@ export function _for_selector(
   return ownerSignal;
 }
 
-export function _for_selector_class(
+export function _for_selected(
   ownerLoopNodeAccessor: Accessor,
   key: Accessor,
-  node: Accessor,
-  name: string,
+  render: SignalFn,
 ): SignalFn {
-  const render = (scope: Scope) =>
-    (scope[node] as Element).classList.toggle(
-      name,
-      scope[AccessorProp.Owner]![key] === scope[AccessorProp.LoopKey],
-    );
   // The local let starts empty, so even on resume no previous row needs clearing.
   const prevKey = MARKO_DEBUG ? Symbol(key) : Symbol();
   const mapAccessor = AccessorPrefix.KeyedScopes + ownerLoopNodeAccessor;

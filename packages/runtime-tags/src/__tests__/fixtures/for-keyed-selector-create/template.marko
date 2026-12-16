@@ -9,6 +9,10 @@
 }>prepend</button>
 <ul>
   <for|row| of=(selected == null ? rows : rows.slice(0, 2)) by="id">
-    <li class=["row", row.id === selected && "active"]>${row.id}</li>
+    <li
+      class=["row", row.id === selected && "active"]
+      data-active=(selected === row.id)>
+      ${row.id}
+    </li>
   </for>
 </ul>

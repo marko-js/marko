@@ -70,6 +70,7 @@ document.querySelector(selector).click();
   />
   <li
     class="row active"
+    data-active=""
   >
     1
   </li>
@@ -79,6 +80,7 @@ document.querySelector(selector).click();
 ```
 REMOVE: ul > li
 UPDATE: .row.active[class] "row" => "row active"
+UPDATE: .row.active[data-active] null => ""
 ```
 
 # Update checkToggles
@@ -131,6 +133,7 @@ document.querySelector(selector).click();
 ## Change
 ```
 UPDATE: ul > li:nth-of-type(2)[class] "row active" => "row"
+UPDATE: ul > li:nth-of-type(2)[data-active] "" => null
 INSERT: ul > li:nth-of-type(3)
 ```
 
@@ -242,6 +245,7 @@ document.querySelector(selector).click();
 <ul>
   <li
     class="row active"
+    data-active=""
   >
     1
   </li>
@@ -255,6 +259,7 @@ document.querySelector(selector).click();
 ## Change
 ```
 UPDATE: .row.active[class] "row" => "row active"
+UPDATE: .row.active[data-active] null => ""
 ```
 
 # Update checkToggles
@@ -319,6 +324,7 @@ document.querySelector(selector).click();
 <ul>
   <li
     class="row active"
+    data-active=""
   >
     1
   </li>
@@ -333,6 +339,7 @@ document.querySelector(selector).click();
 ```
 INSERT: .row.active
 UPDATE: .row.active[class] "row" => "row active"
+UPDATE: .row.active[data-active] null => ""
 INSERT: ul > li:nth-of-type(2)
 ```
 
@@ -366,6 +373,7 @@ document.querySelector(selector).click();
 <ul>
   <li
     class="row active"
+    data-active=""
   >
     2
   </li>
@@ -381,7 +389,9 @@ document.querySelector(selector).click();
 REMOVE: ul > li
 INSERT: .row.active
 UPDATE: .row.active[class] "row" => "row active"
+UPDATE: .row.active[data-active] null => ""
 UPDATE: ul > li:nth-of-type(2)[class] "row active" => "row"
+UPDATE: ul > li:nth-of-type(2)[data-active] "" => null
 ```
 
 # Update checkToggles

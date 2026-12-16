@@ -32,7 +32,7 @@ import {
 } from "../../../html/attrs";
 import * as htmlContent from "../../../html/content";
 import { assertNoNativeAttrTags, buildAttrNameError } from "../../util/assert";
-import { BindingType, createBinding } from "../../util/bindings";
+import { type Binding, BindingType, createBinding } from "../../util/bindings";
 import { bodyToText, bodyToUncoercedText } from "../../util/body-to-text";
 import { isEndTagWrittenByBranch } from "../../util/branch-tag";
 import buildStringExpression from "../../util/build-string-expression";
@@ -41,6 +41,7 @@ import evaluate, {
   isConfident,
   isNoFunction,
 } from "../../util/evaluate";
+import { recordConditionalWrite } from "../../util/for-selector";
 import {
   generateUidIdentifier,
   declareConstBefore,
@@ -96,7 +97,6 @@ import { addSetupExpr, addSetupWork } from "../../util/setup-work";
 import {
   addHTMLEffectCall,
   addStatement,
-  getSignal,
   setSectionDebugVar,
   writeSlot,
 } from "../../util/signals";
@@ -988,17 +988,12 @@ export default {
                 "render",
                 tagSection,
                 value.extra,
-                callRuntime(
-                  "_attr",
-                  createScopeReadExpression(nodeBinding),
-                  t.stringLiteral(name),
-                  value,
-                ),
+                writeAttribute("_attr", nodeBinding, name, value),
                 true,
               );
               continue;
             }
-            const calls: t.Expression[] = [];
+            const calls: (t.Expression | t.Statement)[] = [];
             const meta = getDelimitedAttrMeta(tag, name, value);
             const items = getDelimitedAttrItems(name, meta);
             if (!items) {
@@ -1028,25 +1023,12 @@ export default {
               }
 
               if (single.length === 1) {
-                const test = single[0].value;
-                const key = t.stringLiteral(single[0].key);
-                if (
-                  tagSection.selector &&
-                  name === "class" &&
-                  t.isBinaryExpression(test, { operator: "===" })
-                ) {
-                  const signal = getSignal(
-                    tagSection,
-                    getReferencedBindings(value.extra),
-                  );
-                  signal.classToggle = { test, node: nodeAccessor, name: key };
-                }
                 calls.push(
-                  callRuntime(
+                  writeAttribute(
                     `_attr_${name}_item`,
-                    createScopeReadExpression(nodeBinding),
-                    key,
-                    test,
+                    nodeBinding,
+                    single[0].key,
+                    single[0].value,
                   ),
                 );
               } else if (single.length) {
@@ -1169,6 +1151,27 @@ export default {
     },
   }),
 } satisfies TemplateVisitor<t.MarkoTag>;
+
+function writeAttribute(
+  helper: "_attr" | "_attr_class_item" | "_attr_style_item",
+  node: Binding,
+  name: string,
+  value: t.Expression,
+) {
+  const write = t.expressionStatement(
+    callRuntime(
+      helper,
+      createScopeReadExpression(node),
+      t.stringLiteral(name),
+      value,
+    ),
+  );
+  // A false attribute or class token is absent from the template.
+  if (node.section.selector && helper !== "_attr_style_item") {
+    recordConditionalWrite(write, value);
+  }
+  return write;
+}
 
 function getRelatedControllable(
   tagName: string,

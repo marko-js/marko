@@ -116,7 +116,7 @@ export {
   _debug_el_read,
   _for_closure,
   _for_selector,
-  _for_selector_class,
+  _for_selected,
   _debug_global_read,
   _hoist,
   _hoist_resume,
