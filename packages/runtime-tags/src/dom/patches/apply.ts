@@ -102,6 +102,7 @@ let waitFlush:
       done: FlushDone,
     ) => void)
   | undefined;
+
 // Installed with a patch build's `<action>` and `<draft>` (`patches/action`): a patch
 // claims the acts its dispatch opened, which end with it, and its flushes render theirs.
 let claimActs: typeof import("../action").claimActs | undefined;
@@ -246,6 +247,13 @@ export function patch(
       onEnd: () => void,
       onFail: () => void,
     ) => {
+      if (endActs) {
+        const end = onEnd;
+        onEnd = (_?: never) => {
+          endActs(1);
+          end();
+        };
+      }
       // Count the body itself until it ends, alongside each pending flush.
       let waiting = 1;
       const root = render[RenderDataProp.PatchRoot]!;
@@ -282,6 +290,7 @@ export function patch(
           // Update the live globals unless the page installed its own signals.
           patchers[PatchKey.Global] ||= assignGlobals;
           flushWait = (_?: never) => (waits++, settle);
+          renderClaimed?.();
           settle(
             // Keep the script local to the callback. A pending await can retain settle.
             runFlush(
