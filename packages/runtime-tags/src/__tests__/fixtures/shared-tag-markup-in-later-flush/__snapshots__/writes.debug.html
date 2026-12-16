@@ -16,14 +16,15 @@
 
 <!-- FLUSH -->
 
-<t hidden M_=b><!--M_[-->
-  <t hidden M_s><!--M_[--><output
-      class=toasts><!--M_}8 #output/0--></output><!--M_]7 #shared/0 8--></t>
-  <button class=a>a</button><!--M_$6 #button/2--><!--M_]4 #text/0 6-->
-</t>
+<!--M_*-->
+<t hidden M_s><!--M_[--><output
+    class=toasts><!--M_}8 #output/0--></output><!--M_]7 #shared/0 8--></t>
+<t hidden M_=b><!--M_[--><button
+    class=a>a</button><!--M_$6 #button/2--><!--M_]4 #text/0 6--></t>
 <script>
+  SHARED_RUNTIME("M_");
   M._.r.push(_ => [0, {
-    "SharedScopes:packages/runtime-tags/src/__tests__/fixtures/shared-tag-markup-in-later-flush/tags/toasts.marko_0_#shared#0/shared": _(
+    "SharedScopes:packages/runtime-tags/src/__tests__/fixtures/shared-tag-markup-in-later-flush/tags/toasts.marko_0_toast#2/var": _(
       8)
   }, 3, {
     "#PlaceholderContent": _._[
@@ -48,11 +49,10 @@
       ),
     "#SharedCallers": new Set([_(7)]),
     list: []
-  }]);
+  }], "_sharedDetach 8");
   M._.j.b = _ => {
-    SHARED_RUNTIME("M_");
     _.push(
-      "_sharedDetach 8 packages/runtime-tags/src/__tests__/fixtures/shared-tag-markup-in-later-flush/template.marko_4 6"
+      "packages/runtime-tags/src/__tests__/fixtures/shared-tag-markup-in-later-flush/template.marko_4 6"
       )
   };
   M._.w()

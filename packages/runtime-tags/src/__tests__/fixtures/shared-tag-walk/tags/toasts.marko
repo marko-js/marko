@@ -1,0 +1,13 @@
+<shared/toast>
+  <let/list=[] as string[]>
+  <output class="toasts">
+    <for|text| of=list>
+      <p>${text}</p>
+    </for>
+  </output>
+  <return(text: string) {
+    list = [...list, text];
+  }>
+</shared>
+
+<return=toast>

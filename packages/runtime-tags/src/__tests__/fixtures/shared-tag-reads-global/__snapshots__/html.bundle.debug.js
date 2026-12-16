@@ -4,7 +4,7 @@ var locale_default = _template("__tests__/tags/locale.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	const $global$1 = $global();
-	const $shared = _shared("__tests__/tags/locale.marko_0_#shared#2/shared", () => {
+	const $shared = _shared("__tests__/tags/locale.marko_0_locale#4/var", () => {
 		const $scope1_id = _scope_id();
 		let locale = $global$1.locale || fallback;
 		const $return = locale;
@@ -15,7 +15,7 @@ var locale_default = _template("__tests__/tags/locale.marko", (input) => {
 		return $return;
 	});
 	let locale = _shared_return($shared);
-	_shared_var($scope0_id, "#scopeOffset/3", $shared, "__tests__/tags/locale.marko_0_locale#4/var");
+	_shared_var($scope0_id, "#scopeOffset/3", $shared);
 	_shared_scope($scope0_id, "#shared/2", $shared);
 	_html(`<button>${_text_mark($scope0_id, "#text/1", locale)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_script($scope0_id, "__tests__/tags/locale.marko_0");

@@ -14,7 +14,7 @@ var sprites_default = _template("__tests__/tags/sprites.marko", (input) => {
 var toasts_default = _template("__tests__/tags/toasts.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $shared = _shared("__tests__/tags/toasts.marko_0_#shared#0/shared", () => {
+	const $shared = _shared("__tests__/tags/toasts.marko_0_toast#2/var", () => {
 		const $scope1_id = _scope_id();
 		let list = [];
 		_html("<output class=toasts>");
@@ -30,7 +30,7 @@ var toasts_default = _template("__tests__/tags/toasts.marko", (input) => {
 		return $return;
 	}, $scope0_id, "#shared/0");
 	let toast = _shared_return($shared);
-	_shared_var($scope0_id, "#scopeOffset/1", $shared, "__tests__/tags/toasts.marko_0_toast#2/var");
+	_shared_var($scope0_id, "#scopeOffset/1", $shared);
 	_shared_scope($scope0_id, "#shared/0", $shared);
 	const $return2 = toast;
 	_scope($scope0_id, {}, "__tests__/tags/toasts.marko", 0);

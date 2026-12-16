@@ -16,7 +16,7 @@ const $shared_content__setup = ($scope) => {
 	_return_change($scope, $valueChange($scope));
 	$shared_content__locale($scope, $scope.$global.locale || fallback);
 };
-const $shared = /*@__PURE__*/ _shared("#shared/2", "__tests__/tags/locale.marko_0_#shared#2/shared", ($_) => $locale, 0, 0, $shared_content__setup);
+const $shared = /*@__PURE__*/ _shared("#shared/2", "__tests__/tags/locale.marko_0_locale#4/var", ($_) => $locale, 0, 0, $shared_content__setup);
 const $locale = _shared_var_resume("__tests__/tags/locale.marko_0_locale#4/var", ($scope, locale) => _text($scope["#text/1"], locale), "#shared/2");
 const $setup__script = _script("__tests__/tags/locale.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
 	_var_change($scope["BranchScopes:#shared/2"], "fr", "locale");

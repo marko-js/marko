@@ -9,7 +9,7 @@ var cell_default = _template("b", (input) => {
 		return $return;
 	});
 	let cell = _shared_return($shared);
-	_shared_var($scope0_id, "b", $shared, "b1");
+	_shared_var($scope0_id, "b", $shared);
 	_shared_scope($scope0_id, "a", $shared);
 	const $return2 = cell;
 	_scope($scope0_id, {});

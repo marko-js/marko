@@ -197,6 +197,8 @@ export interface Section {
   /** Whether analysis found work keyed by setup in the section, or in a
    * `<define>` body or template it calls in place. */
   hasSetupWork: boolean;
+  /** Contains an await directly or through a known child template. */
+  hasAwait: boolean;
   /** A tag variable in it holds a child's `<return>`, whose scope offset its
    * renders may wait for. */
   hasReturnedVar: boolean;
@@ -315,6 +317,7 @@ export function ensureBodySection(
       abortSignalExprs: 0,
       readsOwner: false,
       hasSetupWork: false,
+      hasAwait: false,
       hasReturnedVar: false,
       branch: undefined,
       structure: parentSection && !parentSection.structure ? null : [],
@@ -975,4 +978,11 @@ export function setReadsOwner(from: Section, to: Section) {
 
 function markReadsOwner(section: Section) {
   section.readsOwner = true;
+}
+
+export function markAwait(section: Section | undefined) {
+  while (section && !section.hasAwait) {
+    section.hasAwait = true;
+    section = section.parent;
+  }
 }

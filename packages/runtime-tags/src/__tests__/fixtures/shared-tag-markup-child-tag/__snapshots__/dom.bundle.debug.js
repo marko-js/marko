@@ -14,6 +14,7 @@ var counter_default = /*@__PURE__*/ _template("__tests__/tags/counter.marko", $t
 // tags/panel.marko
 const $template$1 = "<!><!>";
 const $walks$1 = "c";
+_shared_ready("__tests__/tags/panel.marko_0_#shared#0/shared");
 const $shared_content__setup = ($scope) => $setup$2($scope["#childScope/0"]);
 const $shared = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/panel.marko_0_#shared#0/shared", 0, /*@__PURE__*/ ((_w0) => `<aside>${_w0}</aside>`)($template$2), /*@__PURE__*/ ((_w0) => `D/${_w0}&l`)($walks$2), $shared_content__setup);
 const $setup$1 = $shared;

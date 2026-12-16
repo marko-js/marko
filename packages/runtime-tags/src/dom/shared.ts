@@ -1,3 +1,4 @@
+import { sharedCycle } from "../common/errors";
 import { decodeAccessor } from "../common/helpers";
 import { SHARED_VAR_REGISTER_ID } from "../common/meta";
 import {
@@ -10,9 +11,10 @@ import {
   type Scope,
 } from "../common/types";
 import { queueAsyncRender } from "./queue";
+import { trackRenderBranch } from "./render-branches";
 import { _content, createBranch, setupBranch, type SetupFn } from "./renderer";
-import { _resumed } from "./resume";
-import { insertBranchBefore, skipScope, trackRenderBranch } from "./scope";
+import { _resumed, _shared_ready } from "./resume";
+import { destroyBranch, insertBranchBefore, skipScope } from "./scope";
 import {
   type ClosureScopes,
   type Signal,
@@ -47,15 +49,19 @@ export function _shared(
   return (scope: Scope) => {
     const $global = scope[AccessorProp.Global];
     let shared = $global[sharedKey] as BranchScope | undefined;
+    if (MARKO_DEBUG && shared === null) throw sharedCycle(id);
     if (!shared) {
-      $global[sharedKey] = shared = createBranch(
-        $global,
-        renderer,
-        undefined,
-        document.body,
-      );
+      shared = createBranch($global, renderer, undefined, document.body);
+      $global[sharedKey] = MARKO_DEBUG ? null : shared;
+      try {
+        setupBranch(renderer, shared);
+      } catch (error) {
+        $global[sharedKey] = undefined;
+        destroyBranch(shared);
+        throw error;
+      }
+      if (MARKO_DEBUG) $global[sharedKey] = shared;
       trackRenderBranch(shared);
-      setupBranch(renderer, shared);
       // Its markup renders once, at the start of `<body>`.
       if (template) {
         insertBranchBefore(shared, document.body, document.body.firstChild);
@@ -68,8 +74,7 @@ export function _shared(
       // Its renders wait for the shared scope's, as for a child's.
       scope[scopeOffsetAccessor] = skipScope();
       subscribeToScopeSet(shared, AccessorProp.SharedCallers, scope);
-      if (AccessorProp.ReturnValue in shared)
-        tagVar(scope, shared[AccessorProp.ReturnValue]);
+      tagVar(scope, shared[AccessorProp.ReturnValue]);
     }
   };
 }
@@ -80,6 +85,7 @@ export function _shared_var_resume<T extends Signal<unknown>>(
   tagVar: T,
   nodeAccessor: EncodedAccessor,
 ): T {
+  _shared_ready(id);
   if (!MARKO_DEBUG) nodeAccessor = decodeAccessor(nodeAccessor as number);
   const sharedAccessor = AccessorPrefix.BranchScopes + nodeAccessor;
   _resumed[SHARED_VAR_REGISTER_ID + id] = (shared: Scope) =>

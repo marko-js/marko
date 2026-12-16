@@ -1,0 +1,6 @@
+import Footer from "./footer.marko" with { load: "visible body" }
+import Dialog from "./dialog.marko" with { load: "idle" }
+<let/open=false>
+<button id="open" onClick() { open = true }>open</button>
+<if=open><Dialog/></if>
+<Footer/>

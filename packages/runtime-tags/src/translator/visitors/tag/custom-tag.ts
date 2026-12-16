@@ -33,6 +33,7 @@ import {
 } from "../../util/runtime";
 import {
   ensureSection,
+  markAwait,
   removeDroppedContent,
   StructureKind,
 } from "../../util/sections";
@@ -77,6 +78,7 @@ export default {
       const childProgram = childFile.ast.program;
       const childExtra = childProgram.extra;
       const childSection = childExtra.section!;
+      if (childSection.hasAwait) markAwait(ensureSection(tag));
 
       if (childExtra.page) {
         programExtra.page ??= true;

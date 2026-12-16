@@ -23,6 +23,7 @@ import { scopeIdentifier } from "../util/scope-read";
 import {
   branchRendererArgs,
   ensureSection,
+  markAwait,
   ensureBodySection,
   getScopeIdIdentifier,
   getSection,
@@ -74,6 +75,7 @@ export default {
     }
 
     const section = ensureSection(tag);
+    markAwait(section);
     const tagExtra = (tag.node.extra ??= {}) as ControlFlowTagExtra;
     tagExtra.nodeBinding = structure.markerNode(tag, section);
 

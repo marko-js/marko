@@ -1,5 +1,6 @@
 // tags/tracker.marko
 const $template = "<span>tracked</span>";
+_shared_ready("b1");
 const $shared_content__setup = _script("b0", ($scope) => console.log("tracking"));
 const $shared = /*@__PURE__*/ _shared(0, "b1", 0, 0, 0, $shared_content__setup);
 const $setup = $shared;

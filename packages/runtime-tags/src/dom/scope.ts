@@ -61,21 +61,6 @@ export function skipScope() {
   return nextScopeId++;
 }
 
-// Branches outside the mount belong to the render, even after their first
-// caller disappears. Only creation or adoption of such a branch enables this.
-let renderBranches: WeakMap<object, BranchScope[]> | undefined;
-
-export function trackRenderBranch(branch: BranchScope) {
-  const global = branch[AccessorProp.Global];
-  const branches = (renderBranches ||= new WeakMap()).get(global);
-  if (branches) branches.push(branch);
-  else renderBranches.set(global, [branch]);
-}
-
-export function destroyRender(global: object) {
-  renderBranches?.get(global)?.forEach(removeAndDestroyBranch);
-}
-
 export function destroyBranch(branch: BranchScope) {
   branch[AccessorProp.ParentBranch]?.[AccessorProp.BranchScopes]!.delete(
     branch,

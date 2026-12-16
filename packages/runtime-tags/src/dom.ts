@@ -88,6 +88,7 @@ export {
   _load_visible_trigger,
 } from "./dom/load";
 export { run } from "./dom/queue";
+export { _shared_ready } from "./dom/resume";
 export { _shared, _shared_var_resume } from "./dom/shared";
 export {
   _content,

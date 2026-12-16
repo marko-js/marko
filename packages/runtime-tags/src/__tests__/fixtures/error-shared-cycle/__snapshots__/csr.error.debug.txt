@@ -1,0 +1,1 @@
+The `<shared>` body "packages/runtime-tags/src/__tests__/fixtures/error-shared-cycle/tags/recursive.marko_0_value#3/var" rendered itself before its setup completed.

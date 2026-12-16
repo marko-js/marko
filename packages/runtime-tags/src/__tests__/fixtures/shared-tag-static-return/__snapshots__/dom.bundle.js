@@ -3,7 +3,7 @@ const $template = "<span> </span>";
 const $shared_content__theme = /*@__PURE__*/ _const(0, ($scope) => _return($scope, $scope.a));
 const $shared_content__setup = ($scope) => $shared_content__theme($scope, { name: "dark" });
 const $shared = /*@__PURE__*/ _shared(1, "b0", ($_) => $theme, 0, 0, $shared_content__setup);
-const $theme = _shared_var_resume("b1", ($scope, theme) => _text($scope.a, theme?.name), 1);
+const $theme = _shared_var_resume("b0", ($scope, theme) => _text($scope.a, theme?.name), 1);
 const $setup = $shared;
 
 // template.marko

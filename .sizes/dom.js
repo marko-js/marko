@@ -1,4 +1,4 @@
-// size: 26441 (min) 9851 (brotli)
+// size: 26544 (min) 9901 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -33,6 +33,7 @@ let delegate = (type, handler) =>
 let parsers = {};
 let nextScopeId = 1e6;
 let collectingScopes;
+let destroyRender;
 let renderBranches;
 let isScheduled;
 let channel;
@@ -45,6 +46,7 @@ let _resumed = {};
 let curRenders;
 let embedRenders;
 let readyIds;
+let sharedIds;
 let isResuming;
 let _html = /*@__PURE__*/ withDynamicHtml(function (scope, value, accessor) {
   let prevValue = scope["R" + accessor];
@@ -536,14 +538,6 @@ function collectScopes(fn) {
 function skipScope() {
   return nextScopeId++;
 }
-function trackRenderBranch(branch) {
-  let global = branch.$,
-    branches = (renderBranches ||= /* @__PURE__ */ new WeakMap()).get(global);
-  branches ? branches.push(branch) : renderBranches.set(global, [branch]);
-}
-function destroyRender(global) {
-  renderBranches?.get(global)?.forEach(removeAndDestroyBranch);
-}
 function destroyBranch(branch) {
   (branch.N?.D.delete(branch), destroyNestedScopes(branch));
 }
@@ -570,6 +564,16 @@ function detachBranch(branch) {
   let fragment = new DocumentFragment();
   ((fragment.namespaceURI = branch.S.parentNode.namespaceURI),
     insertChildNodes(fragment, null, branch.S, branch.K));
+}
+function trackRenderBranch(branch) {
+  let global = branch.$;
+  renderBranches ||
+    ((renderBranches = /* @__PURE__ */ new WeakMap()), (destroyRender = removeRenderBranches));
+  let branches = renderBranches.get(global);
+  branches ? branches.push(branch) : renderBranches.set(global, [branch]);
+}
+function removeRenderBranches(global) {
+  renderBranches.get(global)?.forEach(removeAndDestroyBranch);
 }
 function schedule() {
   isScheduled || ((isScheduled = 2), queueMicrotask(flush));
@@ -833,12 +837,16 @@ function walkInternal(currentWalkIndex, walkCodes, scope) {
     } else storedMultiplier = currentMultiplier * 10 + value - 117;
 }
 function ready(readyId) {
-  ((readyIds ||= {})[readyId]?.forEach((resolve) => resolve()), (readyIds[readyId] = 1));
+  ((readyIds ||= sharedIds || {})[readyId]?.forEach((resolve) => resolve()),
+    (readyIds[readyId] = 1));
   for (let renderId in curRenders) runResumeEffects(curRenders[renderId]);
 }
 function readyFailed(readyId) {}
 function onReady(readyId, resolve) {
-  return (readyIds ||= {})[readyId] === 1 || !(readyIds[readyId] ||= []).push(resolve);
+  return (readyIds ||= sharedIds || {})[readyId] === 1 || !(readyIds[readyId] ||= []).push(resolve);
+}
+function _shared_ready(id) {
+  (readyIds || (sharedIds ||= {}))[id] = 1;
 }
 function initEmbedded(readyId, runtimeId) {
   (embedRenders ||
@@ -846,7 +854,7 @@ function initEmbedded(readyId, runtimeId) {
     new MutationObserver((_) => {
       for (let [anchor, [renderId, scopes]] of embedRenders)
         if (!anchor.isConnected) {
-          (embedRenders.delete(anchor), delete curRenders[renderId], destroyRender(scopes[0]));
+          (embedRenders.delete(anchor), delete curRenders[renderId], destroyRender?.(scopes[0]));
           for (let id in scopes) destroyScope(scopes[id]);
         }
     }).observe(document, {
@@ -2052,7 +2060,7 @@ function mount(input = {}, reference, position) {
           runEffects(prepareEffects((_) => args(branch, newInput))));
       },
       destroy() {
-        (removeAndDestroyBranch(branch), destroyRender($global));
+        (removeAndDestroyBranch(branch), destroyRender?.($global));
       },
     }
   );
@@ -2196,25 +2204,28 @@ function _shared(nodeAccessor, id, getTagVar, template, walks, setup) {
   return (scope) => {
     let $global = scope.$,
       shared = $global[sharedKey];
-    if (
-      (shared ||
-        (($global[sharedKey] = shared = createBranch($global, renderer, void 0, document.body)),
-        trackRenderBranch(shared),
-        setupBranch(renderer, shared),
-        template && insertBranchBefore(shared, document.body, document.body.firstChild)),
-      (scope[sharedAccessor] = shared),
-      getTagVar)
-    ) {
+    if (!shared) {
+      ((shared = createBranch($global, renderer, void 0, document.body)),
+        ($global[sharedKey] = shared));
+      try {
+        setupBranch(renderer, shared);
+      } catch (error) {
+        throw (($global[sharedKey] = void 0), destroyBranch(shared), error);
+      }
+      (trackRenderBranch(shared),
+        template && insertBranchBefore(shared, document.body, document.body.firstChild));
+    }
+    if (((scope[sharedAccessor] = shared), getTagVar)) {
       let tagVar = getTagVar();
       (bindCallers(shared, tagVar),
         (scope[scopeOffsetAccessor] = skipScope()),
         subscribeToScopeSet(shared, "SC", scope),
-        "RV" in shared && tagVar(scope, shared.RV));
+        tagVar(scope, shared.RV));
     }
   };
 }
 function _shared_var_resume(id, tagVar, nodeAccessor) {
-  nodeAccessor = decodeAccessor(nodeAccessor);
+  (_shared_ready(id), (nodeAccessor = decodeAccessor(nodeAccessor)));
   let sharedAccessor = "A" + nodeAccessor;
   return (
     (_resumed["+" + id] = (shared) => bindCallers(shared, tagVar)),

@@ -157,9 +157,7 @@ export default {
               sharedIdentifier,
               callRuntime(
                 "_shared",
-                t.stringLiteral(
-                  getResumeRegistryId(section, nodeBinding, "shared"),
-                ),
+                t.stringLiteral(sharedId(tag, section, nodeBinding)),
                 t.arrowFunctionExpression(
                   [],
                   toOnlyExpressionOrBlock(node.body.body),
@@ -191,13 +189,6 @@ export default {
                   getScopeIdIdentifier(section),
                   getScopeOffsetAccessorLiteral(nodeBinding),
                   sharedIdentifier,
-                  t.stringLiteral(
-                    getResumeRegistryId(
-                      section,
-                      node.var.extra!.binding,
-                      "var",
-                    ),
-                  ),
                 ),
               ),
             );
@@ -256,13 +247,19 @@ export default {
         }
 
         if (bodySection.content) importRuntimeFeature("shared");
+        const id = sharedId(tag, section, nodeBinding);
+        if (!tagVar)
+          getProgram().pushContainer(
+            "body",
+            t.expressionStatement(
+              callRuntime("_shared_ready", t.stringLiteral(id)),
+            ),
+          );
         signal.build = () =>
           callRuntime(
             "_shared",
             getScopeAccessorLiteral(nodeBinding, true),
-            t.stringLiteral(
-              getResumeRegistryId(section, nodeBinding, "shared"),
-            ),
+            t.stringLiteral(id),
             tagVar &&
               t.arrowFunctionExpression([getUnusedParamIdentifier()], tagVar),
             ...trimEmptyArgs(branchRendererArgs.get(bodySection)),
@@ -290,7 +287,7 @@ export function assertSharedBodies() {
         );
     }
 
-    if (hasAwait(bodySection)) {
+    if (bodySection.hasAwait) {
       throw tag
         .get("name")
         .buildCodeFrameError(
@@ -319,10 +316,18 @@ function findOuterRead(section: Section, body: Section): Binding | undefined {
   return outer;
 }
 
-function hasAwait(section: Section): boolean {
-  return section.branch?.kind === "await" || section.children.some(hasAwait);
-}
-
 function isTagVarResumed(tag: t.NodePath<t.MarkoTag>) {
   return !tag.node.var!.extra!.binding!.pruned || isTagVarAssigned(tag);
+}
+
+// Reuse the variable registration for both the shared scope and its ready
+// stream. A body without one needs its own id.
+function sharedId(
+  tag: t.NodePath<t.MarkoTag>,
+  section: Section,
+  binding: Binding,
+) {
+  return tag.node.var && isTagVarResumed(tag)
+    ? getResumeRegistryId(section, tag.node.var.extra!.binding, "var")
+    : getResumeRegistryId(section, binding, "shared");
 }

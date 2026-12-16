@@ -1,6 +1,7 @@
 // tags/sprites.marko
 const $template$2 = "<!><svg class=icon><use href=#dot></use></svg>";
 const $walks$2 = "c";
+_shared_ready("__tests__/tags/sprites.marko_0_#shared#0/shared");
 const $shared$1 = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/sprites.marko_0_#shared#0/shared", 0, "<svg hidden><symbol id=dot viewBox=\"0 0 2 2\"><circle cx=1 cy=1 r=1></circle></symbol></svg>");
 const $setup$2 = $shared$1;
 var sprites_default = /*@__PURE__*/ _template("__tests__/tags/sprites.marko", $template$2, "c", $setup$2);
@@ -15,7 +16,7 @@ const $shared_content__list = /*@__PURE__*/ _let("list/1", ($scope) => {
 	$shared_content__for($scope, [$scope.list]);
 });
 const $shared_content__setup = ($scope) => $shared_content__list($scope, []);
-const $shared = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/toasts.marko_0_#shared#0/shared", ($_) => $toast$1, "<output class=toasts></output>", " ", $shared_content__setup);
+const $shared = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/toasts.marko_0_toast#2/var", ($_) => $toast$1, "<output class=toasts></output>", " ", $shared_content__setup);
 const $toast$1 = _shared_var_resume("__tests__/tags/toasts.marko_0_toast#2/var", /*@__PURE__*/ _const("toast", ($scope) => _return($scope, $scope.toast)), "#shared/0");
 const $setup$1 = $shared;
 const $_return = ($scope) => function(text) {

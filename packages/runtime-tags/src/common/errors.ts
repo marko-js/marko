@@ -370,3 +370,9 @@ function joinWithAnd(a: string[]) {
       return `${a.slice(0, -1).join(", ")}, and ${a[a.length - 1]}`;
   }
 }
+
+export function sharedCycle(id: string) {
+  return new Error(
+    `The \`<shared>\` body ${JSON.stringify(id)} rendered itself before its setup completed.`,
+  );
+}

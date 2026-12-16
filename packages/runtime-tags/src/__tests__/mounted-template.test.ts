@@ -4,6 +4,7 @@ import path from "path";
 import { AccessorProp, type Template } from "@marko/runtime-tags/common/types";
 
 import { queueAsyncRender } from "../dom/queue";
+import { _shared_ready, onReady, ready, withLazy } from "../dom/resume";
 import * as tagsTranslator from "../translator";
 import { createServerRunner } from "./utils/bundle";
 import createBrowser from "./utils/create-browser";
@@ -13,6 +14,17 @@ const dir = path.join(import.meta.dirname, "mounted-template");
 // needs its own directory rather than sharing and clobbering the first.
 const valueDir = path.join(import.meta.dirname, "mounted-template-value");
 const spreadDir = path.join(import.meta.dirname, "mounted-template-spread");
+
+describe("runtime-tags/dom shared readiness", () => {
+  it("keeps a nested page's shared module and earlier embeds ready as lazy support loads", () => {
+    _shared_ready("shared");
+    ready("embed");
+    const nested = onReady("shared", () => {});
+    withLazy();
+    const embed = onReady("embed", () => {});
+    assert.deepEqual([nested, embed], [true, true]);
+  });
+});
 
 describe("runtime-tags/dom async render queue", () => {
   it("schedules one flush for multiple completions in the same turn", () => {

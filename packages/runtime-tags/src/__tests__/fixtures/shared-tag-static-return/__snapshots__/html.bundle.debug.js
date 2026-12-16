@@ -2,7 +2,7 @@
 var theme_default = _template("__tests__/tags/theme.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $shared = _shared("__tests__/tags/theme.marko_0_#shared#1/shared", () => {
+	const $shared = _shared("__tests__/tags/theme.marko_0_theme#3/var", () => {
 		const $scope1_id = _scope_id();
 		const theme = { name: "dark" };
 		const $return = theme;
@@ -10,7 +10,7 @@ var theme_default = _template("__tests__/tags/theme.marko", (input) => {
 		return $return;
 	});
 	let theme = _shared_return($shared);
-	_shared_var($scope0_id, "#scopeOffset/2", $shared, "__tests__/tags/theme.marko_0_theme#3/var");
+	_shared_var($scope0_id, "#scopeOffset/2", $shared);
 	_shared_scope($scope0_id, "#shared/1", $shared);
 	_html(`<span>${_escape(theme.name)}</span>`);
 	_scope($scope0_id, {}, "__tests__/tags/theme.marko", 0);

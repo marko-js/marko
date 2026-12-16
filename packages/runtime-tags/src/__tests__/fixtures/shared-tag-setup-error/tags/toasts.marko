@@ -1,0 +1,15 @@
+static let first = true;
+<shared/toast>
+  ${(() => { if (first) { first = false; throw new Error("first") } })()}
+  <let/list=[] as string[]>
+  <output class="toasts">
+    <for|text| of=list>
+      <p>${text}</p>
+    </for>
+  </output>
+  <return(text: string) {
+    list = [...list, text];
+  }>
+</shared>
+
+<return=toast>

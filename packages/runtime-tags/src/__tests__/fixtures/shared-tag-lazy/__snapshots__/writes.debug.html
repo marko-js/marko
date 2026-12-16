@@ -1,0 +1,44 @@
+<button>0<!--M_$3 #text/1--></button><!--M_$3 #button/0--><button>0<!--M_$6 #text/1--></button><!--M_$6 #button/0-->
+<script>
+  ((h, d, l = $ => {
+    d || (d = new Range().createContextualFragment(h), d.querySelectorAll(
+      "script").forEach(s => s.onerror = () => console.error(
+      `The lazy module for "ready:packages/runtime-tags/src/__tests__/fixtures/shared-tag-lazy/lazy.marko" failed to load; its server-rendered content cannot become interactive.`
+      )), document.head.append(d))
+  }) => (self.requestIdleCallback || l)(l))(
+    `\x3Cscript async type=module src="lazy.marko.load.mjs">\x3C/script>`);
+  WALKER_RUNTIME("M")("_");
+  M._.b = {
+    "ready:packages/runtime-tags/src/__tests__/fixtures/shared-tag-lazy/lazy.marko": [
+      _ => [3, {
+        "#scopeOffset/3": 5,
+        "BranchScopes:#shared/2": _(4),
+        count: 0
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures/shared-tag-lazy/tags/counter.marko_0_count#4/var 3 packages/runtime-tags/src/__tests__/fixtures/shared-tag-lazy/tags/counter.marko_0 3"
+    ]
+  };
+  M._.b[
+    "packages/runtime-tags/src/__tests__/fixtures/shared-tag-lazy/tags/counter.marko_0_count#4/var"
+    ] = [_ => [0, {
+    "SharedScopes:packages/runtime-tags/src/__tests__/fixtures/shared-tag-lazy/tags/counter.marko_0_count#4/var": _(
+      4)
+  }, 3, {
+    "#ReturnValue": 0,
+    "#TagVariable": _(4,
+      "_sharedVarpackages/runtime-tags/src/__tests__/fixtures/shared-tag-lazy/tags/counter.marko_0_count#4/var"
+      ),
+    "#SharedCallers": new Set([_(6)]),
+    "#TagVariableChange": _(4,
+      "packages/runtime-tags/src/__tests__/fixtures/shared-tag-lazy/tags/counter.marko_1/valueChange"
+      )
+  }]];
+  M._.r = [_ => [6, {
+      "#scopeOffset/3": 7,
+      "BranchScopes:#shared/2": _(4),
+      count: 0
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/shared-tag-lazy/tags/counter.marko_0 6"
+  ];
+  M._.w()
+</script>

@@ -41,6 +41,7 @@ import {
   toAccess,
   toObjectKey,
 } from "./serializer";
+import type { Shared } from "./shared";
 import type { ServerRenderer } from "./template";
 
 export type PartialScope = Record<Accessor, unknown>;
@@ -438,8 +439,11 @@ export function _var(
   }
 }
 
-export function writeScopePassive(scopeId: number, partialScope: PartialScope) {
-  const target = $chunk.channel;
+export function writeScopePassive(
+  scopeId: number,
+  partialScope: PartialScope,
+  target = $chunk.channel,
+) {
   const scope = _scope_with_id(scopeId);
   Object.assign(scope, partialScope);
   $chunk.boundary.state.queuePassiveScope(target, scopeId, partialScope);
@@ -692,10 +696,9 @@ export class State implements Channel {
   public writeScopes: Record<number, PartialScope> = {};
   public readyIds: Set<string> | null = null;
   // Each `<shared>` scope rendered so far, by its tag's id.
-  declare shared?: Map<string, ScopeInternals>;
-  declare embedded?: boolean;
-  // The chunk whose script already moves the `<shared>` markup it wrote.
-  declare sharedMove?: Chunk;
+  public shared?: Map<string, Shared>;
+  public embedded = false;
+  public sharedChunk?: Chunk;
   // Per ready stream, the resume payloads each stream has run once its written
   // batches run: its own count, and each one it waits for.
   public readyPositions: Record<string, Record<string, number>> | null = null;
@@ -1346,6 +1349,23 @@ export class Chunk {
     const { runtimePrefix } = state;
     let needsWalk = state.walkOnNextFlush;
     if (needsWalk) state.walkOnNextFlush = false;
+
+    const shared = state.sharedChunk;
+    if (shared) {
+      state.sharedChunk = undefined;
+      // A shared effect can update callers that have not streamed yet.
+      if (shared.effects) this.heldEffects = push(this.heldEffects, shared);
+      if (shared.html) {
+        // Walk the visits in place before their nodes move behind the walker.
+        needsWalk = true;
+        this.writeHTML(shared.html);
+        this.writeScript(shared.scripts);
+      }
+      this.deferredReady = concat(
+        this.deferredReady,
+        shared.takeDeferredReady(),
+      );
+    }
 
     // Main-stream scopes the pass wrote (its placeholders) serialize before the
     // ready channels, so a value they share belongs to main, which all may read.

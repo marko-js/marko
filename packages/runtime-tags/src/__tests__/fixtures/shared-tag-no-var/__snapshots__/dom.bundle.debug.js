@@ -1,6 +1,7 @@
 // tags/tracker.marko
 const $template$1 = "<span>tracked</span>";
 const $walks$1 = "b";
+_shared_ready("__tests__/tags/tracker.marko_0_#shared#0/shared");
 const $shared_content__setup__script = _script("__tests__/tags/tracker.marko_1", ($scope) => console.log("tracking"));
 const $shared_content__setup = $shared_content__setup__script;
 const $shared = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/tracker.marko_0_#shared#0/shared", 0, 0, 0, $shared_content__setup);

@@ -12,6 +12,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 // tags/tracker.marko
 const $template = "<span> </span>";
 const $walks = "D l";
+_shared_ready("__tests__/tags/tracker.marko_0_#shared#1/shared");
 const $shared_content__setup__script = _script("__tests__/tags/tracker.marko_1", ($scope) => console.log("tracking"));
 const $shared_content__setup = ($scope) => {
 	_return($scope, 1);

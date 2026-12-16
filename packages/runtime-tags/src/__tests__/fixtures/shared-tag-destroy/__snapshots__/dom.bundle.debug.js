@@ -1,6 +1,7 @@
 // template.marko
 const $template = "<button>toggle</button><!><!>";
 const $walks = " b%c";
+_shared_ready("__tests__/template.marko_1_#shared#0/shared");
 const $shared_content__setup__script = _script("__tests__/template.marko_2", ($scope) => onAbort($scope, 0, () => console.log("released")));
 const $shared_content__setup = ($scope) => {
 	$signalReset($scope, 0);

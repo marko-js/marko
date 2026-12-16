@@ -7,7 +7,7 @@ const $shared_content__items = /*@__PURE__*/ _let("items/0", ($scope) => {
 	$shared_content__items__script($scope);
 });
 const $shared_content__setup = ($scope) => $shared_content__items($scope, []);
-const $shared = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/journal.marko_0_#shared#0/shared", ($_) => $add$1, 0, 0, $shared_content__setup);
+const $shared = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/journal.marko_0_add#2/var", ($_) => $add$1, 0, 0, $shared_content__setup);
 const $add$1 = _shared_var_resume("__tests__/tags/journal.marko_0_add#2/var", /*@__PURE__*/ _const("add", ($scope) => _return($scope, $scope.add)), "#shared/0");
 const $setup$1 = $shared;
 const $_return = ($scope) => function(item) {

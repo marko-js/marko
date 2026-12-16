@@ -1,6 +1,7 @@
 // tags/sprites.marko
 const $template$1 = "<!><svg class=icon><use href=#dot></use></svg>";
 const $walks$1 = "c";
+_shared_ready("__tests__/tags/sprites.marko_0_#shared#0/shared");
 const $shared = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/sprites.marko_0_#shared#0/shared", 0, "<svg hidden><symbol id=dot viewBox=\"0 0 2 2\"><circle cx=1 cy=1 r=1></circle></symbol></svg>");
 const $setup$1 = $shared;
 var sprites_default = /*@__PURE__*/ _template("__tests__/tags/sprites.marko", $template$1, "c", $setup$1);

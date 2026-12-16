@@ -1,7 +1,7 @@
 // tags/cell.marko
 const $shared_content__setup = ($scope) => _return($scope, {});
 const $shared = /*@__PURE__*/ _shared(0, "b0", ($_) => $cell, 0, 0, $shared_content__setup);
-const $cell = _shared_var_resume("b1", /*@__PURE__*/ _const(2, ($scope) => _return($scope, $scope.c)), 0);
+const $cell = _shared_var_resume("b0", /*@__PURE__*/ _const(2, ($scope) => _return($scope, $scope.c)), 0);
 const $setup = $shared;
 
 // template.marko

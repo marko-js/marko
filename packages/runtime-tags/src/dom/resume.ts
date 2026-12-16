@@ -19,8 +19,9 @@ import {
   type Scope,
 } from "../common/types";
 import { runEffects } from "./queue";
+import { destroyRender } from "./render-branches";
 import { setParentBranch } from "./renderer";
-import { destroyRender, destroyScope } from "./scope";
+import { destroyScope } from "./scope";
 import { _debug_el_read, type Signal } from "./signals";
 import { getDebugKey } from "./walker";
 
@@ -70,8 +71,11 @@ let embedRenders:
   | undefined
   | Map<Text, [renderId: string, scopes: Record<string | number, Scope>]>;
 // Each ready id's load entry ran (1, tested by identity), or the load triggers waiting on it.
-// Only `ready()` and `onReady()` assign it, so apps without lazy tags fold its users.
+// A shared module may register before an embed or lazy entry activates
+// ready streams. Both use the same table once active. Keep the table
+// separate until then so other pages fold the ready path away.
 let readyIds: undefined | Record<string, 1 | Resolve[]>;
+let sharedIds: typeof readyIds;
 // Lazy load support latch, set by `lazy.feat`, which an entry reaching lazy
 // tags imports ahead of resume; other pages fold it and the retention away.
 let lazyEnabled: undefined | 1;
@@ -80,8 +84,8 @@ let lazyEnabled: undefined | 1;
 // page loads few, so an index would cost more than the scan.
 export function ready(readyId: string) {
   // A load entry runs once, so its id is not ready yet.
-  ((readyIds ||= {})[readyId] as Resolve[] | undefined)?.forEach((resolve) =>
-    resolve(),
+  ((readyIds ||= sharedIds || {})[readyId] as Resolve[] | undefined)?.forEach(
+    (resolve) => resolve(),
   );
   readyIds[readyId] = 1;
   for (const renderId in curRenders) {
@@ -102,13 +106,30 @@ export function readyFailed(readyId: string) {
 // Whether the load entry of `readyId` ran; until it does, `ready()` resolves it.
 export function onReady(readyId: string, resolve: Resolve) {
   return (
-    (readyIds ||= {})[readyId] === 1 ||
+    (readyIds ||= sharedIds || {})[readyId] === 1 ||
     !((readyIds[readyId] ||= []) as Resolve[]).push(resolve)
   );
 }
 
+// A shared module can load through any caller, before or after lazy.feat.
+// A client-created lazy tag loads the module without its server load entry.
+// Drain only after the module finishes registering its signals.
+export function _shared_ready(id: string) {
+  if (lazyEnabled) {
+    (readyIds ||= sharedIds || {})[id] = 1;
+    if (curRenders !== undefined)
+      queueMicrotask((_?: never) => {
+        for (const renderId in curRenders) {
+          const render = curRenders[renderId];
+          if (render.b?.[id]?.length) runResumeEffects(render);
+        }
+      });
+  } else (readyIds || (sharedIds ||= {}))[id] = 1;
+}
+
 export function withLazy() {
   lazyEnabled = 1;
+  if (sharedIds) readyIds ||= sharedIds;
 }
 
 export function initEmbedded(readyId: string, runtimeId?: string) {
@@ -121,7 +142,7 @@ export function initEmbedded(readyId: string, runtimeId?: string) {
         if (!anchor.isConnected) {
           embedRenders!.delete(anchor);
           delete curRenders[renderId];
-          destroyRender(scopes[0]);
+          destroyRender?.(scopes[0]);
           for (const id in scopes) {
             destroyScope(scopes[id]);
           }

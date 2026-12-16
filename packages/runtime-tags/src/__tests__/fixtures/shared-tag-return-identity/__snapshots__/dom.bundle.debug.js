@@ -2,7 +2,7 @@
 const $template$1 = "";
 const $walks$1 = "";
 const $shared_content__setup = ($scope) => _return($scope, {});
-const $shared = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/cell.marko_0_#shared#0/shared", ($_) => $cell, 0, 0, $shared_content__setup);
+const $shared = /*@__PURE__*/ _shared("#shared/0", "__tests__/tags/cell.marko_0_cell#2/var", ($_) => $cell, 0, 0, $shared_content__setup);
 const $cell = _shared_var_resume("__tests__/tags/cell.marko_0_cell#2/var", /*@__PURE__*/ _const("cell", ($scope) => _return($scope, $scope.cell)), "#shared/0");
 const $setup$1 = $shared;
 var cell_default = /*@__PURE__*/ _template("__tests__/tags/cell.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$1));

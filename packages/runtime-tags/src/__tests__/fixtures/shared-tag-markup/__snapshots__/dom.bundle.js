@@ -8,7 +8,7 @@ const $shared_content__list = /*@__PURE__*/ _let(1, ($scope) => {
 });
 const $shared_content__setup = ($scope) => $shared_content__list($scope, []);
 const $shared = /*@__PURE__*/ _shared(0, "b1", ($_) => $toast$1, "<output class=toasts></output>", " ", $shared_content__setup);
-const $toast$1 = _shared_var_resume("b2", /*@__PURE__*/ _const(2, ($scope) => _return($scope, $scope.c)), 0);
+const $toast$1 = _shared_var_resume("b1", /*@__PURE__*/ _const(2, ($scope) => _return($scope, $scope.c)), 0);
 const $setup = $shared;
 const $_return = ($scope) => function(text) {
 	$shared_content__list($scope, [...$scope.b, text]);

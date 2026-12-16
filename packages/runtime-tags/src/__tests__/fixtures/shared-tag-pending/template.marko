@@ -1,0 +1,8 @@
+import { resolveAfter } from "../../utils/resolve";
+<try>
+  <toasts/>
+  <await=resolveAfter(0, 2)>done</await>
+  <@placeholder>loading...</@placeholder>
+</try>
+<toasts/toast/>
+<button onClick() { toast("a") }>a</button>

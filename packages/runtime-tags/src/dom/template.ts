@@ -9,13 +9,10 @@ import {
   type TemplateInput,
 } from "../common/types";
 import { prepareEffects, runEffects } from "./queue";
+import { destroyRender } from "./render-branches";
 import { _content, createBranch, type Renderer } from "./renderer";
 import { _resumed } from "./resume";
-import {
-  destroyRender,
-  insertBranchBefore,
-  removeAndDestroyBranch,
-} from "./scope";
+import { insertBranchBefore, removeAndDestroyBranch } from "./scope";
 import { _var_change, type Signal } from "./signals";
 
 export const _template = (
@@ -141,7 +138,7 @@ function mount(
     },
     destroy() {
       removeAndDestroyBranch(branch);
-      destroyRender($global!);
+      destroyRender?.($global!);
     },
   };
 }

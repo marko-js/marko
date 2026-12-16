@@ -2,7 +2,7 @@
 var journal_default = _template("__tests__/tags/journal.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $shared = _shared("__tests__/tags/journal.marko_0_#shared#0/shared", () => {
+	const $shared = _shared("__tests__/tags/journal.marko_0_add#2/var", () => {
 		const $scope1_id = _scope_id();
 		let items = [];
 		const $return = _resume_scoped(function(item) {
@@ -14,7 +14,7 @@ var journal_default = _template("__tests__/tags/journal.marko", (input) => {
 		return $return;
 	});
 	let add = _shared_return($shared);
-	_shared_var($scope0_id, "#scopeOffset/1", $shared, "__tests__/tags/journal.marko_0_add#2/var");
+	_shared_var($scope0_id, "#scopeOffset/1", $shared);
 	_shared_scope($scope0_id, "#shared/0", $shared);
 	const $return2 = add;
 	_scope($scope0_id, {}, "__tests__/tags/journal.marko", 0);

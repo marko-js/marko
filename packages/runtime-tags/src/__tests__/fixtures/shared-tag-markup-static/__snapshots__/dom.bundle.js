@@ -1,5 +1,6 @@
 // tags/sprites.marko
 const $template = "<!><svg class=icon><use href=#dot></use></svg>";
+_shared_ready("b0");
 const $shared = /*@__PURE__*/ _shared(0, "b0", 0, "<svg hidden><symbol id=dot viewBox=\"0 0 2 2\"><circle cx=1 cy=1 r=1></circle></symbol></svg>");
 const $setup = $shared;
 

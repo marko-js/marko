@@ -2,14 +2,14 @@
 var cell_default = _template("__tests__/tags/cell.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $shared = _shared("__tests__/tags/cell.marko_0_#shared#0/shared", () => {
+	const $shared = _shared("__tests__/tags/cell.marko_0_cell#2/var", () => {
 		const $scope1_id = _scope_id();
 		const $return = {};
 		_scope($scope1_id, {}, "__tests__/tags/cell.marko", "1:2");
 		return $return;
 	});
 	let cell = _shared_return($shared);
-	_shared_var($scope0_id, "#scopeOffset/1", $shared, "__tests__/tags/cell.marko_0_cell#2/var");
+	_shared_var($scope0_id, "#scopeOffset/1", $shared);
 	_shared_scope($scope0_id, "#shared/0", $shared);
 	const $return2 = cell;
 	_scope($scope0_id, {}, "__tests__/tags/cell.marko", 0);

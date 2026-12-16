@@ -101,7 +101,7 @@ export const REORDER_RUNTIME_CODE = /* js */ `((runtime) => {
 // Deferred past the script calling it, whose walk reads the marks in place.
 export const SHARED_RUNTIME_CODE = /* js */ `((prefix) => queueMicrotask((container) => {
   for (container of document.querySelectorAll("t[" + prefix + "s]")) {
-    document.body.prepend(...container.childNodes);
+    while (container.lastChild) document.body.prepend(container.lastChild);
     container.remove();
   }
 }))`;

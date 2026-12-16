@@ -9,7 +9,7 @@ var theme_default = _template("b", (input) => {
 		return $return;
 	});
 	let theme = _shared_return($shared);
-	_shared_var($scope0_id, "c", $shared, "b1");
+	_shared_var($scope0_id, "c", $shared);
 	_shared_scope($scope0_id, "b", $shared);
 	_html(`<span>${_escape(theme.name)}</span>`);
 	_scope($scope0_id, {});

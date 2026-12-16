@@ -3,7 +3,7 @@ const $template$1 = "<span> </span>";
 const $walks$1 = "D l";
 const $shared_content__theme = /*@__PURE__*/ _const("theme", ($scope) => _return($scope, $scope.theme));
 const $shared_content__setup = ($scope) => $shared_content__theme($scope, { name: "dark" });
-const $shared = /*@__PURE__*/ _shared("#shared/1", "__tests__/tags/theme.marko_0_#shared#1/shared", ($_) => $theme, 0, 0, $shared_content__setup);
+const $shared = /*@__PURE__*/ _shared("#shared/1", "__tests__/tags/theme.marko_0_theme#3/var", ($_) => $theme, 0, 0, $shared_content__setup);
 const $theme = _shared_var_resume("__tests__/tags/theme.marko_0_theme#3/var", ($scope, theme) => _text($scope["#text/0"], theme?.name), "#shared/1");
 const $setup$1 = $shared;
 var theme_default = /*@__PURE__*/ _template("__tests__/tags/theme.marko", $template$1, "D l", $setup$1);
