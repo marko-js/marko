@@ -8,11 +8,13 @@ var label_default = _template("b", (input) => {
 
 // template.marko
 var template_default = _template("a", (input) => {
-	const $scope0_reason = _scope_reason();
+	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
+	let $rendered;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$rendered = 1;
 			let y = input.v;
 			label_default({ onHide: function() {
 				y = "z";
@@ -24,9 +26,9 @@ var template_default = _template("a", (input) => {
 			});
 			return 0;
 		}
-	}, $scope0_id, "a", _write_guard($scope0_reason, 0), _write_guard($scope0_reason, 1));
+	}, $scope0_id, "a", _write_guard($scope0_reason, 0), $wg__input_show);
 	_scope($scope0_id, {
 		e: _write_if($scope0_reason, 1) && input.v,
-		f: input.w
+		f: ($wg__input_show || $rendered) && input.w
 	});
 }, 1);

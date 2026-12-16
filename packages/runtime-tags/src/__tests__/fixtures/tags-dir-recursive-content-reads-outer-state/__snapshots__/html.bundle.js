@@ -2,6 +2,7 @@
 const $content = (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_depth = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
+	let $rendered;
 	const $label__closures = /* @__PURE__ */ new Set();
 	let shown = false;
 	const label = "off";
@@ -10,6 +11,7 @@ const $content = (input) => {
 	_if(() => {
 		if (input.depth < 1) {
 			const $scope2_id = _scope_id();
+			$rendered = 1;
 			_set_scope_reason($wg__input_depth << 1);
 			const $childScope = _peek_scope_id();
 			$content({
@@ -32,7 +34,7 @@ const $content = (input) => {
 	_scope($scope0_id, {
 		h: input.content,
 		i: shown,
-		j: label,
+		j: ($wg__input_depth || $rendered) && label,
 		m: $label__closures
 	});
 };

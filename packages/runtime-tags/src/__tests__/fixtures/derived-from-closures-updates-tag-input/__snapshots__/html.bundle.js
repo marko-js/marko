@@ -15,12 +15,14 @@ _resume("c0", $hrefFor);
 var parent_default = _template("c", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
+	let $rendered;
 	const prefix = "a";
 	let shut = false;
 	const hrefFor = $hrefFor;
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
+			$rendered = 1;
 			const label = shut ? `${prefix}:shut` : `${prefix}:open`;
 			_set_scope_reason(10);
 			const $childScope = _peek_scope_id();
@@ -42,10 +44,10 @@ var parent_default = _template("c", (input) => {
 		}
 	}, $scope0_id, "a", 1, 0);
 	_scope($scope0_id, {
-		d: input.count,
-		e: input.onToggle,
+		d: $rendered && input.count,
+		e: $rendered && input.onToggle,
 		f: prefix,
-		g: shut,
+		g: $rendered && shut,
 		h: hrefFor
 	});
 	_resume_branch($scope0_id);

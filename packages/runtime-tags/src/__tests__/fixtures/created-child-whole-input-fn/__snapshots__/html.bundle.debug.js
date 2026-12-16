@@ -24,11 +24,13 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 
 // template.marko
 var template_default = _template("__tests__/template.marko", (input) => {
-	const $scope0_reason = _scope_reason();
+	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
+	let $rendered;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$rendered = 1;
 			_set_scope_reason(_write_guard($scope0_reason, 2) << 1);
 			const $childScope = _peek_scope_id();
 			card_default({ fn: _resume_scoped(function() {
@@ -40,6 +42,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			}, "__tests__/template.marko", "1:2");
 			return 0;
 		}
-	}, $scope0_id, "#text/0", _write_guard($scope0_reason, 0), _write_guard($scope0_reason, 1));
-	_scope($scope0_id, { input_label: input.label }, "__tests__/template.marko", 0, { input_label: ["input.label"] });
+	}, $scope0_id, "#text/0", _write_guard($scope0_reason, 0), $wg__input_show);
+	_scope($scope0_id, { input_label: ($wg__input_show || $rendered) && input.label }, "__tests__/template.marko", 0, { input_label: ["input.label"] });
 }, 1);

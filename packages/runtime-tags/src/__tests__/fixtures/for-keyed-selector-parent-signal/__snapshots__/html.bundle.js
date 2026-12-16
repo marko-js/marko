@@ -2,6 +2,7 @@
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
+	let $rendered;
 	let selected = void 0;
 	let enabled = true;
 	let rows = [
@@ -21,6 +22,7 @@ var template_default = _template("a", (input) => {
 	_html("<table><tbody>");
 	_for_of(rows, (row) => {
 		const $scope1_id = _scope_id();
+		$rendered = 1;
 		_html(`<tr${selected === row.id ? " class=danger" : ""}><td><button class=select>${_escape(row.label)}</button>${_el_mark($scope1_id, "b")}</td></tr>${_el_mark($scope1_id, "a")}`);
 		_script($scope1_id, "a0");
 		_scope($scope1_id, {
@@ -31,7 +33,7 @@ var template_default = _template("a", (input) => {
 	_html(`</tbody></table><button class=toggle>toggle</button>${_el_mark($scope0_id, "b")}`);
 	_script($scope0_id, "a1");
 	_scope($scope0_id, {
-		c: selected,
+		c: $rendered && selected,
 		d: enabled
 	});
 }, 1);

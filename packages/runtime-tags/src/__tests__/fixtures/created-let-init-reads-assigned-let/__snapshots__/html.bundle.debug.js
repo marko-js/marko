@@ -41,10 +41,12 @@ var relay_default = _template("__tests__/tags/relay.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 1), $wi__input_label = _write_if($scope0_reason, 1), $wg__input_show = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
+	let $rendered;
 	const $input_label__closures = new Set();
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$rendered = 1;
 			card_default({ content: _content_resume("__tests__/template.marko_2*content", () => {
 				const $scope2_reason = _scope_reason();
 				const $scope2_id = _scope_id();
@@ -65,7 +67,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0", $wg__input_show, $wg__input_show);
 	_scope($scope0_id, {
-		input_label: input.label,
+		input_label: ($wg__input_show || $rendered) && input.label,
 		"ClosureScopes:input_label/5": $wi__input_label && $input_label__closures
 	}, "__tests__/template.marko", 0, { input_label: ["input.label"] });
 }, 1);

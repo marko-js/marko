@@ -13,8 +13,9 @@ var plain_let_default = _template("b", (input) => {
 
 // tags/row-list.marko
 var row_list_default = _template("c", (input) => {
-	const $scope0_reason = _scope_reason(), $wg__input_tally__OR__input_type = _write_guard($scope0_reason, 0), $wi__input_settled = _write_if($scope0_reason, 3);
+	const $scope0_reason = _scope_reason(), $wg__input_type = _write_guard($scope0_reason, 2), $wg__input_tally = _write_guard($scope0_reason, 1), $wg__input_tally__OR__input_type = _write_guard($scope0_reason, 0), $wi__input_settled = _write_if($scope0_reason, 3);
 	const $scope0_id = _scope_id();
+	let $rendered;
 	const $input_settled__closures = /* @__PURE__ */ new Set();
 	const $bounty__closures = /* @__PURE__ */ new Set();
 	const $childScope = _peek_scope_id();
@@ -22,24 +23,27 @@ var row_list_default = _template("c", (input) => {
 	_var($scope0_id, "b", $childScope, "c0");
 	_for_of(input.tally, (t) => {
 		const $scope1_id = _scope_id();
+		$rendered = 1;
+		let $rendered2;
 		_if(() => {
 			if (input.type) {
 				const $scope2_id = _scope_id();
+				$rendered2 = 1;
 				_html(`<span>${_text_mark($scope2_id, "a", t + bounty + input.settled)}</span>`);
 				_subscribe($bounty__closures, _subscribe($wi__input_settled && $input_settled__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c1"), "c2");
 				return 0;
 			}
-		}, $scope1_id, "a", $wg__input_tally__OR__input_type, _write_guard($scope0_reason, 2), 0, 0, 1);
+		}, $scope1_id, "a", $wg__input_tally__OR__input_type, $wg__input_type, 0, 0, 1);
 		_scope($scope1_id, {
-			c: t,
+			c: ($wg__input_type || $rendered2) && t,
 			_: _scope_with_id($scope0_id)
 		});
-	}, 0, $scope0_id, "c", $wg__input_tally__OR__input_type, _write_guard($scope0_reason, 1));
+	}, 0, $scope0_id, "c", $wg__input_tally__OR__input_type, $wg__input_tally);
 	_html(`<button>+</button>${_el_mark($scope0_id, "d")}`);
 	_script($scope0_id, "c3");
 	_scope($scope0_id, {
 		h: _write_if($scope0_reason, 1) && input.type,
-		i: input.settled,
+		i: ($wg__input_tally || $rendered) && input.settled,
 		j: bounty,
 		a: _existing_scope($childScope),
 		l: $wi__input_settled && $input_settled__closures,

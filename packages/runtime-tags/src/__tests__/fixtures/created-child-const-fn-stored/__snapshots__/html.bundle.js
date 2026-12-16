@@ -20,11 +20,13 @@ var card_default = _template("b", (input) => {
 
 // template.marko
 var template_default = _template("a", (input) => {
-	const $scope0_reason = _scope_reason();
+	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
+	let $rendered;
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
+			$rendered = 1;
 			const $childScope = _peek_scope_id();
 			card_default({ fn: _resume_scoped(function() {
 				return "f:" + input.label;
@@ -35,6 +37,6 @@ var template_default = _template("a", (input) => {
 			});
 			return 0;
 		}
-	}, $scope0_id, "a", _write_guard($scope0_reason, 0), _write_guard($scope0_reason, 1));
-	_scope($scope0_id, { e: input.label });
+	}, $scope0_id, "a", _write_guard($scope0_reason, 0), $wg__input_show);
+	_scope($scope0_id, { e: ($wg__input_show || $rendered) && input.label });
 }, 1);

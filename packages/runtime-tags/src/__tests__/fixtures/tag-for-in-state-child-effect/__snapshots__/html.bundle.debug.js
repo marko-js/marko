@@ -8,16 +8,18 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 
 // tags/shape.marko
 var shape_default = _template("__tests__/tags/shape.marko", (input) => {
-	const $scope0_reason = _scope_reason(), $wg__input_obj__OR__input_sel = _write_guard($scope0_reason, 0), $wi__input_b = _write_if($scope0_reason, 3);
+	const $scope0_reason = _scope_reason(), $wg__input_sel = _write_guard($scope0_reason, 2), $wg__input_obj__OR__input_sel = _write_guard($scope0_reason, 0), $wi__input_b = _write_if($scope0_reason, 3);
 	const $scope0_id = _scope_id();
 	const $input_b__closures = new Set();
 	const $s__closures = new Set();
 	let s = 0;
 	_for_in(input.obj, (k, v) => {
 		const $scope1_id = _scope_id();
+		let $rendered;
 		_if(() => {
 			if (k === input.sel) {
 				const $scope2_id = _scope_id();
+				$rendered = 1;
 				_set_scope_reason(42);
 				const $childScope = _peek_scope_id();
 				child_default({
@@ -31,10 +33,10 @@ var shape_default = _template("__tests__/tags/shape.marko", (input) => {
 				_resume_branch($scope2_id);
 				return 0;
 			}
-		}, $scope1_id, "#text/0", $wg__input_obj__OR__input_sel, _write_guard($scope0_reason, 2), 0, 0, 1);
+		}, $scope1_id, "#text/0", $wg__input_obj__OR__input_sel, $wg__input_sel, 0, 0, 1);
 		_scope($scope1_id, {
 			"#LoopKey": _write_if($scope0_reason, 2) && k,
-			v,
+			v: ($wg__input_sel || $rendered) && v,
 			_: _scope_with_id($scope0_id)
 		}, "__tests__/tags/shape.marko", "1:12", {
 			"#LoopKey": "1:16",

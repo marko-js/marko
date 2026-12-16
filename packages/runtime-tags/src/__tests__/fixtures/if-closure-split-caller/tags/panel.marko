@@ -1,0 +1,5 @@
+<if=input.show>
+  <let/open=true/>
+  <button onClick() { open = !open }>toggle</button>
+  <if=open><span>${input.label}${input.suffix}</span></if>
+</if>

@@ -25,11 +25,13 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const Level = { content: _content("a2", ({ n, label, content }) => {
 		const $scope1_id = _scope_id();
+		let $rendered;
 		const $Level_content__label__closures = /* @__PURE__ */ new Set();
 		const $scope1_reason = _scope_reason(), $wg__label = _write_guard($scope1_reason, 2), $wg__n__OR__label = _write_guard($scope1_reason, 0), $wi__label = _write_if($scope1_reason, 2);
 		_if(() => {
 			if (n) {
 				const $scope2_id = _scope_id();
+				$rendered = 1;
 				_set_scope_reason($wg__n__OR__label << 1 | $wg__label << 5);
 				const $childScope = _peek_scope_id();
 				Level.content({
@@ -53,7 +55,7 @@ var template_default = _template("a", (input) => {
 		keeper_default({ content });
 		_scope($scope1_id, {
 			e: n,
-			f: label,
+			f: $rendered && label,
 			i: $wi__label && $Level_content__label__closures
 		});
 	}, $scope0_id) };

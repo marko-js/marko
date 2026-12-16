@@ -15,12 +15,14 @@ _resume("__tests__/tags/parent.marko_0/hrefFor", $hrefFor);
 var parent_default = _template("__tests__/tags/parent.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
+	let $rendered;
 	const prefix = "a";
 	let shut = false;
 	const hrefFor = $hrefFor;
 	_if(() => {
 		if (true) {
 			const $scope1_id = _scope_id();
+			$rendered = 1;
 			const label = shut ? `${prefix}:shut` : `${prefix}:open`;
 			_set_scope_reason(10);
 			const $childScope = _peek_scope_id();
@@ -42,10 +44,10 @@ var parent_default = _template("__tests__/tags/parent.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0", 1, 0);
 	_scope($scope0_id, {
-		input_count: input.count,
-		input_onToggle: input.onToggle,
+		input_count: $rendered && input.count,
+		input_onToggle: $rendered && input.onToggle,
 		prefix,
-		shut,
+		shut: $rendered && shut,
 		hrefFor
 	}, "__tests__/tags/parent.marko", 0, {
 		input_count: ["input.count"],
