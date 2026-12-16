@@ -2,7 +2,7 @@
 ```html
 <div
   class="target-box"
-  style="-X:10px;color:red !important"
+  style="--x:10px;color:red !important"
 />
 <button
   id="toggle"
@@ -18,7 +18,7 @@ document.getElementById("toggle").click();
 ```html
 <div
   class="target-box"
-  style="-X:10px;color:blue"
+  style="--x:10px;color:blue"
 />
 <button
   id="toggle"

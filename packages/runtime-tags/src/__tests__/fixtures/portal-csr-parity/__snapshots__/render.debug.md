@@ -167,7 +167,7 @@ document.getElementById(id).click();
   class="highlight"
   data-count="2"
   id="slot"
-  style="-Count:2"
+  style="--count:2"
 >
   <div
     class="modal"
@@ -221,7 +221,7 @@ document.getElementById(id).click();
   class="highlight"
   data-count="3"
   id="slot"
-  style="-Count:3"
+  style="--count:3"
 >
   <div
     class="modal"
