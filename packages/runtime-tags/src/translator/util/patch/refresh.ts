@@ -355,8 +355,8 @@ function isClientRenderedCall(call: KnownTagExtra) {
   return clientMayRenderInAnyCall(call.childScopeBinding.section);
 }
 
-// A `<let>` a patch fills: where a server value keeps reaching it (`followsValue`, unless it
-// reads client state, which makes it the client's); a created scope's arrives as resume values.
+// A patch fills a live scope only when the server can supply the value.
+// A new scope gets its value on resume.
 function canPatchFill(binding: Binding) {
   return (
     !!binding.sources?.state &&

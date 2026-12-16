@@ -36,13 +36,11 @@ import {
 } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import runtimeInfo from "../util/runtime-info";
-import { getScopeExpression } from "../util/scope-read";
 import { ensureSection, getSection } from "../util/sections";
 import {
   addValue,
   initValue,
   setSectionDebugVar,
-  signalHasWork,
   writeSlot,
 } from "../util/signals";
 import { findSlot, ensureSlot, SlotKind } from "../util/slots";
@@ -152,15 +150,6 @@ export default {
         if (valueChange) {
           signal.extraArgs = [valueChange];
         }
-
-        signal.buildAssignment = (valueSection, assignedValue) => {
-          if (valueChange || signalHasWork(signal)) {
-            return t.callExpression(signal.identifier, [
-              getScopeExpression(valueSection, signal.section),
-              assignedValue,
-            ]);
-          }
-        };
       } else {
         translateVar(tag, value || t.buildUndefinedNode(), "let");
 

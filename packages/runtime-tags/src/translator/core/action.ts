@@ -21,7 +21,7 @@ import {
   someReadOf,
 } from "../util/bindings";
 import { getValueKind, isNoFunction } from "../util/evaluate";
-import { isValueRead } from "../util/finalize-references";
+import { isServerValueRead } from "../util/finalize-references";
 import { generateUidIdentifier } from "../util/generate-uid";
 import { getFnParent, getRunsAs } from "../util/get-root";
 import isInvokedFunction from "../util/is-invoked-function";
@@ -49,21 +49,14 @@ import translateVar from "../util/translate-var";
 import { getWriteReason } from "../util/write-guard";
 import { toConstTag } from "../visitors/program/pre-analyze";
 
-const kFn = Symbol("<action> function");
-declare module "@marko/compiler/dist/types" {
-  export interface MarkoTagExtra {
-    [kFn]?: Binding;
-  }
-}
-
 export default {
   transform(tag: t.NodePath<t.MarkoTag>) {
     const { node } = tag;
     const [attr] = node.attributes;
-    // Checked as written, before its defaults move out.
+    // Reject defaults before the transform moves them out of the pattern.
     assertHasVar(tag, "For example: `<action/[save, pending](ev) { … }>`.");
     const call = assertTupleVar(tag);
-    // The function becomes a `<const>` of its own, which the callable reads when called.
+    // Each call reads the latest function from the scope.
     if (attr?.type === "MarkoAttribute" && attr.name === "value") {
       const fn = generateUidIdentifier(call.name + "Fn");
       tag.insertBefore(toConstTag(fn, attr.value));
@@ -95,8 +88,7 @@ export default {
         );
     }
 
-    // Client state only the runtime writes: one callable per scope, made as it is
-    // created, beside whether one of its acts is open.
+    // The runtime creates one callable per scope and updates its pending state.
     const binding = trackVarReferences(tag, BindingType.let)!;
     binding.assignedByTag = true;
     const tagExtra = mergeReferences(ensureSection(tag), tag.node, [
@@ -104,20 +96,18 @@ export default {
     ]);
     setDerivedFrom(binding, tagExtra);
     if (valueAttr) {
-      tagExtra[kFn] = (valueAttr.value as t.Identifier).extra!.binding!;
+      const fn = valueAttr.value.extra!.binding!;
       // A call after resume reads the function, so the server writes it.
       onFinalizeReferences(() => {
-        if (!binding.pruned) addReason(ensureSlot(tagExtra[kFn]!), ALWAYS);
+        if (!binding.pruned) addReason(ensureSlot(fn), ALWAYS);
       });
     }
   },
   translate: {
     exit(tag) {
       const { node } = tag;
-      const tagExtra = node.extra!;
       const section = getSection(tag);
       const binding = node.var!.extra!.binding!;
-      // Nothing reads it, so nothing makes its callable.
       if (binding.pruned) {
         replaceWithStatements(tag);
         return;
@@ -126,27 +116,26 @@ export default {
 
       if (isOutputDOM()) {
         const [call, pending] = (node.var as t.ArrayPattern).elements;
+        const callable = call!.extra!.binding!;
+        const value = node.attributes[0]?.value;
+        const fn = value?.extra?.binding;
         const signal = initValue(binding, "_let");
         const store = signal.build!;
-        addValue(section, tagExtra, signal, node.attributes[0]?.value);
-        // A callable the server writes, or one a read takes as a value, resumes by its
-        // registration (main's getter rule, `isValueRead`).
+        addValue(section, node.extra, signal, value);
+        // Keep the registration when the server can pass the callable as a value.
         const resumes = !!(
-          someAlias(call!.extra!.binding!, hasValueRead) ||
-          getWriteReason(call!.extra!.binding!)
+          someAlias(callable, hasServerValueRead) || getWriteReason(callable)
         );
-        // A patch binds it into a scope it creates, as any scope-bound registration.
         if (resumes && isPatch()) importRuntimeFeature("patches/bind");
-        // A resumed scope's callable is its registration's, so its id leads the rarer args.
         signal.build = () =>
           callRuntime(
             resumes ? "_action_resume" : "_action",
             store(),
             resumes && t.stringLiteral(registerId),
-            tagExtra[kFn] &&
+            fn &&
               t.arrowFunctionExpression(
                 [scopeIdentifier],
-                createScopeReadExpression(tagExtra[kFn].canonical, section),
+                createScopeReadExpression(fn.canonical, section),
               ),
             pending && !pending.extra!.binding!.pruned && t.numericLiteral(1),
           );
@@ -171,7 +160,6 @@ export default {
   types: runtimeInfo.name + "/tags/action.d.marko",
 } as Tag;
 
-// The variable is `[fn]` or `[fn, pending]`, each a name, so the syntax stays open to change.
 function assertTupleVar(tag: t.NodePath<t.MarkoTag>) {
   const tagVar = tag.node.var!;
   if (
@@ -193,6 +181,6 @@ function isName(el: t.ArrayPattern["elements"][number]) {
   return el?.type === "Identifier";
 }
 
-function hasValueRead(binding: Binding) {
-  return someReadOf(binding, isValueRead);
+function hasServerValueRead(binding: Binding) {
+  return someReadOf(binding, isServerValueRead);
 }

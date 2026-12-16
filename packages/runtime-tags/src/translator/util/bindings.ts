@@ -44,11 +44,9 @@ export interface Binding {
   closureId: number | undefined;
   /** The identifier of each emitted assignment to it (set in finalize). */
   assignments: Opt<AssignedBindingExtra>;
-  /** Its tag assigns it as the page runs (an `<action>`'s variable as whether
-   * it is pending changes), though no template code does. */
+  /** The tag itself writes the variable, as `<action>` does when pending changes. */
   assignedByTag: boolean;
-  /** Its tag's `value=` keeps reaching it after its scope is created: a controlled
-   * `<let>`'s (`valueChange=`), an assigned `<draft>`'s. */
+  /** A controlled `<let>` or assigned `<draft>` keeps receiving changes to `value=`. */
   followsValue: boolean;
   sources: undefined | Sources;
   /** For a `<let>`: its initial value reads no state but `<let>`s created with its

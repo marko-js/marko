@@ -71,8 +71,8 @@ export function getFnParent(path: t.NodePath<t.Node>) {
   }
 }
 
-// The function code in `fn` runs as: past each invoked where it is written, which runs as
-// the code around it does; none when it runs while rendering.
+// An immediately invoked function runs with its caller. Without an enclosing
+// function the call runs during render.
 export function getRunsAs(fn: ReturnType<typeof getFnParent>) {
   while (fn && isInvokedFunction(fn)) fn = getFnParent(fn.parentPath);
   return fn;

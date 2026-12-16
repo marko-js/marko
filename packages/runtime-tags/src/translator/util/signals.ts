@@ -782,6 +782,16 @@ function isNestedMember(keys: string[]) {
 export function initValue(binding: Binding, store?: "_let" | "_draft") {
   const section = binding.section;
   const signal = getSignal(section, binding);
+  if (store && binding.assignments) {
+    signal.buildAssignment = (valueSection, assignedValue) => {
+      if (signalHasWork(signal)) {
+        return t.callExpression(signal.identifier, [
+          getScopeExpression(valueSection, section),
+          assignedValue,
+        ]);
+      }
+    };
+  }
   // Lazy reads read the value from its scope slot.
   if (binding.hasLazyReads) signal.storesValue = signal.forceStore = true;
   signal.build = () => {

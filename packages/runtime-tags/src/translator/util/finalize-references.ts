@@ -973,12 +973,10 @@ function addBindingGetter(
 ) {
   const getters = (binding.getters ??= new Map());
   const section = hoistSection === true ? binding.section : hoistSection;
-  getters.set(section, getters.get(section) || isValueRead(read, expr));
+  getters.set(section, getters.get(section) || isServerValueRead(read, expr));
 }
 
-// A read that takes the value itself, not a call of it nor one only the client runs:
-// a value the server may write.
-export function isValueRead(
+export function isServerValueRead(
   read: Read,
   expr = getCanonicalExpr(read.extra.exprRoot as ReferencedExtra),
 ) {
