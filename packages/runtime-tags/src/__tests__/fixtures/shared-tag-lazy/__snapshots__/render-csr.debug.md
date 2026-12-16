@@ -7,9 +7,8 @@
 
 # Update
 ```js
-document
-.querySelector("body > button:last-of-type") 
-.click();
+const buttons = document.querySelectorAll("button");
+buttons[buttons.length - 1].click();
 ```
 ```html
 <button>
@@ -23,11 +22,8 @@ UPDATE: button::text "0" => "1"
 
 # Update
 ```js
-assert.equal(
-  document.querySelector("body > button:last-of-type") 
-    .textContent,
-  "1",
-);
+const buttons = document.querySelectorAll("button");
+assert.equal(buttons[buttons.length - 1].textContent, "1");
 ```
 
 # Update
@@ -46,9 +42,6 @@ INSERT: button:nth-of-type(1)
 
 # Update
 ```js
-assert.equal(
-  document.querySelector("body > button:last-of-type") 
-    .textContent,
-  "1",
-);
+const buttons = document.querySelectorAll("button");
+assert.equal(buttons[buttons.length - 1].textContent, "1");
 ```

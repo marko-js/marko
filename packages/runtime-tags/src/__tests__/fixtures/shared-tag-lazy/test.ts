@@ -9,15 +9,11 @@ export const config: TestConfig = {
 };
 
 function click(document: Document) {
-  document
-    .querySelector<HTMLButtonElement>("body > button:last-of-type")!
-    .click();
+  const buttons = document.querySelectorAll("button");
+  buttons[buttons.length - 1].click();
 }
 
 function check(document: Document) {
-  assert.equal(
-    document.querySelector<HTMLButtonElement>("body > button:last-of-type")!
-      .textContent,
-    "1",
-  );
+  const buttons = document.querySelectorAll("button");
+  assert.equal(buttons[buttons.length - 1].textContent, "1");
 }
