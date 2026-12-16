@@ -672,6 +672,7 @@ function resolveInitialValue(binding: Binding) {
     !isInitialValue(extra) && some(reads, isValueReadOfGlobal)
       ? globalSources
       : undefined,
+    reads,
   );
   binding.initialValueSources = reduce(
     sources?.state,
@@ -695,7 +696,7 @@ function mergeValueSources(
     : sources;
 }
 
-function isValueReadOfGlobal(read: Read) {
+function isGlobalValueRead(read: Read) {
   return (
     read.binding.type === BindingType.global &&
     !read.extra.exprRoot.changeHandler
