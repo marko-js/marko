@@ -1,0 +1,7 @@
+<let/show=false>
+<cell/first/>
+<button onClick() { show = true }>show</button>
+<if=show>
+  <cell/second/>
+  <output>${first === second ? "same" : "different"}</output>
+</if>

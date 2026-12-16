@@ -20,7 +20,7 @@ import {
 } from "../common/types";
 import { runEffects } from "./queue";
 import { setParentBranch } from "./renderer";
-import { destroyScope } from "./scope";
+import { destroyRender, destroyScope } from "./scope";
 import { _debug_el_read, type Signal } from "./signals";
 import { getDebugKey } from "./walker";
 
@@ -121,6 +121,7 @@ export function initEmbedded(readyId: string, runtimeId?: string) {
         if (!anchor.isConnected) {
           embedRenders!.delete(anchor);
           delete curRenders[renderId];
+          destroyRender(scopes[0]);
           for (const id in scopes) {
             destroyScope(scopes[id]);
           }

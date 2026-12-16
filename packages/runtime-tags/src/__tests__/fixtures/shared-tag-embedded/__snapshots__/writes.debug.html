@@ -1,0 +1,19 @@
+<div id=embed>
+  <p>before</p><!--Membedded*-->
+  <t hidden Membeddeds><!--Membedded[-->
+    <aside>shared</aside><!--Membedded]1 #shared/0 2-->
+  </t>
+</div>
+<script>
+  WALKER_RUNTIME("M")("embedded");
+  M.embedded.b = {
+    "packages/runtime-tags/src/__tests__/fixtures/shared-tag-embedded/template.marko": [
+      _ => [0, {
+        "SharedScopes:packages/runtime-tags/src/__tests__/fixtures/shared-tag-embedded/template.marko_0_#shared#0/shared": _(
+          2)
+      }], "_sharedDetach 2"
+    ]
+  };
+  SHARED_RUNTIME("Membedded");
+  M.embedded.w()
+</script>

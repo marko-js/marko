@@ -1,4 +1,4 @@
-// size: 26295 (min) 9815 (brotli)
+// size: 26441 (min) 9851 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -33,6 +33,7 @@ let delegate = (type, handler) =>
 let parsers = {};
 let nextScopeId = 1e6;
 let collectingScopes;
+let renderBranches;
 let isScheduled;
 let channel;
 let _return = (scope, value) => (scope.T ? scope.T(value) : (scope.RV = value));
@@ -535,6 +536,14 @@ function collectScopes(fn) {
 function skipScope() {
   return nextScopeId++;
 }
+function trackRenderBranch(branch) {
+  let global = branch.$,
+    branches = (renderBranches ||= /* @__PURE__ */ new WeakMap()).get(global);
+  branches ? branches.push(branch) : renderBranches.set(global, [branch]);
+}
+function destroyRender(global) {
+  renderBranches?.get(global)?.forEach(removeAndDestroyBranch);
+}
 function destroyBranch(branch) {
   (branch.N?.D.delete(branch), destroyNestedScopes(branch));
 }
@@ -837,7 +846,7 @@ function initEmbedded(readyId, runtimeId) {
     new MutationObserver((_) => {
       for (let [anchor, [renderId, scopes]] of embedRenders)
         if (!anchor.isConnected) {
-          (embedRenders.delete(anchor), delete curRenders[renderId]);
+          (embedRenders.delete(anchor), delete curRenders[renderId], destroyRender(scopes[0]));
           for (let id in scopes) destroyScope(scopes[id]);
         }
     }).observe(document, {
@@ -2043,7 +2052,7 @@ function mount(input = {}, reference, position) {
           runEffects(prepareEffects((_) => args(branch, newInput))));
       },
       destroy() {
-        removeAndDestroyBranch(branch);
+        (removeAndDestroyBranch(branch), destroyRender($global));
       },
     }
   );
@@ -2187,17 +2196,21 @@ function _shared(nodeAccessor, id, getTagVar, template, walks, setup) {
   return (scope) => {
     let $global = scope.$,
       shared = $global[sharedKey];
-    (shared ||
-      (($global[sharedKey] = shared = createBranch($global, renderer, void 0, document.body)),
-      getTagVar && bindCallers(shared, getTagVar()),
-      setupBranch(renderer, shared),
-      template && insertBranchBefore(shared, document.body, document.body.firstChild)),
+    if (
+      (shared ||
+        (($global[sharedKey] = shared = createBranch($global, renderer, void 0, document.body)),
+        trackRenderBranch(shared),
+        setupBranch(renderer, shared),
+        template && insertBranchBefore(shared, document.body, document.body.firstChild)),
       (scope[sharedAccessor] = shared),
-      getTagVar &&
-        (bindCallers(shared, getTagVar()),
+      getTagVar)
+    ) {
+      let tagVar = getTagVar();
+      (bindCallers(shared, tagVar),
         (scope[scopeOffsetAccessor] = skipScope()),
         subscribeToScopeSet(shared, "SC", scope),
-        getTagVar()(scope, shared.RV)));
+        "RV" in shared && tagVar(scope, shared.RV));
+    }
   };
 }
 function _shared_var_resume(id, tagVar, nodeAccessor) {

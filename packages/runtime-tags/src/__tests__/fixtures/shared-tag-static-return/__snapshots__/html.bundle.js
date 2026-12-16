@@ -3,8 +3,10 @@ var theme_default = _template("b", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	const $shared = _shared("b0", () => {
-		_scope_id();
-		return { name: "dark" };
+		const $scope1_id = _scope_id();
+		const $return = { name: "dark" };
+		_scope($scope1_id, {});
+		return $return;
 	});
 	let theme = _shared_return($shared);
 	_shared_var($scope0_id, "c", $shared, "b1");

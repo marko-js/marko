@@ -11,7 +11,11 @@ import {
 import { prepareEffects, runEffects } from "./queue";
 import { _content, createBranch, type Renderer } from "./renderer";
 import { _resumed } from "./resume";
-import { insertBranchBefore, removeAndDestroyBranch } from "./scope";
+import {
+  destroyRender,
+  insertBranchBefore,
+  removeAndDestroyBranch,
+} from "./scope";
 import { _var_change, type Signal } from "./signals";
 
 export const _template = (
@@ -137,6 +141,7 @@ function mount(
     },
     destroy() {
       removeAndDestroyBranch(branch);
+      destroyRender($global!);
     },
   };
 }

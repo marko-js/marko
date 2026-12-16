@@ -6,6 +6,7 @@ var theme_default = _template("__tests__/tags/theme.marko", (input) => {
 		const $scope1_id = _scope_id();
 		const theme = { name: "dark" };
 		const $return = theme;
+		_scope($scope1_id, {}, "__tests__/tags/theme.marko", "1:2");
 		return $return;
 	});
 	let theme = _shared_return($shared);

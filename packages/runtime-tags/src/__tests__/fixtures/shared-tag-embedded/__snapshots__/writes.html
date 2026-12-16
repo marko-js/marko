@@ -1,0 +1,16 @@
+<div id=embed>
+  <p>before</p><!--Membedded*-->
+  <t hidden Membeddeds><!--Membedded[-->
+    <aside>shared</aside><!--Membedded]1 a 2-->
+  </t>
+</div>
+<script>
+  WALKER_RUNTIME("M")("embedded");
+  M.embedded.b = {
+    a: [_ => [0, {
+      Pa0: _(2)
+    }], "_s 2"]
+  };
+  SHARED_RUNTIME("Membedded");
+  M.embedded.w()
+</script>

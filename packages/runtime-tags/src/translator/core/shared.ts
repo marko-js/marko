@@ -2,6 +2,7 @@ import { types as t } from "@marko/compiler";
 import {
   assertNoArgs,
   assertNoAttributeTags,
+  getProgram,
   type Tag,
 } from "@marko/compiler/babel-utils";
 
@@ -297,8 +298,9 @@ export function assertSharedBodies() {
         );
     }
 
-    // Markup resumes as a branch its template detaches, so both reach the client.
-    if (bodySection.content) {
+    if (bodySection.content) getProgram().node.extra.hasUnmountCleanup = true;
+    // A new caller must find the same return object, even for a static body.
+    if (bodySection.content || isTagVarUsed(tag)) {
       addReason(ensureSectionSlot(bodySection, SlotKind.Scope), ALWAYS);
     }
   }

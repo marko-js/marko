@@ -12,7 +12,7 @@ import {
 import { queueAsyncRender } from "./queue";
 import { _content, createBranch, setupBranch, type SetupFn } from "./renderer";
 import { _resumed } from "./resume";
-import { insertBranchBefore, skipScope } from "./scope";
+import { insertBranchBefore, skipScope, trackRenderBranch } from "./scope";
 import {
   type ClosureScopes,
   type Signal,
@@ -54,7 +54,7 @@ export function _shared(
         undefined,
         document.body,
       );
-      if (getTagVar) bindCallers(shared, getTagVar());
+      trackRenderBranch(shared);
       setupBranch(renderer, shared);
       // Its markup renders once, at the start of `<body>`.
       if (template) {
@@ -63,11 +63,13 @@ export function _shared(
     }
     scope[sharedAccessor] = shared;
     if (getTagVar) {
-      bindCallers(shared, getTagVar());
+      const tagVar = getTagVar();
+      bindCallers(shared, tagVar);
       // Its renders wait for the shared scope's, as for a child's.
       scope[scopeOffsetAccessor] = skipScope();
       subscribeToScopeSet(shared, AccessorProp.SharedCallers, scope);
-      getTagVar()(scope, shared[AccessorProp.ReturnValue]);
+      if (AccessorProp.ReturnValue in shared)
+        tagVar(scope, shared[AccessorProp.ReturnValue]);
     }
   };
 }

@@ -42,6 +42,10 @@ export function _shared(
     const branchId = _peek_scope_id();
     state.shared.set(id, (shared = _scope_with_id(branchId)));
     if (accessor !== undefined) {
+      // Leave the embedded render's first visit in place when the body moves.
+      if (state.embedded && !state.sharedMove) {
+        chunk.writeHTML(state.mark(ResumeSymbol.ReorderStart, ""));
+      }
       chunk.writeHTML(
         "<t hidden " +
           state.commentPrefix +

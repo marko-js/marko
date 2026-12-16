@@ -1,0 +1,10 @@
+<let/show=false>
+<button onClick() { show = !show }>toggle</button>
+<if=show>
+  <shared>
+    <aside>shared</aside>
+    <script>
+      $signal.onabort = () => console.log("released");
+    </script>
+  </shared>
+</if>
