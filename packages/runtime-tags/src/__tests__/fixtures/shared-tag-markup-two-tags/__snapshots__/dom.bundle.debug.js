@@ -22,7 +22,7 @@ const $_return = ($scope) => function(text) {
 	$shared_content__list($scope, [...$scope.list, text]);
 };
 _resumed["__tests__/tags/toasts.marko_1/_return"] = $_return;
-var toasts_default = /*@__PURE__*/ _template("__tests__/tags/toasts.marko", $template$1, "c", /*@__PURE__*/ _return_setup($setup$1));
+var toasts_default = /*@__PURE__*/ _template("__tests__/tags/toasts.marko", $template$1, "c", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<main>${_w0}${_w1}<button>save</button></main>`)($template$2, $template$1);

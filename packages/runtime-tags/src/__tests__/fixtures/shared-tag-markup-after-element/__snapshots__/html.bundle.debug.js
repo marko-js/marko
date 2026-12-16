@@ -51,7 +51,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 						toast,
 						"#childScope/1": _existing_scope($childScope)
 					}, "__tests__/template.marko", "8:8", { toast: "10:17" });
-					_assert_hoist(toast);
+					_debug_assert_hoist(toast);
 					return 0;
 				}
 			}, $scope2_id, "#text/0");
@@ -70,7 +70,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					row: "12:12",
 					toast: "14:17"
 				});
-				_assert_hoist(toast);
+				_debug_assert_hoist(toast);
 			}, 0, $scope2_id, "#text/1");
 			_subscribe($rows__closures, _subscribe($show__closures, _scope($scope2_id, {}, "__tests__/template.marko", "7:6"), "__tests__/template.marko_2_show#0:3/subscribe"), "__tests__/template.marko_2_rows#0:4/subscribe");
 		});
