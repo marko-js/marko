@@ -696,7 +696,7 @@ function mergeValueSources(
     : sources;
 }
 
-function isGlobalValueRead(read: Read) {
+function isValueReadOfGlobal(read: Read) {
   return (
     read.binding.type === BindingType.global &&
     !read.extra.exprRoot.changeHandler
