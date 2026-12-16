@@ -1,9 +1,9 @@
 /* File for types only, not actual implementation */
 
 /**
- * Wraps its `value=` function so each call is an act. Its tag variable is
- * `[fn, pending]`: the wrapped function, and whether one of its acts is open.
- * A `<draft>` an act changes holds that change until the act ends.
+ * Returns `[fn, pending]`. Each call of `fn` holds the drafts it changes
+ * through its promise, navigation and render. `pending` stays true while
+ * any call is open.
  *
  * [Marko docs](https://markojs.com/docs/reference/core-tag#action)
  */

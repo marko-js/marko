@@ -122,39 +122,37 @@ computes it.
 _Avoid_: first value, init (for a `<let>`'s value)
 
 **Draft**:
-A `<draft>`'s tag variable: it shows its source, its `value=`, as a `<const>`
-does, until it is assigned (`_draft`). An act holds what it assigns until the
-act ends; an assignment outside any act keeps, as a `<let>`'s does. The client
-keeps its hold at the id where a controlled `<let>` keeps its change handler;
-the server keeps none. A patch fills its source in live scopes, as it does a
-controlled `<let>`'s value. A draft nothing assigns is a `<const>`.
+A `<draft>` follows its source (`value=`) until the user edits it. An edit
+outside an act persists like a `<let>` assignment. An act holds its edits
+until it ends. A patch updates the source even while the draft shows an edit.
+The client stores the hold in the slot a controlled `<let>` uses for its
+change handler. A draft with no assignments compiles as a `<const>`.
 _Avoid_: optimistic value, overlay
 
 **Act**:
-One call of an `<action>` (`dom/action.ts`), a form reset's handlers, or under
-patches a link click's or submit's handlers, whose changes go to the last action
-they started instead, if any. It stays open while any of these is: its
-synchronous run; the promise it returns, whose changes after an `await` (made by
-no event handler) are the act's; a cancelable dispatch it runs in until the next
-frame, or until the end of the patch a router starts in that dispatch, which
-claims it; and its update's render, the run that renders what it changed and
-every `<await>` that run makes pending, until each settles and renders, nested
-ones included. It ends answered once its promise or such an `<await>` fulfills,
-or its patch's page arrives; else with no answer. An action's variable is
-`[fn, pending]`: `pending` is whether one of its acts is open. A flush in a
-dispatch with an act waits for the frame. An act shows its pending state once
-it holds a draft, or from its start where the template reads its action's
-`pending`; an `<await>` its own update makes pending then keeps the body it
-shows, with no `@placeholder`, until the value settles.
+One call of an `<action>`. Its variable is `[fn, pending]`. While any call
+is open, `pending` is true. A call waits for its function, the promise it
+returns, its navigation and the render it started, including nested
+`<await>`s. A fulfilled promise, a fulfilled await or an applied page counts
+as an answer. If the action changes a draft or the template reads `pending`,
+the awaits it updates keep their visible bodies until they settle.
+
+After an `await`, the runtime attributes writes outside event handlers to the
+newest pending async call. Concurrent calls and timers can make this
+ambiguous. Prefer writing drafts before the first await.
+
+A form reset runs its handlers in an act that ends answered. On patch pages,
+a link click or submit gives its handlers one act. If they call actions,
+the last call determines when their edits settle. A replacement navigation
+takes over pending acts before the router aborts the old request.
 _Avoid_: transaction, transition, mutation
 
 **Hold**:
-What keeps a draft off its source: one record per draft, with its latest
-source, the act holding it (the last to change it), what the draft showed before
-the acts that held it and whether one got an answer. A change outside any act
-starts a hold with none (unlinking the act holding the last); an act's change
-takes over a hold an act keeps. Once its act ends, the draft shows its
-source if one got an answer, else what it showed before them.
+One record per edited draft. It tracks the latest source, the previous edit
+and the last act to write the draft. Only that act can release the hold.
+If any act sharing the hold got an answer, the draft returns to its latest
+source. Otherwise it restores the previous edit, if any. A later edit
+outside an act replaces the hold, so an older answer cannot erase it.
 _Avoid_: guess, overlay
 
 **Value kind**:

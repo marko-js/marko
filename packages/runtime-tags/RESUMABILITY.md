@@ -133,16 +133,16 @@ patch, fill, structural param, shell).
   a fresh `<form>` the patch rendered in its place needs none. The page knows
   the form from `window.event`: a router calls `patch()` inside the submit's
   dispatch.
-- **Routed acts.** Where `<draft>` or `<action>` ships, a link click's or submit's
-  handlers run in an act the `patch()` a router starts in that dispatch claims,
-  whose render waits for the frame (`dom/action.ts`).
-- **Transport.** `patch($global, signal)` gives a navigation's request headers
-  and the apply for its response, which the signal stops. The acts a patch
-  claims end answered when its response applies, and with no answer when it
-  fails or its signal aborts: a router calls `patch()` synchronously in the
-  link click's or submit's dispatch, and aborts the signal wherever it won't apply
-  a response: a mutation whose request failed, a 204/205, a document load it
-  hands the navigation to. `x-marko-patch` is
+- **Routed acts.** With `<draft>` or `<action>`, a link click or form submit
+  groups the handlers’ edits into one act (`dom/action.ts`). Its render
+  waits for the frame so the browser can read the form first. The router
+  calls `patch()` synchronously during dispatch to claim the act.
+- **Transport.** `patch($global, signal)` returns request headers and a function
+  that applies the response. A completed patch answers the acts it claimed.
+  Start a replacement before aborting the old request so the new patch
+  takes over its claims. Abort the signal whenever the router leaves without
+  applying a response, including a failed write, a 204 or 205, or a handoff
+  to the browser. The `x-marko-patch` request header carries
   `<build>;<held-shell token>`: the server's build (the integration names it
   once, `setPatchBuild`) as the document's render data named it. A page's
   patch has a URL of its own, which caches key apart from the document's and

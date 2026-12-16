@@ -103,11 +103,14 @@ Don't fetch while rendering: start data loads early, pass the promise through th
 </form>
 ```
 
-- `<draft/x=source>` shows `source` like a `<const>` until assigned. A change made outside an action keeps, like a `<let>`'s; a form reset returns it to `source`.
-- `<action>`'s tag variable is `[fn, pending]` (or `[fn]`), never a bare name: each `fn` call is an act, and `pending` is true while one is open. A change an act makes to a draft holds until the act ends: then the draft shows `source` if the act got an answer (the page a router's patch for its submit or link brought arrived, its promise fulfilled), else what it showed before. A draft belongs to the last act that changed it, and a later change outside any action wins over the act's.
-- An act that shows it is pending (it changed a draft, or the template reads its `pending`) keeps the `<await>` content its own update made pending on screen; content the update creates, and an `<await>` another update makes pending, still show their `@placeholder`.
-- A form needs no draft just to clear on send; a prevented submit or link click doesn't navigate, so nothing resets.
-- Put the action on the form's `onSubmit` (or a link's `onClick`), not a button's `onClick`: its render waits for the frame, after the browser read the form, so `disabled=pending` keeps the submitter.
+The browser submits the current message before the action clears the field. If the request fails, the text comes back. If the user has already typed another message, that newer edit stays.
+
+- Use `<draft/x=source>` for an editable value that follows its source again after a successful action. Typing outside an action keeps a local edit. A manual form reset releases the edits its handlers reach.
+- Use `<action/[send]>` for the callable alone or `<action/[send, pending]>` to track outstanding calls. Put `onSubmit=send` on the form so keyboard submission works too.
+- Make draft edits before the first `await` when calls can overlap. After that point a draft edit can be attributed to another pending call.
+- A call waits for its returned promise, its navigation and any `<await>`s its render starts. A fulfilled promise or await, or a page that finishes applying, counts as an answer. With no answer the draft restores its previous edit.
+- When an action changes a draft or the template reads `pending`, the awaits it updates keep their visible content. A newly created body can still show its `@placeholder`.
+- A normal uncontrolled field already resets when its submitted form receives new content. Use a draft here because the field should clear immediately and recover on failure.
 
 ## Components
 
@@ -250,7 +253,7 @@ Each left-hand habit is an error or silently wrong.
 | `input.tab[0]` / `input.tab.length`                         | `[...input.tab ?? []]` first (attr tags are iterables, not arrays)                   |
 | bare text on its own line at template root                  | wrap in an element (`<p>...`), or prefix the line with `--` and a space              |
 | `onInput(e) { q = e.target.value }` to sync an input        | `value:=q`; the change handler owns the value                                        |
-| `<script>` syncing a draft field back from `value`          | `<const/draft=pending ?? value>`; a `<let>` holds only the uncommitted edit          |
+| `<script>` syncing a draft field back from `value`          | `<draft/text=value>` follows the source until the user edits it                      |
 | fetching inside the component that renders the data         | start the promise early (route handler / top of template), pass it down to `<await>` |
 | `style={ backgroundColor: c }` (camelCase keys)             | `style={ "background-color": c }` (kebab-case)                                       |
 | `this.querySelector` / `this.getRootNode()` in `<script>`   | element ref getter: `<div/el>` then `el()` (there is no `this`)                      |

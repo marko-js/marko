@@ -1,9 +1,9 @@
 /* File for types only, not actual implementation */
 
 /**
- * Shows its `value=` through its tag variable, as a `<const>` does, until the
- * variable is assigned. An `<action>` holds what it assigns until its act ends;
- * an assignment outside any keeps, as a `<let>`'s does.
+ * Follows `value=` until edited. An edit outside an action persists. An action
+ * holds its edits until it finishes, then shows the latest source on success
+ * or restores the previous edit if it received no answer.
  *
  * [Marko docs](https://markojs.com/docs/reference/core-tag#draft)
  */
