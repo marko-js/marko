@@ -668,8 +668,8 @@ function resolveInitialValue(binding: Binding) {
   const sources = reduce(
     getReferencedBindings(extra),
     mergeValueSources,
-    // Only a controlled value follows changes to the globals it reads.
-    !isInitialValue(extra) && some(reads, isValueReadOfGlobal)
+    // Drafts and controlled values follow changes to the globals they read.
+    binding.followsValue && some(reads, isValueReadOfGlobal)
       ? globalSources
       : undefined,
     reads,
