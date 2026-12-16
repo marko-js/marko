@@ -1,5 +1,5 @@
 // template.marko
-const $for_content__selected = /*@__PURE__*/ _for_selected("e", "g", ($scope) => {
+const $for_content__selected = /*@__PURE__*/ _for_selected(4, 6, ($scope) => {
 	_attr_class_item($scope.a, "active", $scope.M === $scope._.g);
 	_attr($scope.a, "data-active", $scope._.g === $scope.M);
 });

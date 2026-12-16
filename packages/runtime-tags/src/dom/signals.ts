@@ -217,10 +217,14 @@ export function _for_selector(
 }
 
 export function _for_selected(
-  ownerLoopNodeAccessor: Accessor,
-  key: Accessor,
+  ownerLoopNodeAccessor: EncodedAccessor,
+  key: EncodedAccessor,
   render: SignalFn,
 ): SignalFn {
+  if (!MARKO_DEBUG) {
+    ownerLoopNodeAccessor = decodeAccessor(ownerLoopNodeAccessor as number);
+    key = decodeAccessor(key as number);
+  }
   // The local let starts empty, so even on resume no previous row needs clearing.
   const prevKey = MARKO_DEBUG ? Symbol(key) : Symbol();
   const mapAccessor = AccessorPrefix.KeyedScopes + ownerLoopNodeAccessor;

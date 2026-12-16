@@ -1,4 +1,4 @@
-// size: 25777 (min) 9654 (brotli)
+// size: 25791 (min) 9664 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -648,6 +648,7 @@ function _for_selector(ownerLoopNodeAccessor, ownerValueAccessor, fn, getValueSc
   return ((ownerSignal._ = (scope) => queueRender(scope, fn, -1)), ownerSignal);
 }
 function _for_selected(ownerLoopNodeAccessor, key, render) {
+  ((ownerLoopNodeAccessor = decodeAccessor(ownerLoopNodeAccessor)), (key = decodeAccessor(key)));
   let prevKey = Symbol(),
     mapAccessor = "O" + ownerLoopNodeAccessor,
     ownerSignal = (ownerScope) => {
