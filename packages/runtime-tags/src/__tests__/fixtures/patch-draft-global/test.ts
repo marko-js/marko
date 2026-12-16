@@ -1,10 +1,6 @@
 import type { TestConfig } from "../../main.test";
 import { navigate } from "../../utils/resolve";
 
-function page(count: number) {
-  return { $global: { data: { count }, serializedGlobals: ["data"] } };
-}
-
 export const config: TestConfig = {
   patches: true,
   skip_csr: true,
@@ -16,3 +12,7 @@ export const config: TestConfig = {
     }),
   ],
 };
+
+function page(count: number) {
+  return { $global: { data: { count }, serializedGlobals: ["data"] } };
+}

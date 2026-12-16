@@ -3,15 +3,6 @@ import assert from "node:assert/strict";
 import type { TestConfig } from "../../main.test";
 import { named, throws } from "../../utils/resolve";
 
-function click(selector: string) {
-  return async (document: Document) => {
-    document.querySelector<HTMLElement>(selector)!.click();
-    await new Promise(document.defaultView!.requestAnimationFrame);
-    await new Promise(document.defaultView!.requestAnimationFrame);
-    await new Promise(setImmediate);
-  };
-}
-
 // After a handler throws, a later prevented link must still undo its own draft.
 export const config: TestConfig = {
   patches: true,
@@ -27,3 +18,12 @@ export const config: TestConfig = {
     }),
   ],
 };
+
+function click(selector: string) {
+  return async (document: Document) => {
+    document.querySelector<HTMLElement>(selector)!.click();
+    await new Promise(document.defaultView!.requestAnimationFrame);
+    await new Promise(document.defaultView!.requestAnimationFrame);
+    await new Promise(setImmediate);
+  };
+}

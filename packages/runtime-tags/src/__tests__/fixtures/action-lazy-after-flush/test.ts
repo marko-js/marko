@@ -1,6 +1,11 @@
 import type { TestConfig } from "../../main.test";
 import { wait } from "../../utils/resolve";
 
+export const config: TestConfig = {
+  equivalent: false,
+  steps: [{}, bump, open, wait, bumpThenGo],
+};
+
 function open(document: Document) {
   document.querySelector<HTMLElement>("button.open")!.click();
 }
@@ -22,8 +27,3 @@ async function bumpThenGo(document: Document) {
   await new Promise(document.defaultView!.requestAnimationFrame);
   await new Promise(setImmediate);
 }
-
-export const config: TestConfig = {
-  equivalent: false,
-  steps: [{}, bump, open, wait, bumpThenGo],
-};

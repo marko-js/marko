@@ -3,37 +3,8 @@ import assert from "node:assert";
 import type { TestConfig } from "../../main.test";
 import { named, navigate, resolveAfter } from "../../utils/resolve";
 
-function typeText(text: string) {
-  return function type(document: Document) {
-    const input = document.querySelector("input")!;
-    input.value = text;
-    input.dispatchEvent(
-      new document.defaultView!.Event("input", { bubbles: true }),
-    );
-  };
-}
-
-function send(document: Document) {
-  document.querySelector("form")!.requestSubmit();
-}
-
-function shows(value: string) {
-  return named(async function assertShown(document: Document) {
-    // The patch ends once its body has, some tasks after its last flush applied.
-    const button = document.querySelector("button")!;
-    for (let i = 100; i-- && button.disabled;) {
-      await new Promise(document.defaultView!.requestAnimationFrame);
-    }
-    assert.equal(button.disabled, false);
-    assert.equal(document.querySelector("input")!.value, value);
-  });
-}
-
-// The chat composer as a plain field under patches: each send resets the form
-// to the default its page wrote, the echo or nothing, after the first flush (the
-// composer is in the main stream), while the rendered `pending` keeps the
-// thread on screen. A send abandoned after that flush has reset it already: its
-// content had arrived, though the thread's never does.
+// The first flush resets the plain field to the server's value even if
+// the send is abandoned before the thread arrives.
 export const config: TestConfig = {
   patches: true,
   // A client render has no navigation to reset the form.
@@ -62,3 +33,29 @@ export const config: TestConfig = {
     shows(""),
   ],
 };
+
+function typeText(text: string) {
+  return function type(document: Document) {
+    const input = document.querySelector("input")!;
+    input.value = text;
+    input.dispatchEvent(
+      new document.defaultView!.Event("input", { bubbles: true }),
+    );
+  };
+}
+
+function send(document: Document) {
+  document.querySelector("form")!.requestSubmit();
+}
+
+function shows(value: string) {
+  return named(async function assertShown(document: Document) {
+    // The patch ends once its body has, some tasks after its last flush applied.
+    const button = document.querySelector("button")!;
+    for (let i = 100; i-- && button.disabled;) {
+      await new Promise(document.defaultView!.requestAnimationFrame);
+    }
+    assert.equal(button.disabled, false);
+    assert.equal(document.querySelector("input")!.value, value);
+  });
+}

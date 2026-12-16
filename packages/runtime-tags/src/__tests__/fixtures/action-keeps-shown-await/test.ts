@@ -1,5 +1,17 @@
 import type { TestConfig } from "../../main.test";
 
+// An act holding a draft keeps the await bodies it made pending.
+// A separate click can still show its placeholder.
+export const config: TestConfig = {
+  steps: [
+    {},
+    click("load"),
+    click("type"),
+    settle("settleOther", "other"),
+    settle("settle", "second"),
+  ],
+};
+
 function click(text: string) {
   return async (document: Document) => {
     document
@@ -19,16 +31,3 @@ function settle(name: string, value: string) {
     await new Promise(setImmediate);
   };
 }
-
-// An act a draft shows as pending keeps every `<await>` body its own update made
-// pending, with or without a `@placeholder`. An `<await>` another button's handler
-// makes pending meanwhile is not the act's update: it shows the placeholder.
-export const config: TestConfig = {
-  steps: [
-    {},
-    click("load"),
-    click("type"),
-    settle("settleOther", "other"),
-    settle("settle", "second"),
-  ],
-};

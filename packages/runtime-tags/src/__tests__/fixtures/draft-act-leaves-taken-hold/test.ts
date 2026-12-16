@@ -1,5 +1,11 @@
 import type { TestConfig } from "../../main.test";
 
+// An act whose change a later act took over leaves the draft when it ends, answered
+// or not: the later act's change shows until that act ends.
+export const config: TestConfig = {
+  steps: [{}, click("b"), click("c"), settle("b"), settle("c")],
+};
+
 function click(text: string) {
   return async (document: Document) => {
     document
@@ -17,9 +23,3 @@ function settle(next: string) {
     await new Promise(setImmediate);
   };
 }
-
-// An act whose change a later act took over leaves the draft when it ends, answered
-// or not: the later act's change shows until that act ends.
-export const config: TestConfig = {
-  steps: [{}, click("b"), click("c"), settle("b"), settle("c")],
-};

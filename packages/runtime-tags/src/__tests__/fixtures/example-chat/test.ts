@@ -3,6 +3,18 @@ import assert from "node:assert";
 import type { TestConfig } from "../../main.test";
 import { named } from "../../utils/resolve";
 
+// The chat box without patches: no router answers its submit, so its act ends in the
+// frame with no answer, and the field keeps the text sent, as a native form's does.
+export const config: TestConfig = {
+  steps: [
+    {},
+    typeText("hello"),
+    send,
+    typeText("how"),
+    named(assertKeepsTyped),
+  ],
+};
+
 function typeText(text: string) {
   return function type(document: Document) {
     const input = document.querySelector("input")!;
@@ -30,12 +42,6 @@ async function send(document: Document) {
   await new Promise(setImmediate);
 }
 
-const keepsHow = named(function assertKeepsTyped(document: Document) {
+function assertKeepsTyped(document: Document) {
   assert.equal(document.querySelector("input")!.value, "how");
-});
-
-// The chat box without patches: no router answers its submit, so its act ends in the
-// frame with no answer, and the field keeps the text sent, as a native form's does.
-export const config: TestConfig = {
-  steps: [{}, typeText("hello"), send, typeText("how"), keepsHow],
-};
+}

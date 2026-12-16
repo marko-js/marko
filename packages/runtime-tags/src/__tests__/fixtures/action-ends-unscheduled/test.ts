@@ -2,6 +2,10 @@ import assert from "node:assert";
 
 import type { TestConfig } from "../../main.test";
 
+export const config: TestConfig = {
+  steps: [{}, typeTwiceThenSettle],
+};
+
 async function frames(document: Document) {
   for (let i = 5; i--;) {
     await new Promise(setImmediate);
@@ -24,7 +28,3 @@ async function typeTwiceThenSettle(document: Document) {
   await frames(document);
   assert.equal(document.querySelector("p")!.textContent, "idle");
 }
-
-export const config: TestConfig = {
-  steps: [{}, typeTwiceThenSettle],
-};

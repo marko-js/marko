@@ -2,6 +2,12 @@ import assert from "node:assert";
 
 import type { TestConfig } from "../../main.test";
 
+// No patch claims the link click's or submit's dispatch, so each act ends with its
+// update's render: `pending` renders and returns to `idle` within that frame.
+export const config: TestConfig = {
+  steps: [{}, click("a"), click("button")],
+};
+
 function click(selector: string) {
   return async (document: Document) => {
     document.querySelector<HTMLElement>(selector)!.click();
@@ -11,9 +17,3 @@ function click(selector: string) {
     assert.equal(document.querySelector("p")!.textContent, "idle");
   };
 }
-
-// No patch claims the link click's or submit's dispatch, so each act ends with its
-// update's render: `pending` renders and returns to `idle` within that frame.
-export const config: TestConfig = {
-  steps: [{}, click("a"), click("button")],
-};

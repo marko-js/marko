@@ -3,20 +3,6 @@ import assert from "node:assert/strict";
 import type { TestConfig } from "../../main.test";
 import { named, navigate } from "../../utils/resolve";
 
-declare global {
-  var __PATCH_ACTION_REJECT__: boolean | undefined;
-}
-
-function next(document: Document) {
-  document.querySelector("a")!.click();
-}
-
-const settled = named(async function settled(document: Document) {
-  await new Promise(document.defaultView!.requestAnimationFrame);
-  await new Promise(setImmediate);
-  assert.equal(document.querySelector("a")!.textContent, "ready 1");
-});
-
 // A rejected flush drops the queued effects. The action still ends if the page stays.
 export const config: TestConfig = {
   patches: true,
@@ -38,7 +24,21 @@ export const config: TestConfig = {
         undefined,
         next,
       ),
-      settled,
+      named(settled),
     ];
   },
 };
+
+declare global {
+  var __PATCH_ACTION_REJECT__: boolean | undefined;
+}
+
+function next(document: Document) {
+  document.querySelector("a")!.click();
+}
+
+async function settled(document: Document) {
+  await new Promise(document.defaultView!.requestAnimationFrame);
+  await new Promise(setImmediate);
+  assert.equal(document.querySelector("a")!.textContent, "ready 1");
+}

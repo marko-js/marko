@@ -3,14 +3,6 @@ import assert from "node:assert/strict";
 import type { TestConfig } from "../../main.test";
 import { flushRAF, named, throws } from "../../utils/resolve";
 
-function edit(document: Document) {
-  const input = document.querySelector("input")!;
-  input.value = "typed";
-  input.dispatchEvent(
-    new document.defaultView!.Event("input", { bubbles: true }),
-  );
-}
-
 export const config: TestConfig = {
   patches: true,
   steps: [
@@ -38,3 +30,11 @@ export const config: TestConfig = {
     }),
   ],
 };
+
+function edit(document: Document) {
+  const input = document.querySelector("input")!;
+  input.value = "typed";
+  input.dispatchEvent(
+    new document.defaultView!.Event("input", { bubbles: true }),
+  );
+}

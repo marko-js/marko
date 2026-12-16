@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 import type { TestConfig } from "../../main.test";
 import { named } from "../../utils/resolve";
 
+export const config: TestConfig = {
+  steps: [{}, save, named(resume), settle],
+};
+
 async function frames(document: Document) {
   for (let i = 3; i--;) {
     await new Promise(document.defaultView!.requestAnimationFrame);
@@ -16,7 +20,7 @@ async function save(document: Document) {
 }
 
 // Clicking plain text while the action waits must not claim its next render.
-const resume = named(async function resume(document: Document) {
+async function resume(document: Document) {
   document.querySelector("p")!.click();
   await frames(document);
   (document.defaultView as any).resume();
@@ -24,13 +28,9 @@ const resume = named(async function resume(document: Document) {
   assert.equal(document.querySelector("p")!.textContent, "saved pending");
   assert.equal(document.querySelector("b")?.textContent, "first");
   assert.equal(document.querySelector("i"), null);
-});
+}
 
 async function settle(document: Document) {
   (document.defaultView as any).settle("second");
   await frames(document);
 }
-
-export const config: TestConfig = {
-  steps: [{}, save, resume, settle],
-};

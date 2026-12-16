@@ -1,5 +1,11 @@
 import type { TestConfig } from "../../main.test";
 
+// An action whose `pending` nothing reads shows no pending state, as one that
+// names none: its update's `<await>` shows its placeholder while it pends.
+export const config: TestConfig = {
+  steps: [{}, load, settle],
+};
+
 async function load(document: Document) {
   document.querySelector("button")!.click();
   // The flush's frame, then the frame a placeholder would show in.
@@ -11,9 +17,3 @@ async function settle(document: Document) {
   (document.defaultView as any).settle("second");
   await new Promise(setImmediate);
 }
-
-// An action whose `pending` nothing reads shows no pending state, as one that
-// names none: its update's `<await>` shows its placeholder while it pends.
-export const config: TestConfig = {
-  steps: [{}, load, settle],
-};

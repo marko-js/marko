@@ -1,5 +1,19 @@
 import type { TestConfig } from "../../main.test";
 
+// A new await has no previous body to keep. Later actions that show
+// no pending state also show the placeholder.
+export const config: TestConfig = {
+  steps: [
+    {},
+    click("load"),
+    settle("second"),
+    click("quiet"),
+    settle("third"),
+    click("passed"),
+    settle("fourth"),
+  ],
+};
+
 function click(text: string) {
   return async (document: Document) => {
     document
@@ -19,18 +33,3 @@ function settle(value: string) {
     await new Promise(setImmediate);
   };
 }
-
-// A `@placeholder` still shows for an `<await>` whose body the act's update
-// creates, and, once that act ended, for acts that show no pending state: no
-// draft and no `pending` read, also where the action is passed on.
-export const config: TestConfig = {
-  steps: [
-    {},
-    click("load"),
-    settle("second"),
-    click("quiet"),
-    settle("third"),
-    click("passed"),
-    settle("fourth"),
-  ],
-};

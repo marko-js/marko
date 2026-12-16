@@ -3,6 +3,21 @@ import assert from "node:assert";
 import type { TestConfig } from "../../main.test";
 import { named, navigate } from "../../utils/resolve";
 
+// A link click its handler prevented doesn't navigate, so its handler's change
+// ends with no answer; one that navigates holds the change until its page applied.
+export const config: TestConfig = {
+  patches: true,
+  // A client render has no patch runtime to open the click's act.
+  skip_csr: true,
+  steps: [
+    { page: 1 },
+    stay,
+    shows("1"),
+    navigate({ page: 5 }, undefined, go),
+    shows("5"),
+  ],
+};
+
 // The frame its act is classified in, then the trailing task.
 async function stay(document: Document) {
   document.querySelector<HTMLElement>("a.stay")!.click();
@@ -21,18 +36,3 @@ function shows(page: string) {
     assert.equal(document.querySelector("p")!.textContent, page);
   });
 }
-
-// A link click its handler prevented doesn't navigate, so its handler's change
-// ends with no answer; one that navigates holds the change until its page applied.
-export const config: TestConfig = {
-  patches: true,
-  // A client render has no patch runtime to open the click's act.
-  skip_csr: true,
-  steps: [
-    { page: 1 },
-    stay,
-    shows("1"),
-    navigate({ page: 5 }, undefined, go),
-    shows("5"),
-  ],
-};

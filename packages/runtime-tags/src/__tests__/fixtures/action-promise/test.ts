@@ -1,5 +1,11 @@
 import type { TestConfig } from "../../main.test";
 
+// An act holds its change until its promise settles: a fulfilled one answers it,
+// so the draft shows its source; a rejected one undoes the change.
+export const config: TestConfig = {
+  steps: [{}, click("b"), settle("resolve"), click("c"), settle("reject")],
+};
+
 function click(text: string) {
   return async (document: Document) => {
     document
@@ -18,9 +24,3 @@ function settle(how: "resolve" | "reject") {
     await new Promise(setImmediate);
   };
 }
-
-// An act holds its change until its promise settles: a fulfilled one answers it,
-// so the draft shows its source; a rejected one undoes the change.
-export const config: TestConfig = {
-  steps: [{}, click("b"), settle("resolve"), click("c"), settle("reject")],
-};

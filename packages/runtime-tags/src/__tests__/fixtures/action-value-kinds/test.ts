@@ -1,10 +1,5 @@
 import type { TestConfig } from "../../main.test";
 
-function click(selector: string) {
-  return (document: Document) =>
-    document.querySelector<HTMLElement>(selector)!.click();
-}
-
 // An action calls the function its value is as it's called: a `<const>`, a parent
 // section's, state's pick, a parent's passed to a child, one in a created branch.
 export const config: TestConfig = {
@@ -20,3 +15,8 @@ export const config: TestConfig = {
     click("button.created"),
   ],
 };
+
+function click(selector: string) {
+  return (document: Document) =>
+    document.querySelector<HTMLElement>(selector)!.click();
+}

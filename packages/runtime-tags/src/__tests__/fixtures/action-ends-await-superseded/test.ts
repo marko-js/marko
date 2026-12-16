@@ -2,6 +2,12 @@ import assert from "node:assert";
 
 import type { TestConfig } from "../../main.test";
 
+export const config: TestConfig = {
+  // A client render starts with the settled value, so it shows no placeholder.
+  equivalent: false,
+  steps: [{}, loadThenCachedThenSettle],
+};
+
 async function frames(document: Document) {
   for (let i = 5; i--;) {
     await new Promise(setImmediate);
@@ -28,9 +34,3 @@ async function loadThenCachedThenSettle(document: Document) {
   await frames(document);
   assert.equal(document.querySelector("p")!.textContent, "idle");
 }
-
-export const config: TestConfig = {
-  // A client render starts with the settled value, so it shows no placeholder.
-  equivalent: false,
-  steps: [{}, loadThenCachedThenSettle],
-};

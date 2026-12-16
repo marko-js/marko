@@ -1,10 +1,5 @@
 import type { TestConfig } from "../../main.test";
 
-function click(selector: string) {
-  return (document: Document) =>
-    document.querySelector<HTMLElement>(selector)!.click();
-}
-
 // Under patches, an action calls the function its value is as it's called, a
 // patch's created branch's included.
 export const config: TestConfig = {
@@ -23,3 +18,8 @@ export const config: TestConfig = {
     click("button.const"),
   ],
 };
+
+function click(selector: string) {
+  return (document: Document) =>
+    document.querySelector<HTMLElement>(selector)!.click();
+}

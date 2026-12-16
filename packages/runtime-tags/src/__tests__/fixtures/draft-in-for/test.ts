@@ -3,22 +3,6 @@ import assert from "node:assert";
 import type { TestConfig } from "../../main.test";
 import { named } from "../../utils/resolve";
 
-function typeInSecond(document: Document) {
-  const input = document.querySelectorAll("input")[1];
-  input.value = "typed";
-  input.dispatchEvent(
-    new document.defaultView!.Event("input", { bubbles: true }),
-  );
-}
-
-const shows = (...values: string[]) =>
-  named(function assertShown(document: Document) {
-    assert.deepEqual(
-      Array.from(document.querySelectorAll("input"), (input) => input.value),
-      values,
-    );
-  });
-
 // Each row's draft follows its row and the shared prefix until typed in; a row
 // created later starts at its own value.
 export const config: TestConfig = {
@@ -57,3 +41,20 @@ export const config: TestConfig = {
     shows("typed", "y-c"),
   ],
 };
+
+function typeInSecond(document: Document) {
+  const input = document.querySelectorAll("input")[1];
+  input.value = "typed";
+  input.dispatchEvent(
+    new document.defaultView!.Event("input", { bubbles: true }),
+  );
+}
+
+function shows(...values: string[]) {
+  return named(function assertShown(document: Document) {
+    assert.deepEqual(
+      Array.from(document.querySelectorAll("input"), (input) => input.value),
+      values,
+    );
+  });
+}

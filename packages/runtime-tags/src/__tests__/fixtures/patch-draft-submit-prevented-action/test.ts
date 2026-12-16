@@ -1,5 +1,14 @@
 import type { TestConfig } from "../../main.test";
 
+// Even after canceling the submit, the handler starts an action.
+// Its answer returns the draft to its source.
+export const config: TestConfig = {
+  patches: true,
+  // A client render has no patch runtime to open the submit's act.
+  skip_csr: true,
+  steps: [{ msg: "src" }, type, submit, settle, link],
+};
+
 function type(document: Document) {
   const el = document.querySelector("input")!;
   el.value = "hello";
@@ -24,13 +33,3 @@ async function settle(document: Document) {
   (document.defaultView as any).settle();
   await new Promise(setImmediate);
 }
-
-// A prevented submit whose handler starts an action: the draft its handler
-// changed follows that action, held while it is pending and its source once
-// the action is answered.
-export const config: TestConfig = {
-  patches: true,
-  // A client render has no patch runtime to open the submit's act.
-  skip_csr: true,
-  steps: [{ msg: "src" }, type, submit, settle, link],
-};

@@ -1,5 +1,18 @@
 import type { TestConfig } from "../../main.test";
 
+// The same under patches, where the router's dispatch marks each handler's run: an
+// `<await>` another button's handler makes pending is not the act's update.
+export const config: TestConfig = {
+  patches: true,
+  steps: [
+    {},
+    click("load"),
+    click("type"),
+    settle("settleOther", "other"),
+    settle("settle", "second"),
+  ],
+};
+
 function click(text: string) {
   return async (document: Document) => {
     document
@@ -19,16 +32,3 @@ function settle(name: string, value: string) {
     await new Promise(setImmediate);
   };
 }
-
-// The same under patches, where the router's dispatch marks each handler's run: an
-// `<await>` another button's handler makes pending is not the act's update.
-export const config: TestConfig = {
-  patches: true,
-  steps: [
-    {},
-    click("load"),
-    click("type"),
-    settle("settleOther", "other"),
-    settle("settle", "second"),
-  ],
-};

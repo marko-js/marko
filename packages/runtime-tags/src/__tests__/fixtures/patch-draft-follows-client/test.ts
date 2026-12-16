@@ -1,9 +1,5 @@
 import type { TestConfig } from "../../main.test";
 
-function change(document: Document) {
-  document.querySelector("button")!.click();
-}
-
 // The draft follows the page's count until assigned. No patch fills it.
 export const config: TestConfig = {
   patches: true,
@@ -16,3 +12,7 @@ export const config: TestConfig = {
     change,
   ],
 };
+
+function change(document: Document) {
+  document.querySelector("button")!.click();
+}

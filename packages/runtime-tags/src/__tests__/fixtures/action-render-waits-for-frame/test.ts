@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 
 import type { TestConfig } from "../../main.test";
 
+export const config: TestConfig = {
+  steps: [{}, clickLink, input, clickButton],
+};
+
 function nextFrame(document: Document) {
   return new Promise(document.defaultView!.requestAnimationFrame);
 }
@@ -42,7 +46,3 @@ async function clickButton(document: Document) {
   await Promise.resolve();
   assert.equal(button.textContent, "3");
 }
-
-export const config: TestConfig = {
-  steps: [{}, clickLink, input, clickButton],
-};

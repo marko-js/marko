@@ -3,6 +3,27 @@ import assert from "node:assert";
 import type { TestConfig } from "../../main.test";
 import { named, navigate } from "../../utils/resolve";
 
+// The chat box under patches: the send's navigation claims its act, so the
+// page it brings answers it and the draft shows the server's echo, or empties.
+export const config: TestConfig = {
+  patches: true,
+  // A client render has no navigation to claim the act.
+  skip_csr: true,
+  steps: [
+    {},
+    typeText("hello"),
+    navigate(
+      { flash: { values: { msg: "hello" }, issues: { msg: "too short" } } },
+      undefined,
+      send,
+    ),
+    shows("hello"),
+    typeText("hello there"),
+    navigate({}, undefined, send),
+    shows(""),
+  ],
+};
+
 function typeText(text: string) {
   return function type(document: Document) {
     const input = document.querySelector("input")!;
@@ -28,24 +49,3 @@ function shows(value: string) {
     assert.equal(document.querySelector("input")!.value, value);
   });
 }
-
-// The chat box under patches: the send's navigation claims its act, so the
-// page it brings answers it and the draft shows the server's echo, or empties.
-export const config: TestConfig = {
-  patches: true,
-  // A client render has no navigation to claim the act.
-  skip_csr: true,
-  steps: [
-    {},
-    typeText("hello"),
-    navigate(
-      { flash: { values: { msg: "hello" }, issues: { msg: "too short" } } },
-      undefined,
-      send,
-    ),
-    shows("hello"),
-    typeText("hello there"),
-    navigate({}, undefined, send),
-    shows(""),
-  ],
-};
