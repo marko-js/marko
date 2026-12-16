@@ -29,8 +29,7 @@ export const delegate = (type: string, handler: EventListener) =>
   ((handler as any)[1 + type] ||=
     (document.addEventListener(type, handler, true), 1 + type));
 
-// Installed by acts: the run the page's handlers of an event feed, and in a patch
-// build, an act around a link click's or submit's (`openDispatchAct`).
+// Track a dispatch from the first handler through the last.
 let openDispatch: ((ev: Event) => undefined | (() => void)) | undefined;
 export const installDispatchActs = (open: NonNullable<typeof openDispatch>) =>
   (openDispatch = open);

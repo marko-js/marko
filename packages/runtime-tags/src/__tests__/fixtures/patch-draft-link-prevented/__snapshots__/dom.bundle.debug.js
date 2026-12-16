@@ -7,6 +7,7 @@ const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
 	_on($scope["#a/0"], "click", function(ev) {
 		ev.preventDefault();
 		$page($scope, $scope.page + 1);
+		$page($scope, $scope.page + 1);
 	});
 	_on($scope["#a/1"], "click", function() {
 		$page($scope, $scope.page + 1);

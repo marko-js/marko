@@ -3,8 +3,8 @@ import assert from "node:assert";
 import type { TestConfig } from "../../main.test";
 import { named, navigate } from "../../utils/resolve";
 
-// A link click its handler prevented doesn't navigate, so its handler's change
-// ends with no answer; one that navigates holds the change until its page applied.
+// A canceled click undoes both changes. A navigation keeps its edit until
+// the page arrives.
 export const config: TestConfig = {
   patches: true,
   // A client render has no patch runtime to open the click's act.

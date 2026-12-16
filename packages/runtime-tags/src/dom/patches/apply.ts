@@ -249,10 +249,7 @@ export function patch(
     ) => {
       if (endActs) {
         const end = onEnd;
-        onEnd = (_?: never) => {
-          endActs(1);
-          end();
-        };
+        onEnd = (_?: never) => (endActs(1), end());
       }
       // Count the body itself until it ends, alongside each pending flush.
       let waiting = 1;

@@ -24,23 +24,21 @@ import { _resumed } from "./resume";
 import { flush, flushInFrame, schedule, installFlush } from "./schedule";
 import { _const, _let, type Signal, type SignalFn } from "./signals";
 
-// An act: its open waits, whether one got an answer, what runs once it ends, and
-// whether it shows its pending state.
 type Act = {
   [ActProp.Open]: number;
-  [ActProp.Answered]: unknown;
+  [ActProp.Answered]?: unknown;
   [ActProp.OnEnd]: OnEnd[];
   [ActProp.ShowsPending]?: 1;
 };
 type OnEnd = (answered: unknown) => void;
-// A draft's hold: its latest source, the act holding it, what the draft showed before
-// the acts that held it and whether that was a change, and whether one got an answer.
+// A held draft still receives its source. Without an answer it can also
+// restore the edit the user had made before the first action.
 type Hold = {
   [HoldProp.Source]: unknown;
-  [HoldProp.Act]: Act | 0;
+  [HoldProp.Act]?: Act | 0;
   [HoldProp.Before]: unknown;
-  [HoldProp.BeforeChanged]: unknown;
-  [HoldProp.Answered]: unknown;
+  [HoldProp.BeforeChanged]: boolean;
+  [HoldProp.Answered]?: unknown;
 };
 type Call = (...args: unknown[]) => unknown;
 
@@ -49,25 +47,17 @@ let act: Act | undefined;
 // An unrelated placeholder can advance runId while this batch waits for a frame.
 const runActs: Act[] = [];
 let actEffects: unknown[] | undefined;
-// Acts whose returned promise is pending: a change no event handler makes meanwhile
-// is their function's, after an `await` (`newestAsyncAct`, `markHandled`).
-let asyncActs: Act[] = [];
-let asyncAct: undefined | ((_?: never) => Act | undefined);
-// Acts in a cancelable dispatch until the frame their flush waits for, where those no
-// patch claimed end with no answer.
-let dispatched: Act[] = [];
-// The changes a link click's or submit's handlers make, and the last action they
-// started, whose act the changes join (`openDispatchAct`).
-let dispatchJoins: ((mine: Act) => unknown)[] | undefined;
+// Outside a handler, a change after an await belongs to the latest open action.
+let asyncActs: Act[] | undefined;
+// A patch can claim the actions in its dispatch until the next frame.
+const dispatched: Act[] = [];
+// A link or submit handler can start an action that outlives the event.
 let dispatchAction: Act | undefined;
-// The run a page's event handlers last queued work for: a pending `async` action's
-// continuation renders in a run no handler fed.
+// A handler's changes take precedence over a pending async action.
 let handled: 1 | undefined;
 // An array belongs to one patch. Its replacement takes over the same acts.
 let claimed: Act[] = [];
 
-// An `<action>`'s variable: its callable, whose each call is an act, and whether one is
-// open. `pending` is set where the template reads that, so each act shows it pending.
 export const _action = /*@__PURE__*/ withActs(
   (
     store: Signal<[Call, boolean]>,
@@ -82,12 +72,11 @@ export const _action = /*@__PURE__*/ withActs(
         const prev = act;
         const mine: Act = (act = {
           [ActProp.Open]: 1,
-          [ActProp.Answered]: 0,
           [ActProp.OnEnd]: [(_) => --open || store(scope, [call, false])],
           [ActProp.ShowsPending]: pending,
         });
         open++ || store(scope, [call, true]);
-        if (dispatchJoins) dispatchAction = mine;
+        if (dispatchAction) dispatchAction = mine;
         renders(mine);
         try {
           // An action with no function (`<action/[busy]/>`) only reports its acts.
@@ -97,13 +86,11 @@ export const _action = /*@__PURE__*/ withActs(
               )
             : undefined;
           if (result instanceof Promise) {
-            // An `async` function's act lasts until its promise settles, and what it
-            // changes after an `await` meanwhile is the act's.
+            // A returned promise extends the action past its synchronous call.
             mine[ActProp.Open]++;
-            asyncAct = newestAsyncAct;
-            asyncActs.push(mine);
+            (asyncActs ||= []).push(mine);
             const settled = (answered: unknown) => {
-              asyncActs.splice(asyncActs.indexOf(mine), 1);
+              asyncActs!.splice(asyncActs!.indexOf(mine), 1);
               end(mine, answered);
             };
             // Release this wait before the caller sees the result.
@@ -118,12 +105,12 @@ export const _action = /*@__PURE__*/ withActs(
           return result;
         } finally {
           act = prev;
-          // A cancelable dispatch holds it open until a patch claims it or its frame.
+          // A routed event can extend the action through navigation.
           if (window.event?.cancelable) {
             mine[ActProp.Open]++;
             dispatch(mine);
           }
-          end(mine, 0);
+          end(mine);
         }
       };
       return call;
@@ -135,11 +122,10 @@ export const _action = /*@__PURE__*/ withActs(
 
 export { _action as _action_resume };
 
-// A `<draft>`'s variable: it shows its source as a `<const>` does until assigned; an
-// act holds what it assigns until it ends, and an assignment outside any keeps.
+// Rendering supplies the source. Assigning a draft holds the edit until
+// its action ends, or until another edit takes over.
 export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
-  // A form reset's handlers run in an act that ends answered, so the drafts they reach
-  // follow their sources again.
+  // A reset releases only the drafts its handlers change.
   installResetAct(runReset);
   const valueAccessor = MARKO_DEBUG
     ? (id as string).slice(0, (id as string).lastIndexOf("/"))
@@ -155,10 +141,10 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
       if (hold) hold[HoldProp.Source] = value;
       else follow(scope, value);
     } else {
-      // An `async` action's change after an `await` is its act's.
-      const owner = act || asyncAct?.();
-      // An act takes over a hold an act keeps; any other change starts a hold of its
-      // own, unlinking the act holding the last.
+      // Only a change outside an event can belong to an async continuation.
+      const owner = act || (asyncActs && !window.event && asyncActs.at(-1));
+      // Actions share the original value for rollback. An independent edit
+      // replaces the hold so older actions cannot undo it.
       const joined: Hold =
         owner && hold && hold[HoldProp.Act]
           ? hold
@@ -166,37 +152,28 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
               [HoldProp.Source]: hold
                 ? hold[HoldProp.Source]
                 : scope[valueAccessor],
-              [HoldProp.Act]: 0,
               [HoldProp.Before]: scope[valueAccessor],
               [HoldProp.BeforeChanged]: !!hold,
-              [HoldProp.Answered]: 0,
-            } satisfies Hold);
-      const join = (mine: Act) => {
-        joined[HoldProp.Act] = mine;
-        mine[ActProp.ShowsPending] = 1;
-        mine[ActProp.OnEnd].push((answered) => {
-          // Any act that held it may answer it; only the last to change it ends it.
+            });
+      if (owner && joined[HoldProp.Act] !== owner) {
+        joined[HoldProp.Act] = owner;
+        owner[ActProp.ShowsPending] = 1;
+        owner[ActProp.OnEnd].push((answered) => {
+          // Any answer counts, but only the last writer can release the hold.
+          joined[HoldProp.Answered] ||= answered;
           if (
             scope[holdAccessor] === joined &&
-            ((joined[HoldProp.Answered] ||= answered),
-            joined[HoldProp.Act] === mine)
+            joined[HoldProp.Act] === owner
           ) {
             if (joined[HoldProp.Answered] || !joined[HoldProp.BeforeChanged]) {
               scope[holdAccessor] = 0;
               assign(scope, joined[HoldProp.Source] as T);
             } else {
+              joined[HoldProp.Act] = 0;
               assign(scope, joined[HoldProp.Before] as T);
             }
           }
         });
-      };
-      if (owner) {
-        if (joined[HoldProp.Act] !== owner) join(owner);
-      } else if (dispatchJoins) {
-        // Outside any act until its handlers end, then their act's if still the latest.
-        dispatchJoins.push(
-          (mine) => scope[holdAccessor] === joined && join(mine),
-        );
       }
       assign(scope, value);
     }
@@ -206,11 +183,7 @@ export function _draft<T>(id: EncodedAccessor, fn?: SignalFn) {
 
 function runReset(changes: (() => void)[]) {
   const prev = act;
-  const mine: Act = (act = {
-    [ActProp.Open]: 1,
-    [ActProp.Answered]: 0,
-    [ActProp.OnEnd]: [],
-  });
+  const mine: Act = (act = { [ActProp.Open]: 1, [ActProp.OnEnd]: [] });
   try {
     for (const change of changes) change();
   } finally {
@@ -219,33 +192,36 @@ function runReset(changes: (() => void)[]) {
   }
 }
 
-// A link click's or submit's handlers make their changes in the last action they started,
-// else in an act of their own, which the dispatch's `patch()` claims or which ends unanswered.
+// A link or submit handler can change a draft more than once. All its writes
+// share one hold, even when the handler starts an action after its first write.
 export function openDispatchAct(ev: Event) {
   markHandled();
   if (
     ev.type === "submit" ||
     (ev.type === "click" && (ev.target as Element).closest?.("a[href]"))
   ) {
-    const mine: Act = {
-      [ActProp.Open]: 2,
-      [ActProp.Answered]: 0,
-      [ActProp.OnEnd]: [],
-    };
-    const joins: ((mine: Act) => unknown)[] = (dispatchJoins = []);
-    renders(mine);
-    dispatch(mine);
+    const prev = act;
+    const outer = dispatchAction;
+    const mine: Act = { [ActProp.Open]: 1, [ActProp.OnEnd]: [] };
+    act = dispatchAction = mine;
     return (_?: never) => {
-      dispatchJoins = undefined;
-      for (const join of joins) join(dispatchAction || mine);
-      dispatchAction = undefined;
-      end(mine, 0);
+      const last = dispatchAction!;
+      act = prev;
+      dispatchAction = outer;
+      if (last === mine) {
+        renders(mine);
+        dispatch(mine);
+      } else {
+        // The last action determines when the handler's own edits settle.
+        last[ActProp.ShowsPending] ||= mine[ActProp.ShowsPending];
+        last[ActProp.OnEnd].push((answered) => end(mine, answered));
+      }
     };
   }
 }
 
-// A patch claims the acts its dispatch's frame has not ended, a replaced patch's too:
-// they end with it, answered at its end, unanswered if it stops (`stop`) with none after.
+// A replacement patch takes over the claims. Stopping the old patch must
+// leave them open for its successor.
 export function claimActs() {
   if (claimed.length || dispatched.length) {
     const acts = (claimed = claimed.concat(dispatched));
@@ -259,13 +235,12 @@ export function claimActs() {
   }
 }
 
-// A flush of the live patch renders its claimed acts' update.
+// Each flush renders the updates of the actions its patch claimed.
 export function renderClaimed() {
-  for (const mine of claimed) renders(mine);
+  claimed.forEach(renders);
 }
 
-// Enables acts where `<action>` ships, and a patch build's `<draft>`: an act's update
-// and the `<await>`s it starts are its own, and a dispatch with acts renders in the frame.
+// Drafts on patch pages also need action tracking for links and forms.
 export function withActs<T>(helper: T) {
   installEndActs(endRunActs);
   installFlush(flushActs);
@@ -274,18 +249,12 @@ export function withActs<T>(helper: T) {
   return helper;
 }
 
-// A flush in a dispatch with acts waits for the frame, after the browser read the
-// form or link, where the acts no patch claimed ended first.
+// Let the browser read the form or link before rendering its changes.
 function flushActs() {
-  // A run no event handler fed renders what a pending `async` action changed.
-  if (asyncAct && !handled) {
-    for (const mine of asyncActs) renders(mine);
-  }
-  if (dispatched.length) {
-    requestAnimationFrame(flushInFrame);
-  } else {
-    flush();
-  }
+  // A render outside an event can continue an async action.
+  if (!handled) asyncActs?.forEach(renders);
+  if (dispatched.length) requestAnimationFrame(flushInFrame);
+  else flush();
 }
 
 // An action stays open through its renders and any awaits they start.
@@ -294,7 +263,7 @@ function renders(mine: Act) {
   if (!runActs.includes(mine)) {
     runActs.push(mine);
     mine[ActProp.Open]++;
-    // That run comes, though nothing the act changed scheduled it.
+    // Even an action with no writes needs a render to finish.
     schedule();
   }
 }
@@ -305,8 +274,8 @@ function endRunActs() {
   runActs.length = 0;
 }
 
-// A pending value an act's update rendered keeps the act open until it settles,
-// and its settling's render is the act's too; whether one shows the act pending.
+// An await extends the action through the render of its result. Keep
+// visible content if the user can already see that the action is pending.
 function actAwaits(promise: PromiseLike<unknown>) {
   if (actEffects === pendingEffects) {
     // A patch's pending value ends with the patch that claims the act.
@@ -315,7 +284,7 @@ function actAwaits(promise: PromiseLike<unknown>) {
         mine[ActProp.Open]++;
         promise.then(
           (_) => (renders(mine), end(mine, 1)),
-          (_) => (renders(mine), end(mine, 0)),
+          (_) => (renders(mine), end(mine)),
         );
       }
     }
@@ -327,23 +296,17 @@ function isShowing(mine: Act) {
   return mine[ActProp.ShowsPending];
 }
 
-// An assignment no event handler makes while an `async` action is pending is its function's.
-function newestAsyncAct() {
-  return window.event ? undefined : asyncActs.at(-1);
-}
-
-// The page's handlers of an event run: they feed this run.
+// Attribute this render to a handler.
 function markHandled(_?: unknown): undefined {
   handled = 1;
 }
 
-// An act in a cancelable dispatch no patch claims ends with no answer in the next
-// frame, before the flush the dispatch moved there renders.
+// Give the router until the next frame to claim this action.
 function dispatch(mine: Act) {
   if (dispatched.push(mine) < 2) requestAnimationFrame(endUnclaimed);
 }
 
-// Its end's changes render before paint, as an async render's do.
+// Release the drafts before paint once the last wait finishes.
 function end(mine: Act, answered?: unknown) {
   mine[ActProp.Answered] ||= answered;
   if (!--mine[ActProp.Open]) {
@@ -353,7 +316,6 @@ function end(mine: Act, answered?: unknown) {
 }
 
 function endUnclaimed() {
-  const acts = dispatched;
-  dispatched = [];
-  for (const mine of acts) end(mine, 0);
+  for (const mine of dispatched) end(mine);
+  dispatched.length = 0;
 }
