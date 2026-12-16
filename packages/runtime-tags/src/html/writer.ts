@@ -1035,10 +1035,15 @@ export class Chunk {
   }
 
   append(chunk: Chunk) {
-    this.html += chunk.html;
     this.effects = concatEffects(this.effects, chunk.effects);
-    this.scripts = concatScripts(this.scripts, chunk.scripts);
     this.lastEffect = chunk.lastEffect || this.lastEffect;
+    this.appendOutput(chunk);
+  }
+
+  // A render-owned body can contribute output while its effects wait.
+  appendOutput(chunk: Chunk) {
+    this.html += chunk.html;
+    this.scripts = concatScripts(this.scripts, chunk.scripts);
     this.deferredReady = concat(this.deferredReady, chunk.takeDeferredReady());
   }
 
@@ -1355,16 +1360,9 @@ export class Chunk {
       state.sharedChunk = undefined;
       // A shared effect can update callers that have not streamed yet.
       if (shared.effects) this.heldEffects = push(this.heldEffects, shared);
-      if (shared.html) {
-        // Walk the visits in place before their nodes move behind the walker.
-        needsWalk = true;
-        this.writeHTML(shared.html);
-        this.writeScript(shared.scripts);
-      }
-      this.deferredReady = concat(
-        this.deferredReady,
-        shared.takeDeferredReady(),
-      );
+      // Walk the visits in place before their nodes move behind the walker.
+      if (shared.html) needsWalk = true;
+      this.appendOutput(shared);
     }
 
     // Main-stream scopes the pass wrote (its placeholders) serialize before the
