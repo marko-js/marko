@@ -167,9 +167,11 @@ identity/cycles across stream flushes, scopes (`_(id)`), registered factories
 (`_(scopeId, registryId)`, or `_._[registryId](_(scopeId), locals)` for content
 carrying attribute tag `<for>` params), collections, typed/async values, and
 deferred mutations. A `Reference` records the first buffer position and parent/accessor
-path; only reused values claim short ids. Payloads of scopes alone return their
-scopes array; payloads with trailing assignments apply it through the context and
-end in `0`, preventing an arbitrary final value from being mistaken for scopes.
+path. Long strings share an id only within one payload. A later flush or a lazy
+channel writes the string again because the client may have edited its field.
+Payloads of scopes alone return their scopes array. Payloads with trailing
+assignments apply it through the context and end in `0`, preventing an
+arbitrary final value from being mistaken for scopes.
 
 DOM association has two encodings:
 
