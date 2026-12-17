@@ -1,0 +1,4 @@
+<let/row=null/>
+<let/key="a"/>
+<output>${row?.values[key] ?? "none"}</output>
+<button onClick() { row = row ? null : { values: { a: 1 } } }>toggle</button>

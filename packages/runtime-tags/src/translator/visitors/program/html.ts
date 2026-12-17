@@ -185,16 +185,18 @@ export default {
   },
 } satisfies TemplateVisitor<t.Program>;
 
-function replaceNode(node: t.Node) {
-  return replaceBindingReadNode(node) || replaceRegisteredFunctionNode(node);
+function replaceNode(node: t.Node, parent?: t.Node) {
+  return (
+    replaceBindingReadNode(node, parent) || replaceRegisteredFunctionNode(node)
+  );
 }
 
-function replaceBindingReadNode(node: t.Node) {
+function replaceBindingReadNode(node: t.Node, parent?: t.Node) {
   switch (node.type) {
     case "Identifier":
     case "MemberExpression":
     case "OptionalMemberExpression": {
-      return getReadReplacement(node);
+      return getReadReplacement(node, parent);
     }
     case "CallExpression":
     case "OptionalCallExpression": {

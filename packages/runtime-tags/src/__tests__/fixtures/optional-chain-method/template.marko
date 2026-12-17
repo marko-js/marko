@@ -1,0 +1,3 @@
+<let/nav=undefined/>
+<output>${nav?.sent.join("-") ?? "none"}</output>
+<button onClick() { nav = nav ? undefined : { sent: [1, 2] } }>toggle</button>
