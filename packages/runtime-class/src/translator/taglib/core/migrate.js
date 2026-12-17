@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { diagnosticDeprecate } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import withPreviousLocation from "../../util/with-previous-location";
 const kHadAssignment = Symbol();

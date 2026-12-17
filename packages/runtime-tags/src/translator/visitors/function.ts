@@ -1,10 +1,10 @@
-import { types as t } from "@marko/compiler";
 import {
   getEnd,
   getFile,
   getStart,
   withLoc,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { getExprRoot, getFnRoot } from "../util/get-root";
 import { canIgnoreRegister, trackFunction } from "../util/module-registrations";

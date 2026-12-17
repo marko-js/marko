@@ -1,9 +1,9 @@
-import { types as t } from "@marko/compiler";
 import {
   isLoopTag,
   isTransparentTag,
   normalizeTemplateString,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 const KeyManagerLookup = new WeakMap();
 
 /**

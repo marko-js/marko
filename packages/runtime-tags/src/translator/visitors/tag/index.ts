@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { getFile, getTagDef } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { reportAnalyzeError } from "../../util/analyze-errors";
 import { writeBodyStatements } from "../../util/replace-with-statements";

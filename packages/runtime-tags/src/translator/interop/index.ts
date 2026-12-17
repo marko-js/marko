@@ -1,12 +1,13 @@
 import path from "path";
 
-import { type Config, types as t } from "@marko/compiler";
+import type { Config } from "@marko/compiler";
 import {
   getFile,
   resolveRelativePath,
   type TemplateFile,
 } from "@marko/compiler/babel-utils";
 import { generator } from "@marko/compiler/internal/babel";
+import * as t from "@marko/compiler/types";
 
 import * as translate6 from "..";
 import {

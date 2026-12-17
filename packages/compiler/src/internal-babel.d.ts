@@ -20,7 +20,7 @@ export {
   loadPartialConfigAsync,
 } from "@babel/core";
 export { parse, parseExpression } from "@babel/parser";
-export { NodePath } from "../babel-types";
+export { NodePath } from "../dist/traverse";
 export * as types from "../babel-types";
 
 /** Babel's code frame, which also takes the first line's number (`startLine`). */

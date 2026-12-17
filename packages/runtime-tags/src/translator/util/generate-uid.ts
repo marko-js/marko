@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { getProgram } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { isTranslate } from "./get-compile-stage";
 import { insertStatementBefore } from "./replace-with-statements";

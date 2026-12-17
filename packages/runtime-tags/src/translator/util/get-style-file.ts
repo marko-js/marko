@@ -1,6 +1,6 @@
 import path from "path";
 
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 export default function getStyleFile(file: t.BabelFile) {
   const { filename } = file.opts;

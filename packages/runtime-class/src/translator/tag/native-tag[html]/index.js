@@ -1,10 +1,10 @@
-import { types as t } from "@marko/compiler";
 import {
   getTagDef,
   importDefault,
   importNamed,
   normalizeTemplateString,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 import SELF_CLOSING from "self-closing-tags";
 
 import write from "../../util/html-out-write";

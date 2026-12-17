@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   assertAttributesOrArgs,
   getFile,
@@ -8,6 +7,7 @@ import {
   importNamed,
   loadFileForTag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { isEventHandler } from "../../../common/helpers";
 import { ReservedId } from "../../../common/types";

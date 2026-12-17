@@ -1,4 +1,4 @@
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 export type MarkoRootPath = t.NodePath<
   | t.MarkoTag
   | t.MarkoTagBody

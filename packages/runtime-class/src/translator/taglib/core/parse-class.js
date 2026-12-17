@@ -1,9 +1,9 @@
-import { types as t } from "@marko/compiler";
 import {
   diagnosticDeprecate,
   diagnosticError,
   parseExpression,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import getComponentFiles from "../../util/get-component-files";
 

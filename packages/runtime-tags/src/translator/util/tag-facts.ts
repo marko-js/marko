@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { getTagDef } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import type coreTags from "../core";
 import * as ContentType from "./constants/content-type";

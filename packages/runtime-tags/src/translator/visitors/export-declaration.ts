@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { resolveTagImport } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { trackTagImport } from "../util/tag-import";
 import type { TemplateVisitor } from "../util/visitors";

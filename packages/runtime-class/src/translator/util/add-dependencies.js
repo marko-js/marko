@@ -1,12 +1,12 @@
 import path from "path";
 
-import { types as t } from "@marko/compiler";
 import {
   loadFileForImport,
   parseStatements,
   resolveRelativePath,
 } from "@marko/compiler/babel-utils";
 import markoModules from "@marko/compiler/modules";
+import * as t from "@marko/compiler/types";
 import { MagicString } from "magic-string";
 const kEntryState = Symbol();
 const lassoDepPrefix = "package: ";

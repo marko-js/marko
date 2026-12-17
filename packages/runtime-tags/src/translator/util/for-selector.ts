@@ -1,4 +1,4 @@
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 import { type Binding, bindingUtil, getPropertyAlias } from "./bindings";
 import { KIND_NULLISH } from "./evaluate";

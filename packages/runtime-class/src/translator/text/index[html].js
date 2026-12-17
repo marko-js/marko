@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 import write from "../util/html-out-write";
 import withPreviousLocation from "../util/with-previous-location";

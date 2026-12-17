@@ -1,10 +1,10 @@
-import { types as t } from "@marko/compiler";
 import {
   importDefault,
   importNamed,
   loadFileForImport,
   loadFileForTag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 const triggerRegExp = /\s*([\w-]+)\s*([^?|]+?)?\s*(?:\?([^|]*?))?\s*(?:\||$)/g;
 const loadTagsByFile = new WeakMap();

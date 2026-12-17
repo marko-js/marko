@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 import { type Binding, BindingType, getAliasRoot } from "./bindings";
 import { getAccessorProp } from "./get-accessor-enums";

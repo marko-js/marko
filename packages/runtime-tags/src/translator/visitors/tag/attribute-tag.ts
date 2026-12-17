@@ -1,9 +1,9 @@
-import { types as t } from "@marko/compiler";
 import {
   assertNoArgs,
   assertNoVar,
   findParentTag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { BindingType } from "../../util/bindings";
 import { getAttributeTagParent } from "../../util/get-parent-tag";

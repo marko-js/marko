@@ -1,5 +1,5 @@
-import type { types as t } from "@marko/compiler";
 import { isAttributeTag, isTransparentTag } from "@marko/compiler/babel-utils";
+import type * as t from "@marko/compiler/types";
 
 export function getParentTag(tag: t.NodePath<t.MarkoTag>) {
   const parent =

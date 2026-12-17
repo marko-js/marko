@@ -8,12 +8,12 @@ const cwd = path.join(import.meta.dirname, "..");
 // Drop what a previous build left behind so it can't ship in the tarball —
 // notably the per-file output of the old babel build, which included the
 // `dist/babel-utils/index.js` this package no longer points at. The `.d.ts`
-// files are written by `build-babel-types` during `prepare`, well before this
-// runs, so they are kept.
+// files and `types.(m)js` are written by `build-babel-types` during `prepare`,
+// well before this runs, so they are kept.
 const distDir = path.join(cwd, "dist");
 if (fs.existsSync(distDir)) {
   for (const entry of fs.readdirSync(distDir, { withFileTypes: true })) {
-    if (entry.isFile() && entry.name.endsWith(".d.ts")) continue;
+    if (entry.isFile() && /\.d\.ts$|^types\.m?js$/.test(entry.name)) continue;
     fs.rmSync(path.join(distDir, entry.name), { recursive: true, force: true });
   }
 }

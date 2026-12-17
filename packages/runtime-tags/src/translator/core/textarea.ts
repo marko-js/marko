@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { decodeHTML, getFile } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { isValueAttr } from "../util/assert";
 import buildStringExpression from "../util/build-string-expression";

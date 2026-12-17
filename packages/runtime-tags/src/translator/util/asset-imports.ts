@@ -1,5 +1,5 @@
-import type { types as t } from "@marko/compiler";
 import { getFile } from "@marko/compiler/babel-utils";
+import type * as t from "@marko/compiler/types";
 
 declare module "@marko/compiler" {
   export interface MarkoMeta {

@@ -1,10 +1,10 @@
-import { types as t } from "@marko/compiler";
 import {
   assertNoArgs,
   assertNoAttributes,
   assertNoParams,
   importDefault,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import writeHTML from "../../util/html-out-write";
 import writeVDOM from "../../util/vdom-out-write";

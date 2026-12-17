@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 // Joins strings and string expressions into a string literal, a template literal
 // or a lone expression; undefined when there is nothing to join.

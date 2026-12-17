@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   findParentTag,
   getTagDef,
@@ -15,6 +14,7 @@ import {
   resolveRelativePath,
   resolveTagImport,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 import markoPkg from "marko/package.json" with { type: "json" };
 
 import MarkoCDATA from "./cdata";

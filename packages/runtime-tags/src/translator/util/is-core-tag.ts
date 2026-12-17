@@ -1,5 +1,5 @@
-import type { types as t } from "@marko/compiler";
 import { getTagDef } from "@marko/compiler/babel-utils";
+import type * as t from "@marko/compiler/types";
 
 import { getTagName } from "./get-tag-name";
 import runtimeInfo from "./runtime-info";

@@ -1,9 +1,9 @@
 import path from "path";
 
-import type { types as t } from "@marko/compiler";
 import type { TemplateFile } from "@marko/compiler/babel-utils";
 import { codeFrameColumns } from "@marko/compiler/internal/babel";
 import * as markoModules from "@marko/compiler/modules";
+import type * as t from "@marko/compiler/types";
 
 export function buildAggregateError(
   file: t.BabelFile | TemplateFile,

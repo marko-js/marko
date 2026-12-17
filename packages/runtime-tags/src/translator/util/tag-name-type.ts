@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   getFile,
   getProgram,
@@ -10,6 +9,7 @@ import {
   loadFileForTag,
   resolveRelativePath,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 import { distance } from "fastest-levenshtein";
 
 import * as ClassHydration from "../visitors/tag/constants/class-hydration";

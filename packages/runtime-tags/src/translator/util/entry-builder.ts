@@ -1,11 +1,11 @@
 import path from "path";
 
-import { types as t } from "@marko/compiler";
 import {
   getTemplateId,
   resolveRelativePath,
   type TemplateFile,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { getUnusedParamIdentifier } from "./generate-uid";
 import {

@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 import { getExprRoot } from "../util/get-root";
 import { isOutputDOM } from "../util/marko-config";

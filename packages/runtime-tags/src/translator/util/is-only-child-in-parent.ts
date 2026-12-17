@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 import { getParentTag } from "./get-parent-tag";
 import { getNodeContentType } from "./sections";

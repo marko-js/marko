@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 import { getScopeIdIdentifier, getSection } from "../util/sections";
 import type { Binding } from "./bindings";

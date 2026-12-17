@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { getFile, resolveTagImport } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { getEventType, isEventHandler } from "../../common/helpers";
 import type { LoadTrigger } from "../../html/assets";

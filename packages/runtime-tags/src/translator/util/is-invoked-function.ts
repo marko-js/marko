@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 export default function isInvokedFunction(
   expr: t.NodePath<t.Node>,

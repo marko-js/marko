@@ -1,10 +1,10 @@
-import { types as t } from "@marko/compiler";
 import {
   getFile,
   parseBlock,
   parseStatements,
   type Tag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 // The one statement an `<import>` or `<export>` tag holds.
 export function parseSingleStatement(tag: t.NodePath<t.MarkoTag>, msg: string) {

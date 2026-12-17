@@ -1,4 +1,4 @@
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 import { replaceWithStatements } from "../util/replace-with-statements";
 import type { TemplateVisitor } from "../util/visitors";

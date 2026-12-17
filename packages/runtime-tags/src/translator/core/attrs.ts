@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   assertNoArgs,
   assertNoAttributes,
@@ -7,6 +6,7 @@ import {
   diagnosticDeprecate,
   type Tag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { assertNoBodyContent } from "../util/assert";
 import { toConstTag } from "../visitors/program/pre-analyze";

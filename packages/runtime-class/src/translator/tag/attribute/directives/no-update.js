@@ -1,8 +1,8 @@
-import { types as t } from "@marko/compiler";
 import {
   isNativeTag,
   normalizeTemplateString,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 const EMPTY_OBJECT = {};
 
 export default {

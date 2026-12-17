@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 // The class or object property holding the expression that replaces a method.
 export function replaceMethodNode(
