@@ -1,7 +1,7 @@
 import assert from "assert/strict";
 
-import { types as t } from "@marko/compiler";
 import { normalizeTemplateString } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 describe("compiler/babel-utils normalizeTemplateString", () => {
   it("marks only the last element of the template literal as the tail", () => {

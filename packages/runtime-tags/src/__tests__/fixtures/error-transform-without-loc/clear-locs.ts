@@ -1,4 +1,4 @@
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 // Leaves each argument, parameter and attribute named `built` without a
 // source location, as a node a migrator or transform builds is.

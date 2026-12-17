@@ -1,5 +1,6 @@
-import type { MarkoMeta, types as t } from "@marko/compiler";
+import type { MarkoMeta } from "@marko/compiler";
 import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
+import type * as t from "@marko/compiler/types";
 
 import type { CachedFile } from "../util/compile-file";
 

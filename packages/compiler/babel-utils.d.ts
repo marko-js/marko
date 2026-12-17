@@ -1,4 +1,5 @@
-import type { Config, types as t } from "@marko/compiler";
+import type { Config } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 /** An attribute a class API tag declares; only the class API reads these. */
 export interface AttributeDefinition {

@@ -1,7 +1,7 @@
 import assert from "assert/strict";
 
-import { types as t } from "@marko/compiler";
 import { getLoc, getLocRange, withLoc } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 // Only the source and the metadata the line index is cached on are read.
 const file = { code: "ab\ncd", metadata: { marko: {} } };

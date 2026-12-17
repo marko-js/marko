@@ -1,6 +1,7 @@
 import type { ParserOptions } from "@babel/parser";
-import type { Config, types as t } from "@marko/compiler";
+import type { Config } from "@marko/compiler";
 import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
+import type * as t from "@marko/compiler/types";
 
 import type { HookModule } from "../babel-plugin/util/plugin-hooks";
 import type { TaglibLookup } from "../taglib/lookup";

@@ -1,8 +1,9 @@
 import { basename, dirname, join, relative, resolve, sep } from "path";
 
-import { type Config, types as t, type MarkoMeta } from "@marko/compiler";
+import type { Config, MarkoMeta } from "@marko/compiler";
 import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
 import markoModules from "@marko/compiler/modules";
+import * as t from "@marko/compiler/types";
 
 import { buildNodeError } from "../util/build-code-frame";
 import {

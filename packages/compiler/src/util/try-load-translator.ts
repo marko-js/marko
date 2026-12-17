@@ -1,7 +1,7 @@
 import path from "path";
 
-import type { types as t } from "@marko/compiler";
 import markoModules from "@marko/compiler/modules";
+import type * as t from "@marko/compiler/types";
 
 import { globalConfig } from "../config";
 import type { Translator as TaglibTranslator } from "../taglib/lookup";

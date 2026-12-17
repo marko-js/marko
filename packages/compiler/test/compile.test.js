@@ -13,9 +13,9 @@ import {
   getRuntimeEntryFiles,
   getRuntimeVersion,
   taglib,
-  types as t,
 } from "@marko/compiler";
 import { diagnosticError, getFile } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 import * as translator from "@marko/runtime-tags/translator";
 
 const template = path.join(

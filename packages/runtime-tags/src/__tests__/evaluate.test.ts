@@ -4,9 +4,9 @@ import { createRequire } from "module";
 import path from "path";
 
 import * as compiler from "@marko/compiler";
-import { types as t } from "@marko/compiler";
 import { computeNode } from "@marko/compiler/babel-utils";
 import { parseExpression } from "@marko/compiler/internal/babel";
+import * as t from "@marko/compiler/types";
 
 import * as translator from "../translator";
 import evaluate, {

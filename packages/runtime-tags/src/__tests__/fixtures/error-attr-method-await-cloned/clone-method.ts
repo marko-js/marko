@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 // Swaps the method for a copy, which keeps its `loc` but, as Babel's
 // `cloneNode` does, drops `start` and `end`.

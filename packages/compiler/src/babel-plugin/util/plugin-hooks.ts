@@ -1,5 +1,5 @@
 // Utilities for executing multi step compiler hooks (migrators & transformers).
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 type TagPath = t.NodePath<t.MarkoTag>;
 type HookFn = (path: TagPath, types: typeof t) => void;

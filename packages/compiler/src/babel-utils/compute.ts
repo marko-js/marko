@@ -1,4 +1,4 @@
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 // A folded value is whatever the expression evaluates to, so operators apply
 // to it as JavaScript would.

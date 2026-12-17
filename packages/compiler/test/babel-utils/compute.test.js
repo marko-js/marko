@@ -1,8 +1,8 @@
 import assert from "assert/strict";
 
-import { types as t } from "@marko/compiler";
 import { computeNode } from "@marko/compiler/babel-utils";
 import { parseExpression } from "@marko/compiler/internal/babel";
+import * as t from "@marko/compiler/types";
 
 // `computeNode` answers "is this expression a compile-time constant, and what
 // is it worth", so every case is one expression in and one value out.
