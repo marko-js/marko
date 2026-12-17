@@ -1,4 +1,4 @@
-// size: 25736 (min) 9640 (brotli)
+// size: 25738 (min) 9645 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -785,7 +785,7 @@ function _hoist_resume(id, ...path) {
 }
 /** Cloned templates are small, where a TreeWalker's per-step cost dominates. */
 function walk(startNode, walkCodes, branch) {
-  ((currentNode = startNode), walkInternal(0, walkCodes, branch));
+  ((currentNode = startNode), (currentNode = walkInternal(0, walkCodes, branch)));
 }
 function walkInternal(currentWalkIndex, walkCodes, scope) {
   let value,

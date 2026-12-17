@@ -10,8 +10,8 @@
     },
     "components.mjs": {
       "total": {
-        "min": 65850,
-        "brotli": 20639
+        "min": 65852,
+        "brotli": 20528
       },
       "files": {
         "a.marko": 1223,
