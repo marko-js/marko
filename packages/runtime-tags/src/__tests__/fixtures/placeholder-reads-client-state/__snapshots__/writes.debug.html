@@ -4,7 +4,7 @@
 </main>
 <t hidden M_=3><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
       n: 0,
@@ -31,5 +31,5 @@
       "packages/runtime-tags/src/__tests__/fixtures/placeholder-reads-client-state/template.marko_2*content"
       ]
   }]);
-  M._.w()
+  M._.w(1)
 </script>

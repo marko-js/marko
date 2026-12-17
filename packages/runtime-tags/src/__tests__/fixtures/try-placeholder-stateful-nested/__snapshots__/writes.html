@@ -3,7 +3,7 @@
   placeholder</span><!--M_]1 P3 2--><!--M_!3--><!--M_]1 c 3-->
 <t hidden M_=3><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
     d: 0,
@@ -63,5 +63,5 @@
   M._.j.c = _ => {
     _.push("b0 12 a0 11")
   };
-  M._.w()
+  M._.w(1)
 </script>

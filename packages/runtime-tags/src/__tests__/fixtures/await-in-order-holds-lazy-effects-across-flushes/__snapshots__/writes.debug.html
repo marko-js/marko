@@ -2,7 +2,7 @@
 <div id=log></div><button class=a>a:<!>
     0<!--M_$2 #text/2--></button><!--M_$2 #button/0-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/await-in-order-holds-lazy-effects-across-flushes/child.marko": [
       _ => [2, {
@@ -44,15 +44,10 @@
   }]];
   M._.b[
     "ready:packages/runtime-tags/src/__tests__/fixtures/await-in-order-holds-lazy-effects-across-flushes/reordered.marko"
-    ] = [1];
-  M._.j.b = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [9, {
-      input_id: "c",
-      count: 0
-    }]))(M._.b[
-      "ready:packages/runtime-tags/src/__tests__/fixtures/await-in-order-holds-lazy-effects-across-flushes/reordered.marko"
-      ])
-  };
+    ] = [_ => [9, {
+    input_id: "c",
+    count: 0
+  }]];
   M._.w()
 </script>
 
@@ -84,5 +79,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/await-in-order-holds-lazy-effects-across-flushes/child.marko_0_input_id#5 11 packages/runtime-tags/src/__tests__/fixtures/await-in-order-holds-lazy-effects-across-flushes/child.marko_0 11"
     );
-  M._.w()
+  M._.w(1)
 </script>

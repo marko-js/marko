@@ -6,7 +6,7 @@
   class=bump>Bump b</button><!--M_$1 #button/2--><button class=resettle>Same
   items</button><!--M_$1 #button/3-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       items: [{
         id: "a",
@@ -27,5 +27,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/for-unchanged-args-skip-params/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

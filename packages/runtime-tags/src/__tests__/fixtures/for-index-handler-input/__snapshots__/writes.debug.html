@@ -2,7 +2,7 @@
   class=add>add</button><!--M_$1 #button/0--><button>a<!--M_$3 #text/1--></button><!--M_$3 #button/0--><button>b<!--M_$5 #text/1--></button><!--M_$5 #button/0--><!--M_|1 #text/1 4 2-->
 <div id=log></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       items: ["a", "b"]
     }, {
@@ -22,5 +22,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/for-index-handler-input/tags/dismiss-button.marko_0 3 5 packages/runtime-tags/src/__tests__/fixtures/for-index-handler-input/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

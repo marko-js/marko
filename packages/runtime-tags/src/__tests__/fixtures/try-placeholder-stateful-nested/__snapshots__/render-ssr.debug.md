@@ -84,6 +84,8 @@ LOG "destroyed" "inner placeholder"
 LOG "mounted" "inner 0"
 ```
 
+# Update assertReorderReleased
+
 # Update
 ```js
 document.querySelector("button").click();

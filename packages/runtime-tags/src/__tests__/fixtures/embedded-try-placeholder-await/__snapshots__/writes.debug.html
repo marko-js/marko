@@ -3,8 +3,8 @@
   <p>b <!>1<!--Membedded$3 #text/0--></p><!--Membedded#b-->
 </t>
 <script>
-  WALKER_RUNTIME("M")("embedded");
-  M.embedded.b = {
+  WALKER_RUNTIME("Membedded", "embedded", self.M ||= {}, 9);
+  M.embedded.e = {
     "packages/runtime-tags/src/__tests__/fixtures/embedded-try-placeholder-await/template.marko": [
       _ => [1, {
         value: 1,
@@ -17,21 +17,21 @@
       }]
     ]
   };
-  M.embedded.b[
+  M.embedded.e[
     "packages/runtime-tags/src/__tests__/fixtures/embedded-try-placeholder-await/template.marko"
     ].push(
     "packages/runtime-tags/src/__tests__/fixtures/embedded-try-placeholder-await/template.marko_0 1"
     );
   REORDER_RUNTIME(M.embedded);
-  M.embedded.b[
+  M.embedded.e[
     "packages/runtime-tags/src/__tests__/fixtures/embedded-try-placeholder-await/template.marko"
-    ].push(1);
+    ].push("");
   M.embedded.j[3] = _ => {
-    (b => b.splice(b.indexOf(1), 1,
-      "packages/runtime-tags/src/__tests__/fixtures/embedded-try-placeholder-await/template.marko_1_value#0:2/subscribe 3"
-      ))(M.embedded.b[
+    M.embedded.e[
       "packages/runtime-tags/src/__tests__/fixtures/embedded-try-placeholder-await/template.marko"
-      ])
+      ].push(
+      "packages/runtime-tags/src/__tests__/fixtures/embedded-try-placeholder-await/template.marko_1_value#0:2/subscribe 3"
+      )
   };
   M.embedded.w()
 </script>
@@ -40,5 +40,5 @@
 
 <t hidden Membedded=b>x</t>
 <script>
-  M.embedded.w()
+  M.embedded.w(1)
 </script>

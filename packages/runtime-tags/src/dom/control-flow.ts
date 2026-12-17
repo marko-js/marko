@@ -319,10 +319,11 @@ function countAwait(
 }
 
 function completeAwaitCounter(_scope: Scope, awaitCounter: AwaitCounter) {
+  const resume = awaitCounter.m;
   awaitCounter.c();
-  if (awaitCounter.m) {
+  if (resume) {
     const fnScopes = new Map<unknown, Set<Scope>>();
-    const effects = awaitCounter.m([]);
+    const effects = resume([]);
     for (let i = 0; i < pendingEffects.length;) {
       const fn = pendingEffects[i++];
       let scopes = fnScopes.get(fn);
@@ -426,9 +427,14 @@ export function renderCatch(scope: Scope, error?: unknown) {
   } else {
     const owner = tryWithCatch[AccessorProp.Owner]!;
     const placeholderBranch = tryWithCatch[AccessorProp.PlaceholderBranch];
+    const counter = tryWithCatch[AccessorProp.AwaitCounter];
     if (placeholderBranch) {
-      if (tryWithCatch[AccessorProp.AwaitCounter])
-        tryWithCatch[AccessorProp.AwaitCounter].i = 0;
+      if (counter) {
+        // Later chunks can add counts after cancellation. Keep reporting pending
+        // so they neither swap in the discarded body nor queue its effects.
+        counter.c = (_?: never) => 1;
+        counter.m = counter.i = 0;
+      }
       owner[
         AccessorPrefix.BranchScopes + tryWithCatch[AccessorProp.BranchAccessor]
       ] = placeholderBranch;

@@ -5,6 +5,7 @@ import {
   type Template,
   type TemplateInput,
 } from "../common/types";
+import { Embedded } from "./constants/runtime-key";
 import { _content } from "./dynamic-tag";
 import { register } from "./serializer";
 import {
@@ -70,20 +71,6 @@ export function startRender(
       renderId: getDefaultRenderId(template),
       ...$global,
     };
-
-    if (MARKO_DEBUG) {
-      if (!String($global.runtimeId).match(/^[_a-z][_a-z0-9]*$/i)) {
-        throw new Error(
-          `Invalid runtimeId: "${$global.runtimeId}". The runtimeId must start with a letter or underscore and only contain letters, numbers, and underscores.`,
-        );
-      }
-
-      if (!String($global.renderId).match(/^[_a-z][_a-z0-9]*$/i)) {
-        throw new Error(
-          `Invalid renderId: "${$global.renderId}". The renderId must start with a letter or underscore and only contain letters, numbers, and underscores.`,
-        );
-      }
-    }
   } else {
     $global = {
       runtimeId: DEFAULT_RUNTIME_ID,
@@ -100,6 +87,7 @@ export function startRender(
   );
 
   if (template[RendererProp.Embed]) {
+    state.readyKey = Embedded;
     head.render(() =>
       writeWaitReady(template[RendererProp.Id]!, template, input),
     );

@@ -6,7 +6,7 @@
 <div id=f class=b>2<!--M_$7 #text/1--> undefined</div><button>Increment
   default</button><!--M_$1 #button/6-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       count: 0,
       "ClosureScopes:count/8": new Set([_(2), _(3), _(4), _(5), _(6), _(7)])
@@ -36,5 +36,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/param-destructure-dynamic-default/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

@@ -4,7 +4,7 @@
     d || document.head.append(new Range().createContextualFragment(d = h))
   }) => (self.requestIdleCallback || l)(l))(
     `\x3Cscript async type=module src="child.marko.load.mjs">\x3C/script>`);
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
     c: 0
   }]]
@@ -15,5 +15,5 @@
 <span>done</span>
 <script>
   M._.r.push("c0 2");
-  M._.w()
+  M._.w(1)
 </script>

@@ -25,7 +25,7 @@
 <t hidden M_=24><!--M_#h--></t>
 <t hidden M_=27><!--M_#i--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
       n: 0,
@@ -213,5 +213,5 @@
       "packages/runtime-tags/src/__tests__/fixtures/joint-param-group-covers-try-branch-link/tags/child.marko_1*content"
       ]
   }]);
-  M._.w()
+  M._.w(1)
 </script>

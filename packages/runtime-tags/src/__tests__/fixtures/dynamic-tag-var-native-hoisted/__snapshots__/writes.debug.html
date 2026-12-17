@@ -2,7 +2,7 @@
 <p>item 0</p><!--M_(6 #text/0 7-->
 <p>item 1</p><!--M_(10 #text/0 11-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "BranchScopes:#text/0": _(2),
       "BranchScopes:#text/1": [_(6), _(10)]
@@ -36,5 +36,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-var-native-hoisted/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

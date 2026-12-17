@@ -3,7 +3,7 @@
   <div>settled</div>
 </t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
     c: !0,
@@ -19,5 +19,5 @@
 
 <t hidden M_=b><!--M_*4-->loaded</t>
 <script>
-  M._.w()
+  M._.w(1)
 </script>

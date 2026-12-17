@@ -2,7 +2,7 @@
     0<!--M_$4 b--></button><!--M_$4 a--><!--M_]1 P3 2--><!--M_!3--><!--M_]1 a 3-->
 <t hidden M_=3><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
     b: 0,
@@ -32,5 +32,5 @@
   M._.j.b = _ => {
     _.push("a2 5 a3 5")
   };
-  M._.w()
+  M._.w(1)
 </script>

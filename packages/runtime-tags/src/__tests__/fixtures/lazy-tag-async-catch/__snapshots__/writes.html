@@ -1,0 +1,41 @@
+<!--M_[--><!--M_!^b-->
+
+<!-- FLUSH -->
+
+<!--M_!b--><!--M_]1 a 2-->
+<t hidden M_=b><!--M_*2-->
+  <script async type=module src="child.marko.load.mjs"></script>
+  <button>0<!--M_$4 b--></button><!--M_$4 a--><!--M_#c--><!--M_#d-->
+</t>
+<script>
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
+  REORDER_RUNTIME(M._);
+  M._.b = {
+    _a: [_ => [4, {
+      c: 0
+    }]]
+  };
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=c><!--M_*2-->first</t>
+<script>
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<!--M_*-->tail
+
+<!-- FLUSH -->
+
+<t hidden M_=d><!--M_*2-->caught</t>
+<script>
+  M._.b._a.push("");
+  M._.j.d = _ => {
+    M._.b._a.push("a0 4")
+  };
+  M._.w(1)
+</script>

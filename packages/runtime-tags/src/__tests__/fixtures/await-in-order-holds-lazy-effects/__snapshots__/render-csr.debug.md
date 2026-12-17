@@ -35,6 +35,8 @@ INSERT: div
 UPDATE: div::text " " => "0"
 ```
 
+# Update assertResumeReleased
+
 # Update
 ```js
 document.querySelector("button")?.click();

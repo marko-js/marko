@@ -1,7 +1,7 @@
 <button>a<!--M_$6 #text/0--></button><!--M_$5 #button/0--><button>b<!--M_$8 #text/0--></button><!--M_$7 #button/0-->
 <div>outer</div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
       "foo/5": "a"
     }, {
@@ -26,5 +26,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/at-tags-for-loop-param-event-handler-shadowed/tags/my-menu/index.marko_1_item#2 5 7"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

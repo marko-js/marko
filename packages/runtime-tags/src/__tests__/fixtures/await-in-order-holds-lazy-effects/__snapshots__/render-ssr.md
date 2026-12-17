@@ -29,6 +29,8 @@ INSERT: div::text("0")
 LOG "child effect"
 ```
 
+# Update assertResumeReleased
+
 # Update
 ```js
 document.querySelector("button")?.click();

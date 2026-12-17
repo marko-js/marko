@@ -1,6 +1,6 @@
 <select>
   <script>
-    WALKER_RUNTIME("M")("_");
+    WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
     M._.r = [_ => [1, {
       Ea: _(1, "a0"),
       e: "b",
@@ -17,5 +17,5 @@
 <div>b<!--M_$1 c-->:<!>0<!--M_$1 d--></div>
 <script>
   M._.r.push("a1 1");
-  M._.w()
+  M._.w(1)
 </script>

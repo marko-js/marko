@@ -37,6 +37,8 @@ INSERT: div
 UPDATE: div::text@5 "" => "1"
 ```
 
+# Update assertResumeReleased
+
 # Update
 ```js
 document.querySelector("#o").click();

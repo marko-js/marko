@@ -2,7 +2,7 @@
 <t hidden M_=3><!--M_[--><!--M_!^b--><!--M_#c--><!--M_!b--><!--M_]3 #text/0 4-->
 </t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.w()
 </script>
@@ -24,4 +24,6 @@
 
 <!-- FLUSH -->
 
-<!--M_*-->done
+<!--M_*-->done<script>
+  M._.w(1)
+</script>

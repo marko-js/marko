@@ -2,7 +2,7 @@
 <div>abc<!--M_$2 a--></div>
 <div>ad</div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     h: "b",
     b: _(2)
@@ -10,5 +10,5 @@
     e: "a",
     g: "c"
   }], "a0 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

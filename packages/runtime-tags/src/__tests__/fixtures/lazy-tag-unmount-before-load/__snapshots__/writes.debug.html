@@ -1,7 +1,7 @@
 <button>Toggle</button><!--M_$1 #button/0--><!--M_[--><!--M_[--><!--M_!^4-->loading<!--M_!4--><!--M_]2 #text/0 4--><!--M_]1 #text/1 2-->
 <t hidden M_=4><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
       show: !0
@@ -24,17 +24,17 @@
   }]);
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-unmount-before-load/child.marko": [
-      1
+      _ => [7, {
+        "#ClosestBranchId": 4
+      }]
     ]
   };
   M._.j.b = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [7, {
-        "#ClosestBranchId": 4
-      }],
-      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-unmount-before-load/child.marko_0 7"
-      ))(M._.b[
+    M._.b[
       "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-unmount-before-load/child.marko"
-      ])
+      ].push(
+      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-unmount-before-load/child.marko_0 7"
+      )
   };
-  M._.w()
+  M._.w(1)
 </script>

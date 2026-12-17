@@ -11,12 +11,12 @@
     "A lazy load trigger could not find an element matching \"body\". The module was loaded immediately."
     ), l())))(
     `\x3Cscript async type=module src="child.marko.load.mjs">\x3C/script>`);
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       value: 0,
       "#childScope/2": _(2)
     }],
     "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-event-attrs-update/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

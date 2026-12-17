@@ -4,7 +4,7 @@
 <div id=inner>0<!--F#1--><span>deep body</span><!--F/--></div>
 <!--M/--><!--Ms]1 #text/2 2--><!--F/--><!--M/-->
 <script>
-  WALKER_RUNTIME("M")("s");
+  VISITS_RUNTIME("Ms", "s", self.M ||= {}, 2);
   M.s.r = [_ => [1, {
       m5c: "s0-1",
       "ConditionalRenderer:#text/2": _._[
@@ -23,7 +23,7 @@
     }],
     "$compat_setScope 3 $compat_setScope 1 $compat_setScope 2 packages/runtime-tags/src/__tests__/fixtures-interop/interop-content-event-tags-to-class/components/tags-mid.marko_0 1 $compat_setScope 1 1"
   ];
-  M.s.w();
+  M.$?.("s")();
   $MC = (window.$MC || []).concat({
     "w": [
       ["s0", 0, {}, {

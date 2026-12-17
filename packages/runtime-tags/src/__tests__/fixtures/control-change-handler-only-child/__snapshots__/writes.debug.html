@@ -1,6 +1,6 @@
 <p>a</p><input><!--M_$2 #input/1--><span>0<!--M_$2 #text/2--></span>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
       "ControlledHandler:#input/1": _(2,
         "packages/runtime-tags/src/__tests__/fixtures/control-change-handler-only-child/tags/child.marko_0/valueChange"
@@ -9,5 +9,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/control-change-handler-only-child/tags/child.marko_0 2"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

@@ -2,6 +2,7 @@ import {
   _el_read_error,
   _hoist_read_error,
   assertValidContent,
+  assertValidId,
 } from "../common/errors";
 import { classAPIRenderer, hasKeys } from "../common/helpers";
 import { PLACEHOLDER_DISMISS_REGISTER_ID } from "../common/meta";
@@ -22,6 +23,7 @@ import * as RuntimeKey from "./constants/runtime-key";
 import { _escape, _unescaped } from "./content";
 import {
   REORDER_RUNTIME_CODE,
+  VISITS_RUNTIME_CODE,
   WALKER_RUNTIME_CODE,
 } from "./inlined-runtimes.debug";
 import {
@@ -672,11 +674,10 @@ export class State implements Channel {
   public tagId = 1;
   public scopeId = 1;
   public reorderId = 1;
-  public readyGate = 1;
   public hasWrittenGlobals = false;
   public needsWalkerRuntime = false;
   public hasWalkerRuntime = false;
-  public hasWrittenReady = false;
+  public readyKey: RuntimeKey = RuntimeKey.Ready;
   public hasReorderRuntime = false;
   public hasWrittenResume = false;
   public walkOnNextFlush = false;
@@ -697,6 +698,10 @@ export class State implements Channel {
   public scopeReason: GroupMask;
   public $global: $Global & { renderId: string; runtimeId: string };
   constructor($global: $Global & { renderId: string; runtimeId: string }) {
+    if (MARKO_DEBUG) {
+      assertValidId("runtimeId", $global.runtimeId);
+      assertValidId("renderId", $global.renderId);
+    }
     this.$global = $global;
     if ($global.cspNonce) {
       this.nonceAttr = " nonce" + attrAssignment($global.cspNonce);
@@ -717,10 +722,6 @@ export class State implements Channel {
     }
 
     return pending ? html : html + this.trailerHTML;
-  }
-
-  walkScript() {
-    return this.runtimePrefix + RuntimeKey.Walk + "()";
   }
 
   // How a flush's resume data joins what its channel holds.
@@ -759,14 +760,18 @@ export class State implements Channel {
   }
 
   // Installs the walker runtime and opens this render's data.
-  runtimeScript() {
+  runtimeScript(singleFlush: boolean) {
+    const { runtimeId, renderId } = this.$global;
+    // An embed can stream its first visits before it has a ready payload.
+    const openEmbed = this.readyKey === RuntimeKey.Embedded && !this.readyIds;
+    if (openEmbed) this.readyIds = new Set();
+    // Passing the prefix saves five bytes on completed pages with default ids.
+    // Each extra character in either id costs one byte per response.
+    const prefix = this.commentPrefix;
     return (
-      WALKER_RUNTIME_CODE +
-      '("' +
-      this.$global.runtimeId +
-      '")("' +
-      this.$global.renderId +
-      '")'
+      (singleFlush ? VISITS_RUNTIME_CODE : WALKER_RUNTIME_CODE) +
+      `("${prefix}","${renderId}",self.${runtimeId}||={},${prefix.length})` +
+      (openEmbed ? ";" + this.runtimePrefix + this.readyKey + "={}" : "")
     );
   }
 
@@ -812,19 +817,18 @@ export class State implements Channel {
 
   readyScript(id: string, resumes: string) {
     const readyKey = toObjectKey(id);
-    if (this.readyIds?.has(id)) {
-      return this.readyAccess(readyKey) + ".push(" + resumes + ")";
-    }
-
-    (this.readyIds ||= new Set()).add(id);
-    if (this.hasWrittenReady) {
+    if (this.readyIds) {
+      if (this.readyIds.has(id)) {
+        return this.readyAccess(readyKey) + ".push(" + resumes + ")";
+      }
+      this.readyIds.add(id);
       return this.readyAccess(readyKey) + "=[" + resumes + "]";
     }
 
-    this.hasWrittenReady = true;
+    (this.readyIds = new Set()).add(id);
     return (
       this.runtimePrefix +
-      RuntimeKey.Ready +
+      this.readyKey +
       "={" +
       readyKey +
       ":[" +
@@ -834,7 +838,7 @@ export class State implements Channel {
   }
 
   readyAccess(readyKey: string) {
-    return this.runtimePrefix + RuntimeKey.Ready + toAccess(readyKey);
+    return this.runtimePrefix + this.readyKey + toAccess(readyKey);
   }
 
   nextReorderId() {
@@ -964,6 +968,8 @@ export class Chunk {
   // The branch its reorder's content joins when its id does not name it: a
   // `@catch`'s try branch, or the branch around a hole in another reorder.
   public reorderBranch = 0;
+  // Lazy effects wait for both the in-order stream and this reorder's holes.
+  public reorderHold?: { pending: number; ready: Opt<Chunk> };
   public deferredReady: Opt<Chunk> = null;
   // Effects held for the in-order content this chunk heads, in stream order, on
   // chunks of the boundary each came from, so a `@catch` drops only its own.
@@ -1272,7 +1278,7 @@ export class Chunk {
 
   flushReadyScripts(
     boundary: Boundary,
-    reservations?: string[],
+    readyBatches?: string[],
     holdEffects?: boolean,
   ) {
     const { channel } = this;
@@ -1285,7 +1291,7 @@ export class Chunk {
         if (chunk.boundary.aborted) continue;
         scripts = concatScripts(
           scripts,
-          chunk.flushReadyScripts(boundary, reservations, holdEffects),
+          chunk.flushReadyScripts(boundary, readyBatches, holdEffects),
         );
         // Effects held for in-order content flush with a later pass.
         if (chunk.effects || chunk.deferredReady) {
@@ -1306,26 +1312,21 @@ export class Chunk {
       if (effects) this.effects = this.lastEffect = "";
       if (resumes || effects) {
         state.needsWalkerRuntime = true;
-        const batch = concatSequence(
-          readyBatch(state, channel, deps, resumes),
-          effects && `"${effects}"`,
-        );
-        if (reservations) {
-          // Main-stream gates reserve ready-batch order until reorders arrive.
-          const gate = state.readyGate++;
-          reservations.push(state.readyScript(readyId, gate + ""));
+        const data = readyBatch(state, channel, deps, resumes);
+        const effect = effects && '"' + effects + '"';
+        if (readyBatches) {
+          // An effect-only batch still opens the channel before the swap.
+          readyBatches.push(state.readyScript(readyId, data || '""'));
+          if (effect)
+            scripts = concatScripts(
+              scripts,
+              state.readyScript(readyId, effect),
+            );
+        } else {
           scripts = concatScripts(
             scripts,
-            "(b=>b.splice(b.indexOf(" +
-              gate +
-              "),1," +
-              batch +
-              "))(" +
-              state.readyAccess(toObjectKey(readyId)) +
-              ")",
+            state.readyScript(readyId, concatSequence(data, effect)),
           );
-        } else {
-          scripts = concatScripts(scripts, state.readyScript(readyId, batch));
         }
       }
       scripts = concatScripts(scripts, chunkScripts);
@@ -1336,7 +1337,7 @@ export class Chunk {
 
   // Takes the render's root boundary: a `<try>` body chunk's own may settle or
   // abort before the async values serialized in its flush do.
-  flush(boundary: Boundary) {
+  flush(boundary: Boundary, ownsStream = false) {
     const { state } = boundary;
     const { runtimePrefix } = state;
     let needsWalk = state.walkOnNextFlush;
@@ -1384,18 +1385,20 @@ export class Chunk {
       html = state.mark(ResumeSymbol.ReorderStart, "") + html;
     }
 
-    if (state.needsWalkerRuntime && !state.hasWalkerRuntime) {
-      state.hasWalkerRuntime = true;
-      scripts = concatScripts(scripts, state.runtimeScript());
-    }
-
-    scripts = concatScripts(scripts, readyResumeScripts);
-
     if (effects) {
       needsWalk = true;
       flushSerializerGlobals(boundary);
       state.resumes = concatSequence(state.resumes, '"' + effects + '"');
     }
+
+    let singleFlush = false;
+    if (state.needsWalkerRuntime && !state.hasWalkerRuntime) {
+      state.hasWalkerRuntime = true;
+      singleFlush = ownsStream && !boundary.count && !state.writeReorders;
+      scripts = concatScripts(scripts, state.runtimeScript(singleFlush));
+    }
+
+    scripts = concatScripts(scripts, readyResumeScripts);
 
     let reordered = "";
 
@@ -1416,7 +1419,10 @@ export class Chunk {
         const { reorderId, reorderBranch } = reorderedChunk;
         // The client adopts what this reorder streams into this branch.
         const rootBranch = reorderBranch || +reorderId!;
-        const readyReservations: string[] = [];
+        const readyBatches: string[] = [];
+        let hold = reorderedChunk.reorderHold;
+        if (hold) hold.pending--;
+        let heldReady: Opt<Chunk>;
         let reorderHTML = "";
         let reorderEffects = "";
         // While in-order content holds them, one boundary's effects at a time.
@@ -1433,16 +1439,14 @@ export class Chunk {
           cur.queueDeferredReorder();
           cur.deferOwnReady();
           const { next } = cur;
-          // Reorder-ready batches fill slots reserved by the main stream.
+          // Emit ready data in serialization order. Effects and asset
+          // triggers stay with the DOM until the swap.
           const readyResumeScripts = cur.flushReadyScripts(
             boundary,
-            readyReservations,
+            readyBatches,
             this.async,
           );
-          this.deferredReady = concat(
-            this.deferredReady,
-            cur.takeDeferredReady(),
-          );
+          heldReady = concat(heldReady, cur.takeDeferredReady());
           cur.consumed = true;
           reorderHTML += cur.html;
           if (this.async && cur.effects && cur.boundary !== effectsBoundary) {
@@ -1459,6 +1463,10 @@ export class Chunk {
           );
 
           if (cur.async) {
+            if (this.async) {
+              cur.reorderHold = hold ||= { pending: 0, ready: null };
+              hold.pending++;
+            }
             reorderHTML += state.mark(
               Mark.ReorderMarker,
               (cur.reorderId = state.nextReorderId()),
@@ -1477,6 +1485,26 @@ export class Chunk {
           cur = next;
         }
 
+        if (hold) {
+          hold.ready = concat(hold.ready, heldReady);
+          heldReady = hold.pending ? null : hold.ready;
+        }
+        if (heldReady) {
+          if (this.async) {
+            this.deferredReady = concat(this.deferredReady, heldReady);
+          } else {
+            // An aborted hole still closes the reorder for its surviving siblings.
+            for (const chunk of toArray(heldReady)) {
+              if (!chunk.boundary.aborted) {
+                reorderScripts = concatScripts(
+                  reorderScripts,
+                  chunk.flushReadyScripts(boundary, readyBatches),
+                );
+              }
+            }
+          }
+        }
+
         if (reorderEffects) {
           if (this.async) {
             holdReorderEffects(this, effectsBoundary, reorderEffects);
@@ -1489,8 +1517,8 @@ export class Chunk {
           }
         }
 
-        for (const reservation of readyReservations) {
-          reordered = concatScripts(reordered, reservation);
+        for (const batch of readyBatches) {
+          reordered = concatScripts(reordered, batch);
         }
 
         reordered = concatScripts(
@@ -1529,8 +1557,18 @@ export class Chunk {
     // Reordered scripts follow the resume data they push after.
     scripts = concatScripts(scripts, reordered);
 
-    if (needsWalk) {
-      scripts = concatScripts(scripts, state.walkScript());
+    // A class interop flush can be followed by more chunks from its outer stream.
+    // Even a final chunk with no effects must release an earlier walk.
+    const pending = ownsStream ? boundary.count : 1;
+    if (needsWalk || (!pending && state.hasWalkerRuntime)) {
+      scripts = concatScripts(
+        scripts,
+        // A completed render can register and resume in one call once all
+        // its data is written. An entry that arrives later finds it in init.
+        singleFlush
+          ? state.$global.runtimeId + '.$?.("' + state.$global.renderId + '")()'
+          : runtimePrefix + RuntimeKey.Walk + (pending ? "()" : "(1)"),
+      );
     }
 
     this.html = html;
@@ -1542,7 +1580,7 @@ export class Chunk {
 
   flushHTML(boundary: Boundary) {
     const { state } = boundary;
-    this.flush(boundary);
+    this.flush(boundary, true);
     const { html, scripts } = this;
     this.html = this.scripts = "";
     return state.joinFlush(html, scripts, boundary.count);

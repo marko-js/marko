@@ -12,6 +12,22 @@ import {
 
 export const lowercaseOnAttrReg = /^on[a-z]/;
 
+// Both ids are property names in the inline resume script. A registry
+// lookup must never resolve to a property inherited from Object.prototype.
+export function getIdError(name: "runtimeId" | "renderId", id: unknown) {
+  if (typeof id !== "string" || !/^[_a-z][_a-z0-9]*$/i.test(id)) {
+    return `Invalid ${name}: "${id}". The ${name} must start with a letter or underscore and only contain letters, numbers, and underscores.`;
+  }
+  if (id in Object.prototype) {
+    return `Invalid ${name}: "${id}". Choose a name that is not a property of Object.prototype.`;
+  }
+}
+
+export function assertValidId(name: "runtimeId" | "renderId", id: unknown) {
+  const error = getIdError(name, id);
+  if (error) throw new Error(error);
+}
+
 export function assertValidAttrValue(name: string, value: unknown) {
   if (value && typeof value !== "string" && lowercaseOnAttrReg.test(name)) {
     throw new Error(

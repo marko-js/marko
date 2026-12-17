@@ -1,4 +1,4 @@
-// size: 25784 (min) 9645 (brotli)
+// size: 25736 (min) 9640 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -43,7 +43,13 @@ let walkNextSibling = (_) => (currentNode = currentNode.nextSibling || currentNo
 let _resumed = {};
 let curRenders;
 let embedRenders;
-let readyIds;
+let readyIds = {};
+let initEmbedded = /* @__PURE__ */ ((_) => (
+  (embedRenders = /* @__PURE__ */ new Map()),
+  (readyId, runtimeId) => {
+    (ready(readyId), init(runtimeId, 1));
+  }
+))();
 let isResuming;
 let _html = /*@__PURE__*/ withDynamicHtml(function (scope, value, accessor) {
   let prevValue = scope["R" + accessor];
@@ -824,267 +830,228 @@ function walkInternal(currentWalkIndex, walkCodes, scope) {
     } else storedMultiplier = currentMultiplier * 10 + value - 117;
 }
 function ready(readyId) {
-  ((readyIds ||= {})[readyId]?.forEach((resolve) => resolve()), (readyIds[readyId] = 1));
-  for (let renderId in curRenders) runResumeEffects(curRenders[renderId]);
+  (readyIds[readyId]?.forEach((resolve) => resolve()), (readyIds[readyId] = 1));
+  for (let id in curRenders) curRenders[id].m?.();
 }
 function readyFailed(readyId) {}
-function onReady(readyId, resolve) {
-  return (readyIds ||= {})[readyId] === 1 || !(readyIds[readyId] ||= []).push(resolve);
-}
-function initEmbedded(readyId, runtimeId) {
-  (embedRenders ||
-    ((embedRenders = /* @__PURE__ */ new Map()),
-    new MutationObserver((_) => {
-      for (let [anchor, [renderId, scopes]] of embedRenders)
-        if (!anchor.isConnected) {
-          (embedRenders.delete(anchor), delete curRenders[renderId]);
-          for (let id in scopes) destroyScope(scopes[id]);
-        }
-    }).observe(document, {
-      childList: !0,
-      subtree: !0,
-    })),
-    ready(readyId),
-    init(runtimeId));
-}
-function init(runtimeId = "M") {
-  if (curRenders) return;
-  let renders = self[runtimeId],
-    defineRuntime = (desc) => Object.defineProperty(self, runtimeId, desc),
-    initRuntime = (renders) =>
-      defineRuntime({
-        value: (curRenders = (renderId) => {
-          let render = (curRenders[renderId] = renders[renderId] || renders(renderId)),
-            walk = render.w,
-            scopeLookup = {},
-            pending = [],
-            getScope = (id) =>
-              scopeLookup[id] || (+id ? initScope((scopeLookup[id] = { L: +id })) : initGlobal()),
-            initGlobal = (_) =>
-              (scopeLookup[0] ||= {
-                runtimeId,
+function init(runtimeId = "M", embed) {
+  if ((embedRenders && !embed && !readyIds[""] && ready(""), curRenders)) return;
+  curRenders = self[runtimeId] ||= {};
+  let ids = Object.keys(curRenders);
+  curRenders.$ = initRender;
+  for (let renderId of ids) initRender(renderId)();
+  function initRender(renderId) {
+    let render = curRenders[renderId],
+      scopeLookup = {
+        0: {
+          runtimeId,
+          renderId,
+        },
+      },
+      pending = [],
+      trackOwner = (scope = visitScope) => {
+        (branchesEnabled || embedRenders) &&
+          pending[pending.length - 1] !== scope &&
+          pending.push(scope);
+      },
+      getScope = (id) => scopeLookup[+id || 0] || initScope(+id),
+      initScope = (id, scope = {}) => (
+        (scopeLookup[id] = scope),
+        (scope.L = id),
+        (scope.H ??= 1),
+        (scope.$ = scopeLookup[0]),
+        branchesEnabled && scope.G && (scope.F = getScope(scope.G)),
+        scope
+      ),
+      serializeContext = (partials, registryId) => {
+        if (!Array.isArray(partials))
+          return registryId ? _resumed[registryId](getScope(partials)) : getScope(partials);
+        let scopeId = 0;
+        for (let partial of partials)
+          typeof partial == "number"
+            ? (scopeId += partial)
+            : (scopeLookup[scopeId] && (partial = Object.assign(scopeLookup[scopeId], partial)),
+              scopeId && initScope(scopeId, partial),
+              scopeId++);
+      },
+      createVisitBranches =
+        (
+          branchScopesStack = [],
+          branchStarts = [],
+          curBranchScopes,
+          reorderBranch,
+          reorderDepth = 0,
+        ) =>
+        (
+          branchId,
+          branch,
+          endedBranches,
+          accessor,
+          nodeAccessor,
+          singleNode,
+          parent = visit.parentNode,
+          startVisit = visit,
+        ) => {
+          if (visitType === "*") {
+            for (; reorderBranch && pending.length >= reorderDepth;)
+              adopt(pending.pop(), reorderBranch);
+            (reorderBranch = +lastToken && visitScope) &&
+              (reorderDepth = pending.push(reorderBranch));
+          } else {
+            for (
+              visitType !== "[" &&
+              ((visitScope[nextToken()] = visitType === ")" || visitType === "}" ? parent : visit),
+              (accessor = "A" + (nodeAccessor = lastToken)),
+              (singleNode = visitType !== "]" && visitType !== ")"),
+              nextToken());
+              (branchId = +lastToken);
+            ) {
+              if (
+                ((endedBranches = push(endedBranches, (branch = getScope(branchId)))),
+                setParentBranch(branch, branch.F),
+                (branch.O = render.p?.[branchId])?.i && (branch.O.m = render.m),
+                singleNode)
+              ) {
+                for (
+                  ;
+                  startVisit.previousSibling &&
+                  (startVisit = startVisit.previousSibling).nodeType > 1;
+                );
+                ((branch._ ??= visitScope),
+                  (branch.K = branch.S = startVisit),
+                  visitType === "(" && (branch.a = startVisit));
+              } else
+                ((branch.C = nodeAccessor),
+                  (curBranchScopes = push(curBranchScopes, branch)),
+                  accessor &&
+                    ((visitScope[accessor] = curBranchScopes),
+                    forEach(curBranchScopes, (scope) => (scope._ ??= visitScope)),
+                    (curBranchScopes = branchScopesStack.pop())),
+                  (startVisit = branchStarts.pop()),
+                  parent !== startVisit.parentNode && parent.prepend(startVisit),
+                  (branch.S = startVisit),
+                  (branch.K =
+                    visit.previousSibling === startVisit
+                      ? startVisit
+                      : parent.insertBefore(new Text(), visit)));
+              for (; pending[pending.length - 1]?.L >= branchId;) adopt(pending.pop(), branch);
+              nextToken();
+            }
+            (forEach(endedBranches, trackOwner),
+              singleNode &&
+                endedBranches &&
+                (visitScope[accessor] = Array.isArray(endedBranches)
+                  ? endedBranches.reverse()
+                  : endedBranches),
+              visitType === "["
+                ? (endedBranches ||
+                    (branchScopesStack.push(curBranchScopes), (curBranchScopes = void 0)),
+                  branchStarts.push(visit))
+                : trackOwner());
+          }
+        },
+      nextToken = (_) =>
+        (lastToken = visitText.slice(
+          lastTokenIndex,
+          (lastTokenIndex = visitText.indexOf(" ", lastTokenIndex) + 1 || visitText.length + 1) - 1,
+        )),
+      channels,
+      processResumes = (resumes, effects) => {
+        let i = 0,
+          serialized;
+        for (; i < resumes.length; i++)
+          if (((serialized = resumes[i]), typeof serialized == "string"))
+            for (lastTokenIndex = 0, visitText = serialized; nextToken();)
+              /\D/.test(lastToken)
+                ? (lastEffect = _resumed[lastToken])
+                : effects.push(lastEffect, getScope(lastToken));
+          else if (embedRenders && typeof serialized == "object") {
+            i && resumes.copyWithin(0, i);
+            break;
+          } else (serialized = serialized(serializeContext)) && serializeContext(serialized);
+        return ((resumes.length -= i), i);
+      },
+      lastEffect,
+      visit,
+      visitText,
+      visitType,
+      visitScope,
+      lastToken,
+      lastTokenIndex,
+      visitBranches,
+      htmlStart,
+      embedAnchor,
+      resume = (effects) => {
+        render.r && processResumes(render.r, effects);
+        let retained = 0,
+          waiting;
+        if (embedRenders && (channels = render.b || render.e))
+          for (let retry = 1; retry;) {
+            retry = waiting = 0;
+            for (let readyId in channels) {
+              let resumes = channels[readyId];
+              (resumes.length && readyIds[readyId] === 1 && processResumes(resumes, effects),
+                (waiting += resumes.length));
+            }
+          }
+        for (visit of render.v)
+          ((lastTokenIndex = render.i.length),
+            (visitText = visit.data),
+            (visitType = visitText[lastTokenIndex++]),
+            (visitScope = getScope(nextToken())),
+            dynamicHtmlEnabled && visitType > "%" && visitType <= "'"
+              ? visitType === "&"
+                ? (htmlStart = visit)
+                : ((visitScope[nextToken()] = htmlStart),
+                  (visitScope["H" + lastToken] = visit),
+                  trackOwner())
+              : branchesEnabled && visitType > "'"
+                ? (visitBranches ||= createVisitBranches())()
+                : embedRenders && channels && visitType > "%"
+                  ? (render.v[retained++] = visit)
+                  : ((visitScope[nextToken()] =
+                      visitType === "%"
+                        ? visit.parentNode.insertBefore(new Text(), visit)
+                        : visit.previousSibling),
+                    trackOwner()),
+            embedRenders &&
+              render.e &&
+              !embedAnchor &&
+              visit.parentNode &&
+              (embedRenders.size ||
+                new MutationObserver(removeEmbeds).observe(document, {
+                  childList: !0,
+                  subtree: !0,
+                }),
+              embedRenders.set((embedAnchor = visit.parentNode.insertBefore(new Text(), visit)), [
                 renderId,
-              }),
-            initScope = (scope) => (
-              (scope.H ??= 1),
-              (scope.$ = initGlobal()),
-              branchesEnabled && scope.G && (scope.F = getScope(scope.G)),
-              scope
-            ),
-            applyScopes = (partials) => {
-              let scopeId = partials[0];
-              for (let i = 1; i < partials.length; i++) {
-                let partial = partials[i];
-                typeof partial == "number"
-                  ? (scopeId += partial)
-                  : (scopeId
-                      ? initScope(
-                          Object.assign(
-                            (scopeLookup[scopeId] ||= ((partial.L = scopeId), partial)),
-                            partial,
-                          ),
-                        )
-                      : Object.assign(initGlobal(), partial),
-                    scopeId++);
-              }
-            },
-            serializeContext = (data, registryId) =>
-              typeof data == "number"
-                ? registryId
-                  ? _resumed[registryId](getScope(data))
-                  : getScope(data)
-                : applyScopes(data),
-            createVisitBranches =
-              (
-                branchScopesStack = [],
-                branchStarts = [],
-                curBranchScopes,
-                reorderBranch,
-                reorderDepth = 0,
-                adopt = (scope, branch) =>
-                  scope.F === scope
-                    ? scope !== branch && setParentBranch(scope, branch)
-                    : (scope.F = branch),
-              ) =>
-              (
-                branchId,
-                branch,
-                endedBranches,
-                accessor,
-                nodeAccessor,
-                singleNode,
-                parent = visit.parentNode,
-                startVisit = visit,
-              ) => {
-                if (visitType === "*") {
-                  for (; reorderBranch && pending.length >= reorderDepth;)
-                    adopt(pending.pop(), reorderBranch);
-                  (reorderBranch = +lastToken && visitScope) &&
-                    (reorderDepth = pending.push(reorderBranch));
-                } else {
-                  for (
-                    visitType !== "[" &&
-                    ((visitScope[nextToken()] =
-                      visitType === ")" || visitType === "}" ? parent : visit),
-                    (accessor = "A" + (nodeAccessor = lastToken)),
-                    (singleNode = visitType !== "]" && visitType !== ")"),
-                    nextToken());
-                    (branchId = +lastToken);
-                  ) {
-                    if (
-                      ((endedBranches ||= []).push((branch = getScope(branchId))),
-                      setParentBranch(branch, branch.F),
-                      (branch.O = render.p?.[branchId]) && (branch.O.m = render.m),
-                      singleNode)
-                    ) {
-                      for (
-                        ;
-                        startVisit.previousSibling &&
-                        (startVisit = startVisit.previousSibling).nodeType > 1;
-                      );
-                      ((branch._ ??= visitScope),
-                        (branch.K = branch.S = startVisit),
-                        visitType === "(" && (branch.a = startVisit));
-                    } else
-                      ((branch.C = nodeAccessor),
-                        (curBranchScopes = push(curBranchScopes, branch)),
-                        accessor &&
-                          ((visitScope[accessor] = curBranchScopes),
-                          forEach(curBranchScopes, (scope) => (scope._ ??= visitScope)),
-                          (curBranchScopes = branchScopesStack.pop())),
-                        (startVisit = branchStarts.pop()),
-                        parent !== startVisit.parentNode && parent.prepend(startVisit),
-                        (branch.S = startVisit),
-                        (branch.K =
-                          visit.previousSibling === startVisit
-                            ? startVisit
-                            : parent.insertBefore(new Text(), visit)));
-                    for (; pending.at(-1)?.L >= branchId;) adopt(pending.pop(), branch);
-                    nextToken();
-                  }
-                  if (endedBranches) {
-                    for (let ended of endedBranches) pending.push(ended);
-                    singleNode &&
-                      (visitScope[accessor] =
-                        endedBranches.length > 1 ? endedBranches.reverse() : endedBranches[0]);
-                  }
-                  visitType === "["
-                    ? (endedBranches ||
-                        (branchScopesStack.push(curBranchScopes), (curBranchScopes = void 0)),
-                      branchStarts.push(visit))
-                    : pending.push(visitScope);
-                }
-              },
-            nextToken = (_) =>
-              (lastToken = visitText.slice(
-                lastTokenIndex,
-                (lastTokenIndex =
-                  visitText.indexOf(" ", lastTokenIndex) + 1 || visitText.length + 1) - 1,
-              )),
-            processResumes = (resumes = [], effects) => {
-              let i = 0;
-              for (; i < resumes.length; i++) {
-                let serialized = resumes[i];
-                if (typeof serialized == "string")
-                  for (lastTokenIndex = 0, visitText = serialized; nextToken();)
-                    /\D/.test(lastToken)
-                      ? (lastEffect = _resumed[lastToken])
-                      : effects.push(lastEffect, getScope(lastToken));
-                else if (readyIds && typeof serialized != "function") {
-                  if (
-                    typeof serialized == "number" ||
-                    !Object.keys(serialized).every(
-                      (dep) => readyIds[dep] === 1 && (render.b[dep]?.n || 0) >= serialized[dep],
-                    )
-                  )
-                    break;
-                } else
-                  (readyIds && (resumes.n = (resumes.n || 0) + 1),
-                    (serialized = serialized(serializeContext)) && applyScopes(serialized));
-              }
-              return (resumes.splice(0, i), i);
-            },
-            lastEffect,
-            visits,
-            visit,
-            visitText,
-            visitType,
-            visitScope,
-            lastToken,
-            lastTokenIndex,
-            visitBranches,
-            htmlStart,
-            embedAnchor;
-          return (
-            (serializeContext._ = _resumed),
-            (render.m = (effects) => {
-              if ((processResumes(render.r, effects), readyIds && render.b))
-                for (let progress = 1; progress;) {
-                  progress = 0;
-                  for (let readyId in readyIds) {
-                    let resumes = readyIds[readyId] === 1 && render.b[readyId];
-                    resumes && processResumes(resumes, effects) && (progress = 1);
-                  }
-                }
-              let retained = 0;
-              for (visit of (visits = render.v))
-                ((lastTokenIndex = render.i.length),
-                  (visitText = visit.data),
-                  (visitType = visitText[lastTokenIndex++]),
-                  (visitScope = getScope(nextToken())),
-                  dynamicHtmlEnabled && visitType > "%" && visitType <= "'"
-                    ? visitType === "&"
-                      ? (htmlStart = visit)
-                      : ((visitScope[nextToken()] = htmlStart),
-                        (visitScope["H" + lastToken] = visit),
-                        branchesEnabled &&
-                          pending[pending.length - 1] !== visitScope &&
-                          pending.push(visitScope))
-                    : branchesEnabled && visitType > "'"
-                      ? (visitBranches ||= createVisitBranches())()
-                      : ((visitScope[nextToken()] =
-                          visitType === "%"
-                            ? visit.parentNode.insertBefore(new Text(), visit)
-                            : visit.previousSibling),
-                        branchesEnabled &&
-                          pending[pending.length - 1] !== visitScope &&
-                          pending.push(visitScope)),
-                  embedRenders &&
-                    !embedAnchor &&
-                    visit.parentNode &&
-                    embedRenders.set(
-                      (embedAnchor = visit.parentNode.insertBefore(new Text(), visit)),
-                      [renderId, scopeLookup],
-                    ));
-              return (
-                branchesEnabled &&
-                  visitBranches &&
-                  ((visitType = "*"), (lastToken = ""), visitBranches()),
-                (visits.length = retained),
-                effects
-              );
-            }),
-            (render.w = (_) => {
-              (walk(), runResumeEffects(render));
-            }),
-            render
-          );
-        }),
-      });
-  if (renders) {
-    initRuntime(renders);
-    for (let renderId in renders) runResumeEffects(curRenders(renderId));
-  } else
-    defineRuntime({
-      configurable: !0,
-      set: initRuntime,
-    });
-}
-function runResumeEffects(render) {
-  try {
-    ((isResuming = 1), runEffects(render.m([])));
-  } finally {
-    isResuming = 0;
+                render,
+                scopeLookup,
+              ])));
+        return (
+          branchesEnabled &&
+            visitBranches &&
+            ((visitType = "*"), (lastToken = ""), visitBranches()),
+          (render.v.length = retained),
+          render.w ||
+            waiting ||
+            retained ||
+            (branchesEnabled && (render.l = render.p = render.x = render.j = null),
+            (render.m = null)),
+          effects
+        );
+      };
+    return (
+      (serializeContext._ = _resumed),
+      (render.m = (effects) => {
+        if (!embedRenders || render.e || readyIds[""])
+          try {
+            ((isResuming = 1), runEffects(resume([])));
+          } finally {
+            isResuming = 0;
+          }
+      })
+    );
   }
 }
 function _var_resume(id, signal) {
@@ -1102,6 +1069,18 @@ function _dynamic_tag_var_resume(accessor) {
       let node = scope[accessor];
       return node.nodeType > 1 ? node.previousSibling : node;
     }));
+}
+function adopt(scope, branch) {
+  scope.F === scope ? scope !== branch && setParentBranch(scope, branch) : (scope.F = branch);
+}
+function removeEmbeds(_, observer) {
+  (embedRenders.forEach(removeDisconnectedEmbed), embedRenders.size || observer.disconnect());
+}
+function removeDisconnectedEmbed([id, data, scopes], anchor) {
+  if (!anchor.isConnected) {
+    (embedRenders.delete(anchor), curRenders[id] === data && delete curRenders[id]);
+    for (let key in scopes) destroyScope(scopes[key]);
+  }
 }
 function createBranch($global, renderer, parentScope, parentNode) {
   let branch = createScope($global);
@@ -1854,9 +1833,10 @@ function countAwait(awaitCounter, scope, render) {
     );
 }
 function completeAwaitCounter(_scope, awaitCounter) {
-  if ((awaitCounter.c(), awaitCounter.m)) {
+  let resume = awaitCounter.m;
+  if ((awaitCounter.c(), resume)) {
     let fnScopes = /* @__PURE__ */ new Map(),
-      effects = awaitCounter.m([]);
+      effects = resume([]);
     for (let i = 0; i < pendingEffects.length;) {
       let fn = pendingEffects[i++],
         scopes = fnScopes.get(fn);
@@ -2097,8 +2077,9 @@ function queueLoaded(branch, awaitCounter, render) {
     awaitCounter &&
       queueRender(findTryWithPlaceholder(branch), completeLoad, -1, awaitCounter, 1e9));
 }
-function completeLoad(_, awaitCounter) {
-  awaitCounter.c();
+function completeLoad(_, counter) {
+  let resume = counter.m;
+  !counter.c() && resume && queueMicrotask(resume);
 }
 function insertLoaded(renderer, branch, marker) {
   let parent = (_) => marker.parentNode,
@@ -2131,8 +2112,8 @@ function insertLoaded(renderer, branch, marker) {
 }
 function loadFailed(scope, awaitCounter) {
   return (error) => {
-    (awaitCounter && (awaitCounter.m ? (awaitCounter.i = 0) : awaitCounter.i && awaitCounter.c()),
-      queueAsyncRender(scope, renderCatch, error));
+    (queueAsyncRender(scope, renderCatch, error),
+      awaitCounter?.i && completeLoad(scope, awaitCounter));
   };
 }
 function _load_signal(load) {
@@ -2150,9 +2131,12 @@ function _load_signal(load) {
 function _load_trigger(readyId, ...triggers) {
   let pending;
   return (load) => (_) =>
-    (pending ||= new Promise((resolve) =>
-      onReady(readyId, resolve) ? resolve() : triggers.forEach((trigger) => trigger(resolve)),
-    )).then(load);
+    (pending ||= new Promise((resolve) => {
+      let waiting = (readyIds[readyId] ||= []);
+      waiting === 1
+        ? resolve()
+        : (waiting.push(resolve), triggers.forEach((trigger) => trigger(resolve)));
+    })).then(load);
 }
 function _load_visible_trigger(selector, options) {
   let el;

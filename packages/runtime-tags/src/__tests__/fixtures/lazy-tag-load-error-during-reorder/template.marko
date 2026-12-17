@@ -1,0 +1,19 @@
+import Child from "./child.marko" with { load: "render" }
+import { resolveAfter } from "../../utils/resolve";
+
+<let/show=false/>
+<button onClick() { show = true }>show</button>
+<try>
+  <try>
+    <if=show><Child/></if>
+    <@catch|err|><em>${err.message}</em></@catch>
+  </try>
+  <await|value|=resolveAfter("done", 4)><b>${value}</b></await>
+  <@placeholder>loading outer</@placeholder>
+</try>
+<try>
+  <if=show><Child/></if>
+  <await|value|=resolveAfter("discarded", 4)>${value}</await>
+  <@placeholder>loading local</@placeholder>
+  <@catch|err|><i>${err.message}</i></@catch>
+</try>

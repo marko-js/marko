@@ -111,19 +111,16 @@ describe("runtime-tags/html render result", () => {
       );
     });
 
-    it("rejects a runtimeId that is not an identifier", () => {
-      assert.throws(
-        () => sync.render({ $global: { runtimeId: "1bad" } }),
-        /Invalid runtimeId: "1bad"/,
-      );
-    });
-
-    it("rejects a renderId that is not an identifier", () => {
-      assert.throws(
-        () => sync.render({ $global: { renderId: "bad-id" } }),
-        /Invalid renderId: "bad-id"/,
-      );
-    });
+    for (const key of ["runtimeId", "renderId"]) {
+      for (const id of ["1-bad", "__proto__", "constructor", "toString"]) {
+        it(`rejects ${id} as a ${key}`, () => {
+          assert.throws(
+            () => sync.render({ $global: { [key]: id } }),
+            new RegExp(`Invalid ${key}: "${id}"`),
+          );
+        });
+      }
+    }
 
     it("takes an identifier-shaped runtimeId and renderId", () => {
       const result = sync.render({
@@ -178,7 +175,7 @@ describe("runtime-tags/html render result", () => {
         records = capture.cleanup();
       }
       assert.match(html, /<!--M_\$1 #text\/1-->/);
-      assert.match(html, /\("M"\)\("_"\);M\._\.r=/);
+      assert.ok(html.includes('("M_","_",self.M||={},2);M._.r='));
       assert.deepEqual(records, [
         {
           type: "error",

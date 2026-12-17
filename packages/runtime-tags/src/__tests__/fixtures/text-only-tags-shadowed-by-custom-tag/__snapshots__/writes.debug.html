@@ -2,7 +2,7 @@
 <div class=title>title <!>1<!--M_$3 #text/0--></div>
 <div class=textarea>textarea <!>1<!--M_$5 #text/0--></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       n: 1,
       "ClosureScopes:n/4": new Set([_(3), _(5)])
@@ -14,5 +14,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/text-only-tags-shadowed-by-custom-tag/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

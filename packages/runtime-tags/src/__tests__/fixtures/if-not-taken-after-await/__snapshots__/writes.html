@@ -1,6 +1,6 @@
 <button>0<!--M_$1 b--></button><!--M_$1 a--><!--M_[--><b>before</b>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     d: 0
   }]]
@@ -11,5 +11,5 @@
 <i>A</i><!--M_]2 b--><!--M_]1 c 2-->
 <script>
   M._.r.push("a0 1");
-  M._.w()
+  M._.w(1)
 </script>

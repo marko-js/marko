@@ -7,7 +7,7 @@
 <div>3<!--M_$7 #text/0--></div><span>3<!--M_$7 #text/1--></span>
 <p>3<!--M_$7 #text/2--></p><!--M_]1 #text/2 6-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       items: [1, 2, 3],
       write: _.a = _(1,
@@ -31,5 +31,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/cleanup-n-child-for-shallow/tags/child.marko_0_name#5_write#6 3 5 7 packages/runtime-tags/src/__tests__/fixtures/cleanup-n-child-for-shallow/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

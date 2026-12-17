@@ -3,9 +3,15 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let count = 0;
-	_html(`<button>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}`);
+	let value = "ok";
+	_html(`<button>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}<input${_attr_input_value($scope0_id, "#input/2", value, _resume_scoped(function(next) {
+		if (next.length < 5) value = next;
+	}, "__tests__/child.marko_0/valueChange", $scope0_id))}>${_el_mark($scope0_id, "#input/2")}`);
 	_script($scope0_id, "__tests__/child.marko_0");
-	_scope($scope0_id, { count }, "__tests__/child.marko", 0, { count: "1:6" });
+	_scope($scope0_id, { count }, "__tests__/child.marko", 0, {
+		count: "1:6",
+		"ControlledHandler:#input/2": ["valueChange", "8:20"]
+	});
 });
 
 // template.marko

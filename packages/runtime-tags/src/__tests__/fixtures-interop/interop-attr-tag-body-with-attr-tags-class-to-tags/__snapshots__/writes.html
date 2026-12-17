@@ -3,7 +3,7 @@
 <div id=passthrough><!--Ms[-->Body 0<!--Ms]1 b 3--></div><span
   id=inner><!--Ms[-->Inner 0<!--Ms]1 c 4--></span><!--F/--><!--M/-->
 <script>
-  WALKER_RUNTIME("M")("s");
+  VISITS_RUNTIME("Ms", "s", self.M ||= {}, 2);
   M.s.r = [_ => [1, {
     m5c: "s0-1",
     Aa: _(2),
@@ -11,7 +11,7 @@
     Db: _._.$C_b,
     Dc: _._.$C_b
   }], "$C_s 1 b0 1"];
-  M.s.w();
+  M.$?.("s")();
   $MC = (window.$MC || []).concat({
     "w": [
       ["s0", 0, {}, {

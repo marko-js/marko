@@ -1,7 +1,7 @@
 <button id=go>go</button><!--M_$1 a-->
 <div id=out>pending<!--M_$1 b--></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => (_([1, {
     d: new Map(_.a = [
       [1, _.b = {
@@ -15,5 +15,5 @@
     e: _.b,
     f: new Set(_.d = [_.b, _.c])
   }]), _.c.prev = _.b, 0), "a0 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

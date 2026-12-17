@@ -1,6 +1,6 @@
 <button>Click</button><!--M_$2 a-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     b: "foo"
   }, {
@@ -10,5 +10,5 @@
     Aa: _(3),
     Da: "a1 1"
   }], "b0 2"];
-  M._.w()
+  M.$?.("_")()
 </script>

@@ -187,6 +187,36 @@ proofs reuse existing nodes/parents; `<!>` separates otherwise ambiguous dynamic
 text/ranges. Resume applies available scope flushes, resolves registered values,
 visits comments, reconstructs branches, and runs effects with `isResuming = 1`.
 
+The inline walker and the entry share a registry keyed by render id.
+Both ids must start with a letter or underscore, contain only letters,
+digits and underscores, and avoid properties of `Object.prototype`. The
+compiler checks the configured runtime id. Debug builds check caller-supplied
+ids when rendering, mounting or starting the DOM runtime.
+The entry snapshots the own keys before installing its hook at `$` for
+later renders. The debug DOM entry checks for duplicate and overlapping ids.
+Each debug registration carries the previous value so two fragments arriving
+before the entry cannot silently overwrite one another. A finished render can
+be replaced with a new one using the same id.
+
+When the first walk is also the last and there are no reorders, the
+inline script collects only visits and writes the resume data. It then
+calls the entry hook and immediately invokes the returned callback. If
+the entry has yet to load, its initial scan does both steps instead.
+All other cases use the walker, which advances to each calling script on
+`w()`. The final `w(1)` releases the walker, even when the last chunk
+contains no effects. For a class page, the outer writer signals completion
+when the class stream finishes, even if the last write is static HTML.
+Once lazy channels and deferred visits drain, the
+render drops its resume callback so its scope lookup can be collected.
+A pending placeholder keeps its callback until completion or branch teardown.
+After the last visit, entries with branch support drop the marker and
+counter lookups, the reorder callback and its script table.
+A pending counter already captured its own script during the walk.
+The reorder script releases both references to the start marker, since
+its detached parent holds the removed placeholder until resume finishes
+with it.
+Embeds retain their scopes for cleanup when the anchor disconnects.
+
 Resume visits branch markers only in a bundle that enables branches, which any
 retained `_if`, `_for`, `_show` or dynamic tag runtime does (`withBranches`).
 An unconditionally written branch whose condition reads state with a resumable
@@ -222,7 +252,16 @@ resume keeps the lazy content's markers until its module walks them.
 
 Lazy state cannot enter the main stream before its registered code exists.
 `writeWaitReady()` renders into `render.b[readyId]`; the serializer records
-ancestor-channel dependencies. A batch may read an ancestor channel's data or
+ancestor-channel dependencies. An embedded render uses the same protocol under
+`render.e` so it can be identified before its entry runs, even when the first
+flush has visits but no payload. If an embed starts the runtime first, page
+renders wait for the page entry to register its effects and call `init`.
+The first embedded visit starts the shared
+observer, which disconnects when the last embed is removed. Only embedded renders put
+their scope lookups in that observer's map. A page releases its lookup when its
+stream and pending work finish, even if an embed remains mounted.
+
+A batch may read an ancestor channel's data or
 name code an enclosing lazy module registers (content, a function or a template
 passed down), so it waits with an object naming each lazy module on its
 channel's `parent` chain and a position: how many payloads that module's stream
@@ -232,10 +271,12 @@ wait, so no wait depends on itself, even across a lazy import cycle, and a
 stream writes a module's wait again only once it rises. `ready()` processes to
 a fixed point because one channel can unblock another.
 
-Async reorders may execute after later main-stream scripts. The server therefore
-reserves each ready-stream position with a numeric gate; the reorder script
-replaces that gate in place. Module registration, scope identity, dependency
-order, and DOM arrival must remain aligned.
+The writer emits ready batches in serialization order, even if the containing
+DOM is waiting for a swap. Later batches can read earlier data without waiting
+for a removed branch. The reorder script appends the effects to the
+channel at the swap, alongside the asset triggers. A lazy load that completes
+the swap resumes in a separate microtask so input controls initialize from
+the server DOM even if the load raised an uncaught error.
 
 ## Modes and verification
 

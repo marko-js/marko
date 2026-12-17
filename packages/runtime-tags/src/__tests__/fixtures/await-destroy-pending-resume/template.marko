@@ -1,0 +1,10 @@
+import { resolveAfter } from "../../utils/resolve";
+
+<let/value=0/>
+<button onClick() { value++ }>next</button>
+<if=(value < 2)>
+  <try>
+    <@placeholder>loading</@placeholder>
+    <await|data|=resolveAfter(value, 3)><span>${data}</span></await>
+  </try>
+</if>

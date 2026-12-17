@@ -3,7 +3,7 @@
 <!--M_$1 #div/1--><!--M_[--><!--M_!^b--><!--M_!^3-->LOADING...<!--M_!3--><!--M_!b--><!--M_]1 #text/2 3-->
 <t hidden M_=3><!--M_#c--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
       clickCount: 0,
@@ -31,5 +31,5 @@
 
 <t hidden M_=c><!--M_[-->Async: <!>0<!--M_$5 #text/0--><!--M_]3 #text/0 5--></t>
 <script>
-  M._.w()
+  M._.w(1)
 </script>

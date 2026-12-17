@@ -5,7 +5,7 @@
 <div id=thing><button class=thing>thing 0</button></div>
 <!--Ms$5 #div/0--><!--F/--><!--M/-->
 <script>
-  WALKER_RUNTIME("M")("s");
+  VISITS_RUNTIME("Ms", "s", self.M ||= {}, 2);
   M.s.r = [_ => [1, {
       m5c: "s0-1",
       "BranchScopes:#div/0": _(2),
@@ -20,7 +20,7 @@
     }],
     "$compat_setScope 1 $compat_setScope 3 $compat_setScope 5 packages/runtime-tags/src/__tests__/fixtures-interop/interop-content-siblings-class-to-tags/components/tags-spread.marko_0_input#2 1 packages/runtime-tags/src/__tests__/fixtures-interop/interop-content-siblings-class-to-tags/components/tags-passthrough.marko_0_input#3 3 packages/runtime-tags/src/__tests__/fixtures-interop/interop-content-siblings-class-to-tags/components/tags-spread.marko_0_input#2 5"
   ];
-  M.s.w();
+  M.$?.("s")();
   $MC = (window.$MC || []).concat({
     "w": [
       ["s0", 0, {}, {

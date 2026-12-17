@@ -25,7 +25,7 @@
 <t hidden M_=24><!--M_#h--></t>
 <t hidden M_=27><!--M_#i--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
     h: 0,
@@ -179,5 +179,5 @@
   }], _ => [27, {
     Q: _._.b4
   }]);
-  M._.w()
+  M._.w(1)
 </script>

@@ -2,7 +2,7 @@
   id=increment>0</button><!--F#1--><!--Ms[--><button id=a>a <!>0<!--Ms$2 b-->
     <!>0<!--Ms$2 c--></button><!--Ms$2 a--><!--Ms]1 a 2--><!--F/--><!--M/-->
 <script>
-  WALKER_RUNTIME("M")("s");
+  VISITS_RUNTIME("Ms", "s", self.M ||= {}, 2);
   M.s.r = [_ => [1, {
     m5c: "s0-2",
     Da: "b",
@@ -11,7 +11,7 @@
   }, {
     g: 0
   }], "$C_s 1 b0 2"];
-  M.s.w();
+  M.$?.("s")();
   $MC = (window.$MC || []).concat({
     "w": [
       ["s0", 0, {}, {

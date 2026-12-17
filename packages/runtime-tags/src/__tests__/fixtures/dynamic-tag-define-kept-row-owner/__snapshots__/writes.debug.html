@@ -1,7 +1,7 @@
 <button>0<!--M_$1 #text/1--></button><!--M_$1 #button/0-->
 <p>x<em>a <!>0<!--M_$5 #text/1--></em></p>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       n: 0,
       "ClosureScopes:n/14": new Set([_(5)])
@@ -10,5 +10,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-define-kept-row-owner/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

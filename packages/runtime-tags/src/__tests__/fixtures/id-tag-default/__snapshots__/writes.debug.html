@@ -3,11 +3,11 @@
 <div id=sM_1>bar</div><!--M_$1 #div/2-->
 <div id=baz>baz</div><!--M_$1 #div/3-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       baz: "baz"
     }],
     "packages/runtime-tags/src/__tests__/fixtures/id-tag-default/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

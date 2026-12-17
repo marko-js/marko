@@ -8,7 +8,7 @@
   <div></div><!--M_$22 #div/0-->
 </section>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "ClosureScopes:1": new Set([_(3), _(5)]),
       "ClosureScopes:2": new Set([_(8), _(14)]),
@@ -48,5 +48,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/hoist-custom-tag-var-from-dynamic/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

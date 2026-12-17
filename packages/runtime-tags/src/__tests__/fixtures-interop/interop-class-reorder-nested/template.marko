@@ -1,0 +1,14 @@
+// use class
+import { resolveAfter } from "../../utils/resolve";
+
+<await(Promise.resolve(1)) client-reorder>
+  <@then>
+    <await(Promise.resolve(2)) client-reorder>
+      <@then><counter/></@then>
+    </await>
+  </@then>
+</await>
+<await(resolveAfter("tail", 4))>
+  <@then|value|>${value}</@then>
+</await>
+<init-components/>

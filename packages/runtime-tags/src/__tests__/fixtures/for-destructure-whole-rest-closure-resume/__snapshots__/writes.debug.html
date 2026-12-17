@@ -1,7 +1,7 @@
 <button
   id=toggle>toggle</button><!--M_$1 #button/0--><i>{"id":1,"extra":"x"}</i><!--M_|2 #text/0 3--><i>{"id":2,"extra":"y"}</i><!--M_|4 #text/0 5--><u>a+b</u><!--M_|6 #text/0 7--><u>c+d</u><!--M_|8 #text/0 9-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "BranchScopes:#text/1": [_(2), _(4)],
       "BranchScopes:#text/2": [_(6), _(8)],
@@ -27,5 +27,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/for-destructure-whole-rest-closure-resume/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

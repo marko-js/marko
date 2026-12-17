@@ -1,7 +1,7 @@
 <button>shout</button><!--M_$1 #button/0--><button>whisper</button><!--M_$1 #button/1-->
 <div>Hello<!--M_$2 #text/0--></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       loud: _._[
         "packages/runtime-tags/src/__tests__/fixtures/import-aliased-exported-registered-function/tags/greeting.marko_0/export/shout"
@@ -14,5 +14,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/import-aliased-exported-registered-function/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

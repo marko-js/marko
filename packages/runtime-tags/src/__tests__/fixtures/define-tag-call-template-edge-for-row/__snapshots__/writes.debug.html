@@ -4,7 +4,7 @@
 </ul><button id=add>Add</button><!--M_$1 #button/1--><button
   id=remove>Remove</button><!--M_$1 #button/2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       labels: ["a", "b"]
     }, {
@@ -18,5 +18,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/define-tag-call-template-edge-for-row/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

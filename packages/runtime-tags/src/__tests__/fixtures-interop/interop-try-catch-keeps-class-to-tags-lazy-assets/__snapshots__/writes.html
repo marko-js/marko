@@ -1,7 +1,7 @@
 <script async type=module src="lazy-child.marko.load.mjs"></script>
 <!--M_[--><!--M_!^b-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
     E: _._.a0
   }, {
@@ -36,5 +36,5 @@
   M._.r.push(_ => [2, {
     E: 0
   }]);
-  M._.w()
+  M._.w(1)
 </script>

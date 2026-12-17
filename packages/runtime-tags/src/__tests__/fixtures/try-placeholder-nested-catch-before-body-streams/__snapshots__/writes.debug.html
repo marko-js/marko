@@ -3,7 +3,7 @@
 <p>a</p><!--M_[--><!--M_!^3-->outer loading<!--M_!3--><!--M_]1 #text/1 3-->
 <t hidden M_=3><!--M_[-->caught<!--M_]3 #text/0 4--><!--M_#c--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.w()
 </script>
@@ -14,5 +14,5 @@
   <div>outer</div>
 </t>
 <script>
-  M._.w()
+  M._.w(1)
 </script>

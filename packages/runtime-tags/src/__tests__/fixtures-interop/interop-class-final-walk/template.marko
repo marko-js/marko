@@ -1,0 +1,8 @@
+// use class
+import { resolveAfter } from "../../utils/resolve";
+
+<counter/>
+$ const tail = out.beginAsync({ last: true });
+$ out.onLast(() => {
+  resolveAfter("tail", 2).then(value => tail.end(value));
+});

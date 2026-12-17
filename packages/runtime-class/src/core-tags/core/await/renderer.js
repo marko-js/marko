@@ -114,6 +114,7 @@ module.exports = function awaitTag(input, out) {
     clientReorderContext =
       out.global.___clientReorderContext ||
       (out.global.___clientReorderContext = {
+        root: out._state.root,
         handleAwait: undefined,
         instances: [],
         nextId: 0,

@@ -1,2 +1,8 @@
 <let/count=0/>
-<button onClick() { count++ }>${count}</button>
+<button/el onClick() { count++ }>${count}</button>
+<script>
+  if (!el().isConnected) throw new Error("Lazy effect ran before the swap");
+  console.log("connected");
+</script>
+<let/value="ok"/>
+<input value=value valueChange(next) { if (next.length < 5) value = next }/>

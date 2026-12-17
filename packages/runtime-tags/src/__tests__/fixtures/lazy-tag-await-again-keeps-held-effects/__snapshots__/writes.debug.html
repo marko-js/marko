@@ -1,7 +1,7 @@
 <script async type=module src="child.marko.load.mjs"></script>
 <div id=log></div><!--M_[--><!--M_!^b-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-await-again-keeps-held-effects/child.marko": [
       _ => [3, {
@@ -44,5 +44,5 @@
     ].push(
     "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-await-again-keeps-held-effects/tags/log-effect.marko_0_input_id#2 4 packages/runtime-tags/src/__tests__/fixtures/lazy-tag-await-again-keeps-held-effects/tags/log-effect.marko_0_input_id#2 6 packages/runtime-tags/src/__tests__/fixtures/lazy-tag-await-again-keeps-held-effects/tags/log-effect.marko_0_input_id#2 8"
     );
-  M._.w()
+  M._.w(1)
 </script>

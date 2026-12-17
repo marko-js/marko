@@ -1,0 +1,62 @@
+<script async type=module src="child.marko.load.mjs"></script><button
+  class=first>first:<!>0<!--M_$2 c--></button><!--M_$2 a--><button
+  class=tick>update</button><!--M_$1 c--><button
+  class=hide>hide</button><!--M_$1 d--><!--M_[--><!--M_[--><!--M_!^5-->loading<!--M_!5--><!--M_]3 a 5--><!--M_]1 e 3-->
+<t hidden M_=5><button class=held>held:<!>
+      0<!--M_$6 c--></button><!--M_$6 a--><!--M_#b--></t>
+<script>
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.b = {
+    _a: [_ => [2, {
+      g: "first",
+      h: {
+        first: 3
+      },
+      i: 0
+    }]]
+  };
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [1, {
+    g: {
+      held: 1,
+      streamed: 2
+    },
+    h: 0,
+    k: new Set([_(5)])
+  }, 3, {
+    _: _(3),
+    Q: _._.b1
+  }]];
+  M._.b._a.push(_ => [6, {
+    g: "held",
+    h: _(1).g,
+    i: 0
+  }]);
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<!--M_*--><button class=streamed>streamed:<!>
+    0<!--M_$9 c--></button><!--M_$9 a-->
+<script>
+  M._.b._a.push("a0 2");
+  M._.b._a.push(_ => [9, {
+    g: "streamed",
+    h: _(1).g,
+    i: 0
+  }], "a0 9");
+  M._.r.push("b2 1");
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=b><!--M_[-->done<!--M_$10 a--><!--M_]5 c 10--></t>
+<script>
+  M._.b._a.push("");
+  M._.j.b = _ => {
+    M._.b._a.push("a0 6")
+  };
+  M._.w(1)
+</script>

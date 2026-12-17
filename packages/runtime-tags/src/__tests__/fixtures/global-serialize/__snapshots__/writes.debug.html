@@ -1,7 +1,7 @@
 <button>0a<!--M_$1 #text/1--></button><!--M_$1 #button/0-->
 <pre></pre><!--M_$1 #pre/2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [0, {
       brand: "a"
     }, {
@@ -9,5 +9,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/global-serialize/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

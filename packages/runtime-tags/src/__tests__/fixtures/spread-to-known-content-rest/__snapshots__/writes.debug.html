@@ -11,7 +11,7 @@
   <p class=bar>Hello World</p><!--M_$12 #p/0-->
 </div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [9, {
       "BranchScopes:#p/0": _(10),
       "ConditionalRenderer:#p/0": "packages/runtime-tags/src/__tests__/fixtures/spread-to-known-content-rest/template.marko_1*content 1"
@@ -21,5 +21,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/spread-to-known-content-rest/tags/child.marko_0_input_class#3_rest#4 3 6 9 12"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

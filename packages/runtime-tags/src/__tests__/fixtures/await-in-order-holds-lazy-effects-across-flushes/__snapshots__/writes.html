@@ -1,7 +1,7 @@
 <script async type=module src="child.marko.load.mjs"></script>
 <div id=log></div><button class=a>a:<!>0<!--M_$2 c--></button><!--M_$2 a-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     _a: [_ => [2, {
       f: "a",
@@ -35,13 +35,10 @@
   M._.r = [_ => [4, {
     Q: _._.c0
   }]];
-  M._.b._b = [1];
-  M._.j.b = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [9, {
-      f: "c",
-      g: 0
-    }]))(M._.b._b)
-  };
+  M._.b._b = [_ => [9, {
+    f: "c",
+    g: 0
+  }]];
   M._.w()
 </script>
 
@@ -56,5 +53,5 @@
     f: "d",
     g: 0
   }], "a0 11 a1 11");
-  M._.w()
+  M._.w(1)
 </script>

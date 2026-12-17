@@ -2,7 +2,7 @@
   value=start><!--M_$1 c--><input value=start><!--M_$1 d--><input
   value=start><!--M_$1 e-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     Ec: _.a = _(1, "a0"),
     Ed: _.a,
@@ -10,5 +10,5 @@
     f: "start",
     g: _.a
   }], "a1 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

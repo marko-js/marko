@@ -4,7 +4,7 @@
 <p title=tb>b<!--M_$11 b--></p><!--M_$11 a--><em>b<!--M_$12 a--></em>
 <p title=over>b<!--M_$14 b--></p><!--M_]9 a 10--><!--M_]2 a 9-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     c: !0,
     d: [{
@@ -36,5 +36,5 @@
     _: _(10),
     a: _(14)
   }], "a2 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

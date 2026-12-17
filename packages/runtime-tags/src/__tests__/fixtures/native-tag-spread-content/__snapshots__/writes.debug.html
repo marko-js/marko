@@ -3,7 +3,7 @@
   content</strong><!--M_$2 #strong/4-->
 <p>Hello</p><!--M_$2 #p/5--><em>Custom content</em>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
       "BranchScopes:#div/0": _(3),
       "ConditionalRenderer:#div/0": _.a =
@@ -17,5 +17,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/native-tag-spread-content/tags/my-div.marko_0_input#8_CustomContent_content#10 2 packages/runtime-tags/src/__tests__/fixtures/native-tag-spread-content/tags/my-div.marko_0_input#8 2"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

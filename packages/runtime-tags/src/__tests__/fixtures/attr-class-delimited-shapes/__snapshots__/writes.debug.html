@@ -2,7 +2,7 @@
 <div class="a b dyn m1 n1 dyn1 computed o q"></div><!--M_$1 #div/1-->
 <div style=color:red;margin:0;padding:0;display:block></div><!--M_$1 #div/2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       d: "dyn",
       more: ["m1"],
@@ -14,5 +14,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/attr-class-delimited-shapes/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

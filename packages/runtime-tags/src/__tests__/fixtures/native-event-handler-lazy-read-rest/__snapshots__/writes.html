@@ -4,7 +4,7 @@
 <div class=a>1<!--M_$1 d--></div>
 <div class=log><!--M_%1 e--></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     f: {
       a: 1,
@@ -16,5 +16,5 @@
       b: 2
     }
   }], "a0 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

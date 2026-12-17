@@ -4,12 +4,15 @@ var child_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let shared = input.shared;
 	let count = 0;
-	_html(`<button${_attr_class(input.label)}>${_text_mark($scope0_id, "b", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "c", count, 2)}</button>${_el_mark($scope0_id, "a")}`);
-	_script($scope0_id, "a0");
+	let value = "ok";
+	_html(`<button${_attr_class(input.label)}>${_text_mark($scope0_id, "b", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "c", count, 2)}</button>${_el_mark($scope0_id, "a")}<input${_attr_input_value($scope0_id, "d", value, _resume_scoped(function(next) {
+		if (next.length < 5) value = next;
+	}, "a0", $scope0_id))}${_attr_class(input.label + "-input")}>${_el_mark($scope0_id, "d")}`);
+	_script($scope0_id, "a1");
 	_scope($scope0_id, {
-		g: input.label,
-		h: shared,
-		i: count
+		h: input.label,
+		i: shared,
+		j: count
 	});
 });
 

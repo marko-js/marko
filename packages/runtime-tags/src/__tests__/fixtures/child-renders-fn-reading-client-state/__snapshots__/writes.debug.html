@@ -1,7 +1,7 @@
 <p>f:a0<!--M_$2 #text/0--></p>
 <button>more</button><!--M_$1 #button/1--><span>0</span>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       input_label: "a",
       n: 0,
@@ -14,5 +14,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/child-renders-fn-reading-client-state/tags/card.marko_0_g#6 2 packages/runtime-tags/src/__tests__/fixtures/child-renders-fn-reading-client-state/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

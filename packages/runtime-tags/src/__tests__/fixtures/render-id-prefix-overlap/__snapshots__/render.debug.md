@@ -11,5 +11,5 @@
 ```
 ## Console
 ```
-ERROR "Marko rendered with $global.runtimeId as \"M\" and $global.renderId as both \"_2\" and \"_\", so one render claims the other's resume comments. Ensure no $global.renderId in a page starts another."
+ERROR "Overlapping $global.renderId values \"_2\" and \"_\" for $global.runtimeId \"M\". To keep resume comments separate, make sure neither ID starts with the other."
 ```

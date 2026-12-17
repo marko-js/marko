@@ -4,7 +4,7 @@
   class=s>s:<!>?<!--M_$2 #text/1--></button><!--M_$2 #button/0--><button
   class=b>b:<!>?<!--M_$3 #text/1--></button><!--M_$3 #button/0-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/child-s.marko": [
       _ => [2, {
@@ -36,5 +36,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

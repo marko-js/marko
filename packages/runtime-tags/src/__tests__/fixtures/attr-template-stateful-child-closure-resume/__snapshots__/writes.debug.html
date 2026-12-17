@@ -1,7 +1,7 @@
 <!--M_[--><span>1<!--M_$3 #text/0--></span><!--M_]2 #text/0 3--><button>inc</button><!--M_$2 #button/1-->
 <div>child</div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
       "ConditionalRenderer:#text/0": "packages/runtime-tags/src/__tests__/fixtures/attr-template-stateful-child-closure-resume/tags/child.marko",
       input_type: _._[
@@ -11,5 +11,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/attr-template-stateful-child-closure-resume/tags/wrapper.marko_0 2"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

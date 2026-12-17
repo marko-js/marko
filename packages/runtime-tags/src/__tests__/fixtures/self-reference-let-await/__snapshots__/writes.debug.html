@@ -1,7 +1,7 @@
 <!--M_[-->
 <p>a</p><button>log</button><!--M_$2 #button/1--><!--M_]1 #text/0 2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
       a: {
         v: "a",
@@ -12,5 +12,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/self-reference-let-await/template.marko_1 2"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

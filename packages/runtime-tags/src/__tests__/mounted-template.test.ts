@@ -39,6 +39,8 @@ describe("runtime-tags/dom async render queue", () => {
 describe("runtime-tags/dom mounted template", () => {
   let clientRunner: (ctx: any) => Promise<{ template: Template }>;
   let disposeServer: () => void;
+  let assets: string;
+  let lifecycle: Template;
 
   before(async function () {
     this.timeout(60000);
@@ -55,11 +57,26 @@ describe("runtime-tags/dom mounted template", () => {
         },
       },
     );
+    assets = runner.assets;
+    ({ lifecycle } = await runner.runServer());
     clientRunner = runner.clientRunner!;
     disposeServer = runner.disposeServer;
   });
 
   after(() => disposeServer?.());
+
+  it("resumes a completed page when the entry ran before the inline script", async () => {
+    const browser = createBrowser(assets);
+    const log: string[] = ((browser.window as any).log = []);
+    const html = lifecycle.render({}).toString();
+    const split = html.lastIndexOf("<script>");
+    const flush = browser.stream([html.slice(0, split), html.slice(split)]);
+    flush();
+    await browser.runAsyncScripts();
+    assert.deepEqual(log, []);
+    flush();
+    assert.deepEqual(log, ["mount"]);
+  });
 
   it("runs cleanup queued outside a render when destroyed", async () => {
     const browser = createBrowser();
@@ -102,21 +119,32 @@ describe("runtime-tags/dom mounted template", () => {
     );
   });
 
+  it("rejects a reserved runtimeId before installing the resume hook", async () => {
+    const browser = createBrowser();
+    await clientRunner(browser.ctx);
+    assert.throws(
+      () => (browser.window as any).init("constructor"),
+      /Invalid runtimeId: "constructor"/,
+    );
+  });
+
   for (const key of ["runtimeId", "renderId"]) {
-    it(`rejects a ${key} that is not an identifier`, async () => {
+    it(`rejects invalid ${key} values`, async () => {
       const browser = createBrowser();
       const { window } = browser;
       (window as any).log = [];
       const { template } = await clientRunner(browser.ctx);
-      assert.throws(
-        () =>
-          template.mount(
-            { $global: { [key]: "1-bad" } },
-            window.document.body,
-            "afterbegin",
-          ),
-        new RegExp(`Invalid ${key}`),
-      );
+      for (const id of ["1-bad", "hasOwnProperty"]) {
+        assert.throws(
+          () =>
+            template.mount(
+              { $global: { [key]: id } },
+              window.document.body,
+              "afterbegin",
+            ),
+          new RegExp(`Invalid ${key}: "${id}"`),
+        );
+      }
     });
   }
 

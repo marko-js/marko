@@ -26,7 +26,7 @@
     "A lazy load trigger could not find an element matching \"#other\". The module was loaded immediately."
     ), l())))(
     `\x3Cscript async type=module src="other.marko.load.mjs">\x3C/script>`);
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-nested-waits-for-waited-parent/grand-child.marko": [{
         "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-nested-waits-for-waited-parent/child.marko": 0
@@ -41,5 +41,5 @@
   M._.r = [
     "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-nested-waits-for-waited-parent/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

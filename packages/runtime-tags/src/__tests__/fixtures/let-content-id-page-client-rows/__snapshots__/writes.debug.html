@@ -4,7 +4,7 @@
 <section><!--M_[--><input id=sM_2><label for=sM_2>a</label><!--M_]6 #text/0 7-->
 </section><!--M_|1 #text/1 5 2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
       "#childScope/0": _(3)
     }, {
@@ -17,5 +17,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/let-content-id-page-client-rows/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

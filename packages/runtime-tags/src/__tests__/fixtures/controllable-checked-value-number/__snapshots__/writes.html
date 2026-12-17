@@ -2,11 +2,11 @@
   type=radio><!--M_$1 b--><input value=2
   type=radio><!--M_$1 c--><span>0<!--M_$1 d--></span>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     Ea: _(1, "a0"),
     Eb: _(1, "a1"),
     Ec: _(1, "a2")
   }], "a3 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

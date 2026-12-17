@@ -4,7 +4,7 @@
   <option value=2></option>
 </select><!--M_$1 #select/0--><span>1<!--M_$1 #text/1--></span><button>Reset</button><!--M_$1 #button/2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "ControlledHandler:#select/0": _(1,
         "packages/runtime-tags/src/__tests__/fixtures/controllable-select-value-number/template.marko_0/valueChange"
@@ -12,5 +12,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/controllable-select-value-number/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

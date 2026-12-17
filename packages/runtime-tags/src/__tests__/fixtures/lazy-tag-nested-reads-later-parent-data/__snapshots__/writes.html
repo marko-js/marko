@@ -3,7 +3,7 @@
   class=parent>parent</button><!--M_$2 a--><button
   class=child>first<!--M_$3 b--></button><!--M_$3 a-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     _b: [_ => [2, {
       e: {
@@ -47,17 +47,16 @@
 <t hidden M_=b><button class=child>first<!--M_$10 b--></button><!--M_$10 a-->
 </t>
 <script>
-  M._.b._b.push(1);
-  M._.b._a.push(2);
+  M._.b._b.push(_ => [7, {
+    Q: _._.b0
+  }]);
+  M._.b._a.push({
+    _b: 3
+  }, _ => [10, {
+    f: _(2).e
+  }]);
   M._.j.b = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [7, {
-      Q: _._.b0
-    }]))(M._.b._b);
-    (b => b.splice(b.indexOf(2), 1, {
-      _b: 3
-    }, _ => [10, {
-      f: _(2).e
-    }], "a0 10"))(M._.b._a)
+    M._.b._a.push("a0 10")
   };
-  M._.w()
+  M._.w(1)
 </script>

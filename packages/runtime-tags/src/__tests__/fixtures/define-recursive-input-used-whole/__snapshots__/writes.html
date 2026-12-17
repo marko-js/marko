@@ -2,7 +2,7 @@
     depth,label<!--M_$4 c--></span><!--M_]2 a 3--><span>x<!--M_$2 b-->:<!>
     depth,label<!--M_$2 c--></span><button>deeper</button><!--M_$1 b-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     c: 1,
     a: _(2)
@@ -16,5 +16,5 @@
     f: 0,
     g: "x"
   }], "a1 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

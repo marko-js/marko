@@ -1,14 +1,25 @@
 // child.marko
-const $template = "<button> </button>";
-const $walks = " D l";
-const $count = /*@__PURE__*/ _let("count/2", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
-	$count($scope, +$scope.count + 1);
-}));
+const $template = "<button> </button><input>";
+const $walks = " D l b";
+const $count = /*@__PURE__*/ _let("count/3", ($scope) => _text($scope["#text/1"], $scope.count));
+const $value = /*@__PURE__*/ _let("value/4", ($scope) => _attr_input_value($scope, "#input/2", $scope.value, $valueChange($scope)));
+const $setup__script = _script("__tests__/child.marko_0", ($scope) => {
+	_on($scope["#button/0"], "click", function() {
+		$count($scope, +$scope.count + 1);
+	});
+	if (!_debug_el_read($scope["#button/0"]).isConnected) throw new Error("Lazy effect ran before the swap");
+	console.log("connected");
+	_attr_input_value_script($scope, "#input/2");
+});
 function $setup($scope) {
 	$count($scope, 0);
+	$value($scope, "ok");
 	$setup__script($scope);
 }
+const $valueChange = ($scope) => function(next) {
+	if (next.length < 5) $value($scope, next);
+};
+_resumed["__tests__/child.marko_0/valueChange"] = $valueChange;
 var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, $walks, $setup);
 
 // template.marko

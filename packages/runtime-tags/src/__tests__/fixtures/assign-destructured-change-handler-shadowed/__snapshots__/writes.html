@@ -10,7 +10,7 @@
   class=let>let</button><!--M_$9 a--><button
   class=renamed-param>renamed</button><!--M_$1 n-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     b: 3,
     d: 5,
@@ -39,5 +39,5 @@
     c: "let",
     _: _(1)
   }], "a2 6 a3 7 a5 8 a7 9 a8 1 a9 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

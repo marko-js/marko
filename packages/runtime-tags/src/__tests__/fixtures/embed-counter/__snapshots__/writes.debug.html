@@ -1,8 +1,8 @@
 <div><button>0<!--Membedded$1 #text/1--></button><!--Membedded$1 #button/0-->
 </div>
 <script>
-  WALKER_RUNTIME("M")("embedded");
-  M.embedded.b = {
+  VISITS_RUNTIME("Membedded", "embedded", self.M ||= {}, 9);
+  M.embedded.e = {
     "packages/runtime-tags/src/__tests__/fixtures/embed-counter/template.marko": [
       _ => [1, {
         clickCount: 0
@@ -10,5 +10,5 @@
       "packages/runtime-tags/src/__tests__/fixtures/embed-counter/template.marko_0 1"
     ]
   };
-  M.embedded.w()
+  M.$?.("embedded")()
 </script>

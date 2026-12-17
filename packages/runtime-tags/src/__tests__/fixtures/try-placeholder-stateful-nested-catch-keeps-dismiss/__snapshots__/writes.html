@@ -2,7 +2,7 @@
 <t hidden M_=3>
   <!--M_[--><!--M_!^b--><!--M_#c--><!--M_#d--><!--M_!b--><!--M_]3 a 4--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [3, {
     P: _(2)
@@ -39,5 +39,5 @@
 <p>after</p>
 <script>
   M._.r.push("b0 6 _f 3");
-  M._.w()
+  M._.w(1)
 </script>

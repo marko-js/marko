@@ -1,7 +1,7 @@
 <!--M#_0--><button><!--F#1-->Say Hi<!--F/--></button><!--M/--><span
   id=display></span>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
     m5c: "_0",
     m5i: {
@@ -35,5 +35,5 @@
     ]
   });
   M._.r.push("$compat_setScope 2");
-  M._.w()
+  M._.w(1)
 </script>

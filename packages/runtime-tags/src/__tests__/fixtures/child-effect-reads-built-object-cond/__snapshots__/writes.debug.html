@@ -1,6 +1,6 @@
 <output></output><!--M_$2 #output/0-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
       input_item: {
         t: "a"
@@ -8,5 +8,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/child-effect-reads-built-object-cond/tags/child.marko_0_input_item#3 2"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

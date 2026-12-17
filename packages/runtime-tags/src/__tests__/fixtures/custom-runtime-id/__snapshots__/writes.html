@@ -1,8 +1,8 @@
 <div><button>0<!--MY_APP_$1 b--></button><!--MY_APP_$1 a--></div>
 <script>
-  WALKER_RUNTIME("MY_APP")("_");
+  VISITS_RUNTIME("MY_APP_", "_", self.MY_APP ||= {}, 7);
   MY_APP._.r = [_ => [1, {
     c: 0
   }], "a0 1"];
-  MY_APP._.w()
+  MY_APP.$?.("_")()
 </script>

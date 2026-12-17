@@ -1,7 +1,7 @@
 <button class=swap>swap</button><!--M_$1 a--><!--M_[-->
 <p>a:a<!--M_$4 a--></p><!--M_]3 a 4-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     b: _(2)
   }, {
@@ -10,5 +10,5 @@
     d: "a",
     _: _(2)
   }], "a0 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

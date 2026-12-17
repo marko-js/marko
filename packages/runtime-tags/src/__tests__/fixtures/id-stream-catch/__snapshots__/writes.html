@@ -4,7 +4,7 @@
 <t hidden M_=3><label for=sM_2>before</label><input id=sM_2
     aria-describedby=sM_1><!--M_#c--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
     f: "sM_1"
@@ -23,5 +23,5 @@
   M._.r.push(_ => [7, {
     _: _(1)
   }]);
-  M._.w()
+  M._.w(1)
 </script>

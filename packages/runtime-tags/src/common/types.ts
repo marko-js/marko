@@ -49,7 +49,7 @@ type ResumeSymbol = ResumeSymbol.Value;
 export { ResumeSymbol };
 
 export interface AwaitCounter {
-  m?: (effects: unknown[]) => unknown[];
+  m?: 0 | { (): void; (effects: unknown[]): unknown[] };
   i: number;
   c: () => void | 1;
 }

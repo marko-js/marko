@@ -1,0 +1,8 @@
+client {
+  // A page has registered its data but its entry hasn't loaded yet.
+  self.M.page = { i: "Mpage", v: [], r: [() => { throw new Error("Embed resumed the page"); }] };
+}
+
+<let/count=0/>
+<button id="tags" onClick() { count++ }>${count}</button>
+<class-counter count=count/>

@@ -6,9 +6,9 @@
 <custom>custom tag name</custom>
 <div>before<!>0<!--M_$1 e--><button>inc</button><!--M_$1 f--></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     j: 0
   }], "a0 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

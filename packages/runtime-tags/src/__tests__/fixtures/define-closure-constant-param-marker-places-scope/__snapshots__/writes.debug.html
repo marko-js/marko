@@ -1,6 +1,6 @@
 <i>2<!--M_$4 #text/0--></i><u>2<!--M_$5 #text/0--></u><button>inc</button><!--M_$1 #button/1-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       x: 1,
       "#childScope/0": _(2)
@@ -21,5 +21,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/define-closure-constant-param-marker-places-scope/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

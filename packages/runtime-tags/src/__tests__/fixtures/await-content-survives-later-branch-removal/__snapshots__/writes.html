@@ -1,5 +1,5 @@
 <script>
-  WALKER_RUNTIME("M")("_")
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2)
 </script>
 
 <!-- FLUSH -->
@@ -14,5 +14,5 @@
   }], _ => [8, {
     c: 0
   }], "b0 8 b0 6 a0 1"];
-  M._.w()
+  M._.w(1)
 </script>

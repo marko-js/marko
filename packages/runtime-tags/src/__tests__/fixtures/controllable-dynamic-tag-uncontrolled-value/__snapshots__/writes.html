@@ -4,12 +4,12 @@
   <option value=c>C</option>
 </select><!--M_(1 a 2--><button>pick c</button><!--M_$1 b-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     c: "select"
   }, {
     Aa: _(3),
     Da: "a0 1"
   }], "a1 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

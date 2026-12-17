@@ -2,7 +2,7 @@
 <div id=class-parent>0</div><!--F#1--><!--Ms[--><!--M#s1--><button
   id=class-child>Change</button><!--M/--><!--Ms]2 a 3--><!--F/--><!--M/-->
 <script>
-  WALKER_RUNTIME("M")("s");
+  VISITS_RUNTIME("Ms", "s", self.M ||= {}, 2);
   M.s.r = [_ => [1, {
     m5c: "s0-1",
     m5h: "s0"
@@ -14,7 +14,7 @@
     m5c: "s1",
     m5i: {}
   }], "$C_s 1 2 $C_s 3 2"];
-  M.s.w();
+  M.$?.("s")();
   $MC = (window.$MC || []).concat({
     "w": [
       ["s0", 0, {}, {

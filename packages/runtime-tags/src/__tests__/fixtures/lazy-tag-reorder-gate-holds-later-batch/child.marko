@@ -8,3 +8,5 @@ export interface Input {
 <button class=input.label onClick() { count += shared[input.label] }>
   ${input.label}:${count}
 </button>
+<let/value="ok"/>
+<input class=(input.label + "-input") value=value valueChange(next) { if (next.length < 5) value = next }/>

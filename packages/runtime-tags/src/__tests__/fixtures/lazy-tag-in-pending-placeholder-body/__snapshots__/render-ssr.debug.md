@@ -8,6 +8,9 @@ loading
 <button>
   0
 </button>
+<input
+  value="ok"
+/>
 <p>
   done
 </p>
@@ -15,8 +18,12 @@ loading
 ## Change
 ```
 REMOVE: ::text("loading")
-INSERT: button, p
+INSERT: button, input, p
 INSERT: p::text("done")
+```
+## Console
+```
+LOG "connected"
 ```
 
 # Update
@@ -27,6 +34,9 @@ document.querySelector("button").click();
 <button>
   1
 </button>
+<input
+  value="ok"
+/>
 <p>
   done
 </p>
@@ -35,3 +45,5 @@ document.querySelector("button").click();
 ```
 UPDATE: button::text "0" => "1"
 ```
+
+# Update assertInvalidInputReverted

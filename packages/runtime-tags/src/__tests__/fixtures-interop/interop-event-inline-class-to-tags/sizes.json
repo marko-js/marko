@@ -2,8 +2,8 @@
   "dom": {
     "template.marko.page.mjs": {
       "total": {
-        "min": 60811,
-        "brotli": 18789
+        "min": 60674,
+        "brotli": 18721
       },
       "files": {
         "components/tags-pinger.marko": 607,
@@ -12,7 +12,7 @@
     }
   },
   "html": {
-    "min": 590,
-    "brotli": 379
+    "min": 496,
+    "brotli": 330
   }
 }

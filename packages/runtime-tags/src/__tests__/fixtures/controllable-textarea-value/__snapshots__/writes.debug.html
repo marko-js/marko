@@ -1,6 +1,6 @@
 <textarea>hello</textarea><!--M_$1 #textarea/0--><span>hello<!--M_$1 #text/1--></span>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "ControlledHandler:#textarea/0": _(1,
         "packages/runtime-tags/src/__tests__/fixtures/controllable-textarea-value/template.marko_0/valueChange"
@@ -8,5 +8,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/controllable-textarea-value/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

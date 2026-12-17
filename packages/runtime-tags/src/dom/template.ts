@@ -1,3 +1,4 @@
+import { assertValidId } from "../common/errors";
 import { DEFAULT_RENDER_ID, DEFAULT_RUNTIME_ID } from "../common/meta";
 import {
   AccessorProp,
@@ -58,19 +59,9 @@ function mount(
       renderId: DEFAULT_RENDER_ID,
       ...$global,
     };
-
     if (MARKO_DEBUG) {
-      if (!String($global.runtimeId).match(/^[_a-z][_a-z0-9]*$/i)) {
-        throw new Error(
-          `Invalid runtimeId: "${$global.runtimeId}". The runtimeId must start with a letter or underscore and only contain letters, numbers, and underscores.`,
-        );
-      }
-
-      if (!String($global.renderId).match(/^[_a-z][_a-z0-9]*$/i)) {
-        throw new Error(
-          `Invalid renderId: "${$global.renderId}". The renderId must start with a letter or underscore and only contain letters, numbers, and underscores.`,
-        );
-      }
+      assertValidId("runtimeId", $global.runtimeId);
+      assertValidId("renderId", $global.renderId);
     }
   } else {
     $global = {

@@ -5,7 +5,7 @@
   <li>c</li><!--M_$4 #li/0-->
 </ul>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "BranchScopes:#ul/1": [_(2), _(3), _(4)],
       enabled: !0,
@@ -22,5 +22,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/for-keyed-selector-mixed-closure/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

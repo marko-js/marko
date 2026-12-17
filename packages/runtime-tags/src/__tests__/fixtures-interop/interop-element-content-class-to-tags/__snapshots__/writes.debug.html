@@ -3,7 +3,7 @@
   0</span><!--Ms$1 #span/1--><!--F/--><!--F#1-->
 <section>dynamic text 0</section><!--Ms(4 #text/0 5--><!--F/--><!--M/-->
 <script>
-  WALKER_RUNTIME("M")("s");
+  VISITS_RUNTIME("Ms", "s", self.M ||= {}, 2);
   M.s.r = [_ => [1, {
       m5c: "s0-1",
       "BranchScopes:#div/0": _(2),
@@ -25,7 +25,7 @@
     }],
     "$compat_setScope 1 $compat_setScope 4 packages/runtime-tags/src/__tests__/fixtures-interop/interop-element-content-class-to-tags/components/tags-child.marko_0_input_foo#4 1"
   ];
-  M.s.w();
+  M.$?.("s")();
   $MC = (window.$MC || []).concat({
     "w": [
       ["s0", 0, {}, {

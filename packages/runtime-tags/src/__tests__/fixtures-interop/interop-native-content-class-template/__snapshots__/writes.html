@@ -4,7 +4,7 @@
 <div data-n=0><!--M#_1--><button class=thing>thing 0</button><!--M/--></div>
 <!--M_$1 e--><!--M_|1 f-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     Ae: _(3),
     De: _._.b,
@@ -31,5 +31,5 @@
     "t": ["b"]
   });
   M._.r.push("$C_s 2 3 a0 1 a1 1");
-  M._.w()
+  M._.w(1)
 </script>

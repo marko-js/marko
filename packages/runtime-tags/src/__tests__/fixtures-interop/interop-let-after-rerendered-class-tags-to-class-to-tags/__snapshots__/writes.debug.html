@@ -3,7 +3,7 @@
 <!--M/--><!--M_]1 #text/1 2-->
 <p>1</p>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     "ConditionalRenderer:#text/1": _._[
       "packages/runtime-tags/src/__tests__/fixtures-interop/interop-let-after-rerendered-class-tags-to-class-to-tags/components/class-wrap.marko"
@@ -32,5 +32,5 @@
   M._.r.push(
     "$compat_setScope 2 packages/runtime-tags/src/__tests__/fixtures-interop/interop-let-after-rerendered-class-tags-to-class-to-tags/template.marko_0 1"
     );
-  M._.w()
+  M._.w(1)
 </script>

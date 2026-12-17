@@ -2,7 +2,7 @@
 <div><!--Ms[-->direct 0<!--Ms]1 a 2--></div><!--F/--><!--F#1-->
 <div><!--Ms[-->forwarded 0<!--Ms]3 a 4--></div><!--F/--><!--M/-->
 <script>
-  WALKER_RUNTIME("M")("s");
+  VISITS_RUNTIME("Ms", "s", self.M ||= {}, 2);
   M.s.r = [_ => [1, {
     m5c: "s0-1",
     Da: _._.$C_b
@@ -16,7 +16,7 @@
       }
     }
   }], "$C_s 1 $C_s 3"];
-  M.s.w();
+  M.$?.("s")();
   $MC = (window.$MC || []).concat({
     "w": [
       ["s0", 0, {}, {

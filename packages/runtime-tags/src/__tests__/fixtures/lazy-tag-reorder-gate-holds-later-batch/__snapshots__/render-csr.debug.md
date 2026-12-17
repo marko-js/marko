@@ -7,16 +7,24 @@
 >
   first:0
 </button>
+<input
+  class="first-input"
+  value="ok"
+/>
 <button
   class="held"
 >
   held:0
 </button>
+<input
+  class="held-input"
+  value="ok"
+/>
 ```
 ## Change
 ```
-INSERT: .first
-INSERT: .held
+INSERT: .first, .first-input
+INSERT: .held, .held-input
 ```
 
 # Update
@@ -26,11 +34,16 @@ INSERT: .held
 >
   first:0
 </button>
+<input
+  class="first-input"
+  value="ok"
+/>
 loading
 ```
 ## Change
 ```
 REMOVE: button
+REMOVE: input
 INSERT: ::text("loading")
 ```
 
@@ -41,16 +54,24 @@ INSERT: ::text("loading")
 >
   first:0
 </button>
+<input
+  class="first-input"
+  value="ok"
+/>
 loading
 <button
   class="streamed"
 >
   streamed:0
 </button>
+<input
+  class="streamed-input"
+  value="ok"
+/>
 ```
 ## Change
 ```
-INSERT: .streamed
+INSERT: .streamed, .streamed-input
 ```
 
 # Update
@@ -60,22 +81,34 @@ INSERT: .streamed
 >
   first:0
 </button>
+<input
+  class="first-input"
+  value="ok"
+/>
 <button
   class="held"
 >
   held:0
 </button>
+<input
+  class="held-input"
+  value="ok"
+/>
 done
 <button
   class="streamed"
 >
   streamed:0
 </button>
+<input
+  class="streamed-input"
+  value="ok"
+/>
 ```
 ## Change
 ```
 REMOVE: ::text("loading")
-INSERT: .held, ::text("done")
+INSERT: .held, .held-input, ::text("done")
 ```
 
 # Update
@@ -88,17 +121,29 @@ document.querySelector(".held").click();
 >
   first:0
 </button>
+<input
+  class="first-input"
+  value="ok"
+/>
 <button
   class="held"
 >
   held:1
 </button>
+<input
+  class="held-input"
+  value="ok"
+/>
 done
 <button
   class="streamed"
 >
   streamed:0
 </button>
+<input
+  class="streamed-input"
+  value="ok"
+/>
 ```
 ## Change
 ```
@@ -115,19 +160,33 @@ document.querySelector(".streamed").click();
 >
   first:0
 </button>
+<input
+  class="first-input"
+  value="ok"
+/>
 <button
   class="held"
 >
   held:1
 </button>
+<input
+  class="held-input"
+  value="ok"
+/>
 done
 <button
   class="streamed"
 >
   streamed:2
 </button>
+<input
+  class="streamed-input"
+  value="ok"
+/>
 ```
 ## Change
 ```
 UPDATE: .streamed::text@9 "0" => "2"
 ```
+
+# Update assertInvalidInputReverted

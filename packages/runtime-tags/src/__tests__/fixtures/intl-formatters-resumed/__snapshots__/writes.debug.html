@@ -2,7 +2,7 @@
   <!>Jan 1, 1970<!--M_$1 #text/2-->
 </button><!--M_$1 #button/0-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       n: 1234.5,
       money: new Intl.NumberFormat("de-DE", {
@@ -31,5 +31,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/intl-formatters-resumed/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

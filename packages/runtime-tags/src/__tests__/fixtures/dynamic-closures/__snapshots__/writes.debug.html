@@ -2,7 +2,7 @@
 <div>1 2 <!>3<!--M_$3 #text/2--></div>
 <div>1 2 <!>3<!--M_$5 #text/2--></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "ClosureScopes:c/6": new Set([_(3), _(5)])
     }, 1, {
@@ -15,5 +15,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/dynamic-closures/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

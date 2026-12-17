@@ -1,7 +1,7 @@
 <!--M_[--><!--M_!^3-->outer<!--M_!3--><!--M_]1 a 3-->
 <t hidden M_=3><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.w()
 </script>
@@ -24,13 +24,13 @@
     f: 0
   }]];
   M._.b = {
-    _a: [1]
-  };
-  M._.j.b = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [12, {
+    _a: [_ => [12, {
       e: _(11).e,
       f: 0
-    }], "a0 12"))(M._.b._a);
+    }]]
+  };
+  M._.j.b = _ => {
+    M._.b._a.push("a0 12");
     _.push("b0 11")
   };
   M._.j[10] = _ => {
@@ -50,5 +50,5 @@
   }, 2, {
     Q: _._.b1
   }]);
-  M._.w()
+  M._.w(1)
 </script>

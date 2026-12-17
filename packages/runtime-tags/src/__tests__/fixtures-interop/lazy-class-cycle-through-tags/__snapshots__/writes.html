@@ -6,7 +6,7 @@
       0<!--Ms$4 a--></span><!--Ms]4 b--><!--F/--><!--F/--><!--M/--><!--Ms]2 a 3--><!--Ms]1 b 2--><!--F/-->
 </div><!--M/-->
 <script>
-  WALKER_RUNTIME("M")("s");
+  VISITS_RUNTIME("Ms", "s", self.M ||= {}, 2);
   M.s.r = [_ => [1, {
     m5c: "s0-1-1"
   }, {
@@ -20,7 +20,7 @@
   }, {
     m5c: "s1-1-1"
   }], "$C_s 4 $C_s 1 $C_s 3"];
-  M.s.w();
+  M.$?.("s")();
   $MC = (window.$MC || []).concat({
     "w": [
       ["s0", 0, {}, {
