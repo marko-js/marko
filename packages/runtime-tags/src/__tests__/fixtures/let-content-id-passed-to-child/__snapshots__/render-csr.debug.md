@@ -33,8 +33,6 @@
 </p>
 ```
 
-# Update check
-
 # Update `{"label":"b"}`
 ```html
 <button>
@@ -74,5 +72,3 @@
 UPDATE: label:nth-of-type(1)::text "a" => "b"
 UPDATE: label:nth-of-type(2)::text "a" => "b"
 ```
-
-# Update check

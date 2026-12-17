@@ -5,8 +5,6 @@
 </h1>
 ```
 
-# Update check
-
 # Update `{"show":true,"label":"b","promise":{"value":"y"}}`
 ```html
 <h1>
@@ -47,8 +45,6 @@ INSERT: #cM_0, section > label
 UPDATE: section > label::text " " => "b"
 ```
 
-# Update check
-
 # Update `{"show":false,"label":"c","promise":"z"}`
 ```html
 <h1>
@@ -88,8 +84,6 @@ INSERT: #cM_1, section > label
 UPDATE: section > label::text " " => "d"
 ```
 
-# Update check
-
 # Update `{"show":true,"label":"e","promise":{"value":"v"}}`
 ```html
 <h1>
@@ -113,8 +107,6 @@ UPDATE: section > label::text " " => "d"
 ```
 UPDATE: section > label::text "d" => "e"
 ```
-
-# Update check
 
 # Update `{"show":false,"label":"f","promise":"z"}`
 ```html
@@ -167,5 +159,3 @@ INSERT: section
 INSERT: #cM_2, section > label
 UPDATE: section > label::text " " => "g"
 ```
-
-# Update check

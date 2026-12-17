@@ -21,8 +21,6 @@
 </label>
 ```
 
-# Update check
-
 # Update
 ```js
 d.querySelector("button").click();

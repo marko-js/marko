@@ -54,8 +54,6 @@ REMOVE: b
 INSERT: em
 ```
 
-# Update holdsTag
-
 # Update
 ```js
 document.querySelector(".settle").click();
@@ -90,5 +88,3 @@ document.querySelector(".settle").click();
 REMOVE: em
 INSERT: b, .child
 ```
-
-# Update showsSettledValue

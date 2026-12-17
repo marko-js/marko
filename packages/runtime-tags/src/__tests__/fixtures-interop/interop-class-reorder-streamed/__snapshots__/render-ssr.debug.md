@@ -96,5 +96,3 @@ UPDATE: button:nth-of-type(1)::text "0" => "1"
 UPDATE: button:nth-of-type(2)::text "0" => "1"
 UPDATE: button:nth-of-type(3)::text "0" => "1"
 ```
-
-# Update assertCountersUpdated

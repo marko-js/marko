@@ -22,5 +22,3 @@ d.querySelector("button").click();
 ```
 INSERT: div::text("pressed")
 ```
-
-# Update assertPressed

@@ -7,8 +7,6 @@
 <section />
 ```
 
-# Update check
-
 # Update `{"show":true,"label":"b"}`
 ```html
 <button>
@@ -43,8 +41,6 @@ INSERT: #cM_1, section:nth-of-type(2) > label
 UPDATE: section:nth-of-type(2) > label::text " " => "b"
 ```
 
-# Update check
-
 # Update `{"show":true,"label":"c"}`
 ```html
 <button>
@@ -76,5 +72,3 @@ UPDATE: section:nth-of-type(2) > label::text " " => "b"
 UPDATE: section:nth-of-type(1) > label::text "b" => "c"
 UPDATE: section:nth-of-type(2) > label::text "b" => "c"
 ```
-
-# Update check

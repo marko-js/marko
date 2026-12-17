@@ -23,8 +23,6 @@
 </label>
 ```
 
-# Update check
-
 # Update `{"label":"b"}`
 ```html
 <button>
@@ -56,5 +54,3 @@ UPDATE: label:nth-of-type(1)::text "a" => "b"
 UPDATE: #cM_1[title] "a cM_1" => "b cM_1"
 UPDATE: label:nth-of-type(2)::text "a" => "b"
 ```
-
-# Update check

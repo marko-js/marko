@@ -24,8 +24,4 @@ INSERT: p
 UPDATE: p::text@5 "" => "a"
 ```
 
-# Update assertParagraphText
-
 # Update `{"promise":{},"$global":{"brand":"bmce","serializedGlobals":["brand"]}}`
-
-# Update assertParagraphText

@@ -241,8 +241,6 @@
 />
 ```
 
-# Update check
-
 # Update `{"keys":[9007199254740994,"1",1,"~0020","a b","~",".","new!key"]}`
 ```html
 <h1
@@ -381,5 +379,3 @@ INSERT: label:nth-of-type(7), #cM_2
 INSERT: label:nth-of-type(8), #cM_r
 UPDATE: #cM_r[aria-labelledby] null => "cM_0"
 ```
-
-# Update check

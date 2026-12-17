@@ -37,8 +37,6 @@
 </ul>
 ```
 
-# Update countToggles
-
 # Update
 ```js
 document.querySelector(selector).click();
@@ -82,12 +80,6 @@ REMOVE: ul > li
 UPDATE: .row.active[class] "row" => "row active"
 UPDATE: .row.active[data-active] null => ""
 ```
-
-# Update checkToggles
-
-# Update reselect
-
-# Update checkToggles
 
 # Update
 ```js
@@ -136,8 +128,6 @@ UPDATE: ul > li:nth-of-type(2)[class] "row active" => "row"
 UPDATE: ul > li:nth-of-type(2)[data-active] "" => null
 INSERT: ul > li:nth-of-type(3)
 ```
-
-# Update checkToggles
 
 # Update
 ```js
@@ -215,8 +205,6 @@ INSERT: ul > li:nth-of-type(1)
 INSERT: ul > li:nth-of-type(2)
 ```
 
-# Update checkToggles
-
 # Update
 ```js
 document.querySelector(selector).click();
@@ -261,8 +249,6 @@ document.querySelector(selector).click();
 UPDATE: .row.active[class] "row" => "row active"
 UPDATE: .row.active[data-active] null => ""
 ```
-
-# Update checkToggles
 
 # Update
 ```js
@@ -343,8 +329,6 @@ UPDATE: .row.active[data-active] null => ""
 INSERT: ul > li:nth-of-type(2)
 ```
 
-# Update checkToggles
-
 # Update
 ```js
 document.querySelector(selector).click();
@@ -393,5 +377,3 @@ UPDATE: .row.active[data-active] null => ""
 UPDATE: ul > li:nth-of-type(2)[class] "row active" => "row"
 UPDATE: ul > li:nth-of-type(2)[data-active] "" => null
 ```
-
-# Update checkToggles

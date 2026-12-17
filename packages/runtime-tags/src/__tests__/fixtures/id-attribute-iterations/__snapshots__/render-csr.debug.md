@@ -50,8 +50,6 @@
 />
 ```
 
-# Update check
-
 # Update `{"items":["c"],"record":{"b":2,"c":3},"end":2}`
 ```html
 <label
@@ -132,5 +130,3 @@ INSERT: label:nth-of-type(6), #cM_7
 INSERT: label:nth-of-type(7), #cM_8
 INSERT: label:nth-of-type(8), #cM_9
 ```
-
-# Update check

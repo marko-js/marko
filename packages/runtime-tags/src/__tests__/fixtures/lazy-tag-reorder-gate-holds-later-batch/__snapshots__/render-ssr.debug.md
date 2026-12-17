@@ -156,5 +156,3 @@ done
 ```
 UPDATE: .streamed::text@9 "0" => "2"
 ```
-
-# Update assertInvalidInputReverted

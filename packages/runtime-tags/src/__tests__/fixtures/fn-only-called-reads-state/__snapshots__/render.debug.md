@@ -45,5 +45,3 @@ document.querySelector(".call").click();
 ```
 INSERT: #out::text("v:1")
 ```
-
-# Update assertOutput

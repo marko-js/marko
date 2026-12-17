@@ -27,8 +27,6 @@ UPDATE: p::text " " => "a"
 
 # Update `{"label":"b","promise":{}}`
 
-# Update ran
-
 # Update
 ```js
 document.querySelector("button.swap").click();
@@ -48,5 +46,3 @@ document.querySelector("button.swap").click();
 UPDATE: body[data-v] "a" => "swapped"
 UPDATE: p::text "a" => "swapped"
 ```
-
-# Update ran

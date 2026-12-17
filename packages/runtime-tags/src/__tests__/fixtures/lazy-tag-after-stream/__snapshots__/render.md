@@ -66,7 +66,3 @@ for (const button of document.querySelectorAll("button")) button.click();
 UPDATE: button:nth-of-type(1)::text@3 "0" => "1"
 UPDATE: button:nth-of-type(2)::text@7 "0" => "1"
 ```
-
-# Update assertButtonsResumed
-
-# Update assertInvalidInputReverted

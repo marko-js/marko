@@ -16,5 +16,3 @@
   a
 </em>
 ```
-
-# Update check

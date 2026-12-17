@@ -26,8 +26,6 @@ INSERT: p
 UPDATE: p::text " " => "a"
 ```
 
-# Update assertTitle
-
 # Update `{"label":"b","promise":{}}`
 ```html
 <button
@@ -44,5 +42,3 @@ UPDATE: p::text " " => "a"
 REMOVE: #document > html > head > title::text("a")
 INSERT: #document > html > head > title::text("b")
 ```
-
-# Update assertTitle

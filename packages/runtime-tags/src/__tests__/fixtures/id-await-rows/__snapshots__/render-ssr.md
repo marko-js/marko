@@ -47,8 +47,6 @@ INSERT: label:nth-of-type(3)::text("before")
 INSERT: #sM_2
 ```
 
-# Update check
-
 # Update
 ```html
 <label

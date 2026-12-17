@@ -16,8 +16,6 @@
 </output>
 ```
 
-# Update trackObservers
-
 # Update
 ```js
 document.querySelector("button").click();
@@ -69,8 +67,6 @@ document.querySelector("button").click();
 UPDATE: details[data-n] "1" => "2"
 UPDATE: output::text@7 "1" => "2"
 ```
-
-# Update assertNoExtraObservers
 
 # Update
 ```js

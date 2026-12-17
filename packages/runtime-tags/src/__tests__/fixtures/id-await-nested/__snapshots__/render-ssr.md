@@ -28,5 +28,3 @@ INSERT: label:nth-of-type(2)
 INSERT: label:nth-of-type(2)::text("b")
 INSERT: #sM_2
 ```
-
-# Update check

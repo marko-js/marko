@@ -6,5 +6,3 @@
   {"a":"&lt;/script&gt;&lt;!--&lt;script&gt;"}
 </script>
 ```
-
-# Update parseJSON

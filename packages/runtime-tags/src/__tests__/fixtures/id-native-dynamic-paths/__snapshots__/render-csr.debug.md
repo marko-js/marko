@@ -62,8 +62,6 @@
 </div>
 ```
 
-# Update checkIds
-
 # Update `{"items":[{"key":"b","on":false},{"key":"c","on":true}]}`
 ```html
 <div>
@@ -147,8 +145,6 @@ INSERT: p:nth-of-type(3)
 INSERT: p:nth-of-type(3) > label, #cM_a
 ```
 
-# Update checkIds
-
 # Update `{"items":[{"key":"c","on":true}]}`
 ```html
 <p>
@@ -196,5 +192,3 @@ INSERT: p:nth-of-type(2) > label, #cM_e
 INSERT: p:nth-of-type(3)
 INSERT: p:nth-of-type(3) > label, #cM_d
 ```
-
-# Update checkIds

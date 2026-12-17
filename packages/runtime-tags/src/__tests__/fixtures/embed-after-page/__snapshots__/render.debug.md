@@ -124,5 +124,3 @@ document.querySelector("section").remove();
 ```
 REMOVE: section
 ```
-
-# Update assertEmbedRemoved

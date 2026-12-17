@@ -8,8 +8,6 @@
 </p>
 ```
 
-# Update watchDocument
-
 # Update
 ```js
 document.querySelector("button").click();
@@ -24,5 +22,3 @@ document.querySelector("button").click();
 REMOVE: p
 INSERT: style
 ```
-
-# Update connectedWithNonce

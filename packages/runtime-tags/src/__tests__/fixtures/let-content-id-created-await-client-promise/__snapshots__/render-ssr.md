@@ -4,5 +4,3 @@
   A value the client holds
 </h1>
 ```
-
-# Update check

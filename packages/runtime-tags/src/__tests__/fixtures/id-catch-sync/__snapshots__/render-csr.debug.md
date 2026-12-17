@@ -22,8 +22,6 @@ caught
 />
 ```
 
-# Update check
-
 # Update `{"rows":[{"id":1},{"id":2}]}`
 ```html
 <span>
@@ -73,5 +71,3 @@ REMOVE: p
 INSERT: span:nth-of-type(2), label:nth-of-type(3), #cM_2, p, label:nth-of-type(4), #cM_3
 INSERT: ::text("caught")
 ```
-
-# Update check

@@ -17,8 +17,6 @@ INSERT: button::text("done ")
 INSERT: button::text("0")
 ```
 
-# Update captureCounters
-
 # Update
 ```html
 <button>
@@ -33,8 +31,6 @@ INSERT: button::text("0")
 INSERT: a
 INSERT: a::text("later")
 ```
-
-# Update assertCountersReleased
 
 # Update
 ```js

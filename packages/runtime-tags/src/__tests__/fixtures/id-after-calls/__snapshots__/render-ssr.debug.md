@@ -33,5 +33,3 @@
   after tag
 </label>
 ```
-
-# Update check

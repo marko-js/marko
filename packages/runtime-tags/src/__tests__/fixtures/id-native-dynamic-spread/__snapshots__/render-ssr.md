@@ -21,5 +21,3 @@
   />
 </div>
 ```
-
-# Update checkIds

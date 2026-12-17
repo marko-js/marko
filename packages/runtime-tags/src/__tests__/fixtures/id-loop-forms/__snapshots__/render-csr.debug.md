@@ -187,8 +187,6 @@
 />
 ```
 
-# Update assertFields
-
 # Update `{"items":[{"key":"b"},{"key":"c"}],"record":{"b":2,"c":3},"start":1,"end":5}`
 ```html
 <h1
@@ -441,8 +439,6 @@ INSERT: label:nth-of-type(22), #cM_v
 UPDATE: #cM_v[aria-describedby] null => "cM_0"
 ```
 
-# Update assertFields
-
 # Update `{"items":[],"record":{},"start":0,"end":0}`
 ```html
 <h1
@@ -520,8 +516,6 @@ UPDATE: #cM_w[aria-describedby] null => "cM_0"
 INSERT: label:nth-of-type(2), #cM_x
 UPDATE: #cM_x[aria-describedby] null => "cM_0"
 ```
-
-# Update assertFields
 
 # Update `{"items":[{"key":"c"}],"record":{"c":4},"start":-2,"end":2}`
 ```html
@@ -728,8 +722,6 @@ UPDATE: #cM_1c[aria-describedby] null => "cM_0"
 INSERT: label:nth-of-type(18), #cM_1d
 UPDATE: #cM_1d[aria-describedby] null => "cM_0"
 ```
-
-# Update assertFields
 
 # Update `{"items":[{"key":"a"},{"key":"b"},{"key":"c"}],"record":{"a":1,"b":2,"c":3},"start":0,"end":4}`
 ```html
@@ -1018,5 +1010,3 @@ UPDATE: #cM_1q[aria-describedby] null => "cM_0"
 INSERT: label:nth-of-type(26), #cM_1r
 UPDATE: #cM_1r[aria-describedby] null => "cM_0"
 ```
-
-# Update assertFields

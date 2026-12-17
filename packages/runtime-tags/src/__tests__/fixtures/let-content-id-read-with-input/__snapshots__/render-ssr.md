@@ -22,5 +22,3 @@
   a
 </label>
 ```
-
-# Update check

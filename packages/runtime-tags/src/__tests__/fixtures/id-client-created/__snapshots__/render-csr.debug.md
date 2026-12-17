@@ -104,5 +104,3 @@ UPDATE: input:nth-of-type(1)[title] "old cM_0" => "next cM_0"
 UPDATE: input:nth-of-type(2)[title] "old cM_1" => "next cM_1"
 UPDATE: input:nth-of-type(3)[title] "old cM_2" => "next cM_2"
 ```
-
-# Update checkReferences

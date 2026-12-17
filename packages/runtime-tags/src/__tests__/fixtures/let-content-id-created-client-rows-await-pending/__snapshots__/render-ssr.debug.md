@@ -4,5 +4,3 @@
   Rows that wait on a value
 </h1>
 ```
-
-# Update check

@@ -42,11 +42,7 @@
 </section>
 ```
 
-# Update checkIds
-
 # Update `{"items":[{"key":"b","on":true},{"key":"c","on":false}]}`
-
-# Update checkIds
 
 # Update `{"items":[{"key":"c","on":true}]}`
 ```html
@@ -76,5 +72,3 @@
 REMOVE: div
 REMOVE: section
 ```
-
-# Update checkIds

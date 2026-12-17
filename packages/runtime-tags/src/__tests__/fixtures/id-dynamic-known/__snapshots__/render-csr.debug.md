@@ -44,8 +44,6 @@
 />
 ```
 
-# Update checkIds
-
 # Update `{"items":[{"key":"b","on":true},{"key":"c","on":false}]}`
 ```html
 <label
@@ -101,8 +99,6 @@ UPDATE: span:nth-of-type(2)::text "a" => "b"
 UPDATE: label:nth-of-type(2)::text "b" => "c"
 ```
 
-# Update checkIds
-
 # Update `{"items":[{"key":"c","on":true}]}`
 ```html
 <label
@@ -137,5 +133,3 @@ UPDATE: label::text "b" => "c"
 UPDATE: p > label::text "b" => "c"
 UPDATE: span::text "b" => "c"
 ```
-
-# Update checkIds

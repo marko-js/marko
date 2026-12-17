@@ -53,5 +53,3 @@ button.click();
 await Promise.resolve();
 button.click();
 ```
-
-# Update showsContent

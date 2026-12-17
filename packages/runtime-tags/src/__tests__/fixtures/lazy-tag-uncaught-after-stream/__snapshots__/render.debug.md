@@ -3,8 +3,6 @@
 loading
 ```
 
-# Update trackLoadFailure
-
 # Update
 ```html
 <button>
@@ -33,5 +31,3 @@ document.querySelector("button").click();
 ```
 UPDATE: button::text@3 "0" => "1"
 ```
-
-# Update assertStreamedEffect

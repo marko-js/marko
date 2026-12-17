@@ -24,11 +24,7 @@ INSERT: p
 UPDATE: p::text " " => "acme:a"
 ```
 
-# Update assertParagraphText
-
 # Update `{"promise":{},"$global":{"brand":"bmce","serializedGlobals":["brand"]}}`
-
-# Update assertParagraphText
 
 # Update
 ```js
@@ -49,8 +45,4 @@ document.querySelector("button.swap").click();
 UPDATE: p::text "acme:a" => "acme:swapped"
 ```
 
-# Update assertParagraphText
-
 # Update `{"promise":{},"$global":{"brand":"cmce","serializedGlobals":["brand"]}}`
-
-# Update assertParagraphText

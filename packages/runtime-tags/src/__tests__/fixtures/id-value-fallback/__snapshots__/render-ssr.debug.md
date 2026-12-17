@@ -43,5 +43,3 @@
   toggle
 </button>
 ```
-
-# Update checkIds

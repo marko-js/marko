@@ -80,8 +80,8 @@ export function throws(fn: (...args: any[]) => void) {
   return Object.assign(fn, { throws: true });
 }
 
-// A step that is no page action (an assertion, a probe, instrumentation): the
-// log names it by its function's name instead of printing its body.
+// Test-only steps always run. A snapshot shows their name only when
+// they produce DOM changes or console output.
 export type Named = ReturnType<typeof named>;
 export function named(fn: (document: Document) => unknown) {
   return Object.assign(fn, { named: true });

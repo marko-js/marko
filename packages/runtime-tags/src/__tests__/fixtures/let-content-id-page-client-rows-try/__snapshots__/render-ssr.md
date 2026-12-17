@@ -24,5 +24,3 @@
   </label>
 </section>
 ```
-
-# Update check

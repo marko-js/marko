@@ -38,8 +38,6 @@ document.querySelector("#show").click();
 INSERT: em
 ```
 
-# Update stillLoading
-
 # Update
 ```js
 document.querySelector("#load").click();
@@ -73,5 +71,3 @@ document.querySelector("#load").click();
 REMOVE: em
 INSERT: .first, .second
 ```
-
-# Update showsBoth

@@ -26,8 +26,6 @@
 />
 ```
 
-# Update check
-
 # Update `{"prefix":"next"}`
 ```html
 <button>
@@ -62,8 +60,6 @@ UPDATE: #cM_0[title] "old cM_0" => "next cM_0"
 UPDATE: label:nth-of-type(2)::text "old cM_1" => "next cM_1"
 UPDATE: #cM_1[title] "old cM_1" => "next cM_1"
 ```
-
-# Update check
 
 # Update
 ```js
@@ -125,8 +121,6 @@ UPDATE: label:nth-of-type(2)::text " " => "next cM_3"
 UPDATE: #cM_3[title] null => "next cM_3"
 ```
 
-# Update check
-
 # Update `{"prefix":"after"}`
 ```html
 <button>
@@ -161,5 +155,3 @@ UPDATE: #cM_2[title] "next cM_2" => "after cM_2"
 UPDATE: label:nth-of-type(2)::text "next cM_3" => "after cM_3"
 UPDATE: #cM_3[title] "next cM_3" => "after cM_3"
 ```
-
-# Update check

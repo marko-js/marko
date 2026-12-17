@@ -32,5 +32,3 @@ document.querySelector(".call").click();
 ```
 UPDATE: #out::text "v:a0" => "v:a1"
 ```
-
-# Update assertOutput

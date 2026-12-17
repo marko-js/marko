@@ -82,8 +82,6 @@
 />
 ```
 
-# Update check
-
 # Update `{"show":true}`
 ```html
 <section>
@@ -182,5 +180,3 @@
 INSERT: section:nth-of-type(7)
 INSERT: section:nth-of-type(7) > label, #cM_7
 ```
-
-# Update check

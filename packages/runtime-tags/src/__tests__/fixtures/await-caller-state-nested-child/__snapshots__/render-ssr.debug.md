@@ -14,5 +14,3 @@
   </span>
 </div>
 ```
-
-# Update assertSpanText

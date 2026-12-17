@@ -14,8 +14,6 @@
 />
 ```
 
-# Update checkIds
-
 # Update `{"prefix":"next"}`
 ```html
 <button>
@@ -36,8 +34,6 @@
 UPDATE: label::text "old cM_0" => "next cM_0"
 UPDATE: #cM_0[title] "old cM_0" => "next cM_0"
 ```
-
-# Update checkIds
 
 # Update
 ```js
@@ -79,8 +75,6 @@ UPDATE: label::text " " => "next cM_1"
 UPDATE: #cM_1[title] null => "next cM_1"
 ```
 
-# Update checkIds
-
 # Update `{"prefix":"after"}`
 ```html
 <button>
@@ -101,5 +95,3 @@ UPDATE: #cM_1[title] null => "next cM_1"
 UPDATE: label::text "next cM_1" => "after cM_1"
 UPDATE: #cM_1[title] "next cM_1" => "after cM_1"
 ```
-
-# Update checkIds

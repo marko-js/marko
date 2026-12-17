@@ -5,8 +5,6 @@
 </button>
 ```
 
-# Update check
-
 # Update `{"label":"b","show":true,"items":[{"id":1}]}`
 ```html
 <button>
@@ -54,5 +52,3 @@ INSERT: #cM_2, label:nth-of-type(3)
 UPDATE: label:nth-of-type(3)::text " " => "b"
 INSERT: #cM_3, label:nth-of-type(4)
 ```
-
-# Update check

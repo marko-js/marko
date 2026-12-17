@@ -17,8 +17,6 @@ tail
 INSERT: ::text("tail")
 ```
 
-# Update assertStreamReleased
-
 # Update
 ```js
 document.querySelector("button").click();

@@ -650,8 +650,6 @@
 />
 ```
 
-# Update check
-
 # Update `{"show":false,"keys":[9007199254740991,16777216,16777215,4096,4095,"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}`
 ```html
 <label
@@ -970,8 +968,6 @@ INSERT: label:nth-of-type(6), #cM_f
 INSERT: label:nth-of-type(7), #cM_e
 INSERT: label:nth-of-type(8), #cM_d
 ```
-
-# Update check
 
 # Update `{"show":true,"keys":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",4095,4096,16777215,16777216,9007199254740991]}`
 ```html
@@ -1711,5 +1707,3 @@ INSERT: label:nth-of-type(67), #cM_3u
 INSERT: label:nth-of-type(68), #cM_3v
 INSERT: label:nth-of-type(69), #cM_3w
 ```
-
-# Update check

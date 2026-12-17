@@ -98,8 +98,6 @@
 />
 ```
 
-# Update pending
-
 # Update
 ```html
 <p>

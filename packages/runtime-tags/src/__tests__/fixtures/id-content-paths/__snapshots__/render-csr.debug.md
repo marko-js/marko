@@ -66,8 +66,6 @@
 />
 ```
 
-# Update checkIds
-
 # Update `{"flip":true,"items":[{"key":"b"},{"key":"c"}]}`
 ```html
 <label
@@ -154,8 +152,6 @@ UPDATE: label:nth-of-type(4)::text "a" => "b"
 UPDATE: label:nth-of-type(5)::text "b" => "c"
 ```
 
-# Update checkIds
-
 # Update `{"flip":false,"items":[{"key":"c"},{"key":"a"}]}`
 ```html
 <label
@@ -237,5 +233,3 @@ UPDATE: section:nth-of-type(1)[name] null => "dynamic"
 UPDATE: label:nth-of-type(2)::text "b" => "c"
 UPDATE: label:nth-of-type(3)::text "c" => "a"
 ```
-
-# Update checkIds

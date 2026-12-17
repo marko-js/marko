@@ -85,8 +85,6 @@ document.querySelector(".hide").click();
 REMOVE: ::text("loading")
 ```
 
-# Update assertChannelDrained
-
 # Update
 ```js
 document.querySelector(".streamed").click();

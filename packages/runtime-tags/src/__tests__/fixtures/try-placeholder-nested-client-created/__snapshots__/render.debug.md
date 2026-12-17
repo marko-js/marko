@@ -26,8 +26,6 @@ REMOVE: u
 INSERT: i
 ```
 
-# Update outerPlaceholderAlone
-
 # Update
 ```html
 <button>
@@ -45,5 +43,3 @@ INSERT: i
 REMOVE: i
 INSERT: span, div
 ```
-
-# Update bothShown

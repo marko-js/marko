@@ -22,8 +22,6 @@
 </div>
 ```
 
-# Update checkIds
-
 # Update `{"items":[{"key":"b","on":false},{"key":"c","on":true}]}`
 ```html
 <div>
@@ -57,8 +55,6 @@ INSERT: p
 INSERT: p > label, #cM_3
 ```
 
-# Update checkIds
-
 # Update `{"items":[{"key":"c","on":true}]}`
 ```html
 <p>
@@ -79,5 +75,3 @@ REMOVE: p
 INSERT: p
 INSERT: p > label, #cM_4
 ```
-
-# Update checkIds

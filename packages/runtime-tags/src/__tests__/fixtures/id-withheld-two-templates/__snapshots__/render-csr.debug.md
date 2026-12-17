@@ -21,8 +21,6 @@
 </label>
 ```
 
-# Update check
-
 # Update `{"rows":[{"id":1},{"id":2}]}`
 ```html
 <button>
@@ -68,5 +66,3 @@
 ```
 INSERT: button:nth-of-type(2), #cM_2, label:nth-of-type(3), #cM_3, label:nth-of-type(4)
 ```
-
-# Update check

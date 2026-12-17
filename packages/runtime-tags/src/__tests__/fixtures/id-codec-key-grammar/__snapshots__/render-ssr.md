@@ -240,5 +240,3 @@
   id="sM_r"
 />
 ```
-
-# Update check

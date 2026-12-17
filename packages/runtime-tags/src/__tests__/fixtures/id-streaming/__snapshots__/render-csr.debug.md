@@ -59,8 +59,6 @@ INSERT: label:nth-of-type(3), #cM_3
 UPDATE: #cM_3[aria-describedby] null => "cM_0"
 ```
 
-# Update checkIds
-
 # Update `{"promise":{}}`
 
 # Update
@@ -106,8 +104,6 @@ INSERT: label:nth-of-type(3), #cM_4
 UPDATE: #cM_4[aria-describedby] null => "cM_0"
 ```
 
-# Update checkIds
-
 # Update `{"promise":{}}`
 
 # Update
@@ -139,8 +135,4 @@ INSERT: label, #cM_5
 UPDATE: #cM_5[aria-describedby] null => "cM_0"
 ```
 
-# Update checkIds
-
 # Update `{"promise":{}}`
-
-# Update checkIds

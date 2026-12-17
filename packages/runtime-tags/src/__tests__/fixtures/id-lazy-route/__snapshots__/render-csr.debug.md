@@ -28,8 +28,6 @@ INSERT: label, #cM_0, .v, .inc
 UPDATE: .v::text " " => "5"
 ```
 
-# Update checkIds
-
 # Update
 ```js
 document.querySelector("button").click();
@@ -60,5 +58,3 @@ UPDATE: .v::text "5" => "6"
 ```
 
 # Update `{"$global":{"n":6}}`
-
-# Update checkIds

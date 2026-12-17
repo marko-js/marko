@@ -44,8 +44,6 @@ REMOVE: label
 INSERT: label:nth-of-type(2), #cM_2
 ```
 
-# Update checkIds
-
 # Update `{"items":[{"key":1},{"key":"1"},{"key":"-"},{"key":"_"}]}`
 ```html
 <label
@@ -92,5 +90,3 @@ INSERT: label:nth-of-type(2), #cM_4
 INSERT: label:nth-of-type(3), #cM_5
 INSERT: label:nth-of-type(4), #cM_6
 ```
-
-# Update checkIds

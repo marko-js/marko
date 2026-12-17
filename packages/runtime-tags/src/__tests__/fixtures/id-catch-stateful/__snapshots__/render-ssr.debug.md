@@ -19,8 +19,6 @@
 </button>
 ```
 
-# Update check
-
 # Update
 ```js
 document.querySelector("button").click();
@@ -48,5 +46,3 @@ document.querySelector("button").click();
 ```
 UPDATE: p::text "0" => "1"
 ```
-
-# Update check

@@ -32,5 +32,3 @@
   hint
 </p>
 ```
-
-# Update check

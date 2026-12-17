@@ -34,8 +34,6 @@
 </label>
 ```
 
-# Update check
-
 # Update `{"show":false}`
 ```html
 <input
@@ -62,8 +60,6 @@ REMOVE: #cM_3
 REMOVE: label
 REMOVE: label
 ```
-
-# Update check
 
 # Update `{"show":true}`
 ```html
@@ -108,5 +104,3 @@ UPDATE: label:nth-of-type(3)[for] null => "cM_5"
 UPDATE: label:nth-of-type(3)::text " " => "dynamic"
 UPDATE: #cM_5[id] null => "cM_5"
 ```
-
-# Update check

@@ -27,5 +27,3 @@ INSERT: b:nth-of-type(2)
 ```
 
 # Update `{"show":true,"label":"b"}`
-
-# Update check

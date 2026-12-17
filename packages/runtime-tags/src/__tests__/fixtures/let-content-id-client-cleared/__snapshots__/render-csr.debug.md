@@ -21,8 +21,6 @@
 </label>
 ```
 
-# Update check
-
 # Update
 ```js
 d.querySelector("button").click();
@@ -71,5 +69,3 @@ INSERT: button:nth-of-type(2), #cM_2, label:nth-of-type(1), #cM_3, label:nth-of-
 UPDATE: label:nth-of-type(1)::text " " => "b"
 UPDATE: label:nth-of-type(2)::text " " => "b"
 ```
-
-# Update check

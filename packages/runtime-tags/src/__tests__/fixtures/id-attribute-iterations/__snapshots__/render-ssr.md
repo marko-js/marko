@@ -49,5 +49,3 @@
   id="sM_6"
 />
 ```
-
-# Update check
