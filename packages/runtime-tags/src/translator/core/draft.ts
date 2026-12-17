@@ -1,10 +1,10 @@
-import { types as t } from "@marko/compiler";
 import {
   assertNoArgs,
   assertNoParams,
   getProgram,
   type Tag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { ReservedId } from "../../common/types";
 import {
