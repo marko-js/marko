@@ -15,7 +15,7 @@ import {
   taglib,
   types as t,
 } from "@marko/compiler";
-import { diagnosticError } from "@marko/compiler/babel-utils";
+import { diagnosticError, getFile } from "@marko/compiler/babel-utils";
 import * as translator from "@marko/runtime-tags/translator";
 
 const template = path.join(
@@ -717,6 +717,98 @@ describe("compiler/compile", () => {
       fs.utimesSync(file, at, at);
     };
 
+    it("preserves the translation error if a hook clears the cache", () => {
+      const cache = new Map();
+      assert.throws(
+        () =>
+          compileSync("", path.join(dir, "error.marko"), {
+            cache,
+            translator: {
+              taglibs: [],
+              tagDiscoveryDirs: [],
+              translate: {
+                Program() {
+                  cache.clear();
+                  throw new Error("translation failed");
+                },
+              },
+            },
+          }),
+        /translation failed/,
+      );
+    });
+
+    it("keeps two templates with the same optimized id separate", () => {
+      const cache = new Map();
+      const files = [];
+      const translator = {
+        taglibs: [],
+        tagDiscoveryDirs: [],
+        analyze: {
+          Program() {
+            files.push(getFile().opts.filename);
+          },
+        },
+        translate: {},
+      };
+      const first = path.join(dir, "first.marko");
+      const second = path.join(dir, "second.marko");
+      for (const name of [first, second, first]) {
+        compileSync("", name, {
+          translator,
+          cache,
+          optimize: true,
+          optimizeKnownTemplates: [name],
+        });
+      }
+      assert.deepEqual(files, [first, second]);
+    });
+
+    it("shares one analysis across a bundler's module and entry compiles", async () => {
+      let analyses = 0;
+      const filename = path.join(dir, "counter.marko");
+      const base = {
+        cache: new Map(),
+        translator: {
+          ...translator,
+          analyze: [
+            translator.analyze,
+            {
+              Program() {
+                analyses++;
+              },
+            },
+          ],
+        },
+        linkAssets: { runtime: "asset-runtime", onAsset() {} },
+        resolveVirtualDependency: (_, dep) => dep.virtualPath,
+        sourceMaps: true,
+      };
+      const server = { ...base, output: "html" };
+      const client = { ...base, output: "dom", ast: true };
+      const configs = [
+        server,
+        client,
+        { ...client, output: "hydrate" },
+        { ...server, entry: "page" },
+        { ...client, entry: "load" },
+      ];
+      const results = await Promise.all(
+        configs.map((config) => compile(STATEFUL, filename, config)),
+      );
+      assert.equal(analyses, 1);
+      for (const [i, config] of configs.entries()) {
+        const fresh = compileSync(STATEFUL, filename, {
+          ...config,
+          translator,
+          cache: new Map(),
+        });
+        assert.equal(results[i].code, fresh.code);
+        assert.equal(!!results[i].ast, !!fresh.ast);
+        assert.deepEqual(results[i].map, fresh.map);
+      }
+    });
+
     const compileParent = (cache) =>
       compileFileSync(path.join(dir, "template.marko"), {
         cache,
@@ -1113,6 +1205,23 @@ describe("compiler/compile", () => {
       ["_scope_reason", true],
       ["_template", true],
     ];
+
+    it("keeps each compile's options when a plugin compiles another template", () => {
+      const nested = () => ({
+        manipulateOptions() {
+          compileSync("<div/>", "inner.marko", {
+            translator,
+            cache: new Map(),
+          });
+        },
+      });
+      const { code } = compileSync("<span/>", "outer.marko", {
+        translator,
+        cache: new Map(),
+        babelConfig: { babelrc: false, configFile: false, plugins: [nested] },
+      });
+      assert.match(code, /<span/);
+    });
 
     it("sees the bindings the translator adds", () =>
       assert.deepEqual(
