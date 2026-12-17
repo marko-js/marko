@@ -16,7 +16,8 @@ let currentNode: Node;
 // marker. A child's codes (BeginChild to EndChild) walk past its own nodes.
 export function walk(startNode: Node, walkCodes: string, branch: BranchScope) {
   currentNode = startNode;
-  walkInternal(0, walkCodes, branch);
+  // Only a child walk returns an index, so the outer walk clears the cursor.
+  currentNode = walkInternal(0, walkCodes, branch) as never;
 }
 
 function walkInternal(

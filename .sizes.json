@@ -7,8 +7,8 @@
     {
       "name": "*",
       "total": {
-        "min": 25736,
-        "brotli": 9640
+        "min": 25738,
+        "brotli": 9645
       }
     },
     {
@@ -18,12 +18,12 @@
         "brotli": 129
       },
       "runtime": {
-        "min": 3644,
-        "brotli": 1667
+        "min": 3646,
+        "brotli": 1668
       },
       "total": {
-        "min": 3806,
-        "brotli": 1796
+        "min": 3808,
+        "brotli": 1797
       }
     },
     {
@@ -48,12 +48,12 @@
         "brotli": 355
       },
       "runtime": {
-        "min": 5676,
-        "brotli": 2537
+        "min": 5678,
+        "brotli": 2539
       },
       "total": {
-        "min": 6292,
-        "brotli": 2892
+        "min": 6294,
+        "brotli": 2894
       }
     },
     {

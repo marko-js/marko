@@ -1,4 +1,4 @@
-// size: 3644 (min) 1667 (brotli)
+// size: 3646 (min) 1668 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let decodeAccessor = (num) => (num + (num < 26 ? 10 : num < 962 ? 334 : 11998)).toString(36);
 let rendering;
@@ -155,7 +155,7 @@ function _script(id, fn) {
 }
 /** Cloned templates are small, where a TreeWalker's per-step cost dominates. */
 function walk(startNode, walkCodes, branch) {
-  ((currentNode = startNode), walkInternal(0, walkCodes, branch));
+  ((currentNode = startNode), (currentNode = walkInternal(0, walkCodes, branch)));
 }
 function walkInternal(currentWalkIndex, walkCodes, scope) {
   let value,
