@@ -54,8 +54,6 @@ REMOVE: b
 INSERT: em
 ```
 
-# Update holdsTag
-
 # Update
 ```js
 document.querySelector(".off").click();
@@ -85,5 +83,3 @@ document.querySelector(".off").click();
 REMOVE: em
 INSERT: b
 ```
-
-# Update showsContent

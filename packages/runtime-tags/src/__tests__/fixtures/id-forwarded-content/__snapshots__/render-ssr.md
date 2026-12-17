@@ -81,5 +81,3 @@
   id="sM_7"
 />
 ```
-
-# Update check

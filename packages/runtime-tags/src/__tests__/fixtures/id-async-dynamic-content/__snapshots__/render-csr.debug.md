@@ -35,8 +35,6 @@ INSERT: section:nth-of-type(2)
 UPDATE: section:nth-of-type(2)[name] null => "b"
 ```
 
-# Update checkIds
-
 # Update `{"loaded":true,"items":[{"key":"b","promise":{}},{"key":"c","promise":{}}]}`
 ```html
 <section
@@ -103,8 +101,6 @@ UPDATE: label:nth-of-type(3)::text " " => "c"
 INSERT: label:nth-of-type(4), #cM_5
 ```
 
-# Update checkIds
-
 # Update `{"loaded":false,"items":[{"key":"c","promise":{}},{"key":"a","promise":{}}]}`
 ```html
 <label
@@ -170,5 +166,3 @@ UPDATE: section:nth-of-type(1)[name] null => "c"
 INSERT: section:nth-of-type(2)
 UPDATE: section:nth-of-type(2)[name] null => "a"
 ```
-
-# Update checkIds

@@ -47,5 +47,3 @@
   2
 </label>
 ```
-
-# Update check

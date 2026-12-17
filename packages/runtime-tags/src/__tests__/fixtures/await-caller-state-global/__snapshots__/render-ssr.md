@@ -9,5 +9,3 @@
   acme:a
 </p>
 ```
-
-# Update assertParagraphText

@@ -43,8 +43,6 @@ REMOVE: main::text("loading")
 INSERT: main::text("a")
 ```
 
-# Update assertForeignUntouched
-
 # Update
 ```html
 <main>
@@ -61,8 +59,6 @@ INSERT: main::text("a")
 ```
 INSERT: main::text("b")
 ```
-
-# Update assertStreamReleased
 
 # Update
 ```js

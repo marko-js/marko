@@ -12,5 +12,3 @@
   a
 </b>
 ```
-
-# Update assertSpanText

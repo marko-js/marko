@@ -14,5 +14,3 @@
   </label>
 </section>
 ```
-
-# Update check

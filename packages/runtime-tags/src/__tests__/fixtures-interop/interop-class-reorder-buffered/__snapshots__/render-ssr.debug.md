@@ -28,5 +28,3 @@ done
 ```
 UPDATE: button::text "0" => "1"
 ```
-
-# Update assertCountersUpdated

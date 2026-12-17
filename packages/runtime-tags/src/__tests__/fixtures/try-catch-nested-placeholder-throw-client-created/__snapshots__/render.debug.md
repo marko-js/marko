@@ -5,8 +5,6 @@
 </button>
 ```
 
-# Update watchDocument
-
 # Update
 ```js
 document.querySelector("button").click();
@@ -25,9 +23,3 @@ document.querySelector("button").click();
 ```
 INSERT: b
 ```
-
-# Update neverInserted
-
-# Update outerCaught
-
-# Update outerCaught

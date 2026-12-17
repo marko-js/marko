@@ -102,5 +102,3 @@ document.querySelector(".inc").click();
 ```
 INSERT: span:nth-of-type(3), span:nth-of-type(4)
 ```
-
-# Update showsNewValue

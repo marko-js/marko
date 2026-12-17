@@ -15,8 +15,6 @@
 </div>
 ```
 
-# Update initial
-
 # Update
 ```js
 document.querySelector("button").click();
@@ -41,5 +39,3 @@ document.querySelector("button").click();
 UPDATE: .title::text@6 "1" => "2"
 UPDATE: .textarea::text@9 "1" => "2"
 ```
-
-# Update incremented

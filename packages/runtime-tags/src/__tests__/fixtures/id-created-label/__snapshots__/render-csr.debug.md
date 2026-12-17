@@ -25,8 +25,6 @@
 </label>
 ```
 
-# Update check
-
 # Update `{"items":[{"key":"b"},{"key":"a"}],"on":true,"show":true,"rows":[{"id":1},{"id":2}]}`
 ```html
 <input
@@ -98,5 +96,3 @@ INSERT: label:nth-of-type(4)
 UPDATE: label:nth-of-type(4)[for] null => "cM_3"
 INSERT: button:nth-of-type(2), #cM_5, label:nth-of-type(6)
 ```
-
-# Update check

@@ -114,5 +114,3 @@ for (const button of document.querySelectorAll("button")) button.click();
 UPDATE: p:nth-of-type(1)::text@2 "0" => "1"
 UPDATE: p:nth-of-type(2)::text@2 "0" => "1"
 ```
-
-# Update check

@@ -108,8 +108,6 @@ UPDATE: p::text@6 "0" => "1"
 UPDATE: span::text "inner 0" => "inner 1"
 ```
 
-# Update assertReorderReleased
-
 # Update
 ```js
 document.querySelector("button").click();

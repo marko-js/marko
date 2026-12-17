@@ -50,8 +50,6 @@
 />
 ```
 
-# Update check
-
 # Update `{"mode":1,"nested":true,"other":true}`
 ```html
 <label
@@ -122,8 +120,6 @@ REMOVE: label
 INSERT: label:nth-of-type(1), #cM_6, label:nth-of-type(2), #cM_7, label:nth-of-type(3), #cM_8, label:nth-of-type(4), #cM_9
 ```
 
-# Update check
-
 # Update `{"mode":2,"nested":false,"other":true}`
 ```html
 <label
@@ -172,8 +168,6 @@ REMOVE: label
 INSERT: label:nth-of-type(1), #cM_a
 ```
 
-# Update check
-
 # Update `{"mode":0,"nested":false,"other":false}`
 ```html
 <label
@@ -209,5 +203,3 @@ REMOVE: label
 REMOVE: label
 INSERT: label:nth-of-type(1), #cM_b
 ```
-
-# Update check

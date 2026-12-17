@@ -28,5 +28,3 @@ d.querySelector("button").click();
 ```
 INSERT: div::text("kept")
 ```
-
-# Update assertKept

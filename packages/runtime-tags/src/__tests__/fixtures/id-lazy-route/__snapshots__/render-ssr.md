@@ -20,8 +20,6 @@
 </button>
 ```
 
-# Update checkIds
-
 # Update
 ```js
 document.querySelector("button").click();

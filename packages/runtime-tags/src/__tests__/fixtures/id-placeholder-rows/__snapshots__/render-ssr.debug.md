@@ -25,8 +25,6 @@
 />
 ```
 
-# Update checkIds
-
 # Update
 ```html
 <h1
@@ -64,5 +62,3 @@ INSERT: label:nth-of-type(1)::text("x")
 INSERT: label:nth-of-type(2), #sM_5
 INSERT: label:nth-of-type(2)::text("y")
 ```
-
-# Update checkIds

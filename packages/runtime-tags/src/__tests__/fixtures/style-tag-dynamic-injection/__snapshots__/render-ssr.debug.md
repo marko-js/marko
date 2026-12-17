@@ -6,5 +6,3 @@
   Hi
 </div>
 ```
-
-# Update assertShellRule

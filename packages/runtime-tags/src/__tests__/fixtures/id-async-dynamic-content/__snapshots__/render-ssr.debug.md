@@ -25,5 +25,3 @@
   />
 </section>
 ```
-
-# Update checkIds

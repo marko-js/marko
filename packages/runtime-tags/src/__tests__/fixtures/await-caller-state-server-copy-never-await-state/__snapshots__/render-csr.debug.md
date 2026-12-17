@@ -55,5 +55,3 @@ UPDATE: b::text " " => "k"
 ```
 
 # Update `{"label":"b","promise":{}}`
-
-# Update showsInner

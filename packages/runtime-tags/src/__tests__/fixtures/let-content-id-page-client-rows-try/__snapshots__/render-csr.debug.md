@@ -25,8 +25,6 @@
 </section>
 ```
 
-# Update check
-
 # Update `{"label":"b"}`
 ```html
 <button>
@@ -58,5 +56,3 @@
 UPDATE: section:nth-of-type(1) > label::text "a" => "b"
 UPDATE: section:nth-of-type(2) > label::text "a" => "b"
 ```
-
-# Update check

@@ -4,5 +4,3 @@
   clear
 </button>
 ```
-
-# Update check

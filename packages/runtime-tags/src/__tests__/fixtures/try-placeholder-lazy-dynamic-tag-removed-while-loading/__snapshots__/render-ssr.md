@@ -30,5 +30,3 @@ REMOVE: b
 REMOVE: em
 INSERT: b
 ```
-
-# Update showsContent

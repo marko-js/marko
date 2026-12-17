@@ -21,5 +21,3 @@ caught
   id="sM_2"
 />
 ```
-
-# Update check

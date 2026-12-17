@@ -20,5 +20,3 @@
 ```js
 document.querySelectorAll(`input`)[1].click();
 ```
-
-# Update assertGroupReverted

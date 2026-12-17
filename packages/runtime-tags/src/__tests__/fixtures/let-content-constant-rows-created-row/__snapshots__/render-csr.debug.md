@@ -17,8 +17,6 @@
 </b>
 ```
 
-# Update assertRows
-
 # Update `{"label":"b","rows":[{"id":1},{"id":2}]}`
 ```html
 <button>
@@ -64,5 +62,3 @@ UPDATE: b:nth-of-type(6)::text " " => "b"
 UPDATE: b:nth-of-type(7)::text " " => "b"
 UPDATE: b:nth-of-type(8)::text " " => "b"
 ```
-
-# Update assertRows

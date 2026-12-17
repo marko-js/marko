@@ -43,5 +43,3 @@ UPDATE: p::text@2 "" => "client"
 ```
 UPDATE: p::text@0 "a" => "b"
 ```
-
-# Update assertClientResult

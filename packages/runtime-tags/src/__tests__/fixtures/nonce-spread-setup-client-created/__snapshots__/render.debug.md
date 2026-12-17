@@ -5,8 +5,6 @@
 </button>
 ```
 
-# Update watchDocument
-
 # Update
 ```js
 document.querySelector("button").click();
@@ -20,7 +18,3 @@ document.querySelector("button").click();
 ```
 INSERT: style, style
 ```
-
-# Update connectedWithNonce
-
-# Update connectedWithNonce

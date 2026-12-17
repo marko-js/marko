@@ -191,5 +191,3 @@ UPDATE: form > input:nth-of-type(6)[value] "b" => null
 UPDATE: form > input:nth-of-type(7)[value] "b" => null
 UPDATE: form > input:nth-of-type(8)[value] "b" => null
 ```
-
-# Update assertRemoved

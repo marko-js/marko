@@ -5,8 +5,6 @@
 </button>
 ```
 
-# Update initial
-
 # Update
 ```js
 document.querySelector("button").click();
@@ -22,5 +20,3 @@ UPDATE: button::text@4 "1" => "2"
 UPDATE: title::text "& & & < &amp; - 1" => "& & & < &amp; - 2"
 UPDATE: title::text "& & & < &amp; - 1" => "& & & < &amp; - 2"
 ```
-
-# Update incremented

@@ -58,5 +58,3 @@ REMOVE: label
 INSERT: label:nth-of-type(2), #cM_3
 UPDATE: #cM_3[aria-describedby] null => "cM_0"
 ```
-
-# Update checkReferences

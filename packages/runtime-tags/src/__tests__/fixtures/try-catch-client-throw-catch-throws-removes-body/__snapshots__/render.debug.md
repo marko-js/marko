@@ -28,5 +28,3 @@ catch
 ```js
 document.querySelector(".inner")?.click();
 ```
-
-# Update bodyGone

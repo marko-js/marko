@@ -26,8 +26,6 @@ UPDATE: p::text " " => "a"
 
 # Update `{"promise":{},"$global":{"flag":true,"serializedGlobals":["flag"]}}`
 
-# Update assertTextAndFlag
-
 # Update
 ```js
 document.querySelector("button.swap").click();
@@ -47,8 +45,4 @@ document.querySelector("button.swap").click();
 UPDATE: p::text "a" => "swapped"
 ```
 
-# Update assertTextAndFlag
-
 # Update `{"promise":{},"$global":{"flag":false,"serializedGlobals":["flag"]}}`
-
-# Update assertTextAndFlag

@@ -10,5 +10,3 @@
   id="sids_1"
 />
 ```
-
-# Update checkNamespace

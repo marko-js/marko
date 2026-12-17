@@ -83,5 +83,3 @@ for (const button of document.querySelectorAll("button")) button.click();
 UPDATE: button:nth-of-type(1)::text "0" => "1"
 UPDATE: button:nth-of-type(2)::text "0" => "1"
 ```
-
-# Update assertCountersUpdated

@@ -17,8 +17,6 @@
 </em>
 ```
 
-# Update check
-
 # Update `{"label":"b","rows":[{"id":1},{"id":2}]}`
 ```html
 <button>
@@ -60,5 +58,3 @@ INSERT: button:nth-of-type(2), span:nth-of-type(3), em:nth-of-type(3), span:nth-
 UPDATE: em:nth-of-type(3)::text " " => "b"
 UPDATE: em:nth-of-type(4)::text " " => "b"
 ```
-
-# Update check

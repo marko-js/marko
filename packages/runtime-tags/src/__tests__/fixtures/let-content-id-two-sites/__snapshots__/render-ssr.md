@@ -23,5 +23,3 @@
   a
 </label>
 ```
-
-# Update check

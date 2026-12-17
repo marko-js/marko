@@ -6,8 +6,6 @@
 <section />
 ```
 
-# Update check
-
 # Update `{"show":true,"label":"b"}`
 ```html
 <button>
@@ -30,8 +28,6 @@ INSERT: #cM_0, section > label
 UPDATE: section > label::text " " => "b"
 ```
 
-# Update check
-
 # Update
 ```js
 d.querySelector("button")?.click();
@@ -53,5 +49,3 @@ INSERT: p
 # Update `{"show":false,"label":"c"}`
 
 # Update `{"show":true,"label":"d"}`
-
-# Update check

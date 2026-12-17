@@ -29,8 +29,6 @@
 </label>
 ```
 
-# Update checkIds
-
 # Update
 ```js
 document.querySelector("button").click();
@@ -96,5 +94,3 @@ UPDATE: label:nth-of-type(1)::text " " => "a"
 INSERT: label:nth-of-type(2), #cM_1
 UPDATE: label:nth-of-type(2)::text " " => "b"
 ```
-
-# Update checkIds

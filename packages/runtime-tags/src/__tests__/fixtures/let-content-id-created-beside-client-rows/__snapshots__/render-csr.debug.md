@@ -28,8 +28,6 @@
 </section>
 ```
 
-# Update check
-
 # Update `{"show":true,"label":"b"}`
 ```html
 <h1>
@@ -64,8 +62,6 @@
 UPDATE: section:nth-of-type(1) > label::text "a" => "b"
 UPDATE: section:nth-of-type(2) > label::text "a" => "b"
 ```
-
-# Update check
 
 # Update `{"show":false,"label":"c"}`
 ```html
@@ -115,5 +111,3 @@ INSERT: section:nth-of-type(1), button, section:nth-of-type(2)
 UPDATE: section:nth-of-type(1) > label::text " " => "d"
 UPDATE: section:nth-of-type(2) > label::text " " => "d"
 ```
-
-# Update check

@@ -48,8 +48,6 @@
 </label>
 ```
 
-# Update check
-
 # Update `{"label":"b"}`
 ```html
 <p>
@@ -103,5 +101,3 @@
 ```
 UPDATE: p::text "a" => "b"
 ```
-
-# Update check

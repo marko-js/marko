@@ -34,8 +34,6 @@
 />
 ```
 
-# Update check
-
 # Update `{"left":false,"right":true}`
 ```html
 <label
@@ -68,8 +66,6 @@
 REMOVE: #cM_0
 REMOVE: label
 ```
-
-# Update check
 
 # Update `{"left":true,"right":true}`
 ```html
@@ -110,5 +106,3 @@ REMOVE: label
 ```
 INSERT: label:nth-of-type(1), #cM_4
 ```
-
-# Update check

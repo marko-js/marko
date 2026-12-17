@@ -35,5 +35,3 @@ UPDATE: button::text@6 "1" => "2"
 ```
 LOG "placeholder destroyed"
 ```
-
-# Update assertCatchPreserved

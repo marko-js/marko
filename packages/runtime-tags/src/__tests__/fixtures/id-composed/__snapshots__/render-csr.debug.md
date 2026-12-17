@@ -97,5 +97,3 @@ INSERT: label:nth-of-type(3), #cM_5, label:nth-of-type(4), #cM_6
 UPDATE: #cM_5[aria-describedby] null => "cM_0"
 UPDATE: #cM_6[aria-describedby] null => "cM_0"
 ```
-
-# Update checkIds

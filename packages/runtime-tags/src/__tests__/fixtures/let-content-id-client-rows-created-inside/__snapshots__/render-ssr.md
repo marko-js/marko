@@ -6,5 +6,3 @@
 <section />
 <section />
 ```
-
-# Update check

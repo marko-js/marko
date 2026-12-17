@@ -21,8 +21,6 @@
 </label>
 ```
 
-# Update check
-
 # Update `{"label":"b","rows":[{"id":1},{"id":2}]}`
 ```html
 <button>
@@ -72,8 +70,6 @@ INSERT: button:nth-of-type(2), #cM_2, label:nth-of-type(3), #cM_3, label:nth-of-
 UPDATE: label:nth-of-type(3)::text " " => "b"
 UPDATE: label:nth-of-type(4)::text " " => "b"
 ```
-
-# Update check
 
 # Update `{"label":"c","rows":[{"id":1},{"id":2},{"id":3}]}`
 ```html
@@ -145,5 +141,3 @@ INSERT: button:nth-of-type(3), #cM_4, label:nth-of-type(5), #cM_5, label:nth-of-
 UPDATE: label:nth-of-type(5)::text " " => "c"
 UPDATE: label:nth-of-type(6)::text " " => "c"
 ```
-
-# Update check

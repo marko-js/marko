@@ -1,7 +1,5 @@
 # Render `{"show":false,"label":"a"}`
 
-# Update check
-
 # Update `{"show":true,"label":"b"}`
 ```html
 <button>
@@ -25,8 +23,6 @@ INSERT: #cM_0, section > label
 UPDATE: section > label::text " " => "b"
 ```
 
-# Update check
-
 # Update `{"show":true,"label":"c"}`
 ```html
 <button>
@@ -47,5 +43,3 @@ UPDATE: section > label::text " " => "b"
 ```
 UPDATE: section > label::text "b" => "c"
 ```
-
-# Update check

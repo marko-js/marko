@@ -3,8 +3,6 @@
 loading...
 ```
 
-# Update assertEmbedChannel
-
 # Update
 ```html
 <button>

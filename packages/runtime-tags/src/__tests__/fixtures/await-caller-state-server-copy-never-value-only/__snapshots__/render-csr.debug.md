@@ -27,5 +27,3 @@ UPDATE: p::text " " => "a"
 ```
 
 # Update `{"label":"b","promise":{}}`
-
-# Update assertTitle

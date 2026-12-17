@@ -50,5 +50,3 @@ INSERT: t > p::text("body")
 ```
 INSERT: t > i::text("nested")
 ```
-
-# Update assertCatchPreserved

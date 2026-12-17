@@ -45,5 +45,3 @@ document.querySelector("button").click();
 ```
 UPDATE: button::text "0" => "1"
 ```
-
-# Update assertInvalidInputReverted

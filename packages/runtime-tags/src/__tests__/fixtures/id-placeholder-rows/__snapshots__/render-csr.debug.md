@@ -7,8 +7,6 @@
 </h1>
 ```
 
-# Update checkIds
-
 # Update
 ```html
 <h1
@@ -80,5 +78,3 @@ UPDATE: #cM_3[aria-describedby] null => "cM_0"
 INSERT: label:nth-of-type(2), #cM_4
 UPDATE: #cM_4[aria-describedby] null => "cM_0"
 ```
-
-# Update checkIds

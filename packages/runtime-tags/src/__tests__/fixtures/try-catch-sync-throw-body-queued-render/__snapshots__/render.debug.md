@@ -24,5 +24,3 @@ REMOVE: ::text(" ")
 REMOVE: span
 INSERT: p
 ```
-
-# Update caughtBeforeBodyRendered

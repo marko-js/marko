@@ -25,8 +25,6 @@ document.querySelector("button").click();
 REMOVE: ::text("loading")
 ```
 
-# Update assertCancelled
-
 # Update
 ```html
 <button>
@@ -37,5 +35,3 @@ REMOVE: ::text("loading")
 ```
 INSERT: t > span::text("0")
 ```
-
-# Update assertDrained

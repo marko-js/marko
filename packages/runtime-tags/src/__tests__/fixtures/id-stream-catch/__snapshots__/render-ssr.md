@@ -16,8 +16,6 @@
 />
 ```
 
-# Update checkIds
-
 # Update
 ```html
 <h1

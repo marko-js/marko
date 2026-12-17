@@ -44,8 +44,6 @@
 </button>
 ```
 
-# Update checkIds
-
 # Update `{"items":[{"key":"b"},{"key":"c","uid":"provided-c"}]}`
 ```html
 <h1
@@ -101,8 +99,6 @@ INSERT: label:nth-of-type(3), #provided-c
 UPDATE: #provided-c[aria-describedby] null => "cM_2"
 ```
 
-# Update checkIds
-
 # Update
 ```js
 document.querySelector("button").click();
@@ -157,8 +153,6 @@ UPDATE: label:nth-of-type(4)[for] "given" => "cM_3"
 UPDATE: #cM_3[id] "given" => "cM_3"
 ```
 
-# Update checkIds
-
 # Update `{"heading":false,"items":[{"key":"b","uid":"provided-b"},{"key":"c","uid":0}]}`
 ```html
 <h1
@@ -211,8 +205,6 @@ UPDATE: #provided-b[id] "cM_1" => "provided-b"
 UPDATE: label:nth-of-type(3)[for] "provided-c" => "cM_4"
 UPDATE: #cM_4[id] "provided-c" => "cM_4"
 ```
-
-# Update checkIds
 
 # Update
 ```js
@@ -268,8 +260,6 @@ UPDATE: label:nth-of-type(4)[for] "cM_3" => "given"
 UPDATE: #given[id] "cM_3" => "given"
 ```
 
-# Update checkIds
-
 # Update `{"heading":"provided-heading","items":[{"key":"c"},{"key":"d","uid":false}]}`
 ```html
 <h1
@@ -324,5 +314,3 @@ UPDATE: #cM_4[aria-describedby] "cM_2" => "provided-heading"
 INSERT: label:nth-of-type(3), #cM_5
 UPDATE: #cM_5[aria-describedby] null => "provided-heading"
 ```
-
-# Update checkIds

@@ -27,8 +27,4 @@ INSERT: p, span
 UPDATE: p::text " " => "a"
 ```
 
-# Update assertSpanText
-
 # Update `{"promise":{},"$global":{"brand":"bmce","serializedGlobals":["brand"]}}`
-
-# Update assertSpanText

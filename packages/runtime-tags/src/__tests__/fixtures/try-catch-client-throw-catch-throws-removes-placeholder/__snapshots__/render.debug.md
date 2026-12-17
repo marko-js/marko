@@ -53,5 +53,3 @@ catch
 ```js
 document.querySelector(".inc").click();
 ```
-
-# Update placeholderGone

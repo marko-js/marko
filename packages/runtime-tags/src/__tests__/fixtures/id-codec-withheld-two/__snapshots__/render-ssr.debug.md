@@ -25,5 +25,3 @@
   title="old sM_2"
 />
 ```
-
-# Update check

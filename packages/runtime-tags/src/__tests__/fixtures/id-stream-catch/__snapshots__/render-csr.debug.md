@@ -66,8 +66,4 @@ INSERT: label, #cM_3
 UPDATE: #cM_3[aria-describedby] null => "cM_0"
 ```
 
-# Update checkIds
-
 # Update `{"promise":{}}`
-
-# Update checkIds

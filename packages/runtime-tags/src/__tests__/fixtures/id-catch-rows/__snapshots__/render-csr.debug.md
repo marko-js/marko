@@ -66,5 +66,3 @@ UPDATE: #cM_1[aria-describedby] null => "cM_0"
 INSERT: label:nth-of-type(2), #cM_2
 UPDATE: #cM_2[aria-describedby] null => "cM_0"
 ```
-
-# Update checkIds

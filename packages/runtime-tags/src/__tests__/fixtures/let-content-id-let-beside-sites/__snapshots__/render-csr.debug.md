@@ -1,7 +1,5 @@
 # Render `{"show":false,"label":"a"}`
 
-# Update check
-
 # Update `{"show":true,"label":"b"}`
 ```html
 <button>
@@ -47,8 +45,6 @@ UPDATE: p:nth-of-type(1) > label::text " " => "b"
 UPDATE: p:nth-of-type(2) > label::text " " => "b"
 ```
 
-# Update check
-
 # Update `{"show":true,"label":"c"}`
 ```html
 <button>
@@ -92,8 +88,6 @@ UPDATE: label::text "b" => "c"
 UPDATE: p:nth-of-type(1) > label::text "b" => "c"
 UPDATE: p:nth-of-type(2) > label::text "b" => "c"
 ```
-
-# Update check
 
 # Update
 ```js
@@ -167,5 +161,3 @@ REMOVE: label
 UPDATE: p:nth-of-type(1) > label::text "c" => "d"
 UPDATE: p:nth-of-type(2) > label::text "c" => "d"
 ```
-
-# Update check

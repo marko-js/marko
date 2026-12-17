@@ -5,5 +5,3 @@
 </button>
 <section />
 ```
-
-# Update check

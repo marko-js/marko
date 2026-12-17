@@ -7,6 +7,7 @@ import {
   formatConsoleRecord,
 } from "./capture-console";
 import * as nodeInfo from "./get-node-info";
+import { isNamed } from "./resolve";
 
 const { DOMElement, DOMCollection } = plugins;
 
@@ -235,7 +236,8 @@ function getStatusString(
   update: unknown,
   hasRendered: boolean,
 ): string | null {
-  const updateStr = getUpdateString(update);
+  const named = isNamed(update);
+  const updateStr = getUpdateString(named ? update.name : update);
   // In page order of where each change landed, so a step reads top to bottom
   // rather than in the order its independent renders happened to run.
   const changes: Change[] = [];
@@ -261,7 +263,9 @@ function getStatusString(
 
   if (
     hasRendered &&
-    !(updateStr || formattedMutations || formattedConsole || formattedHTML)
+    (named || !updateStr) &&
+    !formattedMutations &&
+    !formattedConsole
   ) {
     return null;
   }

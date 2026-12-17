@@ -12,5 +12,3 @@
   acme
 </span>
 ```
-
-# Update assertSpanText

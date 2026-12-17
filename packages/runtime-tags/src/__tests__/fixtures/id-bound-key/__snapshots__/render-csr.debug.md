@@ -535,5 +535,3 @@ UPDATE: p:nth-of-type(8)::text@4 "0" => "1"
 UPDATE: p:nth-of-type(9)::text@2 "0" => "1"
 UPDATE: p:nth-of-type(10)::text@2 "0" => "1"
 ```
-
-# Update checkCounts

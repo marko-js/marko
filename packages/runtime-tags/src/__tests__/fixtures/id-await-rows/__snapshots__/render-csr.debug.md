@@ -92,8 +92,6 @@ INSERT: label:nth-of-type(4), #cM_3
 UPDATE: label:nth-of-type(4)::text " " => "b"
 ```
 
-# Update check
-
 # Update `{"items":[{"promise":{}},{"promise":{}}]}`
 
 # Update
@@ -136,5 +134,3 @@ UPDATE: label:nth-of-type(4)::text " " => "b"
 UPDATE: label:nth-of-type(2)::text "a" => "b"
 UPDATE: label:nth-of-type(4)::text "b" => "c"
 ```
-
-# Update check
