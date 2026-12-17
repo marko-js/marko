@@ -3,7 +3,8 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import vm from "node:vm";
 
-import { compileSync, types } from "@marko/compiler";
+import { compileSync } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 import * as translator from "@marko/runtime-tags/translator";
 import * as classTranslator from "marko/translator";
 
@@ -37,7 +38,7 @@ const load = (src, tr) => {
 // The nodes of a template's stripped source a test picks.
 const nodesOf = (src, pick) => {
   const nodes = [];
-  types.traverseFast(
+  t.traverseFast(
     compile(src, { output: "source", stripTypes: true, ast: true, code: false })
       .ast,
     (node) => {

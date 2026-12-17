@@ -1,12 +1,12 @@
 import nodePath from "path";
 
-import type { types as t } from "@marko/compiler";
 import type {
   PluginDefinition,
   TagDefinition,
   TaglibLookup as TaglibLookupAPI,
 } from "@marko/compiler/babel-utils";
 import markoModules from "@marko/compiler/modules";
+import type * as t from "@marko/compiler/types";
 import { resolveSync } from "resolve-sync";
 
 import { exists, type FileSystem, isDirectory, realpath } from "../util/fs";

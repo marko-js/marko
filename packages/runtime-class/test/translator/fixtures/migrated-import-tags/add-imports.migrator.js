@@ -1,6 +1,6 @@
 "use strict";
 
-const { types: t } = require("@marko/compiler");
+const t = require("@marko/compiler/types");
 
 // Built nodes have no source location.
 module.exports = function migrate(tag) {

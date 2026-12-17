@@ -1,6 +1,5 @@
 import nodePath from "path";
 
-import type { types as t } from "@marko/compiler";
 import type {
   AttributeDefinition,
   ParsePlugin,
@@ -8,6 +7,7 @@ import type {
   TagDefinition,
 } from "@marko/compiler/babel-utils";
 import markoModules from "@marko/compiler/modules";
+import type * as t from "@marko/compiler/types";
 import { resolveSync } from "resolve-sync";
 
 import { exists, type FileSystem } from "../util/fs";

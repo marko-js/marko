@@ -1,8 +1,8 @@
-import { types as t } from "@marko/compiler";
 import {
   parse as babelParse,
   parseExpression as babelParseExpression,
 } from "@marko/compiler/internal/babel";
+import * as t from "@marko/compiler/types";
 
 import type { Loc, LocRange } from "../util/build-code-frame";
 import type { CompileFile } from "../util/compile-file";

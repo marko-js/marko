@@ -1,4 +1,4 @@
-import type { types } from "@marko/compiler";
+import type * as types from "@marko/compiler/types";
 import { loadFileForTag } from "@marko/compiler/babel-utils";
 
 export default (helloTag: types.NodePath<types.MarkoTag>, t: typeof types) => {

@@ -1,4 +1,5 @@
-import type { types as t, MarkoMeta } from "@marko/compiler";
+import type { MarkoMeta } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 import type { Loc, LocRange } from "../util/build-code-frame";
 

@@ -1,10 +1,10 @@
 import nodePath from "path";
 
-import type { types as t } from "@marko/compiler";
 import type {
   PluginDefinition,
   TagDefinition,
 } from "@marko/compiler/babel-utils";
+import type * as t from "@marko/compiler/types";
 import { resolveSync } from "resolve-sync";
 
 import { exists, type FileSystem, isDirectory } from "../util/fs";

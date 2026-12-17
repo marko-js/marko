@@ -1,7 +1,7 @@
 import { createRequire } from "module";
 import path from "path";
 
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 import type { TestConfig } from "../main.test";
 

@@ -5,7 +5,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import vm from "node:vm";
 
-import { compileSync, types as t } from "@marko/compiler";
+import { compileSync } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 import * as translator from "@marko/runtime-tags/translator";
 
 const filename = path.join(import.meta.dirname, "commonjs.marko");

@@ -464,10 +464,10 @@ Marko extends Babel’s AST types to add nodes for `MarkoTag`, `MarkoAttribute`,
 For AST creation and assertion utilities, you can import Marko’s `@babel/types` superset from the compiler package:
 
 ```js
-import { types } from "@marko/compiler";
+import * as types from "@marko/compiler/types";
 ```
 
-The [`@babel/types` documentation](https://babeljs.io/docs/en/babel-types) shows all utility methods available for Babel AST nodes. When importing `types` from `@marko/compiler`, you also get the same types of utilities for Marko nodes: `types.markoTag`, `types.isMarkoTag`, `types.assertMarkoTag`, and so on.
+The [`@babel/types` documentation](https://babeljs.io/docs/en/babel-types) shows all utility methods available for Babel AST nodes. When importing `types` from `@marko/compiler/types`, you also get the same types of utilities for Marko nodes: `types.markoTag`, `types.isMarkoTag`, `types.assertMarkoTag`, and so on.
 
 For full definitions, view the source code for Babel and Marko:
 

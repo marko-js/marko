@@ -1,6 +1,6 @@
 import * as assert from "assert/strict";
 
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 import { _write_guard } from "../html/writer";
 import { buildGroupMask } from "../translator/util/write-guard";

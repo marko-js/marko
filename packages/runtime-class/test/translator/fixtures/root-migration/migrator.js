@@ -1,6 +1,6 @@
 "use strict";
 
-const { types: t } = require("@marko/compiler");
+const t = require("@marko/compiler/types");
 
 module.exports = {
   Identifier(path) {

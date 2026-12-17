@@ -1,8 +1,9 @@
 import path from "path";
 
-import { types as t, type MarkoMeta } from "@marko/compiler";
+import type { MarkoMeta } from "@marko/compiler";
 import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
 import { cwd } from "@marko/compiler/modules";
+import * as t from "@marko/compiler/types";
 import { relativeImportPath } from "relative-import-path";
 
 import type { CompileFile } from "../util/compile-file";
