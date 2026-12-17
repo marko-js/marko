@@ -76,5 +76,3 @@ UPDATE: p::text "saving" => "edited"
 (document.defaultView).refreshed();
 await new Promise(setImmediate);
 ```
-
-# Update checkEdit
