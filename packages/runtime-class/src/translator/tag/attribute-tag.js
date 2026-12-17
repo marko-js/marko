@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   assertNoArgs,
   findParentTag,
@@ -8,6 +7,7 @@ import {
   isAttributeTag,
   isTransparentTag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { getAttrs } from "./util";
 

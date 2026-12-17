@@ -1,6 +1,5 @@
 import nodePath from "path";
 
-import { types as t } from "@marko/compiler";
 import {
   assertNoVar,
   findAttributeTags,
@@ -12,6 +11,7 @@ import {
   isTransparentTag,
   resolveTagImport,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { getKeyManager } from "../util/key-manager";
 import { optimizeStaticVDOM } from "../util/optimize-vdom-create";

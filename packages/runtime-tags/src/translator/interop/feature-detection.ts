@@ -1,4 +1,3 @@
-import type { types as t } from "@marko/compiler";
 import {
   getFile,
   getProgram,
@@ -8,6 +7,7 @@ import {
   isTransparentTag,
   type TemplateFile,
 } from "@marko/compiler/babel-utils";
+import type * as t from "@marko/compiler/types";
 
 import runtimeInfo from "../util/runtime-info";
 import { buildAggregateError } from "./build-aggregate-error";

@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { normalizeTemplateString } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 export default function write(strings, ...expressions) {
   const template = normalizeTemplateString(strings, ...expressions);

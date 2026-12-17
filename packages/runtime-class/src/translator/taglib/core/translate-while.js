@@ -1,9 +1,9 @@
-import { types as t } from "@marko/compiler";
 import {
   assertNoAttributes,
   assertNoParams,
   getArgOrSequence,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import withPreviousLocation from "../../util/with-previous-location";
 

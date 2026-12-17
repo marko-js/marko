@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 import { _escape } from "../../html/content";
 import { BindingType, createBinding } from "../util/bindings";

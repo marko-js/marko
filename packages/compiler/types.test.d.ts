@@ -10,12 +10,23 @@ import type {
 } from "./babel-utils";
 import type { CompileResult, taglib, types } from "./index";
 import type * as taglibImplementation from "./src/taglib";
+import type * as narrow from "./types";
 
 type Equal<A, B> =
   (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2
     ? true
     : false;
 type Expect<T extends true> = T;
+
+export type TypesTests = [
+  Expect<
+    Equal<narrow.NodePath<narrow.MarkoTag>, types.NodePath<types.MarkoTag>>
+  >,
+  Expect<Equal<narrow.Scope, types.Scope>>,
+  Expect<Equal<typeof narrow.markoTag, typeof types.markoTag>>,
+  // Babel's traverse API is types alone: nothing provides it at runtime.
+  Expect<Equal<Extract<keyof typeof narrow, "NodePath" | "Scope">, never>>,
+];
 
 export type CompileResultTests = [
   Expect<Equal<CompileResult["code"], string>>,

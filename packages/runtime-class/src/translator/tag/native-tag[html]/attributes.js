@@ -1,9 +1,9 @@
-import { types as t } from "@marko/compiler";
 import {
   importDefault,
   importNamed,
   normalizeTemplateString,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 import attrHelper from "marko/src/runtime/html/helpers/attr";
 
 import { evaluateAttr } from "../util";

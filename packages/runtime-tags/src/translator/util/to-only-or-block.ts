@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 export function toOnlyExpressionOrBlock(stmts: t.Statement[]) {
   if (stmts.length === 1 && t.isExpressionStatement(stmts[0])) {
     return stmts[0].expression;

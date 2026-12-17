@@ -1,6 +1,6 @@
 import assert from "assert/strict";
 
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 // The @babel/types patch writes each Marko builder by hand, so this checks
 // them against the node definitions they restate.

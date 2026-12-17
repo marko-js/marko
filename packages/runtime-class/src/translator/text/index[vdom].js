@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { decodeHTML } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import write from "../util/vdom-out-write";
 import withPreviousLocation from "../util/with-previous-location";

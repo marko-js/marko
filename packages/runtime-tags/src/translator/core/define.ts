@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { assertNoArgs, type Tag } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { assertHasVar, assertNoTagVarMutation } from "../util/assert";
 import { BindingType } from "../util/bindings";

@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { getFile } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { BindingType } from "../../util/bindings";
 import {

@@ -30,7 +30,9 @@
     "babel-utils.js",
     "babel-utils.d.ts",
     "register.js",
-    "register.d.ts"
+    "register.d.ts",
+    "types.js",
+    "types.d.ts"
   ],
   "main": "src/index.ts",
   "types": "index.d.ts",
@@ -60,7 +62,12 @@
     "./dist/types": "./dist/types.d.ts",
     "./package": "./package.json",
     "./package.json": "./package.json",
-    "./*": "./*"
+    "./*": "./*",
+    "./types": {
+      "types": "./types.d.ts",
+      "import": "./dist/types.mjs",
+      "default": "./dist/types.js"
+    }
   },
   "publishConfig": {
     "access": "public"
@@ -111,7 +118,12 @@
     "./dist/types": "./dist/types.d.ts",
     "./package": "./package.json",
     "./package.json": "./package.json",
-    "./*": "./*"
+    "./*": "./*",
+    "./types": {
+      "types": "./types.d.ts",
+      "import": "./dist/types.mjs",
+      "default": "./dist/types.js"
+    }
   },
   "main:override": "dist/index.js"
 }

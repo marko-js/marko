@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { normalizeTemplateString } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import * as FLAGS from "../../util/runtime-flags";
 import write from "../../util/vdom-out-write";

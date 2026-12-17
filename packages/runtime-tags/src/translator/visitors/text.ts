@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 import { isOutputHTML } from "../util/marko-config";
 import { replaceWithStatements } from "../util/replace-with-statements";

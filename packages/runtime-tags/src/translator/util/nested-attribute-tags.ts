@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { isAttributeTag, isLoopTag } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { generateUid } from "./generate-uid";
 import { getParentTag } from "./get-parent-tag";

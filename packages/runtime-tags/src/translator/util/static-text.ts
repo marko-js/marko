@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 import { _escape, _unescaped } from "../../html/content";
 import evaluate, { isConfident } from "./evaluate";

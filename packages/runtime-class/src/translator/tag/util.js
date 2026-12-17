@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   computeNode,
   findParentTag,
@@ -6,6 +5,7 @@ import {
   importNamed,
   isAttributeTag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 import classToString from "marko/src/runtime/helpers/class-value";
 import styleToString from "marko/src/runtime/helpers/style-value";
 

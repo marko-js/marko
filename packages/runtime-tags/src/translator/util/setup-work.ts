@@ -1,4 +1,4 @@
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 import { callsOtherTemplateSetup, type KnownTagExtra } from "./known-tag";
 import { forEach } from "./optional";

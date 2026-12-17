@@ -1,9 +1,9 @@
-import { types as t } from "@marko/compiler";
 import {
   getFile,
   getTemplateId,
   resolveRelativePath,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { getIdError } from "../../../common/errors";
 import { analyzeErrors } from "../../util/analyze-errors";

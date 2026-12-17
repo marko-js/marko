@@ -1,9 +1,9 @@
-import { types as t } from "@marko/compiler";
 import {
   computeNode,
   importDefault,
   isNativeTag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 import classToString from "marko/src/runtime/helpers/class-value";
 
 import withPreviousLocation from "../../../util/with-previous-location";

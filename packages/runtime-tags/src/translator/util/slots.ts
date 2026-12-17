@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 import { type Binding, compareReferences } from "./bindings";
 import * as SlotKind from "./constants/slot-kind";

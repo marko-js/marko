@@ -1,10 +1,10 @@
 import path from "path";
 
-import { types as t } from "@marko/compiler";
 import {
   assertNoAttributes,
   assertNoParams,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 export function enter(tag) {
   const {

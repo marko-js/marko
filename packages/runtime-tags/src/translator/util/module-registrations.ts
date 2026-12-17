@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   getFile,
   getProgram,
@@ -7,6 +6,7 @@ import {
   loadFileForImport,
   type TemplateFile,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { generateUid } from "./generate-uid";
 import {

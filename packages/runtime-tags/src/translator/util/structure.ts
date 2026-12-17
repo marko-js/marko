@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { getFile, getProgram, importNamed } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { ReservedId, WalkCode, WalkRangeSize } from "../../common/types";
 import { type Binding, BindingType, createBinding } from "./bindings";

@@ -1,9 +1,9 @@
-import { types as t } from "@marko/compiler";
 import {
   getFile,
   getProgram,
   getTemplateId,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { toAccess } from "../../html/serializer";
 import {

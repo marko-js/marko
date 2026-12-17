@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   assertNoArgs,
   assertNoParams,
@@ -6,6 +5,7 @@ import {
   getProgram,
   type Tag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import {
   assertNoBodyContent,

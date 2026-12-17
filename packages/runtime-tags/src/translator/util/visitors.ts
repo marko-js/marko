@@ -1,10 +1,10 @@
-import { types as t } from "@marko/compiler";
 import type {
   EnterExitPlugin,
   FunctionPlugin,
   ModulePlugin,
   Plugin,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { isOutputHTML } from "./marko-config";
 

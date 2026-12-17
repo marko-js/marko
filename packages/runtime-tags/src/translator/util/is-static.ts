@@ -1,4 +1,4 @@
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 export default function isStatic(path: t.NodePath<any>) {
   return (
     path.isImportDeclaration() ||

@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { getProgram, loadFileForTag } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import {
   type Binding,

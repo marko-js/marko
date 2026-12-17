@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   assertAllowedAttributes,
   assertNoArgs,
@@ -7,6 +6,7 @@ import {
   diagnosticDeprecate,
   type Tag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { assertNoSpreadAttrs } from "../util/assert";
 import runtimeInfo from "../util/runtime-info";

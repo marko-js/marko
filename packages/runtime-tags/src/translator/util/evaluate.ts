@@ -1,4 +1,4 @@
-import type { types as t } from "@marko/compiler";
+import type * as t from "@marko/compiler/types";
 
 import { isCoreTagName } from "./is-core-tag";
 import { concat, type Opt, reduce, some } from "./optional";

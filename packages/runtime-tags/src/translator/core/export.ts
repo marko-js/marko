@@ -1,5 +1,5 @@
-import type { types as t } from "@marko/compiler";
 import { type Tag } from "@marko/compiler/babel-utils";
+import type * as t from "@marko/compiler/types";
 
 import { parseSingleStatement } from "../util/statement-tag";
 import { getLiteralName } from "../util/to-property-name";

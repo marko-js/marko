@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 
 export default function write(method, ...args) {
   return t.expressionStatement(

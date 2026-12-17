@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   assertNoArgs,
   getFile,
@@ -9,6 +8,7 @@ import {
   resolveRelativePath,
   resolveTagImport,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { translateLoadTag } from "../util/load-import";
 import withPreviousLocation from "../util/with-previous-location";

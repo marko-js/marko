@@ -1,4 +1,4 @@
-import { types as t } from "@marko/compiler";
+import * as t from "@marko/compiler/types";
 export const skip = Symbol("skip");
 
 type VisitValue = null | void | t.Node | t.Node[];

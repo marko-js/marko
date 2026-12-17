@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   getFile,
   getTagDef,
@@ -6,6 +5,7 @@ import {
   isNativeTag,
   type TagDefinition,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import {
   invalidAttrNameReg,

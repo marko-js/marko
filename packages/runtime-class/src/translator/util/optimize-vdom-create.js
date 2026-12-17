@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   computeNode,
   getTagDef,
@@ -7,6 +6,7 @@ import {
   isNativeTag,
 } from "@marko/compiler/babel-utils";
 import { decodeHTML } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import translateAttributes from "../tag/native-tag[vdom]/attributes";
 import { getKeyManager, hasUserKey } from "./key-manager";

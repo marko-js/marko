@@ -1,6 +1,5 @@
 import path from "path";
 
-import { types as t } from "@marko/compiler";
 import {
   assertNoArgs,
   assertNoAttributeTags,
@@ -14,6 +13,7 @@ import {
   importStar,
   type Tag,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 import { MagicString, type SourceMap } from "magic-string";
 
 import { coreTagLink } from "../util/assert";

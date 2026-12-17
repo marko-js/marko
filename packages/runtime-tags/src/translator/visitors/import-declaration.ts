@@ -1,4 +1,3 @@
-import { types as t } from "@marko/compiler";
 import {
   getFile,
   getProgram,
@@ -7,6 +6,7 @@ import {
   resolveRelativePath,
   type TemplateFile,
 } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import type { LoadTrigger } from "../../html/assets";
 import { addAssetImport, isClientAssetImport } from "../util/asset-imports";

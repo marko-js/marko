@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { getFile, importDefault } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import type { Binding } from "../../util/bindings";
 import { getUnusedParamIdentifier } from "../../util/generate-uid";

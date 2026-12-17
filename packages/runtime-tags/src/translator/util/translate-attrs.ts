@@ -1,5 +1,5 @@
-import { types as t } from "@marko/compiler";
 import { isAttributeTag } from "@marko/compiler/babel-utils";
+import * as t from "@marko/compiler/types";
 
 import { type Binding } from "./bindings";
 import { buildForRuntimeCall, getForType } from "./branch-tag";
