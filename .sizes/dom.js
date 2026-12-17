@@ -1,18 +1,4 @@
-// size: 25775 (min) 9640 (brotli)
-// packages/runtime-tags/dist/dom.mjs
-let empty = [];
-let rest = Symbol();
-function attrTag(attrs) {
-  return ((attrs[Symbol.iterator] = attrTagIterator), (attrs[rest] = empty), attrs);
-}
-function attrTags(first, attrs) {
-  return first
-    ? (first[rest] === empty ? (first[rest] = [attrs]) : first[rest].push(attrs), first)
-    : attrTag(attrs);
-}
-function* attrTagIterator() {
-  (yield this, yield* this[rest]);
-}
+// size: 27563 (min) 10327 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -33,6 +19,7 @@ let queuePendingRender = (render) => {
   }
   pendingRenders[i] = render;
 };
+let endActs;
 let runEffects = (effects) => {
   for (let i = 0; i < effects.length;) effects[i++](effects[i++]);
 };
@@ -44,11 +31,14 @@ let abortsEnabled;
 let subscriptionsEnabled;
 let delegate = (type, handler) =>
   (handler[1 + type] ||= (document.addEventListener(type, handler, !0), 1 + type));
+let openDispatch;
+let installDispatchActs = (open) => (openDispatch = open);
 let parsers = {};
 let nextScopeId = 1e6;
 let collectingScopes;
 let isScheduled;
 let channel;
+let actsFlush;
 let _return = (scope, value) => (scope.T ? scope.T(value) : (scope.RV = value));
 let _var_change = (scope, value) => scope.U?.(value);
 let tagIdsByGlobal = /* @__PURE__ */ new WeakMap();
@@ -91,8 +81,10 @@ let _html = /*@__PURE__*/ withDynamicHtml(function (scope, value, accessor) {
 });
 let R = /[\p{L}\p{N}]/gu;
 let inputType = "";
+let runResetAct;
 let controllableScripts = {};
 let controllableSpreadHelpers = {};
+let actAwaits$1;
 let _if = /*@__PURE__*/ withBranches((nodeAccessor, ...branchesArgs) => {
   nodeAccessor = decodeAccessor(nodeAccessor);
   let branchAccessor = "D" + nodeAccessor,
@@ -434,17 +426,23 @@ function queueRender(scope, signal, signalKey, value, scopeKey = scope.L) {
 function queueEffect(scope, fn) {
   pendingEffects.push(fn, scope);
 }
+function installEndActs(end) {
+  endActs = end;
+}
 function run() {
   let effects = pendingEffects;
   try {
     ((rendering = 1), runRenders());
   } finally {
-    (runId++, (rendering = 0), (pendingRenders = []), (pendingEffects = []));
+    (runId++, (rendering = 0), (pendingRenders = []), (pendingEffects = []), endActs?.());
   }
   runEffects(effects);
 }
 function queueAsyncRender(scope, signal, value) {
   (pendingRenders.length || queueMicrotask(run), queueRender(scope, signal, -1, value));
+}
+function queueAsyncRun() {
+  pendingRenders.length || queueMicrotask(run);
 }
 function queueLateRender(scope, signal, value) {
   (pendingRenders.length || queueMicrotask(run),
@@ -522,10 +520,21 @@ function _on(element, type, handler) {
   element[delegate(type, handleDelegated)] = handler || null;
 }
 function handleDelegated(ev) {
-  let target = !rendering && ev.target;
+  let target = !rendering && ev.target,
+    close;
   for (; target;)
-    (target[1 + ev.type]?.(ev, target),
+    (openDispatch && target[1 + ev.type]
+      ? dispatchWithActions(target, ev, (close ||= openDispatch(ev)))
+      : target[1 + ev.type]?.(ev, target),
       (target = ev.bubbles && !ev.cancelBubble && target.parentNode));
+  close?.();
+}
+function dispatchWithActions(target, ev, close) {
+  try {
+    target[1 + ev.type](ev, target);
+  } catch (error) {
+    throw (close?.(), error);
+  }
 }
 function parseHTML(html, ns) {
   let parser = (parsers[ns] ||= document.createElementNS(ns, "template"));
@@ -583,10 +592,16 @@ function detachBranch(branch) {
     insertChildNodes(fragment, null, branch.S, branch.K));
 }
 function schedule() {
-  isScheduled || ((isScheduled = 2), queueMicrotask(flush));
+  isScheduled || ((isScheduled = 2), queueMicrotask(actsFlush || flush));
 }
 function flush() {
   (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
+}
+function installFlush(flushActs) {
+  actsFlush = flushActs;
+}
+function flushInFrame() {
+  ((isScheduled = 1), triggerMacroTask(), run());
 }
 function triggerMacroTask() {
   (channel || ((channel = new MessageChannel()), (channel.port1.onmessage = flush)),
@@ -1639,7 +1654,14 @@ function handleFormReset(ev) {
     i = 0,
     el;
   for (; (el = ev.target[i++]);) el._ && el.c(el) && handlers.push(el._);
-  requestAnimationFrame((_) => ev.defaultPrevented || handlers.forEach((change) => change()));
+  requestAnimationFrame(
+    (_) =>
+      ev.defaultPrevented ||
+      (runResetAct ? runResetAct(handlers) : handlers.forEach((change) => change())),
+  );
+}
+function installResetAct(run) {
+  runResetAct = run;
 }
 function hasValueChanged(el) {
   return el.value !== el.defaultValue;
@@ -1703,6 +1725,9 @@ function _controllable_open(scope, nodeAccessor, nextAttrs) {
       /^open(?:Change)?$/
     );
 }
+function installActAwaits(awaits) {
+  actAwaits$1 = awaits;
+}
 function _await_promise(nodeAccessor, params) {
   nodeAccessor = decodeAccessor(nodeAccessor);
   let promiseAccessor = "L" + nodeAccessor,
@@ -1724,9 +1749,15 @@ function _await_promise(nodeAccessor, params) {
     awaitPromise = (scope, promise) => {
       isPromise(scope[promiseAccessor]) || (scope[promiseAccessor] = 0);
       let awaitBranch = scope[branchAccessor],
+        keepsBody =
+          actAwaits$1 &&
+          isPromise(promise) &&
+          actAwaits$1(promise) &&
+          awaitBranch &&
+          !awaitBranch.V,
         tryBranch =
           scope[tryAccessor] ||
-          (isPromise(promise) && findTryWithPlaceholder(scope)) ||
+          (isPromise(promise) && !keepsBody && findTryWithPlaceholder(scope)) ||
           awaitBranch;
       if (!tryBranch) {
         let deferred = (scope[promiseAccessor] = (render) =>
@@ -1764,11 +1795,13 @@ function _await_promise(nodeAccessor, params) {
                   }
                 }
               })),
-            countAwait(awaitCounter, scope, (_) => {
-              awaitBranch.V ||
-                (awaitBranch.S.parentNode.insertBefore(scope[nodeAccessor], awaitBranch.S),
-                detachBranch(tryBranch));
-            }))
+            keepsBody
+              ? awaitCounter.i++
+              : countAwait(awaitCounter, scope, (_) => {
+                  awaitBranch.V ||
+                    (awaitBranch.S.parentNode.insertBefore(scope[nodeAccessor], awaitBranch.S),
+                    detachBranch(tryBranch));
+                }))
           : (awaitCounter = startAwait(scope, tryBranch)));
       let thisPromise = (scope[promiseAccessor] = promise.then(
         (data) => {
@@ -1970,6 +2003,164 @@ function bySecondArg(_item, index) {
 }
 function byFirstArg(name) {
   return name;
+}
+// packages/runtime-tags/dist/dom.mjs
+let empty = [];
+let rest = Symbol();
+let act;
+let runActs = [];
+let actEffects;
+let asyncActs;
+let dispatched = [];
+let dispatchAction;
+let handled;
+let _action = /*@__PURE__*/ withActs((store, registerId, readFn, pending) => {
+  let create = (scope) => {
+    let open = 0,
+      call = (...args) => {
+        let prev = act,
+          mine = (act = {
+            a: 1,
+            c: [(_) => --open || store(scope, [call, !1])],
+            d: pending,
+          });
+        (open++ || store(scope, [call, !0]), (dispatchAction &&= mine), renders(mine));
+        try {
+          let result = readFn ? readFn(scope)(...args) : void 0;
+          if (result instanceof Promise) {
+            (mine.a++, (asyncActs ||= []).push(mine));
+            let settled = (answered) => {
+              (asyncActs.splice(asyncActs.indexOf(mine), 1), end(mine, answered));
+            };
+            return result.then(
+              (value) => (settled(1), value),
+              (error) => {
+                throw (settled(0), error);
+              },
+            );
+          }
+          return result;
+        } finally {
+          ((act = prev), window.event?.cancelable && (mine.a++, dispatch(mine)), end(mine));
+        }
+      };
+    return call;
+  };
+  return (
+    registerId && (_resumed[registerId] = create), (scope) => store(scope, [create(scope), !1])
+  );
+});
+function attrTag(attrs) {
+  return ((attrs[Symbol.iterator] = attrTagIterator), (attrs[rest] = empty), attrs);
+}
+function attrTags(first, attrs) {
+  return first
+    ? (first[rest] === empty ? (first[rest] = [attrs]) : first[rest].push(attrs), first)
+    : attrTag(attrs);
+}
+function* attrTagIterator() {
+  (yield this, yield* this[rest]);
+}
+function _draft(id, fn) {
+  installResetAct(runReset);
+  let valueAccessor = decodeAccessor(id),
+    holdAccessor = decodeAccessor(id + 1),
+    follow = _const(id, fn),
+    assign = _let(id, fn);
+  return (scope, value) => {
+    let hold = scope[holdAccessor];
+    if (rendering) hold ? (hold.a = value) : follow(scope, value);
+    else {
+      let owner = act || (asyncActs && !window.event && asyncActs.at(-1)),
+        joined =
+          owner && hold && hold.b
+            ? hold
+            : (scope[holdAccessor] = {
+                a: hold ? hold.a : scope[valueAccessor],
+                c: scope[valueAccessor],
+                d: !!hold,
+              });
+      (owner &&
+        joined.b !== owner &&
+        ((joined.b = owner),
+        (owner.d = 1),
+        owner.c.push((answered) => {
+          ((joined.e ||= answered),
+            scope[holdAccessor] === joined &&
+              joined.b === owner &&
+              (joined.e || !joined.d
+                ? ((scope[holdAccessor] = 0), assign(scope, joined.a))
+                : ((joined.b = 0), assign(scope, joined.c))));
+        })),
+        assign(scope, value));
+    }
+    return value;
+  };
+}
+function runReset(changes) {
+  let prev = act,
+    mine = (act = {
+      a: 1,
+      c: [],
+    });
+  try {
+    for (let change of changes) change();
+  } finally {
+    ((act = prev), end(mine, 1));
+  }
+}
+function withActs(helper) {
+  return (
+    installEndActs(endRunActs),
+    installFlush(flushActs),
+    installActAwaits(actAwaits),
+    installDispatchActs(markHandled),
+    helper
+  );
+}
+function flushActs() {
+  (handled || asyncActs?.forEach(renders),
+    dispatched.length ? requestAnimationFrame(flushInFrame) : flush());
+}
+function renders(mine) {
+  ((actEffects = pendingEffects),
+    runActs.includes(mine) || (runActs.push(mine), mine.a++, schedule()));
+}
+function endRunActs() {
+  actEffects = handled = void 0;
+  for (let mine of runActs) end(mine);
+  runActs.length = 0;
+}
+function actAwaits(promise) {
+  if (actEffects === pendingEffects) {
+    if (promise instanceof Promise)
+      for (let mine of runActs)
+        (mine.a++,
+          promise.then(
+            (_) => (renders(mine), end(mine, 1)),
+            (_) => (renders(mine), end(mine)),
+          ));
+    return runActs.some(isShowing);
+  }
+}
+function isShowing(mine) {
+  return mine.d;
+}
+function markHandled(_) {
+  handled = 1;
+}
+function dispatch(mine) {
+  dispatched.push(mine) < 2 && requestAnimationFrame(endUnclaimed);
+}
+function end(mine, answered) {
+  if (((mine.b ||= answered), !--mine.a)) {
+    queueAsyncRun();
+    for (let onEnd of mine.c) onEnd(mine.b);
+  }
+}
+function endUnclaimed() {
+  for (let mine of dispatched) end(mine);
+  dispatched.length = 0;
 }
 // packages/runtime-tags/dist/dom.mjs
 let _template = (id, template, walks, setup, inputSignal) => {
