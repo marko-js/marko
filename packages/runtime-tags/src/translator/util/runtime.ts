@@ -9,6 +9,7 @@ import {
   isOutputDOM,
   isOutputHTML,
 } from "./marko-config";
+import type features from "./runtime-features.generated";
 import runtimeInfo from "./runtime-info";
 import { createOutputSet } from "./state";
 
@@ -100,22 +101,7 @@ export function dynamicImport(
     : load;
 }
 
-// The compiler-injected `src/dom/*.feat.ts` modules, enabling behavior no referenced import
-// keeps alive; each is a runtime entry so a dev optimizer sees it before a template imports it.
-export const domRuntimeFeatures = [
-  "catch",
-  "catch-content",
-  "controllable",
-  "controllable-input",
-  "controllable-open",
-  "controllable-select",
-  "controllable-textarea",
-  "dynamic-tag-script",
-  "dynamic-tag-var",
-  "lazy",
-  "placeholder",
-] as const;
-export type DOMRuntimeFeature = (typeof domRuntimeFeatures)[number];
+export type DOMRuntimeFeature = (typeof features.dom)[number];
 const importedFeatures = createOutputSet<DOMRuntimeFeature>();
 export function importRuntimeFeature(feature: DOMRuntimeFeature) {
   assertTranslate("importRuntimeFeature", feature);

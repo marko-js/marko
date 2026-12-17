@@ -8,7 +8,6 @@ import { decode } from "@jridgewell/sourcemap-codec";
 import * as compiler from "@marko/compiler";
 
 import * as translator from "../translator";
-import { domRuntimeFeatures } from "../translator/util/runtime";
 
 const require = createRequire(import.meta.url);
 
@@ -27,29 +26,26 @@ const fixture = (name: string) =>
 
 describe("runtime-tags/translator-api", () => {
   describe("getRuntimeEntryFiles", () => {
-    it("returns the debug runtime entries when not optimized", () => {
-      assert.deepEqual(translator.getRuntimeEntryFiles("html", false), [
-        "@marko/runtime-tags/debug/html",
-      ]);
-      assert.deepEqual(translator.getRuntimeEntryFiles("dom", false), [
-        "@marko/runtime-tags/debug/dom",
-        ...domRuntimeFeatures.map(
-          (feature) => `@marko/runtime-tags/debug/dom/${feature}.feat`,
-        ),
-      ]);
-    });
-
-    it("returns the optimized runtime entries when optimized", () => {
-      assert.deepEqual(translator.getRuntimeEntryFiles("html", true), [
-        "@marko/runtime-tags/html",
-      ]);
-      assert.deepEqual(translator.getRuntimeEntryFiles("dom", true), [
-        "@marko/runtime-tags/dom",
-        ...domRuntimeFeatures.map(
-          (feature) => `@marko/runtime-tags/dom/${feature}.feat`,
-        ),
-      ]);
-    });
+    for (const target of ["dom", "html"] as const) {
+      it(`lists the ${target} features a template can import`, () => {
+        const names = fs
+          .globSync("**/*.feat.ts", {
+            cwd: path.join(import.meta.dirname, "..", target),
+          })
+          .filter((file) => file !== "compat.feat.ts")
+          .map((file) =>
+            file.replaceAll(path.sep, "/").slice(0, -".feat.ts".length),
+          )
+          .sort();
+        for (const optimize of [false, true]) {
+          const runtime = `@marko/runtime-tags/${optimize ? "" : "debug/"}${target}`;
+          assert.deepEqual(translator.getRuntimeEntryFiles(target, optimize), [
+            runtime,
+            ...names.map((name) => `${runtime}/${name}.feat`),
+          ]);
+        }
+      });
+    }
 
     it("includes both runtimes for the interop translator", () => {
       const interop = require("marko/translator") as ReturnType<

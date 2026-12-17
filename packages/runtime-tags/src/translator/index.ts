@@ -2,7 +2,7 @@ import type { Config } from "@marko/compiler";
 
 import pkg from "../../package.json" with { type: "json" };
 import coreTagLib from "./core";
-import { domRuntimeFeatures } from "./util/runtime";
+import features from "./util/runtime-features.generated";
 import runtimeInfo from "./util/runtime-info";
 import { extractVisitors } from "./util/visitors";
 import MarkoCDATA from "./visitors/cdata";
@@ -52,12 +52,11 @@ export function getRuntimeEntryFiles(
   output: Config["output"],
   optimize: boolean,
 ) {
-  const runtime = `${runtimeInfo.name}${optimize ? "" : "/debug"}`;
-  if (output === "html") return [`${runtime}/html`];
-  return [
-    `${runtime}/dom`,
-    ...domRuntimeFeatures.map((feature) => `${runtime}/dom/${feature}.feat`),
-  ];
+  const target = output === "html" ? "html" : "dom";
+  const runtime = `${runtimeInfo.name}${optimize ? "" : "/debug"}/${target}`;
+  const entries = [runtime];
+  for (const name of features[target]) entries.push(`${runtime}/${name}.feat`);
+  return entries;
 }
 
 export { createInteropTranslator } from "./interop";
