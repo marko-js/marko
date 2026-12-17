@@ -325,7 +325,8 @@ class State {
   flushId = 0;
   wroteUndefined = false;
   buf = [] as string[];
-  strs = new Map<string, Reference>();
+  // A long string's position in this payload, then its id if repeated.
+  strs: Map<string, number | string> | undefined = undefined;
   refs = new WeakMap<WeakKey, Reference>();
   // Registrations bound to this render's scopes, created with the first.
   registered: Map<WeakKey, Registered> | undefined = undefined;
@@ -492,6 +493,8 @@ export function stringifyScopes(
   } finally {
     state.flushId++;
     state.buf = [];
+    // A later payload can run after the user edits the first string's field.
+    state.strs = undefined;
   }
 }
 
@@ -758,10 +761,7 @@ function writeCallArg(state: State, val: unknown, valueId: string | null) {
     state.wroteUndefined = true;
     state.buf.push("$");
   } else if (writeProp(state, val, null, "")) {
-    const ref =
-      typeof val === "string"
-        ? state.strs.get(val)
-        : state.refs.get(val as WeakKey);
+    const ref = state.refs.get(val as WeakKey);
     if (
       ref &&
       !ref.id &&
@@ -793,7 +793,7 @@ export function writeProp(
 ): boolean {
   switch (typeof val) {
     case "string":
-      return writeString(state, val, parent, accessor);
+      return writeString(state, val);
 
     case "number":
       return writeNumber(state, val);
@@ -909,32 +909,20 @@ function writeRegistered(
   return true;
 }
 
-// Long strings gain a binding only when repeated.
 const STRING_DEDUP_LENGTH = 12;
 
-function writeString(
-  state: State,
-  val: string,
-  parent: Reference | null,
-  accessor: string,
-) {
+function writeString(state: State, val: string) {
   if (val.length > STRING_DEDUP_LENGTH) {
-    const ref = state.strs.get(val);
-    if (ref) {
-      if (trackChannel(state, ref)) {
-        writeRef(state, ref);
-        return true;
+    const strs = (state.strs ||= new Map());
+    let ref = strs.get(val);
+    if (ref !== undefined) {
+      if (typeof ref === "number") {
+        strs.set(val, (ref = bindRefAt(state, ref)));
       }
-    } else {
-      const ref = new Reference(
-        parent,
-        accessor,
-        state.flushId,
-        state.buf.length,
-      );
-      ref.channel = state.channel;
-      state.strs.set(val, ref);
+      state.buf.push(ref);
+      return true;
     }
+    strs.set(val, state.buf.length);
   }
   state.buf.push(quote(val, 0));
   return true;
@@ -1473,12 +1461,7 @@ function writeArrayArg(
 function newArgReference(state: State, parent: Reference, val: object) {
   for (const key in val) {
     const member = (val as Record<string, unknown>)[key];
-    if (
-      isReusableMember(member) &&
-      !(typeof member === "string"
-        ? state.strs.has(member)
-        : state.refs.has(member as WeakKey))
-    ) {
+    if (isReusableMember(member) && !state.refs.has(member)) {
       const ref = new Reference(
         parent,
         null,
@@ -1494,15 +1477,13 @@ function newArgReference(state: State, parent: Reference, val: object) {
 }
 
 // Only a reusable non-scope member makes its container need an id.
-function isReusableMember(val: unknown) {
+function isReusableMember(val: unknown): val is WeakKey {
   switch (typeof val) {
     case "object":
       return val !== null && (val as ScopeInternals)[K_SCOPE_ID] === undefined;
     case "function":
     case "symbol":
       return true;
-    case "string":
-      return val.length > STRING_DEDUP_LENGTH;
     default:
       return false;
   }
@@ -1958,10 +1939,7 @@ function writeGenerator(state: State, iter: Generator, ref: Reference) {
     ) {
       // The return value has no accessor path from the generator, so a
       // later reuse can only reach it through an eagerly claimed binding.
-      const retRef =
-        typeof returnValue === "string"
-          ? state.strs.get(returnValue)
-          : state.refs.get(returnValue as WeakKey);
+      const retRef = state.refs.get(returnValue);
       if (retRef) ensureRefAccess(state, retRef);
     }
   }
@@ -2446,20 +2424,23 @@ function accessId(state: State, ref: Reference): string {
 function claimRefAccess(state: State, ref: Reference): string {
   const { pos } = ref;
   if (pos !== null && ref.flushId === state.flushId) {
-    ref.id = nextRefAccess(state);
-    if (pos === 0) {
-      state.buf[0] = ref.id + "=" + state.buf[0];
-    } else {
-      state.buf[pos - 1] += ref.id + "=";
-    }
-
-    return ref.id;
+    return (ref.id = bindRefAt(state, pos));
   }
 
   if (isAncestorChannelRef(state, ref))
     return ref.path || accessPath(state, ref);
   ref.id = nextRefAccess(state);
   return ref.id + "=" + (ref.path || accessPath(state, ref));
+}
+
+function bindRefAt(state: State, pos: number) {
+  const id = nextRefAccess(state);
+  if (pos === 0) {
+    state.buf[0] = id + "=" + state.buf[0];
+  } else {
+    state.buf[pos - 1] += id + "=";
+  }
+  return id;
 }
 
 function accessPath(state: State, ref: Reference): string {

@@ -1,0 +1,9 @@
+<let/first=input.name/>
+<button onClick() { first += "?" }>${first}</button>
+<try>
+  <await|name|=input.delayed>
+    <let/second=name/>
+    <button onClick() { second += "!" }>${second}</button>
+  </await>
+  <@placeholder>loading</@placeholder>
+</try>

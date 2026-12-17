@@ -72,7 +72,10 @@ describe("serializer", () => {
       it("backslash", () => assertStringify("a\\b", `"a\\\\b"`));
       it("long strings deduped", () => {
         const long = "1234567890123";
-        assertStringify({ a: long, b: long }, `{a:_.a="${long}",b:_.a}`);
+        assertStringify(
+          { a: long, b: long, c: long },
+          `{a:_.a="${long}",b:_.a,c:_.a}`,
+        );
       });
       it("short strings repeated", () => {
         const short = "123456789012";
@@ -260,6 +263,13 @@ describe("serializer", () => {
       );
     });
 
+    it("shares a string without giving the entries an id", () => {
+      const label = "Northumberland";
+      assertStringify(
+        new Map([[label, label]]),
+        `new Map([[_.a="Northumberland",_.a]])`,
+      );
+    });
     it("gives an id to a map holding a symbol key", () =>
       assertStringify(
         new Map([[Symbol.for("s"), 1]]),
@@ -1952,7 +1962,7 @@ describe("serializer", () => {
             [1, scope, { value: 1 }],
             [2, {}, { fn, label }],
           ],
-          `_=>[1,{value:1},{fn:_._.fn(_(1),_.a={label:_.b="a long repeated label"}),label:_.b}]`,
+          `_=>[1,{value:1},{fn:_._.fn(_(1),{label:_.a="a long repeated label"}),label:_.a}]`,
           { _: { fn: builder } },
         );
         const [, locals] = (scopes.get(2)!.fn as () => any)();
@@ -2235,6 +2245,30 @@ describe("serializer", () => {
       );
     });
 
+    it("shares a repeated string only within its ready payload", () => {
+      const { boundary } = abortingBoundary();
+      const serializer = new SerializerState();
+      const parent = { readyId: "a" };
+      const label = "Northumberland";
+      assert.equal(
+        stringifyScopes(serializer, [[1, {}, { label }]], boundary, parent),
+        `_=>[1,{label:"Northumberland"}]`,
+      );
+      assert.equal(
+        stringifyScopes(
+          serializer,
+          [[2, {}, { label, title: label }]],
+          boundary,
+          {
+            readyId: "b",
+            parent,
+          },
+        ),
+        `_=>[2,{label:_.a="Northumberland",title:_.a}]`,
+      );
+      assert.equal(takeChannelDeps(serializer), null);
+    });
+
     it("reaches a value serialized by an ancestor ready channel", () => {
       const { boundary, aborted } = abortingBoundary();
       const serializer = new SerializerState();
@@ -2366,7 +2400,7 @@ describe("serializer", () => {
   });
 
   describe("globals", () => {
-    it("references a string first serialized in globals from a later flush", () => {
+    it("writes a global string again in a later flush", () => {
       const { scopes, apply } = createSerializeContext();
       const serializer = new SerializerState();
       const boundary = {
@@ -2390,7 +2424,7 @@ describe("serializer", () => {
         [[1, {}, { data: { text: msg } }]],
         boundary,
       );
-      assert.equal(second, `_=>[1,{data:{text:_(0).settings.msg}}]`);
+      assert.equal(second, `_=>[1,{data:{text:"${msg}"}}]`);
       apply(second);
       assert.equal(
         (scopes.get(1)!.data as { text: string }).text,
@@ -2474,16 +2508,16 @@ describe("serializer", () => {
       await assert.rejects(result, error);
     });
 
-    it("dedupes a settled long string reused in a later flush", async () => {
+    it("writes a settled string again in a later flush", async () => {
       const serializer = assertSerializer();
       const msg = "this string is long enough to dedup";
       const [result] = await serializer.assertStringify(
         Promise.resolve(msg),
         `(p=>p=new Promise((f,r)=>_.a={f,r(e){p.catch(_=>0);r(e)}}))()`,
-        `_.a.f(_.a="${msg}")`,
+        `_.a.f("${msg}")`,
       );
       assert.equal(await result, msg);
-      serializer.assertStringify({ msg }, `{msg:_.a}`);
+      serializer.assertStringify({ msg }, `{msg:"${msg}"}`);
     });
   });
 
