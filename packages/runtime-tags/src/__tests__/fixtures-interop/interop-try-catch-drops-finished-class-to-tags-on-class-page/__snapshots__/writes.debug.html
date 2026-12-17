@@ -2,7 +2,7 @@
 <div id=page><!--F#1--><!--Ms[-->caught ERROR!<!--Ms]1 #text/0 2--><!--F/-->
 </div><!--M/-->
 <script>
-  WALKER_RUNTIME("M")("s");
+  VISITS_RUNTIME("Ms", "s", self.M ||= {}, 2);
   M.s.r = [_ => [1, {
     m5c: "s0-1"
   }, {
@@ -14,7 +14,7 @@
     m5c: "s1-1",
     count: 0
   }], "$compat_setScope 1"];
-  M.s.w();
+  M.$?.("s")();
   $MC = (window.$MC || []).concat({
     "w": [
       ["s0", 0, {}, {

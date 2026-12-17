@@ -1,7 +1,7 @@
 <script async type=module src="child.marko.load.mjs"></script>
 <!--M_[--><span>catch</span> caught ERROR!<!--M_]1 #text/0 2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/try-catch-reject-keeps-lazy-assets-behind-placeholder/child.marko": [
       _ => [7, {
@@ -21,5 +21,5 @@
   }], _ => [2, {
     "#CatchContent": 0
   }]];
-  M._.w()
+  M.$?.("_")()
 </script>

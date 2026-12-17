@@ -1,7 +1,7 @@
 <button>add</button><!--M_$1 a-->
 <div>
   <script>
-    WALKER_RUNTIME("M")("_");
+    WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
     M._.r = [_ => [1, {
       e: (p => p = new Promise((f, r) => _.a = {
         f,
@@ -29,5 +29,5 @@
 <div><em>b:x</em></div><!--M_|1 b 3 2-->
 <script>
   M._.r.push(_ => (_.a.f("x"), 0), "a0 1");
-  M._.w()
+  M._.w(1)
 </script>

@@ -1,6 +1,6 @@
 <input value=3 type=number><!--M_$3 a-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
     a: _(3)
   }, {
@@ -10,5 +10,5 @@
     h: _(3, "b0"),
     j: _.a
   }], "b2 3"];
-  M._.w()
+  M.$?.("_")()
 </script>

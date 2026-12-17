@@ -5,7 +5,7 @@
 </ul>
 <!--M_[--><em>after</em><!--M_]2 b 7--><!--M_]1 a 2--><button>toggle</button><!--M_$1 b-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     Da: "b",
     c: !1
@@ -16,5 +16,5 @@
   }, 1, {
     Da: "a1 1"
   }], "a3 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

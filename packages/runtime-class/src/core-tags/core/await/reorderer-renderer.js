@@ -52,6 +52,8 @@ module.exports = function (input, out) {
       let flushedScript = false;
       let flushedContent = false;
       let flushedPlaceholder = awaitInfo.parent._state.finished;
+      // A nested await can finish before the page starts its last flush.
+      awaitInfo.out.on("___toString", out.emit.bind(out, "___toString"));
       if (flushedPlaceholder) {
         if (awaitInfo.out._state.finished) {
           writeResult(awaitInfo.out.___getResult());
@@ -74,12 +76,12 @@ module.exports = function (input, out) {
         });
       }
 
-      awaitInfo.out
-        .on("___toString", out.emit.bind(out, "___toString"))
-        .on("finish", writeResult)
-        .on("error", function (err) {
-          asyncOut.error(err);
-        });
+      awaitInfo.out.on("finish", writeResult).on("error", function (err) {
+        // createOut already forwarded the error. Keep it for late then()
+        // subscribers without emitting it to the page a second time.
+        asyncOut._state.___error = err;
+        asyncOut.end();
+      });
 
       function writeResult(result) {
         flushedContent = true;

@@ -1,7 +1,7 @@
 <button class=r>0<!--M_$4 #text/1--></button><!--M_$4 #button/0--><button
   class=r>0<!--M_$6 #text/1--></button><!--M_$6 #button/0-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       n: 0,
       "ClosureScopes:n/5": new Set([_(4), _(6)])
@@ -14,5 +14,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/row-param-content/template.marko_1 4 6"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

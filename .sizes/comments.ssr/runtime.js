@@ -1,4 +1,4 @@
-// size: 2434 (min) 1234 (brotli)
+// size: 2287 (min) 1162 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let decodeAccessor = (num) => (num + (num < 26 ? 10 : num < 962 ? 334 : 11998)).toString(36);
 let rendering;
@@ -28,7 +28,6 @@ let isScheduled;
 let channel;
 let _resumed = {};
 let curRenders;
-let readyIds;
 function isNotNullishOrFalse(value) {
   return value != null && value !== !1;
 }
@@ -113,110 +112,86 @@ function _let(id, fn) {
 function _script(id, fn) {
   return ((_resumed[id] = fn), (scope) => queueEffect(scope, fn));
 }
-function init(runtimeId = "M") {
+function init(runtimeId = "M", embed) {
   if (curRenders) return;
-  let renders = self[runtimeId],
-    defineRuntime = (desc) => Object.defineProperty(self, runtimeId, desc),
-    initRuntime = (renders) =>
-      defineRuntime({
-        value: (curRenders = (renderId) => {
-          let render = (curRenders[renderId] = renders[renderId] || renders(renderId)),
-            walk = render.w,
-            scopeLookup = {},
-            getScope = (id) =>
-              scopeLookup[id] || (+id ? initScope((scopeLookup[id] = { L: +id })) : initGlobal()),
-            initGlobal = (_) =>
-              (scopeLookup[0] ||= {
-                runtimeId,
-                renderId,
-              }),
-            initScope = (scope) => ((scope.H ??= 1), (scope.$ = initGlobal()), scope),
-            applyScopes = (partials) => {
-              let scopeId = partials[0];
-              for (let i = 1; i < partials.length; i++) {
-                let partial = partials[i];
-                typeof partial == "number"
-                  ? (scopeId += partial)
-                  : (scopeId
-                      ? initScope(
-                          Object.assign(
-                            (scopeLookup[scopeId] ||= ((partial.L = scopeId), partial)),
-                            partial,
-                          ),
-                        )
-                      : Object.assign(initGlobal(), partial),
-                    scopeId++);
-              }
-            },
-            serializeContext = (data, registryId) =>
-              typeof data == "number"
-                ? registryId
-                  ? _resumed[registryId](getScope(data))
-                  : getScope(data)
-                : applyScopes(data),
-            nextToken = (_) =>
-              (lastToken = visitText.slice(
-                lastTokenIndex,
-                (lastTokenIndex =
-                  visitText.indexOf(" ", lastTokenIndex) + 1 || visitText.length + 1) - 1,
-              )),
-            processResumes = (resumes = [], effects) => {
-              let i = 0;
-              for (; i < resumes.length; i++) {
-                let serialized = resumes[i];
-                if (typeof serialized == "string")
-                  for (lastTokenIndex = 0, visitText = serialized; nextToken();)
-                    /\D/.test(lastToken)
-                      ? (lastEffect = _resumed[lastToken])
-                      : effects.push(lastEffect, getScope(lastToken));
-                else (serialized = serialized(serializeContext)) && applyScopes(serialized);
-              }
-              return (resumes.splice(0, i), i);
-            },
-            lastEffect,
-            visits,
-            visit,
-            visitText,
-            visitType,
-            visitScope,
-            lastToken,
-            lastTokenIndex;
-          return (
-            (serializeContext._ = _resumed),
-            (render.m = (effects) => {
-              if ((processResumes(render.r, effects), readyIds));
-              let retained = 0;
-              for (visit of (visits = render.v))
-                ((lastTokenIndex = render.i.length),
-                  (visitText = visit.data),
-                  (visitType = visitText[lastTokenIndex++]),
-                  (visitScope = getScope(nextToken())),
-                  (visitScope[nextToken()] =
-                    visitType === "%"
-                      ? visit.parentNode.insertBefore(new Text(), visit)
-                      : visit.previousSibling));
-              return ((visits.length = retained), effects);
-            }),
-            (render.w = (_) => {
-              (walk(), runResumeEffects(render));
-            }),
-            render
-          );
-        }),
-      });
-  if (renders) {
-    initRuntime(renders);
-    for (let renderId in renders) runResumeEffects(curRenders(renderId));
-  } else
-    defineRuntime({
-      configurable: !0,
-      set: initRuntime,
-    });
-}
-function runResumeEffects(render) {
-  try {
-    runEffects(render.m([]));
-  } finally {
+  curRenders = self[runtimeId] ||= {};
+  let ids = Object.keys(curRenders);
+  curRenders.$ = initRender;
+  for (let renderId of ids) initRender(renderId)();
+  function initRender(renderId) {
+    let render = curRenders[renderId],
+      scopeLookup = {
+        0: {
+          runtimeId,
+          renderId,
+        },
+      },
+      getScope = (id) => scopeLookup[+id || 0] || initScope(+id),
+      initScope = (id, scope = {}) => (
+        (scopeLookup[id] = scope),
+        (scope.L = id),
+        (scope.H ??= 1),
+        (scope.$ = scopeLookup[0]),
+        scope
+      ),
+      serializeContext = (partials, registryId) => {
+        if (!Array.isArray(partials))
+          return registryId ? _resumed[registryId](getScope(partials)) : getScope(partials);
+        let scopeId = 0;
+        for (let partial of partials)
+          typeof partial == "number"
+            ? (scopeId += partial)
+            : (scopeLookup[scopeId] && (partial = Object.assign(scopeLookup[scopeId], partial)),
+              scopeId && initScope(scopeId, partial),
+              scopeId++);
+      },
+      nextToken = (_) =>
+        (lastToken = visitText.slice(
+          lastTokenIndex,
+          (lastTokenIndex = visitText.indexOf(" ", lastTokenIndex) + 1 || visitText.length + 1) - 1,
+        )),
+      processResumes = (resumes, effects) => {
+        let i = 0,
+          serialized;
+        for (; i < resumes.length; i++)
+          if (((serialized = resumes[i]), typeof serialized == "string"))
+            for (lastTokenIndex = 0, visitText = serialized; nextToken();)
+              /\D/.test(lastToken)
+                ? (lastEffect = _resumed[lastToken])
+                : effects.push(lastEffect, getScope(lastToken));
+          else (serialized = serialized(serializeContext)) && serializeContext(serialized);
+        return ((resumes.length -= i), i);
+      },
+      lastEffect,
+      visit,
+      visitText,
+      visitType,
+      visitScope,
+      lastToken,
+      lastTokenIndex,
+      resume = (effects) => {
+        render.r && processResumes(render.r, effects);
+        let retained = 0;
+        for (visit of render.v)
+          ((lastTokenIndex = render.i.length),
+            (visitText = visit.data),
+            (visitType = visitText[lastTokenIndex++]),
+            (visitScope = getScope(nextToken())),
+            (visitScope[nextToken()] =
+              visitType === "%"
+                ? visit.parentNode.insertBefore(new Text(), visit)
+                : visit.previousSibling));
+        return ((render.v.length = retained), render.w || (render.m = null), effects);
+      };
+    return (
+      (serializeContext._ = _resumed),
+      (render.m = (effects) => {
+        try {
+          runEffects(resume([]));
+        } finally {
+        }
+      })
+    );
   }
 }
 function _to_text(value) {

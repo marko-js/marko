@@ -1,11 +1,11 @@
 <button>0<!--M_$1 #text/1--></button><!--M_$1 #button/0--><input type=text
   placeholder="foo ${ bar">
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       count: 0
     }],
     "packages/runtime-tags/src/__tests__/fixtures/attr-value-with-dollar-brace/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

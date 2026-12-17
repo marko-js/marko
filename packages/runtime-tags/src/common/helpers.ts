@@ -27,7 +27,8 @@ const knownWrongAttrs: Record<string, string> = {
 };
 
 export function getWrongAttrSuggestion(name: string): string | undefined {
-  if (Object.hasOwn(knownWrongAttrs, name)) return knownWrongAttrs[name];
+  if (Object.prototype.hasOwnProperty.call(knownWrongAttrs, name))
+    return knownWrongAttrs[name];
 
   const colon = name.indexOf(":");
   if (colon > 0) {

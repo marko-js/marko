@@ -3,7 +3,7 @@
 <div></div><!--M_$9 #div/0-->
 <div></div><!--M_$12 #div/0-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "BranchScopes:#text/0": _(2),
       "BranchScopes:#text/2": _(6),
@@ -36,5 +36,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/hoist-custom-tag-var/tags/thing.marko_0_input_value#2 5 packages/runtime-tags/src/__tests__/fixtures/hoist-custom-tag-var/template.marko_5 10 packages/runtime-tags/src/__tests__/fixtures/hoist-custom-tag-var/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

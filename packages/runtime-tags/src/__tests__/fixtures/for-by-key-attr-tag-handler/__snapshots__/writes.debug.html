@@ -1,7 +1,7 @@
 <button>a1</button><!--M_$6 #button/0--><button>a2</button><!--M_$7 #button/0--><button>b1</button><!--M_$12 #button/0--><button>b2</button><!--M_$13 #button/0-->
 <div id=log></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
       "#LoopKey": "a"
     }, {
@@ -37,5 +37,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/for-by-key-attr-tag-handler/tags/menu.marko_1 6 7 12 13"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

@@ -13,7 +13,7 @@
     "A lazy load trigger could not find an element matching \".load\". The module was loaded immediately."
     ), l())))(
     `\x3Cscript async type=module src="child.marko.load.mjs">\x3C/script>`);
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-native-in-lazy-tag-to-template/child.marko": [
       _ => [3, {
@@ -30,5 +30,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-native-in-lazy-tag-to-template/template.marko_1 2"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

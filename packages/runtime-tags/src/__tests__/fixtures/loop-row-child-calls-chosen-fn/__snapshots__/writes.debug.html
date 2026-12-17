@@ -1,6 +1,6 @@
 <output></output><!--M_$3 #output/0--><output></output><!--M_$5 #output/0--><button>noop</button>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       input_title: "a"
     }, 1, {
@@ -18,5 +18,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/loop-row-child-calls-chosen-fn/tags/label-view.marko_0_input#2 3 5"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

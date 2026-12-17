@@ -1,7 +1,7 @@
 <!--M_[--><!--M_!^3-->outer<!--M_!3--><!--M_]1 #text/0 3-->
 <t hidden M_=3><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.w()
 </script>
@@ -25,18 +25,18 @@
   }]];
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/try-placeholder-nested-reorder-shares-value-with-lazy-tag/child.marko": [
-      1
+      _ => [12, {
+        input_shared: _(11).shared,
+        count: 0
+      }]
     ]
   };
   M._.j.b = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [12, {
-        input_shared: _(11).shared,
-        count: 0
-      }],
-      "packages/runtime-tags/src/__tests__/fixtures/try-placeholder-nested-reorder-shares-value-with-lazy-tag/child.marko_0 12"
-      ))(M._.b[
+    M._.b[
       "ready:packages/runtime-tags/src/__tests__/fixtures/try-placeholder-nested-reorder-shares-value-with-lazy-tag/child.marko"
-      ]);
+      ].push(
+      "packages/runtime-tags/src/__tests__/fixtures/try-placeholder-nested-reorder-shares-value-with-lazy-tag/child.marko_0 12"
+      );
     _.push(
       "packages/runtime-tags/src/__tests__/fixtures/try-placeholder-nested-reorder-shares-value-with-lazy-tag/template.marko_8 11"
       )
@@ -64,5 +64,5 @@
       "packages/runtime-tags/src/__tests__/fixtures/try-placeholder-nested-reorder-shares-value-with-lazy-tag/template.marko_8*content"
       ]
   }]);
-  M._.w()
+  M._.w(1)
 </script>

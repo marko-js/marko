@@ -1,7 +1,7 @@
 <button>Toggle</button><!--M_$1 a--><!--M_[--><!--M_[--><!--M_!^4-->loading<!--M_!4--><!--M_]2 a 4--><!--M_]1 b 2-->
 <t hidden M_=4><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
     c: !0
@@ -19,12 +19,12 @@
     Q: _._.b0
   }]);
   M._.b = {
-    _a: [1]
+    _a: [_ => [7, {
+      G: 4
+    }]]
   };
   M._.j.b = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [7, {
-      G: 4
-    }], "a0 7"))(M._.b._a)
+    M._.b._a.push("a0 7")
   };
-  M._.w()
+  M._.w(1)
 </script>

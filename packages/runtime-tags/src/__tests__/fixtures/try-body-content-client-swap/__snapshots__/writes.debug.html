@@ -1,7 +1,7 @@
 <button>B<!--M_$1 #text/1--></button><!--M_$1 #button/0--><!--M_[-->
 <p>ok</p><!--M_[--><i>B a</i><!--M_]3 #text/1 4--><!--M_]2 #text/0 3-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       input_label: "a",
       alt: !1,
@@ -31,5 +31,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/try-body-content-client-swap/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

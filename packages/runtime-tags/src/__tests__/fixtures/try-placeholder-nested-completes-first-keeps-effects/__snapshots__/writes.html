@@ -3,7 +3,7 @@
 </t>
 <t hidden M_=5><!--M_#c--><button>0<!--M_$5 c--></button><!--M_$5 b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
     c: 0,
@@ -51,5 +51,5 @@
   M._.j.b = _ => {
     _.push("a0 10 a1 10")
   };
-  M._.w()
+  M._.w(1)
 </script>

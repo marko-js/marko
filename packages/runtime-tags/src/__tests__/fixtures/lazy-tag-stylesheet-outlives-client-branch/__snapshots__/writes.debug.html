@@ -16,14 +16,14 @@
   <script>
     document.head.insertAdjacentHTML("beforeend",
       `<link rel=stylesheet href="child.marko.load.css">`);
-    WALKER_RUNTIME("M")("_");
+    VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
     M._.r = [_ => [2, {
         v: "x",
         show: !0
       }],
       "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-stylesheet-outlives-client-branch/template.marko_1 2"
     ];
-    M._.w()
+    M.$?.("_")()
   </script>
 </body>
 

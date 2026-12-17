@@ -1,0 +1,10 @@
+import { initEmbedded } from "@marko/runtime-tags/dom";
+import Child from "./child.marko" with { load: "render" }
+
+client {
+  // A separate embed starts the shared runtime before the page entry runs.
+  initEmbedded("early");
+}
+
+<let/obj={ count: 0 }>
+<Child obj=obj/>

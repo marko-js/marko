@@ -1,7 +1,7 @@
 <div class=foo>default</div><!--M_(2 a 3--><span
   class=foo>default</span><!--M_(5 a 6-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
     f: _(1, "a0"),
     g: {}
@@ -16,5 +16,5 @@
     Aa: _(7),
     Da: "b0 5"
   }], "b1 2 5"];
-  M._.w()
+  M.$?.("_")()
 </script>

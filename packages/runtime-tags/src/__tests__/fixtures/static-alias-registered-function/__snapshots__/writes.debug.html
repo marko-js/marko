@@ -1,7 +1,7 @@
 <button>go</button><!--M_$1 #button/0-->
 <div>Hello<!--M_$1 #text/1--></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       fn: _._[
         "packages/runtime-tags/src/__tests__/fixtures/static-alias-registered-function/template.marko_0/base"
@@ -10,5 +10,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/static-alias-registered-function/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

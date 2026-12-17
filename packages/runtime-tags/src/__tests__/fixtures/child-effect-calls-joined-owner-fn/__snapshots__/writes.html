@@ -1,6 +1,6 @@
 <output></output><!--M_$2 a--><button>more</button><!--M_$1 b-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     e: "a",
     f: 0,
@@ -10,5 +10,5 @@
     f: _.a = _(1, "a0"),
     h: _.a
   }], "b0 2 a2 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

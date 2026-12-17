@@ -3,7 +3,7 @@
 <script async type=module src="awaiter.marko.load.mjs"></script>
 <div id=log></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     _b: [_ => [4, {
       c: "child"
@@ -41,5 +41,5 @@
   M._.b._a.push("e0 10 e0 13");
   M._.b._a.push("e0 11");
   M._.r.push("e0 2 8");
-  M._.w()
+  M._.w(1)
 </script>

@@ -1,0 +1,10 @@
+import { resolveAfter } from "../../utils/resolve";
+
+<try>
+  <@placeholder>loading</@placeholder>
+  <await|text|=resolveAfter("done", 1)>
+    <let/count=0/>
+    <button onClick(){ count++ }>${text} ${count}</button>
+  </await>
+</try>
+<await|text|=resolveAfter("later", 3)><a>${text}</a></await>

@@ -1,0 +1,6 @@
+<let/count=0/>
+<button/el onClick() { count++ }>${count}</button>
+<script>
+  if (!el().isConnected) throw new Error("Lazy effect ran before the swap");
+  console.log("connected");
+</script>

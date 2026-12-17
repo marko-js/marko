@@ -2,12 +2,12 @@
 <div>1<!--M_$2 a-->:<!>s,cond,row,other<!--M_$2 b--></div>
 <div>1<!--M_$3 a-->:<!>s,row,other<!--M_$3 b--></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     f: {},
     g: 1,
     c: _(2),
     d: _(3)
   }], "a0 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

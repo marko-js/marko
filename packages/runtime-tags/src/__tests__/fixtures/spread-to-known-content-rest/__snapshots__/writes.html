@@ -11,7 +11,7 @@
   <p class=bar>Hello World</p><!--M_$12 a-->
 </div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [9, {
     Aa: _(10),
     Da: "a0 1"
@@ -19,5 +19,5 @@
     Aa: _(13),
     Da: "a1 1"
   }], "b0 3 6 9 12"];
-  M._.w()
+  M.$?.("_")()
 </script>

@@ -31,9 +31,9 @@ declare global {
       signal?: AbortSignal;
       /** A CSP Nonce to add to each script output from Marko. */
       cspNonce?: string;
-      /** Used for rendering multiple Marko templates in a single hydrated page. */
+      /** Follow runtimeId rules. Use a unique ID that prefixes no other render ID on the page. */
       renderId?: string;
-      /** Used to uniquely identify a instance of a Marko runtime. */
+      /** Match `^[A-Za-z_][A-Za-z0-9_]*$` and avoid Object.prototype names. */
       runtimeId?: string;
       /** A list of globals that should be serialized to the browser. */
       serializedGlobals?: string[] | Record<string, boolean>;

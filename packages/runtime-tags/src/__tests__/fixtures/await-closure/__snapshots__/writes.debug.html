@@ -1,7 +1,7 @@
 <button>1<!--M_$1 #text/1--></button><!--M_$1 #button/0--><!--M_[--><!--M_!^3-->loading...<!--M_!3--><!--M_]1 #text/2 3-->
 <t hidden M_=3><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
       value: 1,
@@ -27,5 +27,5 @@
       "packages/runtime-tags/src/__tests__/fixtures/await-closure/template.marko_2_value#0:3/subscribe 5"
       )
   };
-  M._.w()
+  M._.w(1)
 </script>

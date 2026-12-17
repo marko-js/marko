@@ -19,7 +19,7 @@ import {
   runId,
 } from "./queue";
 import { _content, type Renderer, setupBranch, type SetupFn } from "./renderer";
-import { onReady } from "./resume";
+import { readyIds } from "./resume";
 import { insertBranchBefore, syncGen } from "./scope";
 import type { Signal } from "./signals";
 import { _template } from "./template";
@@ -122,8 +122,11 @@ function queueLoaded(
   }
 }
 
-function completeLoad(_: Scope, awaitCounter: AwaitCounter) {
-  awaitCounter.c();
+// The last load swaps in server content. Resume after the render flush
+// so a failed load cannot discard the streamed effects with its own run.
+function completeLoad(_: Scope, counter: AwaitCounter) {
+  const resume = counter.m;
+  if (!counter.c() && resume) queueMicrotask(resume);
 }
 
 // Inserts once each chunk's import resolves, relying on the bundler's import to
@@ -180,13 +183,10 @@ function insertLoaded(
 
 function loadFailed(scope: BranchScope, awaitCounter?: AwaitCounter) {
   return (error: unknown) => {
-    if (awaitCounter) {
-      // Complete to dismiss an ancestor `@placeholder`, unless renderCatch zeroed
-      // it with its try; zero a resumed reorder record (its `c()` reorders).
-      if (awaitCounter.m) awaitCounter.i = 0;
-      else if (awaitCounter.i) awaitCounter.c();
-    }
+    // Release only this load. An inner catch can recover while its ancestor
+    // is still waiting for streamed content or another load.
     queueAsyncRender(scope, renderCatch, error);
+    if (awaitCounter?.i) completeLoad(scope, awaitCounter);
   };
 }
 
@@ -224,11 +224,14 @@ export function _load_trigger(
 ): <T>(load: () => Promise<T>) => () => Promise<T> {
   let pending: Promise<unknown> | undefined;
   return (load) => (_?: never) =>
-    (pending ||= new Promise((resolve: (value?: unknown) => void) =>
-      onReady(readyId, resolve)
-        ? resolve()
-        : triggers.forEach((trigger) => trigger(resolve)),
-    )).then(load);
+    (pending ||= new Promise((resolve: (value?: unknown) => void) => {
+      const waiting = (readyIds[readyId] ||= []);
+      if (waiting === 1) resolve();
+      else {
+        waiting.push(resolve);
+        triggers.forEach((trigger) => trigger(resolve));
+      }
+    })).then(load);
 }
 
 export function _load_visible_trigger(

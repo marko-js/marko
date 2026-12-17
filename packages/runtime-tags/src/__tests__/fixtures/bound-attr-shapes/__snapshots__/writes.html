@@ -1,7 +1,7 @@
 <div>a1<!--M_$1 a-->|<!>b1<!--M_$1 b--></div><input value=a1><!--M_$1 c--><input
   value=b1><!--M_$1 d-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     Ec: _.a = _(1, "a0"),
     Ed: _.b = _(1, "a1"),
@@ -10,5 +10,5 @@
     j: _.a,
     m: _.b
   }], "a2 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

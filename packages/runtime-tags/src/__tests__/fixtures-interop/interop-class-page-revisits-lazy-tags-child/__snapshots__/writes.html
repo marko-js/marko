@@ -6,7 +6,7 @@
   </div><button class=count>10<!--Ms$3 b--></button><!--Ms$3 a-->
 </div>
 <script>
-  WALKER_RUNTIME("M")("s");
+  VISITS_RUNTIME("Ms", "s", self.M ||= {}, 2);
   M.s.b = {
     _b: [_ => [2, {
       f: 0
@@ -15,5 +15,5 @@
   M.s.r = [_ => [3, {
     f: 10
   }], "b0 3"];
-  M.s.w()
+  M.$?.("s")()
 </script>

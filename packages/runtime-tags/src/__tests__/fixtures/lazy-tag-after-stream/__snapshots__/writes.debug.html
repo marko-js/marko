@@ -1,0 +1,62 @@
+<!--M_[--><!--M_!^3-->loading<!--M_!3--><!--M_]1 #text/0 3--><!--M_[--><!--M_!^5-->loading<!--M_!5--><!--M_]1 #text/1 5-->
+<t hidden M_=3><!--M_]3 #text/0--><!--M_#b--></t>
+<t hidden M_=5><!--M_[--><!--M_]6 #text/0--><!--M_]5 #text/0 6--><!--M_#c--></t>
+<script>
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [1, {
+      "ClosureScopes:show/3": new Set([_(3), _(6)])
+    }, 1, {
+      _: _(1),
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-after-stream/template.marko_4*content"
+        ]
+    }, 1, {
+      _: _(1),
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-after-stream/template.marko_7*content"
+        ]
+    }, {
+      _: _(5),
+      "ClosureSignalIndex:show/3": 1,
+      "#CatchContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-after-stream/template.marko_8*content"
+        ]
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-after-stream/template.marko_0 1"
+  ];
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=b><!--M_[--><input value=ok><!--M_$9 #input/0--><button>ok <!>
+      0<!--M_$9 #text/3--></button><!--M_$9 #button/1--><!--M_]3 #text/1 9-->
+</t>
+<t hidden M_=c><!--M_[--><input value=ok><!--M_$10 #input/0--><button>caught <!>
+      0<!--M_$10 #text/3--></button><!--M_$10 #button/1--><!--M_]5 #text/1 10-->
+</t>
+<script>
+  M._.r.push(_ => [9, {
+    "ControlledHandler:#input/0": _(9,
+      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-after-stream/template.marko_6/valueChange"
+      ),
+    count: 0
+  }], _ => [10, {
+    "ControlledHandler:#input/0": _(10,
+      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-after-stream/template.marko_10/valueChange2"
+      ),
+    count: 0
+  }]);
+  M._.j.b = _ => {
+    _.push(
+      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-after-stream/template.marko_6 9"
+      )
+  };
+  M._.j.c = _ => {
+    _.push(
+      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-after-stream/template.marko_10 10"
+      )
+  };
+  M._.w(1)
+</script>

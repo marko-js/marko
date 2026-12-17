@@ -4,7 +4,7 @@
 <div class=total>0<!--M_$1 #text/2--></div>
 <div class=seen><!--M_%1 #text/3--></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       total: 0,
       seen: ""
@@ -20,5 +20,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/native-event-handler-lazy-read-closure/template.marko_1 2 3 4 packages/runtime-tags/src/__tests__/fixtures/native-event-handler-lazy-read-closure/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

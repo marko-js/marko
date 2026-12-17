@@ -2,7 +2,7 @@
   class=toggle>true<!--M_$1 c--></button><!--M_$1 b-->
 <t hidden M_=3><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
     d: !0,
@@ -38,5 +38,5 @@
   M._.r.push(_ => (_([6, {
     E: 0
   }]), (_.a = _(1).e).delete(_(6)), 0));
-  M._.w()
+  M._.w(1)
 </script>

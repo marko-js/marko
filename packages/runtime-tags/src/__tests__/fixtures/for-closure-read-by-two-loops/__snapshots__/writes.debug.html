@@ -7,7 +7,7 @@
   <li>a<!--M_$5 #text/0-->4<!>!<!--M_$5 #text/2--></li>
 </ol><button>go</button><!--M_$1 #button/2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "BranchScopes:#ul/0": [_(2), _(3)],
       "BranchScopes:#ol/1": [_(4), _(5)]
@@ -22,5 +22,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/for-closure-read-by-two-loops/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

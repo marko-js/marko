@@ -1,19 +1,21 @@
 <script async type=module src="child.marko.load.mjs"></script>
 <!--M_[--><!--M_!^3-->loading<!--M_!3--><!--M_]1 a 3-->
-<t hidden M_=3><button>0<!--M_$4 b--></button><!--M_$4 a--><!--M_#b--></t>
+<t hidden M_=3><button>0<!--M_$4 b--></button><!--M_$4 a--><input
+    value=ok><!--M_$4 c--><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [3, {
     Q: _._.b0
   }]];
   M._.b = {
-    _a: [1]
+    _a: [_ => [4, {
+      Ec: _(4, "a0"),
+      d: 0
+    }]]
   };
   M._.j[3] = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [4, {
-      c: 0
-    }], "a0 4"))(M._.b._a)
+    M._.b._a.push("a1 4")
   };
   M._.w()
 </script>
@@ -24,5 +26,5 @@
   <p>done</p>
 </t>
 <script>
-  M._.w()
+  M._.w(1)
 </script>

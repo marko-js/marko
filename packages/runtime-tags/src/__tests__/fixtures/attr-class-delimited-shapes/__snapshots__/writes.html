@@ -2,7 +2,7 @@
 <div class="a b dyn m1 n1 dyn1 computed o q"></div><!--M_$1 b-->
 <div style=color:red;margin:0;padding:0;display:block></div><!--M_$1 c-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     d: "dyn",
     e: ["m1"],
@@ -12,5 +12,5 @@
     },
     i: "computed"
   }], "a0 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

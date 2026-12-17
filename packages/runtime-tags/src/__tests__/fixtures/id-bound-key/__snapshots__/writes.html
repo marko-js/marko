@@ -12,7 +12,7 @@
 <p>-1:<!>0<!--M_$106 g--></p><label for=sM_a>1.5</label><input id=sM_a>
 <p>1.5:<!>0<!--M_$119 g--></p>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
     b: 4,
     a: _(3),
@@ -273,5 +273,6 @@
     _: _(119)
   }, {
     _: _(119)
-  }]]
+  }]];
+  M.$?.("_")()
 </script>

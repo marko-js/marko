@@ -3,7 +3,7 @@
   class=toggle>true<!--M_$1 #text/2--></button><!--M_$1 #button/1-->
 <t hidden M_=3><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
       show: !0,
@@ -48,5 +48,5 @@
   M._.r.push(_ => (_([6, {
     "#CatchContent": 0
   }]), (_.a = _(1)["ClosureScopes:show/4"]).delete(_(6)), 0));
-  M._.w()
+  M._.w(1)
 </script>

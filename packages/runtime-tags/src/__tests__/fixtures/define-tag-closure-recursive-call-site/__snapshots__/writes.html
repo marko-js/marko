@@ -1,6 +1,6 @@
 <button>deeper</button><!--M_$1 a--><span>node1</span><!--M_]2 c-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     c: 1,
     d: "node",
@@ -9,5 +9,5 @@
     f: 1,
     _: _(1)
   }], "a2 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

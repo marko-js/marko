@@ -1,0 +1,12 @@
+import Child from "./child.marko" with { load: "render" }
+import { rejectAfter, resolveAfter } from "../../utils/resolve";
+
+<try>
+  <await|v|=rejectAfter(new Error("nope"), 1)>${v}</await>
+  <@catch|err|>
+    <Child/>
+    <await|v|=resolveAfter("first", 2)>${v}</await>
+    <await|v|=resolveAfter("caught", 6)>${v}</await>
+  </@catch>
+</try>
+<await|v|=resolveAfter("tail", 4)>${v}</await>

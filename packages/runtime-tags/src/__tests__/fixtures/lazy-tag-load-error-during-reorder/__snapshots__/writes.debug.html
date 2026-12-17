@@ -1,0 +1,42 @@
+<button>show</button><!--M_$1 #button/0--><!--M_[--><!--M_!^3-->loading
+outer<!--M_!3--><!--M_]1 #text/1 3--><!--M_[--><!--M_!^b--><!--M_!^6-->loading
+local<!--M_!6--><!--M_!b--><!--M_]1 #text/2 6-->
+<t hidden M_=3><!--M_[--><!--M_]4 #text/0--><!--M_]3 #text/0 4--><!--M_#c--></t>
+<t hidden M_=6><!--M_]6 #text/0--><!--M_#d--></t>
+<script>
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
+  REORDER_RUNTIME(M._);
+  M._.r = [_ => [1, {
+      "ClosureScopes:show/4": new Set([_(4), _(6)])
+    }, 1, {
+      _: _(1),
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-load-error-during-reorder/template.marko_4*content"
+        ]
+    }, {
+      _: _(3),
+      "#CatchContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-load-error-during-reorder/template.marko_5*content"
+        ]
+    }, 1, {
+      _: _(1),
+      "ClosureSignalIndex:show/4": 1,
+      "#CatchContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-load-error-during-reorder/template.marko_9*content"
+        ],
+      "#PlaceholderContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-load-error-during-reorder/template.marko_8*content"
+        ]
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-load-error-during-reorder/template.marko_0 1"
+  ];
+  M._.w()
+</script>
+
+<!-- FLUSH -->
+
+<t hidden M_=c><b>done</b></t>
+<t hidden M_=d>discarded</t>
+<script>
+  M._.w(1)
+</script>

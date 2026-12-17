@@ -1,7 +1,7 @@
 <!--M_[--><!--M_!^3-->loading<!--M_!3--><!--M_]1 #text/0 3-->
 <t hidden M_=3><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.w()
 </script>
@@ -21,20 +21,15 @@
   }]];
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-stream-order/child.marko": [
-      1
+      _ => [6, {
+        input_label: "reordered",
+        shared: {
+          reordered: 1,
+          streamed: 2
+        },
+        count: 0
+      }]
     ]
-  };
-  M._.j.b = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [6, {
-      input_label: "reordered",
-      shared: {
-        reordered: 1,
-        streamed: 2
-      },
-      count: 0
-    }]))(M._.b[
-      "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-stream-order/child.marko"
-      ])
   };
   M._.w()
 </script>
@@ -58,5 +53,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-stream-order/child.marko_0 8"
     );
-  M._.w()
+  M._.w(1)
 </script>

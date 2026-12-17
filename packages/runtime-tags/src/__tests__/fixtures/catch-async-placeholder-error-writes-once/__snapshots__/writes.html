@@ -1,7 +1,7 @@
 <script async type=module src="child.marko.load.mjs"></script><!--M_[-->caught
 <div id=ref>0</div><!--M_]1 a 3-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     _a: [_ => [6, {
       a: (p => p = new Promise((f, r) => _.a = {
@@ -20,5 +20,5 @@
 
 <script>
   M._.b._a.push(_ => (_.a.f("hello"), 0));
-  M._.w()
+  M._.w(1)
 </script>

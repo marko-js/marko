@@ -2,7 +2,7 @@
 <div id=class>class</div><!--F#1-->
 <div>grandchild</div><!--F/--><!--M/-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
     E: _._.a0
   }, {
@@ -35,4 +35,6 @@
 
 <!-- FLUSH -->
 
-<!--M_*-->done
+<!--M_*-->done<script>
+  M._.w(1)
+</script>

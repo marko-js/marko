@@ -8,7 +8,7 @@
   swap</button><!--M_$1 b--><button class=front>reorder from front and
   shrink</button><!--M_$1 c--><button class=append>append</button><!--M_$1 d-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     e: [_.a = {
       id: 1
@@ -36,5 +36,5 @@
   }, {
     M: 5
   }], "a0 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

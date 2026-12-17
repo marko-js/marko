@@ -2,7 +2,7 @@
   <!--M_[-->0<!--M_$4 #text/0--><!--M_[3-->0<!--M_$6 #text/0--><!--M_]2 #text/0 5-->
 </div><button>inc</button><!--M_$1 #button/1-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       items: [1, 2],
       n: 0,
@@ -24,5 +24,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/content-in-loop-resumed-by-caller/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

@@ -8,7 +8,7 @@
   <div></div><!--M_$22 a-->
 </section>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     B1: new Set([_(3), _(5)]),
     B2: new Set([_(8), _(14)]),
@@ -32,5 +32,5 @@
   }, 2, {
     c: _(22, "b0")
   }], "a4 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

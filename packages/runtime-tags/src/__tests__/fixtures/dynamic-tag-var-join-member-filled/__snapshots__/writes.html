@@ -1,12 +1,13 @@
 <!--M_[--><i>one</i><!--M_]1 a 2--><span>one a<!--M_$1 c--></span>
 <p>a</p>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     b: 3,
     Da: "b",
     h: "a"
   }, {
     T: _(1, "a0")
-  }]]
+  }]];
+  M.$?.("_")()
 </script>

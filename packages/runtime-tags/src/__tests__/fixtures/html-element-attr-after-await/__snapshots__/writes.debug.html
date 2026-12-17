@@ -6,7 +6,7 @@
 
 <body>
   <script>
-    WALKER_RUNTIME("M")("_");
+    WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
     M._.r = [_ => [1, {
       "ClosureScopes:theme/3": new Set,
       "#html/0": document.documentElement
@@ -22,7 +22,7 @@
       }],
       "packages/runtime-tags/src/__tests__/fixtures/html-element-attr-after-await/template.marko_1 2 packages/runtime-tags/src/__tests__/fixtures/html-element-attr-after-await/template.marko_1_theme#0:2/subscribe 2"
       );
-    M._.w()
+    M._.w(1)
   </script>
 </body>
 

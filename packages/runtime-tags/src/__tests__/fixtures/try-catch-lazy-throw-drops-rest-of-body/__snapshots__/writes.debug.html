@@ -5,7 +5,7 @@
 <!--M_!b-->caught ERROR!<!--M_]1 #text/0 2-->
 <t hidden M_=b></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.w()
 </script>
@@ -14,3 +14,6 @@
 
 <!--M_*-->
 <p>d</p>
+<script>
+  M._.w(1)
+</script>

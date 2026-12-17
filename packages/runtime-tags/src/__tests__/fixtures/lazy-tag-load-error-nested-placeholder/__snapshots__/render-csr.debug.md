@@ -10,16 +10,11 @@ INSERT: ::text("loading outer...")
 ```
 
 # Update
-## Change
-```
-REMOVE: ::text("loading outer...")
-```
-
-# Update
 ```html
 caught: load failed
 ```
 ## Change
 ```
+REMOVE: ::text("loading outer...")
 INSERT: ::text("caught: "), ::text("load failed")
 ```

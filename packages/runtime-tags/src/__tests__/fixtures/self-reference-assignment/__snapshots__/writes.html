@@ -4,7 +4,7 @@
     <!>20<!--M_$1 i-->
 </p>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     b: 3,
     d: 5,
@@ -37,5 +37,5 @@
       step: _(1, "a2")
     }
   }], "b1 2 c1 4 6"];
-  M._.w()
+  M.$?.("_")()
 </script>

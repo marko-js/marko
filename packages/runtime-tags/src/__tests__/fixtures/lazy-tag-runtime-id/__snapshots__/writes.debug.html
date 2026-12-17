@@ -1,7 +1,7 @@
 <script async type=module src="child.marko.load.mjs"></script><button>count: <!>
     1<!--MY_APP_$2 #text/1--></button><!--MY_APP_$2 #button/0-->
 <script>
-  WALKER_RUNTIME("MY_APP")("_");
+  VISITS_RUNTIME("MY_APP_", "_", self.MY_APP ||= {}, 7);
   MY_APP._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-runtime-id/child.marko": [
       _ => [2, {
@@ -10,5 +10,5 @@
       "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-runtime-id/child.marko_0 2"
     ]
   };
-  MY_APP._.w()
+  MY_APP.$?.("_")()
 </script>

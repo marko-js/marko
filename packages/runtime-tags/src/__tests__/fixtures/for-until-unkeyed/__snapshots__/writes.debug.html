@@ -5,7 +5,7 @@
   <li>1</li><!--M_}1 #ul/2 3 2-->
 </ul><span>1</span><!--M_|1 #text/3 4-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       count: 2
     }, 2, {
@@ -13,5 +13,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/for-until-unkeyed/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

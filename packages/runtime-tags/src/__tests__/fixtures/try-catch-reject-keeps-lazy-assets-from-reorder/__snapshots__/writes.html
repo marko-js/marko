@@ -1,7 +1,7 @@
 <!--M_[--><!--M_!^b--><!--M_!^3-->loading<!--M_!3--><!--M_!b--><!--M_]1 a 3-->
 <t hidden M_=3><!--M_#c--><!--M_#d--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.w()
 </script>
@@ -16,12 +16,12 @@
 </t>
 <script>
   M._.b = {
-    _a: [1]
+    _a: [_ => [8, {
+      d: "catch"
+    }]]
   };
   M._.j.b = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [8, {
-      d: "catch"
-    }], "a0 8"))(M._.b._a)
+    M._.b._a.push("a0 8")
   };
-  M._.w()
+  M._.w(1)
 </script>

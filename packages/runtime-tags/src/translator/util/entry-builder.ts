@@ -58,7 +58,10 @@ const builder = {
     const state = entryFile[kState];
     assertVisited(entryFile, state);
     const body: t.Statement[] = [];
-    const isPage = entryFile.path.node.extra.page;
+    const isPage =
+      entryFile.path.node.extra.page ||
+      !entryFile.markoOpts.linkAssets ||
+      entryFile.metadata.marko.api === "class";
     const initHelper: DOMRuntimeHelpers = isPage ? "init" : "initEmbedded";
 
     // Client assets (styles, css imports, etc) of a template the bundle does

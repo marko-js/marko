@@ -172,14 +172,14 @@ export default function createBrowser(
         }
 
         if (loadOrder) {
-          // Completes lazy load scripts in the explicitly given order
-          // (network order is not guaranteed in real browsers). Page entry
-          // scripts keep document order and run first; unlisted load
-          // scripts follow the listed ones in document order.
+          // Unlisted page entries run first and unlisted loads run last.
           const orderOf = (src: string) => {
-            if (!src.endsWith(".load.mjs")) return 0;
             const i = loadOrder.findIndex((name) => src.endsWith(name));
-            return (i === -1 ? loadOrder.length : i) + 1;
+            return i !== -1
+              ? i
+              : src.endsWith(".load.mjs")
+                ? loadOrder.length
+                : -1;
           };
           pending.sort((a, b) => orderOf(a) - orderOf(b));
         }

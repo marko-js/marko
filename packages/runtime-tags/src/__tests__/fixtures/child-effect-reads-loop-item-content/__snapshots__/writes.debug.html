@@ -1,7 +1,7 @@
 <div>a</div><!--M_$3 #div/0-->
 <pre></pre><!--M_$3 #pre/2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [3, {
       input_content: _._[
         "packages/runtime-tags/src/__tests__/fixtures/child-effect-reads-loop-item-content/template.marko_1*content"
@@ -11,5 +11,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/child-effect-reads-loop-item-content/tags/shows.marko_0_input_content#5 3"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

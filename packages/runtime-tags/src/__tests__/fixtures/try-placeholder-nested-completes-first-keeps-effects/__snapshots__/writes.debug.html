@@ -4,7 +4,7 @@
 <t hidden M_=5>
   <!--M_#c--><button>0<!--M_$5 #text/2--></button><!--M_$5 #button/1--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.r = [_ => [1, {
     value: 0,
@@ -64,5 +64,5 @@
       "packages/runtime-tags/src/__tests__/fixtures/try-placeholder-nested-completes-first-keeps-effects/template.marko_2 10 packages/runtime-tags/src/__tests__/fixtures/try-placeholder-nested-completes-first-keeps-effects/template.marko_2_value#0:2/subscribe 10"
       )
   };
-  M._.w()
+  M._.w(1)
 </script>

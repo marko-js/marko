@@ -13,7 +13,7 @@
       "A lazy load trigger could not find an element matching \"#footer\". The module was loaded immediately."
       ), l())))(
     `\x3Cscript async type=module src="child.marko.load.mjs">\x3C/script>`);
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.w()
 </script>
@@ -24,5 +24,5 @@
   <footer id=footer>late</footer>
 </t>
 <script>
-  M._.w()
+  M._.w(1)
 </script>

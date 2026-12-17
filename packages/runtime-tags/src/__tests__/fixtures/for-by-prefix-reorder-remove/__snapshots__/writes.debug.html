@@ -9,7 +9,7 @@
   shrink</button><!--M_$1 #button/2--><button
   class=append>append</button><!--M_$1 #button/3-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       rows: [_.a = {
         id: 1
@@ -39,5 +39,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/for-by-prefix-reorder-remove/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

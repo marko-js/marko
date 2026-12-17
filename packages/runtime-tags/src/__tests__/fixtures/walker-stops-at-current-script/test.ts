@@ -1,24 +1,20 @@
 import type { TestConfig } from "../../main.test";
 import { flush, named, wait } from "../../utils/resolve";
 
-// Appends a node carrying a Marko-prefixed EmptyText comment to `<body>` past
-// the still-open `<main>`. The next flush streams inside `<main>`, so a walker
-// that walks past `document.currentScript` visits the foreign node and inserts
-// a Text node before its comment.
+// The next flush lands inside <main>. Walking past currentScript would
+// insert a text node at the fake EmptyText marker after <main>.
 function appendForeignNode(document: Document) {
-  const renders = (document.defaultView as any).M;
-  const prefix = renders[Object.keys(renders)[0]].i;
+  const render = (document.defaultView as any).M._;
+  const prefix = render.i;
   const div = document.createElement("div");
   div.id = "foreign";
   div.appendChild(document.createComment(prefix + "%999 a"));
   document.body.appendChild(div);
 }
 
-const assertForeignUntouched = named(function assertForeignUntouched(
-  document: Document,
-) {
-  const renders = (document.defaultView as any).M;
-  const render = renders[Object.keys(renders)[0]];
+function assertForeignUntouched(document: Document) {
+  const render = (document.defaultView as any).M._;
+  if (!render.m) throw new Error("Released resume state before the last chunk");
   const foreign = document.getElementById("foreign")!;
   if (
     foreign.childNodes.length !== 1 ||
@@ -26,7 +22,13 @@ const assertForeignUntouched = named(function assertForeignUntouched(
   ) {
     throw new Error("Walker visited a node appended past currentScript");
   }
-});
+}
+
+function assertStreamReleased(document: Document) {
+  const render = (document.defaultView as any).M._;
+  if (render.m || render.l || render.x || render.p)
+    throw new Error("The last chunk left a resume callback behind");
+}
 
 function click(document: Document) {
   document.querySelector("button")!.click();
@@ -37,11 +39,12 @@ export const config: TestConfig = {
   skip_csr: true,
   steps: [
     {},
-    appendForeignNode,
+    named(appendForeignNode),
     flush,
-    assertForeignUntouched,
+    named(assertForeignUntouched),
     flush,
     wait,
+    named(assertStreamReleased),
     click,
   ],
 };

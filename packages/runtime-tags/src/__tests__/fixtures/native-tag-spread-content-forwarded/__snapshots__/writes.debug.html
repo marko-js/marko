@@ -1,7 +1,7 @@
 <button>One <!>
     0<!--M_$5 #text/0--></button><!--M_$4 #button/0--><button>Two</button><!--M_$6 #button/0--><!--M_|3 #text/0 6 4-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       count: 0,
       "ClosureScopes:count/2": new Set([_(5)]),
@@ -24,5 +24,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/native-tag-spread-content-forwarded/tags/child.marko_1_item#2 4 6"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

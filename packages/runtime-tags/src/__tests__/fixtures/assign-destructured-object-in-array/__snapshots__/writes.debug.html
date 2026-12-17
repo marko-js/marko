@@ -1,6 +1,6 @@
 <button>0<!--M_$1 #text/1--></button><!--M_$1 #button/0-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       value: 0,
       $valueChange: _(1,
@@ -9,5 +9,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/assign-destructured-object-in-array/template.marko_0_$valueChange#6 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

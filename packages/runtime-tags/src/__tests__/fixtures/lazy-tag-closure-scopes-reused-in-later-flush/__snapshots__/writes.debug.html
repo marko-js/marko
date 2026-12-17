@@ -13,7 +13,7 @@
     "A lazy load trigger could not find an element matching \"body\". The module was loaded immediately."
     ), l())))(
     `\x3Cscript async type=module src="child.marko.load.mjs">\x3C/script>`);
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-closure-scopes-reused-in-later-flush/child.marko": [
       _ => (_([2, {
@@ -44,5 +44,5 @@
   M._.r.push(_ => ((_.a = _(1)["ClosureScopes:1"]).add(_(6)), 0),
     "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-closure-scopes-reused-in-later-flush/template.marko_0 1"
     );
-  M._.w()
+  M._.w(1)
 </script>

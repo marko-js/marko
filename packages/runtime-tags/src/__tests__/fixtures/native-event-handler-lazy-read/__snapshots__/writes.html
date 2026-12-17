@@ -2,10 +2,10 @@
 <div class=message>hello<!--M_$1 c--></div>
 <div class=log><!--M_%1 d--></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     e: "hello",
     f: ""
   }], "a0 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

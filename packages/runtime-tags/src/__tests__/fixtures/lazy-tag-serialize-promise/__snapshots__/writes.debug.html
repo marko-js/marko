@@ -1,7 +1,7 @@
 <script async type=module src="child.marko.load.mjs"></script>
 <div id=ref>0</div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-serialize-promise/child.marko": [
       _ => [2, {
@@ -25,5 +25,5 @@
   M._.b[
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-serialize-promise/child.marko"
     ].push(_ => (_.a.f("hello"), 0));
-  M._.w()
+  M._.w(1)
 </script>

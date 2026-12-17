@@ -6,7 +6,7 @@
 <div>1<!--M_$1 b--></div><button class=remove>Remove
   option</button><!--M_$1 c--><button class=add>Add option</button><!--M_$1 d-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     Ea: _(1, "a0"),
     e: [1, 2, 3]
@@ -17,5 +17,5 @@
   }, {
     M: 3
   }], "a1 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

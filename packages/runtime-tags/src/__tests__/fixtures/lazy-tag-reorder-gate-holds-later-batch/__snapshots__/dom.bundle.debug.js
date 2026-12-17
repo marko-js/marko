@@ -1,24 +1,34 @@
 // child.marko
-const $template = "<button><!>:<!></button>";
-const $walks = " D%c%l";
-const $shared = /*@__PURE__*/ _let("shared/7");
+const $template = "<button><!>:<!></button><input>";
+const $walks = " D%c%l b";
+const $shared = /*@__PURE__*/ _let("shared/8");
 const $input_shared = $shared;
-const $count = /*@__PURE__*/ _let("count/8", ($scope) => _text($scope["#text/2"], $scope.count));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
-	$count($scope, $scope.count + $scope.shared[$scope.input_label]);
-}));
+const $count = /*@__PURE__*/ _let("count/9", ($scope) => _text($scope["#text/2"], $scope.count));
+const $value = /*@__PURE__*/ _let("value/10", ($scope) => _attr_input_value($scope, "#input/3", $scope.value, $valueChange($scope)));
+const $setup__script = _script("__tests__/child.marko_0", ($scope) => {
+	_on($scope["#button/0"], "click", function() {
+		$count($scope, $scope.count + $scope.shared[$scope.input_label]);
+	});
+	_attr_input_value_script($scope, "#input/3");
+});
 function $setup($scope) {
 	$count($scope, 0);
+	$value($scope, "ok");
 	$setup__script($scope);
 }
 const $input_label = /*@__PURE__*/ _const("input_label", ($scope) => {
 	_attr_class($scope["#button/0"], $scope.input_label);
 	_text($scope["#text/1"], $scope.input_label);
+	_attr_class($scope["#input/3"], $scope.input_label + "-input");
 });
 const $input = ($scope, input) => {
 	$input_shared($scope, input.shared);
 	$input_label($scope, input.label);
 };
+const $valueChange = ($scope) => function(next) {
+	if (next.length < 5) $value($scope, next);
+};
+_resumed["__tests__/child.marko_0/valueChange"] = $valueChange;
 var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, $walks, $setup, $input);
 
 // template.marko

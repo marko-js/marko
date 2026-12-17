@@ -8,7 +8,7 @@
 <script>
   document.head.insertAdjacentHTML("beforeend",
     `<link rel=stylesheet href="child.marko.load.css">`);
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.w()
 </script>
@@ -17,5 +17,5 @@
 
 <t hidden M_=b>try body</t>
 <script>
-  M._.w()
+  M._.w(1)
 </script>

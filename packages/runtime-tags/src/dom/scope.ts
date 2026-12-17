@@ -5,7 +5,7 @@ import {
   subscriptionsEnabled,
 } from "./abort-signal";
 import { insertChildNodes, removeChildNodes } from "./dom";
-import { runId } from "./queue";
+import { catchEnabled, runId } from "./queue";
 
 let nextScopeId = 1e6; // Intentionally high to avoid conflict with server rendered ids.
 let collectingScopes: Scope[] | undefined;
@@ -76,6 +76,10 @@ export function destroyScope(scope: Scope) {
 }
 
 function destroyNestedScopes(scope: Scope) {
+  // A destroyed try skips queued completions, even for a streamed counter.
+  const counter = catchEnabled && scope[AccessorProp.AwaitCounter];
+  if (counter?.m) counter.m = 0;
+  else if (counter) counter.i = 0;
   scope[AccessorProp.Gen] = 0;
   scope[AccessorProp.BranchScopes]?.forEach(destroyNestedScopes);
   scope[AccessorProp.AbortScopes]?.forEach(cleanupScope);

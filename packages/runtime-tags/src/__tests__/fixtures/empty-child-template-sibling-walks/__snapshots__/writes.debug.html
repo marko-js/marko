@@ -7,7 +7,7 @@
 <p>lead more <span>0<!--M_$1 #text/14--></span><i>0<!--M_$1 #text/15--></i></p>
 <button></button><!--M_$1 #button/16-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       n: 0,
       "#childScope/0": _(2),
@@ -28,5 +28,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/empty-child-template-sibling-walks/tags/effect-only.marko_0_input_n#2 2 4 5 7 packages/runtime-tags/src/__tests__/fixtures/empty-child-template-sibling-walks/template.marko_1_n#2 8 packages/runtime-tags/src/__tests__/fixtures/empty-child-template-sibling-walks/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

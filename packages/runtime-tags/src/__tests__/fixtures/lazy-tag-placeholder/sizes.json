@@ -13,12 +13,12 @@
       "brotli": 73
     },
     "shared": {
-      "min": 5258,
-      "brotli": 2449
+      "min": 5271,
+      "brotli": 2466
     }
   },
   "html": {
-    "min": 546,
-    "brotli": 346
+    "min": 452,
+    "brotli": 297
   }
 }

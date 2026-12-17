@@ -1,7 +1,7 @@
 <!-- FLUSH -->
 
 <script>
-  WALKER_RUNTIME("M")("s")
+  WALKER_RUNTIME("Ms", "s", self.M ||= {}, 2)
 </script>
 
 <!-- FLUSH -->
@@ -16,5 +16,5 @@
 </t>
 <script>
   REORDER_RUNTIME(M.s);
-  M.s.w()
+  M.s.w(1)
 </script>

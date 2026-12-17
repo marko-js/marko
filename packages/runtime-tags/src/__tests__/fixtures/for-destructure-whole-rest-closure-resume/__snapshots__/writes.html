@@ -1,7 +1,7 @@
 <button
   id=toggle>toggle</button><!--M_$1 a--><i>{"id":1,"extra":"x"}</i><!--M_|2 a 3--><i>{"id":2,"extra":"y"}</i><!--M_|4 a 5--><u>a+b</u><!--M_|6 a 7--><u>c+d</u><!--M_|8 a 9-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     Ab: [_(2), _(4)],
     Ac: [_(6), _(8)],
@@ -25,5 +25,5 @@
     d: ["c", "d"],
     _: _(1)
   }], "a0 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

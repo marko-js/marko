@@ -4,7 +4,7 @@
   <option value=3>Three</option><!--M_$8 #option/0-->
 </select>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [4, {
       "BranchScopes:#option/0": _(5),
       "ConditionalRenderer:#option/0": "packages/runtime-tags/src/__tests__/fixtures/spread-to-known-attr-tag-define-tag/template.marko_4*content 1"
@@ -17,5 +17,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/spread-to-known-attr-tag-define-tag/template.marko_3_option#2 4 6 8"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

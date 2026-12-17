@@ -1,0 +1,11 @@
+// use class
+import { resolveAfter } from "../../utils/resolve";
+
+<counter/>
+<await(resolveAfter("first", 1)) client-reorder>
+  <@then><counter/></@then>
+</await>
+<await(resolveAfter("second", 3)) client-reorder>
+  <@then><counter/></@then>
+</await>
+<init-components/>

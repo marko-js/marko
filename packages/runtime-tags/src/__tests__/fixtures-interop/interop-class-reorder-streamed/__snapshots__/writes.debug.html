@@ -1,0 +1,63 @@
+<button>0<!--Ms$1 #text/1--></button><!--Ms$1 #button/0--><noscript
+  id=afph0></noscript><noscript id=afph1></noscript>
+<script>
+  WALKER_RUNTIME("Ms", "s", self.M ||= {}, 2);
+  M.s.r = [_ => [1, {
+      count: 0
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures-interop/interop-class-reorder-streamed/components/counter.marko_0 1"
+  ];
+  M.s.w()
+</script>
+
+<!-- FLUSH -->
+
+<div id=af0 style=display:none>
+  <button>0<!--Ms$2 #text/1--></button><!--Ms$2 #button/0-->
+  <script>
+    M.s.r.push(_ => [2, {
+        count: 0
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures-interop/interop-class-reorder-streamed/components/counter.marko_0 2"
+      );
+    M.s.w()
+  </script>
+</div>
+<script>
+  function $af(d, a, e, l, g, h, k, b, f, c) {
+    c = $af;
+    if (a && !c[a])(c[a += "$"] || (c[a] = [])).push(d);
+    else {
+      e = document;
+      l = e.getElementById("af" + d);
+      g = e.getElementById("afph" + d);
+      h = e.createDocumentFragment();
+      k = l.childNodes;
+      b = 0;
+      for (f = k.length; b < f; b++) h.appendChild(k.item(0));
+      g && g.parentNode.replaceChild(h, g);
+      c[d] = 1;
+      if (a = c[d + "$"])
+        for (b = 0, f = a.length; b < f; b++) c(a[b])
+    }
+  };
+  $af(0)
+</script>
+
+<!-- FLUSH -->
+
+<div id=af1 style=display:none>
+  <button>0<!--Ms$3 #text/1--></button><!--Ms$3 #button/0-->
+  <script>
+    M.s.r.push(_ => [3, {
+        count: 0
+      }],
+      "packages/runtime-tags/src/__tests__/fixtures-interop/interop-class-reorder-streamed/components/counter.marko_0 3"
+      );
+    M.s.w()
+  </script>
+</div>
+<script>
+  $af(1);
+  M.s.w(1)
+</script>

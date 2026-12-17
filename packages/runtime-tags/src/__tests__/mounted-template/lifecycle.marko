@@ -1,3 +1,9 @@
+import { init } from "@marko/runtime-tags/dom";
+
+client {
+  window.init = init;
+}
+
 <lifecycle
   onMount() { window.log.push("mount"); }
   onDestroy() { window.log.push("destroy"); }

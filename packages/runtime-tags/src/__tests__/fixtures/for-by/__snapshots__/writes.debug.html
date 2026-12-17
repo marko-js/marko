@@ -16,7 +16,7 @@
   </div><button>Rotate</button><!--M_$1 #button/5-->
 </div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       items: [{
         id: 0,
@@ -31,5 +31,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/for-by/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

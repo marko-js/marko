@@ -4,7 +4,10 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let shared = input.shared;
 	let count = 0;
-	_html(`<button${_attr_class(input.label)}>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "#text/2", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
+	let value = "ok";
+	_html(`<button${_attr_class(input.label)}>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "#text/2", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}<input${_attr_input_value($scope0_id, "#input/3", value, _resume_scoped(function(next) {
+		if (next.length < 5) value = next;
+	}, "__tests__/child.marko_0/valueChange", $scope0_id))}${_attr_class(input.label + "-input")}>${_el_mark($scope0_id, "#input/3")}`);
 	_script($scope0_id, "__tests__/child.marko_0");
 	_scope($scope0_id, {
 		input_label: input.label,
@@ -13,7 +16,8 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	}, "__tests__/child.marko", 0, {
 		input_label: ["input.label"],
 		shared: "6:6",
-		count: "7:6"
+		count: "7:6",
+		"ControlledHandler:#input/3": ["valueChange", "12:51"]
 	});
 });
 

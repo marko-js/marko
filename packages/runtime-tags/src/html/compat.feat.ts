@@ -158,7 +158,7 @@ export const compat = {
   },
   // Flushes as `Chunk.flushHTML` does, with the reorders whose markers the class html
   // streams, but leaves their html (`<t>`s) and the scripts for the caller to write.
-  flushScript(chunk: Chunk, reorders?: Chunk[]) {
+  flushScript(chunk: Chunk, reorders?: Chunk[], final?: boolean) {
     const { boundary } = chunk;
     const { state } = boundary;
     let html = "";
@@ -167,7 +167,7 @@ export const compat = {
       for (const reorder of reorders) state.reorder(reorder);
     }
     if (boundary.flush() === FlushStatus.complete) {
-      ({ html, scripts } = chunk.flush(boundary));
+      ({ html, scripts } = chunk.flush(boundary, final));
     }
     if (boundary.aborted) throw boundary.reason;
     if (boundary.count) {

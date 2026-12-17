@@ -4,7 +4,7 @@
     0<!--M_$5 b--></button><!--M_$5 a--><!--M_|4 a 5--><!--M_[4--><button>Increment
   <!>0<!--M_$7 b--></button><!--M_$7 a--><!--M_|6 a 7--><!--M_]1 a 6-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     b: [0, 0, 0]
   }, {
@@ -20,5 +20,5 @@
     c: 0,
     M: 2
   }], "a1 3 5 7"];
-  M._.w()
+  M.$?.("_")()
 </script>

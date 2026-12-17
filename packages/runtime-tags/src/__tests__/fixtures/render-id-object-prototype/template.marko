@@ -1,0 +1,3 @@
+import Counter from "./counter.marko";
+
+<div>$!{Counter.render({ $global: { renderId: "constructor" } }).toString()}</div>

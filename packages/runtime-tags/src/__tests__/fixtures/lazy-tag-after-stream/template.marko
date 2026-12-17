@@ -1,0 +1,29 @@
+import Child from "./child.marko" with { load: "render" }
+import Fail from "./fail.marko" with { load: "render" }
+import { resolveAfter } from "../../utils/resolve";
+
+<let/show=false/>
+<script>requestAnimationFrame(() => { show = true })</script>
+<try>
+  <if=show><Child/></if>
+  <await|value|=resolveAfter("ok", 2)>
+    <let/count=0/>
+    <let/text="ok"/>
+    <input value=text valueChange(next) { if (next.length < 5) text = next }/>
+    <button onClick(){ count++ }>${value} ${count}</button>
+  </await>
+  <@placeholder>loading</@placeholder>
+</try>
+<try>
+  <try>
+    <if=show><Fail/></if>
+    <@catch|err|><em>${err.message}</em></@catch>
+  </try>
+  <await|value|=resolveAfter("caught", 2)>
+    <let/count=0/>
+    <let/text="ok"/>
+    <input value=text valueChange(next) { if (next.length < 5) text = next }/>
+    <button onClick(){ count++ }>${value} ${count}</button>
+  </await>
+  <@placeholder>loading</@placeholder>
+</try>

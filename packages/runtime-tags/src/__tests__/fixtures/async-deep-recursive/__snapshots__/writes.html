@@ -2,7 +2,7 @@
 </div>
 <t hidden M_=5><!--M_#b--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   REORDER_RUNTIME(M._);
   M._.w()
 </script>
@@ -44,5 +44,5 @@
 
 <t hidden M_=e></t>
 <script>
-  M._.w()
+  M._.w(1)
 </script>

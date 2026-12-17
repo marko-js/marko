@@ -3,8 +3,8 @@
   <p>b <!>1<!--Membedded$3 a--></p><!--Membedded#b-->
 </t>
 <script>
-  WALKER_RUNTIME("M")("embedded");
-  M.embedded.b = {
+  WALKER_RUNTIME("Membedded", "embedded", self.M ||= {}, 9);
+  M.embedded.e = {
     a: [_ => [1, {
       c: 1,
       d: new Set
@@ -13,11 +13,11 @@
       Q: _._.a1
     }]]
   };
-  M.embedded.b.a.push("a2 1");
+  M.embedded.e.a.push("a2 1");
   REORDER_RUNTIME(M.embedded);
-  M.embedded.b.a.push(1);
+  M.embedded.e.a.push("");
   M.embedded.j[3] = _ => {
-    (b => b.splice(b.indexOf(1), 1, "a0 3"))(M.embedded.b.a)
+    M.embedded.e.a.push("a0 3")
   };
   M.embedded.w()
 </script>
@@ -26,5 +26,5 @@
 
 <t hidden Membedded=b>x</t>
 <script>
-  M.embedded.w()
+  M.embedded.w(1)
 </script>

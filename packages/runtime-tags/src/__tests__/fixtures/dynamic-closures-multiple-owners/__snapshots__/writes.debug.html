@@ -6,7 +6,7 @@
   <div><s>1<!--M_$7 #text/0--></s></div>
 </div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       x: 1,
       "ClosureScopes:x/5": new Set([_(5), _(3)])
@@ -23,5 +23,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/dynamic-closures-multiple-owners/template.marko_1 3 packages/runtime-tags/src/__tests__/fixtures/dynamic-closures-multiple-owners/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

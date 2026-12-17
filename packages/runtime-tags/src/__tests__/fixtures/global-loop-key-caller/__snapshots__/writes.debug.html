@@ -8,7 +8,7 @@
   <li>1:a</li>
 </ul>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [0, {
       x: "a"
     }, {
@@ -17,5 +17,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/global-loop-key-caller/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

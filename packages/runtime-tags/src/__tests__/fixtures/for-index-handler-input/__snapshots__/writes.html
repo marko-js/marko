@@ -2,7 +2,7 @@
   class=add>add</button><!--M_$1 a--><button>a<!--M_$3 b--></button><!--M_$3 a--><button>b<!--M_$5 b--></button><!--M_$5 a--><!--M_|1 b 4 2-->
 <div id=log></div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     c: ["a", "b"]
   }, {
@@ -16,5 +16,5 @@
   }, {
     e: _(4, "a0")
   }], "b0 3 5 a1 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

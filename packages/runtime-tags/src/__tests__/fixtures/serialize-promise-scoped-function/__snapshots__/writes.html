@@ -1,7 +1,7 @@
 <button>inc:<!>1<!--M_$1 b--></button><!--M_$1 a-->
 <div id=ref>0</div>
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     c: 1,
     e: (p => p = new Promise((f, r) => _.a = {
@@ -12,5 +12,5 @@
       }
     }))()
   }], _ => (_.a.f(_.a = _(1, "a0")), 0), "a1 1 a2 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

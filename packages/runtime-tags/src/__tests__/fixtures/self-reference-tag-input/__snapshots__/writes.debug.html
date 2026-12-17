@@ -1,7 +1,7 @@
 <!--M_[--><!--M_]1 #text/12 8-->
 <p>a</p><button>log</button><!--M_$1 #button/15-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "#scopeOffset/13": 9,
       "ConditionalRenderer:#text/12": "packages/runtime-tags/src/__tests__/fixtures/self-reference-tag-input/tags/echo.marko",
@@ -64,5 +64,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/self-reference-tag-input/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

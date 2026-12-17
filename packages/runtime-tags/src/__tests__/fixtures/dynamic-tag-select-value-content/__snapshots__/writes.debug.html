@@ -3,7 +3,7 @@
   <option value=a>A<!>0<!--M_$3 #text/0--></option>
 </select><!--M_(1 #text/2 2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       tag: "select",
       n: 0,
@@ -16,5 +16,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-select-value-content/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

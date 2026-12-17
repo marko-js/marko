@@ -5,7 +5,7 @@
 loading<!--M_!5--><!--M_!b--><!--M_]3 #text/0 5--><!--M_]2 #text/3 3-->
 <t hidden M_=5><!--M_#c--></t>
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.b = {
     "ready:packages/runtime-tags/src/__tests__/fixtures/try-placeholder-reordered-catch-in-lazy-tag-removed-with-branch/child.marko": [
       _ => [2, {
@@ -38,15 +38,15 @@ loading<!--M_!5--><!--M_!b--><!--M_]3 #text/0 5--><!--M_]2 #text/3 3-->
 <script>
   M._.b[
     "ready:packages/runtime-tags/src/__tests__/fixtures/try-placeholder-reordered-catch-in-lazy-tag-removed-with-branch/child.marko"
-    ].push(1);
+    ].push(_ => [11, {
+    _: _(3)
+  }]);
   M._.j.b = _ => {
-    (b => b.splice(b.indexOf(1), 1, _ => [11, {
-        _: _(3)
-      }],
-      "packages/runtime-tags/src/__tests__/fixtures/try-placeholder-reordered-catch-in-lazy-tag-removed-with-branch/child.marko_2_count#0:4 11 packages/runtime-tags/src/__tests__/fixtures/try-placeholder-reordered-catch-in-lazy-tag-removed-with-branch/child.marko_2_count#0:4/subscribe 11"
-      ))(M._.b[
+    M._.b[
       "ready:packages/runtime-tags/src/__tests__/fixtures/try-placeholder-reordered-catch-in-lazy-tag-removed-with-branch/child.marko"
-      ])
+      ].push(
+      "packages/runtime-tags/src/__tests__/fixtures/try-placeholder-reordered-catch-in-lazy-tag-removed-with-branch/child.marko_2_count#0:4 11 packages/runtime-tags/src/__tests__/fixtures/try-placeholder-reordered-catch-in-lazy-tag-removed-with-branch/child.marko_2_count#0:4/subscribe 11"
+      )
   };
-  M._.w()
+  M._.w(1)
 </script>

@@ -8,15 +8,7 @@
 </main>
 ```
 
-# Update
-```js
-const renders = (document.defaultView).M;
-const prefix = renders[Object.keys(renders)[0]].i;
-const div = document.createElement("div");
-div.id = "foreign";
-div.appendChild(document.createComment(prefix + "%999 a"));
-document.body.appendChild(div);
-```
+# Update appendForeignNode
 ```html
 <main>
   <button>
@@ -69,6 +61,8 @@ INSERT: main::text("a")
 ```
 INSERT: main::text("b")
 ```
+
+# Update assertStreamReleased
 
 # Update
 ```js

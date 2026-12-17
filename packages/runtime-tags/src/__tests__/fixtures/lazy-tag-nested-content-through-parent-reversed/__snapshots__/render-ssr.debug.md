@@ -6,8 +6,8 @@
 ```
 ## Console
 ```
-LOG "grand-child"
 LOG "child"
+LOG "grand-child"
 ```
 
 # Update

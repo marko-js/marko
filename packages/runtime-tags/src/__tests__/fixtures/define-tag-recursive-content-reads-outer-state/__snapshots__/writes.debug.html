@@ -1,6 +1,6 @@
 <button>0</button><!--M_$2 #button/0--><!--M_]2 #text/2--><button>1</button><!--M_$4 #button/0--><!--M_]4 #text/2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [2, {
       shown: !1,
       label: "off",
@@ -15,5 +15,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/define-tag-recursive-content-reads-outer-state/template.marko_1 4 2"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

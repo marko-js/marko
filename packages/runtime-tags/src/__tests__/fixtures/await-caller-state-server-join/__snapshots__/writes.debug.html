@@ -1,7 +1,7 @@
 <button class=open>inc</button><!--M_$1 #button/0--><!--M_[-->
 <p>a:<!>x0<!--M_$3 #text/1--></p><!--M_]2 #text/0 3-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       input_prefix: "x",
       n: 0,
@@ -9,5 +9,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/await-caller-state-server-join/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

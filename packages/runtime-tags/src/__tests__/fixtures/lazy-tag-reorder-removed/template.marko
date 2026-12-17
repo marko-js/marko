@@ -1,0 +1,21 @@
+import Child from "./child.marko" with { load: "render" }
+import { resolveAfter } from "../../utils/resolve"
+
+<const/shared={ held: 1, streamed: 2 }/>
+<Child label="first" shared={ first: 3 }/>
+<let/tick=0/>
+<button.tick onClick(){ tick++ }>update</button>
+<let/show=true/>
+<button.hide onClick(){ show = false }>hide</button>
+<if=show>
+  <try>
+    <Child label="held" shared=shared/>
+    <await|value|=(tick ? new Promise(() => {}) : resolveAfter("done", 2))>${value}</await>
+    <@placeholder>
+      loading
+    </@placeholder>
+  </try>
+</if>
+<await|label|=resolveAfter("streamed", 1)>
+  <Child label=label shared=shared/>
+</await>

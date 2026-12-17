@@ -1,7 +1,7 @@
 <button class=toggle>toggle</button><!--M_$1 #button/0--><!--M_[-->
 <p>1<!--M_$5 #text/0--></p><!--M_]3 #text/0 5-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     "BranchScopes:#text/1": _(2),
     n: 1
@@ -18,5 +18,5 @@
   M._.r.push(
     "packages/runtime-tags/src/__tests__/fixtures/created-child-await-caller-state/template.marko_0 1"
     );
-  M._.w()
+  M._.w(1)
 </script>

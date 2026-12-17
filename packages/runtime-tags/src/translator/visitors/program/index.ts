@@ -5,6 +5,7 @@ import {
   resolveRelativePath,
 } from "@marko/compiler/babel-utils";
 
+import { getIdError } from "../../../common/errors";
 import { analyzeErrors } from "../../util/analyze-errors";
 import { addAssetImport } from "../../util/asset-imports";
 import { type Binding, BindingType } from "../../util/bindings";
@@ -156,12 +157,10 @@ export default {
           );
         }
 
-        // Validated at compile time since entry wrappers bake the value in
-        // (the server side applies it before the render time check runs).
-        if (runtimeId && !/^[_a-z][_a-z0-9]*$/i.test(runtimeId)) {
-          throw program.buildCodeFrameError(
-            `Invalid runtimeId: "${runtimeId}". The runtimeId must start with a letter or underscore and only contain letters, numbers, and underscores.`,
-          );
+        // Entry wrappers bake the configured id into the generated code.
+        if (runtimeId) {
+          const error = getIdError("runtimeId", runtimeId);
+          if (error) throw program.buildCodeFrameError(error);
         }
 
         if (isLoadEntry) {

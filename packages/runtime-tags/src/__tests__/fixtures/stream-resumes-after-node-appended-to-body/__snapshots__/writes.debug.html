@@ -8,7 +8,7 @@
   <main>
     <p>0<!--M_$1 #text/0--></p>
     <script>
-      WALKER_RUNTIME("M")("_");
+      WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
       M._.r = [_ => [1, {
         clicks: 0
       }]]
@@ -51,7 +51,7 @@
     M._.r.push(
       "packages/runtime-tags/src/__tests__/fixtures/stream-resumes-after-node-appended-to-body/template.marko_1 2 packages/runtime-tags/src/__tests__/fixtures/stream-resumes-after-node-appended-to-body/template.marko_2 4"
       );
-    M._.w()
+    M._.w(1)
   </script>
 </body>
 

@@ -54,10 +54,7 @@ export type TestConfig = {
   steps?: Steps | ((signal?: AbortSignal) => Steps | Promise<Steps>);
   embedded?: true;
   equivalent?: boolean;
-  /**
-   * Completes lazy load module scripts in the given order (file names);
-   * unlisted load scripts follow in document order.
-   */
+  /** Module filenames in execution order. Unlisted pages run first and unlisted loads last. */
   load_order?: string[];
   /**
    * Rejects any dynamic chunk import whose specifier contains one of these

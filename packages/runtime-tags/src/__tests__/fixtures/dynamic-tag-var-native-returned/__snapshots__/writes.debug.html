@@ -1,6 +1,6 @@
 <section>child body</section><!--M_(2 #text/0 3-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       "#scopeOffset/1": 6,
       v: _(2, "_dynamicTagVar#text/0"),
@@ -19,5 +19,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/dynamic-tag-var-native-returned/template.marko_0_v#2 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

@@ -46,7 +46,7 @@ exports.p = function (htmlCompat) {
   };
   // Returns the html of the reorders the flush streams, for the caller to write
   // ahead of the scripts that move them into place.
-  const flushScripts = ($global, flushDefs, chunks, reorders) => {
+  const flushScripts = ($global, flushDefs, chunks, reorders, final) => {
     let html = "";
     let scripts = "";
     const writers = writersByGlobal.get($global);
@@ -81,12 +81,16 @@ exports.p = function (htmlCompat) {
       }
     }
 
-    if (reorders) {
-      chunk ||= htmlCompat.createChunk($global);
+    // The final class flush can contain only static HTML after a tags walk.
+    if (
+      !chunk &&
+      (reorders || (final && htmlCompat.ensureState($global).hasWalkerRuntime))
+    ) {
+      chunk = htmlCompat.createChunk($global);
     }
 
     if (chunk) {
-      const flushed = htmlCompat.flushScript(chunk, reorders);
+      const flushed = htmlCompat.flushScript(chunk, reorders, final);
       html = flushed.html;
       scripts = concatScripts(flushed.scripts, scripts);
     }
@@ -131,14 +135,18 @@ exports.p = function (htmlCompat) {
       let writers = writersByGlobal.get($global);
       if (!writers) {
         writersByGlobal.set($global, (writers = { classAPI: [], tagsAPI: [] }));
-        out.prependListener("___toString", (writer) => {
+        const page = $global.___clientReorderContext?.root || out;
+        page.prependListener("___toString", function flush(writer) {
           const data = writer._data;
           const defs = data?.componentDefs;
           const chunks = data?.chunks;
           // Reorders queue with the html carrying the markers they replace.
           const reorders = data?.reorders;
           if (data) data.chunks = data.reorders = undefined;
-          const flushed = flushScripts($global, defs, chunks, reorders);
+          // A detached client-reorder writer forwards its own completion here.
+          const final = page._state.finished;
+          if (final) page.removeListener("___toString", flush);
+          const flushed = flushScripts($global, defs, chunks, reorders, final);
           writer.write(flushed.html);
           if (flushed.scripts) {
             if (defs) writer._data.componentDefs = undefined;

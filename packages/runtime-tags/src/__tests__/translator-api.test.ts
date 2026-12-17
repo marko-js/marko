@@ -250,7 +250,15 @@ describe("runtime-tags/translator-api", () => {
     });
 
     it("validates the runtimeId option", () => {
-      for (const runtimeId of ["123-bad", "$bad"]) {
+      for (const [runtimeId, error] of [
+        [
+          "123-bad",
+          /Invalid runtimeId: .* The runtimeId must start with a letter or underscore and only contain letters, numbers, and underscores\./,
+        ],
+        ["$bad", /Invalid runtimeId/],
+        ["constructor", /Invalid runtimeId: "constructor".*Object\.prototype/],
+        ["__proto__", /Invalid runtimeId: "__proto__".*Object\.prototype/],
+      ] as const) {
         assert.throws(
           () =>
             compiler.compileSync(
@@ -263,7 +271,7 @@ describe("runtime-tags/translator-api", () => {
                 runtimeId,
               },
             ),
-          /Invalid runtimeId: .* The runtimeId must start with a letter or underscore and only contain letters, numbers, and underscores\./,
+          error,
         );
       }
     });
@@ -289,6 +297,20 @@ describe("runtime-tags/translator-api", () => {
     it("treats a non-page template as an embed only when linkAssets is set", () => {
       assert.equal(isEmbed(compileHTML("<div>Hello</div>", true)), true);
       assert.equal(isEmbed(compileHTML("<div>Hello</div>", false)), false);
+    });
+
+    it("starts a page for a hydrate entry without linkAssets", () => {
+      const { code } = compiler.compileSync(
+        "<let/n=0/><button onClick() { n++ }>${n}</button>",
+        path.join(import.meta.dirname, "tmp.marko"),
+        {
+          ...baseConfig,
+          cache: new Map(),
+          output: "hydrate",
+          resolveVirtualDependency: (_, dep) => dep.virtualPath,
+        },
+      );
+      assert.match(code, /\binit\(\)/, code);
     });
 
     it("never treats a page (html/body/head) template as an embed", () => {
@@ -380,6 +402,22 @@ describe("runtime-tags/translator-api", () => {
         },
       ).code;
       assert.match(code, /"\.\/components\/grandchild\.marko"/, code);
+    });
+
+    it("starts a page for a Class root with a Tags child", () => {
+      write({
+        "components/tag-a.marko":
+          "<let/x=1/>\n<button onClick() { x++ }>${x}</button>\n",
+      });
+      let tagsEntry = "";
+      compileInteropPage(
+        "$ const x = 1;\n<tag-a/>\n<init-components/>\n",
+        (_from, dep) => {
+          if (dep.virtualPath.endsWith("-6.js")) tagsEntry = dep.code;
+          return dep.virtualPath;
+        },
+      );
+      assert.match(tagsEntry, /\binit\(\)/, tagsEntry);
     });
 
     it("imports a root once under the interop, however many templates reach it", () => {

@@ -1,0 +1,13 @@
+import Fail from "./fail.marko" with { load: "render" }
+import { resolveAfter } from "../../utils/resolve";
+
+<let/show=false/>
+<script>requestAnimationFrame(() => { show = true })</script>
+<try>
+  <if=show><Fail/></if>
+  <await|value|=resolveAfter("ok", 2)>
+    <let/count=0/>
+    <button onClick(){ count++ }>${value} ${count}</button>
+  </await>
+  <@placeholder>loading</@placeholder>
+</try>

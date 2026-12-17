@@ -1,7 +1,7 @@
 <p>la<!--M_$3 #text/0--></p>
 <!--M_|2 #text/0 3--><span>x</span><!--M_$2 #span/1--><button>toggle</button><!--M_$1 #button/1-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       input_title: "a",
       upper: !1,
@@ -20,5 +20,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/child-renders-joined-fn-in-branch/tags/label-view.marko_0 2 packages/runtime-tags/src/__tests__/fixtures/child-renders-joined-fn-in-branch/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

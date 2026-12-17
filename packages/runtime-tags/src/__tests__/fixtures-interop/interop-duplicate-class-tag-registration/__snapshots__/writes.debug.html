@@ -4,7 +4,7 @@
   data-parent=0>0</button><!--M/--><!--M_]1 #text/2 2--><!--M_[--><!--M#_1--><button
   class=class data-parent=0>0</button><!--M/--><!--M_]1 #text/3 3-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  WALKER_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     "ConditionalRenderer:#text/2": _._[
       "packages/runtime-tags/src/__tests__/fixtures-interop/interop-duplicate-class-tag-registration/components/class-counter.marko"
@@ -42,5 +42,5 @@
   M._.r.push(
     "$compat_setScope 2 3 packages/runtime-tags/src/__tests__/fixtures-interop/interop-duplicate-class-tag-registration/template.marko_0 1"
     );
-  M._.w()
+  M._.w(1)
 </script>

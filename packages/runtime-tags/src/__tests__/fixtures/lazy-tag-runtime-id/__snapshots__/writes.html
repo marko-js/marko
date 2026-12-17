@@ -1,11 +1,11 @@
 <script async type=module src="child.marko.load.mjs"></script><button>count: <!>
     1<!--MY_APP_$2 b--></button><!--MY_APP_$2 a-->
 <script>
-  WALKER_RUNTIME("MY_APP")("_");
+  VISITS_RUNTIME("MY_APP_", "_", self.MY_APP ||= {}, 7);
   MY_APP._.b = {
     _a: [_ => [2, {
       f: 1
     }], "a0 2"]
   };
-  MY_APP._.w()
+  MY_APP.$?.("_")()
 </script>

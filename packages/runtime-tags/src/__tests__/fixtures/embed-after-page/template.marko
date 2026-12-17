@@ -1,0 +1,9 @@
+import { initEmbedded } from "@marko/runtime-tags/dom";
+import Counter from "./counter.marko";
+
+<div>$!{Counter.render({ $global: { renderId: "child" } }).toString()}</div>
+<section><Counter/></section>
+<button id="start" onClick() {
+  const child = window.M.child;
+  initEmbedded(Object.keys(child.e)[0]);
+}>Start</button>
