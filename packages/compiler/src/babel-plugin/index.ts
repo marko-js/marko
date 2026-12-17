@@ -24,7 +24,6 @@ import {
 } from "../util/compile-file";
 import { stat } from "../util/fs";
 import throwAggregateError from "../util/merge-errors";
-import { Hash } from "../util/quick-hash";
 import type { Visitors } from "../util/try-load-translator";
 import { toCommonJS } from "./commonjs";
 import { MarkoFile } from "./file";
@@ -37,7 +36,6 @@ import { stripTypes } from "./strip-types";
 interface Cached {
   time: number;
   file: CachedFile;
-  contentHash: number | false;
 }
 
 /** A template's metadata while it compiles. */
@@ -62,12 +60,20 @@ interface Plugin {
   visitor: t.Visitor<PluginPass>;
 }
 
-const SOURCE_FILES = new WeakMap<t.File, CachedFile>();
+// Babel shares the plugin, but each call gets fresh markoOpts. Use them to
+// share the compile context across hooks even when another plugin starts a nested
+// compile. The analysis lives in markoOpts.cache, shared across outputs.
+const pendingCompiles = new WeakMap<
+  MarkoOpts,
+  {
+    opts: FileOpts;
+    analyses: Map<string, Cached>;
+    sourceFile: CachedFile | undefined;
+  }
+>();
 
 export default (api: ConfigAPI): Plugin => {
   api.assertVersion(7);
-
-  let curOpts: FileOpts | undefined;
 
   return {
     name: "marko",
@@ -96,13 +102,19 @@ export default (api: ConfigAPI): Plugin => {
           },
         ],
       ];
-      curOpts = opts;
+      const { cache, translator } = parserOpts.markoOpts;
+      let analyses = cache.get(translator) as Map<string, Cached> | undefined;
+      if (!analyses) cache.set(translator, (analyses = new Map()));
+      pendingCompiles.set(parserOpts.markoOpts, {
+        opts,
+        analyses,
+        sourceFile: undefined,
+      });
     },
     parserOverride(code, { markoOpts }) {
-      const file = getMarkoFile(code, curOpts!, markoOpts);
-      const finalAst = t.cloneNode(file.ast, true);
-      SOURCE_FILES.set(finalAst, file);
-      return finalAst;
+      const context = pendingCompiles.get(markoOpts)!;
+      context.sourceFile = getMarkoFile(code, context.opts, markoOpts);
+      return t.cloneNode(context.sourceFile.ast, true);
     },
     pre(babelFile) {
       const file = babelFile as CompileFile;
@@ -115,10 +127,8 @@ export default (api: ConfigAPI): Plugin => {
       const { buildCodeFrameError: prevCodeFrameError } = file;
       const prevFile = getFileInternal();
       setFileInternal(file);
-      curOpts = undefined;
-      const sourceFile = SOURCE_FILES.get(file.ast)!;
-      // Read once, so no finished compile stays an entry.
-      SOURCE_FILES.delete(file.ast);
+      const context = pendingCompiles.get(markoOpts)!;
+      const sourceFile = context.sourceFile!;
       try {
         const { metadata } = file;
         metadata.marko = shallowClone(sourceFile.metadata.marko);
@@ -171,11 +181,10 @@ export default (api: ConfigAPI): Plugin => {
       } catch (err) {
         // A translate that threw may leave its analysis half changed, so the
         // template is analyzed afresh next time.
-        (
-          markoOpts.cache.get(markoOpts.translator) as Map<string, Cached>
-        ).delete(sourceFile.metadata.marko.id);
+        context.analyses.delete(sourceFile.filename);
         throw err;
       } finally {
+        pendingCompiles.delete(markoOpts);
         setFileInternal(prevFile);
         file.buildCodeFrameError = prevCodeFrameError;
         file.hub.buildError = prevBuildError;
@@ -209,40 +218,23 @@ function getMarkoFile(
   markoOpts: MarkoOpts,
 ): CachedFile {
   const { translator } = markoOpts;
-  let compileCache = markoOpts.cache.get(translator) as
-    | Map<string, Cached>
-    | undefined;
-
-  if (!compileCache) {
-    markoOpts.cache.set(translator, (compileCache = new Map()));
-  }
-
+  const { analyses } = pendingCompiles.get(markoOpts)!;
   const { filename } = fileOpts;
   const isSource = markoOpts.output === "source";
   const isMigrate = markoOpts.output === "migrate";
   const canCache = !(isSource || isMigrate);
   const id = getTemplateId(markoOpts, filename);
-  // `stripTypes` is left out of the key on purpose: it is for cli flows, which
-  // compile once per process, so no cache is shared across its settings.
-  const contentHash = canCache && new Hash().update(code).digest();
-  // Configs may share a cache only when they differ in `output` alone, as the
-  // bundler plugins' do: it keeps each template as analyzed, so only translate
-  // may read `output`.
-  let cached = canCache ? compileCache.get(id) : undefined;
-
-  // A template still analyzing is part of the analysis an import cycle led
-  // back from, so it is current.
-  if (cached && !cached.file.analyzing) {
-    if (cached.contentHash !== contentHash) {
-      // File content changed, invalidate the cache.
-      cached = undefined;
-    } else if (hasStaleDependency(cached, markoOpts)) {
-      // Some dependency changed, invalidate the cache.
-      cached = undefined;
-    }
-  }
-
-  if (cached) return cached.file;
+  // Template IDs can repeat across projects. Use the filename for identity
+  // and compare the source already held by the analysis.
+  const cached = canCache && analyses.get(filename);
+  if (
+    cached &&
+    (cached.file.analyzing ||
+      (cached.file.code === code &&
+        cached.file.metadata.marko.id === id &&
+        !hasStaleDependency(cached, markoOpts)))
+  )
+    return cached.file;
 
   const prevFile = getFileInternal();
 
@@ -370,10 +362,9 @@ function getMarkoFile(
       meta.watchFiles.push(watchFile);
     }
 
-    compileCache.set(id, {
+    analyses.set(filename, {
       time: Date.now(),
       file: cachedFile,
-      contentHash,
     });
 
     if (translator.analyze) {
@@ -408,7 +399,7 @@ function getMarkoFile(
 
         cachedFile.analyzing = false;
       } catch (e) {
-        compileCache.delete(id);
+        analyses.delete(filename);
         throw e;
       }
     }
