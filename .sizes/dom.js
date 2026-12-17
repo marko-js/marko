@@ -1,4 +1,4 @@
-// size: 27563 (min) 10327 (brotli)
+// size: 27289 (min) 10210 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -31,8 +31,6 @@ let abortsEnabled;
 let subscriptionsEnabled;
 let delegate = (type, handler) =>
   (handler[1 + type] ||= (document.addEventListener(type, handler, !0), 1 + type));
-let openDispatch;
-let installDispatchActs = (open) => (openDispatch = open);
 let parsers = {};
 let nextScopeId = 1e6;
 let collectingScopes;
@@ -520,21 +518,10 @@ function _on(element, type, handler) {
   element[delegate(type, handleDelegated)] = handler || null;
 }
 function handleDelegated(ev) {
-  let target = !rendering && ev.target,
-    close;
+  let target = !rendering && ev.target;
   for (; target;)
-    (openDispatch && target[1 + ev.type]
-      ? dispatchWithActions(target, ev, (close ||= openDispatch(ev)))
-      : target[1 + ev.type]?.(ev, target),
+    (target[1 + ev.type]?.(ev, target),
       (target = ev.bubbles && !ev.cancelBubble && target.parentNode));
-  close?.();
-}
-function dispatchWithActions(target, ev, close) {
-  try {
-    target[1 + ev.type](ev, target);
-  } catch (error) {
-    throw (close?.(), error);
-  }
 }
 function parseHTML(html, ns) {
   let parser = (parsers[ns] ||= document.createElementNS(ns, "template"));
@@ -2010,10 +1997,8 @@ let rest = Symbol();
 let act;
 let runActs = [];
 let actEffects;
-let asyncActs;
 let dispatched = [];
 let dispatchAction;
-let handled;
 let _action = /*@__PURE__*/ withActs((store, registerId, readFn, pending) => {
   let create = (scope) => {
     let open = 0,
@@ -2027,19 +2012,15 @@ let _action = /*@__PURE__*/ withActs((store, registerId, readFn, pending) => {
         (open++ || store(scope, [call, !0]), (dispatchAction &&= mine), renders(mine));
         try {
           let result = readFn ? readFn(scope)(...args) : void 0;
-          if (result instanceof Promise) {
-            (mine.a++, (asyncActs ||= []).push(mine));
-            let settled = (answered) => {
-              (asyncActs.splice(asyncActs.indexOf(mine), 1), end(mine, answered));
-            };
-            return result.then(
-              (value) => (settled(1), value),
-              (error) => {
-                throw (settled(0), error);
-              },
-            );
-          }
-          return result;
+          return result instanceof Promise
+            ? (mine.a++,
+              result.then(
+                (value) => (end(mine, 1), value),
+                (error) => {
+                  throw (end(mine), error);
+                },
+              ))
+            : result;
         } finally {
           ((act = prev), window.event?.cancelable && (mine.a++, dispatch(mine)), end(mine));
         }
@@ -2071,7 +2052,7 @@ function _draft(id, fn) {
     let hold = scope[holdAccessor];
     if (rendering) hold ? (hold.a = value) : follow(scope, value);
     else {
-      let owner = act || (asyncActs && !window.event && asyncActs.at(-1)),
+      let owner = act,
         joined =
           owner && hold && hold.b
             ? hold
@@ -2110,24 +2091,17 @@ function runReset(changes) {
   }
 }
 function withActs(helper) {
-  return (
-    installEndActs(endRunActs),
-    installFlush(flushActs),
-    installActAwaits(actAwaits),
-    installDispatchActs(markHandled),
-    helper
-  );
+  return (installEndActs(endRunActs), installFlush(flushActs), installActAwaits(actAwaits), helper);
 }
 function flushActs() {
-  (handled || asyncActs?.forEach(renders),
-    dispatched.length ? requestAnimationFrame(flushInFrame) : flush());
+  dispatched.length ? requestAnimationFrame(flushInFrame) : flush();
 }
 function renders(mine) {
   ((actEffects = pendingEffects),
     runActs.includes(mine) || (runActs.push(mine), mine.a++, schedule()));
 }
 function endRunActs() {
-  actEffects = handled = void 0;
+  actEffects = void 0;
   for (let mine of runActs) end(mine);
   runActs.length = 0;
 }
@@ -2145,9 +2119,6 @@ function actAwaits(promise) {
 }
 function isShowing(mine) {
   return mine.d;
-}
-function markHandled(_) {
-  handled = 1;
 }
 function dispatch(mine) {
   dispatched.push(mine) < 2 && requestAnimationFrame(endUnclaimed);
