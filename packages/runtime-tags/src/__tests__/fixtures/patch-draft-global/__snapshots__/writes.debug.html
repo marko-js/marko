@@ -1,7 +1,8 @@
 <p>Global <!>1<!--M_$2 #text/0--> Input <!>1<!--M_$2 #text/1--></p><a
   href=/next>Next</a><!--M_$2 #a/2-->
 <script>
-  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.patchBuild = "b";
   M._.r = [_ => [0, {
       data: {
         count: 1
@@ -14,5 +15,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/patch-draft-global/tags/counter.marko_0 2"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

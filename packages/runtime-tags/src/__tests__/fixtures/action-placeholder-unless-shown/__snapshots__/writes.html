@@ -1,7 +1,7 @@
 <p>idle<!--M_$1 a--></p>
 <button>load</button><!--M_$1 b--><button>quiet</button><!--M_$1 c--><button>passed</button><!--M_$1 d--><!--M_[--><!--M_[--><b>first<!--M_$4 a--></b><!--M_]3 a 4--><!--M_]1 e 3--><!--M_]1 f-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     g: "first",
     i: "idle",
@@ -16,5 +16,5 @@
     _: _(1),
     Q: _._.a7
   }], "a10 1 a11 1 a12 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

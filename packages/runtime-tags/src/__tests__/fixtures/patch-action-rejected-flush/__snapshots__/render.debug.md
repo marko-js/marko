@@ -28,5 +28,3 @@ ERROR Error: A patch changes a branch the page holds no marker for: the `<if>`'s
 ```
 
 ## Patch rejected (navigate)
-
-# Update settled

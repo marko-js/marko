@@ -138,5 +138,3 @@ UPDATE: .next::text "5" => "7"
 ```
 UPDATE: .next::text "7" => "50"
 ```
-
-# Update assertKept

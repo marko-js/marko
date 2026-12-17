@@ -47,5 +47,3 @@ UPDATE: p::text "hello" => ""
 UPDATE: a::text "sending" => "send"
 UPDATE: p::text "" => "echo"
 ```
-
-# Update assertAnswered

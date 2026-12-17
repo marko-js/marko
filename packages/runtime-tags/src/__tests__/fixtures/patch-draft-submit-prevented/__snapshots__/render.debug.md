@@ -84,5 +84,3 @@ await new Promise(setImmediate);
 UPDATE: p::text "" => "msg typed"
 UPDATE: p::text "msg typed" => "msg typed"
 ```
-
-# Update assertUndone

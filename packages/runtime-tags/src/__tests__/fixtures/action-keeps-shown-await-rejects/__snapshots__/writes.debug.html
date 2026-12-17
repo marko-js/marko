@@ -1,7 +1,7 @@
 <p>idle<!--M_$1 #text/0--></p>
 <button>load</button><!--M_$1 #button/1--><!--M_[--><!--M_[--><b>first<!--M_$4 #text/0--></b><!--M_]3 #text/0 4--><!--M_]1 #text/2 3-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       label: "idle",
       $loadFn: _(1,
@@ -22,5 +22,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/action-keeps-shown-await-rejects/template.marko_0_load#8 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

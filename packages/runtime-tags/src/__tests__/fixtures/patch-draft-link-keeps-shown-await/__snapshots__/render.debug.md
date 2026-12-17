@@ -44,8 +44,6 @@ UPDATE: p:nth-of-type(1)::text@5 "1" => "2"
 UPDATE: .status::text "ready" => "loading"
 ```
 
-# Update assertHeld
-
 # Update `{"page":2,"status":"ready","books":{"value":"page 2 books"}}`
 ```html
 <a

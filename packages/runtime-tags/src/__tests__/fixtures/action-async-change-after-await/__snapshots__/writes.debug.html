@@ -3,7 +3,7 @@
 </p>
 <button>save</button><!--M_$1 #button/2--><!--M_[--><!--M_[--><b>first<!--M_$4 #text/0--></b><!--M_]3 #text/0 4--><!--M_]1 #text/3 3-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       label: "idle",
       $saveFn: _(1,
@@ -21,5 +21,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/action-async-change-after-await/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

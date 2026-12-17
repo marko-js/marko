@@ -4,7 +4,8 @@
 <ul>page 1 books<!--M_$4 #text/0--></ul>
 <!--M_]3 #text/0 4--><!--M_]1 #text/3 3-->
 <script>
-  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.patchBuild = "b";
   M._.r = [_ => [1, {
       page: 1,
       status: "ready"
@@ -16,5 +17,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/patch-draft-link-keeps-shown-await/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

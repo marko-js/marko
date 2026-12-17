@@ -46,5 +46,3 @@ UPDATE: p::text "two" => "typed"
 ```
 
 # Update `{"x":"three"}`
-
-# Update assertKeepsTyped

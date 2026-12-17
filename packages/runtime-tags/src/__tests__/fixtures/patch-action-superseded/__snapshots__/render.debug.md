@@ -71,5 +71,3 @@ UPDATE: b::text "a" => "c"
 UPDATE: a::text "sending" => "send"
 UPDATE: p::text "" => "echo"
 ```
-
-# Update assertAnswered

@@ -72,5 +72,3 @@ await new Promise(setImmediate);
 UPDATE: p::text "1" => "1"
 UPDATE: p::text "2" => "1"
 ```
-
-# Update undone

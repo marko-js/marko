@@ -74,8 +74,6 @@ reset
 UPDATE: p::text "start" => "next"
 ```
 
-# Update followsSource
-
 # Update
 ```js
 const input = document.querySelector("input");
@@ -145,5 +143,3 @@ UPDATE: p::text "typed" => "temporary"
 ```
 UPDATE: p::text "temporary" => "typed"
 ```
-
-# Update keepsEdit

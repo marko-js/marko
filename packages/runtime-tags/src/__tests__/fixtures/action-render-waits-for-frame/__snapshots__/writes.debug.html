@@ -2,7 +2,7 @@
   <!>idle<!--M_$1 #text/2-->
 </a><!--M_$1 #a/0--><input><!--M_$1 #input/3--><button>0<!--M_$1 #text/5--></button><!--M_$1 #button/4-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
       count: 0,
       go: _(1,
@@ -11,5 +11,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/action-render-waits-for-frame/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

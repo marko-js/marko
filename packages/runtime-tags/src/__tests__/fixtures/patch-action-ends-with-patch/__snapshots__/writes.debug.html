@@ -1,7 +1,8 @@
 <a href=/next>send<!--M_$1 #text/1--></a><!--M_$1 #a/0-->
 <p>hello<!--M_$1 #text/2--></p>
 <script>
-  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.patchBuild = "b";
   M._.r = [_ => [1, {
       msg: "hello",
       $sendFn: _(1,
@@ -13,5 +14,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/patch-action-ends-with-patch/template.marko_0_send#10 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

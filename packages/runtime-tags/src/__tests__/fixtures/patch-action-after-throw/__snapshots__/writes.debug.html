@@ -3,7 +3,8 @@
   href=/next class=stay>stay</a><!--M_$1 #a/2-->
 <p>1<!--M_$1 #text/3--></p>
 <script>
-  WALKER_RUNTIME("M")("_").patchBuild = "b";
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.patchBuild = "b";
   M._.r = [_ => [1, {
       page: 1,
       $saveFn: _._[
@@ -15,5 +16,5 @@
     }],
     "packages/runtime-tags/src/__tests__/fixtures/patch-action-after-throw/template.marko_0 1"
   ];
-  M._.w()
+  M.$?.("_")()
 </script>

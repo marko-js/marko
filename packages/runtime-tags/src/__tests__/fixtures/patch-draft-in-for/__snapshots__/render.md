@@ -21,8 +21,6 @@ input.dispatchEvent(
 
 # Update `{"prefix":"y-","rows":[{"id":1,"name":"A"},{"id":2,"name":"B"}]}`
 
-# Update assertShown
-
 # Update `{"prefix":"y-","rows":[{"id":2,"name":"B"},{"id":3,"name":"c"}]}`
 ```html
 <input
@@ -38,5 +36,3 @@ input.dispatchEvent(
 REMOVE: input
 INSERT: input:nth-of-type(2)
 ```
-
-# Update assertShown

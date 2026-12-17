@@ -22,5 +22,3 @@ UPDATE: a::text "2" => "1"
 ```
 
 ## Patch rejected (navigate)
-
-# Update assertUndone

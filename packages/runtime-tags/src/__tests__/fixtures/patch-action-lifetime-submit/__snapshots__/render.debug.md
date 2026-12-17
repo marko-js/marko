@@ -26,8 +26,6 @@
 UPDATE: form > button::text "send" => "sending"
 ```
 
-# Update assertSending
-
 # Update
 ```js
 (document.defaultView).settleReceipt("ok");
@@ -53,5 +51,3 @@ UPDATE: form > button::text "sending" => "send"
 INSERT: i
 UPDATE: i::text " " => "ok"
 ```
-
-# Update assertSent

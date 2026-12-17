@@ -64,8 +64,6 @@ UPDATE: p::text@2 "idle" => "saving"
 UPDATE: p::text@2 "saving" => "idle"
 ```
 
-# Update assertIdle
-
 # Update `{"page":3}`
 ```html
 <a
@@ -88,8 +86,6 @@ UPDATE: p::text@2 "saving" => "idle"
 ```
 UPDATE: p::text@0 "2" => "3"
 ```
-
-# Update assertIdle
 
 # Update `{"page":7,"slow":{"value":"done"}}`
 ```html

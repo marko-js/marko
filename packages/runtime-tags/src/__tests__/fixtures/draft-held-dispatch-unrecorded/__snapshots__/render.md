@@ -81,5 +81,3 @@ UPDATE: p::text "a" => "typed"
 ```
 
 # Update `{"q":"b"}`
-
-# Update assertKept

@@ -101,11 +101,7 @@ UPDATE: p::text "n1" => "note typed"
 UPDATE: form > input[value] "n1" => "note typed"
 ```
 
-# Update assertShown
-
 # Update `{"note":"n3"}`
-
-# Update assertShown
 
 # Update
 ```js
@@ -187,5 +183,3 @@ document.querySelector("[type=reset]").click();
 UPDATE: p::text "note again" => "n3"
 UPDATE: p::text "note typed" => "n3"
 ```
-
-# Update assertShown

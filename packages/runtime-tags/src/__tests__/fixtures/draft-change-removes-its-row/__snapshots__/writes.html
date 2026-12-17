@@ -2,7 +2,7 @@
   <!--M_%3 c--></button><!--M_$3 a--><button>c
   <!--M_%4 c--></button><!--M_$4 a--><!--M_|1 a 4 3 2-->
 <script>
-  WALKER_RUNTIME("M")("_");
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
   M._.r = [_ => [1, {
     b: ["a", "b", "c"]
   }, {
@@ -18,5 +18,5 @@
     f: _(4, "a0"),
     h: _(4, "a1")
   }], "a2 2 3 4"];
-  M._.w()
+  M.$?.("_")()
 </script>

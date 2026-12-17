@@ -3,7 +3,8 @@
 <p class=status>ready<!--M_$1 c--></p><!--M_[--><!--M_[-->
 <ul>page 1 books<!--M_$4 a--></ul><!--M_]3 a 4--><!--M_]1 d 3-->
 <script>
-  WALKER_RUNTIME("M")("_").n = "b";
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.n = "b";
   M._.r = [_ => [1, {
     j: 1,
     l: "ready"
@@ -11,5 +12,5 @@
     _: _(1),
     Q: _._.a1
   }], "a2 1"];
-  M._.w()
+  M.$?.("_")()
 </script>

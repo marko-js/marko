@@ -107,5 +107,3 @@ UPDATE: p::text "typed" => "c"
 ```
 UPDATE: p::text "c" => "d"
 ```
-
-# Update assertFollowsSource

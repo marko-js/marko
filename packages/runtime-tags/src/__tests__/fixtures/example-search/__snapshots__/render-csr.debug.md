@@ -84,5 +84,3 @@ input.dispatchEvent(
   new document.defaultView.Event("input", { bubbles: true }),
 );
 ```
-
-# Update assertKeepsTyped

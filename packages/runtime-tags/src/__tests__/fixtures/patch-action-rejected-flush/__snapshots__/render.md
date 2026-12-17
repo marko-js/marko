@@ -24,5 +24,3 @@ UPDATE: a::text@6 "2" => "1"
 ```
 
 ## Patch rejected (navigate)
-
-# Update settled

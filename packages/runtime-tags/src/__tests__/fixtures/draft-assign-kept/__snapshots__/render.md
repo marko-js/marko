@@ -67,5 +67,3 @@ document
 .find((button) => button.textContent === text) 
 .click();
 ```
-
-# Update assertKeepsAssigned

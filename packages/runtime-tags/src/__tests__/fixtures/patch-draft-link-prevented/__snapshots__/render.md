@@ -46,8 +46,6 @@ UPDATE: p::text "1" => "1"
 UPDATE: p::text "3" => "1"
 ```
 
-# Update assertShown
-
 # Update `{"page":5}`
 ```html
 <a

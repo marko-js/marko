@@ -48,8 +48,6 @@ UPDATE: .pending::text@5 "1" => "2"
 UPDATE: p[class] "pending" => ""
 ```
 
-# Update assertShown
-
 # Update `{"page":3}`
 ```html
 <a
@@ -87,5 +85,3 @@ UPDATE: .pending::text@5 "2" => "3"
 ```
 UPDATE: p[class] "pending" => ""
 ```
-
-# Update assertShown

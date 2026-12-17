@@ -1,10 +1,11 @@
 <p>a<!--M_$1 a--></p><a href=/x class=plain>plain</a><!--M_$1 b--><a href=/y
   class=go>go</a><!--M_$1 c--><button>type</button><!--M_$1 d-->
 <script>
-  WALKER_RUNTIME("M")("_").n = "b";
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.n = "b";
   M._.r = [_ => [1, {
     h: "a",
     k: _(1, "a0")
   }], "a1 1 a2 1"];
-  M._.w()
+  M.$?.("_")()
 </script>
