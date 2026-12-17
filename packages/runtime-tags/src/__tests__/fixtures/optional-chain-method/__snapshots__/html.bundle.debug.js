@@ -1,0 +1,9 @@
+// template.marko
+var template_default = _template("__tests__/template.marko", (input) => {
+	_scope_reason();
+	const $scope0_id = _scope_id();
+	let nav = undefined;
+	_html(`<output>${_text_mark($scope0_id, "#text/0", nav?.sent.join("-") ?? "none")}</output><button>toggle</button>${_el_mark($scope0_id, "#button/1")}`);
+	_script($scope0_id, "__tests__/template.marko_0");
+	_scope($scope0_id, { nav }, "__tests__/template.marko", 0, { nav: "1:6" });
+}, 1);

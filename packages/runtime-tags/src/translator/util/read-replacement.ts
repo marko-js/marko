@@ -31,6 +31,7 @@ import { withPreviousLocation } from "./with-previous-location";
 
 export function getReadReplacement(
   node: t.Identifier | t.MemberExpression | t.OptionalMemberExpression,
+  parent: t.Node | undefined,
   signal?: Signal,
 ) {
   if (
@@ -99,6 +100,7 @@ export function getReadReplacement(
   // DOM base is a scope slot, so only the properties read through it can.
   return getChainReplacement(
     node,
+    parent,
     expr,
     isOutputDOM() ? size(read.properties) : Infinity,
   );
@@ -209,6 +211,7 @@ function getHTMLReadBase(
 // `depth` outer members as written; one continuing a replaced `?.` stays one.
 function getChainReplacement(
   node: t.Identifier | t.MemberExpression | t.OptionalMemberExpression,
+  parent: t.Node | undefined,
   expr: t.Expression,
   depth: number,
 ) {
@@ -230,7 +233,18 @@ function getChainReplacement(
     expr = expr.object as t.Expression;
   }
 
-  if (!replaceMember) return withPreviousLocation(expr, node);
+  if (!replaceMember) {
+    // Replacing the whole read can remove `?.`. Keep the short circuit on
+    // the next member or call in the same chain.
+    if (
+      node.type === "OptionalMemberExpression" &&
+      ((parent?.type === "OptionalMemberExpression" &&
+        parent.object === node) ||
+        (parent?.type === "OptionalCallExpression" && parent.callee === node))
+    )
+      parent.optional = true;
+    return withPreviousLocation(expr, node);
+  }
   if (replaceMember.type === "OptionalMemberExpression")
     replaceMember.optional = true;
   replaceMember.object = withPreviousLocation(expr, replaceMember.object);

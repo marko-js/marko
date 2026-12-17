@@ -12,22 +12,23 @@ type VisitKeys<T> = (string | number) &
 export function traverseReplace<T, K extends VisitKeys<T>, S>(
   container: T,
   key: K,
-  exit: (node: t.Node, state?: S) => t.Node | void,
+  exit: (node: t.Node, parent?: t.Node, state?: S) => t.Node | void,
   state?: S,
+  parent?: t.Node,
 ): void {
   const node = container[key] as VisitValue;
   if (node) {
     if (Array.isArray(node)) {
       for (let i = node.length; i--;) {
-        traverseReplace(node, i, exit, state);
+        traverseReplace(node, i, exit, state, parent);
       }
     } else {
       const keys = t.VISITOR_KEYS[node.type] as VisitKeys<typeof node>[];
       for (let i = keys.length; i--;) {
-        traverseReplace(node, keys[i], exit, state);
+        traverseReplace(node, keys[i], exit, state, node);
       }
 
-      const replacement = exit(node, state);
+      const replacement = exit(node, parent, state);
       if (replacement) container[key] = replacement as any;
     }
   }

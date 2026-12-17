@@ -1739,24 +1739,28 @@ function pushAssertHoist(binding: Binding, body: t.Statement[]) {
   if (assertHoist) body.push(t.expressionStatement(assertHoist));
 }
 
-function replaceRenderNode(node: t.Node, signal?: Signal) {
+function replaceRenderNode(node: t.Node, parent?: t.Node, signal?: Signal) {
   return (
     replaceAssignedNode(node) ||
-    replaceBindingReadNode(node, signal) ||
+    replaceBindingReadNode(node, parent, signal) ||
     replaceRegisteredFunctionNode(node)
   );
 }
 
-function replaceEffectNode(node: t.Node) {
-  return replaceAssignedNode(node) || replaceBindingReadNode(node);
+function replaceEffectNode(node: t.Node, parent?: t.Node) {
+  return replaceAssignedNode(node) || replaceBindingReadNode(node, parent);
 }
 
-function replaceBindingReadNode(node: t.Node, signal?: Signal) {
+function replaceBindingReadNode(
+  node: t.Node,
+  parent?: t.Node,
+  signal?: Signal,
+) {
   switch (node.type) {
     case "Identifier":
     case "MemberExpression":
     case "OptionalMemberExpression": {
-      return getReadReplacement(node, signal);
+      return getReadReplacement(node, parent, signal);
     }
     case "CallExpression":
     case "OptionalCallExpression": {

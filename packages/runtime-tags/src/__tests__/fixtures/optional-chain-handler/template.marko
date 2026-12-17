@@ -1,0 +1,3 @@
+<let/item=undefined/>
+<output>${item?.onRead() ?? "none"}</output>
+<button onClick() { item = item ? undefined : { onRead: () => 1 } }>toggle</button>
