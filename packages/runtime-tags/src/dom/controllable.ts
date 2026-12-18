@@ -26,12 +26,11 @@ export function _attr_input_checked_default(
   const el = scope[nodeAccessor] as HTMLInputElement;
   const normalizedChecked = isNotNullishOrFalse(checked);
   if (el.defaultChecked !== normalizedChecked) {
-    const restoreValue =
+    // An assigned `checked` ignores the default, so the write changes no input.
+    // Firefox ignores a new radio's default once its group has an assigned one.
+    el.checked =
       scope[AccessorProp.Gen] < runId ? el.checked : normalizedChecked;
     el.defaultChecked = normalizedChecked;
-    if (restoreValue !== normalizedChecked) {
-      el.checked = restoreValue;
-    }
   }
 }
 /** Filled by the `controllable-*.feat` modules a compiled page imports, so a

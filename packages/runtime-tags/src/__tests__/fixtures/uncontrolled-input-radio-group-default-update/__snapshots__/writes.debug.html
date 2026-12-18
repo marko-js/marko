@@ -1,0 +1,25 @@
+<form><!--M_[--><input value=user type=radio
+    name=untouched><!--M_$2 #input/0--><input value=user type=radio
+    name=picked><!--M_$2 #input/1--><!--M_[2--><input value=admin checked
+    type=radio name=untouched><!--M_$3 #input/0--><input value=admin checked
+    type=radio name=picked><!--M_$3 #input/1--><!--M_[3--><input value=guest
+    type=radio name=untouched><!--M_$4 #input/0--><input value=guest type=radio
+    name=picked><!--M_$4 #input/1--><!--M_)1 #form/0 4--></form><button
+  id=move>Move</button><!--M_$1 #button/1--><button
+  id=add>Add</button><!--M_$1 #button/2-->
+<script>
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.r = [_ => [1, {
+      role: "admin",
+      roles: ["user", "admin", "guest"]
+    }, {
+      value: "user"
+    }, {
+      value: "admin"
+    }, {
+      value: "guest"
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/uncontrolled-input-radio-group-default-update/template.marko_0 1"
+  ];
+  M.$?.("_")()
+</script>
