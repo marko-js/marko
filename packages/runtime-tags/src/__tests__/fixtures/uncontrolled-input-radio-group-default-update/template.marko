@@ -1,0 +1,17 @@
+<let/role="admin"/>
+<let/roles=["user", "admin", "guest"]/>
+<form>
+  <for|value| of=roles>
+    <input type="radio" name="untouched" value=value checkedValue=role>
+    <input type="radio" name="picked" value=value checkedValue=role>
+  </for>
+</form>
+<button id="move" onClick() { role = "user" }>
+  Move
+</button>
+<button id="add" onClick() {
+  roles = [...roles, "owner"];
+  role = "owner";
+}>
+  Add
+</button>

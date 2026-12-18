@@ -1,4 +1,4 @@
-// size: 25738 (min) 9645 (brotli)
+// size: 25719 (min) 9641 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -1351,11 +1351,9 @@ function resolveCursorPosition(inputType, initialPosition, initialValue, updated
 function _attr_input_checked_default(scope, nodeAccessor, checked) {
   let el = scope[nodeAccessor],
     normalizedChecked = isNotNullishOrFalse(checked);
-  if (el.defaultChecked !== normalizedChecked) {
-    let restoreValue = scope.H < runId ? el.checked : normalizedChecked;
-    ((el.defaultChecked = normalizedChecked),
-      restoreValue !== normalizedChecked && (el.checked = restoreValue));
-  }
+  el.defaultChecked !== normalizedChecked &&
+    ((el.checked = scope.H < runId ? el.checked : normalizedChecked),
+    (el.defaultChecked = normalizedChecked));
 }
 /** Filled by the `controllable-*.feat` modules a compiled page imports, so a
  * page carries only the control kinds its tags can be (`_attrs_script`
