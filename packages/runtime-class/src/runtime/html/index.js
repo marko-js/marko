@@ -31,3 +31,5 @@ require("../createOut").___setCreateOut(
 );
 
 require("../renderable")(Template.prototype);
+
+exports.f = require("./renderer");

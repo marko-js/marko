@@ -13,7 +13,6 @@ var tags_child_default = _template("__tests__/components/tags-child.marko", (inp
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 var import_init_components_tag = /* @__PURE__ */ __toESM(require_init_components_tag());
 var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType = "__tests__/template.marko";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 const _marko_component = {
@@ -24,7 +23,7 @@ const _marko_component = {
 		this.state.show = !this.state.show;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<button id=class>");
 	out.w("toggle");
 	out.w("</button>");

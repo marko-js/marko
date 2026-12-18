@@ -24,10 +24,9 @@ var tags_passthrough_default = _template("c", (input) => {
 });
 
 // components/class-thing.marko
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "b";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<button class=thing>thing ${(0, import_escape_xml.x)(state.clicks)}</button>`);
 }, { t: _marko_componentType$1 }, {
 	onCreate() {
@@ -43,7 +42,7 @@ var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
 var import_init_components_tag = /* @__PURE__ */ __toESM(require_init_components_tag());
 const _marko_componentType = "a";
 const _marko_template = (0, import_html.t)(_marko_componentType);
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<button id=class>${(0, import_escape_xml.x)(state.n)}</button>`);
 	(0, import_dynamic_tag.default)(out, tags_spread_default, () => ({ "id": "spread" }), (out) => {
 		out.w(`Spread ${(0, import_escape_xml.x)(state.n)}`);

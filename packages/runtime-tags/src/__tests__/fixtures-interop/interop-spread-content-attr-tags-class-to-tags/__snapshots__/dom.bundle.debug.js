@@ -21,7 +21,6 @@ var tags_list_default = /*@__PURE__*/ _template("__tests__/components/tags-list.
 
 // template.marko
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "__tests__/template.marko";
@@ -35,7 +34,7 @@ const _marko_component = {
 		this.state.n++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("button", { "id": "class" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "inc", false) });
 	out.t(state.n, _component);
 	out.ee();

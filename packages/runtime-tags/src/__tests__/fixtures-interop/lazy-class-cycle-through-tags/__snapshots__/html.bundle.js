@@ -2,11 +2,10 @@
 var import_escape_xml = require_escape_xml();
 var import_load_tag = require_load_tag();
 var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$2 = "a";
 const _marko_template$2 = (0, import_html.t)(_marko_componentType$2);
 const _marko_load_B = (0, import_load_tag.withLoadAssets)("b", () => _marko_template$1, flush);
-_marko_template$2._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$2._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<span>a ${(0, import_escape_xml.x)(input.depth)}</span>`);
 	if (input.depth > 0) (0, import_render_tag.default)(_marko_load_B, { "depth": input.depth - 1 }, out, _componentDef, "1");
 }, { t: _marko_componentType$2 }, {});
@@ -32,7 +31,7 @@ var t_default = _template("c", (input) => {
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 const _marko_componentType$1 = "b";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<span>b ${(0, import_escape_xml.x)(input.depth)}</span>`);
 	if (input.depth > 0) (0, import_dynamic_tag.default)(out, t_default, () => ({ "depth": input.depth - 1 }), null, null, null, _componentDef, "1");
 }, { t: _marko_componentType$1 }, {});
@@ -41,7 +40,7 @@ _marko_template$1._ = (0, import_renderer.default)(function(input, out, _compone
 var import_init_components_tag = /* @__PURE__ */ __toESM(require_init_components_tag());
 const _marko_componentType = "d";
 const _marko_template = (0, import_html.t)(_marko_componentType);
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<div>");
 	(0, import_render_tag.default)(_marko_template$1, { "depth": 4 }, out, _componentDef, "1");
 	out.w("</div>");

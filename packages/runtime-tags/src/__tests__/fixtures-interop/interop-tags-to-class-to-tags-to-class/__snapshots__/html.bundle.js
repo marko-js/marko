@@ -2,10 +2,9 @@
 var import_attr_tag = require_attr_tag();
 var import_html = require_html();
 var import_escape_xml = require_escape_xml();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "c";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<button id=class-leaf>class leaf</button><span>${(0, import_escape_xml.x)(input.label)} ${(0, import_escape_xml.x)(state.k)}</span>`);
 }, { t: _marko_componentType$1 }, {
 	onCreate() {
@@ -39,7 +38,7 @@ var tags_child_default = _template("d", (input) => {
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 const _marko_componentType = "b";
 const _marko_template = (0, import_html.t)(_marko_componentType);
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<button id=class>class</button>");
 	(0, import_dynamic_tag.default)(out, tags_child_default, () => (0, import_attr_tag.i)(() => {
 		(0, import_attr_tag.a)("foo", { "content": (out) => {

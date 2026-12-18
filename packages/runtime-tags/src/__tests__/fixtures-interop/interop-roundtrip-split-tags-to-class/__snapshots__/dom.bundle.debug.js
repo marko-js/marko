@@ -16,7 +16,6 @@ var require_component_browser = /* @__PURE__ */ __commonJSMin(((exports, module)
 
 // components/split-counter/index.marko
 var import_vdom = require_vdom();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_component_browser = /* @__PURE__ */ __toESM(require_component_browser());
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
@@ -24,7 +23,7 @@ const _marko_componentType = "__tests__/components/split-counter/index.marko";
 const _marko_template = (0, import_vdom.t)(_marko_componentType);
 (0, import_registry.r)(_marko_componentType, () => import_component_browser.default);
 const _marko_component = {};
-import_component_browser.default.renderer = _marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+import_component_browser.default.renderer = _marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("button", { "id": "class-api" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "handleClick", false) });
 	out.t(input.value, _component);
 	out.ee();

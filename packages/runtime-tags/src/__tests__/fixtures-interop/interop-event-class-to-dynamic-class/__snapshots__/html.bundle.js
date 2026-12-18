@@ -11,10 +11,9 @@ var require_component = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var import_html = require_html();
 var import_merge_attrs = /* @__PURE__ */ __toESM(require_merge_attrs());
 var import_component = /* @__PURE__ */ __toESM(require_component());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "b";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	const { renderBody, ...attrs } = input;
 	out.w(`<button${(0, import_merge_attrs.default)({ "id": "child" }, attrs)}>child</button>`);
 }, { t: _marko_componentType$1 }, import_component.default);
@@ -26,7 +25,7 @@ var import_init_components_tag = /* @__PURE__ */ __toESM(require_init_components
 var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
 const _marko_componentType = "a";
 const _marko_template = (0, import_html.t)(_marko_componentType);
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<div id=count>${(0, import_escape_xml.x)(state.clicked)}</div>`);
 	(0, import_dynamic_tag.default)(out, _component.getChild(), null, null, null, null, _componentDef, "1", [[
 		"click",

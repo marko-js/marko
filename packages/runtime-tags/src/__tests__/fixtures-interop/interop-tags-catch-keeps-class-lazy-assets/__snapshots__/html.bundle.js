@@ -1,9 +1,8 @@
 // components/child.marko
 var import_escape_xml = require_escape_xml();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$2 = "b";
 const _marko_template$2 = (0, import_html.t)(_marko_componentType$2);
-_marko_template$2._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$2._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<span class=child>${(0, import_escape_xml.x)(input.value)}</span>`);
 }, { t: _marko_componentType$2 }, { onMount() {
 	console.log("loaded");
@@ -18,7 +17,7 @@ const _marko_load_Child = (0, import_load_tag.withLoadAssets)("b", () => _marko_
 	type: "on-mouseover",
 	selector: "body"
 }]);
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<div class=wrap>");
 	(0, import_render_tag.default)(_marko_load_Child, { "value": 1 }, out, _componentDef, "1");
 	out.w("</div>");
@@ -50,7 +49,7 @@ var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 var import_init_components_tag = /* @__PURE__ */ __toESM(require_init_components_tag());
 const _marko_componentType = "a";
 const _marko_template = (0, import_html.t)(_marko_componentType);
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_dynamic_tag.default)(out, tags_try_default, null, null, null, null, _componentDef, "0");
 	(0, import_render_tag.default)(_marko_template$1, {}, out, _componentDef, "1");
 	(0, import_render_tag.default)(import_init_components_tag.default, {}, out, _componentDef, "2");

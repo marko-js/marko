@@ -23,7 +23,6 @@ const $dynamicTag = /*@__PURE__*/ _dynamic_tag(1);
 var tags_passthrough_default = /*@__PURE__*/ _template("c", $template, $walks, 0, $input);
 
 // components/class-thing.marko
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType$1 = "b";
@@ -37,7 +36,7 @@ const _marko_component$1 = {
 		this.state.clicks++;
 	}
 };
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("button", { "class": "thing" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "inc", false) });
 	out.t("thing ", _component);
 	out.t(state.clicks, _component);
@@ -58,7 +57,7 @@ const _marko_component = {
 		this.state.n++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("button", { "id": "class" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "inc", false) });
 	out.t(state.n, _component);
 	out.ee();

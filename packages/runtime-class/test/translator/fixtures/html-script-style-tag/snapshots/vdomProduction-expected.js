@@ -5,7 +5,7 @@ export default _marko_template;
 import _marko_constElement from "marko/dist/runtime/vdom/helpers/const-element.js";
 const _marko_node = _marko_constElement("html-script", null, 1).t("\n  console.log(\"hi\");\n");
 const _marko_node2 = _marko_constElement("html-style", null, 1).t("\n  div { color: green }\n");
-import _marko_renderer from "marko/dist/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/dist/runtime/vdom/index.js";
 import { r as _marko_registerComponent } from "marko/dist/runtime/components/registry.js";
 _marko_registerComponent(_marko_componentType, () => _marko_template);
 const _marko_component = {};

@@ -18,7 +18,6 @@ var tags_pinger_default = /*@__PURE__*/ _template("b", $template, $walks, $setup
 
 // components/class-host/component-browser.js
 var import_registry = require_registry();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 var component_browser_default = class {
 	handlePing(count) {
@@ -37,7 +36,7 @@ const _marko_class_fn = (_component) => function(count) {
 (0, import_runtime_dom.f)("c/h0", _marko_class_fn);
 (0, import_registry.r)(_marko_componentType, () => component_browser_default);
 const _marko_component = {};
-component_browser_default.renderer = _marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+component_browser_default.renderer = _marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.n(_marko_node, _component);
 	(0, import_dynamic_tag.default)(out, tags_pinger_default, () => ({ "onPing": _marko_class_fn(_component) }), null, null, null, _componentDef, "1");
 }, {

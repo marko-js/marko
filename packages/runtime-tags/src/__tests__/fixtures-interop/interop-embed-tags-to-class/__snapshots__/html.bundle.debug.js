@@ -2,7 +2,6 @@
 var import_html = require_html();
 var import_escape_xml = require_escape_xml();
 var import_attr = /* @__PURE__ */ __toESM(require_attr());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType = "__tests__/components/class-counter.marko";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 const _marko_component = {
@@ -13,7 +12,7 @@ const _marko_component = {
 		this.state.count++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<button id=class${(0, import_attr.default)("data-parent", input.count)}>`);
 	out.w((0, import_escape_xml.x)(state.count));
 	out.w("</button>");

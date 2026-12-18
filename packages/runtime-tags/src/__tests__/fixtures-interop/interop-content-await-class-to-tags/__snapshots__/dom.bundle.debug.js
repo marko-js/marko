@@ -4,14 +4,13 @@ var import_attr_tag = require_attr_tag();
 var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer$1 = /* @__PURE__ */ __toESM(require_renderer$1());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "__tests__/template.marko";
 const _marko_template = (0, import_vdom.t)(_marko_componentType);
 (0, import_registry.r)(_marko_componentType, () => _marko_template);
 const _marko_component = {};
-_marko_template._ = (0, import_renderer$1.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_dynamic_tag.default)(out, tags_child_default, () => (0, import_attr_tag.i)(() => {
 		(0, import_attr_tag.a)("foo", { "content": (out) => {
 			(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {

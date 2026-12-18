@@ -2,15 +2,15 @@
   "dom": {
     "template.marko.page.mjs": {
       "total": {
-        "min": 64905,
-        "brotli": 20275
+        "min": 64808,
+        "brotli": 20195
       },
       "files": {
         "v:template.marko.hydrate-6.js": 53,
         "components/tags-leaf.marko": 500,
-        "components/class-inner.marko": 927,
+        "components/class-inner.marko": 850,
         "components/tags-child.marko": 254,
-        "components/class-wrap.marko": 641,
+        "components/class-wrap.marko": 631,
         "v:template.marko.hydrate-5.js": 78
       }
     }

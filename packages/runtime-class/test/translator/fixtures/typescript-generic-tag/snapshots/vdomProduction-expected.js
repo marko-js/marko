@@ -6,7 +6,7 @@ import _typeArg from "./components/type-arg.marko";
 import _marko_tag from "marko/dist/runtime/helpers/render-tag.js";
 import _typeParam from "./components/type-param.marko";
 import _typeArgAndParam from "./components/type-arg-and-param.marko";
-import _marko_renderer from "marko/dist/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/dist/runtime/vdom/index.js";
 import { r as _marko_registerComponent } from "marko/dist/runtime/components/registry.js";
 _marko_registerComponent(_marko_componentType, () => _marko_template);
 const _marko_component = {};

@@ -2,13 +2,13 @@
   "dom": {
     "template.marko.page.mjs": {
       "total": {
-        "min": 61131,
-        "brotli": 18856
+        "min": 61061,
+        "brotli": 18767
       },
       "files": {
         "components/tags-pinger.marko": 684,
-        "components/class-host/component-browser.js": 315,
-        "components/class-host/index.marko": 1025,
+        "components/class-host/component-browser.js": 248,
+        "components/class-host/index.marko": 1015,
         "v:template.marko.hydrate-6.js": 59,
         "v:template.marko.hydrate-5.js": 189
       }

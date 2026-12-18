@@ -5,7 +5,7 @@ export default _marko_template;
 import _marko_props from "marko/dist/runtime/html/helpers/data-marko.js";
 import _customTag from "./components/custom-tag.marko";
 import _marko_tag from "marko/dist/runtime/helpers/render-tag.js";
-import _marko_renderer from "marko/dist/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/dist/runtime/html/index.js";
 const _marko_component = {};
 import _marko_skip_serialize from "marko/dist/runtime/helpers/skip-serialize.js";
 _marko_template._ = _marko_renderer(function (_input, out, _componentDef, _component, state, $global) {

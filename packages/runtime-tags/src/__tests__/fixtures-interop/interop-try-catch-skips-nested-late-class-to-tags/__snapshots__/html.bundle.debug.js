@@ -15,11 +15,10 @@ var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 var import_attr_tag = require_attr_tag();
 var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
-var import_renderer$1 = /* @__PURE__ */ __toESM(require_renderer$1());
 const _marko_componentType$1 = "__tests__/components/class-inner.marko";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
 const _marko_component$1 = {};
-_marko_template$1._ = (0, import_renderer$1.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
 		(0, import_attr_tag.a)("then", { "renderBody": (out, value) => {
 			out.w("<div id=inner>");
@@ -49,7 +48,7 @@ var tags_middle_default = _template("__tests__/components/tags-middle.marko", (i
 const _marko_componentType = "__tests__/components/class-outer.marko";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 const _marko_component = {};
-_marko_template._ = (0, import_renderer$1.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<div id=outer>");
 	(0, import_dynamic_tag.default)(out, tags_middle_default, null, null, null, null, _componentDef, "1");
 	out.w("</div>");

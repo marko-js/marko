@@ -17,7 +17,6 @@ var tags_pinger_default = /*@__PURE__*/ _template("__tests__/components/tags-pin
 
 // template.marko
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "__tests__/template.marko";
@@ -35,7 +34,7 @@ const _marko_component = {
 		this.state.pinged = count;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("div", { "id": "class" }, "0", _component, null, 1);
 	out.t(state.pinged, _component);
 	out.ee();

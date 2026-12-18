@@ -2,7 +2,6 @@
 var import_attr_tag = require_attr_tag();
 var import_html = require_html();
 var import_escape_xml = require_escape_xml();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "__tests__/components/class-leaf.marko";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
 const _marko_component$1 = {
@@ -13,7 +12,7 @@ const _marko_component$1 = {
 		this.state.k++;
 	}
 };
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<button id=class-leaf>");
 	out.w("class leaf");
 	out.w("</button>");
@@ -63,7 +62,7 @@ const _marko_component = {
 		this.state.n++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<button id=class>");
 	out.w("class");
 	out.w("</button>");

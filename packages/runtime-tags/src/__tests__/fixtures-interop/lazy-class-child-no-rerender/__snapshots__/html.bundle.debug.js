@@ -1,13 +1,12 @@
 // components/child.marko
 var import_html = require_html();
 var import_escape_xml = require_escape_xml();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "__tests__/components/child.marko";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
 const _marko_component$1 = { onMount() {
 	console.log("loaded");
 } };
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<span id=child>");
 	out.w((0, import_escape_xml.x)(input.value));
 	out.w("</span>");
@@ -27,7 +26,7 @@ const _marko_load_Child = (0, import_load_tag.withLoadAssets)("__tests__/compone
 	options: { timeout: 100 }
 }]);
 const _marko_component = {};
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_render_tag.default)(_marko_load_Child, { "value": input.value }, out, _componentDef, "0");
 	(0, import_render_tag.default)(import_init_components_tag.default, {}, out, _componentDef, "1");
 }, {

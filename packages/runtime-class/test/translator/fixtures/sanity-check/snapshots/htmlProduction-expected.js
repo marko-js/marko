@@ -19,7 +19,7 @@ import { a as _marko_repeatable_attr_tag, i as _marko_render_input } from "marko
 import { x as _marko_escapeXml } from "marko/dist/runtime/html/helpers/escape-xml.js";
 import _marko_merge_attrs from "marko/dist/runtime/html/helpers/merge-attrs.js";
 import _marko_attrs from "marko/dist/runtime/html/helpers/attrs.js";
-import _marko_renderer from "marko/dist/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/dist/runtime/html/index.js";
 const _marko_component = {
   onCreate() {
     this.stuff();

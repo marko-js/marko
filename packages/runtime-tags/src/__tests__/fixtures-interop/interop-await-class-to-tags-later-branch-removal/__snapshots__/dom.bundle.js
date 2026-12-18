@@ -43,14 +43,13 @@ function $setup($scope) {
 var tags_if_default = /*@__PURE__*/ _template("d", $template, $walks, $setup);
 
 // template.marko
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "a";
 const _marko_template = (0, import_vdom.t)(_marko_componentType);
 (0, import_registry.r)(_marko_componentType, () => _marko_template);
 const _marko_component = {};
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_dynamic_tag.default)(out, tags_await_default, null, null, null, null, _componentDef, "0");
 	(0, import_dynamic_tag.default)(out, tags_if_default, null, null, null, null, _componentDef, "1");
 }, { t: _marko_componentType }, _marko_component);

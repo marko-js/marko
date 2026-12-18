@@ -1,6 +1,5 @@
 // components/class-child.marko
 var import_vdom = require_vdom();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType$1 = "__tests__/components/class-child.marko";
@@ -9,7 +8,7 @@ const _marko_template$1 = (0, import_vdom.t)(_marko_componentType$1);
 const _marko_component$1 = { handleClick() {
 	this.emit("change");
 } };
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("button", { "id": "class-child" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "handleClick", false) });
 	out.t("Change", _component);
 	out.ee();
@@ -50,7 +49,7 @@ const _marko_component = {
 		this.state.changed++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("div", { "id": "class-parent" }, "0", _component, null, 1);
 	out.t(state.changed, _component);
 	out.ee();

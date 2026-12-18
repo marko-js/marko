@@ -6,7 +6,7 @@ import { r as _marko_repeated_attr_tag, a as _marko_repeatable_attr_tag, i as _m
 import _of_fallback from "marko/src/runtime/helpers/of-fallback.js";
 import _hello from "./components/hello/index.marko";
 import _marko_tag from "marko/src/runtime/helpers/render-tag.js";
-import _marko_renderer from "marko/src/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/src/runtime/vdom/index.js";
 import { r as _marko_registerComponent } from "marko/src/runtime/components/registry.js";
 _marko_registerComponent(_marko_componentType, () => _marko_template);
 const _marko_component = {};

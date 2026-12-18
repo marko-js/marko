@@ -15,11 +15,10 @@ var tags_grandchild_default = _template("__tests__/components/tags-grandchild.ma
 
 // components/class-child.marko
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType = "__tests__/components/class-child.marko";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 const _marko_component = {};
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<div id=class>");
 	(0, import_dynamic_tag.default)(out, tags_grandchild_default, null, null, null, null, _componentDef, "1");
 	out.w("</div>");

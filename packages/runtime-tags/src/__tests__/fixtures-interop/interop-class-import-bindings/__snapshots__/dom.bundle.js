@@ -1,13 +1,12 @@
 // components/class-card.marko
 var import_vdom = require_vdom();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType$2 = "b";
 const _marko_template$2 = (0, import_vdom.t)(_marko_componentType$2);
 (0, import_registry.r)(_marko_componentType$2, () => _marko_template$2);
 const _marko_component$2 = {};
-_marko_template$2._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$2._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("p", null, "0", _component, null, 0);
 	out.t("Card: ", _component);
 	out.t(input.label, _component);
@@ -20,7 +19,7 @@ const _marko_componentType$1 = "c";
 const _marko_template$1 = (0, import_vdom.t)(_marko_componentType$1);
 (0, import_registry.r)(_marko_componentType$1, () => _marko_template$1);
 const _marko_component$1 = {};
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("p", null, "0", _component, null, 0);
 	out.t("Default: ", _component);
 	out.t(input.label, _component);
@@ -67,7 +66,7 @@ const _marko_component = {
 		this.state.count++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("button", { "id": "class" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "increment", false) });
 	out.t(state.count, _component);
 	out.ee();

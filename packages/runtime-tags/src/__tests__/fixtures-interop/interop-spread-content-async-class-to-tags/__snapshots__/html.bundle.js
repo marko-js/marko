@@ -15,10 +15,9 @@ var tags_spread_default = _template("b", (input) => {
 
 // template.marko
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer$1 = /* @__PURE__ */ __toESM(require_renderer$1());
 const _marko_componentType = "a";
 const _marko_template = (0, import_html.t)(_marko_componentType);
-_marko_template._ = (0, import_renderer$1.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_dynamic_tag.default)(out, tags_spread_default, () => ({ "id": "spread" }), (out) => {
 		(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
 			(0, import_attr_tag.a)("then", { "renderBody": (out, value) => {
