@@ -1,11 +1,10 @@
 // components/class-card.marko
 var import_html = require_html();
 var import_escape_xml = require_escape_xml();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$2 = "__tests__/components/class-card.marko";
 const _marko_template$2 = (0, import_html.t)(_marko_componentType$2);
 const _marko_component$2 = {};
-_marko_template$2._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$2._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<p>");
 	out.w("Card: ");
 	out.w((0, import_escape_xml.x)(input.label));
@@ -19,7 +18,7 @@ _marko_template$2._ = (0, import_renderer.default)(function(input, out, _compone
 const _marko_componentType$1 = "__tests__/components/class-default.marko";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
 const _marko_component$1 = {};
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<p>");
 	out.w("Default: ");
 	out.w((0, import_escape_xml.x)(input.label));
@@ -59,7 +58,7 @@ const _marko_component = {
 		this.state.count++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<button id=class>");
 	out.w((0, import_escape_xml.x)(state.count));
 	out.w("</button>");

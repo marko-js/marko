@@ -5,17 +5,17 @@
       "brotli": 56
     },
     "template.marko.page.mjs": {
-      "min": 771,
-      "brotli": 455
+      "min": 754,
+      "brotli": 440
     },
     "components.mjs": {
       "total": {
-        "min": 50313,
-        "brotli": 14756
+        "min": 50273,
+        "brotli": 14748
       },
       "files": {
-        "a.marko": 1223,
-        "b.marko": 794
+        "a.marko": 1146,
+        "b.marko": 784
       }
     }
   },

@@ -13,7 +13,7 @@ const _marko_node3 = _marko_constElement("div", {
   "class": "shorthand1 shorthand2 inline"
 }, 0);
 import _marko_class_merge from "marko/dist/runtime/helpers/class-value.js";
-import _marko_renderer from "marko/dist/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/dist/runtime/vdom/index.js";
 import { r as _marko_registerComponent } from "marko/dist/runtime/components/registry.js";
 _marko_registerComponent(_marko_componentType, () => _marko_template);
 const _marko_component = {};

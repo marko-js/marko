@@ -6,12 +6,12 @@
     },
     "template.marko.page.mjs": {
       "total": {
-        "min": 57992,
-        "brotli": 17733
+        "min": 57917,
+        "brotli": 17645
       },
       "files": {
         "components/tags-child.marko": 461,
-        "template.marko": 903
+        "template.marko": 826
       }
     },
     "lazy.mjs": {

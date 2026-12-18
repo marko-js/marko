@@ -391,9 +391,10 @@ export const translate = {
       );
       const templateIdentifier =
         path.scope.generateUidIdentifier("marko_template");
-      const rendererIdentifier = importDefault(
+      const rendererIdentifier = importNamed(
         file,
-        "marko/src/runtime/components/renderer.js",
+        `marko/src/runtime/${isHTML ? "html" : "vdom"}/index.js`,
+        "f",
         "marko_renderer",
       );
       const templateRendererMember = t.memberExpression(
@@ -647,7 +648,6 @@ export function getRuntimeEntryFiles(output, optimize) {
   return [
     `${base}runtime/components/index.js`,
     `${base}runtime/components/defineComponent.js`,
-    `${base}runtime/components/renderer.js`,
     `${base}runtime/components/registry.js`,
     `${base}runtime/components/attach-detach.js`,
     `${base}runtime/helpers/class-value.js`,

@@ -1,7 +1,6 @@
 // components/class-thing.marko
 var import_html = require_html();
 var import_escape_xml = require_escape_xml();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "__tests__/components/class-thing.marko";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
 const _marko_component$1 = {
@@ -12,7 +11,7 @@ const _marko_component$1 = {
 		this.state.clicks++;
 	}
 };
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<button class=thing>");
 	out.w("thing ");
 	out.w((0, import_escape_xml.x)(state.clicks));
@@ -47,7 +46,7 @@ const _marko_component = {
 		this.state.n++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<button id=class>");
 	out.w((0, import_escape_xml.x)(state.n));
 	out.w("</button>");

@@ -13,10 +13,9 @@ var tags_child_default = _template("c", (input) => {
 
 // components/class-middle.marko
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "b";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_dynamic_tag.default)(out, tags_child_default, () => ({ "foo": input.foo }), null, null, null, _componentDef, "0");
 }, { t: _marko_componentType$1 }, {});
 
@@ -25,7 +24,7 @@ var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
 var import_init_components_tag = /* @__PURE__ */ __toESM(require_init_components_tag());
 const _marko_componentType = "a";
 const _marko_template = (0, import_html.t)(_marko_componentType);
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<button id=class>${(0, import_escape_xml.x)(state.n)}</button>`);
 	(0, import_dynamic_tag.default)(out, tags_child_default, () => (0, import_attr_tag.i)(() => {
 		(0, import_attr_tag.a)("foo", { "content": (out) => {

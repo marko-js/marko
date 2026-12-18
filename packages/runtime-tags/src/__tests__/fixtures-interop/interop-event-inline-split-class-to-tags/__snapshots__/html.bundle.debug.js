@@ -16,14 +16,13 @@ var tags_pinger_default = _template("__tests__/components/tags-pinger.marko", (i
 
 // components/class-host/index.marko
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "__tests__/components/class-host/index.marko";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
 const _marko_class_fn = (_component) => function(count) {
 	_component.handlePing(count);
 };
 const _marko_component$1 = {};
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<div id=class>");
 	out.w("none");
 	out.w("</div>");
@@ -40,7 +39,7 @@ var import_init_components_tag = /* @__PURE__ */ __toESM(require_init_components
 const _marko_componentType = "__tests__/template.marko";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 const _marko_component = {};
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_render_tag.default)(_marko_template$1, {}, out, _componentDef, "0");
 	(0, import_render_tag.default)(import_init_components_tag.default, {}, out, _componentDef, "1");
 }, {

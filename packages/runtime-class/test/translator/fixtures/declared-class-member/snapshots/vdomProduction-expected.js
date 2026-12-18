@@ -5,7 +5,7 @@ export default _marko_template;
 class MyClass {
   y = 2;
 }
-import _marko_renderer from "marko/dist/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/dist/runtime/vdom/index.js";
 import { r as _marko_registerComponent } from "marko/dist/runtime/components/registry.js";
 _marko_registerComponent(_marko_componentType, () => _marko_template);
 const _marko_component = {

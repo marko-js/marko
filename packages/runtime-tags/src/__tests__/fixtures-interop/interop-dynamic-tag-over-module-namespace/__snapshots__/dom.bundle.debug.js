@@ -54,7 +54,6 @@ var tags_namespace_default = /*@__PURE__*/ _template("__tests__/components/tags-
 
 // template.marko
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "__tests__/template.marko";
@@ -74,7 +73,7 @@ const _marko_component = {
 		this.state.count++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("button", { "id": "toggle" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "toggle", false) });
 	out.t("toggle", _component);
 	out.ee();

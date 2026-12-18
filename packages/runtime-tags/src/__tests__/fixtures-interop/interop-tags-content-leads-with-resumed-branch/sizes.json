@@ -2,11 +2,11 @@
   "dom": {
     "template.marko.page.mjs": {
       "total": {
-        "min": 64742,
-        "brotli": 20376
+        "min": 64669,
+        "brotli": 20282
       },
       "files": {
-        "components/my-button.marko": 1004,
+        "components/my-button.marko": 927,
         "template.marko": 1161,
         "v:template.marko.hydrate-6.js": 59,
         "v:template.marko.hydrate-5.js": 124

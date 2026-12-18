@@ -13,11 +13,10 @@ var tags_child_default = _template("__tests__/components/tags-child.marko", (inp
 
 // components/class-middle.marko
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "__tests__/components/class-middle.marko";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
 const _marko_component$1 = {};
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_dynamic_tag.default)(out, tags_child_default, () => ({ "foo": input.foo }), null, null, null, _componentDef, "0");
 }, {
 	t: _marko_componentType$1,
@@ -37,7 +36,7 @@ const _marko_component = {
 		this.state.n++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<button id=class>");
 	out.w((0, import_escape_xml.x)(state.n));
 	out.w("</button>");

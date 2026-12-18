@@ -6,7 +6,6 @@ var import_load_tag_visible_trigger = /* @__PURE__ */ __toESM(require_load_tag_v
 var import_load_tag_idle_trigger = /* @__PURE__ */ __toESM(require_load_tag_idle_trigger());
 var import_load_tag_race_trigger = /* @__PURE__ */ __toESM(require_load_tag_race_trigger());
 var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "a";
@@ -21,7 +20,7 @@ const _marko_component = {
 		this.state.value++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("button", { "id": "inc" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "increment", false) });
 	out.t("Inc", _component);
 	out.ee();
@@ -31,14 +30,13 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 
 // components/child.marko
 var import_vdom = require_vdom();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "b";
 const _marko_template = (0, import_vdom.t)(_marko_componentType);
 (0, import_registry.r)(_marko_componentType, () => _marko_template);
 const _marko_component = {};
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("span", { "id": "child" }, "0", _component, null, 1);
 	out.t(input.value, _component);
 	out.ee();

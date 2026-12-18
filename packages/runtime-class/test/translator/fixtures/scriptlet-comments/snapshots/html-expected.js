@@ -12,7 +12,7 @@ console.log("world"); // after
 if (typeof window === "object") {
   console.log(window);
 }
-import _marko_renderer from "marko/src/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/src/runtime/html/index.js";
 const _marko_component = {};
 _marko_template._ = _marko_renderer(function (input, out, _componentDef, _component, state, $global) {
   console.log("hello");

@@ -5,7 +5,7 @@ export default _marko_template;
 import { x as _marko_escapeXml } from "marko/dist/runtime/html/helpers/escape-xml.js";
 import _of_fallback from "marko/dist/runtime/helpers/of-fallback.js";
 import _marko_props from "marko/dist/runtime/html/helpers/data-marko.js";
-import _marko_renderer from "marko/dist/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/dist/runtime/html/index.js";
 const _marko_component = {};
 _marko_template._ = _marko_renderer(function (input, out, _componentDef, _component, state, $global) {
   let _i = 0;

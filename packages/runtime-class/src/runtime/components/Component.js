@@ -12,8 +12,6 @@ var componentLookup = componentsUtil.___componentLookup;
 var destroyNodeRecursive = componentsUtil.___destroyNodeRecursive;
 var defaultCreateOut = require("../createOut");
 var domInsert = require("../dom-insert");
-var RenderResult = require("../RenderResult");
-var morphdom = require("../vdom/morphdom");
 var getComponentsContext =
   require("./ComponentsContext").___getComponentsContext;
 var domData = require("./dom-data");
@@ -557,13 +555,8 @@ Component.prototype = componentProto = {
 
     renderer(input, out);
 
-    var result = new RenderResult(out);
-
-    var targetNode = out.___getOutput().___firstChild;
-
-    morphdom(rootNode, targetNode, host, componentsContext);
-
-    return result;
+    out.___morph(rootNode, host);
+    return out.___getResult();
   },
 
   ___detach: function () {

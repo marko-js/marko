@@ -390,6 +390,15 @@ var proto = (AsyncVDOMBuilder.prototype = {
     return this;
   },
 
+  ___morph: function (rootNode, host) {
+    morphdom(
+      rootNode,
+      this.___getOutput().___firstChild,
+      host,
+      this.___components,
+    );
+  },
+
   ___getNode: function (host) {
     var node = this.___vnode;
     if (!node) {

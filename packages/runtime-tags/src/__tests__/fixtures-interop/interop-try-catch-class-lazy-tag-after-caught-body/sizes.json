@@ -6,22 +6,22 @@
     },
     "template.marko.page.mjs": {
       "total": {
-        "min": 1589,
-        "brotli": 792
+        "min": 1567,
+        "brotli": 785
       },
       "files": {
         "v:template.marko.hydrate-6.js": 53,
-        "components/class-wrap.marko": 1172,
+        "components/class-wrap.marko": 1095,
         "v:template.marko.hydrate-5.js": 78
       }
     },
     "child.mjs": {
-      "min": 337,
-      "brotli": 213
+      "min": 320,
+      "brotli": 206
     },
     "shared": {
-      "min": 48922,
-      "brotli": 14387
+      "min": 48887,
+      "brotli": 14298
     }
   },
   "html": {

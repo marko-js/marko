@@ -1,7 +1,6 @@
 // components/class-inner.marko
 var import_vdom = require_vdom();
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType$1 = "__tests__/components/class-inner.marko";
@@ -16,7 +15,7 @@ const _marko_component$1 = {
 		this.emit("change");
 	}
 };
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("div", { "id": "inner" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "handleClick", false) });
 	out.t(state.m, _component);
 	(0, import_dynamic_tag.default)(out, input.renderBody, null, null, null, null, _componentDef, "1");
@@ -63,7 +62,7 @@ const _marko_component = {
 		this.state.n++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("div", { "id": "outer" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "handleClick", false) });
 	out.t(state.n, _component);
 	out.ee();

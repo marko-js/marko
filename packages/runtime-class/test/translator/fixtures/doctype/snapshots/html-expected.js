@@ -6,7 +6,7 @@ import _initComponents from "marko/src/core-tags/components/init-components-tag.
 import _marko_tag from "marko/src/runtime/helpers/render-tag.js";
 import _awaitReorderer from "marko/src/core-tags/core/await/reorderer-renderer.js";
 import _preferredScriptLocation from "marko/src/core-tags/components/preferred-script-location-tag.js";
-import _marko_renderer from "marko/src/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/src/runtime/html/index.js";
 const _marko_component = {};
 _marko_template._ = _marko_renderer(function (input, out, _componentDef, _component, state, $global) {
   out.w("<!DOCTYPE html>");

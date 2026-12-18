@@ -7,7 +7,6 @@ var v_template_marko_hydrate_5_default = () => (0, import_components.init)();
 
 // components/class-counter.marko
 var import_vdom = require_vdom();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "__tests__/components/class-counter.marko";
@@ -21,7 +20,7 @@ const _marko_component = {
 		this.state.count++;
 	}
 };
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("button", {
 		"class": "class",
 		"data-parent": input.count

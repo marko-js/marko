@@ -1,13 +1,10 @@
 var beginComponent = require("@internal/components-beginComponent");
 var endComponent = require("@internal/components-endComponent");
 var registry = require("@internal/components-registry");
-var componentsUtil = require("@internal/components-util");
-var getComponentsContext =
-  require("../ComponentsContext").___getComponentsContext;
-var componentLookup = componentsUtil.___componentLookup;
-var modernRenderer = require("../renderer");
-var resolveComponentKey = modernRenderer.___resolveComponentKey;
-var trackAsyncComponents = modernRenderer.___trackAsyncComponents;
+var componentLookup = require("@internal/components-util").___componentLookup;
+var rendererContext = require("../renderer-context");
+var getRendererContext = rendererContext.___getRendererContext;
+var resolveComponentKey = rendererContext.___resolveComponentKey;
 // eslint-disable-next-line no-constant-binary-expression
 var complain = "MARKO_DEBUG" && require("complain");
 
@@ -18,9 +15,7 @@ function createRendererFunc(templateRenderFunc, componentProps) {
   var isImplicit = componentProps.i === true;
 
   return function renderer(input, out, assignedId, renderingLogic) {
-    trackAsyncComponents(out);
-
-    var componentsContext = getComponentsContext(out);
+    var componentsContext = getRendererContext(out);
     var parentLegacyComponentDef = componentsContext.___legacyComponentDef;
 
     if (isImplicit && parentLegacyComponentDef) {

@@ -3,11 +3,11 @@ const {
   ___getComponentsContext,
 } = require("../../components/ComponentsContext");
 const ComponentDef = require("../../components/ComponentDef");
+// Split components can use the bridge without loading the VDOM builder.
 const defineComponent = require("../../components/defineComponent");
 const { r: registerComponent } = require("../../components/registry");
-const createRenderer = require("../../components/renderer");
+const createRenderer = require("../../vdom/renderer");
 const defaultCreateOut = require("../../createOut");
-const morphdom = require("../../vdom/morphdom");
 const { ___createFragmentNode } = require("../../vdom/morphdom/fragment");
 const dynamicTag = require("../dynamic-tag");
 const Component = require("../../components/Component");
@@ -230,8 +230,7 @@ exports.p = function (domCompat) {
     }
 
     domCompat.queueEffect(scope, () => {
-      const targetNode = out.___getOutput().___firstChild;
-      morphdom(rootNode, targetNode, host, componentsContext);
+      out.___morph(rootNode, host);
       const componentDefs = componentsContext.___initComponents(
         getRootNode(host),
       );

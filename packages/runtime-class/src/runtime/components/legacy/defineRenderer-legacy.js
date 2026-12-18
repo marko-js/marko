@@ -5,8 +5,7 @@ var req = require("@internal/require");
 var makeRenderable = require("../../renderable");
 var getComponentsContext =
   require("../ComponentsContext").___getComponentsContext;
-var modernRenderer = require("../renderer");
-var resolveComponentKey = modernRenderer.___resolveComponentKey;
+var resolveComponentKey = require("../renderer-context").___resolveComponentKey;
 
 module.exports = function defineRenderer(renderingLogic) {
   var renderer = renderingLogic.renderer;

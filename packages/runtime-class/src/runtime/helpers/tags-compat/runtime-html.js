@@ -5,7 +5,7 @@ const {
 const {
   ___getComponentsContext,
 } = require("../../components/ComponentsContext");
-const createRenderer = require("../../components/renderer");
+const createRenderer = require("../../html").f;
 const defaultCreateOut = require("../../createOut");
 const dynamicTag5 = require("../dynamic-tag");
 

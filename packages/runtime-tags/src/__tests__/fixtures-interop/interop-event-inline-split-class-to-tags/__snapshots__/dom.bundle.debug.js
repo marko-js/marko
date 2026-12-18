@@ -1,14 +1,13 @@
 // template.marko
 var import_vdom = require_vdom();
 var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "__tests__/template.marko";
 const _marko_template = (0, import_vdom.t)(_marko_componentType);
 (0, import_registry.r)(_marko_componentType, () => _marko_template);
 const _marko_component = {};
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_render_tag.default)(_marko_template$1, {}, out, _componentDef, "0");
 }, {
 	t: _marko_componentType,
@@ -44,7 +43,6 @@ var tags_pinger_default = /*@__PURE__*/ _template("__tests__/components/tags-pin
 
 // components/class-host/component-browser.js
 var import_registry = require_registry();
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 var component_browser_default = class {
 	handlePing(count) {
@@ -62,7 +60,7 @@ const _marko_class_fn = (_component) => function(count) {
 (0, import_runtime_dom.f)("__tests__/components/class-host/index.marko/h0", _marko_class_fn);
 (0, import_registry.r)(_marko_componentType, () => component_browser_default);
 const _marko_component = {};
-component_browser_default.renderer = _marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+component_browser_default.renderer = _marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.be("div", { "id": "class" }, "0", _component, null, 1);
 	out.t("none", _component);
 	out.ee();

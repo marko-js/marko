@@ -11,11 +11,10 @@ var tags_leaf_default = _template("__tests__/components/tags-leaf.marko", (input
 
 // components/class-inner.marko
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "__tests__/components/class-inner.marko";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
 const _marko_component$1 = {};
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<div id=inner>");
 	(0, import_dynamic_tag.default)(out, tags_leaf_default, null, null, null, null, _componentDef, "1");
 	out.w("</div>");
@@ -36,7 +35,7 @@ var tags_child_default = _template("__tests__/components/tags-child.marko", (inp
 const _marko_componentType = "__tests__/components/class-wrap.marko";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 const _marko_component = {};
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<div id=class>");
 	(0, import_dynamic_tag.default)(out, tags_child_default, null, null, null, null, _componentDef, "1");
 	out.w("</div>");

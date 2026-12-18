@@ -2,10 +2,9 @@
 var import_html = require_html();
 var import_escape_xml = require_escape_xml();
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
-var import_renderer = /* @__PURE__ */ __toESM(require_renderer());
 const _marko_componentType$1 = "b";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
-_marko_template$1._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<button id=class>${(0, import_escape_xml.x)(state.count)}</button><div>`);
 	(0, import_dynamic_tag.default)(out, input.renderBody, null, null, null, null, _componentDef, "2");
 	out.w("</div>");
@@ -21,7 +20,7 @@ _marko_template$1._ = (0, import_renderer.default)(function(input, out, _compone
 // components/class-static.marko
 const _marko_componentType = "c";
 const _marko_template = (0, import_html.t)(_marko_componentType);
-_marko_template._ = (0, import_renderer.default)(function(input, out, _componentDef, _component, state, $global) {
+_marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<span id=static>class</span>");
 }, { t: _marko_componentType }, {});
 
