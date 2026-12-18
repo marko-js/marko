@@ -1,7 +1,9 @@
 import * as assert from "assert/strict";
 import path from "path";
 
-import { relativePath, sibling } from "../translator/util/relative-path";
+import { getVirtualPath } from "@marko/compiler/internal/translator";
+
+import { sibling } from "../translator/util/relative-path";
 
 // What `path.relative` gives, always starting with `./` or `../`.
 function expected(from: string, to: string) {
@@ -26,7 +28,7 @@ describe("runtime-tags/relative path", () => {
       ["/a/page.marko", "/child.marko"],
     ]) {
       assert.equal(
-        relativePath(from, to),
+        getVirtualPath(from, to),
         expected(from, to),
         `${from} → ${to}`,
       );
@@ -45,6 +47,11 @@ describe("runtime-tags/relative path", () => {
         "C:\\app\\lib\\child.marko",
         "../lib/child.marko",
       ],
+      [
+        "C:\\app\\page.marko",
+        "D:\\lib\\child.marko?marko-virtual=.css",
+        "D:/lib/child.marko?marko-virtual=.css",
+      ],
       // A drive letter in another case names the same drive.
       [
         "c:\\app\\src\\page.marko",
@@ -58,7 +65,7 @@ describe("runtime-tags/relative path", () => {
         "../b/child.marko",
       ],
     ]) {
-      assert.equal(relativePath(from, to), relative, `${from} → ${to}`);
+      assert.equal(getVirtualPath(from, to), relative, `${from} → ${to}`);
     }
   });
 

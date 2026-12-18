@@ -6,6 +6,10 @@ import {
   loadFileForImport,
   type TemplateFile,
 } from "@marko/compiler/babel-utils";
+import {
+  getOutputOptions,
+  getVirtualPath,
+} from "@marko/compiler/internal/translator";
 import * as t from "@marko/compiler/types";
 
 import { generateUid } from "./generate-uid";
@@ -17,14 +21,14 @@ import {
 } from "./get-root";
 import isInvokedFunction from "./is-invoked-function";
 import isStatic from "./is-static";
-import { getMarkoOpts, isOutputHTML } from "./marko-config";
+import { isOutputHTML } from "./marko-config";
 import { isGuardedReason, type Reason } from "./reasons";
 import {
   getCanonicalExpr,
   isRegisteredFnExtra,
   type RegisteredFnExtra,
 } from "./references";
-import { relativePath, sibling } from "./relative-path";
+import { sibling } from "./relative-path";
 import { callRuntime, getRuntimePath, importRuntime } from "./runtime";
 import { getReasonForExpr, getReasonForFunction } from "./solve-reasons";
 import { mergeSources } from "./sources";
@@ -511,13 +515,16 @@ function resolveRegisterModule(
   { filename, exportName, registryId }: RegisteredExport,
 ) {
   const importer = file.opts.filename;
-  const template = relativePath(importer, filename);
-  return getMarkoOpts().resolveVirtualDependency!(importer, {
-    // Beside the template it registers, so that it imports it as a sibling.
+  const template = getVirtualPath(importer, filename);
+  const opts = getOutputOptions();
+  const request = JSON.stringify(sibling(template));
+  const runtime = getRuntimePath("dom", opts.optimize);
+  return opts.resolveVirtualDependency!(importer, {
     virtualPath: `${template}.register-${exportName}.js`,
     code:
-      `import { ${exportName} as value } from "${sibling(template)}";\n` +
-      `import { _resumed } from "${getRuntimePath("dom")}";\n` +
+      (opts.modules === "cjs"
+        ? `const value = require(${request}).${exportName};\nconst { _resumed } = require("${runtime}");\n`
+        : `import { ${exportName} as value } from ${request};\nimport { _resumed } from "${runtime}";\n`) +
       `_resumed${isValidPropertyIdentifier(registryId) ? `.${registryId}` : `[${JSON.stringify(registryId)}]`} = value;\n`,
   })!;
 }

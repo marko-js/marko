@@ -17,7 +17,6 @@ import { initBranchSection } from "../util/branch-tag";
 import { setDerivedFrom, trackParamsReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import { callRuntime, importRuntimeFeature } from "../util/runtime";
-import runtimeInfo from "../util/runtime-info";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import { scopeIdentifier } from "../util/scope-read";
 import {
@@ -44,7 +43,7 @@ import { translateByTarget } from "../util/visitors";
 import { getWriteGuard } from "../util/write-guard";
 import * as writer from "../util/writer";
 
-export default {
+export const { analyze, translate } = {
   analyze(tag: t.NodePath<t.MarkoTag>) {
     assertNoVar(tag);
     assertNoArgs(
@@ -176,5 +175,4 @@ export default {
       },
     },
   }),
-  types: runtimeInfo.name + "/tags/await.d.marko",
 } as Tag;

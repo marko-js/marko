@@ -20,7 +20,6 @@ import { isOutputHTML } from "../util/marko-config";
 import { setDerivedFrom, trackVarReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import { callRuntime } from "../util/runtime";
-import runtimeInfo from "../util/runtime-info";
 import { getPrefixedScopeAccessor } from "../util/scope-accessor";
 import { scopeIdentifier } from "../util/scope-read";
 import { ensureSection, getSection } from "../util/sections";
@@ -28,7 +27,7 @@ import { addSetupExpr } from "../util/setup-work";
 import { addValue, initValue } from "../util/signals";
 import translateVar from "../util/translate-var";
 
-export default {
+export const { analyze, translate } = {
   analyze(tag) {
     assertNoArgs(tag);
     assertNoParams(tag);
@@ -112,8 +111,4 @@ export default {
       replaceWithStatements(tag);
     },
   },
-  parseOptions: {
-    openTagOnly: true,
-  },
-  types: runtimeInfo.name + "/tags/id.d.marko",
 } as Tag;

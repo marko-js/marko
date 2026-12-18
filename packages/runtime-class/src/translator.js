@@ -8,9 +8,7 @@ export const {
   tagDiscoveryDirs,
   classTaglibs,
   optionalTaglibs,
-  transform,
-  analyze,
-  translate,
   taglibs,
   getRuntimeEntryFiles,
+  load,
 } = tagsAPI.createInteropTranslator(classAPI);

@@ -9,10 +9,9 @@ import {
 import * as t from "@marko/compiler/types";
 
 import { assertNoSpreadAttrs } from "../util/assert";
-import runtimeInfo from "../util/runtime-info";
 import { withPreviousLocation } from "../util/with-previous-location";
 
-export default {
+export const { migrate } = {
   migrate: (tag) => {
     // `<script>` reads its body as code only when parsed, so renaming the
     // source is the fix; migrating this tag would still reject the body.
@@ -45,5 +44,4 @@ export default {
       },
     });
   },
-  types: runtimeInfo.name + "/tags/effect.d.marko",
 } as Tag;

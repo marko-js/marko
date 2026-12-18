@@ -1,9 +1,17 @@
 import type { ParserOptions } from "@babel/parser";
-import type { Config } from "@marko/compiler";
+import type { MarkoMeta } from "@marko/compiler";
 import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
+import type {
+  OutputOptions,
+  TranslatorOptions,
+} from "@marko/compiler/internal/translator";
 import type * as t from "@marko/compiler/types";
 
-import type { HookModule } from "../babel-plugin/util/plugin-hooks";
+import type { VirtualFile } from "../core";
+import type { Cached } from "../pipeline";
+import type { HookModule } from "../pipeline/util/plugin-hooks";
+import type { CreateRegistry } from "../taglib";
+import type { CompileDependencies } from "../taglib/dependencies";
 import type { TaglibLookup } from "../taglib/lookup";
 import type { Translator } from "./try-load-translator";
 
@@ -14,59 +22,110 @@ export type CompileStage =
   | "analyze"
   | "translate";
 
-/** A compile's config as the pipeline reads it: every option, with its translator loaded. */
-export type MarkoOpts = Omit<Required<Config>, "translator"> & {
+/** Options on the file, including its loaded translator. */
+export interface AnalysisOpts extends TranslatorOptions {
   translator: Translator;
-};
+  stripTypes: boolean;
+  errorRecovery?: boolean;
+  htmlParseOptions?: { preserveWhitespace?: boolean };
+  applyFixes?: Map<number, unknown>;
+  rewriteRelativeImportExtensions?: boolean;
+  optimizeKnownTemplates?: readonly string[];
+  getTemplateId?(request: string): string;
+  /** Where template ids are relative to: a `@marko/compiler/core` compiler's `root`. */
+  root?: string;
+}
 
-/** Babel's options for a template's file, as Marko's plugin finds them. */
+export type MarkoOpts = AnalysisOpts & OutputOptions;
+
+/** Only markoOpts is visible to tag hooks. */
+export type CompileContext = {
+  analyses: Map<string, Cached>;
+} & (
+  | {
+      markoOpts: AnalysisOpts;
+      legacy?: undefined;
+      /** The Marko source to stop at and print, in place of an analysis. */
+      output?: "source" | "migrate";
+    }
+  | {
+      markoOpts: MarkoOpts;
+      legacy: {
+        createRegistry: CreateRegistry;
+        createOutputMeta(source: MarkoMeta): MarkoMeta;
+        revalidateRead(cached: Cached): boolean;
+        childOptions(opts: FileOpts, filename: string): FileOpts;
+      };
+    }
+);
+
+/** The file options used by both the compiler and Babel plugin. */
 export type FileOpts = t.BabelFile["opts"] & {
-  parserOpts: ParserOptions & {
-    plugins: NonNullable<ParserOptions["plugins"]>;
-    markoOpts: MarkoOpts;
-  };
+  parserOpts: ParserOptions;
   generatorOpts?: object;
-  plugins: unknown[];
-  presets: unknown[];
 };
 
-/** A template as the cache keeps it: all its outputs and the templates loading it
- * read. The Babel file it was analyzed as goes once Babel's caches are cleared. */
-export interface CachedFile extends TemplateFile {
-  ___taglibLookup: TaglibLookup;
-  /** The templates its analysis loaded, by filename. */
-  ___analyzedFiles: Map<string, CachedFile>;
+/** Private to the compiler. A cached template keeps only its analysis. */
+export const compile = Symbol("compile");
+
+export class Analysis {
+  // Set before parsing, after recording the dependencies of a failed lookup.
+  lookup!: TaglibLookup;
+  /** Templates loaded during analysis, with null for a missing template. */
+  analyzedFiles = new Map<string, CachedFile | null>();
 }
 
-/** What the compile pipeline keeps on the Babel file it analyzes or translates a
- * template as, beyond Babel's own. */
-export interface CompileFile extends t.BabelFile {
-  opts: FileOpts;
-  markoOpts: MarkoOpts;
-  /** The program's scope, as on Babel's own `File`. */
-  scope: t.Scope;
-  ___compileStage: CompileStage;
-  ___taglibLookup: TaglibLookup;
-  /** On the file, as the pipeline imports `babel-utils`, whose loaders call it. */
-  ___getMarkoFile: (
-    code: string,
-    fileOpts: FileOpts,
-    markoOpts: MarkoOpts,
-  ) => CachedFile;
-  /** The templates its analysis loaded, by filename. */
-  ___analyzedFiles: Map<string, CachedFile>;
-  /** Those and the ones its translate loads, unset while it is analyzed. */
-  ___loadedFiles: Map<string, CachedFile> | undefined;
-  /** What the translator keeps while it analyzes this file. */
-  ___analysisStates: unknown[] | undefined;
-  /** What the translator keeps while it builds an output from this file. */
-  ___outputStates: unknown[] | undefined;
-  ___hasParseErrors?: boolean;
-  /** The tag hooks of each tag name, as the migrate and transform stages load them. */
-  MIGRATOR_CACHE?: Record<string, HookModule[]>;
-  TRANSFORMER_CACHE?: Record<string, HookModule[]>;
-  buildCodeFrameError(node: t.Node | null | undefined, msg: string): Error;
+export interface FileAnalysis {
+  [compile]: {
+    analysis: Analysis;
+    dependencies: CompileDependencies;
+  };
 }
+
+export type CachedFile = TemplateFile &
+  FileAnalysis & {
+    [compile]: { loadedFiles?: never };
+  };
+
+export class CompileState {
+  analysis: Analysis;
+  context: CompileContext;
+  dependencies!: CompileDependencies;
+  stage: CompileStage;
+  /** Breaks the cycle from the pipeline through babel-utils back to the loader. */
+  load: typeof import("../pipeline").getMarkoFile;
+  /** Translation loads into a copy so the cached analysis stays unchanged. */
+  loadedFiles: Analysis["analyzedFiles"] | undefined;
+  virtualFiles: Map<string, VirtualFile> | undefined;
+  hasParseErrors = false;
+  migrators: Record<string, HookModule[]> | undefined;
+  transformers: Record<string, HookModule[]> | undefined;
+
+  constructor(
+    load: CompileState["load"],
+    context: CompileContext,
+    source?: Analysis,
+  ) {
+    this.context = context;
+    this.load = load;
+    if (source) {
+      this.stage = "translate";
+      this.analysis = source;
+      this.loadedFiles = new Map(source.analyzedFiles);
+    } else {
+      this.stage = "parse";
+      this.analysis = new Analysis();
+    }
+  }
+}
+
+export type CompileFile = t.BabelFile &
+  FileAnalysis & {
+    opts: FileOpts;
+    markoOpts: AnalysisOpts;
+    [compile]: CompileState;
+    buildCodeFrameError(node: t.Node | null | undefined, msg: string): Error;
+  };
 
 /** What the compile pipeline keeps on a tag node, beyond its Babel fields. */
 export type TagNode = t.MarkoTag & {

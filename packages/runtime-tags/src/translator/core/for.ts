@@ -56,7 +56,7 @@ import { translateByTarget } from "../util/visitors";
 import { getBranchWriteReason } from "../util/write-guard";
 import * as writer from "../util/writer";
 
-export default {
+export const { analyze, translate } = {
   analyze(tag) {
     const tagSection = ensureSection(tag);
     const isAttrTag = tag.node.body.attributeTags;
@@ -251,7 +251,6 @@ export default {
       },
     },
   }),
-  parseOptions: { controlFlow: true },
 } as Tag;
 
 function getLoopKeyBinding(

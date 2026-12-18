@@ -8,8 +8,9 @@ interface Guided extends Error {
 }
 
 // The guide an agent-facing surface should carry, or nothing for a human run.
-export function agentFixGuide(translator: unknown) {
-  return isCodingAgent() ? fixGuide(translator) : undefined;
+// A translator request resolves from `from`, as the compile loaded it.
+export function agentFixGuide(translator: unknown, from?: string) {
+  return isCodingAgent() ? fixGuide(translator, from) : undefined;
 }
 
 export default function appendAgentFixGuide<T>(
@@ -57,13 +58,13 @@ function isCodingAgent() {
 
 // Whole-file pointer is intended; do not key this to the diagnostic
 // or add a per-error section anchor.
-function fixGuide(translator: unknown) {
+function fixGuide(translator: unknown, from: string | undefined) {
   // Only resolved specifiers expose a cheat sheet; inline objects (tests,
   // embedders) opt out.
   if (typeof translator !== "string") return undefined;
 
   try {
-    const cheatsheet = tryLoadTranslator(translator)?.cheatsheet;
+    const cheatsheet = tryLoadTranslator(translator, from)?.cheatsheet;
     return cheatsheet
       ? `\n\nFix guide: READ ${cheatsheet} before writing a fix.`
       : undefined;

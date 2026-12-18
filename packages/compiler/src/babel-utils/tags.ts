@@ -1,34 +1,33 @@
-import { basename, dirname, join, relative, resolve, sep } from "path";
+import { dirname, isAbsolute, join, relative, resolve } from "path";
 
-import type { Config, MarkoMeta } from "@marko/compiler";
-import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
-import markoModules from "@marko/compiler/modules";
+import type { TagDefinition } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
+import { CompileDependencies } from "../taglib/dependencies";
+import {
+  getTagDefFile,
+  isNativeTagDef,
+  tagNotFoundMessage,
+} from "../taglib/tag";
 import { buildNodeError } from "../util/build-code-frame";
 import {
+  compile,
   type CachedFile,
   type CompileFile,
-  type FileOpts,
+  type CompileState,
+  type MarkoOpts,
   type TagNode,
 } from "../util/compile-file";
+import { cwd, root } from "../util/environment";
 import { Hash } from "../util/quick-hash";
 import { resolveImport } from "../util/resolve";
 import { diagnosticWarn } from "./diagnostics";
-import { getFile } from "./get-file";
+import { getFile, getPathFile } from "./get-file";
 import { resolveRelativePath } from "./imports";
 import { getTagDefForTagName } from "./taglib";
 
-const { cwd, root } = markoModules;
-const MACRO_IDS_KEY = Symbol();
-const MACRO_NAMES_KEY = "__marko_macro_names__"; // must be a string literal since it is used across compiler stages.
 type TagPath = t.NodePath<t.MarkoTag>;
 type StaticTagPath = t.NodePath<t.MarkoTag & { name: t.StringLiteral }>;
-
-type MacroMeta = MarkoMeta & {
-  [MACRO_IDS_KEY]?: Record<string, string>;
-  [MACRO_NAMES_KEY]?: Record<string, boolean>;
-};
 
 const TRANSPARENT_TAGS = new Set([
   "for",
@@ -45,7 +44,7 @@ export function isNativeTag(path: TagPath) {
   }
 
   const tagDef = getTagDef(path);
-  return !!(tagDef && tagDef.html && !tagDef.template && !tagDef.renderer);
+  return !!tagDef && isNativeTagDef(tagDef);
 }
 
 // Translators ask these of a body's other children too, which have no name,
@@ -68,31 +67,32 @@ export function isTransparentTag(path: TagPath): path is StaticTagPath {
   return t.isStringLiteral(name) && TRANSPARENT_TAGS.has(name.value);
 }
 
-export function registerMacro(path: t.NodePath, name: string) {
-  const { file } = path.hub;
-  const markoMeta = file.metadata.marko as MacroMeta;
-  const macroNames = markoMeta[MACRO_NAMES_KEY];
+// Class macros are registered once during parsing. Only the names survive
+// across outputs, since each translation reserves identifiers in its own scope.
+const MACRO_NAMES = Symbol();
+const MACRO_IDS = Symbol();
+type MacroState = CompileState & {
+  analysis: { [MACRO_NAMES]?: Set<string> };
+  [MACRO_IDS]?: Map<string, string>;
+};
 
-  if (macroNames) {
-    if (macroNames[name]) {
-      diagnosticWarn(path, {
-        label: `A macro with the name "${name}" already exists.`,
-        fix() {
-          findParentTag(path)!.remove();
-        },
-      });
-    }
-    macroNames[name] = true;
-  } else {
-    markoMeta[MACRO_NAMES_KEY] = { [name]: true };
+export function registerMacro(path: t.NodePath, name: string) {
+  const { analysis }: MacroState = getPathFile(path)[compile];
+  const names = (analysis[MACRO_NAMES] ??= new Set());
+  if (names.has(name)) {
+    diagnosticWarn(path, {
+      label: `A macro with the name "${name}" already exists.`,
+      fix() {
+        findParentTag(path)!.remove();
+      },
+    });
   }
+  names.add(name);
 }
 
 export function hasMacro(path: t.NodePath, name: string) {
-  const macroNames = (path.hub.file.metadata.marko as MacroMeta)[
-    MACRO_NAMES_KEY
-  ];
-  return !!(macroNames && macroNames[name]);
+  const { analysis }: MacroState = getPathFile(path)[compile];
+  return !!analysis[MACRO_NAMES]?.has(name);
 }
 
 export function isMacroTag(path: TagPath): path is StaticTagPath {
@@ -101,27 +101,23 @@ export function isMacroTag(path: TagPath): path is StaticTagPath {
 }
 
 export function getMacroIdentifierForName(path: t.NodePath, name: string) {
-  const file = path.hub.file as CompileFile;
+  const file = getPathFile(path);
+  const state: MacroState = file[compile];
 
-  if (file.___compileStage !== "translate") {
+  if (state.stage !== "translate") {
     throw new Error(
       "getMacroIdentifierForName can only be called during the translate phase of the compiler.",
     );
   }
 
-  const markoMeta = file.metadata.marko as MacroMeta;
-  let macroIds = markoMeta[MACRO_IDS_KEY];
-
-  if (!macroIds) {
-    macroIds = markoMeta[MACRO_IDS_KEY] = {} as Record<string, string>;
-
-    for (const macroName in markoMeta[MACRO_NAMES_KEY]) {
-      macroIds[macroName] = file.path.scope.generateUid(macroName);
-    }
+  let ids = state[MACRO_IDS];
+  const names = state.analysis[MACRO_NAMES];
+  if (!ids && names) {
+    ids = state[MACRO_IDS] = new Map();
+    for (const name of names) ids.set(name, file.path.scope.generateUid(name));
   }
 
-  const id = macroIds[name];
-
+  const id = ids?.get(name);
   if (!id) {
     throw new Error(
       "<macro> was added programmatically, but was not registered via the 'registerMacro' api in @marko/compiler/babel-utils.",
@@ -132,9 +128,9 @@ export function getMacroIdentifierForName(path: t.NodePath, name: string) {
 }
 
 export function getMacroIdentifier(path: TagPath) {
-  const file = path.hub.file as CompileFile;
+  const file = getPathFile(path);
 
-  if (file.___compileStage !== "translate") {
+  if (file[compile].stage !== "translate") {
     throw new Error(
       "getMacroIdentifier can only be called during the translate phase of the compiler.",
     );
@@ -160,7 +156,6 @@ export function getTagTemplate(tag: TagPath) {
 }
 
 export function getTagDef(path: TagPath): TagDefinition | null {
-  const { file } = path.hub;
   const node = path.node as TagNode;
   const { name } = node;
 
@@ -170,7 +165,7 @@ export function getTagDef(path: TagPath): TagDefinition | null {
     } else {
       node.tagDef =
         getTagDefForTagName(
-          file,
+          getPathFile(path),
           isAttributeTag(path) ? getFullyResolvedTagName(path) : name.value,
         ) || null;
     }
@@ -272,7 +267,7 @@ export function isLoopTag(path: t.NodePath): path is StaticTagPath {
 }
 
 export function loadFileForTag(tag: TagPath) {
-  const { file } = tag.hub;
+  const file = getPathFile(tag);
   const node = tag.node as TagNode;
   if (node.extra?.tagNameImported) {
     return loadFileForImport(file, node.extra.tagNameImported);
@@ -287,24 +282,34 @@ export function loadFileForTag(tag: TagPath) {
 }
 
 export function loadFileForImport(
-  file: t.BabelFile | TemplateFile,
+  file: CompileFile | CachedFile,
   request: string,
+  importer = file,
 ) {
-  const relativeRequest = resolveImportFrom(file, file.ast.program, request);
+  // Entry translation can load another template's imports. Resolve them
+  // from that template, but keep the reads on the entry's output layer.
+  if (isAbsolute(request) && request.endsWith(".marko"))
+    return resolveMarkoFile(file, request);
+  const relativeRequest = resolveImportFrom(
+    importer,
+    importer.ast.program,
+    request,
+  );
   if (relativeRequest) {
     let filename;
     if (relativeRequest[0] === ".") {
-      filename = resolve(file.filename, "..", relativeRequest);
+      filename = resolve(importer.filename, "..", relativeRequest);
     } else {
       // A package's template, through the file system the compile reads.
       filename = resolveImport(
         getFile().markoOpts.fileSystem,
-        dirname(file.filename),
+        dirname(importer.filename),
         relativeRequest,
+        file[compile].dependencies,
       );
       if (!filename) {
         throw new Error(
-          `Cannot find module '${relativeRequest}' from '${file.filename}'`,
+          `Cannot find module '${relativeRequest}' from '${importer.filename}'`,
         );
       }
     }
@@ -315,45 +320,61 @@ export function loadFileForImport(
 // `file` only says which template imports: what it loads compiles with the options
 // of the file being compiled, and a loaded template loading itself is itself.
 function resolveMarkoFile(
-  file: t.BabelFile | TemplateFile,
+  file: CompileFile | CachedFile,
   filename: string,
 ): CachedFile | undefined {
-  const { opts, markoOpts, ___getMarkoFile } = getFile() as CompileFile;
+  const {
+    opts,
+    [compile]: { load, context },
+  } = getFile();
   if (filename === file.filename) {
-    return "analyzing" in file
-      ? (file as CachedFile)
-      : ___getMarkoFile(file.code, opts, markoOpts);
+    return "analyzing" in file ? file : load(file.code, opts, context);
   }
 
-  // Analysis keeps references into each template it read, so later loads,
-  // translate's included, get that same template rather than a newer cache entry.
-  const { ___analyzedFiles, ___loadedFiles = ___analyzedFiles } =
-    file as CompileFile;
-  const loadedFile = ___loadedFiles.get(filename);
-  if (loadedFile) return loadedFile;
+  // Later loads, translate's included, get the template loaded before (`null`
+  // when not found) rather than a newer cache entry.
+  const {
+    analysis,
+    loadedFiles = analysis.analyzedFiles,
+    dependencies,
+  } = file[compile];
+  const loadedFile = loadedFiles.get(filename);
+  if (loadedFile !== undefined) return loadedFile || undefined;
 
+  let code: string;
   try {
-    const childFile = ___getMarkoFile(
-      markoOpts.fileSystem.readFileSync(filename).toString("utf-8"),
-      createNewFileOpts(opts, filename),
-      markoOpts,
-    );
-
-    ___loadedFiles.set(filename, childFile);
-    // A `Set` while compiling; the compile result lists it.
-    ((file.metadata.marko as { analyzedTags?: Set<string> }).analyzedTags ||=
-      new Set()).add(filename);
-    return childFile;
+    code = CompileDependencies.readTemplate(dependencies, filename);
   } catch (err) {
-    // A file that exists but fails to compile is not a missing tag, so only a
-    // genuinely absent file is swallowed; the child's error surfaces instead.
-    const code = (err as NodeJS.ErrnoException | null | undefined)?.code;
-    if (code !== "ENOENT" && code !== "ENOTDIR") throw err;
+    // Only an absent file is not found; any other read error surfaces.
+    const reason = (err as NodeJS.ErrnoException | null | undefined)?.code;
+    if (reason !== "ENOENT" && reason !== "ENOTDIR") throw err;
+    loadedFiles.set(filename, null);
+    CompileDependencies.addMissing(dependencies, filename);
+    return;
   }
+
+  const plugin = context.legacy;
+  const childOpts = plugin
+    ? plugin.childOptions(opts, filename)
+    : {
+        filename,
+        cwd,
+        parserOpts: opts.parserOpts,
+        sourceMaps: opts.sourceMaps,
+      };
+  const childFile = load(code, childOpts, context);
+  if (!plugin) {
+    CompileDependencies.addImport(
+      dependencies,
+      childFile[compile].dependencies,
+    );
+  }
+  loadedFiles.set(filename, childFile);
+  return childFile;
 }
 
 const idCache = new WeakMap<
-  string[],
+  readonly string[],
   Map<string, { id: string; children: Map<string, number> }>
 >();
 // Percent-encode only what is unsafe in string, URL or filesystem contexts;
@@ -364,19 +385,26 @@ const normalizeTemplateId = (id: string) =>
     unsafeTemplateIdCharReg,
     (ch) => "%" + ch.charCodeAt(0).toString(16),
   );
+type TemplateIdOptions = Partial<
+  Pick<
+    MarkoOpts,
+    "getTemplateId" | "optimize" | "optimizeKnownTemplates" | "root"
+  >
+>;
+
 export function getTemplateId(
-  opts: Config | boolean,
+  opts: TemplateIdOptions | boolean,
   request: string,
   child?: string,
 ) {
   // Callers that predate the config pass `optimize` alone, and a boolean has
   // none of the config's fields.
-  const config = opts as Config;
+  const config = opts as TemplateIdOptions;
   if (!child && config.getTemplateId) {
     return normalizeTemplateId(config.getTemplateId(request));
   }
 
-  const id = normalizeTemplateId(relative(root, request));
+  const id = normalizeTemplateId(relative(config.root || root, request));
 
   if (config.optimize) {
     const { optimizeKnownTemplates } = config;
@@ -397,7 +425,7 @@ export function getTemplateId(
       if (registered) {
         if (child) {
           // Numbered in request order, so the html and dom compiles must share
-          // one `optimizeKnownTemplates` array (as `@marko/vite` does) to agree.
+          // one `optimizeKnownTemplates` array to agree.
           let childId = registered.children.get(child);
           if (childId === undefined) {
             childId = registered.children.size;
@@ -421,27 +449,23 @@ export function getTemplateId(
 }
 
 export function resolveTagImport(path: t.NodePath, request: string) {
-  return resolveImportFrom(path.hub.file, path.node, request);
+  return resolveImportFrom(getPathFile(path), path.node, request);
 }
 
 function resolveImportFrom(
-  file: t.BabelFile | TemplateFile,
+  file: CompileFile | CachedFile,
   node: t.Node,
   request: string,
 ) {
   if (request[0] === "<") {
     const tagName = request.slice(1, -1);
     const tagDef = getTagDefForTagName(file, tagName);
-    const tagEntry = tagDef && (tagDef.renderer || tagDef.template);
+    const tagEntry = tagDef && getTagDefFile(tagDef);
     const relativePath =
       tagEntry && resolveRelativePath(file, tagEntry, tagDef);
 
     if (!relativePath) {
-      throw buildNodeError(
-        file,
-        node,
-        `Unable to find entry point for custom tag <${tagName}>.`,
-      );
+      throw buildNodeError(file, node, tagNotFoundMessage(tagName));
     }
 
     return relativePath;
@@ -450,25 +474,6 @@ function resolveImportFrom(
   if (request.endsWith(".marko")) {
     return resolveRelativePath(file, request);
   }
-}
-
-function createNewFileOpts(opts: FileOpts, filename: string) {
-  const sourceFileName = basename(filename);
-  const sourceRoot = dirname(filename) + sep;
-  const filenameRelative = relative(cwd, filename);
-  return {
-    ...opts,
-    filename,
-    sourceRoot,
-    sourceFileName,
-    filenameRelative,
-    generatorOpts: {
-      ...opts.generatorOpts,
-      filename,
-      sourceRoot,
-      sourceFileName,
-    },
-  };
 }
 
 function encodeTemplateId(id: number, base = 64) {

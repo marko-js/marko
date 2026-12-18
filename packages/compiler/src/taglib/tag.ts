@@ -6,12 +6,22 @@ import type {
   Plugin,
   TagDefinition,
 } from "@marko/compiler/babel-utils";
-import markoModules from "@marko/compiler/modules";
 import type * as t from "@marko/compiler/types";
 import { resolveSync } from "resolve-sync";
 
-import { exists, type FileSystem } from "../util/fs";
-import { mainField, resolveFrom, resolveFS } from "../util/resolve";
+import {
+  load as loadModule,
+  requireExtensions as nodeExtensions,
+  resolve as resolveModule,
+} from "../util/environment";
+import { exists } from "../util/fs";
+import {
+  mainField,
+  resolveFrom,
+  resolveFS,
+  resolveRequire,
+} from "../util/resolve";
+import { LookupDependencies } from "./dependencies";
 import { isProps, type Props } from "./json";
 import type { Taglib } from "./taglib";
 
@@ -22,8 +32,8 @@ type Attribute = Complete<AttributeDefinition>;
 
 /** A compiler plugin, with the path it is required from when it has one. */
 interface Hook<H> {
-  path?: string;
-  hook: H;
+  readonly path?: string;
+  readonly hook: H;
 }
 
 /**
@@ -52,10 +62,10 @@ export function loadTag(
         tag.name = value as string;
         break;
       case "template":
-        tag.template = resolveTemplate(taglib.fs, dirname, value as string);
+        tag.template = resolveTemplate(taglib, dirname, value as string);
         break;
       case "renderer":
-        tag.renderer = resolveRenderer(taglib.fs, dirname, value as string);
+        tag.renderer = resolveRenderer(taglib, dirname, value as string);
         // A `.marko` renderer is the tag's template too.
         if (tag.renderer.endsWith(".marko")) tag.template ||= tag.renderer;
         break;
@@ -74,19 +84,19 @@ export function loadTag(
         tag.parseOptions = value as Tag["parseOptions"];
         break;
       case "parse":
-        tag.parser = toHook<ParsePlugin<t.MarkoTag>>(dirname, value);
+        tag.parser = toHook<ParsePlugin<t.MarkoTag>>(taglib, dirname, value);
         break;
       case "migrate":
-        tag.migrators = addHooks(tag.migrators, dirname, value);
+        tag.migrators = addHooks(tag.migrators, taglib, dirname, value);
         break;
       case "transform":
-        tag.transformers = addHooks(tag.transformers, dirname, value);
+        tag.transformers = addHooks(tag.transformers, taglib, dirname, value);
         break;
       case "analyze":
-        tag.analyzer = toHook<Plugin<t.MarkoTag>>(dirname, value);
+        tag.analyzer = toHook<Plugin<t.MarkoTag>>(taglib, dirname, value);
         break;
       case "translate":
-        tag.translator = toHook<Plugin<t.MarkoTag>>(dirname, value);
+        tag.translator = toHook<Plugin<t.MarkoTag>>(taglib, dirname, value);
         break;
       case "attributes": {
         const attrs = value as Props;
@@ -133,9 +143,46 @@ export function createTemplateTag(
   return tag;
 }
 
+// A package imports its own tags by path. Consumers can install it under different
+// names. Only bind the definitions each lookup actually requests.
+export function bindTag<T extends TagDefinition>(tag: T, taglib: Taglib): T {
+  const bound: T = Object.create(TagDef.prototype);
+  Object.assign(bound, tag);
+  bound.taglibId = taglib.id;
+  bound.packageName = taglib.packageName;
+  bound.packageRoot = taglib.packageName ? taglib.owner!.dir : undefined;
+  if (tag.nestedTags) {
+    bound.nestedTags = {};
+    for (const name in tag.nestedTags) {
+      bound.nestedTags[name] = bindTag(tag.nestedTags[name], taglib);
+    }
+  }
+  return bound;
+}
+
 /** Whether a tag is defined (and so replaces one further away) rather than extended. */
 export function definesTag(tag: TagDefinition) {
   return !!(tag.template || tag.renderer || tag.html);
+}
+
+/** Whether a tag is a native element, which no file renders. */
+export function isNativeTagDef(tag: TagDefinition) {
+  return !!(tag.html && !tag.template && !tag.renderer);
+}
+
+/** What using a tag imports: its template, else a Class API tag's renderer. */
+export function getTagDefFile(tag: TagDefinition) {
+  return tag.template || tag.renderer;
+}
+
+export function hasHooks(tag: TagDefinition) {
+  return !!(
+    tag.translator ||
+    tag.analyzer ||
+    tag.parser ||
+    tag.migrators ||
+    tag.transformers
+  );
 }
 
 /**
@@ -184,33 +231,31 @@ export function createAttribute(name: string): Attribute {
   };
 }
 
-/** A plugin hook, required from its path on first use. */
-export function toHook<H>(dirname: string, value: unknown): Hook<H> {
-  if (typeof value === "string") {
-    const path =
-      value[0] === "."
-        ? markoModules.tryResolve(value, dirname) || value
-        : value;
-    return {
-      path,
-      get hook() {
-        return markoModules.require(path) as H;
-      },
-    };
-  }
-
-  return { hook: value as H };
+/**
+ * A plugin hook, loaded on first use: a translator's taglib names it by an id its `load` gives,
+ * a taglib file by its module (`./hook`, `pkg/hook`), resolved from `dirname` as it would import it.
+ */
+export function toHook<H>(
+  taglib: Taglib,
+  dirname: string,
+  value: unknown,
+): Hook<H> {
+  if (typeof value !== "string") return { hook: value as H };
+  return taglib.load
+    ? new LoadedHook<H>(taglib.load, value)
+    : new ModuleHook<H>(value, dirname, taglib);
 }
 
 export function addHooks<H>(
   hooks: Hook<H>[] | undefined,
+  taglib: Taglib,
   dirname: string,
   value: unknown,
 ) {
   if (Array.isArray(value)) {
-    for (const item of value) hooks = addHooks(hooks, dirname, item);
+    for (const item of value) hooks = addHooks(hooks, taglib, dirname, item);
   } else {
-    (hooks ||= []).push(toHook(dirname, value));
+    (hooks ||= []).push(toHook(taglib, dirname, value));
   }
   return hooks;
 }
@@ -318,7 +363,7 @@ function createTag(name: string, filePath: string, taglib: Taglib): Tag {
     filePath,
     taglib.id,
     taglib.packageName,
-    taglib.packageRoot,
+    taglib.packageName ? taglib.owner!.dir : undefined,
   );
 }
 
@@ -432,9 +477,86 @@ function mergeObjects<T extends object>(
   return base && ext ? { ...base, ...ext } : base || ext;
 }
 
-function resolveTemplate(fs: FileSystem, dirname: string, value: string) {
+// A hook its translator loads: none of a compile's inputs, it has no path.
+class LoadedHook<H> implements Hook<H> {
+  readonly #load: (id: string) => unknown;
+  readonly #id: string;
+  #hook: H | undefined;
+
+  constructor(load: (id: string) => unknown, id: string) {
+    this.#load = load;
+    this.#id = id;
+  }
+
+  get hook(): H {
+    if (this.#hook === undefined) {
+      const hook = this.#load(this.#id) as H | undefined;
+      if (!hook) {
+        throw new Error(
+          `The translator's \`load\` gives no hook for "${this.#id}".`,
+        );
+      }
+      this.#hook = hook;
+    }
+    return this.#hook;
+  }
+}
+
+// A compile records a hook's module as read only from a taglib file.
+class ModuleHook<H> implements Hook<H> {
+  readonly #request: string;
+  readonly #from: string;
+  readonly #recorded: boolean;
+  #deps: LookupDependencies | undefined;
+  #path: string | undefined;
+
+  constructor(request: string, from: string, taglib: Taglib) {
+    this.#request = request;
+    this.#from = from;
+    this.#recorded = nodePath.isAbsolute(taglib.filePath);
+    this.#deps = taglib.deps;
+  }
+
+  get path() {
+    if (this.#recorded) {
+      try {
+        return this.#resolve();
+      } catch {
+        // It has no file to record yet. The stage that loads it reports why.
+      }
+    }
+  }
+
+  get hook(): H {
+    return loadModule(this.#resolve()) as H;
+  }
+
+  #resolve() {
+    if (this.#path) return this.#path;
+    try {
+      return (this.#path = resolveModule(this.#request, this.#from));
+    } catch (error) {
+      // Node reports no candidates. Record the missing paths once for a watcher's retry.
+      const deps = this.#deps;
+      if (deps) {
+        this.#deps = undefined;
+        resolveRequire(
+          LookupDependencies.getState(deps).fs,
+          this.#from,
+          this.#request,
+          deps,
+        );
+      }
+      throw error;
+    }
+  }
+}
+
+// Only whether it exists matters to the lookup; a compile of it reads it.
+function resolveTemplate(taglib: Taglib, dirname: string, value: string) {
   const path = nodePath.resolve(dirname, value);
-  if (!exists(fs, path)) {
+  if (taglib.deps) LookupDependencies.addFound(taglib.deps, path);
+  if (!exists(taglib.fs, path)) {
     throw new Error(`Template at path "${path}" does not exist.`);
   }
   return path;
@@ -442,27 +564,28 @@ function resolveTemplate(fs: FileSystem, dirname: string, value: string) {
 
 // A relative renderer resolves through the compile's file system, trying the
 // extensions `require` loads, then `.marko`.
-function resolveRenderer(fs: FileSystem, dirname: string, value: string) {
+function resolveRenderer(taglib: Taglib, dirname: string, value: string) {
   if (value[0] !== ".") return value;
 
   return (
     resolveSync(value, {
-      from: resolveFrom(fs, dirname),
+      from: resolveFrom(taglib.fs, dirname),
       exts: requireExtensions(),
       fields: mainField,
       silent: true,
-      fs: resolveFS(fs),
+      fs: resolveFS(taglib.fs, taglib.deps),
     }) || value
   );
 }
 
 // Read each time, since more can be registered.
 function requireExtensions() {
-  const { extensions = defaultExtensions } =
-    markoModules.require as typeof markoModules.require & {
-      extensions?: Record<string, unknown>;
-    };
+  const extensions = nodeExtensions() || defaultExtensions;
   const exts = Object.keys(extensions);
   if (!(".marko" in extensions)) exts.push(".marko");
   return exts;
+}
+
+export function tagNotFoundMessage(tagName: string) {
+  return `Unable to find entry point for custom tag <${tagName}>.`;
 }

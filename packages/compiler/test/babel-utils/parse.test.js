@@ -6,9 +6,10 @@ import {
   parseTemplateLiteral,
 } from "@marko/compiler/babel-utils";
 
-// Only the source, the parser options and the metadata the line index is
-// cached on are read.
+import { compile } from "../../src/util/compile-file";
+
 const file = {
+  [compile]: { hasParseErrors: false },
   code: "<div/>",
   opts: { parserOpts: {} },
   metadata: { marko: {} },

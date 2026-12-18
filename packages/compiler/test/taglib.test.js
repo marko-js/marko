@@ -72,6 +72,8 @@ describe("compiler/taglib", () => {
 
     it("takes a taglib by module id", () =>
       assert.equal(run({ CASE: "register-by-module" }), true));
+    it("loads bare JSON modules outside a virtual template filesystem", () =>
+      assert.equal(run({ CASE: "register-with-virtual-fs" }), true));
   });
 
   it("extends a native tag with a registered one", () =>

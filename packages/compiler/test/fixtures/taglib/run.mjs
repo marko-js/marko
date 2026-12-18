@@ -1,4 +1,4 @@
-import { taglib } from "@marko/compiler";
+import { configure, taglib } from "@marko/compiler";
 
 // Empty on both halves of what a translator owes the lookup, so what comes
 // back is only the built-in and registered taglibs.
@@ -25,6 +25,12 @@ const cases = {
   "register-commented-file": () => {
     taglib.register(`${process.cwd()}/commented/marko.json`);
     write(!!taglib.buildLookup(process.cwd(), emptyTranslator).getTag("probe-commented"));
+  },
+
+  "register-with-virtual-fs": () => {
+    configure({fileSystem: {readFileSync() { throw new Error("virtual files only"); }}});
+    taglib.register("@marko/compiler/test/fixtures/taglib/local/marko.json");
+    write(true);
   },
 
   "register-by-module": () => {

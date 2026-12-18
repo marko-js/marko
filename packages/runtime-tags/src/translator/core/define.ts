@@ -18,7 +18,6 @@ import {
   mergeTagReferences,
 } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import runtimeInfo from "../util/runtime-info";
 import {
   ensureSection,
   ensureBodySection,
@@ -45,7 +44,7 @@ declare module "@marko/compiler/dist/types" {
   }
 }
 
-export default {
+export const { analyze, translate } = {
   analyze(tag: t.NodePath<t.MarkoTag>) {
     assertNoArgs(tag);
     assertHasVar(tag);
@@ -188,5 +187,4 @@ export default {
       }
     },
   },
-  types: runtimeInfo.name + "/tags/define.d.marko",
 } as Tag;

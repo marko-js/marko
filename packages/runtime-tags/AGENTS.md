@@ -11,7 +11,7 @@ Published as `marko@6` and `@marko/runtime-tags`. Contains both the runtime and 
 | `src/html/`       | SSR runtime: streaming writer, value serializer, resume boilerplate                                                    |
 | `src/translator/` | Babel translator: `core/` (built-in tags), `visitors/` (per AST node), `util/` (analysis), `interop/` (Marko 5 compat) |
 
-Entries: `src/dom.ts`, `src/html.ts` (the runtimes, each built optimized into `dist/` and debug into `dist/debug/`), `src/translator/index.ts`. Type stubs for core tags: `tags/*.d.marko`.
+Entries: `src/dom.ts`, `src/html.ts` (the runtimes, each built optimized into `dist/` and debug into `dist/debug/`), and `src/translator/index.ts`. The translator's index is data alone (its core taglib, each hook an id, and `getRuntimeEntryFiles`); its `load` requires `translator/compile.ts`, which gives the visitors, the core tags' hooks, the entry builder and the interop's merge by id, on first use, so looking tags up (editors, type generation) loads no Babel. A browser bundler follows its `require("./compile")`, so there is no browser entry. Type stubs for core tags: `tags/*.d.marko`.
 
 ## Architecture
 
@@ -47,10 +47,10 @@ The compiler phase contract is strict:
 | `analyze`   | Annotate the AST, usually via `node.extra`, and compute output-neutral graph data: bindings, signals, ids, reasons.                |
 | `translate` | Convert Marko to JavaScript for the configured `dom` or `html` output.                                                             |
 
-Everything through `analyze` is cached and reused across outputs. Therefore:
+Everything through `analyze` is cached and reused across outputs. `getOutputOptions()` is available during translation and entry generation. The `entry` builder reads the cached template directly and returns statements for a fresh server, client or load module. Only ordinary template translation walks a clone.
 
 - Mutating AST structure during `analyze` is an anti-pattern; perform reshaping in pre-analyze.
-- Analyze records facts about the template, never nodes. Never retain an AST node or `NodePath` across phases, including in `node.extra` (or program extra/`Section`/`Binding` fields): the analyzed AST is cached and `t.cloneNode`d per output, so a stored node points at the cache while translate walks a clone, and reads go stale and identity checks fail silently. `Section`s and `Binding`s are shared by reference across clones, while each `node.extra` is shallow-copied per clone: its fields still point at the analysis's `Section`s, `Binding`s and extras (never the clone's own), and a write to it while translating stays in that output. Record flags, ids, and references to `Section`s, `Binding`s and other extras there, and resolve current nodes within the current phase. A fact about a child whose metadata does not exist yet is flagged from an analyze `exit` hook (children are analyzed by then), not by storing the child node.
+- Analyze records facts about the template, never nodes. Never retain an AST node or `NodePath` across phases, including in `node.extra` (or program extra/`Section`/`Binding` fields): the analyzed AST is cached and `t.cloneNode`d for template translation, so a stored node points at the cache while translate walks a clone, and reads go stale and identity checks fail silently. `Section`s and `Binding`s are shared by reference across clones, while each `node.extra` is shallow-copied per clone: its fields still point at the analysis's `Section`s, `Binding`s and extras (never the clone's own), and a write to it while translating stays in that output. Record flags, ids, and references to `Section`s, `Binding`s and other extras there, and resolve current nodes within the current phase. A fact about a child whose metadata does not exist yet is flagged from an analyze `exit` hook (children are analyzed by then), not by storing the child node.
 - Never make output-specific decisions before `translate`. Branch on `dom`/`html` only while translating.
 - Reach the current compilation through `getFile()`/`getProgram()` (from `@marko/compiler/babel-utils`), never `path.hub.file`: the hub chain re-derives what the compile state already tracks and reads inconsistently across contexts. There are currently zero `hub.file` uses in the translator; keep it that way.
 - `file.metadata.marko` is public compiler output (returned from the top-level compile APIs): never route internal channels through it. Internal analyze products belong on the extras shell (program extra, `Section`, `Binding`); metadata carries only deliberately public facts.
@@ -138,7 +138,7 @@ To add a fixture: create the dir + `template.marko` (+ `test.ts` with steps exer
 
 **New/changed core tag**:
 
-1. `translator/core/<tag>.ts`, registered in `core/index.ts`, with an entry in `util/tag-facts.ts` (a missing one fails only `pnpm run build`).
+1. `translator/core/<tag>.ts`, exporting its hooks by name; listed in `compile.ts` and registered in `core/index.ts` (its data, and each hook as `hook("<tag>", "<hook>")`), with an entry in `util/tag-facts.ts` (a missing one fails only `pnpm run build`).
 2. A tag with input declares `types: runtimeInfo.name + "/tags/<tag>.d.marko"` and ships that stub (`if`/`for`/`return` and statement tags are typed by `@marko/language-tools`). Update the stub whenever the tag's attributes, value or `<return>` change: editors and `mtc` check against it, and no fixture does.
 3. Runtime helpers in `src/dom/` / `src/html/`, exported from `src/dom.ts` / `src/html.ts`; add to `util/runtime.ts` lists as needed.
 4. Several small fixtures covering static values, dynamic updates, nesting, and interaction with `<for>`/`<if>`.

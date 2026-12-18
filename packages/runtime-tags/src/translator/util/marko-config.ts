@@ -3,14 +3,25 @@ import {
   getTemplateId,
   type TemplateFile,
 } from "@marko/compiler/babel-utils";
+import { getOutputOptions } from "@marko/compiler/internal/translator";
 import type * as t from "@marko/compiler/types";
 
+import { getIdError } from "../../common/errors";
+
+export function validateRuntimeId() {
+  const { runtimeId } = getMarkoOpts();
+  if (runtimeId) {
+    const error = getIdError("runtimeId", runtimeId);
+    if (error) throw getFile().path.buildCodeFrameError(error);
+  }
+}
+
 export function isOutputHTML() {
-  return getMarkoOpts().output === "html";
+  return getOutputOptions().output === "html";
 }
 
 export function isOutputDOM() {
-  return getMarkoOpts().output === "dom";
+  return getOutputOptions().output === "dom";
 }
 
 export function getMarkoOpts() {

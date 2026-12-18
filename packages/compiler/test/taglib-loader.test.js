@@ -1,10 +1,43 @@
 import assert from "assert/strict";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
+import v8 from "node:v8";
+import vm from "node:vm";
 
-import { compileSync, taglib } from "@marko/compiler";
+import {
+  compileFileSync,
+  compileSync,
+  configure,
+  taglib,
+} from "@marko/compiler";
+import { getFile } from "@marko/compiler/babel-utils";
+import {
+  CompileError,
+  Compiler,
+  forEachDependency,
+} from "@marko/compiler/core";
+import {
+  addFileDependency,
+  getSupportingFiles,
+} from "@marko/compiler/internal/translator";
+import {
+  getInstallStatePaths,
+  matchSupportingFiles,
+} from "@marko/compiler/project";
 import * as runtimeTagsTranslator from "@marko/runtime-tags/translator";
+
+import { createRegistry } from "../src/legacy/registry";
+import { CompileDependencies, stateOf } from "../src/taglib/dependencies";
+import { getRegistry } from "../src/taglib/index";
+import { compile as compileState } from "../src/util/compile-file";
+
+const classAPITranslator = createRequire(
+  new URL("../../runtime-class/package.json", import.meta.url),
+)("marko/translator");
+v8.setFlagsFromString("--expose-gc");
+const gc = vm.runInNewContext("gc");
 
 // Every case writes its own project in a fresh directory.
 let dir;
@@ -16,9 +49,9 @@ const classTranslator = {
   classTaglibs: true,
 };
 
-function write(files) {
+function write(files, root = dir) {
   for (const rel in files) {
-    const file = path.join(dir, rel);
+    const file = path.join(root, rel);
     const data = files[rel];
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(
@@ -28,11 +61,47 @@ function write(files) {
   }
 }
 
+// Force a distinct timestamp even on file systems with coarse resolution.
+let clock = Date.now();
+function writeChanged(files) {
+  const changed = [];
+  for (const rel in files) {
+    changed.push(file(rel));
+    for (let at = path.dirname(file(rel)); ; at = path.dirname(at)) {
+      changed.push(at);
+      if (fs.existsSync(at)) break;
+    }
+  }
+  write(files);
+  const at = new Date((clock += 1000));
+  for (const changedPath of changed) fs.utimesSync(changedPath, at, at);
+  clock += 1000;
+}
+
 const lookup = (rel = "", translator = tagsTranslator) =>
   taglib.buildLookup(path.join(dir, rel), translator);
 const template = (rel) =>
   lookup(path.dirname(rel)).getTag(path.basename(rel))?.template;
 const file = (rel) => path.join(dir, rel);
+// What a directory's lookup read, with every tag in reach loaded so it is the same whichever
+// were used first; `onError` hears the lookup failing to build, which still counts its reads.
+function lookupDependencies(dirname, translator, onError, fileSystem = fs) {
+  taglib.buildLookup(dirname, translator, onError, fileSystem).getTagsSorted();
+  return getRegistry(translator, fileSystem, createRegistry).dependencies(
+    dirname,
+  );
+}
+// The paths `deps` lists, by kind, as a tool visits them: one handle's, or several's, each
+// layer they share once.
+function listed(deps, seen = new WeakSet()) {
+  const paths = { file: [], missing: [], directory: [] };
+  for (const one of Array.isArray(deps) ? deps : [deps]) {
+    forEachDependency(one, (p, kind) => paths[kind].push(p), seen);
+  }
+  return paths;
+}
+// Whether a path is in, or is, a `node_modules` folder.
+const installed = (p) => /[\\/]node_modules(?:[\\/]|$)/.test(p);
 
 describe("compiler/taglib-loader", () => {
   beforeEach(() => {
@@ -404,6 +473,98 @@ describe("compiler/taglib-loader", () => {
       );
     });
 
+    it("requires a hook named by its package from the taglib declaring it, on first use", () => {
+      write({
+        "marko.json": {
+          translate: "hook-pkg/translate",
+          "<hooked>": { analyze: "hook-pkg" },
+        },
+        "node_modules/hook-pkg/package.json": {
+          name: "hook-pkg",
+          exports: { ".": "./index.js", "./translate": "./translate.js" },
+        },
+        "node_modules/hook-pkg/index.js":
+          "globalThis.hookPkgLoads = (globalThis.hookPkgLoads || 0) + 1;\nexports.enter = () => {};\n",
+        "node_modules/hook-pkg/translate.js": "module.exports = {};\n",
+      });
+      const tags = lookup();
+      const { analyzer } = tags.getTag("hooked");
+      assert.deepEqual(
+        [tags.translators[0].path, analyzer.path],
+        [
+          file("node_modules/hook-pkg/translate.js"),
+          file("node_modules/hook-pkg/index.js"),
+        ],
+      );
+      assert.equal(globalThis.hookPkgLoads, undefined);
+      assert.equal(typeof analyzer.hook.enter, "function");
+      assert.equal(analyzer.hook, analyzer.hook);
+      assert.equal(globalThis.hookPkgLoads, 1);
+      const previous = analyzer.hook;
+      delete createRequire(import.meta.url).cache[analyzer.path];
+      assert.notEqual(analyzer.hook, previous);
+      delete globalThis.hookPkgLoads;
+    });
+
+    it("loads a hook a translator's taglib names by id through the taglib's loader, on first use", () => {
+      const loads = [];
+      const hook = { enter() {} };
+      const load = (id) => (
+        loads.push(id),
+        id === "core-tag:translate" && hook
+      );
+      const translator = {
+        taglibs: [
+          [
+            "my-core",
+            { "<core-tag>": { translate: "core-tag:translate" } },
+            load,
+          ],
+        ],
+        tagDiscoveryDirs: ["tags"],
+      };
+      const tag = lookup("", translator).getTag("core-tag");
+      assert.deepEqual(loads, []);
+      // A translator's own hooks are none of a compile's inputs.
+      assert.equal(tag.translator.path, undefined);
+      assert.equal(tag.translator.hook, hook);
+      assert.equal(tag.translator.hook, hook);
+      assert.deepEqual(loads, ["core-tag:translate"]);
+    });
+
+    it("keeps installed directory hooks with the translator that loads them", () => {
+      write({
+        "node_modules/ui/tags/card/marko-tag.json": { translate: "render" },
+      });
+      const id = file("node_modules/ui/marko.json");
+      for (const hook of [{ enter() {} }, { exit() {} }]) {
+        const tag = lookup("", {
+          taglibs: [[id, { "tags-dir": "./tags" }, () => hook]],
+          tagDiscoveryDirs: [],
+          classTaglibs: true,
+        }).getTag("card");
+        assert.equal(tag.translator.hook, hook);
+      }
+    });
+
+    it("names a hook id a translator's loader gives nothing for", () => {
+      const translator = {
+        taglibs: [
+          [
+            "my-core",
+            { "<core-tag>": { translate: "core-tag:transalte" } },
+            () => undefined,
+          ],
+        ],
+        tagDiscoveryDirs: ["tags"],
+      };
+      const tag = lookup("", translator).getTag("core-tag");
+      assert.throws(
+        () => tag.translator.hook,
+        /no hook for "core-tag:transalte"/,
+      );
+    });
+
     it("finds a tag named with a colon, and a nested tag by its parent's name", () => {
       write({
         "marko.json": {
@@ -467,6 +628,23 @@ describe("compiler/taglib-loader", () => {
           file("src/marko.json"),
         ]),
       );
+    });
+
+    it("keeps the Tags API for discovered directories also listed by an installed package", () => {
+      write({
+        "node_modules/kit/package.json": { name: "kit" },
+        "node_modules/kit/marko.json": {
+          "tags-dir": ["./src/tags", "./src/tags/icon/tags"],
+        },
+        "node_modules/kit/src/tags/icon/index.marko": "<div/>",
+        "node_modules/kit/src/tags/icon/tags/small.marko": "<span/>",
+      });
+      const template = file("node_modules/kit/src/tags/icon/index.marko");
+      const { meta } = compileFileSync(template, {
+        translator: classAPITranslator,
+      });
+      assert.equal(meta.api, "tags");
+      assert.deepEqual(meta.watchFiles, [file("node_modules/kit/marko.json")]);
     });
 
     it("reports its discovery dir alone though an import has a tags-dir", () => {
@@ -645,25 +823,94 @@ describe("compiler/taglib-loader", () => {
       assert.deepEqual(lookup().watchFiles, []);
     });
 
+    it("reads an installed tags directory once while keeping each lookup's tag identity", () => {
+      const pkg = file("node_modules/alias");
+      const definition = path.join(pkg, "src/components/card/marko-tag.json");
+      write({
+        "package.json": { name: "app", dependencies: { alias: "*" } },
+        "node_modules/alias/package.json": { name: "real-name" },
+        "node_modules/alias/marko.json": {
+          "taglib-id": "cards",
+          "tags-dir": "./src/components",
+        },
+        "node_modules/alias/src/components/card/index.marko": "",
+        "node_modules/alias/src/components/card/marko-tag.json": {
+          name: "product-card",
+          "@title": "string",
+          "<action>": {},
+        },
+      });
+      for (const first of [dir, pkg]) {
+        const reads = [];
+        const fs = recordingFS(reads);
+        const get = (root) =>
+          taglib
+            .buildLookup(root, classTranslator, undefined, fs)
+            .getTag("product-card");
+        get(first);
+        const installed = get(dir);
+        const local = get(pkg);
+        const discovered = get(path.join(pkg, "src/components"));
+        assert.equal(installed.packageName, "alias");
+        assert.equal(installed.packageRoot, pkg);
+        assert.equal(installed.taglibId, "cards");
+        assert.equal(local.packageName, undefined);
+        assert.equal(local.packageRoot, undefined);
+        assert.equal(local.taglibId, "cards");
+        assert.equal(discovered.taglibId, path.join(pkg, "src/components"));
+        assert.equal(
+          discovered.nestedTags.action.taglibId,
+          discovered.taglibId,
+        );
+        assert.equal(installed.nestedTags.action.packageName, "alias");
+        assert.equal(local.nestedTags.action.packageName, undefined);
+        assert.equal(local.getAttribute("title").name, "title");
+        assert.equal(installed.template, local.template);
+        assert.equal(
+          reads.filter(([kind, path]) => kind === "read" && path === definition)
+            .length,
+          1,
+        );
+        const tags = taglib.buildLookup(dir, tagsTranslator, undefined, fs);
+        assert.equal(tags.getTag("product-card").nestedTags, undefined);
+      }
+    });
+
     it("reads peer and dev dependencies too, each package once", () => {
       write({
         "package.json": {
           name: "app",
-          dependencies: { both: "*" },
+          dependencies: { both: "*", dep: "*" },
           peerDependencies: { peer: "*", both: "*" },
-          devDependencies: { dev: "*", both: "*" },
+          devDependencies: { dev: "*", both: "*", dep: "*", peer: "*" },
         },
         "node_modules/peer/marko.json": { "<peer-tag>": { html: true } },
         "node_modules/dev/marko.json": { "<dev-tag>": { html: true } },
         "node_modules/both/marko.json": { transform: "./t.js" },
         "node_modules/both/t.js": "",
+        "node_modules/dep/marko.json": {},
       });
-      const tags = lookup();
+      const reads = [];
+      const tags = taglib.buildLookup(
+        dir,
+        tagsTranslator,
+        undefined,
+        recordingFS(reads),
+      );
       assert.ok(tags.getTag("peer-tag"));
       assert.ok(tags.getTag("dev-tag"));
       assert.deepEqual(
         tags.transformers.map((hook) => hook.path),
         [file("node_modules/both/t.js")],
+      );
+      assert.deepEqual(
+        reads
+          .filter(([kind, p]) => kind === "read" && p.endsWith("marko.json"))
+          .map(([, p]) => p)
+          .sort(),
+        ["both", "dep", "dev", "peer"].map((name) =>
+          file(`node_modules/${name}/marko.json`),
+        ),
       );
     });
 
@@ -1204,7 +1451,7 @@ describe("compiler/taglib-loader", () => {
   });
 
   describe("errors", () => {
-    it("hands a broken marko.json to onError, and reads it again once fixed", () => {
+    it("hands a broken marko.json to onError, and reads it again once told it is fixed", () => {
       write({ "marko.json": "{ BAD JSON", "tags/tag-a.marko": "" });
       const errors = [];
       const broken = taglib.buildLookup(dir, tagsTranslator, (err) =>
@@ -1214,7 +1461,10 @@ describe("compiler/taglib-loader", () => {
       assert.ok(broken.getTag("div"));
       assert.equal(broken.getTag("tag-a"), undefined);
 
+      // Failed until what it read changes, as a lookup that built is kept.
       write({ "marko.json": {} });
+      assert.throws(lookup, /Unable to parse JSON file at path/);
+      stateOf(fs).invalidate([file("marko.json")]);
       assert.equal(template("tag-a"), file("tags/tag-a.marko"));
     });
 
@@ -1331,4 +1581,1938 @@ describe("compiler/taglib-loader", () => {
       assert.equal(template("src/tag-b"), file("tags/tag-b.marko"));
     });
   });
+
+  describe("supporting files", () => {
+    const classKinds = [
+      "style",
+      "component",
+      "component-browser",
+      "browser.json",
+    ];
+    // A template's supporting files, its directory listing `entries` in the order given.
+    const supportingFiles = (name, entries, kinds = classKinds) =>
+      matchSupportingFiles(file(name), entries, kinds, "class");
+
+    it("only allows a bare style beside template.marko for Class", () => {
+      assert.deepEqual(
+        matchSupportingFiles(
+          file("template.marko"),
+          ["style.css"],
+          ["style"],
+          "tags",
+        ),
+        {},
+      );
+      assert.deepEqual(
+        matchSupportingFiles(
+          file("index.marko"),
+          ["browser.json.bak"],
+          ["browser.json"],
+          "class",
+        ),
+        {},
+      );
+    });
+
+    it("finds an index or template entry's by kind alone, and any template's after its name", () => {
+      const entries = [
+        "style.css",
+        "component.js",
+        "page.style.css",
+        "page.component.js",
+        "index.component-browser.js",
+        "template.browser.json",
+      ];
+      assert.deepEqual(supportingFiles("index.marko", entries), {
+        style: "style.css",
+        component: "component.js",
+        "component-browser": "index.component-browser.js",
+      });
+      assert.deepEqual(supportingFiles("template.marko", entries), {
+        style: "style.css",
+        component: "component.js",
+        "browser.json": "template.browser.json",
+      });
+      assert.deepEqual(supportingFiles("page.marko", entries), {
+        style: "page.style.css",
+        component: "page.component.js",
+      });
+      assert.deepEqual(supportingFiles("page", entries), {
+        style: "page.style.css",
+        component: "page.component.js",
+      });
+      assert.deepEqual(
+        supportingFiles("page.marko", ["pages.style.css", "page-style.css"]),
+        {},
+      );
+    });
+
+    it("takes the first of each kind in sorted order, however listed", () => {
+      assert.deepEqual(
+        supportingFiles("index.marko", [
+          "style.less",
+          "index.component.js",
+          "style.css",
+          "component.ts",
+          "index.style.css",
+        ]),
+        { style: "index.style.css", component: "component.ts" },
+      );
+    });
+
+    it("tells a component from a split component", () => {
+      assert.deepEqual(
+        supportingFiles("page.marko", ["page.component-browser.js"]),
+        {
+          "component-browser": "page.component-browser.js",
+        },
+      );
+      assert.deepEqual(supportingFiles("page.marko", ["page.component.js"]), {
+        component: "page.component.js",
+      });
+    });
+
+    it("leaves arc flags out of a template's name", () => {
+      const entries = ["page.style.css", "page.en.style.css", "style.css"];
+      assert.deepEqual(supportingFiles("page[mobile].marko", entries), {
+        style: "page.style.css",
+      });
+      assert.deepEqual(supportingFiles("page[mobile].en.marko", entries), {
+        style: "page.en.style.css",
+      });
+      assert.deepEqual(supportingFiles("index[mobile].marko", entries), {
+        style: "style.css",
+      });
+    });
+
+    it("takes one extension of any word characters, and none after a kind's own", () => {
+      assert.deepEqual(
+        supportingFiles("page.marko", [
+          "page.style",
+          "page.style.",
+          "page.style.c-ss",
+          "page.style.module.css",
+          "page.styles.css",
+          "page.style.scss",
+        ]),
+        { style: "page.style.scss" },
+      );
+      assert.deepEqual(
+        supportingFiles("index.marko", [
+          "browser.js",
+          "browser.json.bak",
+          "browser.json",
+        ]),
+        { "browser.json": "browser.json" },
+      );
+    });
+
+    it("finds only the kinds asked for", () => {
+      assert.deepEqual(
+        supportingFiles(
+          "index.marko",
+          ["style.css", "component.js"],
+          ["style"],
+        ),
+        { style: "style.css" },
+      );
+    });
+
+    it("records a compile's listing, which a file of a kind it asks for changes", () => {
+      write({
+        "marko.json": { transform: "./find.js" },
+        "find.js":
+          "module.exports = { Program() { globalThis.findSupportingFiles(); } };\n",
+        "src/index.marko": "<div/>\n",
+      });
+      const found = [];
+      globalThis.findSupportingFiles = () =>
+        found.push(
+          getSupportingFiles(file("src/index.marko"), ["component"], "tags"),
+        );
+      const cache = new Map();
+      const compile = () =>
+        compileSync("<div/>\n", file("src/index.marko"), {
+          translator: runtimeTagsTranslator,
+          writeVersionComment: false,
+          cache,
+        });
+      try {
+        compile();
+        write({ "src/notes.txt": "" });
+        assert.deepEqual(stateOf(fs).invalidate([file("src/notes.txt")]), []);
+        // Looked for by the transform alone, as the translator looks for a style.
+        write({ "src/component.js": "" });
+        assert.deepEqual(stateOf(fs).invalidate([file("src/component.js")]), [
+          file("src/index.marko"),
+        ]);
+        compile();
+      } finally {
+        delete globalThis.findSupportingFiles;
+      }
+      assert.deepEqual(found, [{}, { component: "component.js" }]);
+    });
+  });
+
+  describe("dependencies", () => {
+    const compile = (rel, output = "html", inCache = cache) =>
+      compileSync(fs.readFileSync(file(rel), "utf8"), file(rel), {
+        translator: runtimeTagsTranslator,
+        output,
+        errorRecovery: true,
+        writeVersionComment: false,
+        cache: inCache,
+      });
+    // As a bundler compiles, throwing for an error.
+    const compileStrict = (rel, output = "html") =>
+      compileSync(fs.readFileSync(file(rel), "utf8"), file(rel), {
+        translator: runtimeTagsTranslator,
+        output,
+        writeVersionComment: false,
+        cache,
+      });
+    let cache;
+    beforeEach(() => {
+      cache = new Map();
+    });
+
+    it("gives integrations that predate dependencies the files and templates main did", () => {
+      write({
+        "marko.json": { "<tag-b>": { template: "./tag-b.marko" } },
+        "tag-b.marko": "<return=1/>\n",
+        "src/tags/tag-a.marko": "<return=1/>\n",
+        "src/tags/tag-c/index.marko": "<return=1/>\n",
+        "src/tags/tag-c/marko-tag.json": { template: "./index.marko" },
+        "src/page.marko": "<tag-a/x/>\n<tag-b/y/>\n<tag-c/z/>\n",
+      });
+      const { meta } = compile("src/page.marko");
+      // Its lookups' `marko.json` files and the `marko-tag.json` of each tag
+      // it used, not their tags dirs or other tags.
+      assert.deepEqual(meta.watchFiles.sort(), [
+        file("marko.json"),
+        file("src/tags/tag-c/marko-tag.json"),
+      ]);
+      assert.deepEqual(meta.analyzedTags.sort(), [
+        file("src/tags/tag-a.marko"),
+        file("src/tags/tag-c/index.marko"),
+        file("tag-b.marko"),
+      ]);
+    });
+
+    it("reports nested Class entry dependencies to integrations watching only watchFiles", () => {
+      write({
+        "page.marko": "<outer-box/>",
+        "components/outer-box/index.marko": "<inner-box/>",
+        "components/inner-box/index.marko": "<div/>",
+        "components/inner-box/marko-tag.json": {},
+      });
+      const { meta } = compileFileSync(file("page.marko"), {
+        translator: classAPITranslator,
+        output: "hydrate",
+        resolveVirtualDependency() {},
+      });
+      for (const path of [
+        "page.marko",
+        "components/outer-box/index.marko",
+        "components/inner-box/index.marko",
+        "components/inner-box/marko-tag.json",
+      ]) {
+        assert.ok(meta.watchFiles.includes(file(path)), path);
+      }
+    });
+
+    it("lets imported stateful Class modules watch their own children", () => {
+      write({
+        "page.marko":
+          'import Missing from "./missing.marko"\nclass {}\n<Missing/><outer-box/>',
+        "components/outer-box/index.marko": "<div/>",
+        "components/outer-box/marko-tag.json": {},
+      });
+      const { meta } = compileFileSync(file("page.marko"), {
+        translator: classAPITranslator,
+        output: "hydrate",
+        resolveVirtualDependency() {},
+      });
+      assert.deepEqual(meta.watchFiles, []);
+      assert.deepEqual(meta.analyzedTags, [
+        file("components/outer-box/index.marko"),
+      ]);
+    });
+
+    it("keeps legacy lists writable and local to each output", () => {
+      write({
+        "marko.json": {},
+        "tags/child.marko": "<return=1/>",
+        "page.marko": "<child/a/><child/b/>",
+      });
+      const { meta } = compile("page.marko");
+      meta.watchFiles.push("extra");
+      meta.analyzedTags.length = 0;
+      const next = compile("page.marko").meta;
+      assert.deepEqual(next.watchFiles, [file("marko.json")]);
+      assert.deepEqual(next.analyzedTags, [file("tags/child.marko")]);
+      assert.equal(compile("tags/child.marko").meta.analyzedTags, undefined);
+    });
+
+    it("reports installed tags to legacy consumers without watching the install", () => {
+      write({
+        "package.json": { name: "app", dependencies: { kit: "*" } },
+        "node_modules/kit/package.json": { name: "kit", version: "1.0.0" },
+        "node_modules/kit/marko.json": { "tags-dir": "./tags" },
+        "node_modules/kit/tags/kit-card/marko-tag.json": {},
+        "node_modules/kit/tags/kit-card/index.marko": "<return=1/>",
+        "page.marko": "<kit-card/x/>",
+      });
+      const { meta } = compile("page.marko");
+      assert.deepEqual(meta.watchFiles, [
+        file("node_modules/kit/tags/kit-card/marko-tag.json"),
+      ]);
+      assert.deepEqual(meta.analyzedTags, [
+        file("node_modules/kit/tags/kit-card/index.marko"),
+      ]);
+      const compiler = new Compiler({
+        root: dir,
+        translator: runtimeTagsTranslator,
+      });
+      assert.ok(
+        !listed(compiler.compileSync("page.marko").dependencies).file.some(
+          installed,
+        ),
+      );
+    });
+
+    it("lists what a compile read, and its lookups' shared", () => {
+      write({
+        "src/tags/tag-a/index.marko": "<return=1/>\n",
+        // Names a file its directory's listing covers, so it is recorded once.
+        "src/tags/tag-a/marko-tag.json": { template: "./index.marko" },
+        "src/page.marko": "<tag-a/x/>\n",
+      });
+      const compiler = new Compiler({
+        root: dir,
+        translator: runtimeTagsTranslator,
+      });
+      const { dependencies } = compiler.compileSync("src/page.marko");
+      // An output includes its template and the child it analyzed. A path
+      // can be read on multiple layers, including the child's own lookup.
+      const seen = new Set();
+      const reads = listed(dependencies, seen);
+      assert.deepEqual(
+        new Set(reads.file),
+        new Set([
+          file("src/page.marko"),
+          file("src/tags/tag-a/index.marko"),
+          file("src/tags/tag-a/marko-tag.json"),
+          file("package.json"),
+        ]),
+      );
+      assert.deepEqual(
+        new Set(reads.directory),
+        new Set([file("src"), file("src/tags"), file("src/tags/tag-a")]),
+      );
+      assert.ok(reads.missing.includes(file("src/marko.json")));
+      assert.ok(reads.missing.includes(file("src/tags/tag-a/marko.json")));
+      const layers = seen.size;
+      // Another output visits only its own reads, those it builds on seen.
+      assert.deepEqual(
+        listed(
+          compiler.compileSync("src/page.marko", { output: "dom" })
+            .dependencies,
+          seen,
+        ),
+        {
+          file: [],
+          missing: [],
+          directory: [],
+        },
+      );
+      assert.equal(seen.size, layers + 1);
+      // Nothing on any layer for a tool to read, or to serialize.
+      for (const deps of seen) {
+        const keys = Reflect.ownKeys(deps);
+        for (
+          let proto = Object.getPrototypeOf(deps);
+          proto !== Object.prototype;
+          proto = Object.getPrototypeOf(proto)
+        ) {
+          for (const key of Reflect.ownKeys(proto)) {
+            if (key !== "constructor") keys.push(key);
+          }
+        }
+        assert.deepEqual(keys, []);
+      }
+      assert.equal(JSON.stringify(dependencies), "{}");
+    });
+
+    it("lists every directory and tag file a tags dir read", () => {
+      write({
+        "src/tags/group/tag-b.marko": "",
+        "src/tags/group/empty/notes.txt": "",
+        "src/tags/broken/marko-tag.json": "{ BAD JSON",
+        "src/tags/tag-c/index.marko": "",
+        "src/components/tag-d/renderer.js": "",
+        "src/components/group/tag-e.marko": "",
+      });
+      for (const [translator, expected] of [
+        [
+          tagsTranslator,
+          {
+            files: ["src/tags/broken/marko-tag.json"],
+            // A group, listed as a tag directory first.
+            directories: [
+              "src/tags",
+              "src/tags/group",
+              "src/tags/group",
+              "src/tags/group/empty",
+              "src/tags/broken",
+              "src/tags/tag-c",
+            ],
+          },
+        ],
+        [
+          classTranslator,
+          {
+            files: ["src/tags/broken/marko-tag.json"],
+            directories: [
+              "src/tags",
+              "src/tags/group",
+              "src/tags/group",
+              "src/tags/group/empty",
+              "src/tags/broken",
+              "src/tags/tag-c",
+              "src/components",
+              "src/components/group",
+              "src/components/group",
+              "src/components/tag-d",
+            ],
+          },
+        ],
+      ]) {
+        taglib.clearCaches();
+        const { file: files, directory: directories } = listed(
+          lookupDependencies(file("src"), translator),
+        );
+        assert.deepEqual(
+          {
+            files: files.filter((f) => f.startsWith(file("src/"))),
+            directories: directories
+              .filter((d) => d.startsWith(file("src/")))
+              .map((d) => path.relative(dir, d).replaceAll(path.sep, "/"))
+              .sort(),
+          },
+          {
+            files: expected.files.map(file),
+            directories: expected.directories.sort(),
+          },
+        );
+      }
+    });
+
+    it("checks only tracked files, missing paths and listings under reported subtrees", () => {
+      const reads = [];
+      const state = stateOf(recordingFS(reads));
+      write({ "four/nested/file": "before" });
+      state.addFile(file("d.marko"), file("four/nested/file"));
+      state.addMissing(file("a.marko"), file("one/nested/flag"));
+      state.addDirectory(file("b.marko"), file("two/nested"), ["component"]);
+      state.addMissing(file("c.marko"), file("other/nested/flag"));
+      write({
+        "one/nested/flag": "",
+        "two/nested/component.js": "",
+        "other/nested/flag": "",
+        "four/nested/file": "after",
+      });
+      reads.length = 0;
+      assert.deepEqual(state.invalidate(file("unrelated")), []);
+      assert.deepEqual(reads, []);
+      assert.deepEqual(
+        state.invalidate([file("one"), file("two"), file("four")]).sort(),
+        [file("a.marko"), file("b.marko"), file("d.marko")],
+      );
+      assert.deepEqual(state.invalidate(file("other")), [file("c.marko")]);
+    });
+
+    it("marks stale only the templates a reported path changes, compared with what was read", () => {
+      write({
+        "src/pages/a.marko": "<new-tag/>\n",
+        "src/pages/b.marko": "<div/>\n",
+        "src/other/c.marko": "<div/>\n",
+      });
+      const compileAll = () => {
+        for (const rel of [
+          "src/pages/a.marko",
+          "src/pages/b.marko",
+          "src/other/c.marko",
+        ]) {
+          compile(rel);
+        }
+      };
+      const report = (files, reported = Object.keys(files)) => {
+        write(files);
+        const stale = stateOf(fs).invalidate(reported.map(file));
+        compileAll();
+        return stale
+          .map((f) => path.basename(f, ".marko"))
+          .sort()
+          .join();
+      };
+      compileAll();
+
+      assert.equal(report({ "src/tags/new-tag.marko": "<span/>\n" }), "a,b,c");
+      assert.match(compile("src/pages/a.marko").code, /new-tag\.marko/);
+      assert.equal(report({ "src/tags/new-tag.marko": "<em/>\n" }), "a");
+      assert.equal(report({ "src/tags/helper.ts": "" }), "");
+      assert.equal(report({}, ["src/tags"]), "");
+      // Each template under the tags dir's directory, the tag's own included.
+      assert.equal(
+        report({ "src/tags/tag-b.marko": "" }, ["src/tags"]),
+        "a,b,c,new-tag",
+      );
+      // Added, then removed, with only their directory reported.
+      assert.equal(report({ "src/other/marko.json": {} }, ["src/other"]), "c");
+      fs.rmSync(file("src/other/marko.json"));
+      assert.equal(report({}, ["src/other"]), "c");
+      fs.rmSync(file("src/tags/tag-b.marko"));
+      assert.equal(report({}, ["src/tags"]), "a,b,c,new-tag");
+      assert.equal(report({ "src/pages/b.style.css": "" }), "b");
+      assert.match(compile("src/pages/b.marko", "dom").code, /b\.style\.css/);
+      // Editing a file only found (its content unread) changes nothing.
+      assert.equal(report({ "src/pages/b.style.css": "a {}" }), "");
+      assert.equal(report({ "src/pages/a.style.css": "" }, ["src/pages"]), "a");
+      assert.match(compile("src/pages/a.marko", "dom").code, /a\.style\.css/);
+      fs.rmSync(file("src/pages/a.style.css"));
+      assert.equal(report({}, ["src/pages"]), "a");
+      // Another template's style file, where each looked for its own.
+      assert.equal(report({ "src/pages/d.style.css": "" }), "");
+      fs.rmSync(file("src/tags/new-tag.marko"));
+      assert.equal(report({}, ["src/tags/new-tag.marko"]), "a,b,c,new-tag");
+      // Every compile goes stale once the caches are cleared, unreported.
+      write({ "src/tags/new-tag.marko": "" });
+      taglib.clearCaches();
+      assert.match(compile("src/pages/a.marko").code, /new-tag\.marko/);
+    });
+
+    it("takes a reported path alone, relative, not normalized, or ending in a separator", () => {
+      write({
+        "src/page.marko": "<tag-a/>\n",
+        "src/tags/tag-a.marko": "<div/>\n",
+      });
+      const { sep } = path;
+      const stale = (reported) => {
+        compile("src/page.marko");
+        return stateOf(fs)
+          .invalidate([reported])
+          .map((f) => path.relative(dir, f).replaceAll(path.sep, "/"))
+          .sort()
+          .join();
+      };
+      for (const reported of [
+        path.relative(process.cwd(), file("src/tags/tag-a.marko")),
+        [dir, "src", ".", "tags", "tag-a.marko"].join(sep),
+        [dir, "src", "", "tags", "tag-a.marko"].join(sep),
+      ]) {
+        assert.equal(stale(reported), "src/page.marko", reported);
+      }
+      // One path alone, not in a list.
+      compile("src/page.marko");
+      assert.deepEqual(
+        stateOf(fs)
+          .invalidate(file("src/tags/tag-a.marko"))
+          .map((f) => path.relative(dir, f).replaceAll(path.sep, "/")),
+        ["src/page.marko"],
+      );
+      // A directory a tag was added to, as a watcher may report it.
+      write({ "src/tags/tag-b.marko": "" });
+      assert.equal(
+        stale(file("src/tags") + sep),
+        "src/page.marko,src/tags/tag-a.marko",
+      );
+    });
+
+    it("refreshes the same, told what changed or compared with disk", () => {
+      const project = {
+        "src/tags/tag-a.marko": "<tag-b/>\n",
+        "src/tags/tag-b.marko": "<div/>\n",
+        "src/tags/tag-c/marko-tag.json": { "parse-options": {} },
+        "src/tags/tag-c/index.marko": "<div/>\n",
+        "src/pages/page.marko":
+          'import Foo from "../../lib/foo.marko"\n<tag-a/>\n<Foo/>\n',
+        "src/pages/other.marko": "<tag-c/>\n",
+        "src/lone/lone.marko": "<div/>\n",
+      };
+      const templates = [
+        "src/pages/page.marko",
+        "src/pages/other.marko",
+        "src/lone/lone.marko",
+      ];
+      // Each change, the paths a watcher reports for it, and what goes stale.
+      const changes = [
+        [{}, [], ""],
+        [{ "src/tags/tag-b.marko": "<span/>\n" }, null, "page,tag-a"],
+        [
+          { "src/tags/new-tag.marko": "" },
+          null,
+          "index,lone,other,page,tag-a,tag-b",
+        ],
+        [{ "src/pages/page.style.css": "" }, null, "page"],
+        [{ "src/pages/page.style.css": "a {}" }, null, ""],
+        [{ "src/pages/notes.md": "" }, null, ""],
+        [
+          { "src/tags/tag-c/marko-tag.json": {} },
+          null,
+          "index,lone,other,page,tag-a,tag-b",
+        ],
+        [{ "lib/foo.marko": "<div/>\n" }, null, "page"],
+        [{ "src/lone/marko.json": {} }, null, "lone"],
+      ];
+      for (const told of [true, false]) {
+        fs.rmSync(file("lib"), { recursive: true, force: true });
+        fs.rmSync(file("src"), { recursive: true, force: true });
+        write(project);
+        taglib.clearCaches();
+        cache = new Map();
+        for (const rel of templates) compile(rel);
+        for (const [files, reported, expected] of changes) {
+          if (told) write(files);
+          else writeChanged(files);
+          const stale = told
+            ? stateOf(fs).invalidate((reported || Object.keys(files)).map(file))
+            : stateOf(fs).revalidate();
+          assert.equal(
+            stale
+              .map((f) => path.basename(f, ".marko"))
+              .sort()
+              .join(),
+            expected,
+            `${told ? "told" : "not told"}: ${Object.keys(files)}`,
+          );
+          for (const rel of templates) compile(rel);
+        }
+      }
+    });
+
+    it("marks stale on a check a template that read other content than another did", () => {
+      write({
+        "src/a.marko": "<tag-c/>\n",
+        "src/b.marko": "<tag-c/>\n",
+        "src/tags/tag-c.marko": "<div/>\n",
+      });
+      compile("src/a.marko");
+      // Read changed, then changed back, and reported neither time.
+      writeChanged({ "src/tags/tag-c.marko": "<span/>\n" });
+      compile("src/b.marko");
+      writeChanged({ "src/tags/tag-c.marko": "<div/>\n" });
+      assert.deepEqual(stateOf(fs).revalidate().sort(), [
+        file("src/a.marko"),
+        file("src/b.marko"),
+      ]);
+    });
+
+    it("hashes the taglib text it parsed on a coarse filesystem", () => {
+      write({
+        "marko.json": { "<card>": { template: "./a.marko" } },
+        "a.marko": "",
+        "b.marko": "",
+      });
+      let reads = 0;
+      const fileSystem = {
+        ...fs,
+        statSync(path) {
+          const stats = fs.statSync(path);
+          stats.mtimeMs = stats.ctimeMs = 1000;
+          return stats;
+        },
+        readFileSync(path, encoding) {
+          if (path === file("marko.json")) reads++;
+          return fs.readFileSync(path, encoding);
+        },
+      };
+      const get = () =>
+        taglib
+          .buildLookup(dir, tagsTranslator, undefined, fileSystem)
+          .getTag("card").template;
+      assert.equal(get(), file("a.marko"));
+      assert.equal(reads, 1);
+      write({ "marko.json": { "<card>": { template: "./b.marko" } } });
+      stateOf(fileSystem).revalidate();
+      assert.equal(get(), file("b.marko"));
+    });
+
+    it("detects same-size edits on a file system with coarse timestamps", () => {
+      write({
+        "src/a.marko": "<tag-c/>\n",
+        "src/tags/tag-c.marko": "<div/>\n",
+      });
+      const fileSystem = {
+        ...fs,
+        statSync(path) {
+          const stats = fs.statSync(path);
+          stats.mtimeMs = stats.ctimeMs = 1000;
+          return stats;
+        },
+      };
+      compileSync("<tag-c/>\n", file("src/a.marko"), {
+        translator: runtimeTagsTranslator,
+        cache,
+        fileSystem,
+      });
+      assert.deepEqual(stateOf(fileSystem).revalidate(), []);
+      write({ "src/tags/tag-c.marko": "<nav/>\n" });
+      assert.deepEqual(stateOf(fileSystem).revalidate(), [file("src/a.marko")]);
+    });
+
+    it("counts a file changed after a lookup read it, though a compile read it later", () => {
+      write({
+        "src/marko.json": { transform: "./record.js" },
+        "src/record.js":
+          "module.exports = { Program() { globalThis.recordConfig(); } };\n",
+        "src/page.marko": "<div/>\n",
+      });
+      globalThis.recordConfig = () => addFileDependency(file("src/marko.json"));
+      try {
+        taglib.buildLookup(file("src"), runtimeTagsTranslator);
+        writeChanged({ "src/marko.json": {} });
+        compile("src/page.marko");
+      } finally {
+        delete globalThis.recordConfig;
+      }
+      assert.deepEqual(stateOf(fs).revalidate(), [file("src/page.marko")]);
+    });
+
+    it("counts a file written with an older modified time changed", () => {
+      write({
+        "src/a.marko": "<tag-c/>\n",
+        "src/b.marko": "<div/>\n",
+        "src/tags/tag-c.marko": "<div/>\n",
+      });
+      compile("src/b.marko");
+      compile("src/a.marko");
+      // As a package extracts its files, with the times they were packed at.
+      write({ "src/tags/tag-c.marko": "<span/>\n" });
+      const packed = new Date(1000);
+      fs.utimesSync(file("src/tags/tag-c.marko"), packed, packed);
+      assert.deepEqual(stateOf(fs).revalidate(), [file("src/a.marko")]);
+    });
+
+    it("keeps no content of what a lookup read", () => {
+      // A tag's `marko-tag.json`, mostly what no tag definition keeps.
+      write({
+        "src/tags/tag-a/marko-tag.json": JSON.stringify({
+          html: true,
+          description: "x".repeat(2 ** 24),
+        }),
+      });
+      gc();
+      const before = process.memoryUsage();
+      const lookup = taglib.buildLookup(file("src"), runtimeTagsTranslator);
+      assert.ok(lookup.getTag("tag-a"));
+      gc();
+      const after = process.memoryUsage();
+      // A large file's content may be kept off the heap.
+      assert.ok(after.heapUsed - before.heapUsed < 2 ** 23);
+      assert.ok(after.external - before.external < 2 ** 23);
+    });
+
+    it("marks the same template stale in every cache that compiled it", () => {
+      write({ "src/page.marko": "<tag-a/>\n" });
+      const other = new Map();
+      compile("src/page.marko", "html", other);
+      compile("src/page.marko");
+      write({ "src/tags/tag-a.marko": "<div/>\n" });
+      assert.deepEqual(stateOf(fs).invalidate([file("src/tags/tag-a.marko")]), [
+        file("src/page.marko"),
+      ]);
+      // A second change still marks it before either cache is used.
+      write({ "src/page.style.css": "" });
+      assert.deepEqual(stateOf(fs).invalidate([file("src/page.style.css")]), [
+        file("src/page.marko"),
+      ]);
+      assert.match(compile("src/page.marko").code, /tag-a\.marko/);
+      assert.match(
+        compile("src/page.marko", "html", other).code,
+        /tag-a\.marko/,
+      );
+    });
+
+    it("checks what a cached template read against disk for a caller reporting no changes", () => {
+      write({
+        "src/tags/tag-a.marko": "<tag-b/>\n",
+        "src/tags/tag-b.marko": "<div/>\n",
+        "src/page.marko": "<tag-a/>\n",
+      });
+      const pageEntry = () =>
+        compileSync("<tag-a/>\n", file("src/page.marko"), {
+          translator: runtimeTagsTranslator,
+          output: "dom",
+          entry: "page",
+          linkAssets: { runtime: "asset-runtime", onAsset() {} },
+          writeVersionComment: false,
+          cache,
+        }).code;
+      assert.doesNotMatch(pageEntry(), /tag-b/);
+      // Read through tag-a, whose analysis loaded it.
+      writeChanged({
+        "src/tags/tag-b.marko":
+          "<let/x=1/>\n<button onClick() { x++ }>${x}</button>\n",
+      });
+      assert.match(pageEntry(), /"\.\/tags\/tag-b\.marko"/);
+    });
+
+    it("returns a template whose compile failed, at any stage, once something it read changes", () => {
+      // Each of the tag's hooks reads a file, and throws while it names its stage.
+      const flag = file("stage.txt");
+      globalThis.failAt = (stage) => {
+        addFileDependency(flag);
+        if (fs.readFileSync(flag, "utf8") === stage) throw new Error(stage);
+      };
+      const hook = (stage) =>
+        `module.exports = (tag) => { globalThis.failAt("${stage}");${
+          stage === "translate" ? " tag.remove();" : ""
+        } };\n`;
+      const stages = ["parse", "migrate", "transform", "analyze", "translate"];
+      const files = {
+        "stage.txt": "",
+        "src/page.marko": "<hooked/>\n",
+        "src/tags/hooked/marko-tag.json": {},
+      };
+      for (const stage of stages) {
+        files["src/tags/hooked/marko-tag.json"][stage] = `./${stage}.js`;
+        files[`src/tags/hooked/${stage}.js`] = hook(stage);
+      }
+      write(files);
+      const report = (stage) => {
+        write({ "stage.txt": stage });
+        return stateOf(fs).invalidate([flag]);
+      };
+      try {
+        compileStrict("src/page.marko");
+        for (const stage of stages) {
+          assert.deepEqual(report(stage), [file("src/page.marko")]);
+          assert.throws(() => compileStrict("src/page.marko"), {
+            message: new RegExp(stage),
+          });
+          assert.deepEqual(report(""), [file("src/page.marko")], stage);
+          compileStrict("src/page.marko");
+        }
+        // A `migrate` output too, which no cache holds.
+        report("parse");
+        assert.throws(() => compileStrict("src/page.marko", "migrate"));
+        assert.deepEqual(report(""), [file("src/page.marko")]);
+      } finally {
+        delete globalThis.failAt;
+      }
+    });
+
+    it("returns a template whose compile failed for a tag it did not find once one is, with those whose analysis read it", () => {
+      write({
+        "src/page.marko": "<tag-a/>\n",
+        "src/parent.marko": "<child/>\n",
+        "src/tags/child.marko": "<tag-c/>\n",
+      });
+      const report = (files) => {
+        write(files);
+        return stateOf(fs)
+          .invalidate(Object.keys(files).map(file))
+          .map((f) => path.relative(file("src"), f).slice(0, -6))
+          .sort()
+          .join();
+      };
+      assert.throws(() => compileStrict("src/page.marko"));
+      // Fails as the template it renders, loaded by its analysis, does.
+      assert.throws(() => compileStrict("src/parent.marko"), /tag-c/);
+      assert.equal(
+        report({ "src/tags/tag-a.marko": "<div/>\n" }),
+        "page,parent,tags/child",
+      );
+      assert.match(compileStrict("src/page.marko").code, /tag-a\.marko/);
+      assert.throws(() => compileStrict("src/parent.marko"), /tag-c/);
+      // A template's own source goes unreturned, as its caller reported it.
+      assert.equal(report({ "src/tags/child.marko": "<div/>\n" }), "parent");
+      compileStrict("src/parent.marko");
+    });
+
+    it("returns a template whose lookup failed to build once what it read or looked for changes", () => {
+      // Each breaks the lookup of `src`, and the fix comes with the path reported.
+      const cases = [
+        // A tags-dir not made yet, reported by the directory made.
+        [
+          { "src/marko.json": { "tags-dir": "./components" } },
+          { "src/components/tag-a.marko": "" },
+          "src/components",
+        ],
+        // A marko.json malformed, that cannot be read, above, or imported.
+        [
+          { "src/marko.json": "{ BAD JSON" },
+          { "src/marko.json": {} },
+          "src/marko.json",
+        ],
+        [
+          { "src/marko.json/notes.txt": "" },
+          { "src/marko.json": {} },
+          "src/marko.json",
+        ],
+        [{ "marko.json": "{ BAD JSON" }, { "marko.json": {} }, "marko.json"],
+        [
+          {
+            "src/marko.json": { "taglib-imports": ["./lib/marko.json"] },
+            "src/lib/marko.json": "{ BAD JSON",
+          },
+          { "src/lib/marko.json": {} },
+          "src/lib/marko.json",
+        ],
+        // An import installed later, and an installed taglib fixed: installs, which
+        // mark nothing until the caches are cleared.
+        [
+          { "src/marko.json": { "taglib-imports": ["dep/marko.json"] } },
+          {
+            "node_modules/dep/package.json": { name: "dep" },
+            "node_modules/dep/marko.json": {},
+          },
+          "node_modules/dep/package.json",
+        ],
+        [
+          {
+            "package.json": { name: "app", dependencies: { pkg: "*" } },
+            "node_modules/pkg/package.json": { name: "pkg" },
+            "node_modules/pkg/marko.json": "{ BAD JSON",
+          },
+          { "node_modules/pkg/marko.json": {} },
+          "node_modules/pkg/marko.json",
+        ],
+      ];
+      for (const [broken, fixed, reported] of cases) {
+        const isInstall = installed(file(reported));
+        // Told the path, or finding it changed on disk.
+        for (const told of [true, false]) {
+          for (const entry of fs.readdirSync(dir)) {
+            fs.rmSync(file(entry), { recursive: true });
+          }
+          write({ "package.json": { name: "app" } });
+          write(broken);
+          // With no `node_modules` above the case's directory.
+          const fileSystem = confinedFS();
+          const compilePage = () =>
+            compileSync("<div/>\n", file("src/page.marko"), {
+              translator: runtimeTagsTranslator,
+              writeVersionComment: false,
+              cache,
+              fileSystem,
+            });
+          // Each its own error, as a caller may change the one it catches.
+          assert.throws(compilePage, (err) => !!(err.message += " (seen)"));
+          assert.throws(compilePage, (err) => !err.message.endsWith("(seen)"));
+          const describe = (onError) =>
+            lookupDependencies(
+              file("src"),
+              runtimeTagsTranslator,
+              onError,
+              fileSystem,
+            );
+          assert.throws(() => describe());
+          // What a tool watches for it, with the error once.
+          const errors = [];
+          const handle = describe((err) => errors.push(err));
+          assert.equal(errors.length, 1);
+          const { file: files, missing } = listed(handle);
+          assert.equal(
+            files.concat(missing).includes(file(reported)),
+            !isInstall,
+            reported,
+          );
+          fs.rmSync(file(reported), { recursive: true, force: true });
+          if (told) write(fixed);
+          else writeChanged(fixed);
+          assert.deepEqual(
+            told
+              ? stateOf(fileSystem).invalidate([file(reported)])
+              : stateOf(fileSystem).revalidate(),
+            isInstall ? [] : [file("src/page.marko")],
+            reported,
+          );
+          if (isInstall) taglib.clearCaches();
+          compilePage();
+        }
+      }
+    });
+
+    it("returns a template whose compile failed for a malformed marko-tag.json once it is fixed", () => {
+      // Read when its tag first loads, by a lookup that built.
+      write({
+        "src/tags/tag-a/index.marko": "<div/>\n",
+        "src/tags/tag-a/marko-tag.json": "{ BAD JSON",
+        "src/page.marko": "<tag-a/>\n",
+      });
+      assert.throws(() => compileStrict("src/page.marko"), /Unable to parse/);
+      write({ "src/tags/tag-a/marko-tag.json": {} });
+      assert.deepEqual(
+        stateOf(fs).invalidate([file("src/tags/tag-a/marko-tag.json")]),
+        [file("src/page.marko")],
+      );
+      compileStrict("src/page.marko");
+    });
+
+    it("follows the templates its analysis read, through a cycle", () => {
+      // The page renders tag-a, which renders tag-b (rendering tag-a back) and
+      // tag-c (rendering tag-d).
+      write({
+        "src/tags/tag-a.marko": "<tag-b/>\n<tag-c/>\n",
+        "src/tags/tag-b.marko": "<if=input.show><tag-a/></if>\n",
+        "src/tags/tag-c.marko": "<tag-d/>\n",
+        "src/tags/tag-d.marko": "<div/>\n",
+        "src/page.marko": "<tag-a/>\n",
+      });
+      compile("src/page.marko");
+      compile("src/tags/tag-b.marko");
+      write({ "src/tags/tag-d.marko": "<span/>\n" });
+      assert.deepEqual(
+        stateOf(fs)
+          .invalidate([file("src/tags/tag-d.marko")])
+          .map((f) => path.relative(dir, f).replaceAll(path.sep, "/"))
+          .sort(),
+        [
+          "src/page.marko",
+          "src/tags/tag-a.marko",
+          "src/tags/tag-b.marko",
+          "src/tags/tag-c.marko",
+        ],
+      );
+    });
+
+    it("makes a compile stale when a tags dir gone before its first use comes back", () => {
+      write({ "src/tags/tag-a.marko": "", "src/page.marko": "<tag-b/>\n" });
+      taglib.buildLookup(file("src"), runtimeTagsTranslator);
+      fs.rmSync(file("src/tags"), { recursive: true });
+      compile("src/page.marko");
+      write({ "src/tags/tag-b.marko": "" });
+      assert.deepEqual(stateOf(fs).invalidate([file("src/tags/tag-b.marko")]), [
+        file("src/page.marko"),
+      ]);
+    });
+
+    it("makes a compile stale when the file a tag entry names appears", () => {
+      write({
+        "src/marko.json": { "<tag-x>": "./tag-x.json" },
+        "src/page.marko": "<tag-x/>\n",
+      });
+      compile("src/page.marko");
+      write({ "src/tag-x.json": { html: true } });
+      assert.deepEqual(stateOf(fs).invalidate([file("src/tag-x.json")]), [
+        file("src/page.marko"),
+      ]);
+    });
+
+    it("makes a compile stale when a template it looked for appears", async () => {
+      write({
+        "src/page.marko":
+          'import Foo from "../lib/foo.marko"\n<let/a=1/>\n<Foo a=a/>\n',
+      });
+      const compiler = new Compiler({
+        root: dir,
+        translator: runtimeTagsTranslator,
+      });
+      const run = () =>
+        compiler.compileSync("src/page.marko", { output: "dom" });
+      assert.throws(run, (error) => {
+        assert.ok(error instanceof CompileError);
+        assert.ok(
+          listed(error.dependencies).missing.includes(file("lib/foo.marko")),
+        );
+        return true;
+      });
+      // Reported before it is there, it changes nothing.
+      assert.deepEqual(
+        await compiler.project.invalidate([file("lib/foo.marko")]),
+        [],
+      );
+      write({ "lib/foo.marko": "<div>${input.a}</div>\n" });
+      assert.deepEqual(
+        await compiler.project.invalidate([file("lib/foo.marko")]),
+        [file("src/page.marko")],
+      );
+      assert.equal(
+        run().code,
+        new Compiler({
+          root: dir,
+          translator: runtimeTagsTranslator,
+        }).compileSync("src/page.marko", { output: "dom" }).code,
+      );
+    });
+
+    it("finds what a lookup looked for in a directory a compile listed through that listing", () => {
+      // Each appears in the page's directory, which its lookup looked in.
+      for (const [translator, appears, reported] of [
+        [runtimeTagsTranslator, { "src/pages/marko.json": {} }, "src/pages"],
+        [
+          runtimeTagsTranslator,
+          { "src/pages/package.json": { name: "pages" } },
+          "src/pages/package.json",
+        ],
+        [
+          runtimeTagsTranslator,
+          { "src/pages/tags/tag-a.marko": "" },
+          "src/pages/tags/tag-a.marko",
+        ],
+        [
+          classAPITranslator,
+          { "src/pages/components/tag-a.marko": "" },
+          "src/pages/components",
+        ],
+      ]) {
+        for (const told of [true, false]) {
+          fs.rmSync(file("src"), { recursive: true, force: true });
+          write({ "src/pages/page.marko": "<div/>\n" });
+          taglib.clearCaches();
+          cache = new Map();
+          const reads = [];
+          const fileSystem = recordingFS(reads);
+          const { meta } = compileSync(
+            "<div/>\n",
+            file("src/pages/page.marko"),
+            {
+              translator,
+              writeVersionComment: false,
+              cache,
+              fileSystem,
+            },
+          );
+          reads.length = 0;
+          assert.deepEqual(stateOf(fileSystem).revalidate(), []);
+          // The listed directory stat-ed for them, but one no compile listed has its own.
+          const stats = reads
+            .filter(([kind]) => kind === "stat")
+            .map(([, p]) => p);
+          assert.ok(stats.includes(file("src/pages")));
+          assert.deepEqual(
+            stats.filter((p) => path.dirname(p) === file("src/pages")),
+            [],
+          );
+          assert.ok(stats.includes(file("src/marko.json")));
+          if (told) write(appears);
+          else writeChanged(appears);
+          assert.deepEqual(
+            told
+              ? stateOf(fileSystem).invalidate([file(reported)])
+              : stateOf(fileSystem).revalidate(),
+            [file("src/pages/page.marko")],
+            `${told ? "told" : "not told"}: ${reported}`,
+          );
+        }
+      }
+    });
+
+    it("keeps its own record of what a lookup looked for that a directory's listing still has", () => {
+      // Listed with it by a compile, removed unreported, then looked for by another lookup.
+      write({ "src/marko.json": {}, "src/page.marko": "<div/>\n" });
+      compile("src/page.marko");
+      fs.rmSync(file("src/marko.json"));
+      const tags = lookup("src");
+      write({ "src/marko.json": {} });
+      stateOf(fs).invalidate([file("src/marko.json")]);
+      assert.notEqual(lookup("src"), tags);
+    });
+
+    it("marks nothing for an entry named like what a lookup looked for", () => {
+      write({ "src/pages/page.marko": "<div/>\n" });
+      compile("src/pages/page.marko");
+      stateOf(fs).invalidate([]);
+      const near = ["tags.ts", "marko.json.bak", "package.json.orig"];
+      for (const name of near) write({ [`src/pages/${name}`]: "" });
+      assert.deepEqual(
+        stateOf(fs).invalidate(near.map((name) => file(`src/pages/${name}`))),
+        [],
+      );
+    });
+
+    it("marks a lookup through the listing of a directory listed after it looked there", () => {
+      // Indexed before any compile listed `src`, then reported as `src` alone.
+      write({ "src/page.marko": "<div/>\n" });
+      const tags = lookup("src");
+      stateOf(fs).invalidate([]);
+      compile("src/page.marko");
+      write({ "src/marko.json": {} });
+      stateOf(fs).invalidate([file("src")]);
+      assert.notEqual(lookup("src"), tags);
+    });
+
+    it("finds what a lookup looked for in a group of its tags dir beside every template and directory there", () => {
+      // A renderer looked for in a group of the tags dir that names it, reported
+      // as the file or as its directory.
+      write({
+        "src/components/tag-a/marko-tag.json": {
+          renderer: "../group/renderer",
+        },
+        "src/components/group/tag-b.marko": "",
+      });
+      for (const reported of [
+        "src/components/group/renderer.js",
+        "src/components/group",
+      ]) {
+        fs.rmSync(file("src/components/group/renderer.js"), { force: true });
+        taglib.clearCaches();
+        const tags = lookup("src", classTranslator);
+        tags.getTagsSorted();
+        write({ "src/components/group/renderer.js": "" });
+        stateOf(fs).invalidate([file(reported)]);
+        assert.notEqual(lookup("src", classTranslator), tags, reported);
+      }
+    });
+
+    it("finds a renderer a tag directory's marko-tag.json names once it appears", () => {
+      // Looked for in the tag directory its lookup lists, whose files do not name it.
+      write({
+        "src/components/tag-a/marko-tag.json": { renderer: "./render" },
+      });
+      const tags = lookup("src", classTranslator);
+      tags.getTagsSorted();
+      write({ "src/components/tag-a/render.js": "" });
+      stateOf(fs).invalidate([file("src/components/tag-a/render.js")]);
+      assert.notEqual(lookup("src", classTranslator), tags);
+    });
+
+    it("keeps reading every template and directory of a group a lookup looks in later", () => {
+      // The group read when the tags dir loads, then a renderer looked for in it when
+      // the entry naming it loads.
+      write({
+        "src/marko.json": {
+          "<tag-x>": { renderer: "./components/group/renderer" },
+        },
+        "src/components/group/tag-b.marko": "",
+      });
+      const tags = lookup("src", classTranslator);
+      assert.ok(tags.getTag("tag-b"));
+      stateOf(fs).invalidate([]);
+      tags.getTag("tag-x");
+      stateOf(fs).invalidate([]);
+      write({ "src/components/group/tag-c.marko": "" });
+      stateOf(fs).invalidate([file("src/components/group/tag-c.marko")]);
+      assert.notEqual(lookup("src", classTranslator), tags);
+    });
+
+    it("lists the modules of the plugins it ran, with either translator", () => {
+      const hook = "module.exports = () => {};\n";
+      write({
+        "marko.json": {
+          migrate: "./root-migrate.js",
+          transform: "./root-transform.js",
+          translate: "./root-translate.js",
+        },
+        "root-migrate.js": "module.exports = {};\n",
+        "root-transform.js": "module.exports = {};\n",
+        "root-translate.js": "module.exports = {};\n",
+        "src/tags/hooked/marko-tag.json": {
+          parse: "./parse.js",
+          migrate: "./migrate.js",
+          transform: "./transform.js",
+          analyze: "./analyze.js",
+          translate: "./translate.js",
+        },
+        "src/tags/hooked/parse.js": hook,
+        "src/tags/hooked/migrate.js": hook,
+        "src/tags/hooked/transform.js": hook,
+        "src/tags/hooked/analyze.js": hook,
+        "src/tags/hooked/translate.js":
+          "module.exports = (tag) => tag.remove();\n",
+        "src/page.marko": "<hooked/>\n",
+      });
+      const modules = [
+        "root-migrate.js",
+        "root-transform.js",
+        "src/tags/hooked/parse.js",
+        "src/tags/hooked/migrate.js",
+        "src/tags/hooked/transform.js",
+        "src/tags/hooked/analyze.js",
+        "src/tags/hooked/translate.js",
+      ].map(file);
+      for (const translator of [runtimeTagsTranslator, classAPITranslator]) {
+        const reads = [];
+        const fileSystem = recordingFS(reads);
+        const compiler = new Compiler({ root: dir, translator, fileSystem });
+        const compileAs = (output) =>
+          compiler.compileSync("src/page.marko", {
+            source: "<hooked/>\n",
+            output,
+          }).dependencies;
+        const seen = new Set();
+        const js = (deps) =>
+          listed(deps, seen)
+            .file.filter((f) => f.endsWith(".js"))
+            .sort();
+        // A root translate plugin runs for each output, the rest for its template.
+        assert.deepEqual(
+          js(compileAs("html")),
+          modules.concat(file("root-translate.js")).sort(),
+        );
+        assert.deepEqual(js(compileAs("dom")), [file("root-translate.js")]);
+        // Loaded as modules, and recorded without reading them again.
+        assert.deepEqual(
+          reads.filter(([kind, p]) => kind === "read" && p.endsWith(".js")),
+          [],
+        );
+      }
+    });
+
+    it("stops at a reported path whose directory listed it, there still", () => {
+      write({
+        "src/tags/group/tag-b.marko": "<div/>\n",
+        "src/page.marko": "<tag-b/>\n",
+      });
+      const reads = [];
+      const fileSystem = recordingFS(reads);
+      compileSync("<tag-b/>\n", file("src/page.marko"), {
+        translator: runtimeTagsTranslator,
+        writeVersionComment: false,
+        cache,
+        fileSystem,
+      });
+      reads.length = 0;
+      const changed = file("src/tags/group/tag-b.marko");
+      stateOf(fileSystem).invalidate([changed]);
+      assert.deepEqual(reads, [["stat", changed]]);
+    });
+
+    it("keeps no reported path that nothing read", () => {
+      write({ "src/page.marko": "<div/>\n" });
+      compile("src/page.marko");
+      gc();
+      const before = process.memoryUsage().heapUsed;
+      // As an editor's swap files come and go.
+      for (let i = 0; i < 50_000; i++) {
+        stateOf(fs).invalidate([file(`src/.page.marko.${i}.swp`)]);
+      }
+      gc();
+      assert.ok(process.memoryUsage().heapUsed - before < 2 ** 21);
+    });
+
+    it("keeps no more for a template compiled again than for it once", () => {
+      // A transform recording a directory's names, each built afresh, as a
+      // translator does each time a template compiles.
+      let named = 0;
+      globalThis.recordNames = () => {
+        const names = [];
+        for (let i = 0; i < 100; i++) names.push(`${i}-`.padEnd(1024, "x"));
+        named += CompileDependencies.addDirectory(
+          getFile()[compileState].dependencies,
+          file("src"),
+          names,
+        ).length;
+      };
+      write({
+        "marko.json": { transform: "./record.js" },
+        "record.js":
+          "module.exports = { Program() { globalThis.recordNames(); } };\n",
+      });
+      const compileAgain = (i) =>
+        compileSync(`<div/>\n<!-- ${i} -->\n`, file("src/page.marko"), {
+          translator: runtimeTagsTranslator,
+          writeVersionComment: false,
+          cache,
+        });
+      try {
+        for (let i = 0; i < 10; i++) compileAgain(i);
+        gc();
+        const before = process.memoryUsage().heapUsed;
+        for (let i = 10; i < 60; i++) compileAgain(i);
+        gc();
+        assert.ok(process.memoryUsage().heapUsed - before < 2 ** 21);
+        // Nothing, as `src` does not exist.
+        assert.equal(named, 0);
+      } finally {
+        delete globalThis.recordNames;
+      }
+    });
+
+    it("forgets what a dropped lookup read, or one that failed to build", () => {
+      write({ "src/marko.json": {}, "bad/marko.json": "{ BAD JSON" });
+      const reads = [];
+      const fileSystem = recordingFS(reads);
+      const build = () => {
+        taglib.buildLookup(
+          file("src"),
+          runtimeTagsTranslator,
+          undefined,
+          fileSystem,
+        );
+        taglib.buildLookup(
+          file("bad"),
+          runtimeTagsTranslator,
+          () => {},
+          fileSystem,
+        );
+      };
+      const compileBad = () =>
+        compileSync("<div/>\n", file("bad/page.marko"), {
+          translator: runtimeTagsTranslator,
+          cache,
+          fileSystem,
+        });
+      build();
+      assert.throws(compileBad);
+      // Lists `src`, so what its lookup looks for there is found through it.
+      compileSync("<div/>\n", file("src/page.marko"), {
+        translator: runtimeTagsTranslator,
+        cache,
+        fileSystem,
+      });
+      // One that failed is kept as one that built is, reading nothing again.
+      reads.length = 0;
+      build();
+      assert.throws(compileBad);
+      assert.deepEqual(reads, []);
+      gc();
+      const before = process.memoryUsage().heapUsed;
+      // Dropped and built again, as each edit to its `marko.json` does.
+      for (let i = 0; i < 5_000; i++) {
+        stateOf(fileSystem).invalidate([
+          file("src/marko.json"),
+          file("bad/marko.json"),
+        ]);
+        build();
+        reads.length = 0;
+      }
+      gc();
+      assert.ok(process.memoryUsage().heapUsed - before < 2 ** 21);
+    });
+
+    it("drops a lookup for a reported path only by what that lookup read", () => {
+      write({
+        "lib/bar.marko": "<em/>\n",
+        "src/tags/foo.marko": "<bar/>\n",
+        "src/tags/child/child.marko": "<aside/>\n",
+        "src/tags/json-tag/marko-tag.json": {},
+        "src/tags/json-tag/index.marko": "",
+        "src/page.marko": "<foo/>\n<child/>\n",
+      });
+      // Its analysis builds the lookups of the tags dir and of a tag directory.
+      compile("src/page.marko");
+      const build = (rel) =>
+        taglib.buildLookup(file(rel), runtimeTagsTranslator);
+      const src = build("src");
+      const tags = build("src/tags");
+      const child = build("src/tags/child");
+      // A tags dir in a tag directory, read only by that directory's lookup.
+      write({ "src/tags/child/tags/aside.marko": "<span/>\n" });
+      assert.deepEqual(
+        stateOf(fs).invalidate([file("src/tags/child/tags/aside.marko")]),
+        [file("src/tags/child/child.marko"), file("src/page.marko")],
+      );
+      assert.equal(build("src"), src);
+      assert.equal(build("src/tags"), tags);
+      // Read only by the lookup just dropped.
+      write({ "src/tags/child/tags/other.marko": "" });
+      assert.deepEqual(
+        stateOf(fs).invalidate([file("src/tags/child/tags/other.marko")]),
+        [],
+      );
+      assert.notEqual(build("src/tags/child"), child);
+      // The tags dir's own `marko.json`, which no tags dir reads.
+      write({
+        "src/tags/marko.json": {
+          "<bar>": { template: "../../lib/bar.marko" },
+        },
+      });
+      stateOf(fs).invalidate([file("src/tags/marko.json")]);
+      assert.equal(build("src"), src);
+      assert.ok(build("src/tags").getTag("bar"));
+      // A tag directory's `marko-tag.json`, which the tags dir read.
+      write({ "src/tags/json-tag/marko-tag.json": { html: true } });
+      stateOf(fs).invalidate([file("src/tags/json-tag/marko-tag.json")]);
+      assert.notEqual(build("src"), src);
+    });
+
+    it("drops a lookup when the template of an entry tag loaded since goes", () => {
+      write({
+        "marko.json": { "<entry-tag>": { template: "./entry.marko" } },
+        "entry.marko": "<div/>\n",
+        "src/a.marko": "<div/>\n",
+        "src/b.marko": "<entry-tag/>\n",
+      });
+      compile("src/a.marko");
+      compile("src/b.marko");
+      const root = taglib.buildLookup(dir, runtimeTagsTranslator);
+      // Its content is read by its compiles, not by the lookup.
+      write({ "entry.marko": "<span/>\n" });
+      stateOf(fs).invalidate([file("entry.marko")]);
+      assert.equal(taglib.buildLookup(dir, runtimeTagsTranslator), root);
+      fs.rmSync(file("entry.marko"));
+      stateOf(fs).invalidate([file("entry.marko")]);
+      assert.notEqual(taglib.buildLookup(dir, runtimeTagsTranslator), root);
+    });
+
+    it("drops a lookup when a group in its tags dir gains a tag, or what makes it one", () => {
+      // Listed as a tag directory, then read as a group of the tags dir.
+      for (const [translator, group, entry, tag] of [
+        [tagsTranslator, "src/tags/group", "marko-tag.json", "group"],
+        [classTranslator, "src/components/group", "index.js", "group"],
+        [tagsTranslator, "src/tags/group", "tag-c.marko", "tag-c"],
+      ]) {
+        for (const told of [true, false]) {
+          fs.rmSync(file("src"), { recursive: true, force: true });
+          write({ [`${group}/tag-b.marko`]: "" });
+          taglib.clearCaches();
+          const tags = lookup("src", translator);
+          assert.equal(tags.getTag(tag), undefined);
+          if (told) write({ [`${group}/${entry}`]: "{}" });
+          else writeChanged({ [`${group}/${entry}`]: "{}" });
+          if (told) stateOf(fs).invalidate([file(`${group}/${entry}`)]);
+          else stateOf(fs).revalidate();
+          const after = lookup("src", translator);
+          assert.notEqual(
+            after,
+            tags,
+            `${entry}, ${told ? "told" : "not told"}`,
+          );
+          assert.ok(after.getTag(tag));
+        }
+      }
+    });
+
+    it("makes a class component stale when its component file appears", () => {
+      write({ "src/page.marko": "<div/>\n" });
+      const compileClass = () =>
+        compileSync("<div/>\n", file("src/page.marko"), {
+          translator: classAPITranslator,
+          output: "dom",
+          writeVersionComment: false,
+          cache,
+        });
+      compileClass();
+      write({ "src/page.component.js": "export default {};\n" });
+      assert.deepEqual(
+        stateOf(fs).invalidate([file("src/page.component.js")]),
+        [file("src/page.marko")],
+      );
+      assert.match(compileClass().code, /page\.component\.js/);
+    });
+
+    it("finds a template's own files in what its compile listed, with either translator", () => {
+      // An entry template's own files, each kind by both its names.
+      write({
+        "src/index.marko": "<div/>\n",
+        "src/style.css": "",
+        "src/index.style.css": "",
+        "src/browser.json": "{}",
+        "src/index.browser.json": "{}",
+        "src/component.js": "export default {};\n",
+        "src/index.component.js": "export default {};\n",
+        "src/component-browser.js": "export default {};\n",
+        "src/index.component-browser.js": "export default {};\n",
+      });
+      const reads = [];
+      const fileSystem = recordingFS(reads);
+      const { readdirSync } = fileSystem;
+      // Listed last to first, so the first of each in sorted order comes last.
+      fileSystem.readdirSync = (p, o) => readdirSync(p, o).sort().reverse();
+      const compileWith = (translator) =>
+        compileSync("<div/>\n", file("src/index.marko"), {
+          translator,
+          output: "dom",
+          writeVersionComment: false,
+          cache: new Map(),
+          fileSystem,
+        });
+      assert.match(
+        compileWith(runtimeTagsTranslator).code,
+        /"\.\/index\.style\.css"/,
+      );
+      const { code, meta } = compileWith(classAPITranslator);
+      assert.deepEqual(meta.deps, [
+        "./index.style.css",
+        "package: ./browser.json",
+      ]);
+      assert.match(code, /"\.\/component\.js"/);
+      assert.equal(meta.component, "./component-browser.js");
+      // Listed once, by the compiler, each translator reading what it listed.
+      assert.deepEqual(
+        reads.filter(([kind, p]) => kind === "list" && p === file("src")),
+        [["list", file("src")]],
+      );
+    });
+
+    it("gives a compile only the entries its names name, each time its own", () => {
+      write({
+        "marko.json": { transform: "./record.js" },
+        "record.js":
+          "module.exports = { Program() { globalThis.recordNames(); } };\n",
+        "src/page.marko": "<div/>\n",
+        "src/page.style": "",
+        "src/page.style.css": "",
+        "src/page.style.less": "",
+        "src/page.styles.css": "",
+        "src/page.style.module.css": "",
+        "src/other.style.css": "",
+      });
+      const named = [];
+      // Names that name one entry both, in either order, as scanned for and then
+      // through an index.
+      globalThis.recordNames = () => {
+        const { dependencies } = getFile()[compileState];
+        named.push(
+          CompileDependencies.addDirectory(dependencies, file("src"), [
+            "page.style",
+            "page.style.css",
+          ]),
+        );
+        named.push(
+          CompileDependencies.addDirectory(dependencies, file("src"), [
+            "page.style.css",
+            "page.style",
+          ]),
+        );
+      };
+      try {
+        compile("src/page.marko");
+        named[0].push("changed.css");
+        compile("src/page.marko", "html", new Map());
+      } finally {
+        delete globalThis.recordNames;
+      }
+      for (const entries of named.slice(1))
+        assert.ok(!entries.includes("changed.css"));
+      named[0].pop();
+      for (const entries of named) {
+        assert.deepEqual(entries.sort(), [
+          "page.style",
+          "page.style.css",
+          "page.style.less",
+        ]);
+      }
+    });
+
+    it("lists the templates a class hydrate entry visited", () => {
+      write({
+        "src/components/child.marko": "<span/>\n",
+        "src/page.marko": "<child/>\n",
+      });
+      const { meta } = compileSync("<child/>\n", file("src/page.marko"), {
+        translator: classAPITranslator,
+        output: "hydrate",
+        resolveVirtualDependency: () => "",
+        cache,
+      });
+      assert.deepEqual(meta.analyzedTags, [file("src/components/child.marko")]);
+    });
+
+    it("records nothing read in node_modules, but a linked workspace package's own files", async () => {
+      write({
+        "app/package.json": {
+          name: "app",
+          dependencies: {
+            pkg: "*",
+            linked: "*",
+            stored: "*",
+            plain: "*",
+            absent: "*",
+          },
+        },
+        "app/marko.json": { "taglib-imports": ["dep/marko.json"] },
+        "app/src/page.marko": "<pkg-tag/>\n<linked-tag/>\n<dep-tag/>\n",
+        // An installed taglib with a tags dir, its tag using a dependency's.
+        "app/node_modules/pkg/package.json": {
+          name: "pkg",
+          dependencies: { dep: "*" },
+        },
+        "app/node_modules/pkg/marko.json": { exports: "./tags" },
+        "app/node_modules/pkg/tags/pkg-tag/index.marko": "<dep-tag/>\n",
+        "app/node_modules/pkg/tags/pkg-tag/marko-tag.json": {},
+        "app/node_modules/dep/package.json": { name: "dep" },
+        "app/node_modules/dep/marko.json": {
+          "<dep-tag>": { template: "./dep-tag.marko" },
+        },
+        "app/node_modules/dep/dep-tag.marko": "<div/>\n",
+        // One in a store inside `node_modules`, as pnpm installs it.
+        "app/node_modules/.pnpm/stored@1.0.0/node_modules/stored/package.json":
+          { name: "stored" },
+        "app/node_modules/.pnpm/stored@1.0.0/node_modules/stored/marko.json": {
+          "<stored-tag>": { html: true },
+        },
+        "app/node_modules/plain/package.json": { name: "plain" },
+        // A workspace package, linked into `node_modules`.
+        "store/linked/package.json": { name: "linked" },
+        "store/linked/marko.json": {
+          "<linked-tag>": { template: "./linked-tag.marko" },
+        },
+        "store/linked/linked-tag.marko": "<div/>\n",
+      });
+      fs.symlinkSync(
+        file("store/linked"),
+        file("app/node_modules/linked"),
+        "dir",
+      );
+      fs.symlinkSync(
+        file("app/node_modules/.pnpm/stored@1.0.0/node_modules/stored"),
+        file("app/node_modules/stored"),
+        "dir",
+      );
+      const reads = [];
+      // With no `node_modules` above the case's directory.
+      const fileSystem = recordingFS(reads, confinedFS());
+      const compiler = new Compiler({
+        root: dir,
+        translator: runtimeTagsTranslator,
+        fileSystem,
+      });
+      const { project } = compiler;
+      const installedTag = "app/node_modules/pkg/tags/pkg-tag/index.marko";
+      const handles = [
+        compiler.compileSync("app/src/page.marko").dependencies,
+        compiler.compileSync("app/src/page.marko", { output: "dom" })
+          .dependencies,
+        compiler.compileSync(installedTag, { output: "dom" }).dependencies,
+        project.lookup("app/src").dependencies,
+      ];
+      // An absent import inside a dependency is also an install change.
+      assert.throws(
+        () =>
+          compiler.compileSync(installedTag, {
+            source:
+              'import Absent from "./absent.marko"\n<let/a=1/>\n<Absent a=a/>\n',
+            output: "dom",
+          }),
+        (error) => {
+          assert.ok(error instanceof CompileError);
+          assert.match(error.message, /Absent/);
+          handles.push(error.dependencies);
+          return true;
+        },
+      );
+      // Each directory listed once, installed or not.
+      const lists = reads.filter(([kind]) => kind === "list");
+      assert.equal(new Set(lists.map(([, p]) => p)).size, lists.length);
+      // No link's spelling, probe of a dependency, package not installed, nor
+      // `node_modules` looked for above.
+      const recorded = [];
+      const seen = new WeakSet();
+      for (const deps of handles) {
+        forEachDependency(deps, (p) => recorded.push(p), seen);
+      }
+      assert.deepEqual(recorded.filter(installed), []);
+      assert.ok(recorded.includes(file("store/linked/marko.json")));
+      assert.ok(recorded.includes(file("store/linked/linked-tag.marko")));
+      reads.length = 0;
+      assert.deepEqual(await project.revalidate(), []);
+      // Of what is installed, only what an install writes is looked at.
+      const installState = new Set(getInstallStatePaths(dir));
+      assert.deepEqual(
+        reads.filter(([, p]) => installed(p) && !installState.has(p)),
+        [],
+      );
+      assert.ok(reads.some(([, p]) => installState.has(p)));
+      write({ "store/linked/linked-tag.marko": "<span/>\n" });
+      assert.deepEqual(
+        new Set(
+          await project.invalidate([file("store/linked/linked-tag.marko")]),
+        ),
+        new Set([
+          file("app/src/page.marko"),
+          file("store/linked/linked-tag.marko"),
+        ]),
+      );
+      // An installed file's change is an install's, which every template is read again for.
+      write({ "app/node_modules/dep/dep-tag.marko": "<span/>\n" });
+      assert.deepEqual(
+        new Set(
+          await project.invalidate([
+            file("app/node_modules/dep/dep-tag.marko"),
+          ]),
+        ),
+        new Set([
+          file("app/src/page.marko"),
+          file(installedTag),
+          file("store/linked/linked-tag.marko"),
+          file("app/node_modules/dep/dep-tag.marko"),
+        ]),
+      );
+      assert.match(
+        compiler.compileSync("app/node_modules/dep/dep-tag.marko").code,
+        /span/,
+      );
+    });
+
+    it("sees what an install changes once the caches are cleared, and a dependency added at once", () => {
+      const pkg = {
+        "node_modules/pkg/package.json": { name: "pkg" },
+        "node_modules/pkg/marko.json": {
+          "<pkg-tag>": { template: "./pkg-tag.marko" },
+        },
+        "node_modules/pkg/pkg-tag.marko": "",
+      };
+      const dependent = { name: "app", dependencies: { pkg: "*" } };
+      // With no `node_modules` above the case's directory.
+      const fileSystem = confinedFS();
+      const compilePage = () =>
+        compileSync("<pkg-tag/>\n", file("src/page.marko"), {
+          translator: runtimeTagsTranslator,
+          errorRecovery: true,
+          writeVersionComment: false,
+          cache,
+          fileSystem,
+        }).code;
+      // Each change as reported, and what it marks: none for a dependency installed
+      // where there was no `node_modules`, or into the only one, until the caches are cleared.
+      for (const [before, after, reported, marked] of [
+        [{ "package.json": dependent }, pkg, "node_modules/pkg/marko.json", []],
+        [
+          { "package.json": dependent, "node_modules/.package-lock.json": {} },
+          pkg,
+          "node_modules/pkg",
+          [],
+        ],
+        [
+          pkg,
+          { "package.json": dependent },
+          "package.json",
+          ["src/page.marko"],
+        ],
+      ]) {
+        fs.rmSync(file("node_modules"), { recursive: true, force: true });
+        write({ "package.json": { name: "app" } });
+        write(before);
+        taglib.clearCaches();
+        compilePage();
+        write(after);
+        assert.deepEqual(
+          stateOf(fileSystem).invalidate([file(reported)]),
+          marked.map(file),
+          reported,
+        );
+        if (!marked.length) taglib.clearCaches();
+        assert.match(compilePage(), /pkg-tag\.marko/, reported);
+      }
+    });
+
+    describe("every kind of read", () => {
+      // Every kind of taglib read: tags dirs with groups and tag directories, a
+      // tags-dir, imports, entries, installed and scoped packages, broken tags.
+      const project = {
+        "package.json": {
+          name: "app",
+          dependencies: { "dep-a": "*", "@scope/dep-b": "*", "dep-c": "*" },
+        },
+        "marko.json": {
+          "tags-dir": "./custom-tags",
+          "taglib-imports": ["./lib/marko.json", "dep-d/marko.json"],
+          "<entry-tag>": { template: "./entry.marko" },
+          "<json-tag>": "./json-tag.json",
+          "<renderer-tag>": { renderer: "./renderer" },
+        },
+        "entry.marko": "",
+        "renderer.js": "",
+        "json-tag.json": { template: "./entry.marko" },
+        "custom-tags/tag-a.marko": "",
+        "custom-tags/group/tag-b.marko": "",
+        "custom-tags/tag-c/index.marko": "",
+        "custom-tags/tag-c/helper.marko": "",
+        "custom-tags/tag-d/marko-tag.json": { "parse-options": {} },
+        "custom-tags/broken/marko-tag.json": "{ BAD JSON",
+        "custom-tags/empty/notes.txt": "",
+        "custom-tags/group/no-tag/notes.txt": "",
+        "lib/marko.json": { "<lib-tag>": { template: "./lib-tag.marko" } },
+        "lib/lib-tag.marko": "",
+        "src/tags/tag-e.marko": "",
+        "src/components/tag-f/renderer.js": "",
+        "src/components/tag-g/marko-tag.json": { renderer: "./render" },
+        "src/components/tag-g/render.js": "",
+        "src/pages/package.json": {},
+        "src/pages/page.marko": "",
+        "store/dep-a/package.json": { name: "dep-a" },
+        "store/dep-a/marko.json": { "tags-dir": "./tags" },
+        "store/dep-a/tags/tag-h.marko": "",
+        "node_modules/@scope/dep-b/package.json": { name: "@scope/dep-b" },
+        "node_modules/@scope/dep-b/marko.json": {
+          "<tag-i>": { template: "./tag-i.marko" },
+        },
+        "node_modules/@scope/dep-b/tag-i.marko": "",
+        "node_modules/dep-d/package.json": { name: "dep-d" },
+        "node_modules/dep-d/marko.json": {
+          "<tag-j>": { template: "./tag-j.marko" },
+        },
+        "node_modules/dep-d/tag-j.marko": "",
+      };
+      const dirs = () =>
+        ["", "src", "src/pages", "src/components"].map((rel) => file(rel));
+      // Installed as a link into a store.
+      const writeProject = () => {
+        write(project);
+        fs.symlinkSync(file("store/dep-a"), file("node_modules/dep-a"), "dir");
+      };
+
+      it("covers every read a lookup makes, each once", () => {
+        writeProject();
+        for (const translator of [tagsTranslator, classTranslator]) {
+          taglib.clearCaches();
+          const reads = [];
+          const fileSystem = recordingFS(reads);
+          const deps = dirs().map((d) =>
+            lookupDependencies(d, translator, () => {}, fileSystem),
+          );
+          assert.deepEqual(uncovered(listed(deps), reads), []);
+          // Each file read once: recording reads nothing more.
+          const read = new Set();
+          for (const [kind, p] of reads) {
+            if (kind === "read") {
+              assert.ok(!read.has(p), p);
+              read.add(p);
+            }
+          }
+        }
+      });
+    });
+  });
 });
+
+// Node's file system, with nothing outside the case's directory, as where no
+// directory above it has a `node_modules`.
+function confinedFS() {
+  const check = (p) => {
+    if (p !== dir && !p.startsWith(dir + path.sep)) {
+      throw Object.assign(new Error(`ENOENT: ${p}`), { code: "ENOENT" });
+    }
+  };
+  return {
+    statSync: (p, o) => (check(p), fs.statSync(p, o)),
+    readdirSync: (p, o) => (check(p), fs.readdirSync(p, o)),
+    readFileSync: (p, o) => (check(p), fs.readFileSync(p, o)),
+    realpathSync: (p) => (check(p), fs.realpathSync(p)),
+  };
+}
+
+// Node's file system, or `base`, recording each path it is asked about.
+function recordingFS(reads, base = fs) {
+  return {
+    statSync: (p, o) => (reads.push(["stat", p]), base.statSync(p, o)),
+    readdirSync: (p, o) => (reads.push(["list", p]), base.readdirSync(p, o)),
+    readFileSync: (p, o) => (reads.push(["read", p]), base.readFileSync(p, o)),
+    realpathSync: (p) => (reads.push(["stat", p]), base.realpathSync(p)),
+  };
+}
+
+// The reads outside `node_modules` nothing in `deps` accounts for: a listing of a
+// directory not read, a file whose content does not count, or a path in no directory read.
+function uncovered(deps, reads) {
+  const dirs = new Set(deps.directory);
+  const files = new Set(deps.file);
+  const paths = new Set(deps.file);
+  for (const p of deps.missing) paths.add(p);
+  // Whether something recorded is under `p`, which shows that it exists.
+  const holds = (p) => {
+    const prefix = p + path.sep;
+    for (const recorded of paths) if (recorded.startsWith(prefix)) return true;
+    for (const d of dirs) if (d.startsWith(prefix)) return true;
+    return false;
+  };
+  const missed = new Set();
+  for (const [kind, p] of reads) {
+    if (installed(p)) continue;
+    const covered =
+      kind === "list"
+        ? dirs.has(p)
+        : kind === "read"
+          ? files.has(p)
+          : paths.has(p) ||
+            dirs.has(p) ||
+            dirs.has(path.dirname(p)) ||
+            holds(p);
+    if (!covered) missed.add(kind + " " + path.relative(dir, p));
+  }
+  return [...missed];
+}

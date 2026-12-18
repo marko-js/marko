@@ -1,4 +1,3 @@
-import type { Config } from "@marko/compiler";
 import type * as t from "@marko/compiler/types";
 
 /** An attribute a class API tag declares; only the class API reads these. */
@@ -71,8 +70,10 @@ export interface TaglibLookup {
   migrators: PluginDefinition<t.Program>[];
   transformers: PluginDefinition<t.Program>[];
   translators: PluginDefinition<t.Program>[];
-  /** The `marko.json` files its directories load, with their imports, which its compiles watch. */
+  /** Directory configs and their imports. */
   watchFiles: string[];
+  readonly fallbackAPI: "tags" | "class";
+  getForcedAPI(path: string): "tags" | undefined;
   exclusiveTagDiscoveryDirs: undefined | false | string;
   discoveryDirs: undefined | string[];
   manualTagsDirs: undefined | Set<string>;
@@ -216,6 +217,7 @@ export function loadFileForTag(
 export function loadFileForImport(
   file: t.BabelFile | TemplateFile,
   template: string,
+  importer?: t.BabelFile | TemplateFile,
 ): TemplateFile | undefined;
 
 export function normalizeTemplateString(
@@ -335,7 +337,14 @@ export function getTagDefForTagName(
 ): TagDefinition | undefined;
 
 export function getTemplateId(
-  optimize: boolean | Config,
+  optimize:
+    | boolean
+    | import("@marko/compiler").Config
+    | {
+        optimize?: boolean;
+        optimizeKnownTemplates?: readonly string[];
+        getTemplateId?(request: string): string;
+      },
   request: string,
   child?: string,
 ): string;

@@ -63,7 +63,8 @@
     "./compiler.js": "./compiler-browser.marko",
     "./components.js": "./components-browser.marko",
     "./legacy-components.js": "./legacy-components-browser.marko",
-    "./index.js": "./index-browser.marko"
+    "./index.js": "./index-browser.marko",
+    "path": "@marko/compiler/internal/path"
   },
   "types": "index.d.ts",
   "scripts": {
