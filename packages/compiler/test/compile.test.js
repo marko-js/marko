@@ -18,6 +18,8 @@ import { diagnosticError, getFile } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 import * as translator from "@marko/runtime-tags/translator";
 
+import { stateOf } from "../src/taglib/dependencies";
+
 const template = path.join(
   import.meta.dirname,
   "fixtures",
@@ -143,6 +145,12 @@ describe("compiler/compile", () => {
     const print = (src, config) =>
       compileSync(src, template, { translator, output: "source", ...config })
         .code;
+
+    it("reprints the template even when the config includes an entry", () => {
+      for (const output of ["source", "migrate"]) {
+        assert.equal(print("<div/>", { output, entry: "page" }), "<div/>");
+      }
+    });
 
     it("strips a tag's type arguments and parameters with stripTypes", () =>
       assert.equal(
@@ -700,6 +708,8 @@ describe("compiler/compile", () => {
     let dir;
     beforeEach(() => {
       dir = fs.mkdtempSync(path.join(os.tmpdir(), "marko-cache-"));
+      // A package of its own, so nothing above the directory is read.
+      fs.writeFileSync(path.join(dir, "package.json"), '{ "name": "app" }');
       fs.mkdirSync(path.join(dir, "tags"));
       fs.writeFileSync(
         path.join(dir, "template.marko"),
@@ -708,13 +718,20 @@ describe("compiler/compile", () => {
     });
     afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-    const writeTag = (name, src, offset = 1000) => {
+    // Written and reported, as a bundler's watcher does.
+    const writeTag = (name, src, offset) => {
       const file = path.join(dir, "tags", `${name}.marko`);
       fs.writeFileSync(file, src);
-      // Pin the mtime away from now so neither invalidation nor a cache hit
-      // races the clock's resolution: ahead by default, behind when negative.
-      const at = new Date(Date.now() + offset);
-      fs.utimesSync(file, at, at);
+      // Pinned behind now when asked, so a cache hit's check of what it read
+      // never races the clock's resolution. Setting the time changes the file
+      // too (its ctime, which the check also reads), so wait the clock past that.
+      if (offset !== undefined) {
+        const at = new Date(Date.now() + offset);
+        fs.utimesSync(file, at, at);
+        const changed = fs.statSync(file).ctimeMs;
+        while (Date.now() <= changed);
+      }
+      stateOf(fs).invalidate([file]);
     };
 
     it("preserves the translation error if a hook clears the cache", () => {
@@ -736,6 +753,61 @@ describe("compiler/compile", () => {
           }),
         /translation failed/,
       );
+    });
+
+    it("rechecks paths an analysis hook added to watchFiles", () => {
+      const optionsFile = path.join(dir, "options.txt");
+      const options = {
+        cache: new Map(),
+        translator: {
+          taglibs: [],
+          tagDiscoveryDirs: [],
+          translate: {},
+          analyze: {
+            Program() {
+              const meta = getFile().metadata.marko;
+              meta.watchFiles.push(optionsFile);
+              meta.setting = fs.readFileSync(optionsFile, "utf8");
+            },
+          },
+        },
+      };
+      for (const setting of ["a", "updated"]) {
+        fs.writeFileSync(optionsFile, setting);
+        assert.equal(compileSync("", template, options).meta.setting, setting);
+      }
+    });
+
+    it("isolates legacy hook metadata between outputs sharing an analysis", () => {
+      let analyses = 0;
+      const options = {
+        cache: new Map(),
+        translator: {
+          taglibs: [],
+          tagDiscoveryDirs: [],
+          analyze: {
+            Program() {
+              analyses++;
+              const meta = getFile().metadata.marko;
+              meta.imports = new Map();
+              meta.flags = {};
+            },
+          },
+          translate: {
+            Program() {
+              const { metadata, markoOpts } = getFile();
+              metadata.marko.imports.set(markoOpts.output, true);
+              metadata.marko.flags[markoOpts.output] = true;
+            },
+          },
+        },
+      };
+      for (const output of ["html", "dom"]) {
+        const { meta } = compileSync("", template, { ...options, output });
+        assert.deepEqual([...meta.imports.keys()], [output]);
+        assert.deepEqual(meta.flags, { [output]: true });
+      }
+      assert.equal(analyses, 1);
     });
 
     it("keeps two templates with the same optimized id separate", () => {
@@ -762,6 +834,14 @@ describe("compiler/compile", () => {
         });
       }
       assert.deepEqual(files, [first, second]);
+
+      // Changing the id of the same file also invalidates its analysis.
+      const { meta } = compileSync("", first, {
+        translator,
+        cache,
+        getTemplateId: () => "custom",
+      });
+      assert.equal(meta.id, "custom");
     });
 
     it("shares one analysis across a bundler's module and entry compiles", async () => {
@@ -772,7 +852,7 @@ describe("compiler/compile", () => {
         translator: {
           ...translator,
           analyze: [
-            translator.analyze,
+            translator.load("analyze"),
             {
               Program() {
                 analyses++;
@@ -826,13 +906,12 @@ describe("compiler/compile", () => {
         writeVersionComment: false,
       }).meta;
 
-    // A taglib file newer than every entry makes each of them stale, so these
-    // only compile if a compile checks each template once.
+    // A taglib file reported changed makes each entry stale, so these only
+    // compile if a compile checks each template once.
     const writeNewerTaglib = () => {
       const file = path.join(dir, "marko.json");
       fs.writeFileSync(file, "{}");
-      const ahead = new Date(Date.now() + 60_000);
-      fs.utimesSync(file, ahead, ahead);
+      stateOf(fs).invalidate([file]);
     };
 
     it("compiles a child against the analysis its parent read", () => {
@@ -840,6 +919,34 @@ describe("compiler/compile", () => {
       fs.writeFileSync(path.join(dir, "template.marko"), `<my-child a=1/>\n`);
       writeNewerTaglib();
       assert.match(compileParent(new Map()), /my-child/);
+    });
+
+    it("keeps the templates of two projects apart, whatever their optimized ids", () => {
+      writeTag("my-child", STATEFUL);
+      const other = fs.mkdtempSync(path.join(os.tmpdir(), "marko-cache-"));
+      try {
+        fs.cpSync(dir, other, { recursive: true });
+        const cache = new Map();
+        // Each project's own list, so both templates get the first id.
+        const readOf = (root) => {
+          const filename = path.join(root, "template.marko");
+          return compileFileSync(filename, {
+            cache,
+            output: "dom",
+            optimize: true,
+            optimizeKnownTemplates: [filename],
+            writeVersionComment: false,
+          }).meta.analyzedTags;
+        };
+        assert.deepEqual(readOf(dir), [
+          path.join(dir, "tags", "my-child.marko"),
+        ]);
+        assert.deepEqual(readOf(other), [
+          path.join(other, "tags", "my-child.marko"),
+        ]);
+      } finally {
+        fs.rmSync(other, { recursive: true, force: true });
+      }
     });
 
     it("compiles templates that render each other", () => {
@@ -855,7 +962,7 @@ describe("compiler/compile", () => {
       const cache = new Map();
       assert.doesNotMatch(compileParent(cache), /_var_resume/);
 
-      writeTag("my-child", STATEFUL);
+      fs.writeFileSync(path.join(dir, "tags/my-child.marko"), STATEFUL);
       assert.match(compileParent(cache), /_var_resume/);
     });
 
@@ -865,17 +972,29 @@ describe("compiler/compile", () => {
       const cache = new Map();
       assert.doesNotMatch(compileParent(cache), /_var_resume/);
 
-      writeTag("my-grandchild", STATEFUL);
+      fs.writeFileSync(path.join(dir, "tags/my-grandchild.marko"), STATEFUL);
       assert.match(compileParent(cache), /_var_resume/);
     });
 
-    it("lists each template a page entry reached as analyzed, so a change below it reaches the entry", () => {
-      writeTag("my-child", `<my-grandchild/y/>\n<return=y/>\n`);
-      writeTag("my-grandchild", `<return=1/>\n`);
-      assert.deepEqual(compilePage(new Map()).analyzedTags.toSorted(), [
-        path.join(dir, "tags", "my-child.marko"),
-        path.join(dir, "tags", "my-grandchild.marko"),
-      ]);
+    it("lists each template a page entry reached among what it read, once", () => {
+      // The last is reached under a root, then more eagerly beside it.
+      writeTag(
+        "tag-b",
+        `<let/n=1/>\n<button onClick() { n++ }>\${n}</button>\n<tag-d/>\n`,
+      );
+      writeTag("tag-c", `<tag-d/>\n`);
+      writeTag("tag-d", `<div/>\n`);
+      fs.writeFileSync(
+        path.join(dir, "template.marko"),
+        `<tag-b/>\n<tag-c/>\n`,
+      );
+      const templates = compilePage(new Map()).analyzedTags;
+      assert.deepEqual(
+        templates.toSorted(),
+        ["tag-b", "tag-c", "tag-d"].map((name) =>
+          path.join(dir, "tags", `${name}.marko`),
+        ),
+      );
     });
 
     it("lists the templates its analysis read, which a bundler walks in reverse to compile again each template an edit reaches", () => {
@@ -977,6 +1096,54 @@ describe("compiler/compile", () => {
       assert.equal(
         compileImport("late", cache, fs),
         compileImport("late", new Map(), fs),
+      );
+    });
+
+    it("resolves a cached style with the hook of each output that imports it", () => {
+      const filename = path.join(dir, "tags/note.marko");
+      const page = path.join(dir, "page.marko");
+      fs.writeFileSync(
+        filename,
+        "<style>\n  .note { color: red }\n</style>\n<p/>",
+      );
+      fs.writeFileSync(page, "<note/>");
+      const cache = new Map();
+      const options = { translator, cache, sourceMaps: true };
+      const render = (file, output, request) => {
+        const seen = [];
+        const { code, meta } = compileFileSync(file, {
+          ...options,
+          output,
+          resolveVirtualDependency(from, dep) {
+            seen.push(from);
+            assert.equal(dep.virtualPath, "./note.marko.css");
+            assert.match(dep.code, /color: red/);
+            assert.equal(dep.map.sources[0], filename);
+            dep.map.sources[0] = "rewritten";
+            return request;
+          },
+        });
+        assert.deepEqual(seen, [filename]);
+        if (file === filename)
+          assert.deepEqual(
+            [...(meta.assetImports || [])],
+            request ? [request] : [],
+          );
+        return code;
+      };
+      assert.doesNotMatch(compileFileSync(filename, options).code, /\.css/);
+      assert.match(
+        render(filename, "html", "./server.css"),
+        /"\.\/server\.css"/,
+      );
+      assert.match(
+        render(filename, "dom", "./client.css"),
+        /"\.\/client\.css"/,
+      );
+      assert.doesNotMatch(render(filename, "dom", null), /\.css/);
+      assert.match(
+        render(page, "hydrate", "./page.css"),
+        /"\.\/tags\/page\.css"/,
       );
     });
 
@@ -1183,10 +1350,17 @@ describe("compiler/compile", () => {
     const importBindings = (babelConfig) => {
       const imports = [];
       const plugin = () => ({
+        pre(file) {
+          file.set("imports", imports);
+        },
         visitor: {
           ImportSpecifier(specifier) {
+            const { file } = specifier.hub;
+            assert.ok(file.has("imports"));
             const { name } = specifier.node.local;
-            imports.push([name, specifier.scope.hasOwnBinding(name)]);
+            file
+              .get("imports")
+              .push([name, specifier.scope.hasOwnBinding(name)]);
           },
         },
       });

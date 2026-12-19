@@ -102,7 +102,7 @@ export default function analyzeTagNameType(tag: t.NodePath<t.MarkoTag>) {
     ) {
       const childFile = loadFileForTag(tag);
       if (
-        getTagDef(tag)?.renderer ||
+        (!childFile && getTagDef(tag)?.renderer) ||
         childFile?.ast.program.extra!.featureType === "class"
       ) {
         extra.tagNameType = TagNameType.DynamicTag;
@@ -112,7 +112,8 @@ export default function analyzeTagNameType(tag: t.NodePath<t.MarkoTag>) {
         // or a Class component hydrates on the input this template sends it.
         if (
           childFile?.ast.program.extra?.hydratesTags ||
-          (childFile?.metadata.marko.classHydration === ClassHydration.Self &&
+          (childFile?.ast.program.extra?.classHydration ===
+            ClassHydration.Self &&
             (tag.node.attributes.length || tag.node.body.body.length))
         ) {
           getProgram().node.extra.isInteractive = true;
@@ -215,8 +216,8 @@ export function getTagRelativePath(tag: t.NodePath<t.MarkoTag>) {
   if (t.isStringLiteral(node.name)) {
     const tagDef = getTagDef(tag);
     const template =
-      (node.extra?.featureType === "class" && tagDef?.renderer) ||
-      getTagTemplate(tag);
+      getTagTemplate(tag) ||
+      (node.extra?.featureType === "class" ? tagDef?.renderer : undefined);
     relativePath = template && resolveRelativePath(file, template, tagDef);
   } else if (node.extra?.tagNameImported) {
     relativePath = node.extra.tagNameImported;

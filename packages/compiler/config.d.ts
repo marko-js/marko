@@ -1,6 +1,8 @@
+import type { OutputOptions } from "./internal/translator";
+
 type EntryKind = "page" | "load";
 declare const Config: {
-  /** `"hydrate"` is deprecated; Marko 6 resumes rather than hydrates. Prefer `output: "dom", entry: "page"` for new page entries, noting that unlike `"hydrate"` it also enables taglib translators. */
+  /** `"hydrate"` is deprecated; Marko 6 resumes rather than hydrates. Prefer `output: "dom", entry: "page"` for new page entries. */
   output?: "html" | "dom" | "migrate" | "source" | "hydrate";
   /** Compiles a page or lazy-load entry instead of a module; requires `linkAssets`. */
   entry?: EntryKind;
@@ -16,35 +18,26 @@ declare const Config: {
   runtimeId?: string | null;
   ast?: boolean;
   code?: boolean;
-  /** Implemented by the Marko 5 (class API) translator only; currently inert under the Marko 6 translator. */
+  /** @deprecated Only legacy Class builds can emit a compiler version comment. */
   writeVersionComment?: boolean;
-  /** Implemented by the Marko 5 (class API) translator only; currently inert under the Marko 6 translator. */
+  /** @deprecated Only legacy Class builds can ignore unrecognized tags. */
   ignoreUnrecognizedTags?: boolean;
   sourceMaps?: boolean | "inline" | "both";
   translator?: any;
-  fileSystem?: Pick<
-    typeof import("fs"),
-    "statSync" | "readFileSync" | "readdirSync"
-  > & {
-    /** Resolves links in an installed package's path; without it, paths are kept as found. */
-    realpathSync?(path: string): string;
-  };
+  /** What the compiler reads files through; Node's `fs` is one. */
+  fileSystem?: OutputOptions["fileSystem"];
   modules?: "esm" | "cjs";
-  resolveVirtualDependency?:
-    | ((
-        filename: string,
-        dep: { virtualPath: string; code: string; map?: any },
-      ) => string | undefined | null)
-    | null;
-  hydrateIncludeImports?: RegExp | ((request: string) => boolean);
+  resolveVirtualDependency?: OutputOptions["resolveVirtualDependency"];
+  hydrateIncludeImports?: OutputOptions["hydrateIncludeImports"];
   /** Implemented by the Marko 5 (class API) translator only; currently inert under the Marko 6 translator. */
   hydrateInit?: boolean;
   optimize?: boolean;
-  optimizeKnownTemplates?: string[];
+  optimizeKnownTemplates?: readonly string[];
   /** Overrides the default template id (the root-relative, percent-encoded path). */
   getTemplateId?(request: string): string;
   /**
    * Share analysis across outputs, including different `entry` and `ast` settings.
+   * Each output can supply its own virtual dependency resolver.
    * Use separate caches when options affecting parsing through analysis differ.
    */
   cache?: Map<unknown, unknown>;

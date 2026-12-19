@@ -1,6 +1,7 @@
 import markoPkg from "marko/package.json" with { type: "json" };
 
-export { analyze, translate } from "./visitors";
+// Data alone, so looking tags up loads none of what compiles: `load` gives that on first use.
+export { load } from "./compile-ref";
 
 export const version = markoPkg.version;
 export const tagDiscoveryDirs = ["components"];
@@ -8,7 +9,6 @@ export const tagDiscoveryDirs = ["components"];
 // take renderers, hook files and older template names.
 export const classTaglibs = true;
 export { optionalTaglibs, default as taglibs } from "./taglib";
-export { entryBuilder as internalEntryBuilder } from "./util/add-dependencies";
 
 export const preferAPI = "class";
 

@@ -5,20 +5,11 @@ import type { codeFrameColumns as baseCodeFrameColumns } from "@babel/code-frame
 // published `index.ts` stubs Babel's packages instead, so that its consumers
 // need none of Babel's typings. Babel's other types come straight from its
 // packages, with `import type`.
-import type {
-  BabelFileResult,
-  TransformOptions as BabelTransformOptions,
-} from "@babel/core";
 import type { GeneratorOptions, GeneratorResult } from "@babel/generator";
 
 import type * as MarkoTypes from "../babel-types";
 import type baseTraverse from "../dist/traverse";
 
-export {
-  createConfigItem,
-  loadPartialConfig,
-  loadPartialConfigAsync,
-} from "@babel/core";
 export { parse, parseExpression } from "@babel/parser";
 export { NodePath } from "../dist/traverse";
 export * as types from "../babel-types";
@@ -29,25 +20,6 @@ export declare const codeFrameColumns: (
   location: Parameters<typeof baseCodeFrameColumns>[1],
   options?: Parameters<typeof baseCodeFrameColumns>[2] & { startLine?: number },
 ) => string;
-
-/** Babel's options, where `inputSourceMap` also takes `false` (none), as Babel does. */
-type TransformOptions = Omit<BabelTransformOptions, "inputSourceMap"> & {
-  inputSourceMap?: BabelTransformOptions["inputSourceMap"] | false;
-};
-export declare const transformSync: (
-  code: string,
-  opts?: TransformOptions,
-) => BabelFileResult | null;
-export declare const transformAsync: (
-  code: string,
-  opts?: TransformOptions,
-) => Promise<BabelFileResult | null>;
-
-/** Babel's own `File`, the class `@babel/core` keeps internal. */
-export declare const File: new (
-  options: MarkoTypes.BabelFile["opts"],
-  input: { code: string; ast: MarkoTypes.File },
-) => MarkoTypes.BabelFile & { scope: MarkoTypes.Scope };
 
 /** `traverse`, with its internal last argument, which visits `parent` itself too. */
 export declare const traverse: typeof baseTraverse &

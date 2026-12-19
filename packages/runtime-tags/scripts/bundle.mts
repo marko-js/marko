@@ -8,6 +8,7 @@ import debugPlugin from "./build-plugins/debug.mts";
 import declHoistPlugin from "./build-plugins/decl-hoist.mts";
 
 const cwd = path.join(import.meta.dirname, "..");
+const manifest = path.join(cwd, "package.json");
 const features = { dom: [] as string[], html: [] as string[] };
 const runtimes = (["dom", "html"] as const).map((name) => {
   const input: Record<string, string> = { [name]: `src/${name}.ts` };
@@ -45,21 +46,16 @@ if (
 fs.rmSync(path.join(cwd, "dist"), { recursive: true, force: true });
 
 await Promise.all([
-  // Build translator
+  // Keep require("./compile") lazy while sharing code between the entries.
   build({
     cwd,
-    input: "src/translator/index.ts",
+    input: ["src/translator/index.ts", "src/translator/compile.ts"],
     platform: "node",
-    external: [/^[^./]/, path.join(cwd, "package.json")],
-    transform: {
-      define: {
-        MARKO_DEBUG: "false",
-      },
-    },
+    external: [/^[^./]/, manifest, "./compile"],
+    transform: { define: { MARKO_DEBUG: "false" } },
     output: {
       format: "cjs",
       strict: true,
-      sourcemap: false,
       minify: "dce-only",
       dir: "dist/translator",
     },

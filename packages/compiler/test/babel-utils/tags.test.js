@@ -9,7 +9,6 @@ import {
   getMacroIdentifierForName,
   getTemplateId,
 } from "@marko/compiler/babel-utils";
-import markoModules from "@marko/compiler/modules";
 import * as marko from "marko/translator";
 
 const filename = path.join(import.meta.dirname, "tags.marko");
@@ -139,8 +138,8 @@ describe("compiler/babel-utils tags", () => {
     it("gives a property-name id to a path whose hash digest is otherwise negative", () =>
       assert.match(
         getTemplateId(
-          { optimize: true },
-          path.join(markoModules.root, "t3764440.marko"),
+          { optimize: true, root: import.meta.dirname },
+          path.join(import.meta.dirname, "t3764440.marko"),
         ),
         /^[a-z$][\w$]*$/i,
       ));

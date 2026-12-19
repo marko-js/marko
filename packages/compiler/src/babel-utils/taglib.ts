@@ -1,41 +1,36 @@
-import type { MarkoMeta } from "@marko/compiler";
-import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
-import type * as t from "@marko/compiler/types";
+import { readSupportingFiles } from "../taglib";
+import { CompileDependencies } from "../taglib/dependencies";
+import { compile, type FileAnalysis } from "../util/compile-file";
+import { getFile } from "./get-file";
 
-import type { CachedFile } from "../util/compile-file";
-
-const SEEN_TAGS_KEY = Symbol();
-
-type SeenMeta = MarkoMeta & {
-  [SEEN_TAGS_KEY]?: Set<TagDefinition>;
-};
-
-export function getTaglibLookup(file: t.BabelFile | TemplateFile) {
-  return (file as CachedFile).___taglibLookup;
+export function getTaglibLookup(file: FileAnalysis) {
+  return file[compile].analysis.lookup;
 }
 
-export function getTagDefForTagName(
-  file: t.BabelFile | TemplateFile,
-  tagName: string,
-) {
+export function getTagDefForTagName(file: FileAnalysis, tagName: string) {
   const tagDef = getTaglibLookup(file).getTag(tagName);
-
-  if (tagDef) {
-    const meta = file.metadata.marko as SeenMeta;
-    let seen = meta[SEEN_TAGS_KEY];
-    if (!seen) {
-      seen = meta[SEEN_TAGS_KEY] = new Set();
-    }
-
-    if (!seen.has(tagDef)) {
-      seen.add(tagDef);
-      const { filePath } = tagDef;
-      const len = filePath.length;
-
-      if (filePath[len - 14] === "m" && filePath.endsWith("marko-tag.json")) {
-        file.metadata.marko.watchFiles.push(filePath);
-      }
-    }
-  }
+  if (tagDef) CompileDependencies.addTag(file[compile].dependencies, tagDef);
   return tagDef;
+}
+
+/** Records a file the current compile read, so a change to it marks the compile stale. */
+export function addFileDependency(filename: string) {
+  const file = getFile();
+  // Entry traversal also reaches templates whose loads already recorded the read.
+  if (!file[compile].loadedFiles?.get(filename)) {
+    CompileDependencies.addFile(file[compile].dependencies, filename);
+  }
+}
+
+export function getSupportingFiles<Kind extends string>(
+  filename: string,
+  kinds: readonly Kind[],
+  api: "tags" | "class",
+) {
+  return readSupportingFiles(
+    getFile()[compile].dependencies,
+    filename,
+    kinds,
+    api,
+  );
 }

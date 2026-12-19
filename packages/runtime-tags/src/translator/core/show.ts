@@ -23,7 +23,6 @@ import { addReasonExprs } from "../util/reasons";
 import { mergeReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import { callRuntime } from "../util/runtime";
-import runtimeInfo from "../util/runtime-info";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import {
   ensureSection,
@@ -62,7 +61,7 @@ declare module "@marko/compiler/dist/types" {
 // still renders (so it resumes) inside a `<t hidden>` wrapper that dissolves
 // lazily the first time the value changes. A resumed page never needs the
 // body's template, so only the small range-toggling signal is ever bundled.
-export default {
+export const { analyze, translate } = {
   analyze: {
     enter(tag) {
       assertValidShow(tag);
@@ -239,8 +238,6 @@ export default {
       },
     },
   }),
-  parseOptions: { controlFlow: true },
-  types: runtimeInfo.name + "/tags/show.d.marko",
 } as Tag;
 
 function assertValidShow(tag: t.NodePath<t.MarkoTag>) {

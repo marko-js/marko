@@ -38,10 +38,8 @@ interface Saved {
 
 const rootDir = path.join(import.meta.dirname, "..");
 const runtimePath = path.join(rootDir, "packages/runtime-tags/dist/dom.mjs");
-const translatorPath = path.join(
-  rootDir,
-  "packages/runtime-tags/dist/translator/index.js",
-);
+// By its package, as an app names it: its hooks resolve through the same `exports`.
+const translatorPath = "@marko/runtime-tags/translator";
 const configPath = path.join(rootDir, ".sizes.json");
 const skipExamples = process.argv.includes("--no-examples");
 

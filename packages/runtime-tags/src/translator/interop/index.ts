@@ -1,49 +1,45 @@
-import path from "path";
-
 import type { Config } from "@marko/compiler";
-import {
-  getFile,
-  resolveRelativePath,
-  type TemplateFile,
-} from "@marko/compiler/babel-utils";
-import { generator } from "@marko/compiler/internal/babel";
-import * as t from "@marko/compiler/types";
 
 import * as translate6 from "..";
-import {
-  assertVisited,
-  createVisited,
-  markReached,
-  type Reach,
-  type VisitChild,
-} from "../util/entry-builder";
-import { getCompatRuntimeFile } from "../util/runtime";
-import { isTagsAPI } from "./feature-detection";
-import migrateOutGlobal from "./out-global";
-
-declare module "@marko/compiler/dist/types" {
-  export interface ProgramExtra {
-    /** A Class API template that registers hoisted handlers for Tags resume. */
-    resumesClassFns?: boolean;
-    /** A Class API template whose Tags child revives through the compat runtime. */
-    resumesCompat?: boolean;
-  }
-}
+import { getCompile } from "../compile-ref.cjs";
 
 type TagDef = Record<string, unknown>;
-type Taglibs = [taglibId: string, taglib: Record<string, unknown>][];
+type Taglibs = [
+  taglibId: string,
+  taglib: Record<string, unknown>,
+  load?: (id: string) => unknown,
+][];
+/**
+ * A hook the merged taglibs name by `interop:<index>`: a taglib's visitors or a tag's hook,
+ * and each translator's, its object or the id its own `load` gives it by.
+ */
+export type MergedHook = [
+  kind: "visitor" | "visit",
+  hook5: unknown,
+  hook6: unknown,
+  load5: Load | undefined,
+  load6: Load | undefined,
+];
+type Load = (id: string) => unknown;
+
+// The out-global migration, a Tags template's alone, as its merged hook gives it.
+export const OUT_GLOBAL = "interop:out-global";
 
 export function createInteropTranslator(translate5: any) {
+  const hooks: MergedHook[] = [];
+  const loaded = new Map<string, unknown>();
+  // Its visitors and merged hooks, each merged on first use, once.
+  const load = (id: string): unknown => {
+    if (loaded.has(id)) return loaded.get(id);
+    const value = getCompile().interop.load(id, translate5, translate6, hooks);
+    loaded.set(id, value);
+    return value;
+  };
   // `cheatsheet` is deliberately not forwarded: it documents Marko 6 syntax,
   // so surfacing it on v5/interop compiles would point agents at the wrong guidance.
   return {
     version: translate5.version ?? "0.0.0",
     preferAPI: translate5.preferAPI,
-    transform: mergeVisitors(translate5.transform, translate6.transform),
-    analyze: mergeVisitors(translate5.analyze, translate6.analyze),
-    translate: withInteropEntryBuilder(
-      mergeVisitors(translate5.translate, translate6.translate) as t.Visitor,
-    ),
     tagDiscoveryDirs: [
       ...translate6.tagDiscoveryDirs,
       ...translate5.tagDiscoveryDirs,
@@ -55,8 +51,10 @@ export function createInteropTranslator(translate5: any) {
     taglibs: mergeTaglibs(
       translate5.taglibs,
       (translate6.taglibs as Taglibs).concat([
-        ["marko-interop", { migrate: migrateOutGlobal }],
+        ["marko-interop", { migrate: OUT_GLOBAL }],
       ]),
+      hooks,
+      load,
     ),
     getRuntimeEntryFiles(output: Config["output"], optimize: boolean) {
       return [
@@ -64,235 +62,125 @@ export function createInteropTranslator(translate5: any) {
         ...translate6.getRuntimeEntryFiles(output, optimize),
       ];
     },
+    load,
   };
-
-  function withInteropEntryBuilder(visitor: t.Visitor): t.Visitor {
-    type EntryFile = t.BabelFile & {
-      [kState]?: {
-        has5: boolean;
-        has6: boolean;
-        needsCompat: boolean;
-        classFnFiles: Set<string>;
-      };
-    };
-    const { Program } = visitor;
-    const kState = Symbol();
-    const entryBuilder = {
-      build(entryFile: EntryFile) {
-        const state = entryFile[kState];
-        assertVisited(entryFile, state);
-
-        if (state.has5) {
-          if (state.has6) {
-            const filename = entryFile.opts.filename as string;
-            const baseName = `./${path.basename(filename)}`;
-            const generatorOpts = {
-              ...(entryFile.opts.generatorOpts as any),
-              sourceMaps: false,
-            };
-            const { resolveVirtualDependency } = entryFile.markoOpts;
-            const importEntryProgram = (
-              name: string,
-              statements: t.Statement[],
-            ) => {
-              return t.importDeclaration(
-                [t.importDefaultSpecifier(t.identifier(`init${name}`))],
-                t.stringLiteral(
-                  resolveVirtualDependency!(filename, {
-                    code: generator(t.program(statements) as any, generatorOpts)
-                      .code,
-                    virtualPath: `${baseName}.hydrate-${name}.js`,
-                  })!,
-                ),
-              );
-            };
-            return [
-              // What a Class template passes a Tags child resumes through the compat
-              // runtime, which loads even where the browser skips that template.
-              ...(state.needsCompat
-                ? [
-                    t.importDeclaration(
-                      [],
-                      t.stringLiteral(getCompatRuntimeFile()),
-                    ),
-                  ]
-                : []),
-              ...Array.from(state.classFnFiles, (classFnFile) =>
-                t.importDeclaration([], t.stringLiteral(classFnFile)),
-              ),
-              importEntryProgram(
-                "6",
-                translate6.internalEntryBuilder.build(entryFile, true),
-              ),
-              importEntryProgram(
-                "5",
-                translate5.internalEntryBuilder.build(entryFile, true),
-              ),
-              t.expressionStatement(
-                t.callExpression(t.identifier("init6"), []),
-              ),
-              t.expressionStatement(
-                t.callExpression(t.identifier("init5"), []),
-              ),
-            ];
-          } else {
-            return translate5.internalEntryBuilder.build(entryFile);
-          }
-        } else {
-          return translate6.internalEntryBuilder.build(entryFile);
-        }
-      },
-      visit(
-        file: t.BabelFile | TemplateFile,
-        entryFile: EntryFile,
-        visitChild: VisitChild,
-      ) {
-        const state = (entryFile[kState] ||= {
-          has5: false,
-          has6: false,
-          needsCompat: false,
-          classFnFiles: new Set(),
-        });
-
-        if (isTagsAPI(file)) {
-          state.has6 = true;
-          translate6.internalEntryBuilder.visit(file, entryFile, visitChild);
-        } else {
-          state.has5 = true;
-          const programExtra = file.ast.program.extra;
-          state.needsCompat ||= !!programExtra.resumesCompat;
-          if (programExtra.resumesClassFns) {
-            // Its Tags resume registrations run when the module itself loads.
-            state.classFnFiles.add(
-              resolveRelativePath(entryFile, file.filename),
-            );
-          }
-          translate5.internalEntryBuilder.visit(file, entryFile, visitChild);
-        }
-      },
-    };
-    const enterProgram = getVisitorEnter(Program);
-
-    visitor.Program = {
-      enter(program, state) {
-        const entryFile = getFile();
-        const { output, entry } = entryFile.markoOpts;
-        const isDOMPageEntry =
-          (output === "dom" && entry === "page") || output === "hydrate";
-        if (!isDOMPageEntry) {
-          return enterProgram?.call(this, program, state);
-        }
-
-        // Mirrors the Tags builder's own traversal. The Class builder omits
-        // the reach, so children inherit how their parent was reached.
-        const visitedFiles = createVisited(entryFile);
-        entryBuilder.visit(
-          entryFile,
-          entryFile,
-          function visitChild(file: TemplateFile, reach: Reach = 0) {
-            if (markReached(entryFile, visitedFiles, file, reach)) {
-              entryBuilder.visit(file, entryFile, (childFile, childReach = 0) =>
-                visitChild(childFile, childReach > reach ? childReach : reach),
-              );
-            }
-          },
-        );
-
-        program.node.body = entryBuilder.build(entryFile);
-        program.skip();
-      },
-      exit: getVisitorExit(Program),
-    };
-    return visitor;
-  }
 }
 
-function mergeVisitors(visitor5?: t.Visitor, visitor6?: t.Visitor) {
-  return mergeObjects(visitor5, visitor6, (_, value5, value6) =>
-    mergeVisit(value5, value6),
+// Each taglib of either, its hooks merged under ids the interop's `load` gives.
+function mergeTaglibs(
+  libs5: Taglibs,
+  libs6: Taglibs,
+  hooks: MergedHook[],
+  load: (id: string) => unknown,
+) {
+  const libs5Map = new Map(
+    libs5.map(([id, props, load]) => [id, [props, load] as const]),
   );
-}
-
-function mergeVisit(
-  visit5?: t.VisitNode<unknown, any>,
-  visit6?: t.VisitNode<unknown, any>,
-): undefined | t.VisitNode<unknown, t.Node> {
-  const enter = mergeHook(getVisitorEnter(visit5), getVisitorEnter(visit6));
-  const exit = mergeHook(getVisitorExit(visit5), getVisitorExit(visit6));
-  return exit ? (enter ? { enter, exit } : { exit }) : enter;
-}
-
-function mergeHook(
-  hook5: t.VisitNodeFunction<unknown, any> | undefined,
-  hook6: t.VisitNodeFunction<unknown, any> | undefined,
-): undefined | t.VisitNodeFunction<unknown, t.Node> {
-  return (
-    (hook5 || hook6) &&
-    function (path, state) {
-      return (isTagsAPI() ? hook6 : hook5)?.call(this, path, state);
-    }
+  const libs6Map = new Map(
+    libs6.map(([id, props, load]) => [id, [props, load] as const]),
   );
-}
-
-function mergeTaglibs(libs5: Taglibs, libs6: Taglibs) {
-  const libs5Map = new Map(libs5);
-  const libs6Map = new Map(libs6);
   const merged: Taglibs = [];
 
   for (const taglibId of new Set([...libs5Map.keys(), ...libs6Map.keys()])) {
     merged.push([
       taglibId,
       mergeObjects(
-        libs5Map.get(taglibId),
-        libs6Map.get(taglibId),
-        mergeTaglibValue,
+        libs5Map.get(taglibId)?.[0],
+        libs6Map.get(taglibId)?.[0],
+        (key: string, value5: unknown, value6: unknown) =>
+          mergeTaglibValue(key, value5, value6, hooks, [
+            libs5Map.get(taglibId)?.[1],
+            libs6Map.get(taglibId)?.[1],
+          ]),
       ),
+      load,
     ]);
   }
 
   return merged;
 }
 
-function mergeTaglibValue(key: string, value5: unknown, value6: unknown) {
+// Each translator's loader for the hooks its taglib names by id.
+type Loads = [load5: Load | undefined, load6: Load | undefined];
+
+function mergeTaglibValue(
+  key: string,
+  value5: unknown,
+  value6: unknown,
+  hooks: MergedHook[],
+  loads: Loads,
+) {
   switch (key) {
     case "migrate":
     case "analyze":
     case "transform":
     case "translate":
-      return mergeVisitors(normalizeVisitor(value5), normalizeVisitor(value6));
+      return mergedHook(hooks, "visitor", value5, value6, loads);
     default:
       if (key[0] === "<") {
         return mergeTagDef(
           value5 as TagDef | undefined,
           value6 as TagDef | undefined,
+          hooks,
+          loads,
         );
       }
       return value5 ?? value6;
   }
 }
 
-function mergeTagDef(def5?: TagDef, def6?: TagDef) {
+function mergeTagDef(
+  def5: TagDef | undefined,
+  def6: TagDef | undefined,
+  hooks: MergedHook[],
+  loads: Loads,
+) {
   return mergeObjects(
     normalizeTagDef(def5),
     normalizeTagDef(def6),
-    mergeTagDefValue,
+    (key: string, value5: unknown, value6: unknown) =>
+      mergeTagDefValue(key, value5, value6, hooks, loads),
   ) as TagDef;
 }
 
-function mergeTagDefValue(key: string, value5: unknown, value6: unknown) {
+function mergeTagDefValue(
+  key: string,
+  value5: unknown,
+  value6: unknown,
+  hooks: MergedHook[],
+  loads: Loads,
+) {
   switch (key) {
     case "parse":
     case "migrate":
     case "transform":
     case "analyze":
     case "translate":
-      return mergeVisit(normalizeVisit(value5), normalizeVisit(value6));
+      return mergedHook(hooks, "visit", value5, value6, loads);
     default:
       return value5 ?? value6;
   }
 }
 
-function mergeObjects<A, B, K extends keyof (B & {}) | keyof (A & {}), R>(
+// The id the interop's `load` merges the two hooks by, when either has one.
+function mergedHook(
+  hooks: MergedHook[],
+  kind: MergedHook[0],
+  value5: unknown,
+  value6: unknown,
+  [load5, load6]: Loads,
+) {
+  return value5 === undefined && value6 === undefined
+    ? undefined
+    : `interop:${hooks.push([kind, value5, value6, load5, load6]) - 1}`;
+}
+
+export function mergeObjects<
+  A,
+  B,
+  K extends keyof (B & {}) | keyof (A & {}),
+  R,
+>(
   a: A,
   b: B,
   cb: (
@@ -355,30 +243,4 @@ function normalizeTagDefKey(key: string) {
     default:
       return key;
   }
-}
-
-function normalizeVisitor(visitor: any): t.Visitor | undefined {
-  return visitor?.default ?? visitor;
-}
-
-function normalizeVisit(visitor: any): t.VisitNode<any, t.Node> | undefined {
-  if (Array.isArray(visitor)) {
-    throw new Error(
-      "A core tag's hook must be a single visitor for the interop merge, not a list.",
-    );
-  }
-
-  return typeof visitor === "function" ? visitor : normalizeVisitor(visitor);
-}
-
-function getVisitorEnter<A, B extends t.Node>(
-  visit: t.VisitNode<A, B> | undefined,
-): t.VisitNodeFunction<A, B> | undefined {
-  return typeof visit === "function" ? visit : visit?.enter;
-}
-
-function getVisitorExit<A, B extends t.Node>(
-  visit: t.VisitNode<A, B> | undefined,
-): t.VisitNodeFunction<A, B> | undefined {
-  return typeof visit === "object" ? visit?.exit : undefined;
 }

@@ -17,10 +17,10 @@ const read = (dir, env, script = "print.mjs") =>
 
 describe("compiler/config", () => {
   describe("translator", () => {
-    it("prefers the class-tags interop when it is depended on", () =>
+    it("preserves a custom runtime alongside marko", () =>
       assert.equal(
-        read("interop").translator,
-        "@marko/translator-interop-class-tags",
+        read("custom").translator,
+        "marko-runtime-custom/translator",
       ));
 
     it("takes a runtime from dependencies", () =>
@@ -52,8 +52,8 @@ describe("compiler/config", () => {
         /depends on both "marko-runtime-one" and "marko-runtime-two"; set the "translator" option/,
       ));
 
-    it("keeps marko@5's translator alongside @marko/runtime-tags", () =>
-      assert.equal(read("marko5").translator, "marko/translator"));
+    it("takes marko's translator over a runtime also depended on", () =>
+      assert.equal(read("marko").translator, "marko/translator"));
   });
 
   it("applies MARKO_CONFIG over the defaults", () =>

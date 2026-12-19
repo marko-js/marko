@@ -1,4 +1,4 @@
-import { getFile, getTagDef } from "@marko/compiler/babel-utils";
+import { getTagDef } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
 import { reportAnalyzeError } from "../../util/analyze-errors";
@@ -72,9 +72,6 @@ export default {
       const tagDef = getTagDef(tag);
 
       if (tagDef?.translator) {
-        if (tagDef.translator.path) {
-          getFile().metadata.marko.watchFiles.push(tagDef.translator.path);
-        }
         enterHook(tagDef.translator.hook, tag);
         return;
       }

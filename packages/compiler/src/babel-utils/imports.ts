@@ -1,24 +1,21 @@
-import path from "path";
+import { dirname, isAbsolute, join } from "path";
 
-import type { MarkoMeta } from "@marko/compiler";
 import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
-import { cwd } from "@marko/compiler/modules";
 import * as t from "@marko/compiler/types";
-import { relativeImportPath } from "relative-import-path";
 
-import type { CompileFile } from "../util/compile-file";
+import { getVirtualPath, resolveRelativePathFrom } from "../taglib/import";
+import { compile } from "../util/compile-file";
+import { resolveImport } from "../util/resolve";
 import { getFile } from "./get-file";
 
 const IMPORTS_KEY = Symbol();
-const FS_START = path.sep === "/" ? path.sep : /^(.*?:)/.exec(cwd)![1];
-const REG_NODE_MODULES = /[\\/]node_modules[\\/]/;
 
 interface Imported {
   declaration: t.NodePath<t.ImportDeclaration>;
   named: Map<string, string>;
 }
 
-type ImportsMeta = MarkoMeta & {
+type ImportFile = t.BabelFile & {
   [IMPORTS_KEY]?: Map<string, Imported>;
 };
 
@@ -27,52 +24,52 @@ export function resolveRelativePath(
   request: string,
   tagDef?: TagDefinition,
 ) {
-  if (request.startsWith(FS_START)) {
-    request =
-      packageImportPath(file.filename, tagDef, request) ||
-      relativeImportPath(file.filename, request);
-  }
-
-  if (getFile().markoOpts.optimize) {
-    request = request.replace(
-      /(^|\/node-modules\/)marko\/src\//,
-      "$1marko/dist/",
-    );
-  }
-
-  return request;
+  const { optimize, fileSystem } = getFile().markoOpts;
+  return resolveRelativePathFrom(
+    file.filename,
+    request,
+    tagDef,
+    optimize,
+    fileSystem,
+  );
 }
 
-/**
- * A tag installed into `node_modules` is imported through the name its package was
- * resolved by, since its path is a realpath which may not be importable at all.
- */
-function packageImportPath(
-  from: string,
-  tagDef: TagDefinition | undefined,
+// Move a browser import from a template to the entry that links it.
+// Keep a bare import when both resolve it alike (or only the bundler can).
+// Private files and nested package versions must keep their original target.
+export function resolveEntryImport(
+  file: Pick<t.BabelFile, "filename">,
   request: string,
 ) {
-  if (!tagDef?.packageName || !REG_NODE_MODULES.test(request)) return;
-
-  const packageRoot = tagDef.packageRoot!;
-  // Within the package we stay relative, both because it always resolves and
-  // because a self reference would only work if the package exports the tag.
-  if (!isWithin(packageRoot, request) || isWithin(packageRoot, from)) return;
-
-  const subPath = path.relative(packageRoot, request);
-  return `${tagDef.packageName}/${subPath.split(path.sep).join("/")}`;
-}
-
-function isWithin(dir: string, filename: string) {
-  const rel = path.relative(dir, filename);
-  // `path.relative` walks out of the dir with `..`, or returns an absolute path
-  // when it cannot relate the two at all, eg across windows drives.
-  return (
-    !!rel &&
-    rel !== ".." &&
-    !rel.startsWith(`..${path.sep}`) &&
-    !path.isAbsolute(rel)
-  );
+  const entry = getFile();
+  if (file.filename === entry.filename)
+    return resolveRelativePath(entry, request);
+  const { fileSystem } = entry.markoOpts;
+  const { dependencies } = entry[compile];
+  let target;
+  if (request[0] === "." || isAbsolute(request)) {
+    target = request[0] === "." ? join(file.filename, "..", request) : request;
+    request = resolveRelativePath(entry, target);
+    if (request[0] === ".") return request;
+  } else {
+    target = resolveImport(
+      fileSystem,
+      dirname(file.filename),
+      request,
+      dependencies,
+      true,
+    );
+    if (!target || !isAbsolute(target)) return request;
+  }
+  return resolveImport(
+    fileSystem,
+    dirname(entry.filename),
+    request,
+    dependencies,
+    true,
+  ) === target
+    ? request
+    : getVirtualPath(entry.filename, target);
 }
 
 export function importDefault(
@@ -96,7 +93,7 @@ export function importDefault(
 
   if (!specifier) {
     specifier = t.importDefaultSpecifier(
-      (file as CompileFile).scope.generateUidIdentifier(nameHint),
+      file.path.scope.generateUidIdentifier(nameHint),
     );
     declaration.pushContainer("specifiers", specifier);
   }
@@ -114,7 +111,7 @@ export function importNamed(
   let localName = named.get(name);
 
   if (!localName) {
-    localName = (file as CompileFile).scope.generateUid(nameHint);
+    localName = file.path.scope.generateUid(nameHint);
     named.set(name, localName);
     declaration.pushContainer(
       "specifiers",
@@ -146,7 +143,7 @@ export function importStar(
 
   if (!specifier) {
     specifier = t.importNamespaceSpecifier(
-      (file as CompileFile).scope.generateUidIdentifier(nameHint),
+      file.path.scope.generateUidIdentifier(nameHint),
     );
     declaration.pushContainer("specifiers", specifier);
   }
@@ -156,12 +153,11 @@ export function importStar(
 
 // Only these helpers edit the declarations they create, so `named` stays in
 // sync with the declaration's named specifiers.
-function getImport(file: t.BabelFile, request: string): Imported {
-  const meta = file.metadata.marko as ImportsMeta;
-  let imports = meta[IMPORTS_KEY];
+function getImport(file: ImportFile, request: string): Imported {
+  let imports = file[IMPORTS_KEY];
 
   if (!imports) {
-    imports = meta[IMPORTS_KEY] = new Map();
+    imports = file[IMPORTS_KEY] = new Map();
   }
 
   let imported = imports.get(request);

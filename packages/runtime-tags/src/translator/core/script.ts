@@ -19,7 +19,6 @@ import {
 import { isOutputDOM } from "../util/marko-config";
 import { dropNodes, getAllTagReferenceNodes } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import runtimeInfo from "../util/runtime-info";
 import { ensureSection, getSection } from "../util/sections";
 import { addSetupExpr } from "../util/setup-work";
 import { addHTMLEffectCall, addStatement } from "../util/signals";
@@ -33,7 +32,7 @@ import {
 const htmlScriptTagAlternateMsg =
   " For a native html `<script>` tag use the [`html-script` core tag](https://markojs.com/docs/reference/core-tag#html-script--html-style) instead.";
 
-export default {
+export const { parse, analyze, translate } = {
   parse(tag) {
     const { node } = tag;
     const { body } = node.body;
@@ -179,11 +178,6 @@ export default {
       replaceWithStatements(tag);
     },
   },
-  parseOptions: {
-    text: true,
-    preserveWhitespace: true,
-  },
-  types: runtimeInfo.name + "/tags/script.d.marko",
 } as Tag;
 
 function isEmptyFunction(node: t.Node) {

@@ -237,7 +237,11 @@ export function ensureHtmlLoadWrapped(
   const existing = htmlLoadWrapped.get(readyId);
   if (existing) return existing;
 
-  markoOpts.linkAssets!.onAsset("load", loadFile.filename, readyId);
+  (getFile().metadata.marko.entries ||= []).push({
+    kind: "load",
+    file: loadFile.filename,
+    id: readyId,
+  });
 
   const template = getTemplate();
   const wrappedName = generateUid(`${template.name}_withLoadAssets`);
@@ -252,7 +256,7 @@ export function ensureHtmlLoadWrapped(
               "withLoadAssets",
               t.arrowFunctionExpression([], template),
               t.stringLiteral(loadFile.metadata.marko.id),
-              importNamed(getFile(), markoOpts.linkAssets!.runtime, "flush"),
+              importNamed(getFile(), markoOpts.linkAssets!, "flush"),
               t.stringLiteral(readyId),
               triggers ? t.valueToNode(triggers) : undefined,
             ),

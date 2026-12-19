@@ -1,0 +1,1 @@
+{ "name": "config-marko", "dependencies": { "marko": "*", "@marko/runtime-tags": "*" } }

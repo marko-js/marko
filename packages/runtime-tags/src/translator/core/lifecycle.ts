@@ -16,7 +16,6 @@ import { isOutputDOM } from "../util/marko-config";
 import { mergeTagReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import { callRuntime } from "../util/runtime";
-import runtimeInfo from "../util/runtime-info";
 import { scopeIdentifier } from "../util/scope-read";
 import { ensureSection, getSection } from "../util/sections";
 import { addHTMLEffectCall, addStatement } from "../util/signals";
@@ -25,7 +24,7 @@ import { propsToExpression, translateAttrs } from "../util/translate-attrs";
 
 const lifecycleCounter = createOutputSectionCounter();
 
-export default {
+export const { analyze, translate } = {
   analyze(tag) {
     assertNoArgs(tag);
     assertNoVar(tag);
@@ -85,8 +84,4 @@ export default {
       replaceWithStatements(tag);
     },
   },
-  parseOptions: {
-    openTagOnly: true,
-  },
-  types: runtimeInfo.name + "/tags/lifecycle.d.marko",
 } as Tag;

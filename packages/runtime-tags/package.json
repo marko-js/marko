@@ -27,6 +27,9 @@
     "!**/*.tsbuildinfo",
     "cheatsheet.md"
   ],
+  "browser": {
+    "path": "@marko/compiler/internal/path"
+  },
   "types": "index.d.ts",
   "exports": {
     ".": {

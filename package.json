@@ -2,7 +2,7 @@
   "name": "marko-project",
   "private": true,
   "scripts": {
-    "@ci:build": "pnpm run build",
+    "@ci:build": "pnpm run build && pnpm --filter @marko/compiler run test:bundle",
     "@ci:lint": "oxlint && oxfmt --check --with-node-modules .",
     "@ci:release": "pnpm run build && node scripts/pkg-override && changeset publish && pnpm run @ci:release-alias && node scripts/pkg-override && pnpm install --frozen-lockfile",
     "@ci:release-alias": "node -r ~ts scripts/publish-alias.mts",

@@ -27,8 +27,12 @@ import MarkoScriptlet from "./scriptlet";
 import MarkoTag from "./tag";
 import MarkoText from "./text";
 import addDependencies from "./util/add-dependencies";
-import getComponentFiles from "./util/get-component-files";
-import { analyzeLoadImport } from "./util/load-import";
+import getComponentFiles, { getClassState } from "./util/get-component-files";
+import {
+  analyzeLoadImport,
+  isEagerLoad,
+  translateEagerLoadImport,
+} from "./util/load-import";
 import { optimizeHTMLWrites } from "./util/optimize-html-writes";
 import { analyzeStaticVDOM } from "./util/optimize-vdom-create";
 
@@ -38,12 +42,11 @@ const CLASS_HYDRATION_DESCENDANT = "descendant";
 export const analyze = {
   Program: {
     enter(program) {
-      // Pre populate metadata for component files.
-      const meta = program.hub.file.metadata.marko;
+      const state = getClassState(program.hub.file);
       getComponentFiles(program);
 
-      if (!meta.hasComponent && !meta.hasComponentBrowser) {
-        meta.hasComponent = program
+      if (!state.hasComponent && !state.hasComponentBrowser) {
+        state.hasComponent = program
           .get("body")
           .some((child) => child.isMarkoClass());
       }
@@ -51,6 +54,7 @@ export const analyze = {
     exit(program) {
       const { file } = program.hub;
       const meta = file.metadata.marko;
+      const state = getClassState(file);
       const componentFiles = getComponentFiles(program);
       const { styleFile, packageFile, componentBrowserFile } = componentFiles;
 
@@ -63,19 +67,19 @@ export const analyze = {
       }
 
       if (!meta.widgetBind) {
-        if (meta.hasComponentBrowser) {
+        if (state.hasComponentBrowser) {
           meta.component = componentBrowserFile;
         } else if (
-          meta.hasComponent ||
-          meta.hasStatefulTagParams ||
-          meta.hasFunctionEventHandlers
+          state.hasComponent ||
+          state.hasStatefulTagParams ||
+          state.hasFunctionEventHandlers
         ) {
           meta.component = file.opts.filename;
-        } else if (meta.hasStringEventHandlers) {
-          meta.implicitSplitComponent = true;
+        } else if (state.hasStringEventHandlers) {
+          state.implicitSplitComponent = true;
           meta.component = componentFiles.componentBrowserFile =
             "marko/src/runtime/helpers/empty-component.js";
-          meta.hasComponentBrowser = true;
+          state.hasComponentBrowser = true;
         }
       }
 
@@ -86,23 +90,23 @@ export const analyze = {
           ? resolveRelativePath(file, filename)
           : filename,
       );
-      meta.classHydration = getClassHydrationMode(file);
+      // Tags needs only the hydration boundary when it imports this component.
+      const extra = (program.node.extra ??= {});
+      extra.classHydration = getClassHydrationMode(file);
+      if (state.hasComponentBrowser) extra.hasComponentBrowser = true;
     },
   },
   MarkoTag(tag) {
     const { file } = tag.hub;
     const tagDef = getTagDef(tag);
     // Check if tag uses stateful tag params.
-    const meta = tag.hub.file.metadata.marko;
+    const state = getClassState(file);
+    const meta = file.metadata.marko;
     let relativePath;
 
     if (tagDef) {
       if (!isNativeTag(tag)) {
         relativePath = resolveRelativeTagEntry(file, tagDef);
-      }
-
-      if (tagDef.translator && tagDef.translator.path) {
-        meta.watchFiles.push(tagDef.translator.path);
       }
     }
 
@@ -171,7 +175,7 @@ export const analyze = {
       }
     }
 
-    if (!(meta.hasFunctionEventHandlers || meta.hasStringEventHandlers)) {
+    if (!(state.hasFunctionEventHandlers || state.hasStringEventHandlers)) {
       for (const attr of tag.node.attributes) {
         if (
           t.isMarkoAttribute(attr) &&
@@ -182,9 +186,9 @@ export const analyze = {
             attr.arguments.length >= 1 &&
             attr.arguments[0].type === "StringLiteral"
           ) {
-            meta.hasStringEventHandlers = true;
+            state.hasStringEventHandlers = true;
           } else {
-            meta.hasFunctionEventHandlers = true;
+            state.hasFunctionEventHandlers = true;
           }
           break;
         }
@@ -192,7 +196,7 @@ export const analyze = {
     }
 
     if (
-      meta.hasStatefulTagParams ||
+      state.hasStatefulTagParams ||
       isNativeTag(tag) ||
       isMacroTag(tag) ||
       !tag.get("body").get("params").length
@@ -201,7 +205,7 @@ export const analyze = {
     }
 
     if (isDynamicTag(tag)) {
-      meta.hasStatefulTagParams = true;
+      state.hasStatefulTagParams = true;
       return;
     }
 
@@ -211,12 +215,12 @@ export const analyze = {
     }
 
     const tagFile = loadFileForTag(curTag);
-    const childMeta = tagFile && tagFile.metadata.marko;
-    meta.hasStatefulTagParams =
-      childMeta &&
-      (childMeta.hasStatefulTagParams ||
-        childMeta.hasFunctionEventHandlers ||
-        (childMeta.hasComponent && !childMeta.hasComponentBrowser));
+    const childState = tagFile && getClassState(tagFile);
+    state.hasStatefulTagParams =
+      childState &&
+      (childState.hasStatefulTagParams ||
+        childState.hasFunctionEventHandlers ||
+        (childState.hasComponent && !childState.hasComponentBrowser));
   },
   ImportDeclaration: {
     exit(path) {
@@ -225,11 +229,19 @@ export const analyze = {
       analyzeLoadImport(path, tagEntry);
 
       if (tagEntry) {
-        const meta = path.hub.file.metadata.marko;
+        const file = path.hub.file;
+        const tags = file.metadata.marko.tags;
+        const program = file.path.node;
         source.node.value = tagEntry;
 
-        if (!meta.tags.includes(tagEntry)) {
-          meta.tags.push(tagEntry);
+        // Only skip a child's assets when every import loads it lazily.
+        if (!tags.includes(tagEntry)) {
+          tags.push(tagEntry);
+          if (path.node.extra?.loadImport) {
+            ((program.extra ??= {}).loadImports ??= new Set()).add(tagEntry);
+          }
+        } else if (!path.node.extra?.loadImport) {
+          program.extra?.loadImports?.delete(tagEntry);
         }
       }
     },
@@ -251,82 +263,27 @@ export const translate = {
       path.replaceWith(path.hub.file._componentInstanceIdentifier);
     }
   },
+  ImportDeclaration(path) {
+    if (isEagerLoad(path.hub.file)) translateEagerLoadImport(path);
+  },
   Program: {
     enter(path) {
       const {
         hub: { file },
       } = path;
 
-      if (file.markoOpts.entry && !file.markoOpts.linkAssets) {
-        throw path.buildCodeFrameError(
-          'The "entry" option requires the `linkAssets` compiler option to be configured.',
-        );
-      }
-
-      if (file.markoOpts.output === "html" && file.markoOpts.entry === "page") {
-        const { linkAssets, runtimeId } = file.markoOpts;
-        const templateId = file.metadata.marko.id;
-        const relPath = resolveRelativePath(file, file.opts.filename);
-        const pageAssetArgs = [
-          t.stringLiteral(templateId),
-          t.identifier("template"),
-          t.identifier("flush"),
-        ];
-        if (runtimeId) {
-          pageAssetArgs.push(t.stringLiteral(runtimeId));
-        }
-        linkAssets.onAsset("page", file.opts.filename, templateId);
-        path.node.body = [
-          t.importDeclaration(
-            [t.importSpecifier(t.identifier("flush"), t.identifier("flush"))],
-            t.stringLiteral(linkAssets.runtime),
-          ),
-          t.importDeclaration(
-            [t.importDefaultSpecifier(t.identifier("template"))],
-            t.stringLiteral(relPath),
-          ),
-          t.importDeclaration(
-            [
-              t.importSpecifier(
-                t.identifier("withPageAssets"),
-                t.identifier("withPageAssets"),
-              ),
-            ],
-            t.stringLiteral(
-              resolveRelativePath(
-                file,
-                "marko/src/runtime/helpers/load-tag.js",
-              ),
-            ),
-          ),
-          t.exportAllDeclaration(t.stringLiteral(relPath)),
-          t.exportDefaultDeclaration(
-            t.callExpression(t.identifier("withPageAssets"), pageAssetArgs),
-          ),
-        ];
-        path.skip();
-        return;
-      } else if (
-        (file.markoOpts.output === "dom" && file.markoOpts.entry) ||
-        file.markoOpts.output === "hydrate"
-      ) {
-        addDependencies(file, true);
-        return;
-      } else if (
+      if (
         file.markoOpts.resolveVirtualDependency &&
         file.markoOpts.output !== "html"
       ) {
-        addDependencies(file, false);
+        addDependencies(file);
       }
 
-      if (file.metadata.marko.moduleCode) {
+      const { moduleCode } = getClassState(file);
+      if (moduleCode) {
         path
           .replaceWith(
-            t.program(
-              parseStatements(file, file.metadata.marko.moduleCode),
-              undefined,
-              "module",
-            ),
+            t.program(parseStatements(file, moduleCode), undefined, "module"),
           )[0]
           .skip();
         return;
@@ -359,9 +316,10 @@ export const translate = {
         hub: { file },
       } = path;
       const { markoOpts, _inlineComponentClass } = file;
-      const includeMetaInSource = markoOpts.meta !== false;
+      const includeMetaInSource = markoOpts.meta;
       const meta = file.metadata.marko;
-      const { componentFile, componentBrowserFile } = getComponentFiles(path);
+      const state = getClassState(file);
+      const { componentFile, componentBrowserFile } = state.componentFiles;
       const isHTML = markoOpts.output === "html";
 
       const renderBlock = file._renderBlock;
@@ -467,7 +425,7 @@ export const translate = {
                   componentTypeIdentifier,
                   t.arrowFunctionExpression(
                     [],
-                    componentBrowserFile && !meta.implicitSplitComponent
+                    componentBrowserFile && !state.implicitSplitComponent
                       ? importDefault(
                           file,
                           resolveRelativePath(file, componentBrowserFile),
@@ -508,7 +466,7 @@ export const translate = {
 
       let inputName = "input";
 
-      if (meta.implicitSplitComponent && isHTML) {
+      if (state.implicitSplitComponent && isHTML) {
         inputName = path.scope.generateUid(inputName);
         renderBlock.unshiftContainer(
           "body",
@@ -549,7 +507,7 @@ export const translate = {
         ]),
       );
 
-      if (!isHTML && componentBrowserFile && !meta.implicitSplitComponent) {
+      if (!isHTML && componentBrowserFile && !state.implicitSplitComponent) {
         rendererAssignment = t.assignmentExpression(
           "=",
           t.memberExpression(
@@ -691,8 +649,9 @@ function getClassHydrationMode(file, visited = new Set()) {
   const fileName = file.filename;
   const meta = file.metadata.marko;
 
-  if (Object.hasOwn(meta, "classHydration")) {
-    return meta.classHydration;
+  const extra = (file.ast.program.extra ??= {});
+  if (Object.hasOwn(extra, "classHydration")) {
+    return extra.classHydration;
   }
 
   if (visited.has(fileName)) {
@@ -703,14 +662,14 @@ function getClassHydrationMode(file, visited = new Set()) {
 
   // A legacy `w-bind` widget can register through a dependency instead of `component`.
   if (meta.component || meta.widgetBind) {
-    return (meta.classHydration = CLASS_HYDRATION_SELF);
+    return (extra.classHydration = CLASS_HYDRATION_SELF);
   }
 
   // A Tags template records interactivity on its program, not in metadata;
   // it hydrates itself, so a Class ancestor has to keep the boundary.
-  if (file.ast.program.extra?.isInteractive) {
-    file.ast.program.extra.hydratesTags = true;
-    return (meta.classHydration = CLASS_HYDRATION_SELF);
+  if (extra.isInteractive) {
+    extra.hydratesTags = true;
+    return (extra.classHydration = CLASS_HYDRATION_SELF);
   }
 
   let mode;
@@ -722,12 +681,12 @@ function getClassHydrationMode(file, visited = new Set()) {
         // A Tags descendant resumes through this boundary, which a Tags
         // ancestor has to keep alive; a Class one hydrates on its own.
         if (childFile.ast.program.extra?.hydratesTags) {
-          (file.ast.program.extra ??= {}).hydratesTags = true;
+          extra.hydratesTags = true;
           break;
         }
       }
     }
   }
 
-  return mode && (meta.classHydration = mode);
+  return mode && (extra.classHydration = mode);
 }
