@@ -13,7 +13,7 @@ import { toConstTag } from "../visitors/program/pre-analyze";
 
 // No `types`/`.d.marko` on purpose: a stub could only type the pattern as
 // `any`, and the tag is deprecated — run the `<const>` migration for typing.
-export default {
+export const { migrate } = {
   migrate: (tag) => {
     assertNoArgs(tag);
     assertNoParams(tag);

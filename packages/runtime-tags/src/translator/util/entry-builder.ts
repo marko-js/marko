@@ -1,13 +1,20 @@
-import path from "path";
-
 import {
   resolveRelativePath,
   type TemplateFile,
 } from "@marko/compiler/babel-utils";
+import {
+  type EntryKind,
+  addFileDependency,
+  createFileState,
+  getAnalyzedFiles,
+  resolveEntryImport,
+} from "@marko/compiler/internal/translator";
 import * as t from "@marko/compiler/types";
 
-import { getUnusedParamIdentifier } from "./generate-uid";
+import { type Asset, emitAssetImport } from "./asset-imports";
+import { getReadyId, validateRuntimeId } from "./marko-config";
 import {
+  dynamicImport,
   type DOMRuntimeHelpers,
   getRuntimeFeatureImport,
   getRuntimePath,
@@ -34,10 +41,10 @@ interface EntryState {
   lazyDepth: number;
   roots: string[];
   /** Assets of templates the bundle never loads; the entry imports them. */
-  assets: Set<string>;
+  assets: Set<Asset>;
   /** Assets that arrive through a bundled template's imports; the entry
    * imports them itself only when it links nothing (a server only page). */
-  bundledAssets: Set<string>;
+  bundledAssets: Set<Asset>;
   /** The most eager way each file has been reached. */
   visited: Map<string, Reach>;
 }
@@ -46,28 +53,135 @@ interface EntryState {
  * already visited at least as eagerly and is skipped; a file reached more
  * eagerly than before is re-visited, since it may then own assets or a root. */
 export type Reach = 0 | 1 | 2;
-type EntryFile = t.BabelFile & {
-  [kState]?: EntryState;
-};
 export type VisitChild = (file: TemplateFile, reach?: Reach) => void;
-const kState: unique symbol = Symbol();
+const getEntryState = createFileState<EntryState>((entryFile) => ({
+  init: false,
+  hasClientStatement: false,
+  lazy: false,
+  bundledDepth: 0,
+  lazyDepth: 0,
+  roots: [],
+  assets: new Set(),
+  bundledAssets: new Set(),
+  visited: createVisited(entryFile),
+}));
 
+// The generated arrows bind only a throwaway $_, in a module with no template bindings.
 const builder = {
-  build(entryFile: EntryFile, exportInit?: boolean) {
-    const state = entryFile[kState];
-    assertVisited(entryFile, state);
+  build(
+    entryFile: t.BabelFile,
+    template: TemplateFile,
+    kind: EntryKind,
+  ): t.Statement[] {
+    validateRuntimeId();
+    if (kind === "client") {
+      builder.visit(template, entryFile);
+      return builder.finish(entryFile, template);
+    }
+    const { filename, markoOpts } = entryFile;
+    const { runtimeId } = markoOpts;
+    if (kind === "load") {
+      const readyId = getReadyId(entryFile)!;
+      // A rejected chunk blocks this ready id forever: debug reports it;
+      // production saves the bytes (devtools shows the network error).
+      const report = !markoOpts.optimize;
+      return [
+        t.importDeclaration(
+          [
+            t.importSpecifier(t.identifier("ready"), t.identifier("ready")),
+            ...(report
+              ? [
+                  t.importSpecifier(
+                    t.identifier("readyFailed"),
+                    t.identifier("readyFailed"),
+                  ),
+                ]
+              : []),
+          ],
+          t.stringLiteral(getRuntimePath("dom")),
+        ),
+        // Dynamic so the template stays mergeable with its virtual signal
+        // chunks; a static import splits it out, adding a chunk and bytes.
+        t.expressionStatement(
+          dynamicImport(
+            resolveRelativePath(entryFile, filename),
+            t.arrowFunctionExpression(
+              [t.identifier("$_")],
+              t.callExpression(t.identifier("ready"), [
+                t.stringLiteral(readyId),
+              ]),
+            ),
+            report &&
+              t.arrowFunctionExpression(
+                [t.identifier("$_")],
+                t.callExpression(t.identifier("readyFailed"), [
+                  t.stringLiteral(readyId),
+                ]),
+              ),
+          ),
+        ),
+      ];
+    }
+    const relativeImport = resolveRelativePath(entryFile, filename);
+    const templateId = template.metadata.marko.id;
+    const pageAssetArgs = [
+      t.identifier("template"),
+      t.identifier("flush"),
+      t.stringLiteral(templateId),
+    ];
+    if (runtimeId) {
+      pageAssetArgs.push(t.stringLiteral(runtimeId));
+    }
+    (entryFile.metadata.marko.entries ||= []).push({
+      kind: "client",
+      file: filename,
+      id: templateId,
+    });
+    return [
+      t.importDeclaration(
+        [t.importSpecifier(t.identifier("flush"), t.identifier("flush"))],
+        t.stringLiteral(markoOpts.linkAssets!),
+      ),
+      t.importDeclaration(
+        [t.importDefaultSpecifier(t.identifier("template"))],
+        t.stringLiteral(relativeImport),
+      ),
+      t.importDeclaration(
+        [
+          t.importSpecifier(
+            t.identifier("withPageAssets"),
+            t.identifier("withPageAssets"),
+          ),
+        ],
+        t.stringLiteral(getRuntimePath("html")),
+      ),
+      t.exportAllDeclaration(t.stringLiteral(relativeImport)),
+      t.exportDefaultDeclaration(
+        t.callExpression(t.identifier("withPageAssets"), pageAssetArgs),
+      ),
+    ];
+  },
+  hasClientWork() {
+    const state = getEntryState();
+    return (
+      state.init ||
+      state.hasClientStatement ||
+      state.assets.size ||
+      state.bundledAssets.size
+    );
+  },
+  finish(entryFile: t.BabelFile, template: TemplateFile, exportInit?: boolean) {
+    const state = getEntryState();
     const body: t.Statement[] = [];
     const isPage =
-      entryFile.path.node.extra.page ||
+      template.ast.program.extra.page ||
       !entryFile.markoOpts.linkAssets ||
       entryFile.metadata.marko.api === "class";
     const initHelper: DOMRuntimeHelpers = isPage ? "init" : "initEmbedded";
 
     // Client assets (styles, css imports, etc) of a template the bundle does
     // not link are imported directly, so that static routes still ship them.
-    for (const asset of state.assets) {
-      body.push(t.importDeclaration([], t.stringLiteral(asset)));
-    }
+    addAssetImports(body, state.assets);
 
     if (state.init || state.hasClientStatement) {
       if (state.init) {
@@ -93,9 +207,7 @@ const builder = {
     } else {
       // A server only page has no runtime to initialize, so nothing loads
       // the assets of the templates below it either.
-      for (const asset of state.bundledAssets) {
-        body.push(t.importDeclaration([], t.stringLiteral(asset)));
-      }
+      addAssetImports(body, state.bundledAssets);
     }
 
     if (!state.init) {
@@ -105,7 +217,7 @@ const builder = {
         body.push(
           t.exportDefaultDeclaration(
             t.arrowFunctionExpression(
-              [getUnusedParamIdentifier()],
+              [t.identifier("$_")],
               t.blockStatement([]),
             ),
           ),
@@ -115,7 +227,7 @@ const builder = {
     }
 
     const { runtimeId } = entryFile.markoOpts;
-    const readyId = !isPage && entryFile.metadata.marko.id;
+    const readyId = !isPage && template.metadata.marko.id;
     const initExpression = t.callExpression(
       t.identifier(initHelper),
       readyId
@@ -130,10 +242,7 @@ const builder = {
     body.push(
       exportInit
         ? t.exportDefaultDeclaration(
-            t.arrowFunctionExpression(
-              [getUnusedParamIdentifier()],
-              initExpression,
-            ),
+            t.arrowFunctionExpression([t.identifier("$_")], initExpression),
           )
         : t.expressionStatement(initExpression),
     );
@@ -143,30 +252,17 @@ const builder = {
   // eagerly than before, since only then can it become a root or own assets.
   // The interop entry passes a `visitChild` to dispatch each file itself.
   visit(
-    file: t.BabelFile | TemplateFile,
-    entryFile: EntryFile,
+    file: TemplateFile,
+    entryFile: t.BabelFile,
     visitChild: VisitChild = (childFile, reach = 0) => {
-      if (
-        markReached(entryFile, entryFile[kState]!.visited, childFile, reach)
-      ) {
+      if (markReached(getEntryState().visited, childFile, reach)) {
         builder.visit(childFile, entryFile);
       }
     },
   ) {
-    const state: EntryState = (entryFile[kState] ||= {
-      init: false,
-      hasClientStatement: false,
-      lazy: false,
-      bundledDepth: 0,
-      lazyDepth: 0,
-      roots: [],
-      assets: new Set(),
-      bundledAssets: new Set(),
-      visited: createVisited(entryFile),
-    });
+    const state = getEntryState();
     const programExtra = file.ast.program.extra;
-    const { assetImports } = file.metadata.marko;
-    const { loadImports } = programExtra;
+    const { assets: assetImports, loadImports } = programExtra;
 
     const init = !!programExtra.isInteractive;
     const hasClientStatement = !!programExtra.hasClientStatement;
@@ -180,7 +276,7 @@ const builder = {
     state.hasClientStatement ||= hasClientStatement;
     state.lazy ||= !!loadImports;
     if (isRoot) {
-      state.roots.push(resolveRelativePath(entryFile, file.filename));
+      state.roots.push(resolveEntryImport(file, file.filename));
     }
 
     // Collected during analyze (styles, css imports, etc).
@@ -188,17 +284,19 @@ const builder = {
       const assets =
         isRoot || state.bundledDepth ? state.bundledAssets : state.assets;
       for (const request of assetImports) {
-        assets.add(resolveRelativeToEntry(entryFile, file, request));
+        assets.add(
+          typeof request === "string"
+            ? resolveEntryImport(file, request)
+            : request,
+        );
       }
     }
 
     if (isRoot) state.bundledDepth++;
-    // The templates its analysis loaded, which the compiler keeps on the file.
-    const analyzedFiles: ReadonlyMap<string, TemplateFile> = (file as any)
-      .___analyzedFiles;
-    for (const [filename, childFile] of analyzedFiles) {
+    for (const childFile of getAnalyzedFiles(file)) {
+      if (!childFile) continue;
       // A lazily imported subtree is loaded by its own load entry, never here.
-      const lazy = loadImports?.has(filename);
+      const lazy = loadImports?.has(childFile.filename);
       if (lazy) {
         state.bundledDepth++;
         state.lazyDepth++;
@@ -215,14 +313,10 @@ const builder = {
 
 export default builder;
 
-export function assertVisited<S>(
-  entryFile: t.BabelFile,
-  state: S | undefined,
-): asserts state is S {
-  if (!state) {
-    throw entryFile.path.buildCodeFrameError(
-      "Unable to build resume code, no files were visited before finalizing the build",
-    );
+function addAssetImports(body: t.Statement[], assets: Set<Asset>) {
+  for (const asset of assets) {
+    const request = emitAssetImport(asset);
+    if (request) body.push(t.importDeclaration([], t.stringLiteral(request)));
   }
 }
 
@@ -231,22 +325,8 @@ export function createVisited(entryFile: t.BabelFile) {
   return new Map<string, Reach>([[entryFile.opts.filename as string, 0]]);
 }
 
-function resolveRelativeToEntry(
-  entryFile: t.BabelFile,
-  file: t.BabelFile | TemplateFile,
-  req: string,
-) {
-  return resolveRelativePath(
-    entryFile,
-    file === entryFile || req[0] !== "."
-      ? req
-      : path.join(file.filename, "..", req),
-  );
-}
-
 // Records a file reached more eagerly than before, which it then visits again.
 export function markReached(
-  entryFile: t.BabelFile,
   visited: Map<string, Reach>,
   file: TemplateFile,
   reach: Reach,
@@ -255,7 +335,6 @@ export function markReached(
   const seen = visited.get(filename);
   if (seen !== undefined && seen <= reach) return false;
   visited.set(filename, reach);
-  // The entry reads its analysis, so lists it as the compiler lists one it loads.
-  ((entryFile.metadata.marko as any).analyzedTags ||= new Set()).add(filename);
+  if (seen === undefined) addFileDependency(file);
   return true;
 }

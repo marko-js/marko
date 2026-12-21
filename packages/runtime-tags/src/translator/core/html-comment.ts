@@ -18,7 +18,6 @@ import {
 } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import { callRuntime } from "../util/runtime";
-import runtimeInfo from "../util/runtime-info";
 import { createScopeReadExpression } from "../util/scope-read";
 import { ensureSection, getSection } from "../util/sections";
 import { addStatement } from "../util/signals";
@@ -29,7 +28,7 @@ import * as writer from "../util/writer";
 // Applies the `>` escape of the runtime `_escape_comment`.
 const escapeCommentText = (text: string) => text.replace(/>/g, "&gt;");
 
-export default {
+export const { analyze, translate } = {
   analyze(tag: t.NodePath<t.MarkoTag>) {
     assertNoArgs(tag);
     assertNoParams(tag);
@@ -145,10 +144,6 @@ export default {
       replaceWithStatements(tag);
     },
   },
-  parseOptions: {
-    text: true,
-  },
-  types: runtimeInfo.name + "/tags/html-comment.d.marko",
 } as Tag;
 
 // Whether the body may render empty and so needs padding. Static text and a

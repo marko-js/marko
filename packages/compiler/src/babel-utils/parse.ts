@@ -5,7 +5,7 @@ import {
 import * as t from "@marko/compiler/types";
 
 import type { Loc, LocRange } from "../util/build-code-frame";
-import type { CompileFile } from "../util/compile-file";
+import { compile, type CompileFile } from "../util/compile-file";
 import { getLoc, getLocRange, withLoc } from "./loc";
 
 type Pos = number | null | undefined;
@@ -14,7 +14,7 @@ type Pos = number | null | undefined;
 // typed as that node.
 
 export function parseStatements(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   sourceStart?: Pos,
   sourceEnd?: Pos,
@@ -26,7 +26,7 @@ export function parseStatements(
 // Also keeps what Babel parses beside the statements: their directives, and
 // the comments of code that has no statements to attach them to.
 export function parseBlock(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   sourceStart?: Pos,
   sourceEnd?: Pos,
@@ -44,7 +44,7 @@ export function parseBlock(
 }
 
 export function parseExpression(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   sourceStart?: Pos,
   sourceEnd?: Pos,
@@ -54,7 +54,7 @@ export function parseExpression(
 }
 
 export function parseParams(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   sourceStart?: Pos,
   sourceEnd?: Pos,
@@ -83,7 +83,7 @@ export function parseParams(
 }
 
 export function parseArgs(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   sourceStart?: Pos,
   sourceEnd?: Pos,
@@ -98,7 +98,7 @@ export function parseArgs(
 }
 
 export function parseVar(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   sourceStart?: Pos,
   sourceEnd?: Pos,
@@ -134,7 +134,7 @@ export function parseVar(
 }
 
 export function parseTemplateLiteral(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   sourceStart?: Pos,
   sourceEnd?: Pos,
@@ -161,7 +161,7 @@ export function parseTemplateLiteral(
 }
 
 export function parseTypeArgs(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   sourceStart?: Pos,
   sourceEnd?: Pos,
@@ -177,7 +177,7 @@ export function parseTypeArgs(
 }
 
 export function parseTypeParams(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   sourceStart?: Pos,
   sourceEnd?: Pos,
@@ -198,7 +198,7 @@ export function parseTypeParams(
 }
 
 function tryParse(
-  file: t.BabelFile,
+  file: CompileFile,
   isExpression: true,
   code: string,
   sourceStart: Pos,
@@ -206,7 +206,7 @@ function tryParse(
   sourceOffset?: Pos,
 ): t.Expression | t.MarkoParseError;
 function tryParse(
-  file: t.BabelFile,
+  file: CompileFile,
   isExpression: false,
   code: string,
   sourceStart: Pos,
@@ -214,14 +214,14 @@ function tryParse(
   sourceOffset?: Pos,
 ): t.Program;
 function tryParse(
-  file: t.BabelFile,
+  file: CompileFile,
   isExpression: boolean,
   code: string,
   sourceStart: Pos,
   sourceEnd: Pos,
   sourceOffset?: Pos,
 ): t.Expression | t.MarkoParseError | t.Program {
-  const { parserOpts } = (file as CompileFile).opts;
+  const { parserOpts } = file.opts;
   const startLoc = getLoc(file, sourceStart!);
 
   if (startLoc) {
@@ -301,7 +301,7 @@ function getParseErrorLabel(
 }
 
 function ensureParseError(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   node: t.Node,
   sourceStart: Pos,
@@ -319,14 +319,14 @@ function ensureParseError(
 
 // Without a source range the error has no loc, and its source is what was parsed.
 function createParseError(
-  file: t.BabelFile,
+  file: CompileFile,
   str: string,
   sourceStart: Pos,
   sourceEnd: Pos,
   label: string,
   errorLoc?: Loc,
 ): t.MarkoParseError {
-  (file as CompileFile).___hasParseErrors = true;
+  file[compile].hasParseErrors = true;
   const loc = getLocRange(file, sourceStart!, sourceEnd!);
   return {
     type: "MarkoParseError",

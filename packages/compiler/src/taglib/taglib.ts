@@ -5,15 +5,40 @@ import type {
   TagDefinition,
 } from "@marko/compiler/babel-utils";
 import type * as t from "@marko/compiler/types";
-import { resolveSync } from "resolve-sync";
 
-import { exists, type FileSystem, isDirectory } from "../util/fs";
-import { mainField, resolveFrom, resolveFS } from "../util/resolve";
-import { isProps, type Props, readJSON } from "./json";
-import { addHooks, createTemplateTag, loadTag, propName, toHook } from "./tag";
+import { exists, type FileSystem, isDirectory, stat } from "../util/fs";
+import { Hash, hashString } from "../util/quick-hash";
+import {
+  installedPackage,
+  type ResolvedPackage,
+  resolveRequire,
+} from "../util/resolve";
+import {
+  inNodeModules,
+  isTagsDirName,
+  LookupDependencies,
+  type Names,
+  stateOf,
+} from "./dependencies";
+import { isProps, parseJSON, type Props, readJSONText } from "./json";
+import {
+  addHooks,
+  bindTag,
+  createTemplateTag,
+  loadTag,
+  propName,
+  toHook,
+} from "./tag";
 
-/** A taglib as a translator or `register` provides it. */
-export type TaglibEntry = [id: string, props: Props];
+/**
+ * A taglib by its id and props. A translator's own gives the `load` its hooks named by id
+ * load through, so the entry still loads them where another translator lists it.
+ */
+export type TaglibEntry = [
+  id: string,
+  props: Props,
+  load?: (id: string) => unknown,
+];
 
 export interface Taglib {
   /** The file system its tags are read through. */
@@ -22,19 +47,25 @@ export interface Taglib {
   filePath: string;
   dirname: string;
   packageName: string | undefined;
-  packageRoot: string | undefined;
+  owner: ResolvedPackage | undefined;
   classTaglibs: boolean;
   /** Its `tags-dir`, `undefined` when it leaves tag discovery for its directory on. */
   tagsDir: string | string[] | false | null | undefined;
   /** For a discovered tags dir, the name it was discovered by. */
   discoveryDir: string | undefined;
   /** Where its tags are found, in search order. */
-  sources: TagSource[];
+  sources: (TagEntries | TagsDir)[];
   migrators: PluginDefinition<t.Program>[] | undefined;
   transformers: PluginDefinition<t.Program>[] | undefined;
   translators: PluginDefinition<t.Program>[] | undefined;
   /** The taglibs its `taglib-imports` name, theirs included, in import order. */
   imports: Taglib[] | undefined;
+  /** Where its lookup records what it reads; none for a built-in or installed taglib. */
+  deps: LookupDependencies | undefined;
+  /** For a translator's own taglib, what loads the hooks it names by id. */
+  load: ((id: string) => unknown) | undefined;
+  /** A hash of its file's text, which a digest counts it by; none for one given as props, or discovered. */
+  textHash: number | undefined;
 }
 
 /** Tags found by name. */
@@ -43,7 +74,37 @@ export interface TagSource {
   names(): Iterable<string>;
 }
 
-const inNodeModules = /[\\/]node_modules[\\/]/;
+interface TaglibOptions {
+  fs: FileSystem;
+  classTaglibs: boolean;
+  /** For an installed package, the name it is installed as. */
+  packageName?: string;
+  owner?: ResolvedPackage;
+  /** Installed, though not under `node_modules` (eg a linked workspace). */
+  isInstalled?: boolean;
+  /** For a translator's own taglib, its `load`. */
+  load?: (id: string) => unknown;
+  deps: LookupDependencies | undefined;
+}
+
+export function loadTaglibFile(
+  file: string,
+  options: TaglibOptions,
+  imported?: Set<string>,
+): Taglib {
+  const json = readJSONText(
+    options.fs,
+    file,
+    inNodeModules(file) ? undefined : options.deps,
+  );
+  return loadTaglib(
+    file,
+    parseJSON(file, json),
+    options,
+    hashString(json),
+    imported,
+  );
+}
 
 /**
  * Reads a taglib from its props. Its sources are its `<tag>` entries, then its
@@ -52,16 +113,8 @@ const inNodeModules = /[\\/]node_modules[\\/]/;
 export function loadTaglib(
   filePath: string,
   props: Props,
-  options: {
-    fs: FileSystem;
-    classTaglibs: boolean;
-    /** For an installed package, the name it is installed as. */
-    packageName?: string;
-    /** The package's root, when not the taglib's own directory. */
-    packageRoot?: string;
-    /** Installed, though not under `node_modules` (eg a linked workspace). */
-    isInstalled?: boolean;
-  },
+  options: TaglibOptions,
+  textHash?: number,
   // Taglib files already imported, so mutual imports end.
   imported?: Set<string>,
 ): Taglib {
@@ -72,9 +125,8 @@ export function loadTaglib(
     filePath,
     dirname,
     packageName: options.packageName,
-    packageRoot: options.packageName
-      ? options.packageRoot || dirname
-      : undefined,
+    owner:
+      options.owner ?? (options.packageName ? { dir: dirname } : undefined),
     classTaglibs: options.classTaglibs,
     tagsDir: undefined,
     discoveryDir: undefined,
@@ -83,6 +135,9 @@ export function loadTaglib(
     transformers: undefined,
     translators: undefined,
     imports: undefined,
+    deps: inNodeModules(filePath) ? undefined : options.deps,
+    load: options.load,
+    textHash,
   };
   let entries: TagEntries | undefined;
   let importSpecs: unknown[] | undefined;
@@ -115,19 +170,24 @@ export function loadTaglib(
         break;
       }
       case "exports":
-        if (options.isInstalled || inNodeModules.test(filePath)) {
+        if (options.isInstalled || inNodeModules(filePath)) {
           taglib.tagsDir = false;
           tagsDirs.push(resolveTagsDir(taglib, value as string));
         }
         break;
       case "migrate":
-        taglib.migrators = addHooks(taglib.migrators, dirname, value);
+        taglib.migrators = addHooks(taglib.migrators, taglib, dirname, value);
         break;
       case "transform":
-        taglib.transformers = addHooks(taglib.transformers, dirname, value);
+        taglib.transformers = addHooks(
+          taglib.transformers,
+          taglib,
+          dirname,
+          value,
+        );
         break;
       case "translate":
-        taglib.translators = [toHook(dirname, value)];
+        taglib.translators = [toHook(taglib, dirname, value)];
         break;
       case "taglibId":
         taglib.id = (value as string) || filePath;
@@ -147,6 +207,7 @@ export function loadTaglib(
       taglib,
       importSpecs,
       imported || new Set([filePath]),
+      options.deps,
     );
   }
 
@@ -159,6 +220,7 @@ export function discoveredTaglib(
   classTaglibs: boolean,
   path: string,
   name: string,
+  deps: LookupDependencies | undefined,
 ): Taglib {
   const taglib: Taglib = {
     fs,
@@ -166,7 +228,7 @@ export function discoveredTaglib(
     filePath: path,
     dirname: nodePath.dirname(path),
     packageName: undefined,
-    packageRoot: undefined,
+    owner: undefined,
     // A discovered `tags` dir only holds Tags API templates (see the interop's
     // `isTagsAPI`), so class API rules never apply to it.
     classTaglibs: classTaglibs && name !== "tags",
@@ -177,9 +239,35 @@ export function discoveredTaglib(
     transformers: undefined,
     translators: undefined,
     imports: undefined,
+    deps,
+    load: undefined,
+    textHash: undefined,
   };
   taglib.sources.push(new TagsDir(path, taglib));
   return taglib;
+}
+
+/**
+ * Adds what a taglib gives a lookup to `hash`: its file and text, the JSON files its entries
+ * name, and the tags its tags dirs hold; what it imports is a taglib of the lookup's own.
+ */
+export function hashTaglib(hash: Hash, taglib: Taglib, root: string) {
+  if (taglib.packageName) hash.update(taglib.packageName).update("\0");
+  hash
+    .update(relativeToProject(root, taglib.filePath))
+    .updateNumber(taglib.textHash ?? 0);
+  for (const source of taglib.sources) source.hashInto(hash, root);
+  if (taglib.owner?.version) hash.update(taglib.owner.version).update("\0");
+}
+
+/** Whether a taglib adds tags or hooks to a lookup, as an empty `marko.json` does not. */
+export function addsToLookup(taglib: Taglib) {
+  return !!(
+    taglib.sources.length ||
+    taglib.migrators ||
+    taglib.transformers ||
+    taglib.translators
+  );
 }
 
 /** A taglib's `<tag>` entries, each read into a definition on first use. */
@@ -187,6 +275,8 @@ export class TagEntries implements TagSource {
   #taglib: Taglib;
   #props = new Map<string, unknown>();
   #tags = new Map<string, TagDefinition>();
+  /** A hash of the text of each JSON file an entry names, by the entry's name, once read. */
+  #hashes: Map<string, number> | undefined;
 
   constructor(taglib: Taglib) {
     this.#taglib = taglib;
@@ -207,7 +297,7 @@ export class TagEntries implements TagSource {
     if (tag === undefined) {
       const value = this.#props.get(name);
       if (value === undefined) return;
-      tag = loadEntry(name, value, this.#taglib);
+      tag = loadEntry(name, value, this.#taglib, (this.#hashes ||= new Map()));
       this.#tags.set(name, tag);
     }
     return tag;
@@ -216,6 +306,45 @@ export class TagEntries implements TagSource {
   names() {
     return this.#props.keys();
   }
+
+  /** A definition's text and the files it resolves can change independently. */
+  hashInto(hash: Hash, root: string) {
+    for (const [name, value] of this.#props) {
+      if (
+        typeof value !== "string" &&
+        !(isProps(value) && (value.template || value.renderer))
+      )
+        continue;
+      hash.update(name).update("\0");
+      try {
+        hashTagFiles(hash, this.get(name)!, root);
+      } catch (err) {
+        hash.update(
+          (err as Error).message.replaceAll(root + nodePath.sep, "./"),
+        );
+      }
+      hash.updateNumber(this.#hashes?.get(name) ?? 0);
+    }
+  }
+}
+
+// Most paths are already normalized and inside the project.
+function relativeToProject(root: string, file: string) {
+  return file.startsWith(root) && file[root.length] === nodePath.sep
+    ? file.slice(root.length + 1)
+    : nodePath.relative(root, file);
+}
+
+// Moving a project preserves its imports. Keep package names and relative installation paths.
+function hashTagFiles(hash: Hash, tag: TagDefinition, root: string) {
+  hash
+    .update(tag.template ? relativeToProject(root, tag.template) : "")
+    .update("\0")
+    .update(
+      tag.renderer && nodePath.isAbsolute(tag.renderer)
+        ? "." + nodePath.sep + relativeToProject(root, tag.renderer)
+        : (tag.renderer ?? ""),
+    );
 }
 
 /**
@@ -226,16 +355,21 @@ export class TagsDir implements TagSource {
   #path: string;
   #taglib: Taglib;
   #tags: Map<string, TagDefinition | BrokenDir> | undefined;
+  #shared = false;
+  /** A hash of the `marko-tag.json` text of each tag directory with one, by its tag's name. */
+  #hashes: Map<string, number> | undefined;
 
   constructor(path: string, taglib: Taglib) {
     this.#path = path;
     this.#taglib = taglib;
+    // The directory selects the API even before its tags are read.
+    if (taglib.deps) LookupDependencies.addFound(taglib.deps, path, true);
   }
 
   get(name: string): TagDefinition | undefined {
     const tag = (this.#tags ||= this.#load()).get(name);
     if (tag instanceof BrokenDir) throw tag.error;
-    return tag;
+    return tag && this.#shared ? bindTag(tag, this.#taglib) : tag;
   }
 
   *names() {
@@ -244,21 +378,66 @@ export class TagsDir implements TagSource {
     }
   }
 
+  // Directory listings put the resolved tags in a stable order.
+  hashInto(hash: Hash, root: string) {
+    // A versioned install can stand in for its own directories. Linked workspace
+    // packages and tags outside the package still need their full contents.
+    const { fs, owner } = this.#taglib;
+    if (
+      owner &&
+      inNodeModules(owner.dir) &&
+      stateOf(fs).immutablePackages &&
+      isWithin(owner.dir, this.#path)
+    ) {
+      owner.version ??= installedPackage(fs, owner.dir).version;
+      if (owner.version) {
+        hash.update("package\0");
+        return;
+      }
+    }
+
+    const tags = (this.#tags ||= this.#load());
+    hash.updateNumber(tags.size);
+    for (const [name, tag] of tags) {
+      hash.update(name).update("\0");
+      if (tag instanceof BrokenDir)
+        hash.update(String(tag.error).replaceAll(root + nodePath.sep, "./"));
+      else hashTagFiles(hash, tag, root);
+      hash.updateNumber(this.#hashes?.get(name) ?? 0);
+    }
+  }
+
   #load() {
+    const taglib = this.#taglib;
+    let installed: Map<string, TagsDir> | undefined;
+    if (!taglib.deps && !taglib.load && inNodeModules(this.#path)) {
+      const state = stateOf(taglib.fs);
+      installed = taglib.classTaglibs
+        ? (state.installedClassTags ??= new Map())
+        : (state.installedTags ??= new Map());
+      const shared = installed.get(this.#path);
+      if (shared) {
+        this.#shared = true;
+        this.#hashes = shared.#hashes;
+        return shared.#tags!;
+      }
+    }
+
     const tags = new Map<string, TagDefinition | BrokenDir>();
     let entries: string[];
     try {
-      // Listed without options, as file systems adding virtual files expect.
-      entries = this.#taglib.fs.readdirSync(this.#path);
+      // Any template or directory added or removed changes its tags.
+      entries = listDir(this.#taglib, this.#path, undefined);
     } catch (err) {
-      // Removed since it was found; it stays empty until the caches are cleared.
+      // Removed since it was found; it stays empty until it comes back.
       if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
-      return tags;
+      entries = [];
     }
 
     const groups: Listed[] = [];
     this.#addLevel(tags, [{ path: this.#path, entries }], groups);
     if (groups.length) this.#addLevel(tags, groups, undefined);
+    installed?.set(this.#path, this);
     return tags;
   }
 
@@ -270,20 +449,19 @@ export class TagsDir implements TagSource {
     level: Listed[],
     groups: Listed[] | undefined,
   ) {
+    const taglib = this.#taglib;
+    const { fs, deps } = taglib;
     const dirs: string[] = [];
-    for (const { path: dir, entries: listed } of level) {
-      let entries = listed;
-      if (!entries) {
-        try {
-          entries = this.#taglib.fs.readdirSync(dir);
-        } catch {
-          // An unreadable group holds no tags anyone could name.
-          continue;
-        }
-      }
-
+    // A hash of the `marko-tag.json` text of the tag directory being loaded, for a digest.
+    let textHash: number | undefined;
+    const readTagJSON = (path: string) => {
+      const json = readJSONText(fs, path, deps);
+      textHash = hashString(json);
+      return json;
+    };
+    for (const { path: dir, entries } of level) {
       for (const name of entries) {
-        if (name[0] === "." || name === "node_modules") continue;
+        if (!isTagsDirName(name)) continue;
         const path = nodePath.join(dir, name);
         if (name.endsWith(".marko")) {
           // A class API entry left in a grouped folder would shadow `<template>`.
@@ -292,7 +470,7 @@ export class TagsDir implements TagSource {
           if (!tags.has(tagName)) {
             tags.set(
               tagName,
-              createTemplateTag(tagName, path, this.#path, this.#taglib),
+              createTemplateTag(tagName, path, this.#path, taglib),
             );
           }
         } else {
@@ -301,41 +479,65 @@ export class TagsDir implements TagSource {
       }
     }
 
+    // A renamed tag can share its name with a group whose tags we still need.
+    let renamed: Set<string> | undefined;
     for (let i = 0; i < dirs.length; i += 2) {
       const name = dirs[i];
       const path = dirs[i + 1];
-      if (tags.has(name) || !isDirectory(this.#taglib.fs, path)) continue;
-
-      let entries: string[] | undefined;
-      let tag: TagDefinition | undefined;
-      try {
-        if (this.#taglib.classTaglibs) {
-          entries = this.#taglib.fs.readdirSync(path);
-          tag = loadClassTagDir(name, path, entries, this.#taglib);
-        } else {
-          tag = loadTagDir(name, path, this.#taglib);
+      if (tags.has(name) && !renamed?.has(name)) continue;
+      if (!isDirectory(fs, path)) {
+        if (deps) {
+          const parent = stateOf(fs).listing(nodePath.dirname(path));
+          (parent.entryKinds ??= new Map()).set(name, false);
         }
+        continue;
+      }
+
+      let entries: string[];
+      let tag: TagDefinition | undefined;
+      textHash = undefined;
+      try {
+        // Only the files a tag directory is read by change its tag.
+        entries = listDir(
+          taglib,
+          path,
+          taglib.classTaglibs ? classTagDirFiles : tagDirFiles,
+        );
+        tag = taglib.classTaglibs
+          ? loadClassTagDir(name, path, entries, taglib, readTagJSON)
+          : loadTagDir(name, path, entries, taglib, readTagJSON);
       } catch (err) {
+        if (tags.has(name)) continue;
         tags.set(name, new BrokenDir(err));
+        if (textHash !== undefined) {
+          (this.#hashes ||= new Map()).set(name, textHash);
+        }
         continue;
       }
 
       if (tag) {
         // Under its own name, or the one its `marko-tag.json` gives it, which
         // a tag's own file keeps.
-        if (!tags.has(tag.name)) tags.set(tag.name, tag);
+        if (!tags.has(tag.name)) {
+          tags.set(tag.name, tag);
+          if (groups && tag.name !== name)
+            (renamed ||= new Set()).add(tag.name);
+          if (textHash !== undefined) {
+            (this.#hashes ||= new Map()).set(tag.name, textHash);
+          }
+        }
       } else if (groups && name !== "tags" && name !== "components") {
         // `tags` and `components` folders stay private to their location.
         groups.push({ path, entries });
+        LookupDependencies.addTagsDir(deps, path);
       }
     }
   }
 }
 
-// A directory, with its entries if already listed.
 interface Listed {
   path: string;
-  entries: string[] | undefined;
+  entries: string[];
 }
 
 // A tag directory that failed to load, reported only when its tag is used.
@@ -348,52 +550,45 @@ class BrokenDir {
 }
 
 // Each `taglib-imports` entry is a taglib file resolved from the importer.
-function loadImports(taglib: Taglib, specs: unknown[], imported: Set<string>) {
+function loadImports(
+  taglib: Taglib,
+  specs: unknown[],
+  imported: Set<string>,
+  deps: LookupDependencies | undefined,
+) {
   const imports: Taglib[] = [];
-  const add = (path: string) => {
-    if (imported.has(path)) return;
-    imported.add(path);
-    // An import inside the importing package is read as part of that package.
-    const inherit =
-      taglib.packageRoot !== undefined &&
-      isWithin(taglib.packageRoot, nodePath.dirname(path));
-    const importedTaglib = loadTaglib(
-      path,
-      readJSON(taglib.fs, path),
-      {
-        fs: taglib.fs,
-        classTaglibs: taglib.classTaglibs,
-        packageName: inherit ? taglib.packageName : undefined,
-        packageRoot: inherit ? taglib.packageRoot : undefined,
-      },
-      imported,
-    );
-    imports.push(importedTaglib);
-    if (importedTaglib.imports) {
-      for (const nested of importedTaglib.imports) imports.push(nested);
-    }
-  };
-
   for (const spec of specs) {
     if (typeof spec !== "string") continue;
     // As `require` resolves it, through the file system the taglib is read by.
-    const path = resolveSync(spec, {
-      from: resolveFrom(taglib.fs, taglib.dirname),
-      require: true,
-      fields: mainField,
-      silent: true,
-      fs: resolveFS(taglib.fs),
-    });
-    if (!path) {
+    const resolved = resolveRequire(taglib.fs, taglib.dirname, spec, deps);
+    if (!resolved) {
       throw new Error(`Import not found: ${spec} (from ${taglib.dirname})`);
     }
 
+    const { file: path } = resolved;
     if (nodePath.basename(path) === "package.json") {
       throw new Error(
         `taglib-imports no longer takes a package.json: list each dependency's marko.json instead (${spec} from ${taglib.dirname})`,
       );
     }
-    add(path);
+    if (imported.has(path)) continue;
+    imported.add(path);
+    const owner = resolved.owner ?? taglib.owner;
+    const owned = owner && isWithin(owner.dir, nodePath.dirname(path));
+    const inherit = owned && owner.dir === taglib.owner?.dir;
+    const child = loadTaglibFile(
+      path,
+      {
+        fs: taglib.fs,
+        classTaglibs: taglib.classTaglibs,
+        packageName: inherit ? taglib.packageName : undefined,
+        owner: owned ? owner : undefined,
+        deps,
+      },
+      imported,
+    );
+    imports.push(child);
+    if (child.imports) for (const nested of child.imports) imports.push(nested);
   }
 
   return imports;
@@ -401,7 +596,11 @@ function loadImports(taglib: Taglib, specs: unknown[], imported: Set<string>) {
 
 function isWithin(dir: string, path: string) {
   const rel = nodePath.relative(dir, path);
-  return !rel.startsWith("..") && !nodePath.isAbsolute(rel);
+  return (
+    !rel.startsWith("..") &&
+    !nodePath.isAbsolute(rel) &&
+    !inNodeModules(nodePath.sep + rel)
+  );
 }
 
 function resolveTagsDir(taglib: Taglib, dir: unknown) {
@@ -411,7 +610,10 @@ function resolveTagsDir(taglib: Taglib, dir: unknown) {
     );
   }
   const path = nodePath.resolve(taglib.dirname, dir);
-  if (!isDirectory(taglib.fs, path)) {
+  const stats = stat(taglib.fs, path);
+  if (!stats?.isDirectory()) {
+    // Its lookup fails until a directory is made there.
+    LookupDependencies.addStat(taglib.deps, path, stats);
     throw new Error(
       `The tags directory "${path}" does not exist. (${taglib.filePath})`,
     );
@@ -419,15 +621,23 @@ function resolveTagsDir(taglib: Taglib, dir: unknown) {
   return path;
 }
 
-function loadEntry(name: string, value: unknown, taglib: Taglib) {
+function loadEntry(
+  name: string,
+  value: unknown,
+  taglib: Taglib,
+  hashes: Map<string, number>,
+) {
   if (typeof value === "string") {
     const filePath = nodePath.resolve(taglib.dirname, value);
     if (!exists(taglib.fs, filePath)) {
+      if (taglib.deps) LookupDependencies.addMissing(taglib.deps, filePath);
       throw new Error(
         `Tag at path "${filePath}" does not exist. (${taglib.filePath})`,
       );
     }
-    const props = readJSON(taglib.fs, filePath);
+    const json = readJSONText(taglib.fs, filePath, taglib.deps);
+    hashes.set(name, hashString(json));
+    const props = parseJSON(filePath, json);
     // Found by its key before its file is read, so it keeps that name.
     delete props.name;
     return loadTag(name, props, taglib, filePath);
@@ -449,46 +659,87 @@ const entryKeys = new Set([
   "parse",
 ]);
 const classEntryKeys = new Set([...entryKeys, "renderer"]);
-// The class API's entry files, in search order.
+
+// The class API's entry files in search order, each also found named for its
+// tag (`<tag>.marko` for `index.marko`).
 const classEntryFiles = [
-  { name: "index.marko", type: "template" },
-  { name: "renderer", type: "renderer" },
-  { name: "index", type: "renderer" },
-  { name: "template.marko", type: "template" },
-  { name: "migrate", type: "migrate" },
-  { name: "code-generator", type: "translate" },
-  { name: "translate", type: "translate" },
-  { name: "node-factory", type: "parse" },
-  { name: "parse", type: "parse" },
-  { name: "transformer", type: "transform" },
-  { name: "transform", type: "transform" },
+  { name: "index.marko", named: "marko", type: "template" },
+  { name: "renderer", named: "renderer", type: "renderer" },
+  { name: "index", named: "index", type: "renderer" },
+  { name: "template.marko", named: "template.marko", type: "template" },
+  { name: "migrate", named: "migrate", type: "migrate" },
+  { name: "code-generator", named: "code-generator", type: "translate" },
+  { name: "translate", named: "translate", type: "translate" },
+  { name: "node-factory", named: "node-factory", type: "parse" },
+  { name: "parse", named: "parse", type: "parse" },
+  { name: "transformer", named: "transformer", type: "transform" },
+  { name: "transform", named: "transform", type: "transform" },
 ];
 
-// A tag directory's marko-tag.json and template, checked without listing it; a
-// marko-tag.json without an entry still names a tag, reported where it is used.
-function loadTagDir(name: string, dir: string, taglib: Taglib) {
-  const tagJsonPath = nodePath.join(dir, "marko-tag.json");
+// The files a tag directory is read by (see `Names`); its others stay private.
+const tagDirFiles = {
+  names: ["marko-tag.json", "index.marko"],
+  named: ["marko"],
+};
 
-  if (exists(taglib.fs, tagJsonPath)) {
-    const props = readJSON(taglib.fs, tagJsonPath);
-    if (!hasEntry(props, taglib)) {
-      const template = findTemplate(taglib.fs, name, dir);
-      if (template) props.template = template;
-    }
-    return loadTag(name, props, taglib, tagJsonPath);
+// The class API's: its `marko-tag.json` and any of `classEntryFiles`.
+const classTagDirFiles = {
+  names: ["marko-tag.json"],
+  named: [] as string[],
+};
+for (const entry of classEntryFiles) {
+  classTagDirFiles.names.push(entry.name);
+  classTagDirFiles.named.push(entry.named);
+}
+
+// A tag directory's marko-tag.json and template; a marko-tag.json without an
+// entry still names a tag, reported where it is used.
+function loadTagDir(
+  name: string,
+  dir: string,
+  entries: string[],
+  taglib: Taglib,
+  read: (path: string) => string,
+) {
+  if (entries.includes("marko-tag.json")) {
+    const tagJsonPath = nodePath.join(dir, "marko-tag.json");
+    const props = parseJSON(tagJsonPath, read(tagJsonPath));
+    const template = !hasEntry(props, taglib)
+      ? findTemplate(name, entries, dir)
+      : undefined;
+    const tag = loadTag(name, props, taglib, tagJsonPath);
+    // Set past `loadTag`, which would check again that it exists.
+    if (template) tag.template = template;
+    return tag;
   }
 
-  const template = findTemplate(taglib.fs, name, dir);
+  const template = findTemplate(name, entries, dir);
   if (template) return createTemplateTag(name, template, dir, taglib);
 }
 
-// Its `index.marko`, or else the file named for it, so the directory's other
-// files stay private to it.
-function findTemplate(fs: FileSystem, name: string, dir: string) {
-  const indexPath = nodePath.join(dir, "index.marko");
-  if (exists(fs, indexPath)) return indexPath;
-  const namedPath = nodePath.join(dir, name + ".marko");
-  if (exists(fs, namedPath)) return namedPath;
+// Its `index.marko`, or else the file named for it.
+function findTemplate(name: string, entries: string[], dir: string) {
+  let named: string | undefined;
+  for (const entry of entries) {
+    if (entry === "index.marko") return nodePath.join(dir, entry);
+    if (
+      !named &&
+      entry.length === name.length + 6 &&
+      entry.startsWith(name) &&
+      entry.endsWith(".marko")
+    ) {
+      named = entry;
+    }
+  }
+  return named && nodePath.join(dir, named);
+}
+
+// A directory's entries, listed once per file system and recorded through its
+// lookup when it has one.
+function listDir(taglib: Taglib, dir: string, names: Names) {
+  return taglib.deps
+    ? LookupDependencies.list(taglib.deps, dir, names)
+    : stateOf(taglib.fs).list(dir);
 }
 
 // The class API's tag directory, whose entry may be any of several files.
@@ -497,28 +748,22 @@ function loadClassTagDir(
   dir: string,
   entries: string[],
   taglib: Taglib,
+  read: (path: string) => string,
 ) {
-  // A file by its full name, or by its name without the extension.
-  const files = new Map<string, string>();
-  for (const entry of entries) {
-    const path = nodePath.join(dir, entry);
-    const ext = nodePath.extname(entry);
-    files.set(entry, path);
-    if (ext) {
-      const base = entry.slice(0, -ext.length);
-      if (!files.has(base)) files.set(base, path);
-    }
-  }
-
-  const tagJsonPath = files.get("marko-tag.json");
-  const props = tagJsonPath ? readJSON(taglib.fs, tagJsonPath) : {};
+  const tagJson = findEntry(entries, "marko-tag.json");
+  const tagJsonPath = tagJson && nodePath.join(dir, tagJson);
+  const props = tagJsonPath ? parseJSON(tagJsonPath, read(tagJsonPath)) : {};
+  let template: string | undefined;
   if (!hasEntry(props, taglib)) {
     let found = false;
-    for (const { name: file, type } of classEntryFiles) {
-      const path =
-        files.get(file) || files.get(name + "." + file.replace("index.", ""));
-      if (path) {
-        props[type] = path;
+    for (const { name: file, named, type } of classEntryFiles) {
+      const entry =
+        findEntry(entries, file) || findNamedEntry(entries, name, named);
+      if (entry) {
+        const path = nodePath.join(dir, entry);
+        // Set past `loadTag`, which would check again that it exists.
+        if (type === "template") template = path;
+        else props[type] = path;
         found = true;
         break;
       }
@@ -526,7 +771,35 @@ function loadClassTagDir(
     if (!found && !tagJsonPath) return;
   }
 
-  return loadTag(name, props, taglib, tagJsonPath || dir);
+  const tag = loadTag(name, props, taglib, tagJsonPath || dir);
+  if (template) tag.template = template;
+  return tag;
+}
+
+// The entry named `file`, else the first named it with an extension.
+function findEntry(entries: string[], file: string) {
+  for (const entry of entries) {
+    if (
+      entry === file ||
+      (entry.lastIndexOf(".") === file.length && entry.startsWith(file))
+    )
+      return entry;
+  }
+}
+
+// As `findEntry`, for `file` named for its tag (`<name>.<file>`).
+function findNamedEntry(entries: string[], name: string, file: string) {
+  const start = name.length + 1;
+  const length = start + file.length;
+  for (const entry of entries) {
+    if (
+      entry[name.length] === "." &&
+      entry.startsWith(name) &&
+      entry.startsWith(file, start) &&
+      (entry.length === length || entry.lastIndexOf(".") === length)
+    )
+      return entry;
+  }
 }
 
 function hasEntry(props: Props, taglib: Taglib) {

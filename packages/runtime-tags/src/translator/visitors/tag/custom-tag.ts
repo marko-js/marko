@@ -7,6 +7,10 @@ import {
   importNamed,
   loadFileForTag,
 } from "@marko/compiler/babel-utils";
+import {
+  getOutputOptions,
+  getVirtualPath,
+} from "@marko/compiler/internal/translator";
 import * as t from "@marko/compiler/types";
 
 import { BindingType, createBinding } from "../../util/bindings";
@@ -22,9 +26,9 @@ import {
   knownTagTranslateDOM,
   knownTagTranslateHTML,
 } from "../../util/known-tag";
-import { getMarkoOpts, isOutputHTML } from "../../util/marko-config";
+import { isOutputHTML } from "../../util/marko-config";
 import { dropNodes } from "../../util/references";
-import { relativePath, sibling } from "../../util/relative-path";
+import { sibling } from "../../util/relative-path";
 import { replaceWithStatements } from "../../util/replace-with-statements";
 import {
   callRuntime,
@@ -196,12 +200,7 @@ function translateDOM(tag: t.NodePath<t.MarkoTag>) {
             signalKey,
             `load_${tagName}_tag_${binding.name}`,
             "_load_signal",
-            buildLoadSignalVirtualModule(
-              file,
-              childFileName,
-              childExport,
-              binding.name,
-            )!,
+            buildLoadSignalVirtualModule(file, childFileName, childExport)!,
             triggerIdent,
           )
         );
@@ -291,11 +290,17 @@ function buildLoadSetupVirtualModule(
   childFileName: string,
   childExports: { template: string; walks: string; setup: string },
 ) {
+  const template = getVirtualPath(file.opts.filename, childFileName);
+  const request = JSON.stringify(sibling(template));
   const parts = `${childExports.template}, ${childExports.walks}, ${childExports.setup}`;
-  const template = relativePath(file.opts.filename, childFileName);
-  return getMarkoOpts().resolveVirtualDependency!(file.opts.filename, {
-    virtualPath: `${template}.setup.js`,
-    code: `import { ${parts} } from "${sibling(template)}"\nexport const _ = [${parts}]`,
+  const opts = getOutputOptions();
+  return opts.resolveVirtualDependency!(file.opts.filename, {
+    // Setup and signals share the child’s unique export names, without the generated $.
+    virtualPath: `${template}.${childExports.setup.slice(1)}.js`,
+    code:
+      opts.modules === "cjs"
+        ? `const { ${parts} } = require(${request})\nexports._ = [${parts}]`
+        : `import { ${parts} } from ${request}\nexport const _ = [${parts}]`,
   })!;
 }
 
@@ -303,12 +308,16 @@ function buildLoadSignalVirtualModule(
   file: t.BabelFile,
   childFileName: string,
   childExport: string,
-  childBinding: string,
 ) {
-  const template = relativePath(file.opts.filename, childFileName);
-  return getMarkoOpts().resolveVirtualDependency!(file.opts.filename, {
-    virtualPath: `${template}.${childBinding}.js`,
-    code: `export { ${childExport} as _ } from "${sibling(template)}"`,
+  const template = getVirtualPath(file.opts.filename, childFileName);
+  const request = JSON.stringify(sibling(template));
+  const opts = getOutputOptions();
+  return opts.resolveVirtualDependency!(file.opts.filename, {
+    virtualPath: `${template}.${childExport.slice(1)}.js`,
+    code:
+      opts.modules === "cjs"
+        ? `exports._ = require(${request}).${childExport}`
+        : `export { ${childExport} as _ } from ${request}`,
   });
 }
 

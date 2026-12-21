@@ -27,13 +27,12 @@ import {
   trackVarReferences,
 } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import runtimeInfo from "../util/runtime-info";
 import { ensureSection, getSection } from "../util/sections";
 import { addSetupExpr } from "../util/setup-work";
 import { addValue, initValue } from "../util/signals";
 import translateVar from "../util/translate-var";
 
-export default {
+export const { analyze, translate } = {
   analyze(tag: t.NodePath<t.MarkoTag>) {
     assertNoArgs(tag);
     assertNoParams(tag);
@@ -96,10 +95,6 @@ export default {
       replaceWithStatements(tag);
     },
   },
-  parseOptions: {
-    openTagOnly: true,
-  },
-  types: runtimeInfo.name + "/tags/const.d.marko",
 } as Tag;
 
 // A hoisted value must be a function, which `_debug_assert_hoist` reports at run time.

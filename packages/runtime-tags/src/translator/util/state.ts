@@ -1,5 +1,4 @@
-import { getFile } from "@marko/compiler/babel-utils";
-import type * as t from "@marko/compiler/types";
+import { createFileState } from "@marko/compiler/internal/translator";
 
 import type { Section } from "./sections";
 
@@ -11,15 +10,6 @@ interface StateKind {
   count: number;
   template: States | undefined;
 }
-
-/** The file a compile works on, one for its analysis and one for each output:
- * the compiler declares these as it makes it. */
-interface StateFile extends t.BabelFile {
-  ___analysisStates: States | undefined;
-  ___outputStates: States | undefined;
-}
-
-const getStateFile = getFile as () => StateFile;
 
 // What one output builds stays in it: each output translates its own clone, and
 // the analysis's pass has its own. Both go with the file they are on, so neither
@@ -99,13 +89,10 @@ export function createOutputSectionValue<T>() {
   return new SectionValue<T>(outputSectionStateKind, getOutputSectionStates);
 }
 
-function getOutputStates() {
-  return (getStateFile().___outputStates ??= createStates(outputStateKind));
-}
-
-function getAnalysisStates() {
-  return (getStateFile().___analysisStates ??= createStates(analysisStateKind));
-}
+const getOutputStates = createFileState(() => createStates(outputStateKind));
+const getAnalysisStates = createFileState(() =>
+  createStates(analysisStateKind),
+);
 
 // A section holds the states of the output building it: only its program's
 // translate asks, and none runs inside itself.

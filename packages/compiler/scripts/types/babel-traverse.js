@@ -72,7 +72,7 @@ var result = data
     metadata: Record<string, unknown> & {
       marko: import("@marko/compiler").MarkoMeta
     },
-    markoOpts: Required<import('@marko/compiler').Config>
+    markoOpts: import("@marko/compiler/internal/translator").TranslatorOptions
 }
 
 ${HUB_INTERFACE}

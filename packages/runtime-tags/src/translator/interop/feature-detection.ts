@@ -32,9 +32,8 @@ export function isTagsAPI(file: t.BabelFile | TemplateFile = getFile()) {
 
   if (!featureType) {
     const lookup = getTaglibLookup(file);
-    const tagsDir = getTagsDir(lookup, file.filename);
     const state: FeatureState = { file };
-    if (tagsDir && !lookup.manualTagsDirs?.has(tagsDir)) {
+    if (lookup.getForcedAPI(file.filename)) {
       addFeature(
         state,
         FeatureType.Tags,
@@ -48,32 +47,10 @@ export function isTagsAPI(file: t.BabelFile | TemplateFile = getFile()) {
       file.metadata.marko.api =
       programExtra.featureType =
         state.feature?.type ||
-        (lookup.exclusiveTagDiscoveryDirs === "tags"
-          ? FeatureType.Tags
-          : FeatureType.Class);
+        (lookup.fallbackAPI === "tags" ? FeatureType.Tags : FeatureType.Class);
   }
 
   return featureType === FeatureType.Tags;
-}
-
-// The nearest discovery dir containing the file, if it is a `tags` dir. The
-// finder already discovered these bounded at the package root, so a package
-// itself named `tags` doesn't flag every template under it — no fs work here.
-function getTagsDir(
-  lookup: ReturnType<typeof getTaglibLookup>,
-  filename: string,
-) {
-  let nearest: string | undefined;
-  for (const dir of lookup.discoveryDirs || []) {
-    if (
-      filename.startsWith(dir) &&
-      (filename[dir.length] === "/" || filename[dir.length] === "\\") &&
-      (!nearest || dir.length > nearest.length)
-    ) {
-      nearest = dir;
-    }
-  }
-  return !!nearest && /[/\\]tags$/.test(nearest) && nearest;
 }
 
 /** Scans `body`, in the tag whose fully resolved name is `parentName`. */

@@ -6,7 +6,10 @@
     "outDir": "../../dist/compiler",
     "tsBuildInfoFile": "../../dist/tsconfig.compiler.tsbuildinfo",
     "paths": {
-      "@marko/compiler/internal/babel": ["./src/internal-babel.d.ts"]
+      "@marko/compiler/internal/babel": ["./src/internal-babel.d.ts"],
+      "@marko/compiler/internal/babel/legacy": [
+        "./src/internal-babel-legacy.d.ts"
+      ]
     }
   }
 }

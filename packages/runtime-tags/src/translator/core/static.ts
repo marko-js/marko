@@ -1,3 +1,3 @@
 import { createStatementTag } from "../util/statement-tag";
 
-export default createStatementTag("static");
+export const { parse } = createStatementTag("static");

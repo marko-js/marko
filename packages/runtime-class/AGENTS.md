@@ -14,7 +14,7 @@ Main directories:
 | `src/node_modules/@internal/` | Modules with a server `index.js` and a browser `index-browser.js`; change both  |
 | `src/translator/`             | Class API Babel translator                                                      |
 
-`scripts/bundle-translator.mts` bundles `src/translator/index.js` into `dist/translator/index.js`. Babel still emits the Class runtime one file per source so optimized templates can import individual helpers.
+`scripts/bundle-translator.mts` builds separate entries for discovery (`dist/translator/index.js`) and compilation (`dist/translator/compile.js`). The translator loads the visitors and tag hooks on first use. Browser bundlers follow the literal `require("./compile")` in `compile-ref.js`. Babel still emits the Class runtime one file per source so optimized templates can import individual helpers.
 
 The public entry (`src/translator.js`) wraps the Class translator with `createInteropTranslator` from `@marko/runtime-tags/translator`, so Marko 5 projects can mix in Marko 6 (Tags API) components. Interop spans both packages: the translator wrapper in `packages/runtime-tags/src/translator/interop/`, the Class side of each boundary in `src/translator/` (e.g. `tag/util.js` › `getAttrs`), and the runtime bridge in `src/runtime/helpers/tags-compat/`, which loads runtime-tags' `compat.feat`. Interop fixtures live in `packages/runtime-tags/src/__tests__/fixtures-interop/` (suite `translator-interop`), not under `test/`.
 

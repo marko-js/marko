@@ -7,12 +7,11 @@ import {
 import * as t from "@marko/compiler/types";
 
 import { assertNoBodyContent, assertOnlyValueAttr } from "../util/assert";
-import runtimeInfo from "../util/runtime-info";
 import { ensureSection } from "../util/sections";
 import { addSetupExpr } from "../util/setup-work";
 import { addTagStatement } from "../util/signals";
 
-export default {
+export const { analyze, translate } = {
   analyze(tag) {
     assertNoArgs(tag);
     assertNoVar(tag);
@@ -35,8 +34,4 @@ export default {
       );
     },
   },
-  parseOptions: {
-    openTagOnly: true,
-  },
-  types: runtimeInfo.name + "/tags/log.d.marko",
 } as Tag;

@@ -1,13 +1,17 @@
 const fs = require("fs");
 const path = require("path");
-for (const name of [
-  "compiler",
-  "runtime-tags",
-  "runtime-class",
-  "runtime-class/translator",
-  "compiler/internal/babel",
-]) {
-  overrideFile(path.join("packages", name, "package.json"));
+module.exports = overrideFile;
+
+if (require.main === module) {
+  for (const name of [
+    "compiler",
+    "runtime-tags",
+    "runtime-class",
+    "runtime-class/translator",
+    "compiler/internal/babel",
+  ]) {
+    overrideFile(path.join("packages", name, "package.json"));
+  }
 }
 
 function overrideFile(file) {

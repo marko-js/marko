@@ -1,11 +1,10 @@
-import type { MarkoMeta } from "@marko/compiler";
 import type * as t from "@marko/compiler/types";
 
 import type { Loc, LocRange } from "../util/build-code-frame";
 
 const LINE_INDEX_KEY = Symbol();
 
-type IndexedMeta = MarkoMeta & {
+type IndexedFile = t.BabelFile & {
   [LINE_INDEX_KEY]?: number[];
 };
 
@@ -80,9 +79,8 @@ function locToIndex(file: t.BabelFile, loc: Loc) {
   return line === 1 ? column : getLineIndexes(file)[line - 1] + column + 1;
 }
 
-function getLineIndexes(file: t.BabelFile) {
-  const meta = file.metadata.marko as IndexedMeta;
-  let lineIndexes = meta[LINE_INDEX_KEY];
+function getLineIndexes(file: IndexedFile) {
+  let lineIndexes = file[LINE_INDEX_KEY];
 
   if (!lineIndexes) {
     lineIndexes = [-1];
@@ -92,7 +90,7 @@ function getLineIndexes(file: t.BabelFile) {
       }
     }
 
-    meta[LINE_INDEX_KEY] = lineIndexes;
+    file[LINE_INDEX_KEY] = lineIndexes;
   }
 
   return lineIndexes;

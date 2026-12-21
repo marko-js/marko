@@ -43,14 +43,13 @@ export function analyzeLoadImport(importDecl, tagEntry) {
     );
   }
 
-  // Under hot reload every module is already eagerly loaded, so the lazy facade
-  // buys nothing and its HMR-cached template collides with the real template's
-  // `_` slot, recursing on render (see load-tag-browser.js). Without `linkAssets`
-  // there is no asset orchestration for lazy loading either. Both cases drop the
-  // attribute so the import compiles as a normal eager tag import.
+  // Without `linkAssets` there is no asset orchestration for lazy loading, so
+  // the attribute is dropped and the import compiles as a normal eager tag
+  // import. Hot reload does the same, at translation (see `isEagerLoad`), so
+  // one analysis serves compiles with and without it.
   const { file } = importDecl.hub;
   const { markoOpts } = file;
-  if (markoOpts.hot || !markoOpts.linkAssets) {
+  if (!markoOpts.linkAssets) {
     loadAttrPath.remove();
     return;
   }
@@ -70,9 +69,26 @@ export function analyzeLoadImport(importDecl, tagEntry) {
   }
 
   (importDecl.node.extra ??= {}).loadImport = loadImport;
-  // The page entry links eager templates only; a lazy one arrives through
-  // its own load entry.
-  ((file.path.node.extra ??= {}).loadImports ??= new Set()).add(tagEntry);
+}
+
+// Under hot reload the lazy wrapper and real template can share the same
+// cached `_` slot and recurse on render.
+export function isEagerLoad(file) {
+  return file.markoOpts.hot === true;
+}
+
+/** Drops a load import's `load` attribute, for a compile that loads it eagerly. */
+export function translateEagerLoadImport(importDecl) {
+  if (importDecl.node.extra?.loadImport === undefined) return;
+  const loadAttr = importDecl
+    .get("attributes")
+    .find(
+      (p) =>
+        (p.node.key.type === "Identifier"
+          ? p.node.key.name
+          : p.node.key.value) === "load",
+    );
+  loadAttr?.remove();
 }
 
 export function translateLoadTag(path, tagName, relativePath) {
@@ -136,11 +152,15 @@ export function translateLoadTag(path, tagName, relativePath) {
   } else {
     const { linkAssets } = markoOpts;
     const childFile = loadFileForTag(path);
-    linkAssets.onAsset("load", childFile.filename, childFile.metadata.marko.id);
+    (file.metadata.marko.entries ||= []).push({
+      kind: "load",
+      file: childFile.filename,
+      id: childFile.metadata.marko.id,
+    });
     loadArgs = [
       t.stringLiteral(childFile.metadata.marko.id),
       t.arrowFunctionExpression([], t.identifier(tagName)),
-      importNamed(file, linkAssets.runtime, "flush", "marko_asset_flush"),
+      importNamed(file, linkAssets, "flush", "marko_asset_flush"),
     ];
     if (triggers) loadArgs.push(t.valueToNode(triggers));
   }

@@ -46,9 +46,5 @@ export function createStatementTag(keyword: "client" | "server" | "static") {
       scriptlet.innerComments = block.innerComments;
       tag.replaceWith(scriptlet);
     },
-    parseOptions: {
-      statement: true,
-      rawOpenTag: true,
-    },
   } as Tag;
 }

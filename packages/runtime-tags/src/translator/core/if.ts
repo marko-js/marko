@@ -58,7 +58,7 @@ const BRANCHES_LOOKUP = createOutputMap<
   [tag: t.NodePath<t.MarkoTag>, bodySection: Section | undefined][]
 >();
 
-export const IfTag = {
+export const { analyze, translate } = {
   analyze(tag) {
     assertValidCondition(tag);
     // Unlike `<show>`, a compile-time-constant condition is deliberately not folded: too rare to justify the branch-chain rewrite.
@@ -222,7 +222,6 @@ export const IfTag = {
       },
     },
   }),
-  parseOptions: { controlFlow: true },
 } as Tag;
 
 // Collapse a text-only `<if>`/`<else-if>`/`<else>` chain into a single text

@@ -2,7 +2,7 @@ import path from "path";
 
 import type { TemplateFile } from "@marko/compiler/babel-utils";
 import { codeFrameColumns } from "@marko/compiler/internal/babel";
-import * as markoModules from "@marko/compiler/modules";
+import { cwd } from "@marko/compiler/internal/translator";
 import type * as t from "@marko/compiler/types";
 
 export function buildAggregateError(
@@ -11,18 +11,15 @@ export function buildAggregateError(
   ...features: [string, t.Node][]
 ) {
   const err = new SyntaxError();
-  const fileName = path.relative(markoModules.cwd, file.filename);
+  const fileName = path.relative(cwd, file.filename);
   const finalMsg = `${rootMsg}:\n\n${features
     .map(
       ([msg, node]) =>
-        `\x1b[90m${msg} at ${getFileNameWithLoc(
-          fileName,
-          node,
-        )}:\x1b[0m\n${getFrame(file, node)}`,
+        `${msg} at ${getFileNameWithLoc(fileName, node)}:\n${getFrame(file, node)}`,
     )
     .join("\n\n")}`;
 
-  if (!("MARKO_DEBUG" in process.env)) {
+  if (!(typeof process === "object" && "MARKO_DEBUG" in process.env)) {
     err.stack = finalMsg;
   }
 
@@ -39,23 +36,19 @@ export function buildAggregateError(
 
 function getFrame(file: t.BabelFile | TemplateFile, { loc }: t.Node) {
   return loc
-    ? codeFrameColumns(
-        file.code,
-        {
-          start: {
-            line: loc.start.line,
-            column: loc.start.column + 1,
-          },
-          end:
-            loc.end && loc.start.line === loc.end.line
-              ? {
-                  line: loc.end.line,
-                  column: loc.end.column + 1,
-                }
-              : undefined,
+    ? codeFrameColumns(file.code, {
+        start: {
+          line: loc.start.line,
+          column: loc.start.column + 1,
         },
-        { highlightCode: true },
-      )
+        end:
+          loc.end && loc.start.line === loc.end.line
+            ? {
+                line: loc.end.line,
+                column: loc.end.column + 1,
+              }
+            : undefined,
+      })
     : "";
 }
 

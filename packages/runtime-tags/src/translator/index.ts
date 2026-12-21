@@ -1,23 +1,10 @@
 import type { Config } from "@marko/compiler";
 
 import pkg from "../../package.json" with { type: "json" };
+import { getCompile } from "./compile-ref.cjs";
 import coreTagLib from "./core";
 import features from "./util/runtime-features.generated";
 import runtimeInfo from "./util/runtime-info";
-import { extractVisitors } from "./util/visitors";
-import MarkoCDATA from "./visitors/cdata";
-import MarkoComment from "./visitors/comment";
-import MarkoDeclaration from "./visitors/declaration";
-import MarkoDocumentType from "./visitors/document-type";
-import ExportDeclaration from "./visitors/export-declaration";
-import Function from "./visitors/function";
-import ImportDeclaration from "./visitors/import-declaration";
-import MarkoPlaceholder from "./visitors/placeholder";
-import Program from "./visitors/program";
-import ReferencedIdentifier from "./visitors/referenced-identifier";
-import MarkoScriptlet from "./visitors/scriptlet";
-import MarkoTag from "./visitors/tag";
-import MarkoText from "./visitors/text";
 
 export const version = pkg.version;
 
@@ -25,28 +12,22 @@ export const version = pkg.version;
 // against the translator's path and points terminal coding agents here on error.
 export const cheatsheet = "../../cheatsheet.md";
 
-const visitors = extractVisitors({
-  Program,
-  Function,
-  ReferencedIdentifier,
-  ImportDeclaration,
-  ExportNamedDeclaration: ExportDeclaration,
-  ExportAllDeclaration: ExportDeclaration,
-  MarkoDocumentType,
-  MarkoDeclaration,
-  MarkoCDATA,
-  MarkoText,
-  MarkoTag,
-  MarkoPlaceholder,
-  MarkoScriptlet,
-  MarkoComment,
-});
-
 export const tagDiscoveryDirs = ["tags"];
-export { default as internalEntryBuilder } from "./util/entry-builder";
 export const preferAPI = "tags";
-export const { transform, analyze, translate } = visitors;
-export const taglibs = [[coreTagLib.taglibId, coreTagLib]];
+export const taglibs: [
+  id: string,
+  taglib: typeof coreTagLib,
+  load: typeof load,
+][] = [[coreTagLib.taglibId, coreTagLib, load]];
+
+/**
+ * What compiles, by id: a core tag's hook its taglib names, a visitor (`transform`, `analyze`,
+ * `translate`) or `entry`. The compiler loads each on first use, so looking
+ * tags up loads this module's data alone.
+ */
+export function load(id: string): unknown {
+  return getCompile().load(id);
+}
 
 export function getRuntimeEntryFiles(
   output: Config["output"],

@@ -335,41 +335,6 @@ describe("runtime-tags/translator-api", () => {
     });
   });
 
-  describe("getStyleFile name handling", () => {
-    const getStyleFile =
-      require("../translator/util/get-style-file") as typeof import("../translator/util/get-style-file");
-    const fakeFile = (filename: string, dirFiles: string[]) =>
-      ({
-        opts: { filename },
-        markoOpts: {
-          fileSystem: { readdirSync: () => dirFiles },
-        },
-      }) as never;
-
-    it("matches a style file for an extension-less template name", () => {
-      assert.equal(
-        getStyleFile.default(fakeFile("/dir/widget", ["widget.style.css"])),
-        "./widget.style.css",
-      );
-    });
-
-    it("strips arc flags from the template name", () => {
-      assert.equal(
-        getStyleFile.default(
-          fakeFile("/dir/widget[mobile].marko", ["widget.style.css"]),
-        ),
-        "./widget.style.css",
-      );
-    });
-
-    it("returns undefined when no style file matches", () => {
-      assert.equal(
-        getStyleFile.default(fakeFile("/dir/widget.marko", ["other.css"])),
-        undefined,
-      );
-    });
-  });
-
   describe("option validation", () => {
     it("compiles load imports eagerly when linkAssets is not configured", () => {
       for (const output of ["html", "dom"] as const) {

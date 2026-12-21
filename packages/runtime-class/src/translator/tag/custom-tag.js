@@ -10,7 +10,7 @@ import {
 } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
-import { translateLoadTag } from "../util/load-import";
+import { isEagerLoad, translateLoadTag } from "../util/load-import";
 import withPreviousLocation from "../util/with-previous-location";
 import dynamicTag from "./dynamic-tag";
 import nativeTag from "./native-tag";
@@ -60,9 +60,10 @@ export default function (path, isNullable) {
     const binding = !relativePath && path.scope.getBinding(tagName);
 
     if (relativePath) {
-      tagIdentifier = node.extra?.tagNameLoad
-        ? translateLoadTag(path, tagName, relativePath)
-        : importDefault(file, relativePath, tagName);
+      tagIdentifier =
+        node.extra?.tagNameLoad && !isEagerLoad(file)
+          ? translateLoadTag(path, tagName, relativePath)
+          : importDefault(file, relativePath, tagName);
     } else if (binding) {
       path.set("name", t.identifier(tagName));
       return dynamicTag(path);
