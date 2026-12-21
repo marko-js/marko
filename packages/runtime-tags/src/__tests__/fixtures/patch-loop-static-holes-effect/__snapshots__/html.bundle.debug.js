@@ -1,0 +1,50 @@
+// template.marko
+const $template = "<ul></ul><ol></ol><!><!>";
+const $walks = " b b%c";
+const $setup = [[]];
+_shells({
+	"__tests__/template.marko": "__tests__/template.marko; b b%;<ul></ul><ol></ol><!><!>",
+	"__tests__/template.marko/shell#2": "__tests__/template.marko/shell#2; D%c%;<li><!>:<!></li>",
+	"__tests__/template.marko/shell#4": "__tests__/template.marko/shell#4; ;<div></div>",
+	"__tests__/template.marko/shell#5": "__tests__/template.marko/shell#5;D%c%;<p><!>:<!></p>",
+	"__tests__/template.marko/shell#7": "__tests__/template.marko/shell#7;D ;<li> </li>"
+});
+var template_default = _template("__tests__/template.marko", (input) => {
+	const $scope0_reason = _scope_reason(), $wg__input_note = _write_guard($scope0_reason, 1), $cg__input_note = _client_guard($scope0_reason, 1), $wi__input_note__OR__input_show = _write_if($scope0_reason, 0);
+	const $scope0_id = _scope_id();
+	const $input_note__closures = new Set();
+	_html("<ul>");
+	_for_of([1, 2], (x) => {
+		const $scope1_id = _scope_id();
+		_html(`<li>${_text_mark($scope1_id, "#text/1", x, 0, 0, 0)}:${_text_mark($scope1_id, "#text/2", input.note, $wg__input_note * 2, $scope0_reason, 1)}</li>${_el_mark($scope1_id, "#li/0")}`);
+		_script($scope1_id, "__tests__/template.marko/effect/input_note#0", 1, _filled_guard($scope0_reason, 1));
+		$cg__input_note && _patch_render($scope1_id, "__tests__/template.marko/setup/input_note#3");
+		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:4");
+	}, 0, $scope0_id, "#ul/0", 1, 1, 1, 0, 0, "__tests__/template.marko/shell#2", 0, 0);
+	_html(`</ul>${_el_mark($scope0_id, "#ul/0")}<ol>`);
+	_for_of([1, 2], (x) => {
+		const $scope4_id = _scope_id();
+		_html(`<li>${_text_mark($scope4_id, "#text/0", x, 0, 0, 0)}</li>`);
+		_scope($scope4_id, {}, "__tests__/template.marko", "8:4");
+	}, 0, $scope0_id, "#ol/1", 1, 1, 1, 0, 0, "__tests__/template.marko/shell#7", 0, 0);
+	_html(`</ol>${_el_mark($scope0_id, "#ol/1")}`);
+	_if(() => {
+		if (input.show) {
+			const $scope2_id = _scope_id();
+			_html("<div>");
+			_for_of([1, 2], (x) => {
+				const $scope3_id = _scope_id();
+				_html(`<p>${_text_mark($scope3_id, "#text/0", x, 0, 0, 0)}:${_text_mark($scope3_id, "#text/1", input.note, $wg__input_note * 2, $scope0_reason, 1)}</p>`);
+				_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope3_id, "__tests__/template.marko/subscribe/input_note#1", $cg__input_note);
+				_subscribe(_unfilled_if($scope0_reason, 1) && $input_note__closures, _scope($scope3_id, { _: $wi__input_note__OR__input_show && _scope_with_id($scope2_id) }, "__tests__/template.marko", "14:6"), $cg__input_note && "__tests__/template.marko/subscribe/input_note#1", $wg__input_note);
+			}, 0, $scope2_id, "#div/0", 1, 1, 1, 0, 0, "__tests__/template.marko/shell#5", 0, 0);
+			_html(`</div>${_el_mark($scope2_id, "#div/0")}`);
+			_scope($scope2_id, { _: $wi__input_note__OR__input_show && _scope_with_id($scope0_id) }, "__tests__/template.marko", "12:2");
+			return 0;
+		}
+	}, $scope0_id, "#text/2", 1, _write_guard($scope0_reason, 2), 1, 0, 0, ["__tests__/template.marko/shell#4"], $scope0_reason, 2);
+	_scope($scope0_id, {
+		input_note: input.note,
+		"ClosureScopes:input_note/7": _write_if($scope0_reason, 1) && $input_note__closures
+	}, "__tests__/template.marko", 0, { input_note: ["input.note"] }) || _filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "PatchMarkedWrite:input_note", input.note, !_server_guard($scope0_reason, 1)) && _client_guard($scope0_reason, 2) && _patch_subscribers($scope0_id, "__tests__/template.marko/subscribers/input_note#6", "input_note");
+}, 1);

@@ -1,0 +1,6 @@
+<const/{ highlight }={
+  highlight(text: string) {
+    return text.replace(input.match, (m) => `<b class=${$global.theme}>${m}</b>`);
+  }
+}/>
+<div>$!{highlight(input.text)}</div>

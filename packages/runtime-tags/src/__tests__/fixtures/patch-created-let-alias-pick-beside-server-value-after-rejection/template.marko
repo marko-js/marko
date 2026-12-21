@@ -1,0 +1,18 @@
+<if=globalThis.__ALIAS_PICK_BRANCH_MOVED__>
+  <i>${input.a}</i>
+</if>
+<else>
+  <u>${input.a}</u>
+</else>
+<const/on=true/>
+<if=input.show>
+  <let/obj=input.o/>
+  <const/{ k, v }=obj/>
+  <const/m=v ? k : "x"/>
+  <const/a=input.a + ""/>
+  <const/out=m + a/>
+  <if=on>
+    <b>${out}</b>
+  </if>
+  <button onClick() { obj = { k: "K", v: false } }>flip</button>
+</if>

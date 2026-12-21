@@ -26,6 +26,7 @@ import {
   getSectionForBody,
   type Section,
 } from "./sections";
+import { getMarkupOnlyArg, shipsContentShell } from "./shell";
 import { getContentClosureValues } from "./signals";
 import { getLiteralName, toObjectProperty } from "./to-property-name";
 import { getScopeReasonStatement } from "./write-guard";
@@ -370,6 +371,7 @@ function buildContent(body: t.NodePath<t.MarkoTagBody>) {
         getScopeReasonStatement(bodySection),
       );
 
+      // A patch registers content with no client renderer by its shell.
       return callRuntime(
         serialized ? "_content_resume" : "_content",
         t.stringLiteral(bodySection.contentId!),
@@ -382,7 +384,9 @@ function buildContent(body: t.NodePath<t.MarkoTagBody>) {
             getAttributeTagParent(body.parentPath as t.NodePath<t.MarkoTag>),
           ),
         ),
-        serialized && getRegisteredLocals(bodySection),
+        serialized
+          ? getRegisteredLocals(bodySection)
+          : shipsContentShell(bodySection) && getMarkupOnlyArg(bodySection),
       );
     } else {
       // Nothing reads content whose renderer is elided, so it has no property.

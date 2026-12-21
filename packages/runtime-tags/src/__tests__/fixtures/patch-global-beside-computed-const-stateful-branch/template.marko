@@ -1,0 +1,6 @@
+<let/open=true/>
+<if=open>
+  <const/unit=["k", "m"].join("")/>
+  <em>${$global.brand + unit}</em>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

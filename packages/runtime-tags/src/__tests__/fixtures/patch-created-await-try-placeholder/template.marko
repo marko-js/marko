@@ -1,0 +1,9 @@
+import { resolveAfter } from "../../utils/resolve";
+<if=input.show>
+  <try>
+    <await|value|=resolveAfter("done")>
+      <span>${value}</span>
+    </await>
+    <@placeholder><em>loading</em></@placeholder>
+  </try>
+</if>

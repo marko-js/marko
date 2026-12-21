@@ -1,0 +1,22 @@
+import Wide from "./tags/wide.marko";
+static function wrapped(name) {
+  return new Proxy(new Map([["0", name + " wrapped"]]), {
+    get(map, key) {
+      const value = map[key];
+      return typeof value === "function" ? value.bind(map) : value;
+    },
+  });
+}
+<${input.wide ? Wide : "main"}><badge user=input.user/></>
+<const/map=wrapped(input.user.name)/>
+<let/shown=""/>
+<button onClick() {
+  shown = [
+    ...input.once,
+    ...input.same,
+    ...Object.values(input.own),
+    map.get("0"),
+  ].join();
+}>
+  ${shown}
+</button>

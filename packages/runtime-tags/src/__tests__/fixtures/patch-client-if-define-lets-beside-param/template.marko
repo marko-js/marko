@@ -1,0 +1,12 @@
+<let/open=true/>
+<if=open>
+  <define/Box|{ o, a }|>
+    <let/x=o/>
+    <let/y=o/>
+    <const/out=x + y + a/>
+    <b>${out}</b>
+    <button.flip onClick() { x = "X"; y = "Y" }>flip</button>
+  </define>
+  <Box o=input.o a=input.a/>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

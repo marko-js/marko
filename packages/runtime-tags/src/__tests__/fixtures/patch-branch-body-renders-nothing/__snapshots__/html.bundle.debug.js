@@ -1,0 +1,55 @@
+// template.marko
+const $template = "<!><!><!><!><!><!>";
+const $walks = "b%b%b%b%c";
+const $setup = [[
+	["PatchAwaitBody:#text/0", "__tests__/template.marko/shell#3"],
+	[
+		"PatchTryBody:#text/1",
+		"__tests__/template.marko/shell#4",
+		"",
+		"__tests__/template.marko/content#2"
+	],
+	["PatchAwaitBody:#text/3", "__tests__/template.marko/shell#7"]
+]];
+_shells({
+	"__tests__/template.marko/shell#7": "__tests__/template.marko/shell#7,",
+	"__tests__/template.marko/shell#4": "__tests__/template.marko/shell#4,",
+	"__tests__/template.marko/shell#3": "__tests__/template.marko/shell#3,",
+	"__tests__/template.marko": [$setup, ";b%b%b%b%;<!><!><!><!><!><!>"],
+	"__tests__/template.marko/shell#5": "__tests__/template.marko/shell#5;b%;<!><!><!>",
+	"__tests__/template.marko/shell#6": "__tests__/template.marko/shell#6,"
+});
+var template_default = _template("__tests__/template.marko", (input) => {
+	const $scope0_reason = _scope_reason(), $cg__input_n = _client_guard($scope0_reason, 1);
+	const $scope0_id = _scope_id();
+	const $input_n__closures = new Set();
+	_await($scope0_id, "#text/0", input.p, (a) => {
+		const $scope1_id = _scope_id();
+	}, 1, 0, 0, $scope0_reason, 0);
+	_try($scope0_id, "#text/1", () => {
+		_scope_reason();
+		const $scope2_id = _scope_id();
+	}, () => {
+		_scope_reason();
+		const $scope6_id = _scope_id();
+		_html("<em>loading</em>");
+	}, void 0, "__tests__/template.marko/content#2");
+	_for_to(input.n, 0, 1, (i) => {
+		const $scope3_id = _scope_id();
+		_for_to(i, 0, 1, (j) => {
+			const $scope4_id = _scope_id();
+		}, 0, $scope3_id, "#text/0", 1, 1, 1, 0, 0, "__tests__/template.marko/shell#6", $scope0_reason, 1);
+		_scope($scope3_id, {}, "__tests__/template.marko", "8:2");
+	}, 0, $scope0_id, "#text/2", 1, 1, 1, 0, 0, "__tests__/template.marko/shell#5", $scope0_reason, 1);
+	_await($scope0_id, "#text/3", input.p, (b) => {
+		const $scope5_id = _scope_id();
+		_script($scope5_id, "__tests__/template.marko/effect/input_n#0", 0, _filled_guard($scope0_reason, 1));
+		_unfilled_if($scope0_reason, 1) && _patch_subscribe($scope5_id, "__tests__/template.marko/subscribe/input_n#1", $cg__input_n);
+		_subscribe(_unfilled_if($scope0_reason, 1) && $input_n__closures, _scope($scope5_id, {}, "__tests__/template.marko", "13:2"), $cg__input_n && "__tests__/template.marko/subscribe/input_n#1", 0);
+		_resume_branch($scope5_id);
+	}, 1, 0, 1, $scope0_reason, 0);
+	_scope($scope0_id, {
+		input_n: input.n,
+		"ClosureScopes:input_n/8": _write_if($scope0_reason, 1) && $input_n__closures
+	}, "__tests__/template.marko", 0, { input_n: ["input.n"] }) || _filled_guard($scope0_reason, 1) && _patch_write($scope0_id, "PatchMarkedWrite:input_n", input.n, !_server_guard($scope0_reason, 1));
+}, 1);

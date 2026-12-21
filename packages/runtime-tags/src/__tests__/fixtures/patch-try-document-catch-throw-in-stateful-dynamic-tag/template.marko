@@ -1,0 +1,15 @@
+static function len(data: any) {
+  return data.label.length;
+}
+<define/Full>
+  <p>${len(input.data)}</p>
+</define>
+<define/Short>
+  <p>short</p>
+</define>
+<let/full=true/>
+<button onClick() { full = !full }>toggle</button>
+<try>
+  <${full ? Full : Short}/>
+  <@catch>caught</@catch>
+</try>

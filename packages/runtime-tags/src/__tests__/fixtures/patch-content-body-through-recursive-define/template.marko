@@ -1,0 +1,13 @@
+<let/n=0/>
+<define/Tree|{ depth, content }|>
+  <if=depth>
+    <Tree depth=depth - 1>
+      <${content}/>
+    </Tree>
+  </if>
+  <else>
+    <${content}/>
+  </else>
+</define>
+<div>x<Tree depth=input.depth>${n}!</Tree></div>
+<button onClick() { n++ }>inc</button>

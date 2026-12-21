@@ -1,0 +1,11 @@
+<let/open=true/>
+<const/g=open ? input.fn : () => "-"/>
+<output/el/>
+<pre/log/>
+<script>
+  el().textContent = g();
+  const runs = log();
+  runs.textContent = (runs.g === g ? "same:" : "new:") + g();
+  runs.g = g;
+</script>
+<button onClick() { open = !open }>toggle</button>

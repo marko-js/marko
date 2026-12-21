@@ -52,6 +52,9 @@ export {
 export type CompilerOptions = ProjectOptions & OutputOptions;
 
 export interface OutputOptions {
+  /** Enables in-place page updates for the tags API.
+   * @experimental The patch protocol and its API may change in a minor release. */
+  patches?: boolean;
   /**
    * Production output, with what only it reads in the object. Defaults from `MARKO_DEBUG` and
    * `NODE_ENV` when the Compiler is made, as `@marko/compiler` decides it.
@@ -278,6 +281,7 @@ type Target = "html" | "dom" | "server" | "client" | "load";
 const outputOptions = new Set<string>([
   "optimize",
   "runtimeId",
+  "patches",
   "sourceMaps",
   "linkAssets",
   "browserManifests",
@@ -380,6 +384,7 @@ export class Compiler {
     this.#requested = requested;
     const {
       optimize = shouldOptimize(),
+      patches = false,
       sourceMaps = false,
       browserManifests = false,
       linkAssets,
@@ -391,6 +396,9 @@ export class Compiler {
       throw new Error(
         `@marko/compiler/core: "optimize" must be a boolean or { knownTemplates }.`,
       );
+    }
+    if (typeof patches !== "boolean") {
+      throw new Error(`@marko/compiler/core: "patches" is a boolean.`);
     }
     if (typeof sourceMaps !== "boolean") {
       throw new Error(`@marko/compiler/core: "sourceMaps" is a boolean.`);
@@ -418,6 +426,7 @@ export class Compiler {
         optimizeKnownTemplates:
           typeof optimize === "object" ? optimize.knownTemplates : undefined,
         runtimeId: options.runtimeId,
+        patches,
         sourceMaps,
         browserManifests,
         hydrateIncludeImports: defaultAssets,
@@ -559,6 +568,7 @@ export class Compiler {
     return this.#translator.getRuntimeEntryFiles!(
       output,
       this.#context.markoOpts.optimize,
+      this.#context.markoOpts.patches,
     );
   }
 

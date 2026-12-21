@@ -1,0 +1,7 @@
+import Frame from "./tags/frame.marko";
+import Plain from "./tags/plain.marko";
+<define/Label><b>${input.note}</b></define>
+<try>
+  <${input.on ? Frame : Plain} content=Label/>
+  <@catch|err|><card content=(err as { piece: Marko.Body }).piece/></@catch>
+</try>

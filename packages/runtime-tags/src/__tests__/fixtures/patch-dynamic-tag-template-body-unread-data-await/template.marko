@@ -1,0 +1,5 @@
+import Wide from "./tags/wide.marko";
+<${input.wide ? Wide : "main"}>
+  <for|post| of=input.posts by="id"><b>${post.title}</b></for>
+</>
+<await|later|=input.later><u>${later}</u></await>

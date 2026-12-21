@@ -1,0 +1,11 @@
+<let/editing=false/>
+<if=editing>
+  <let/title=input.post.title/>
+  <form method="post">
+    <input name="title" value:=title/>
+    <input name="tags" value=input.post.tags/>
+  </form>
+  <h1>${title}</h1>
+</if>
+<a href=input.next>Next</a>
+<button.open onClick() { editing = true; }>Edit</button>

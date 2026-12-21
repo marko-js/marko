@@ -1,0 +1,13 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<try>
+  <p>${input.early ? boom("early") : "ok"}</p>
+  <@catch|err|>
+    <const/label=(err as Error).message + "!"/>
+    <define/Wrap|{ content }|>
+      <div class="wrap" data-label=label><${content}/></div>
+    </define>
+    <${$global.p ? "p" : Wrap}><em>x</em></>
+  </@catch>
+</try>

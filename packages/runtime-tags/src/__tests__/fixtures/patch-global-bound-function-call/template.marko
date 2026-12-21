@@ -1,0 +1,6 @@
+<const/theme() { return $global.theme; }/>
+<if=input.show><holder options={ theme }/></if>
+<try>
+  <await=input.pending><shown theme=theme/></await>
+  <@placeholder>waiting</@placeholder>
+</try>

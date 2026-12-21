@@ -1,0 +1,7 @@
+<let/open=true/>
+<if=open>
+  <const/unit=$global.unit/>
+  <const/fmt=(b: string) => b + unit/>
+  <em>${fmt($global.brand)}</em>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

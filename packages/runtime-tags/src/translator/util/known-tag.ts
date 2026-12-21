@@ -18,6 +18,7 @@ import { setTagContentDerives } from "./content-derives";
 import { generateUidIdentifier } from "./generate-uid";
 import { getAccessorProp } from "./get-accessor-enums";
 import { getTagName, getTagNameHint } from "./get-tag-name";
+import { isOptimize, isPatch } from "./marko-config";
 import {
   analyzeAttributeTags,
   type AttrTagGroup,
@@ -26,7 +27,14 @@ import {
   getAttrTagIdentifier,
   getAttrTagPaths,
 } from "./nested-attribute-tags";
-import { forEach, fromIter, push, type SortedOpt } from "./optional";
+import {
+  forEach,
+  fromIter,
+  type Opt,
+  push,
+  some,
+  type SortedOpt,
+} from "./optional";
 import {
   type ParamsTree,
   getAllKnownPropertyNames,
@@ -35,12 +43,27 @@ import {
   getSettledParamsTree,
   hasAllKnownProperties,
 } from "./params-tree";
+import { isPatchKeyedSlot, onReasonsSettled } from "./patch/decisions";
+import { nextIdSite } from "./patch/id-sites";
+import { linkNamesBodyOwner } from "./patch/refresh";
+import {
+  hasStructuralParam,
+  patchFillsSection,
+  recordStructuralParams,
+} from "./patch/structure";
+import {
+  buildGroupMaskExpr,
+  getCallerGroupBit,
+  getCallerGroupGuard,
+} from "./patch/writers";
 import {
   addAlwaysReason,
   addReasonExprs,
   addReason,
   getCallSiteSources,
+  getPassedSources,
   getSourcesForExpr,
+  isGuardedReason,
   type KnownExprs,
   mapParamReasonToExpr,
 } from "./reasons";
@@ -57,7 +80,12 @@ import {
   trackVarReferences,
 } from "./references";
 import { replaceWithStatements } from "./replace-with-statements";
-import { absentArg, callRuntime } from "./runtime";
+import {
+  absentArg,
+  linkRuntimeFeature,
+  callRuntime,
+  importRuntimeFeature,
+} from "./runtime";
 import {
   getScopeAccessorLiteral,
   getScopeOffsetAccessorLiteral,
@@ -76,6 +104,7 @@ import {
   getSectionForBody,
   isSameOrAncestorSection,
   mayMergeWithText,
+  type ParamReasonGroup,
   type Section,
 } from "./sections";
 import { addSetupExpr, addSetupWork } from "./setup-work";
@@ -86,7 +115,7 @@ import {
   writeSlot,
 } from "./signals";
 import { findSlot, ensureSlot, SlotKind } from "./slots";
-import { mergeSources } from "./sources";
+import { hasCallerParamSource, mergeSources, type Sources } from "./sources";
 import { createAnalysisArray, createOutputSectionArray } from "./state";
 import { toMemberExpression, toObjectProperty } from "./to-property-name";
 import {
@@ -98,10 +127,13 @@ import {
 } from "./translate-attrs";
 import translateVar, { buildVarChange, getRestPattern } from "./translate-var";
 import {
+  andGuard,
   buildGroupMask,
   getExprIfWritten,
   getWriteGuard,
-  isChildScopeResumed,
+  isEverWritten,
+  getSlotWriteReason,
+  isGlobalOnlyRead,
 } from "./write-guard";
 
 // Bound after every tag in the section is set up, so a `<return>` a setup
@@ -158,6 +190,12 @@ export function knownTagAnalyze(
     section,
   );
   tagExtra.childSection = childSection;
+  if (isPatch()) {
+    // Children inside unpatched structure never pair from a patch.
+    onReasonsSettled(() => {
+      if (patchFillsSection(section)) linkRuntimeFeature("patches/child");
+    });
+  }
   ensureBodySection(tagBody);
   trackParamsReferences(tagBody, BindingType.param);
   (section.knownTags ||= []).push(tagExtra);
@@ -334,60 +372,138 @@ export function knownTagTranslateHTML(
   const childScopeBinding = tagExtra.childScopeBinding!;
 
   let varStatement: t.Statement | undefined;
-  if (isChildScopeResumed(childScopeBinding)) {
+  // The child scope and owner a call's patch link names, which its page links after the call.
+  let linkedScopeId: t.Identifier | undefined;
+  let linkedOwnerId: t.Identifier | undefined;
+  // A patch pairs the child through its scope ref, whatever the reason.
+  const childScopeSlot = findSlot(childScopeBinding)!;
+  if (isEverWritten(section, getSlotWriteReason(childScopeSlot))) {
     const peekScopeId = generateUidIdentifier(childScopeBinding.name);
+    if (isPatch() && linkNamesBodyOwner(section, childSection)) {
+      linkedScopeId = t.cloneNode(peekScopeId);
+      linkedOwnerId = getScopeIdIdentifier(childSection.parent!);
+    }
+    const childScopeReason = childScopeSlot.reason;
+    const id = tagVar?.extra!.binding!.returnedBy!.id;
+    const varId = id && t.stringLiteral(id);
+    // A patch keys the child's scope, so it writes it even for a constant group;
+    // the wiring resolves where no patch fills the variable (`_unfilled_if`).
+    const keyed = isPatchKeyedSlot(childScopeSlot);
+    // None where no call leaves the variable unfilled, decided before the wiring is built.
+    const wires =
+      !keyed ||
+      getCallerGroupBit(section, "_unfilled_if", childScopeReason) !== 0;
+    // A global or a body parameter can have no caller mask. Wire the
+    // variable only where the patch leaves its value to the client.
+    const unfilled =
+      varId &&
+      keyed &&
+      isGuardedReason(childScopeReason) &&
+      !hasCallerParamSource(childScopeReason, section)
+        ? generateUidIdentifier("unfilled")
+        : undefined;
+    if (unfilled) {
+      statements.push(
+        t.variableDeclaration("const", [
+          t.variableDeclarator(unfilled, callRuntime("_unfilled_if")),
+        ]),
+      );
+    }
+    const guardVar = (expr: t.Expression) =>
+      keyed
+        ? andGuard(
+            unfilled ||
+              getCallerGroupGuard(section, "_unfilled_if", childScopeReason),
+            expr,
+          )
+        : getExprIfWritten(section, childScopeReason!, expr);
     // After the attr statements: building attribute tags can consume scope
     // ids (eg `_resume_locals`), and the peek must see the child's root id.
     statements.push(
       t.variableDeclaration("const", [
-        t.variableDeclarator(peekScopeId, callRuntime("_peek_scope_id")),
+        t.variableDeclarator(
+          peekScopeId,
+          isPatch()
+            ? callRuntime(
+                "_peek_scope_id",
+                getScopeIdIdentifier(section),
+                getScopeAccessorLiteral(childScopeBinding),
+                t.numericLiteral(nextIdSite()),
+                // Only a patch render of a section the patch fills reads these two.
+                (patchFillsSection(section) &&
+                  varId &&
+                  wires &&
+                  (unfilled || guardVar(t.numericLiteral(1)))) ||
+                  absentArg(0),
+                linkedOwnerId && t.cloneNode(linkedOwnerId),
+              )
+            : callRuntime("_peek_scope_id"),
+        ),
       ]),
     );
 
-    const childScopeSlot = findSlot(childScopeBinding)!;
     writeSlot(childScopeSlot, callRuntime("_existing_scope", peekScopeId));
 
-    if (tagVar) {
-      // Below the render call, `_var` mints the scope offset's post-render id;
-      // guarded, as its registration ships only where the guard holds.
-      varStatement = t.expressionStatement(
-        getExprIfWritten(
-          section,
-          childScopeSlot.reason!,
-          callRuntime(
-            "_var",
-            getScopeIdIdentifier(section),
-            getScopeOffsetAccessorLiteral(childScopeBinding),
-            peekScopeId,
-            t.stringLiteral(tagVar.extra!.binding!.returnedBy!.id!),
-          ),
-        )!,
+    // Below the render call, `_var` mints the scope offset's post-render id;
+    // guarded, as its registration ships only where the guard holds.
+    const varCall =
+      varId &&
+      wires &&
+      guardVar(
+        callRuntime(
+          "_var",
+          getScopeIdIdentifier(section),
+          getScopeOffsetAccessorLiteral(childScopeBinding),
+          peekScopeId,
+          varId,
+        ),
       );
-    }
+    if (varCall) varStatement = t.expressionStatement(varCall);
+  } else if (isPatch()) {
+    statements.push(
+      t.expressionStatement(
+        callRuntime(
+          "_patch_child",
+          t.numericLiteral(nextIdSite()),
+          !isOptimize() && getScopeAccessorLiteral(childScopeBinding),
+        ),
+      ),
+    );
   }
 
   if (childSection.paramReasonGroups) {
-    // Each group's serialize guard is its bit; groups sharing a guard still shift
-    // it once each, since folding them into one term would only save server bytes.
-    const childGroupMask = buildGroupMask(
-      childSection.paramReasonGroups.map((group) => {
-        const reason = findSlot(
-          childScopeBinding,
-          SlotKind.ParamGroup,
-          section,
-          group,
-        )?.reason;
-        const guard = reason && getWriteGuard(section, reason, false)!;
-        return {
-          value: !guard
-            ? undefined
-            : guard.type === "NumericLiteral"
-              ? guard.value
-              : guard,
-          names: getDebugNames(group),
-        };
-      }),
-    );
+    let childGroupMask: t.Expression | undefined;
+    if (isPatch()) {
+      // The scope reason carries the group mask, which an instance in stateful
+      // structure (patch renders skip it) needs for what its page resumes.
+      childGroupMask = buildGroupMaskExpr(
+        section,
+        tag.node,
+        getParamGroupSources(tagExtra)!,
+      );
+    } else {
+      // Each group's serialize guard is its bit; groups sharing a guard still shift
+      // it once each, since folding them into one term would only save server bytes.
+      childGroupMask = buildGroupMask(
+        childSection.paramReasonGroups.map((group) => {
+          const reason = findSlot(
+            childScopeBinding,
+            SlotKind.ParamGroup,
+            section,
+            group,
+          )?.reason;
+          const guard = reason && getWriteGuard(section, reason, false)!;
+          return {
+            value: !guard
+              ? undefined
+              : guard.type === "NumericLiteral"
+                ? guard.value
+                : guard,
+            names: getDebugNames(group),
+          };
+        }),
+      );
+    }
 
     if (childGroupMask) {
       statements.unshift(
@@ -408,6 +524,15 @@ export function knownTagTranslateHTML(
   } else {
     statements.push(t.expressionStatement(renderCall));
   }
+  if (isPatch()) {
+    statements.push(
+      t.expressionStatement(
+        linkedOwnerId
+          ? callRuntime("_patch_child_end", linkedScopeId!, linkedOwnerId)
+          : callRuntime("_patch_child_end"),
+      ),
+    );
+  }
 
   replaceWithStatements(tag, statements);
 }
@@ -427,12 +552,17 @@ export function knownTagTranslateDOM(
   if (node.var) {
     const varBinding = node.var.extra!.binding!;
     const signal = initValue(varBinding);
+    if (isGlobalOnlyRead(tagSection, findSlot(childScopeBinding)!.reason)) {
+      signal.register = "global";
+    }
     signal.buildAssignment = (valueSection, value) =>
       buildVarChange(
         createScopeReadExpression(childScopeBinding, valueSection),
         value,
         varBinding,
       );
+    // A flush creating the child seeds the wiring through its call site's setup.
+    if (isPatch()) importRuntimeFeature("patches/var");
     tagVarBindings.push(
       tagSection,
       t.expressionStatement(
@@ -522,14 +652,20 @@ export function addTagVarBindings(section: Section) {
 }
 
 export function addKnownTagReasons(section: Section) {
+  const patch = isPatch();
   for (const tagExtra of section.knownTags || []) {
     const { childScopeBinding } = tagExtra;
     const knownExprs = tagExtra.knownExprs;
     const { childSection } = tagExtra;
     if (knownExprs && childSection.paramReasonGroups) {
       for (const group of childSection.paramReasonGroups) {
-        // Sources settle before solving, so a group maps once: a later pass
-        // only meets the groups it added.
+        // A group already mapped to a slot can become structural later.
+        if (patch && hasStructuralParam(group)) {
+          recordStructuralParams(
+            getPassedSources(mapParamReasonToExpr(knownExprs, group)),
+          );
+        }
+        // The sources of the slot itself are already settled.
         if (!findSlot(childScopeBinding, SlotKind.ParamGroup, section, group)) {
           addReason(
             ensureSlot(childScopeBinding, SlotKind.ParamGroup, section, group),
@@ -539,6 +675,18 @@ export function addKnownTagReasons(section: Section) {
       }
     }
   }
+}
+
+// Whether some call of the `<define>` body passes the params what `test` holds
+// of: the sources of their call-site expressions.
+export function someCallPasses(
+  body: Section,
+  params: Sources["param"],
+  test: (sources: Sources | undefined) => boolean,
+) {
+  return some(body.renderedBy, (call) =>
+    test(getPassedSources(mapParamReasonToExpr(call.knownExprs!, params))),
+  );
 }
 
 // A known tag rendering another template calls its setup in the section's
@@ -554,6 +702,30 @@ export function callsOtherTemplateSetup(section: Section) {
     }
   }
   return false;
+}
+
+export interface ParamGroupSources {
+  /** The child params this group covers. */
+  params: ParamReasonGroup;
+  /** The call site's sources for this group, function-body reads included. */
+  sources: Sources | undefined;
+  /** The call site's expressions for this group. */
+  exprs: Opt<t.NodeExtra>;
+}
+
+// Per-group sources for a known templated call site, aligned with the
+// child's `paramReasonGroups` indices.
+export function getParamGroupSources(
+  tagExtra: t.MarkoTagExtra,
+): ParamGroupSources[] | undefined {
+  const groups = tagExtra.childSection!.paramReasonGroups;
+  if (groups) {
+    const knownExprs = tagExtra.knownExprs!;
+    return groups.map((params) => {
+      const exprs = mapParamReasonToExpr(knownExprs, params);
+      return { params, sources: getPassedSources(exprs), exprs };
+    });
+  }
 }
 
 function analyzeParams(

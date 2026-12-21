@@ -46,7 +46,7 @@
     "@types/jsdom": "^30.0.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.12",
-    "@zcov/cli": "^0.1.4",
+    "@zcov/cli": "^0.1.5",
     "babel-plugin-minprops": "^2.0.1",
     "husky": "^9.1.7",
     "js-beautify": "^2.0.3",

@@ -1,0 +1,9 @@
+<try>
+  <for|item| of=input.items>
+    <try>
+      <boom label=item/>
+      <@placeholder>loading</@placeholder>
+    </try>
+  </for>
+  <@catch|err|><b>${(err as Error).message}</b></@catch>
+</try>

@@ -1,0 +1,14 @@
+<define/Shop>
+  <html lang="en">
+    <head><title>Shop</title></head>
+    <body><p>${input.label}</p></body>
+  </html>
+</define>
+<define/Blog>
+  <html lang="fr">
+    <head><title>Blog</title></head>
+    <body><p>${input.label}</p></body>
+  </html>
+</define>
+
+<${input.shop ? Shop : Blog}/>

@@ -1,0 +1,9 @@
+<let/n=1/>
+<define/Thing>
+  <return=n/>
+</define>
+<if=input.show>
+  <Thing/value/>
+  <span>${value}</span>
+</if>
+<button onClick() { n++ }>${n}</button>

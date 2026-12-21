@@ -29,14 +29,20 @@ export function load(id: string): unknown {
   return getCompile().load(id);
 }
 
+// The output's main entry first: a patch build's is its `patch` entry, the
+// runtime with that side of the protocol.
 export function getRuntimeEntryFiles(
   output: Config["output"],
   optimize: boolean,
+  patches?: boolean,
 ) {
   const target = output === "html" ? "html" : "dom";
   const runtime = `${runtimeInfo.name}${optimize ? "" : "/debug"}/${target}`;
-  const entries = [runtime];
-  for (const name of features[target]) entries.push(`${runtime}/${name}.feat`);
+  const entries = patches ? [`${runtime}/patch`, runtime] : [runtime];
+  for (const name of features[target]) {
+    if (patches || !name.startsWith("patches/"))
+      entries.push(`${runtime}/${name}.feat`);
+  }
   return entries;
 }
 

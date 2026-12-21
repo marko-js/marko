@@ -1,0 +1,11 @@
+<let/s=0/>
+<define/D|p|>
+  <if=input.show>
+    <span>${p.t + input.n}</span>
+  </if>
+  <for|item| of=input.items by="id">
+    <em>${p.t + input.n + item.id}</em>
+  </for>
+</define>
+<D t=s/>
+<button onClick() { s++ }>${s}</button>

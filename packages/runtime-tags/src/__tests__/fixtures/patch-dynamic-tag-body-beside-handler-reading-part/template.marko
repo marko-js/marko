@@ -1,0 +1,15 @@
+import Wide from "./tags/wide.marko";
+<${input.wide ? Wide : "main"}>
+  <badge user=input.user/>
+  <badge user=input.owner/>
+  <badge user=input.editor/>
+  <badge user=input.author/>
+</>
+<const/owner=input.owner/>
+<const/{ name: editor }=input.editor/>
+<const/author=input.author/>
+<const/readAuthor() { return author.name; }/>
+<let/shown=""/>
+<button onClick() { shown = input.user.name + owner.name + editor + readAuthor(); }>
+  ${shown}
+</button>

@@ -15,9 +15,10 @@ import { type Asset, emitAssetImport } from "./asset-imports";
 import { hasClassResume } from "./class-hydration";
 import { getReadyId, validateRuntimeId } from "./marko-config";
 import {
-  dynamicImport,
   type DOMRuntimeHelpers,
+  dynamicImport,
   getRuntimeFeatureImport,
+  getRuntimeFeaturePath,
   getRuntimePath,
 } from "./runtime";
 
@@ -48,6 +49,9 @@ interface EntryState {
   bundledAssets: Set<Asset>;
   /** The most eager way each file has been reached. */
   visited: Map<string, Reach>;
+  /** Lazy children of reached patch templates, by ready id, for a flush to
+   * load; the entry registers them, as a module's own would bundle them. */
+  lazyLoads: Map<string, string> | undefined;
 }
 /** How a file was reached: 0 eagerly, 1 below a bundled template, 2 only
  * within a lazy subtree. Lower is more eager, so `seen <= reach` means it was
@@ -65,6 +69,7 @@ const getEntryState = createFileState<EntryState>((entryFile) => ({
   assets: new Set(),
   bundledAssets: new Set(),
   visited: createVisited(entryFile),
+  lazyLoads: undefined,
 }));
 
 // The generated arrows bind only a throwaway $_, in a module with no template bindings.
@@ -83,9 +88,8 @@ const builder = {
     const { runtimeId } = markoOpts;
     if (kind === "load") {
       const readyId = getReadyId(entryFile)!;
-      // A rejected chunk blocks this ready id forever: debug reports it;
-      // production saves the bytes (devtools shows the network error).
-      const report = !markoOpts.optimize;
+      // A patch waiting on this chunk must also hear about failure in production.
+      const report = !markoOpts.optimize || !!markoOpts.patches;
       return [
         t.importDeclaration(
           [
@@ -187,34 +191,80 @@ const builder = {
     // not link are imported directly, so that static routes still ship them.
     addAssetImports(body, state.assets);
 
-    if (state.init || state.hasClientStatement) {
-      if (state.init) {
+    // A patch page's patches apply against the runtime, so its entry
+    // initializes it even with no client code, where it links no root.
+    const links = state.init || state.hasClientStatement;
+    const init = state.init || entryFile.markoOpts.patches;
+    if (init) {
+      body.push(
+        t.importDeclaration(
+          [
+            t.importSpecifier(
+              t.identifier(initHelper),
+              t.identifier(initHelper),
+            ),
+          ],
+          t.stringLiteral(getRuntimePath("dom")),
+        ),
+      );
+      if (state.lazy) {
+        body.push(getRuntimeFeatureImport("lazy"));
+        // A flush revealing a lazy child waits for its module, interactive
+        // or not: a patch page always initializes.
+        if (entryFile.markoOpts.patches) {
+          body.push(getRuntimeFeatureImport("patches/ready"));
+        }
+      }
+
+      // Only a patch page collects lazy loads (a flush can reveal a lazy
+      // child the client never rendered).
+      const { lazyLoads } = state;
+      if (lazyLoads) {
         body.push(
           t.importDeclaration(
             [
               t.importSpecifier(
-                t.identifier(initHelper),
-                t.identifier(initHelper),
+                t.identifier("_load_lazy"),
+                t.identifier("_load_lazy"),
               ),
             ],
             t.stringLiteral(getRuntimePath("dom")),
           ),
         );
-        if (state.lazy) body.push(getRuntimeFeatureImport("lazy"));
+        for (const [readyId, request] of lazyLoads) {
+          body.push(
+            t.expressionStatement(
+              t.callExpression(t.identifier("_load_lazy"), [
+                t.stringLiteral(readyId),
+                // `.then(_ => 0)` drops the namespace, so the bundler keeps
+                // the registrations alone (no export, no render).
+                t.arrowFunctionExpression(
+                  [t.identifier("$_")],
+                  dynamicImport(
+                    request,
+                    t.arrowFunctionExpression(
+                      [t.identifier("$_")],
+                      t.numericLiteral(0),
+                    ),
+                  ),
+                ),
+              ]),
+            ),
+          );
+        }
       }
+    }
 
-      // The topmost templates with client side work or resumes; everything
-      // below one of them (and its client assets) arrives through its imports.
+    if (links) {
       for (const root of state.roots) {
         body.push(t.importDeclaration([], t.stringLiteral(root)));
       }
     } else {
-      // A server only page has no runtime to initialize, so nothing loads
-      // the assets of the templates below it either.
+      // Without a root module the entry must load its assets itself.
       addAssetImports(body, state.bundledAssets);
     }
 
-    if (!state.init) {
+    if (!init) {
       // Client statements ran when the modules above loaded; with nothing
       // to resume there is no runtime to initialize.
       if (exportInit) {
@@ -287,9 +337,9 @@ const builder = {
     }
 
     // Collected during analyze (styles, css imports, etc).
+    const assets =
+      isRoot || state.bundledDepth ? state.bundledAssets : state.assets;
     if (assetImports && !state.lazyDepth) {
-      const assets =
-        isRoot || state.bundledDepth ? state.bundledAssets : state.assets;
       for (const request of assetImports) {
         assets.add(
           typeof request === "string"
@@ -298,6 +348,11 @@ const builder = {
         );
       }
     }
+    // The runtime features it links, a lazy child's too: a flush may reveal it.
+    if (programExtra.runtimeFeatures)
+      for (const feature of programExtra.runtimeFeatures) {
+        assets.add(getRuntimeFeaturePath(feature));
+      }
 
     if (isRoot) state.bundledDepth++;
     for (const childFile of getAnalyzedFiles(file)) {
@@ -305,6 +360,11 @@ const builder = {
       // A lazily imported subtree is loaded by its own load entry, never here.
       const lazy = loadImports?.has(childFile.filename);
       if (lazy) {
+        if (entryFile.markoOpts.patches)
+          (state.lazyLoads ??= new Map()).set(
+            getReadyId(childFile)!,
+            resolveEntryImport(file, childFile.filename),
+          );
         state.bundledDepth++;
         state.lazyDepth++;
       }
@@ -319,6 +379,12 @@ const builder = {
 };
 
 export default builder;
+
+// A template whose page links its roots' modules: one with client side work or
+// a client statement.
+export function hasClientWork(programExtra: t.ProgramExtra) {
+  return !!(programExtra.isInteractive || programExtra.hasClientStatement);
+}
 
 function addAssetImports(body: t.Statement[], assets: Set<Asset>) {
   for (const asset of assets) {

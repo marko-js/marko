@@ -154,12 +154,12 @@ describe("compiler/babel-utils tags", () => {
     });
 
     it("appends a translator's index to the normalized path in debug builds", () => {
-      const request = path.join(import.meta.dirname, "a b.marko");
+      const request = path.join(import.meta.dirname, "a b=c!.marko");
       const opts = {
         root: import.meta.dirname,
         optimizeKnownTemplates: [request],
       };
-      assert.equal(getTemplateId(opts, request, 0), "a%20b.marko_0");
+      assert.equal(getTemplateId(opts, request, 0), "a%20b%3dc%21.marko_0");
     });
 
     it("separates a path from its index when hashing an unlisted template", () => {

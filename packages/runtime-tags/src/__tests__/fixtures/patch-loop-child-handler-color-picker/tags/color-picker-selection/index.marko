@@ -1,0 +1,12 @@
+export interface Input {
+  color: string;
+  onSelect: () => void;
+}
+
+<button
+  type="button"
+  class="color-picker-selection"
+  aria-label=input.color
+  style={ "background-color": input.color }
+  onClick=input.onSelect
+/>

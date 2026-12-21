@@ -1,0 +1,12 @@
+<let/n=1/>
+<let/clicks=0/>
+<define/Thing>
+  <return=n/>
+</define>
+<if=input.show>
+  <Thing/a/>
+  <${input.tag}/el/>
+  <p>${a}</p>
+  <button.c onClick() { clicks += el ? 1 : -1 }>c</button>
+</if>
+<button.n onClick() { n++ }>${n}:${clicks}</button>

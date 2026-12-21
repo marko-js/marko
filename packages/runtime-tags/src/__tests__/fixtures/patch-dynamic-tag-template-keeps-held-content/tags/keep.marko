@@ -1,0 +1,10 @@
+<let/open=false/>
+<button onClick() { open = !open }>toggle</button>
+<if=open>
+  <for|body| of=input.list><${body}/></for>
+  <for|[key, body]| of=input.map><${key}/><${body}/></for>
+  <for|body| of=input.set><${body}/></for>
+  <for|name, body| in=input.bare><${body}/></for>
+  <for|name, body| in=input.got><${body}/></for>
+  <for|item| of=input.item><${item}/></for>
+</if>

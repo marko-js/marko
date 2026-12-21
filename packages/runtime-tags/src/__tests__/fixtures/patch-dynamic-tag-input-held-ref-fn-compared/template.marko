@@ -1,0 +1,12 @@
+<output/out id="out"></output>
+<define/Show|{ fn, title }|>
+  <button/btn class="call">call</button>
+  <pre/log/>
+  <script>
+    const el = log();
+    el.textContent += (el.fn === fn ? "same" : "new") + title + ";";
+    el.fn = btn().onclick = fn;
+  </script>
+</define>
+<const/f=() => { out().textContent = "v" }/>
+<${input.on ? Show : null} fn=f title=input.title/>

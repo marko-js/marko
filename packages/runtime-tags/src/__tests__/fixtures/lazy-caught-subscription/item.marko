@@ -1,0 +1,7 @@
+<let/n=0/>
+<button onClick() { n++ }>${n}</button>
+<try>
+  <p>${n}</p>
+  <await=Promise.reject(new Error("offline"))>Online</await>
+  <@catch>Offline</@catch>
+</try>

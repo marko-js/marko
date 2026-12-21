@@ -1,0 +1,7 @@
+import Name from "./name.marko";
+import Value from "./value.marko";
+<${input.on && Name}/name/>
+<${$global.visible && Value}/value p=$global.city/>
+<let/n=0/>
+<${input.on && Value}/count p=n/>
+<button onClick() { n++ }>${name}: ${value} (${count})</button>

@@ -1,0 +1,1 @@
+Unable to serialize "fmt" in packages/runtime-tags/src/__tests__/fixtures/patch-define-args-module-arg-beside-state-reader/template.marko:3:15. Values referenced in the browser must be serializable.

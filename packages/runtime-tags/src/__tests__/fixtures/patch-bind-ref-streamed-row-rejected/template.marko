@@ -1,0 +1,16 @@
+<let<null | { read(): string }>/held=null/>
+<let/shown="none"/>
+<try>
+  <await|items|=input.items>
+    <for|item| of=items by="id">
+      <child
+        actions={ read: () => item.label }
+        label=item.label
+        hold(actions: { read(): string }) { held = actions }
+      />
+    </for>
+  </await>
+  <@placeholder><em>loading</em></@placeholder>
+  <@catch|err|><strong>${(err as Error).message}</strong></@catch>
+</try>
+<button.call onClick() { shown = held ? held.read() : "nothing held" }>${shown}</button>

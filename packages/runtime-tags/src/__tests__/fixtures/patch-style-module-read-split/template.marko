@@ -1,0 +1,7 @@
+import { base, card } from "./theme";
+<div style=[base, { color: input.color }]/>
+<ul>
+  <for|row| of=input.rows by="id">
+    <li style=[card, "margin:4px", { width: row.width }]>${row.label}</li>
+  </for>
+</ul>

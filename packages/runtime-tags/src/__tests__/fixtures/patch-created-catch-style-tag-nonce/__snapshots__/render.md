@@ -1,0 +1,31 @@
+# Render `{"fail":false,"tint":"c0","$global":{"cspNonce":"doc"}}`
+```html
+<p>
+  ok
+</p>
+```
+
+# Update `{"fail":true,"tint":"c1","$global":{"cspNonce":"SECRET_patch1"}}`
+```html
+<div
+  class="zCatch"
+/>
+```
+## Change
+```
+REMOVE: p
+INSERT: .cM_0, .zCatch
+```
+
+# Update `{"fail":true,"tint":"c2","$global":{"cspNonce":"SECRET_patch2"}}`
+```html
+<div
+  class="zCatch"
+/>
+```
+## Change
+```
+REMOVE: .zCatch
+REMOVE: style
+INSERT: .cM_1, .zCatch
+```

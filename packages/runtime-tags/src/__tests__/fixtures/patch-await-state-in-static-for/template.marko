@@ -1,0 +1,7 @@
+static const ITEMS = [1];
+<let/p=Promise.resolve("x")/>
+<for|i| of=ITEMS>
+  <await|x|=p>
+    <b>${x} ${i} ${input.label}</b>
+  </await>
+</for>

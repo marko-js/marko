@@ -69,3 +69,14 @@ export function toMemberExpression(
     ? t.optionalMemberExpression(object, prop, computed, true)
     : t.memberExpression(object, prop, computed);
 }
+
+// The expression a chain of member reads starts at.
+export function getMemberRoot(node: t.Node) {
+  while (
+    node.type === "MemberExpression" ||
+    node.type === "OptionalMemberExpression"
+  ) {
+    node = node.object;
+  }
+  return node;
+}

@@ -1,0 +1,18 @@
+static function fail(): never {
+  throw new Error("failed");
+}
+<output/log/>
+<if=input.show>
+  <await|value|=input.promise>
+    <p>${value}</p>
+    <try>
+      <b>${fail()}</b>
+      <script>log().append("body script ")</script>
+      <lifecycle onMount() { log().append("body mount ") }/>
+      <@catch>
+        <i>caught</i>
+        <script>log().append("catch script ")</script>
+      </@catch>
+    </try>
+  </await>
+</if>

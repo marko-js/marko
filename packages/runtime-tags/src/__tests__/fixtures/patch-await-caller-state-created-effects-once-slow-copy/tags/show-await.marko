@@ -1,0 +1,12 @@
+static function count(el: HTMLElement) {
+  return (parseInt(el.textContent!) || 0) + 1;
+}
+<await|x|=input.promise>
+  <p/text>${input.label}:${x}</p>
+  <output/mounted/>
+  <output/read/>
+  <output/value/>
+  <script>mounted().textContent = count(mounted()) + " " + text().textContent</script>
+  <script>read().textContent = count(read()) + " " + input.label</script>
+  <script>value().textContent = count(value()) + " " + x</script>
+</await>

@@ -1,0 +1,5 @@
+import Gives from "./tags/gives.marko";
+<${input.on ? Gives : "div"}/Piece><b>${input.note}</b></>
+<if=input.on>
+  <card content=Piece/>
+</if>

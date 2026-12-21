@@ -1,0 +1,13 @@
+import A from "./a.marko";
+import B from "./b.marko";
+<define/Sink|{ body, present }|>
+  <if=present><hr/></if>
+  <if=body><header><${body}/></header></if>
+  <for of=(body ? [1] : [])><footer><${body}/></footer></for>
+</define>
+<${input.first ? A : B}/item content=input.content/>
+<Sink body=item present=item/>
+<if=item>
+  <const/link=item/>
+  <main><${link}/></main>
+</if>

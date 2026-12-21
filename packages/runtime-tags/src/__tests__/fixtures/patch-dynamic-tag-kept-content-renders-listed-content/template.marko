@@ -1,0 +1,4 @@
+import Card from "./tags/card.marko"
+import Frame from "./tags/frame.marko"
+import Plain from "./tags/plain.marko"
+<wrap as=(input.framed ? Frame : Plain) inner=Card note=input.note/>

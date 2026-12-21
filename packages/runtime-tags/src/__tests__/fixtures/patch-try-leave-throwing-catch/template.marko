@@ -1,0 +1,12 @@
+static function required(value: string) {
+  if (!value) throw new Error("missing");
+  return value;
+}
+
+<try>
+  <try>
+    <em>${required(input.result)}</em>
+    <@catch><p>${required(input.message)}</p></@catch>
+  </try>
+  <@catch>unavailable</@catch>
+</try>

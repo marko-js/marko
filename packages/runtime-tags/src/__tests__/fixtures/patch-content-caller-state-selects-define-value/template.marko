@@ -1,0 +1,6 @@
+<let/error=undefined/>
+<define/Actions>
+  <button>send ${input.title}</button>
+</define>
+<text-area error=error actions=Actions/>
+<button.toggle onClick() { error = error ? undefined : "bad" }>toggle</button>

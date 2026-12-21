@@ -264,8 +264,8 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       '@zcov/cli':
-        specifier: ^0.1.4
-        version: 0.1.4
+        specifier: ^0.1.5
+        version: 0.1.5
       babel-plugin-minprops:
         specifier: ^2.0.1
         version: 2.0.1
@@ -1568,57 +1568,57 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@zcov/cli@0.1.4':
-    resolution: {integrity: sha512-D6jSsr020PoBMB+pblw5HIjKrZwpQU8dFGb6xeEd7gNMjIJIDoWh1GYs0umkfeuZykV6akajTSIesKZVdRga6Q==}
+  '@zcov/cli@0.1.5':
+    resolution: {integrity: sha512-qN8l2xt1bQJ8FAMqS7SenFhmdvBXSpNmN4dpIzwyv6WJsMkN93lSSw1ozJMXj5AAD/1QASR9UsGd1s8Slxuxiw==}
     engines: {node: '>=18'}
     hasBin: true
 
-  '@zcov/darwin-arm64@0.1.4':
-    resolution: {integrity: sha512-EiD/3sdFplpCiWpO2yLfSlXPrKMTnFnjSLpQiSeibpxWU8z6aiGN3NmXrEHV/Oc4HKUlWtuhrQCTM8xAFd51/w==}
+  '@zcov/darwin-arm64@0.1.5':
+    resolution: {integrity: sha512-JdsP27EMiNocQb9GsgFBm5PaZy2zASjOJuCQSILTGOHrIMu4B68KxHRZlwb3q7pjG9JiFijEGVeqhFcXlktIwA==}
     cpu: [arm64]
     os: [darwin]
 
-  '@zcov/darwin-x64@0.1.4':
-    resolution: {integrity: sha512-v1I8Njhv+w/U3de2hA0kUrKn+P1jgUEwyqrjY6V+NVcEGwlbQPS+o/pxRPCw/MFBS8ddhbsqee4/E7lTHY5CNA==}
+  '@zcov/darwin-x64@0.1.5':
+    resolution: {integrity: sha512-Gl9zLQmmspKP4IBuM8emfOVfdYMm9HwvCfI77YBB8uIHn5bLTxKA3oHBiz8W8ZjAbCJ7GzPzUJDvvqgTkq5uhA==}
     cpu: [x64]
     os: [darwin]
 
-  '@zcov/freebsd-x64@0.1.4':
-    resolution: {integrity: sha512-OQPyKm6A8EVogaPgMzAMFuJiNUA+i54XcqQnV3PrsXrUmHumMLXitNDBCGjSHcD9Q7crp2i1qAS5Mrw2keFiGQ==}
+  '@zcov/freebsd-x64@0.1.5':
+    resolution: {integrity: sha512-qKpiLXGENFIvgdOhLquCFbkqZxJK/y3Lx2XK3ZLmQMWgxxafMYteW2xZuhELuvvrMERIxarA1txsQ0gwGgAB9A==}
     cpu: [x64]
     os: [freebsd]
 
-  '@zcov/linux-arm64-gnu@0.1.4':
-    resolution: {integrity: sha512-MSC5VnvHs0lUAea8IGub9yDOJp/uMcHZSgtN/+eoK5mnydcWp33NKnCLy55760H7fYAM6mo4iXURGqGReL/czg==}
+  '@zcov/linux-arm64-gnu@0.1.5':
+    resolution: {integrity: sha512-lr1KcKLM/4ut8DESAbY3FZMLp1uFW+H/a/GPxBsJmvI5XzUl68wUf/9/TzPiuvyL2j/8dAERWgoKkq6AfKpbfg==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@zcov/linux-arm64-musl@0.1.4':
-    resolution: {integrity: sha512-yqcppvHzpaN2QFQwTO7tlNxWzcm/foU8hJS/u71I4m44lJOXb8QkJrtXFFkiKBUpYEOTQrXgIb/ZA72AGeS7Hw==}
+  '@zcov/linux-arm64-musl@0.1.5':
+    resolution: {integrity: sha512-sK85z0SzUM4V+USXjanUsEBTU58lqVM7hJh/+DztosZKN9uCeKt8bdDA764AaWUxngLYSETRQR3VsGnELX4SHw==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@zcov/linux-x64-gnu@0.1.4':
-    resolution: {integrity: sha512-OsaKJJldh6ev1AfhGPm/GsN6Fng6oJ102KQXg1q/qgWh5zwz1q26V3L4pJReHdiiju63fLjYSriNVAeQASA44A==}
+  '@zcov/linux-x64-gnu@0.1.5':
+    resolution: {integrity: sha512-LPnulFFU+pTMeH2dR2yZpNWA4p7w4igv42dop7glP8cA/N3T0fr3lXs0SgO8UKNKt8XFPGDhlLxKy1LaVApRzg==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@zcov/linux-x64-musl@0.1.4':
-    resolution: {integrity: sha512-ivEcCSRFGeOalK9jlCnP1bdarLxg22N+V3ZuctUAbs54uwtjk77Ogx57lhnN5ic7DVclbv+WdUiWMtH2lTLr6g==}
+  '@zcov/linux-x64-musl@0.1.5':
+    resolution: {integrity: sha512-/aJ64i7CBLbxHFAmKVzUk/D4Y/gVgT86fUL4wMzDlMWqxDUQro7VE+M9HDKaUVMDxOvzP9FMoDJl02ITnGziRw==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@zcov/win32-arm64@0.1.4':
-    resolution: {integrity: sha512-2myfyngKFbK0zxhtEWFwjPqpq4ZF1PQxnk1WyxQ4oJe1XEVQhTmq2JjiKfIi08Z2+H2+TOZjWgkI3lc2Y5JAfQ==}
+  '@zcov/win32-arm64@0.1.5':
+    resolution: {integrity: sha512-Gg9sjqLgEV+RWvl560wRoSRxjiaVA1DaN3R36pUncpBcrQu+pJiHId3K3M/dEQ6OgtJYZxWDyWg5NbN58kHdQA==}
     cpu: [arm64]
     os: [win32]
 
-  '@zcov/win32-x64@0.1.4':
-    resolution: {integrity: sha512-t193Xj818pyb9+CR806AMgoycH9DlgANxIMF31b4TzbZtCXnY0sOvyzDMTxuF40JM5pX72YpFxzS9mRl8UwKOg==}
+  '@zcov/win32-x64@0.1.5':
+    resolution: {integrity: sha512-P0GMx4G+/3OUj7qXeo83KOtdwhMI7OmXlSuNXZU+0ynr9V0UrKXSxaFjNCfkJ5UbebS/z4CVsGzd8Zv0hPNowA==}
     cpu: [x64]
     os: [win32]
 
@@ -3575,43 +3575,43 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  '@zcov/cli@0.1.4':
+  '@zcov/cli@0.1.5':
     optionalDependencies:
-      '@zcov/darwin-arm64': 0.1.4
-      '@zcov/darwin-x64': 0.1.4
-      '@zcov/freebsd-x64': 0.1.4
-      '@zcov/linux-arm64-gnu': 0.1.4
-      '@zcov/linux-arm64-musl': 0.1.4
-      '@zcov/linux-x64-gnu': 0.1.4
-      '@zcov/linux-x64-musl': 0.1.4
-      '@zcov/win32-arm64': 0.1.4
-      '@zcov/win32-x64': 0.1.4
+      '@zcov/darwin-arm64': 0.1.5
+      '@zcov/darwin-x64': 0.1.5
+      '@zcov/freebsd-x64': 0.1.5
+      '@zcov/linux-arm64-gnu': 0.1.5
+      '@zcov/linux-arm64-musl': 0.1.5
+      '@zcov/linux-x64-gnu': 0.1.5
+      '@zcov/linux-x64-musl': 0.1.5
+      '@zcov/win32-arm64': 0.1.5
+      '@zcov/win32-x64': 0.1.5
 
-  '@zcov/darwin-arm64@0.1.4':
+  '@zcov/darwin-arm64@0.1.5':
     optional: true
 
-  '@zcov/darwin-x64@0.1.4':
+  '@zcov/darwin-x64@0.1.5':
     optional: true
 
-  '@zcov/freebsd-x64@0.1.4':
+  '@zcov/freebsd-x64@0.1.5':
     optional: true
 
-  '@zcov/linux-arm64-gnu@0.1.4':
+  '@zcov/linux-arm64-gnu@0.1.5':
     optional: true
 
-  '@zcov/linux-arm64-musl@0.1.4':
+  '@zcov/linux-arm64-musl@0.1.5':
     optional: true
 
-  '@zcov/linux-x64-gnu@0.1.4':
+  '@zcov/linux-x64-gnu@0.1.5':
     optional: true
 
-  '@zcov/linux-x64-musl@0.1.4':
+  '@zcov/linux-x64-musl@0.1.5':
     optional: true
 
-  '@zcov/win32-arm64@0.1.4':
+  '@zcov/win32-arm64@0.1.5':
     optional: true
 
-  '@zcov/win32-x64@0.1.4':
+  '@zcov/win32-x64@0.1.5':
     optional: true
 
   abbrev@5.0.0: {}

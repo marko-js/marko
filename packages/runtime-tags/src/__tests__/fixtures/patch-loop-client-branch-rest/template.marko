@@ -1,0 +1,12 @@
+<for|item| of=input.items by="id">
+  <let/open=true/>
+  <button onClick() { open = !open }>${item.id}</button>
+  <if=open>
+    <const/{ id, ...rest }=item/>
+    <p>${id + ":" + Object.keys(rest).join("+")}</p>
+  </if>
+  <if=!open>
+    <const/{ x, ...rest }=item/>
+    <i>${x + ":" + Object.keys(rest).join("+")}</i>
+  </if>
+</for>

@@ -1,0 +1,11 @@
+<define/Counter|{ initial }|>
+  <let/count=initial/>
+  <let/field value:=count/>
+  <button onClick() { field++ }>${field}</button>
+</define>
+<if=input.show>
+  <let/quantity=1/>
+  <let/value value:=quantity/>
+  <button onClick() { value++ }>${value}</button>
+  <Counter initial=quantity/>
+</if>

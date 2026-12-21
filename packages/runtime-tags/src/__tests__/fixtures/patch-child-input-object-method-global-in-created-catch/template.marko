@@ -1,0 +1,17 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<try>
+  <p>${input.early ? boom("early") : "ok"}</p>
+  <@catch>
+    <code-block
+      text="axbx"
+      cursor={
+        test: /x/g,
+        content(h) {
+          return h("cursor");
+        },
+      }
+    />
+  </@catch>
+</try>

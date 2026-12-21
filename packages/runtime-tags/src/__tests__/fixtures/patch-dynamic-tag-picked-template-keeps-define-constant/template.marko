@@ -1,0 +1,8 @@
+import Card from "./tags/card.marko";
+import Note from "./tags/note.marko";
+<const/units=["kg", "lb"]/>
+<const/format=(unit) => unit.toUpperCase()/>
+<define/Units>
+  <for|unit| of=units><b>${format(unit)}</b></for>
+</define>
+<${input.card ? Card : Note} content=Units.content/>

@@ -1,0 +1,6 @@
+<const/theme=input.theme/>
+<b>${theme()}</b>
+<script>
+  globalThis.lastTheme = theme();
+  console.log(globalThis.lastTheme);
+</script>

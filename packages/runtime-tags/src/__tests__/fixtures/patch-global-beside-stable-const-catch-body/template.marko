@@ -1,0 +1,14 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<let/open=true/>
+<if=open>
+  <try>
+    <p>${boom("x")}</p>
+    <@catch|err|>
+      <const/unit="km"/>
+      <em>${$global.brand + unit}</em>
+    </@catch>
+  </try>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

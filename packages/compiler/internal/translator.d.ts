@@ -8,6 +8,7 @@ export interface TranslatorOptions {
   /** The module providing `flush`, when pages link their own assets. */
   linkAssets?: string;
   browserManifests: boolean;
+  patches?: boolean;
   optimize: boolean;
   runtimeId?: string | null;
   sourceMaps: boolean | "inline" | "both";

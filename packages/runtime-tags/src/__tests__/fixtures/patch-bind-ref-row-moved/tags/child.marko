@@ -1,0 +1,4 @@
+<let/held=null as null | { read(): string }/>
+<let/shown="none"/>
+<button.hold onClick() { held = input.actions }>hold ${input.label}</button>
+<button.call onClick() { shown = held!.read() }>${shown}</button>

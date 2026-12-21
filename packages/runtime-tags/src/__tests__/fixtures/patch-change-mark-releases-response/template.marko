@@ -1,0 +1,4 @@
+import Reader from "./tags/reader.marko" with { load: "render" }
+<output/el/>
+<script>el().textContent = input.title</script>
+<Reader read() { return input.title + "!" }/>

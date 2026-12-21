@@ -1,0 +1,5 @@
+<const/{ Shown, Kept }=input.pieces/>
+<let/open=false/>
+<button onClick() { open = !open }>open</button>
+<${Shown}/>
+<if=open><${Kept}/></if>

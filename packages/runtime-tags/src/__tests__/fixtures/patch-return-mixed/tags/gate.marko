@@ -1,0 +1,5 @@
+import X from "./x.marko";
+import Y from "./y.marko";
+<const/flag=(input.on && $global.flag)/>
+<${input.on ? X : Y}/v p=input.p q="!"/>
+<p>${v + flag}</p>

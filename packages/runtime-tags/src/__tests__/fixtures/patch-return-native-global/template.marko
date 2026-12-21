@@ -1,0 +1,8 @@
+import Named from "./named.marko";
+<${input.on ? Named : Named}/name p=(input.on ? "b" : "i")/>
+<${name}/>
+<p>${name + $global.g}</p>
+<if=input.on>
+  <${input.show && "button"}/el>x</>
+  <button class="check" onClick() { el().textContent = "clicked" }>Click</button>
+</if>

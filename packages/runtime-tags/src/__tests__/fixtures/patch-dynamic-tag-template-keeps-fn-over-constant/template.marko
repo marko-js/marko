@@ -1,0 +1,6 @@
+import Card from "./tags/card.marko";
+import Note from "./tags/note.marko";
+<const/names={ kg: "Kilos", lb: "Pounds" }/>
+<const/label=(unit) => names[unit]/>
+<define/Units><b>${label(input.unit)}</b></define>
+<${input.card ? Card : Note} content=Units.content/>

@@ -1,0 +1,6 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<let/open=true/>
+<button onClick() { open = !open }>toggle</button>
+<if=open><p>${boom("child")}</p></if>

@@ -1,0 +1,8 @@
+<let/picked=""/>
+<define/Row|{ item, pick }|>
+  <p onClick() { pick(item.id) }>${item.text}</p>
+</define>
+<for|item| of=input.items by="id">
+  <Row item=item pick=(id) => { picked = id + input.label }/>
+</for>
+<output>${input.label} ${picked}</output>

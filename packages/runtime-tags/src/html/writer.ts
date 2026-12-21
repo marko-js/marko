@@ -627,13 +627,13 @@ function unsubscribe(subscribed: unknown[], serializer: SerializerState) {
   for (let i = 0; i < subscribed.length; i += 3) {
     const subscribers = subscribed[i] as Set<ScopeInternals>;
     const scope = subscribed[i + 1] as ScopeInternals;
-    if (!serializer.refs.has(subscribers)) {
-      subscribers.delete(scope);
+    const channel = subscribed[i + 2] as Channel;
+    if (dropQueuedCall(serializer, scope, subscribers, "add", channel))
+      continue;
+    if (serializer.refs.has(subscribers)) {
+      queueCall(serializer, scope, subscribers, "delete", channel);
     } else {
-      const channel = subscribed[i + 2] as Channel;
-      if (!dropQueuedCall(serializer, scope, subscribers, "add", channel)) {
-        queueCall(serializer, scope, subscribers, "delete", channel);
-      }
+      subscribers.delete(scope);
     }
   }
 }
@@ -722,6 +722,13 @@ export class State implements Channel {
     }
 
     return pending ? html : html + this.trailerHTML;
+  }
+
+  walkScript(singleFlush: boolean, pending: number) {
+    // An entry that arrives later finds this completed render in init.
+    return singleFlush
+      ? this.$global.runtimeId + '.$?.("' + this.$global.renderId + '")()'
+      : this.runtimePrefix + RuntimeKey.Walk + (pending ? "()" : "(1)");
   }
 
   // How a flush's resume data joins what its channel holds.
@@ -1561,14 +1568,7 @@ export class Chunk {
     // Even a final chunk with no effects must release an earlier walk.
     const pending = ownsStream ? boundary.count : 1;
     if (state.hasWalkerRuntime && (needsWalk || !pending)) {
-      scripts = concatScripts(
-        scripts,
-        // A completed render can register and resume in one call once all
-        // its data is written. An entry that arrives later finds it in init.
-        singleFlush
-          ? state.$global.runtimeId + '.$?.("' + state.$global.renderId + '")()'
-          : runtimePrefix + RuntimeKey.Walk + (pending ? "()" : "(1)"),
-      );
+      scripts = concatScripts(scripts, state.walkScript(singleFlush, pending));
     }
 
     this.html = html;

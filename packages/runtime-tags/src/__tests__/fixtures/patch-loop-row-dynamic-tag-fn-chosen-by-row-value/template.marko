@@ -1,0 +1,4 @@
+import Child from "./tags/child.marko";
+<for|item| of=input.items by="id">
+  <${item.show ? Child : null} fn=(item.y > 0 ? () => "a:" + item.x : () => "b")/>
+</for>

@@ -1,0 +1,7 @@
+<let/shown=null/>
+<for|row| of=input.row>
+  <button onClick() { shown = shown ? null : { body: row.onShow() } }>
+    <${row}/>
+  </button>
+</for>
+<if=shown><${shown.body}/></if>

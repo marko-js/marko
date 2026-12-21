@@ -1,0 +1,5 @@
+import Both from "./tags/both.marko";
+import Neither from "./tags/neither.marko";
+<define/Shown><b>${input.shown.length}</b></define>
+<define/Kept><i>${input.kept}</i></define>
+<${input.on ? Both : Neither} pieces={ Shown, Kept }/>

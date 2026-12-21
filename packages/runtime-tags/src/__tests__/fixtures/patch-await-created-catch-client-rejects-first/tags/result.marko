@@ -1,0 +1,16 @@
+// Reject after the server has flushed the new try.
+static function load(id) {
+  const error = new Error(id);
+  return typeof document === "undefined"
+    ? new Promise((_, reject) => setImmediate(() => setImmediate(() => reject(error))))
+    : Promise.reject(error);
+}
+
+<let/id="first"/>
+<button onClick() { id = "next" }>next</button>
+<try>
+  <await|value|=load(id)>
+    <p>${value}</p>
+  </await>
+  <@catch|error|>caught ${error.message}</@catch>
+</try>

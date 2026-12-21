@@ -1,0 +1,9 @@
+import { item, reviews } from "./data";
+<try>
+  <try>
+    <await|r|=reviews(input.n)><p>${r}</p></await>
+    <@catch>No reviews for item ${input.n}</@catch>
+  </try>
+  <await|i|=item(input.n)><p>${i}</p></await>
+  <@catch>Item ${input.n} is unavailable</@catch>
+</try>

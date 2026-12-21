@@ -1,0 +1,10 @@
+import Child from "./child.marko" with { load: "render" }
+
+<let/count=0/>
+<let/tick=0/>
+<lifecycle onMount() { tick++ } onUpdate() { tick++ }/>
+<button onClick() { count++ }>+</button>
+<Child>
+  <b>${count}</b>
+  <i>${input.label}</i>
+</Child>

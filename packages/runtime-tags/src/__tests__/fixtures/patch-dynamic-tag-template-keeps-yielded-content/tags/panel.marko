@@ -1,0 +1,8 @@
+import Keep from "./keep.marko";
+import Plain from "./plain.marko";
+static function* yields(...items) {
+  yield* items;
+}
+<define/Title><i>${input.title}</i></define>
+<define/Body><b><Title/><await|note|=input.note>${note}</await></b></define>
+<${input.keep ? Keep : Plain} items=yields(Body, Title)/>

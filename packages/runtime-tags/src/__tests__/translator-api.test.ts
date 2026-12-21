@@ -6,7 +6,9 @@ import path from "path";
 
 import { decode } from "@jridgewell/sourcemap-codec";
 import * as compiler from "@marko/compiler";
+import { getTemplateId } from "@marko/compiler/babel-utils";
 
+import { JOIN_REGISTER_PREFIX, SHELL_REGISTER_PREFIX } from "../common/meta";
 import * as translator from "../translator";
 import { allocateRegistrationId } from "../translator/util/resume-ids";
 
@@ -42,11 +44,28 @@ describe("runtime-tags/translator-api", () => {
           const runtime = `@marko/runtime-tags/${optimize ? "" : "debug/"}${target}`;
           assert.deepEqual(translator.getRuntimeEntryFiles(target, optimize), [
             runtime,
-            ...names.map((name) => `${runtime}/${name}.feat`),
+            ...names
+              .filter((name) => !name.startsWith("patches/"))
+              .map((name) => `${runtime}/${name}.feat`),
           ]);
+          assert.deepEqual(
+            translator.getRuntimeEntryFiles(target, optimize, true),
+            [
+              `${runtime}/patch`,
+              runtime,
+              ...names.map((name) => `${runtime}/${name}.feat`),
+            ],
+          );
         }
       });
     }
+
+    it("returns the dom entries for every output but html", () => {
+      assert.deepEqual(
+        translator.getRuntimeEntryFiles("hydrate", true, true),
+        translator.getRuntimeEntryFiles("dom", true, true),
+      );
+    });
 
     it("includes both runtimes for the interop translator", () => {
       const interop = require("marko/translator") as ReturnType<
@@ -55,6 +74,18 @@ describe("runtime-tags/translator-api", () => {
       const entries = interop.getRuntimeEntryFiles("html", false);
       assert.ok(entries.includes("@marko/runtime-tags/debug/html"));
       assert.ok(entries.length > 1);
+    });
+
+    it("lists only the tags runtime for an interop patch build", () => {
+      const interop = require("marko/translator") as ReturnType<
+        typeof import("../translator/interop").createInteropTranslator
+      >;
+      for (const output of ["html", "dom"] as const) {
+        assert.deepEqual(
+          interop.getRuntimeEntryFiles(output, false, true),
+          translator.getRuntimeEntryFiles(output, false, true),
+        );
+      }
     });
   });
 
@@ -84,6 +115,59 @@ describe("runtime-tags/translator-api", () => {
     assert.deepEqual(dom, html);
   });
 
+  it("shares a global render with its effect without registering the tag variable twice", () => {
+    const dir = fixture("patch-global-join-child-return");
+    const filename = path.join(dir, "template.marko");
+    function compile(output: "html" | "dom") {
+      return compiler.compileFileSync(filename, {
+        ...baseConfig,
+        cache: new Map(),
+        optimize: true,
+        optimizeKnownTemplates: [filename, path.join(dir, "tags/child.marko")],
+        patches: true,
+        output,
+      }).code;
+    }
+
+    const html = compile("html");
+    const dom = compile("dom");
+    const variable = /_var\([^)]*?"([^"]+)"\);/.exec(html)![1];
+    assert.deepEqual(
+      Array.from(dom.matchAll(/_var_resume\("([^"]+)"/g), (match) => match[1]),
+      [variable],
+    );
+    const effect = /_fill_global_resume\("([^"]+)"/.exec(dom)![1];
+    assert.equal(/_fill_global\("([^"]+)"/.exec(dom)![1], effect);
+    assert.notEqual(effect, variable);
+    assert.ok(
+      Array.from(
+        html.matchAll(/_script\([^,]+, "([^"]+)"/g),
+        (match) => match[1],
+      ).includes(effect),
+    );
+    const fill = /_patch_let\([^,]+, "([^"]+)"/.exec(html)![1];
+    assert.equal(/_fill\("([^"]+)"/.exec(dom)![1], fill);
+  });
+
+  it("resets a return change handler's signal without a separate effect", () => {
+    const filename = path.join(import.meta.dirname, "return-signal.marko");
+    for (const patches of [false, true]) {
+      const { code } = compiler.compileSync(
+        "<return=input.value valueChange(v) { console.log(v, input.value, $signal) }/>",
+        filename,
+        {
+          ...baseConfig,
+          cache: new Map(),
+          output: "dom",
+          optimize: true,
+          patches,
+        },
+      );
+      assert.match(code, /\$signalReset\(/);
+      assert.doesNotMatch(code, /_script(?:_patch)?\(/);
+    }
+  });
+
   it("rejects allocation during translation, even without an analysis visitor", () => {
     const filename = path.join(import.meta.dirname, "late.marko");
     assert.throws(
@@ -103,6 +187,18 @@ describe("runtime-tags/translator-api", () => {
         }),
       /Registration ids must be allocated during analysis/,
     );
+  });
+
+  it("keeps a template's ids apart from what a shell or a join registers under", () => {
+    // `_panel.marko` can sit beside `panel.marko`, and a debug id starts with the path.
+    const root = import.meta.dirname;
+    for (const prefix of [SHELL_REGISTER_PREFIX, JOIN_REGISTER_PREFIX]) {
+      const id = getTemplateId(
+        { root },
+        path.join(root, `${prefix}panel.marko`),
+      );
+      assert.ok(!id.startsWith(prefix), id);
+    }
   });
 
   it("keeps style indexes separate from runtime ids and resume scripts", () => {

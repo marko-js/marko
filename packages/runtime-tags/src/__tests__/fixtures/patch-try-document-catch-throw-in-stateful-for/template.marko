@@ -1,0 +1,11 @@
+static function len(data: any) {
+  return data.label.length;
+}
+<let/rows=[1]/>
+<button onClick() { rows = [...rows, rows.length + 1] }>add</button>
+<try>
+  <for|row| of=rows>
+    <p>${row}: ${len(input.data)}</p>
+  </for>
+  <@catch>caught</@catch>
+</try>

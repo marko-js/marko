@@ -1,0 +1,9 @@
+<let/m=0/>
+<for|it| of=input.more by="id">
+  <seed p=m/>
+  <seed p=1/>
+  <seed p=(m + input.x)/>
+  <seed p=input.x/>
+  <pair a=m b=input.x/>
+</for>
+<button.m onClick() { m++ }>m</button>

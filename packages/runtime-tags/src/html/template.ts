@@ -26,8 +26,12 @@ export type ServerRenderer = ((...args: unknown[]) => unknown) & {
   // The owner's scope id, where the client holds the owner scope itself.
   [RendererProp.Owner]?: number;
   [RendererProp.Embed]?: boolean;
+  // Set only for content built from a shell. True when the server must fill it.
+  [RendererProp.Shell]?: boolean;
   // A debug build marks a lazily loaded template, for a dynamic tag variable check.
   [RendererProp.Lazy]?: 1;
+  // A lazy template's ready id (`withLoadAssets`).
+  [RendererProp.ReadyId]?: string;
 };
 
 export const _template = (
@@ -43,6 +47,11 @@ export const _template = (
     (renderer as unknown as Template).mount = () => {
       throw new Error(
         `mount() is not implemented for the HTML compilation of a Marko template`,
+      );
+    };
+    (renderer as unknown as Template).patch = () => {
+      throw new Error(
+        `patch() is only implemented for templates compiled with the \`patches\` option`,
       );
     };
   }

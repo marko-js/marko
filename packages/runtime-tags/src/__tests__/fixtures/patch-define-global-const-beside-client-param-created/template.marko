@@ -1,0 +1,10 @@
+<const/filters=$global.data.filters>
+<let/x="1">
+<define/Row|{ x }: { x: string }|>
+  <try>
+    <span>${filters.label + x}</span>
+    <@catch>x</@catch>
+  </try>
+</define>
+<if=filters.show><Row x=x/></if>
+<button.bump onClick() { x += "!" }>bump</button>

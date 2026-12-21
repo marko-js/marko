@@ -1,0 +1,8 @@
+<const/label() { return $global.label; }/>
+<b>${label()}</b>
+<script>
+  globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+  console.log(label());
+</script>
+<button onClick() { $global.label = "client"; }>edit</button>
+<i>${input.other}</i>

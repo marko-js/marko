@@ -1,0 +1,11 @@
+<let/open=true/>
+<define/D|{ c }|>
+  <if=open>
+    <div>$!{c}</div>
+    <p>$!{c}<b/>${c}</p>
+    <section title=c/>
+  </if>
+  <button onClick() { open = !open }>t</button>
+</define>
+<D c="<i>x</i>"/>
+<p>${input.x}</p>

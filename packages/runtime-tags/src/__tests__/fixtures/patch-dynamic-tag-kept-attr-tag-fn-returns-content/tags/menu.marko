@@ -1,0 +1,6 @@
+<define/Body><b>${input.note}</b></define>
+<${input.as}>
+  <for|body| of=[Body]>
+    <@row onShow() { return body }>row</@row>
+  </for>
+</>

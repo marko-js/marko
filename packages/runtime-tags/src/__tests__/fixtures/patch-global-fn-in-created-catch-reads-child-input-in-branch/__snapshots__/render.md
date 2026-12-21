@@ -1,0 +1,30 @@
+# Render `{"early":false,"$global":{"brand":"p","serializedGlobals":["brand"]}}`
+```html
+<p>
+  ok
+</p>
+```
+
+# Update `{"early":true,"$global":{"brand":"q","serializedGlobals":["brand"]}}`
+```html
+<em>
+  qkm
+</em>
+```
+## Change
+```
+REMOVE: p
+INSERT: em
+```
+
+# Update `{"early":true,"$global":{"brand":"r","serializedGlobals":["brand"]}}`
+```html
+<em>
+  rkm
+</em>
+```
+## Change
+```
+REMOVE: em
+INSERT: em
+```

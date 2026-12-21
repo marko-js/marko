@@ -1,0 +1,6 @@
+<const/{ theme, read }={
+  theme: $global.theme,
+  read() { return input.value; }
+}/>
+<p>${theme}</p>
+<script>console.log(read())</script>

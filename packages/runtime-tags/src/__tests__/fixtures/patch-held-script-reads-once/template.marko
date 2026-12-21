@@ -1,0 +1,9 @@
+<try>
+  <if=input.show>
+    <script>console.log(input.label)</script>
+  </if>
+  <await=input.pending>
+    <p>${input.label}</p>
+  </await>
+  <@placeholder>waiting</@placeholder>
+</try>

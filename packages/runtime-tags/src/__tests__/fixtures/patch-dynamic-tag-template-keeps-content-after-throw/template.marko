@@ -1,0 +1,8 @@
+import Panel from "./tags/panel.marko";
+import Plain from "./tags/plain.marko";
+static function fail(message: string): string {
+  throw new Error(message);
+}
+<define/Broken><i>${fail(input.broken)}</i></define>
+<define/Kept><b>${input.kept}</b></define>
+<${input.on ? Panel : Plain} broken=Broken kept=Kept/>

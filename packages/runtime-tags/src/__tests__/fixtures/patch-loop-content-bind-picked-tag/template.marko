@@ -1,0 +1,7 @@
+import List from "./tags/list.marko";
+import Plain from "./tags/plain.marko";
+<${input.plain ? Plain : List}>
+  <for|label| of=input.labels>
+    <@item><em>${label}</em></@item>
+  </for>
+</>

@@ -1,0 +1,39 @@
+// tags/make.marko
+const $setup$1 = [[]];
+_shells({ b: "b," });
+var make_default = _template("b", (input) => {
+	const $scope0_reason = _scope_reason();
+	const $scope0_id = _scope_id();
+	_filled_guard($scope0_reason, 0) && _patch_write($scope0_id, "xc", input.title, !_server_guard($scope0_reason, 0));
+	const $return = _bind_resume(() => {
+		document.getElementById("out").textContent = "v:" + input.title;
+	}, "b0", $scope0_id);
+	_scope($scope0_id, { c: input.title });
+	return $return;
+});
+
+// template.marko
+const $setup = [
+	[],
+	["a2"],
+	["a>", $setup$1]
+];
+_shells({ a: [$setup, `;${((_w0) => `0${_w0}&b b`)("")};${((_w0) => `<output id=out></output>${_w0}<button class=call>call</button>`)("")}`] });
+var template_default = _template("a", (input) => {
+	const $scope0_reason = _scope_reason(), $ui__input_title = _unfilled_if($scope0_reason, 0);
+	const $scope0_id = _scope_id();
+	_html("<output id=out></output>");
+	_set_scope_reason(_updates_from($scope0_reason, 0) << 1);
+	const $childScope = _peek_scope_id($scope0_id, "a", 0, $ui__input_title && 1);
+	let fn = make_default({ title: input.title });
+	$ui__input_title && _var($scope0_id, "b", $childScope, "a1");
+	_patch_child_end();
+	let held = fn;
+	_html(`<button class=call>call</button>${_el_mark($scope0_id, "c")}`);
+	_script($scope0_id, "a2");
+	_patch_let($scope0_id, "a3", held, 1, $scope0_reason, 0);
+	_scope($scope0_id, {
+		h: held,
+		a: _existing_scope($childScope)
+	});
+}, 1);

@@ -1,0 +1,13 @@
+<try>
+  <em>ready</em>
+  <await|x|=input.promise>
+    <if=input.flag>
+      <const/label=(x + "!")/>
+      <let/m=x/>
+      <button.m onClick() { m += "!"; }>${m}</button>
+      <u>${label}</u>
+    </if>
+    <p>${x}</p>
+  </await>
+  <@placeholder>wait</@placeholder>
+</try>

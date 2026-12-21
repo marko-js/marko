@@ -1,0 +1,9 @@
+static function load() {
+  return Promise.resolve({ name: "a", items: ["i"] });
+}
+<let/p=load()/>
+<button.swap onClick() { p = Promise.resolve({ name: "swapped", items: ["k"] }); }>swap</button>
+<await|x|=p>
+  <const/{ name, ...others }=x/>
+  <p>${name}:${Object.keys(others).length}:${input.label}</p>
+</await>

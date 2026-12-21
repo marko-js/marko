@@ -1,0 +1,23 @@
+static function author(name) {
+  return Object.defineProperty({ name, loaded: false }, "posts", {
+    get() {
+      throw new Error("Not loaded");
+    },
+  });
+}
+<let/controlled=author(input.name) valueChange() {}/>
+<if=controlled.loaded>
+  <h1>${controlled.posts}</h1>
+</if>
+<else>
+  <h2>${controlled.name}</h2>
+</else>
+<if=input.name>
+  <let/created=author(input.name)/>
+  <if=created.loaded>
+    <p>${created.posts}</p>
+  </if>
+  <else>
+    <i>${created.name}</i>
+  </else>
+</if>

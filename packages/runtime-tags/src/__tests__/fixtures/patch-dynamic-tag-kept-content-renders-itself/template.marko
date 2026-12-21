@@ -1,0 +1,6 @@
+import Card from "./tags/card.marko"
+<define/Tree|{ depth }|>
+  <i>${input.note}</i>
+  <if=depth><${input.flat ? "hr" : Tree} depth=(depth - 1)/></if>
+</define>
+<${input.plain ? "div" : Card} content=Tree/>

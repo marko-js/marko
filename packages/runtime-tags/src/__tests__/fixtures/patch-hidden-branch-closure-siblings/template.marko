@@ -1,0 +1,10 @@
+<if=input.show>
+  <let/open=true/>
+  <button.a onClick() { open = !open }>a</button>
+  <if=open><span>${input.label}</span></if>
+</if>
+<if=input.other>
+  <let/open2=false/>
+  <button.b onClick() { open2 = !open2 }>b</button>
+  <if=open2><i>${input.label}</i></if>
+</if>

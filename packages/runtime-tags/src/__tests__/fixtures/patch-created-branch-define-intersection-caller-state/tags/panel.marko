@@ -1,0 +1,7 @@
+<let/n=0/>
+<button.n onClick() { n++ }>+</button>
+<if=input.show>
+  <const/c=`${input.x}:`/>
+  <define/Inner|{ k }|><i>${c + k}</i></define>
+  <Inner k=n/>
+</if>

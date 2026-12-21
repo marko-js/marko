@@ -23,7 +23,7 @@ export interface Registered {
 // it is sent, as arguments to its registered factory: an attribute tag loop's
 // values, then the closures it reads per owner down to its own.
 export type Locals = (
-  scope: (scopeId: number) => PartialScope,
+  scope?: (scopeId: number) => PartialScope,
 ) => PartialScope[];
 
 interface ScopeInternals {
@@ -321,6 +321,7 @@ const KNOWN_OBJECTS = /* @__PURE__ */ (() =>
   ]))();
 
 class State {
+  inline = true;
   ids = 0;
   flushId = 0;
   wroteUndefined = false;
@@ -923,7 +924,7 @@ function writeString(state: State, val: string) {
     }
     strs.set(val, state.buf.length);
   }
-  state.buf.push(quote(val, 0));
+  state.buf.push(quote(val, 0, state.inline));
   return true;
 }
 
@@ -2157,6 +2158,7 @@ function throwUnserializable(
 // Keep in sync with common/constants/accessor-prefix.debug.ts; the serializer
 // parity test walks every prefix.
 const accessorPrefixDescriptions: Record<string, string> = {
+  BoundFn: "the bound function",
   BranchScopes: "the branch scopes",
   ClosureScopes: "the closure scopes",
   ClosureSignalIndex: "the closure signal index",
@@ -2171,6 +2173,8 @@ const accessorPrefixDescriptions: Record<string, string> = {
   IdFallback: "the generated id",
   KeyedScopes: "the keyed scopes",
   Lifecycle: "the lifecycle handlers",
+  PatchChanged: "the patch change mark",
+  PatchRead: "the patch read mark",
   Promise: "the pending promise",
   TagVariableChange: "the tag variable change handler",
   TryBranch: "the try branch",
@@ -2326,7 +2330,7 @@ export function toAccess(accessor: string) {
 
 // Escapes script-closing characters, NUL, and unpaired UTF-16 surrogates.
 const unsafeQuoteReg = /["\\<\n\r\u2028\u2029\0\ud800-\udfff]/u;
-export function quote(str: string, startPos: number): string {
+export function quote(str: string, startPos: number, inline = true): string {
   if (!unsafeQuoteReg.test(str)) return '"' + str + '"';
 
   let result = "";
@@ -2343,6 +2347,7 @@ export function quote(str: string, startPos: number): string {
         replacement = "\\\\";
         break;
       case 60: // <
+        if (!inline) continue;
         replacement = "\\x3C";
         break;
       case 10: // \n

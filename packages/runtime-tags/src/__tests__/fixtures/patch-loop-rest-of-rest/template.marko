@@ -1,0 +1,17 @@
+<for|{ id, ...item }| of=input.items by=(item) => item.id>
+  <let/open=true/>
+  <const/{ name, ...details }=item/>
+  <button onClick() { open = !open }>${id}</button>
+  <if=open>
+    <const/{ x, ...others }=details/>
+    <p>${name + x + ":" + Object.keys(details).join("+") + ":" + Object.keys(others).join("+")}</p>
+  </if>
+</for>
+<for|[first, ...pair]| of=input.pairs>
+  <let/open=true/>
+  <button onClick() { open = !open }>${first}</button>
+  <if=open>
+    <const/[second, ...tail]=pair/>
+    <p>${second + ":" + tail.join("+")}</p>
+  </if>
+</for>

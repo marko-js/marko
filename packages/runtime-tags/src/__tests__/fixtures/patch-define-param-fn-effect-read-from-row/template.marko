@@ -1,0 +1,15 @@
+<output id="out"></output>
+<define/Show|{ fn }|>
+  <button/btn class="call">call</button>
+  <pre/log/>
+  <script>
+    const el = log();
+    el.textContent += el.fn === fn ? "same;" : "new;";
+    el.fn = btn().onclick = fn;
+  </script>
+</define>
+<if=input.show>
+  <for|item| of=input.items>
+    <Show fn=() => { document.getElementById("out").textContent = "v:" + item }/>
+  </for>
+</if>

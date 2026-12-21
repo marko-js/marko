@@ -1,0 +1,16 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<try>
+  <if=input.show>
+    <let/open=true/>
+    <if=open><p>${boom("branch")}</p></if>
+  </if>
+  <@catch|err|><i>${(err as Error).message}</i></@catch>
+</try>
+<try>
+  <if=globalThis.__PATCH_TRY_THROW_SHOWN__>
+    <b>${input.title}</b>
+  </if>
+  <@catch>caught</@catch>
+</try>

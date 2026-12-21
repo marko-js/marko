@@ -1,0 +1,7 @@
+<let/t="b"/>
+<define/Pick|{ a, ...rest }|>
+  <${rest.as}>${a}</>
+</define>
+<Pick a=1 as=t/>
+<Pick a=2 as=input.tag/>
+<button onClick() { t = t === "b" ? "i" : "b" }>t</button>

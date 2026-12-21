@@ -1,0 +1,4 @@
+<let/user=input.user valueChange(next) { console.log(next) }/>
+<h1>${user.name}</h1>
+<p>${user.address.city}</p>
+<button onClick() { user = { name: "Guest", address: { city: "" } } }>Sign out</button>

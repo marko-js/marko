@@ -1,0 +1,17 @@
+import Blue from "./tags/blue.marko";
+import Green from "./tags/green.marko";
+import X from "./tags/x.marko";
+import Y from "./tags/y.marko";
+<let/a=1/>
+<button onClick() { a++ }>+</button>
+<${a ? X : Y}/v p="k" q="!"/>
+<p>${v + a}</p>
+<${a ? X : Y}/w p=(a > 0) q="!"/>
+<if=(a > 1)><em>${w}</em></if>
+<define/Row|{ text }|><return=(text + "?")/></define>
+<Row/r text=v/>
+<strong>${r + a}</strong>
+<wrap/n a=a/>
+<small>${n + a}</small>
+<${a ? Blue : Green}/color/>
+<b>${color + a}</b>

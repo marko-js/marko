@@ -1,3 +1,5 @@
+// A bound registration's function for its owner, and the run last binding it.
+export const BoundFn = "U";
 export const BranchScopes = "A";
 export const ClosureScopes = "B";
 export const ClosureSignalIndex = "C";
@@ -12,6 +14,9 @@ export const EventAttributes = "I";
 export const IdFallback = "J";
 export const KeyedScopes = "O";
 export const Lifecycle = "K";
+// The runs that last changed a value and checked a registration's reads.
+export const PatchChanged = "T";
+export const PatchRead = "V";
 export const Promise = "L";
 export const TagVariableChange = "M";
 export const TryBranch = "Q";

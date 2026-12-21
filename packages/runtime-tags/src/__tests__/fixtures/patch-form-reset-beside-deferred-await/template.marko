@@ -1,0 +1,9 @@
+<form method="POST" action="/save">
+  <input name="text" value=input.text/>
+</form>
+<if=input.created>
+  <await|created|=input.created>
+    <let/value=created/>
+    <button onClick() { value += "!"; }>${value}</button>
+  </await>
+</if>

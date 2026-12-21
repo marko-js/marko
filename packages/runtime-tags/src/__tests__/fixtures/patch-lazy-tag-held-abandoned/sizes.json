@@ -1,0 +1,28 @@
+{
+  "dom": {
+    "child.marko.load.mjs": {
+      "min": 89,
+      "brotli": 79
+    },
+    "template.marko.page.mjs": {
+      "min": 5650,
+      "brotli": 2657
+    },
+    "child.mjs": {
+      "min": 751,
+      "brotli": 442
+    },
+    "shared": {
+      "min": 8462,
+      "brotli": 3823
+    }
+  },
+  "html": {
+    "min": 279,
+    "brotli": 196
+  },
+  "patch": {
+    "min": 280,
+    "brotli": 135
+  }
+}

@@ -7,10 +7,16 @@ import { isTranslating } from "@marko/compiler/internal/translator";
 import type * as t from "@marko/compiler/types";
 
 import type { Binding, ReferencedBindings } from "./bindings";
+import { isPatch } from "./marko-config";
 import { forEach, mapToString, some } from "./optional";
-import { getReferencedBindings, hasResumableWriter } from "./references";
+import {
+  getCanonicalExpr,
+  type GlobalSignal,
+  getReferencedBindings,
+  hasResumableWriter,
+} from "./references";
 import { isDynamicClosure, type Section } from "./sections";
-import { getSignalBindings } from "./signals";
+import { getSignalBindings, shipsClosureScopes } from "./signals";
 import { createAnalysisCounter, createAnalysisMap } from "./state";
 import { isChildScopeResumed } from "./write-guard";
 
@@ -61,11 +67,17 @@ export function allocateSectionResumeIds(section: Section) {
   if (exprs) {
     getProgram().node.extra.isInteractive = true;
     // Effects on the same signal share a single registration.
-    const ids = (section.effectIds = new Map<ReferencedBindings, string>());
+    const ids = (section.effectIds = new Map<
+      ReferencedBindings | GlobalSignal,
+      string
+    >());
     for (let i = exprs.length; i--;) {
-      const refs = getSignalBindings(section, getReferencedBindings(exprs[i]));
-      if (!ids.has(refs)) {
-        ids.set(refs, allocateRegistrationId("effect", refs));
+      const expr = exprs[i];
+      const refs = getSignalBindings(section, getReferencedBindings(expr));
+      const global = expr && getCanonicalExpr(expr).globalSignal;
+      const key = global || refs;
+      if (!ids.has(key)) {
+        ids.set(key, allocateRegistrationId("effect", refs));
       }
     }
   }
@@ -78,13 +90,18 @@ function allocateSubscribeId(closure: Binding, section: Section) {
   if (
     sources &&
     isDynamicClosure(section, closure) &&
-    (!sources.state || some(sources.state, hasResumableWriter))
+    (!sources.state || some(sources.state, hasResumableWriter)) &&
+    (!isPatch() || shipsClosureScopes(closure))
   ) {
-    (section.subscribeIds ??= new Map()).set(
-      closure,
-      allocateRegistrationId("subscribe", closure),
-    );
+    registerSubscriber(section, closure);
   }
+}
+
+export function registerSubscriber(section: Section, closure: Binding) {
+  (section.subscribeIds ??= new Map()).set(
+    closure,
+    allocateRegistrationId("subscribe", closure),
+  );
 }
 
 function allocateVarId(binding: Binding) {

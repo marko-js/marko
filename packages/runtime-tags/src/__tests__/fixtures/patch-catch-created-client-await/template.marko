@@ -1,0 +1,12 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<let/p=Promise.resolve("x")/>
+<try>
+  <p>${input.fail ? boom(input.msg) : input.msg}</p>
+  <@catch|err|>
+    <await|x|=p>
+      <b>${x} ${(err as Error).message}</b>
+    </await>
+  </@catch>
+</try>

@@ -1,0 +1,8 @@
+static function fail(): never { throw new Error("local"); }
+<let/count=0/>
+<button onClick() { count++ }>${count}</button>
+<try>
+  <i>${count === 1 ? fail() : input.label}</i>
+  <await|value|=input.value><em>${value}</em></await>
+  <@catch|error|><p>${error.message}</p></@catch>
+</try>
