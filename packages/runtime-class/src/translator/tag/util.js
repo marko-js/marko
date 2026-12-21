@@ -243,7 +243,7 @@ function findRootTag(tag) {
 }
 
 // A declared attribute, else the `*` attribute, else one whose pattern matches.
-function getAttrDef(tagDef, name) {
+export function getAttrDef(tagDef, name) {
   if (!tagDef) return;
   const attr =
     tagDef.attributes && (tagDef.attributes[name] || tagDef.attributes["*"]);

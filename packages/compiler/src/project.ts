@@ -288,15 +288,15 @@ export class Project {
    * or a path inside an installed package reports an install, which affects every template.
    */
   async invalidate(paths: string | Iterable<string>): Promise<string[]> {
-    const { fileSystem, root } = projects.get(this)!;
+    const { fileSystem, root, install } = projects.get(this)!;
     const resolved: string[] = [];
-    let install = false;
+    let installed = !install;
     for (const input of typeof paths === "string" ? [paths] : paths) {
       const file = path.resolve(root, input);
       resolved.push(file);
-      install ||= installFile.test(file);
+      installed ||= installFile.test(file);
     }
-    if (install) {
+    if (installed) {
       const stale = reinstall(this);
       if (stale) return stale;
     }
@@ -311,13 +311,9 @@ export class Project {
    */
   async revalidate(): Promise<string[]> {
     const { fileSystem, install } = projects.get(this)!;
-    for (const [file, before] of install) {
-      const after = stat(fileSystem, file);
-      if (before ? changed(before, after) : after) {
-        const stale = reinstall(this);
-        if (stale) return stale;
-        break;
-      }
+    if (!install || installChanged(fileSystem, install)) {
+      const stale = reinstall(this);
+      if (stale) return stale;
     }
     const marked = stateOf(fileSystem).revalidate();
     if (marked.length) evict(this, marked);
@@ -344,6 +340,16 @@ function installStamps(fileSystem: FileSystem, root: string) {
   return stamps;
 }
 
+function installChanged(
+  fileSystem: FileSystem,
+  install: Map<string, Stamp | undefined>,
+) {
+  for (const [file, before] of install) {
+    if (changed(before, stat(fileSystem, file))) return true;
+  }
+  return false;
+}
+
 // An install can change anything read of a package, and which packages there
 // are: everything is read again, as by a new project. Gives every template.
 function reinstall(project: Project) {
@@ -353,7 +359,8 @@ function reinstall(project: Project) {
   try {
     clearCaches(fileSystem);
   } catch {
-    // Its package.json does not parse, as midway through an install: keep the last good one.
+    // Keep the last good project and retry the install on the next change.
+    record.install = undefined;
     return;
   }
   record.install = installStamps(fileSystem, record.root);

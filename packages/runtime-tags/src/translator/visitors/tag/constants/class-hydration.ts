@@ -1,3 +1,5 @@
+export const None = 0;
+export const Tags = "tags";
 export const Self = "self";
 export const Descendant = "descendant";
 

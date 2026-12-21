@@ -86,11 +86,13 @@ function createEntryBuilder(
       const state = getEntryState();
 
       if (state.has5) {
+        // What crosses into a Tags child is revived only as the page initializes.
+        const needsCompat =
+          state.needsCompat && (builder5.hasInit() || builder6.hasInit());
         if (
           state.has6 &&
           (template.metadata.marko.api === "tags" ||
-            state.needsCompat ||
-            state.classFnFiles.size ||
+            needsCompat ||
             builder6.hasClientWork())
         ) {
           const filename = entryFile.opts.filename as string;
@@ -112,17 +114,17 @@ function createEntryBuilder(
           return [
             // What a Class template passes a Tags child resumes through the compat
             // runtime, which loads even where the browser skips that template.
-            ...(state.needsCompat
+            ...(needsCompat
               ? [
                   t.importDeclaration(
                     [],
                     t.stringLiteral(getCompatRuntimeFile()),
                   ),
+                  ...Array.from(state.classFnFiles, (classFnFile) =>
+                    t.importDeclaration([], t.stringLiteral(classFnFile)),
+                  ),
                 ]
               : []),
-            ...Array.from(state.classFnFiles, (classFnFile) =>
-              t.importDeclaration([], t.stringLiteral(classFnFile)),
-            ),
             importEntryProgram("6", builder6.finish(entryFile, template, true)),
             importEntryProgram("5", builder5.finish(entryFile, true)),
             t.expressionStatement(t.callExpression(t.identifier("init6"), [])),

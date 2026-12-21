@@ -36,9 +36,6 @@ import {
 import { optimizeHTMLWrites } from "./util/optimize-html-writes";
 import { analyzeStaticVDOM } from "./util/optimize-vdom-create";
 
-const CLASS_HYDRATION_SELF = "self";
-const CLASS_HYDRATION_DESCENDANT = "descendant";
-
 export const analyze = {
   Program: {
     enter(program) {
@@ -90,9 +87,22 @@ export const analyze = {
           ? resolveRelativePath(file, filename)
           : filename,
       );
-      // Tags needs only the hydration boundary when it imports this component.
       const extra = (program.node.extra ??= {});
-      extra.classHydration = getClassHydrationMode(file);
+      // A legacy w-bind widget can register through a dependency instead of component.
+      if (meta.component || meta.widgetBind) {
+        extra.isClassComponent = true;
+      } else {
+        // Value imports and conditional tag names can hide a Tags descendant.
+        // Once one resumes, further imports cannot change the boundary.
+        for (const tag of meta.tags) {
+          if (
+            tag.endsWith(".marko") &&
+            loadFileForImport(file, tag)?.ast.program.extra?.isInteractive
+          ) {
+            break;
+          }
+        }
+      }
       if (state.hasComponentBrowser) extra.hasComponentBrowser = true;
     },
   },
@@ -643,50 +653,4 @@ function resolveRelativeTagEntry(file, tagDef) {
   // TODO: support transform and other entries.
   const entry = tagDef.template || tagDef.renderer;
   return entry && resolveRelativePath(file, entry, tagDef);
-}
-
-function getClassHydrationMode(file, visited = new Set()) {
-  const fileName = file.filename;
-  const meta = file.metadata.marko;
-
-  const extra = (file.ast.program.extra ??= {});
-  if (Object.hasOwn(extra, "classHydration")) {
-    return extra.classHydration;
-  }
-
-  if (visited.has(fileName)) {
-    return;
-  }
-
-  visited.add(fileName);
-
-  // A legacy `w-bind` widget can register through a dependency instead of `component`.
-  if (meta.component || meta.widgetBind) {
-    return (extra.classHydration = CLASS_HYDRATION_SELF);
-  }
-
-  // A Tags template records interactivity on its program, not in metadata;
-  // it hydrates itself, so a Class ancestor has to keep the boundary.
-  if (extra.isInteractive) {
-    extra.hydratesTags = true;
-    return (extra.classHydration = CLASS_HYDRATION_SELF);
-  }
-
-  let mode;
-  for (const tag of meta.tags) {
-    if (tag.endsWith(".marko")) {
-      const childFile = loadFileForImport(file, tag);
-      if (childFile && getClassHydrationMode(childFile, visited)) {
-        mode = CLASS_HYDRATION_DESCENDANT;
-        // A Tags descendant resumes through this boundary, which a Tags
-        // ancestor has to keep alive; a Class one hydrates on its own.
-        if (childFile.ast.program.extra?.hydratesTags) {
-          extra.hydratesTags = true;
-          break;
-        }
-      }
-    }
-  }
-
-  return mode && (extra.classHydration = mode);
 }

@@ -12,6 +12,7 @@ import * as t from "@marko/compiler/types";
 import { isEventHandler } from "../../../common/helpers";
 import { assertNoNativeAttrTags } from "../../util/assert";
 import { type Binding, BindingType } from "../../util/bindings";
+import { getClassHydration } from "../../util/class-hydration";
 import { setTagContentDerives } from "../../util/content-derives";
 import {
   generateUidIdentifier,
@@ -103,11 +104,9 @@ function pushStatementOnce(key: string, statement: t.Statement) {
   return true;
 }
 
-type ClassHydration = ClassHydration.Value;
-
 declare module "@marko/compiler/dist/types" {
   export interface ProgramExtra {
-    classHydration?: ClassHydration;
+    isClassComponent?: boolean;
     hasComponentBrowser?: boolean;
   }
   export interface MarkoTagExtra {
@@ -288,7 +287,7 @@ export default {
       if (isClassAPI) {
         const classTagTemplate = getTagTemplate(tag);
         const classFile = classTagTemplate ? loadFileForTag(tag)! : undefined;
-        const classHydration = classFile?.ast.program.extra?.classHydration;
+        const classHydration = classFile && getClassHydration(classFile);
 
         // An optimized DOM page entry does not need inert Class API children that
         // have no Tags-side update path; SSR already produced their DOM.
@@ -321,9 +320,9 @@ export default {
           // (`___forceBoundary === "preserve"`) to emit a split component.
           const preserveBoundary =
             !markerReason &&
-            (classHydration === ClassHydration.Descendant ||
-              (classHydration === ClassHydration.Self &&
-                !!classFile?.ast.program.extra?.hasComponentBrowser));
+            !!classHydration &&
+            (classHydration !== ClassHydration.Self ||
+              !!classFile?.ast.program.extra?.hasComponentBrowser);
           const classId = classFile!.metadata.marko.id;
           const registration = isOutputHTML()
             ? t.callExpression(

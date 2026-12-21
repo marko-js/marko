@@ -356,7 +356,7 @@ export class TagsDir implements TagSource {
   #taglib: Taglib;
   #tags: Map<string, TagDefinition | BrokenDir> | undefined;
   #shared = false;
-  /** A hash of the `marko-tag.json` text of each tag directory with one, by its tag's name. */
+  /** The tag definition and any hook selected by its filename, by tag name. */
   #hashes: Map<string, number> | undefined;
 
   constructor(path: string, taglib: Taglib) {
@@ -452,13 +452,7 @@ export class TagsDir implements TagSource {
     const taglib = this.#taglib;
     const { fs, deps } = taglib;
     const dirs: string[] = [];
-    // A hash of the `marko-tag.json` text of the tag directory being loaded, for a digest.
-    let textHash: number | undefined;
-    const readTagJSON = (path: string) => {
-      const json = readJSONText(fs, path, deps);
-      textHash = hashString(json);
-      return json;
-    };
+    const entry: TagDirEntry = { root: this.#path, hash: undefined };
     for (const { path: dir, entries } of level) {
       for (const name of entries) {
         if (!isTagsDirName(name)) continue;
@@ -495,7 +489,7 @@ export class TagsDir implements TagSource {
 
       let entries: string[];
       let tag: TagDefinition | undefined;
-      textHash = undefined;
+      entry.hash = undefined;
       try {
         // Only the files a tag directory is read by change its tag.
         entries = listDir(
@@ -504,13 +498,13 @@ export class TagsDir implements TagSource {
           taglib.classTaglibs ? classTagDirFiles : tagDirFiles,
         );
         tag = taglib.classTaglibs
-          ? loadClassTagDir(name, path, entries, taglib, readTagJSON)
-          : loadTagDir(name, path, entries, taglib, readTagJSON);
+          ? loadClassTagDir(name, path, entries, taglib, entry)
+          : loadTagDir(name, path, entries, taglib, entry);
       } catch (err) {
         if (tags.has(name)) continue;
         tags.set(name, new BrokenDir(err));
-        if (textHash !== undefined) {
-          (this.#hashes ||= new Map()).set(name, textHash);
+        if (entry.hash !== undefined) {
+          (this.#hashes ||= new Map()).set(name, entry.hash);
         }
         continue;
       }
@@ -522,8 +516,8 @@ export class TagsDir implements TagSource {
           tags.set(tag.name, tag);
           if (groups && tag.name !== name)
             (renamed ||= new Set()).add(tag.name);
-          if (textHash !== undefined) {
-            (this.#hashes ||= new Map()).set(tag.name, textHash);
+          if (entry.hash !== undefined) {
+            (this.#hashes ||= new Map()).set(tag.name, entry.hash);
           }
         }
       } else if (groups && name !== "tags" && name !== "components") {
@@ -692,6 +686,17 @@ for (const entry of classEntryFiles) {
   classTagDirFiles.named.push(entry.named);
 }
 
+interface TagDirEntry {
+  root: string;
+  hash: number | undefined;
+}
+
+function readTagJSON(taglib: Taglib, path: string, entry: TagDirEntry) {
+  const text = readJSONText(taglib.fs, path, taglib.deps);
+  entry.hash = hashString(text);
+  return parseJSON(path, text);
+}
+
 // A tag directory's marko-tag.json and template; a marko-tag.json without an
 // entry still names a tag, reported where it is used.
 function loadTagDir(
@@ -699,11 +704,11 @@ function loadTagDir(
   dir: string,
   entries: string[],
   taglib: Taglib,
-  read: (path: string) => string,
+  selected: TagDirEntry,
 ) {
   if (entries.includes("marko-tag.json")) {
     const tagJsonPath = nodePath.join(dir, "marko-tag.json");
-    const props = parseJSON(tagJsonPath, read(tagJsonPath));
+    const props = readTagJSON(taglib, tagJsonPath, selected);
     const template = !hasEntry(props, taglib)
       ? findTemplate(name, entries, dir)
       : undefined;
@@ -748,11 +753,11 @@ function loadClassTagDir(
   dir: string,
   entries: string[],
   taglib: Taglib,
-  read: (path: string) => string,
+  selected: TagDirEntry,
 ) {
   const tagJson = findEntry(entries, "marko-tag.json");
   const tagJsonPath = tagJson && nodePath.join(dir, tagJson);
-  const props = tagJsonPath ? parseJSON(tagJsonPath, read(tagJsonPath)) : {};
+  const props = tagJsonPath ? readTagJSON(taglib, tagJsonPath, selected) : {};
   let template: string | undefined;
   if (!hasEntry(props, taglib)) {
     let found = false;
@@ -763,7 +768,18 @@ function loadClassTagDir(
         const path = nodePath.join(dir, entry);
         // Set past `loadTag`, which would check again that it exists.
         if (type === "template") template = path;
-        else props[type] = path;
+        else {
+          props[type] = path;
+          if (type !== "renderer") {
+            // The digest tracks the chosen hook without resolving or loading it.
+            selected.hash = new Hash()
+              .updateNumber(selected.hash ?? 0)
+              .update(type)
+              .update("\0")
+              .update(path.slice(selected.root.length))
+              .digest();
+          }
+        }
         found = true;
         break;
       }

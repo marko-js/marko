@@ -12,6 +12,7 @@ import {
 import * as t from "@marko/compiler/types";
 
 import { type Asset, emitAssetImport } from "./asset-imports";
+import { hasClassResume } from "./class-hydration";
 import { getReadyId, validateRuntimeId } from "./marko-config";
 import {
   dynamicImport,
@@ -161,6 +162,9 @@ const builder = {
       ),
     ];
   },
+  hasInit() {
+    return getEntryState().init;
+  },
   hasClientWork() {
     const state = getEntryState();
     return (
@@ -264,7 +268,10 @@ const builder = {
     const programExtra = file.ast.program.extra;
     const { assets: assetImports, loadImports } = programExtra;
 
-    const init = !!programExtra.isInteractive;
+    const init =
+      !!programExtra.isInteractive ||
+      (!!programExtra.classTags &&
+        hasClassResume(file, programExtra.classTags));
     const hasClientStatement = !!programExtra.hasClientStatement;
     // The topmost templates with client side work or resumes are what the
     // bundle links; everything below one of them arrives through its imports.
