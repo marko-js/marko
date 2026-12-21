@@ -1,5 +1,24 @@
 # Change Log
 
+## 5.43.7
+
+### Patch Changes
+
+- [#4842](https://github.com/marko-js/marko/pull/4842) [`0ff3139`](https://github.com/marko-js/marko/commit/0ff313957b15332d9f5710d1ea0db7cdfe0b0718) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Expose the Marko AST builders and types from `@marko/compiler/types` and use that entry in both translators.
+
+- [#4850](https://github.com/marko-js/marko/pull/4850) [`d071c32`](https://github.com/marko-js/marko/commit/d071c324f3836508cac7523d73b56c9cc671cad2) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Let Rolldown 1.5 drop embed support from client bundles when a page has no embeds. Update the compiler’s bundled Babel 7 packages and the dependencies `magic-string`, `csstype` and `minimatch`.
+
+- [#4837](https://github.com/marko-js/marko/pull/4837) [`a2b9f1d`](https://github.com/marko-js/marko/commit/a2b9f1dfa7cd62e0dd3d5fdba65632f8f81f4c0a) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Release tags resume state when a class page finishes streaming, including a final flush with only static HTML. Tags in separate client-reordered awaits now resume through the page stream even when the first tags content is inside an await.
+  
+  Report an unhandled rejection from a client-reordered await once, while preserving the error for callers that await the finished render.
+
+- [#4846](https://github.com/marko-js/marko/pull/4846) [`9c38e01`](https://github.com/marko-js/marko/commit/9c38e016a258edffdd0a12f8c10325a7780de2d7) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Use separate Class renderers for HTML and DOM output. Move DOM reconciliation into the virtual DOM builder so pages that only hydrate split Class components can skip the reconciliation code and virtual node classes.
+
+- [#4847](https://github.com/marko-js/marko/pull/4847) [`c5a2e85`](https://github.com/marko-js/marko/commit/c5a2e85bf5d32755d9d116d4681adf6db5089b24) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Bundle the Class translator so loading `marko/translator` opens fewer files.
+- Updated dependencies [[`8d736d7`](https://github.com/marko-js/marko/commit/8d736d7b3e8062b63892105f6271a6cbd1b5184a), [`71a7b95`](https://github.com/marko-js/marko/commit/71a7b95ec6d15bb35d81b942b5a1d931f7915e28), [`a6b0ecf`](https://github.com/marko-js/marko/commit/a6b0ecf746a27f767010edc4d1195ace14f74ef7), [`0ff3139`](https://github.com/marko-js/marko/commit/0ff313957b15332d9f5710d1ea0db7cdfe0b0718), [`6cd5e96`](https://github.com/marko-js/marko/commit/6cd5e96f07b91fe9bfbdf367b8061f873cb3ddc3), [`d071c32`](https://github.com/marko-js/marko/commit/d071c324f3836508cac7523d73b56c9cc671cad2), [`a2b9f1d`](https://github.com/marko-js/marko/commit/a2b9f1dfa7cd62e0dd3d5fdba65632f8f81f4c0a), [`7f39c96`](https://github.com/marko-js/marko/commit/7f39c96f0c8987ec43fdb47dc37f6eb4be40289b), [`ccb2f88`](https://github.com/marko-js/marko/commit/ccb2f880ab2a225546c94951eb6c9f1ab746231b), [`1f27a09`](https://github.com/marko-js/marko/commit/1f27a0929965b5227e61eac6f011394129666d2e), [`5e1c189`](https://github.com/marko-js/marko/commit/5e1c1890f8c3dd078d8c5d64917e98fe28f5fd08), [`f8a081e`](https://github.com/marko-js/marko/commit/f8a081ece706dd26e556c8944917312c7e429dea), [`bb08938`](https://github.com/marko-js/marko/commit/bb089384a08cead90fff838edb4e5e8e2bf00d75)]:
+  - @marko/compiler@5.45.0
+  - @marko/runtime-tags@6.5.8
+
 ## 5.43.6
 
 ### Patch Changes
