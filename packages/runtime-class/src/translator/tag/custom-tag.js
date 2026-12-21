@@ -5,6 +5,7 @@ import {
   getTagDef,
   importDefault,
   importNamed,
+  loadFileForTag,
   resolveRelativePath,
   resolveTagImport,
 } from "@marko/compiler/babel-utils";
@@ -14,7 +15,7 @@ import { isEagerLoad, translateLoadTag } from "../util/load-import";
 import withPreviousLocation from "../util/with-previous-location";
 import dynamicTag from "./dynamic-tag";
 import nativeTag from "./native-tag";
-import { buildEventHandlerArray, getAttrs } from "./util";
+import { buildEventHandlerArray, getAttrDef, getAttrs } from "./util";
 
 export default function (path, isNullable) {
   const {
@@ -146,6 +147,19 @@ function registerClassHandlerFunctions(path) {
     if (
       !valuePath.isFunctionExpression() &&
       !valuePath.isArrowFunctionExpression()
+    ) {
+      continue;
+    }
+    // Skip registration only when the Tags child reads a known set of
+    // input properties and the handler is neither read nor remapped.
+    const tree =
+      loadFileForTag(path)?.ast.program.extra?.paramsTree?.properties?.[0];
+    const { name } = attr.node;
+    if (
+      tree?.properties &&
+      !tree.rest &&
+      !tree.properties[name] &&
+      !getAttrDef(getTagDef(path), name)?.targetProperty
     ) {
       continue;
     }

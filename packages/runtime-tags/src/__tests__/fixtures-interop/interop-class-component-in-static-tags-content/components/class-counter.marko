@@ -1,0 +1,9 @@
+class {
+  onCreate() {
+    this.state = { n: 0 };
+  }
+  bump() {
+    this.state.n++;
+  }
+}
+<button on-click("bump")>${state.n}</button>

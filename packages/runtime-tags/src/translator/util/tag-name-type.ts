@@ -12,7 +12,6 @@ import {
 import * as t from "@marko/compiler/types";
 import { distance } from "fastest-levenshtein";
 
-import * as ClassHydration from "../visitors/tag/constants/class-hydration";
 import * as TagNameType from "./constants/tag-name-type";
 import {
   getKinds,
@@ -33,8 +32,8 @@ const kTagNameDynamic = Symbol("tag name dynamic");
 declare module "@marko/compiler/dist/types" {
   export interface ProgramExtra {
     featureType?: "class" | "tags";
-    /** Set by the Class API translator when Tags content resumes below here. */
-    hydratesTags?: boolean;
+    /** Class templates rendered here, and whether this template passes them input. */
+    classTags?: Map<string, boolean>;
   }
   // A tag's extra is the expression root its attributes merge into, so what
   // reads that root (a read, a section's branch expression) reads this.
@@ -108,15 +107,13 @@ export default function analyzeTagNameType(tag: t.NodePath<t.MarkoTag>) {
         extra.tagNameType = TagNameType.DynamicTag;
         extra[kTagNameDynamic] = true;
         extra.featureType = "class";
-        // Client work of its own: Tags descendants resume through the boundary,
-        // or a Class component hydrates on the input this template sends it.
-        if (
-          childFile?.ast.program.extra?.hydratesTags ||
-          (childFile?.ast.program.extra?.classHydration ===
-            ClassHydration.Self &&
-            (tag.node.attributes.length || tag.node.body.body.length))
-        ) {
-          getProgram().node.extra.isInteractive = true;
+        if (childFile) {
+          const children = (getProgram().node.extra.classTags ??= new Map());
+          const inputs = !!(
+            tag.node.attributes.length || tag.node.body.body.length
+          );
+          if (inputs || !children.has(childFile.filename))
+            children.set(childFile.filename, inputs);
         }
       } else if (!childFile) {
         extra.tagNameType = TagNameType.DynamicTag;

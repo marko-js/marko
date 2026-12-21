@@ -36,7 +36,7 @@ type Readers = Reader | Set<Reader>;
 interface FileRead {
   readers: Readers;
   hash: number | undefined;
-  stamp: Stamp | undefined;
+  stamp: Stamp | null | undefined;
 }
 
 interface DirectoryRead {
@@ -177,7 +177,7 @@ export class State {
       if (listed) this.#relist(path, listed, edits, invalidation, marked);
       // A watcher may report only a file in a directory added with it.
       for (
-        let cur = path, dir, listings = true;
+        let cur = path, dir, knownDirectory = false;
         (dir = nodePath.dirname(cur)) !== cur;
         cur = dir
       ) {
@@ -186,27 +186,34 @@ export class State {
         }
         // Its directory may have replaced a file that was read there.
         this.#markFileReaders(dir, invalidation, marked);
-        const listed = listings && this.#directories.get(dir);
+        const listed = this.#directories.get(dir);
         if (listed) {
           const failed = listed.error !== undefined;
-          const stats = failed ? undefined : stat(this.fs, cur);
-          if (failed || (!stats && !isDirectory(this.fs, dir))) {
+          // A new child can already be listed while an older ancestor listing
+          // still lacks its directory. Only the first existing path needs a stat.
+          const stats =
+            failed || knownDirectory ? undefined : stat(this.fs, cur);
+          if (
+            failed ||
+            (!knownDirectory && !stats && !isDirectory(this.fs, dir))
+          ) {
             this.#relist(dir, listed, edits, invalidation, marked);
           } else {
             const name = nodePath.basename(cur);
             const { entries } = listed;
             const wasDirectory = listed.entryKinds?.get(name);
             const present = entries[entryIndex(entries, name)] === name;
+            const exists = knownDirectory || !!stats;
             if (
-              present !== !!stats ||
+              present !== exists ||
               (wasDirectory !== undefined &&
-                wasDirectory !== stats?.isDirectory())
+                wasDirectory !== (knownDirectory || stats?.isDirectory()))
             ) {
               let changes = (edits ??= new Map()).get(dir);
               if (!changes) edits.set(dir, (changes = new Map()));
-              changes.set(name, !!stats);
+              changes.set(name, exists);
             }
-            if (present && stats) listings = false;
+            knownDirectory = true;
           }
           // Its directory went or came back unreported, with what is under it.
           if (failed !== (listed.error !== undefined)) {
@@ -326,11 +333,14 @@ export class State {
     const read = this.#files.get(path);
     if (read) {
       read.readers = withReader(read.readers, reader);
-      if (source === null) read.stamp = undefined;
+      if (source === null) read.stamp = null;
     } else {
-      let stamp: Stamp | undefined;
-      if (source === undefined) stamp = snapshot(stats ?? stat(this.fs, path));
-      else if (source !== null) stamp = stats;
+      const stamp =
+        source === null
+          ? null
+          : source === undefined
+            ? snapshot(stats ?? stat(this.fs, path))
+            : stats;
       this.#addParents(nodePath.dirname(path));
       this.#files.set(path, {
         readers: reader,
@@ -621,8 +631,9 @@ function updateEntries(entries: string[], changes: Map<string, boolean>) {
   if (changes.size === 1) {
     for (const [name, added] of changes) {
       const i = entryIndex(entries, name);
-      if (!added) entries.splice(i, 1);
-      else if (entries[i] !== name) entries.splice(i, 0, name);
+      if (entries[i] === name) {
+        if (!added) entries.splice(i, 1);
+      } else if (added) entries.splice(i, 0, name);
     }
   } else {
     // Compact once instead of shifting the tail for each watcher event.
@@ -1212,10 +1223,12 @@ function hashFile(fs: FileSystem, path: string) {
   }
 }
 
-export function changed(before: Stamp | undefined, after: Stamp | undefined) {
+export function changed(
+  before: Stamp | null | undefined,
+  after: Stamp | undefined,
+) {
+  if (!before || !after) return before !== after;
   return (
-    !before ||
-    !after ||
     before.mtimeMs !== after.mtimeMs ||
     before.ctimeMs !== after.ctimeMs ||
     before.size !== after.size ||

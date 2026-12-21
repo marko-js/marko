@@ -1560,7 +1560,7 @@ export class Chunk {
     // A class interop flush can be followed by more chunks from its outer stream.
     // Even a final chunk with no effects must release an earlier walk.
     const pending = ownsStream ? boundary.count : 1;
-    if (needsWalk || (!pending && state.hasWalkerRuntime)) {
+    if (state.hasWalkerRuntime && (needsWalk || !pending)) {
       scripts = concatScripts(
         scripts,
         // A completed render can register and resume in one call once all

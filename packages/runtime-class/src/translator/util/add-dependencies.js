@@ -81,6 +81,9 @@ export const entryBuilder = {
       ),
     ];
   },
+  hasInit() {
+    return getEntryState().hasComponents;
+  },
   finish(entryFile, exportInit) {
     const state = getEntryState();
     const { markoOpts } = entryFile;

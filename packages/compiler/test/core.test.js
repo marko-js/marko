@@ -184,6 +184,114 @@ describe("compiler/core", () => {
   });
 
   describe("shared project", () => {
+    it("discovers a new tag compiled ahead of its watcher event", async () => {
+      write({ "src/page.marko": "<card/>", "src/tags/other.marko": "" });
+      const compiler = new Compiler({ root: tmp, translator });
+      const { project } = compiler;
+      assert.throws(
+        () => compiler.compileSync("src/page.marko"),
+        /Unable to find/,
+      );
+      const file = "src/tags/card/index.marko";
+      write({ [file]: "<div/>" });
+      compiler.compileSync(file);
+      assert.ok(
+        (await project.invalidate(file)).includes(
+          path.join(tmp, "src/page.marko"),
+        ),
+      );
+      assert.ok(project.lookup("src").get("card"));
+      compiler.compileSync("src/page.marko");
+    });
+
+    for (const method of ["invalidate", "revalidate"]) {
+      it(`retries an unfinished install on ${method} after a manifest is repaired`, async () => {
+        write({
+          "package.json": '{"dependencies":{"ui":"1"}}',
+          "node_modules/ui/package.json": '{"name":"ui","version":"1.0.0"}',
+          "node_modules/ui/marko.json": '{"tags-dir":"./tags"}',
+          "node_modules/ui/tags/card.marko": "<div/>",
+        });
+        const project = new Project({ root: tmp, translator });
+        assert.ok(project.lookup(".").get("card"));
+        write({
+          "package.json": "{",
+          "node_modules/ui/package.json": '{"name":"ui","version":"2.0.0"}',
+          "node_modules/ui/tags/badge.marko": "<span/>",
+        });
+        await project.invalidate(["package.json", "package-lock.json"]);
+        write({ "package.json": '{"dependencies":{"ui":"2"}}' });
+        if (method === "invalidate") await project.invalidate("package.json");
+        else await project.revalidate();
+        assert.ok(project.lookup(".").get("badge"));
+      });
+    }
+
+    it("includes the selected tag hook in the discovery digest", async () => {
+      write({ "components/card/translate.js": "" });
+      const project = new Project({ root: tmp, translator: classTranslator });
+      const before = project.lookup(".").digest;
+      const file = "components/card/code-generator.js";
+      write({ [file]: "" });
+      await project.invalidate(file);
+      const after = project.lookup(".").digest;
+      assert.notEqual(after, before);
+      assert.equal(
+        after,
+        new Project({ root: tmp, translator: classTranslator }).lookup(".")
+          .digest,
+      );
+      fs.unlinkSync(path.join(tmp, file));
+      await project.invalidate(file);
+      assert.equal(project.lookup(".").digest, before);
+    });
+
+    it("keeps a supporting file beside a removed unlisted directory", async () => {
+      write({
+        "page.marko": "<div/>",
+        "page.style.css": "div {}",
+        "marko.json": "{}",
+      });
+      const compiler = new Compiler({ root: tmp, translator: classTranslator });
+      const page = () =>
+        compiler.compileSync("page.marko", { output: "dom" }).code;
+      assert.match(page(), /page\.style\.css/);
+      fs.mkdirSync(path.join(tmp, "page.other"));
+      write({ "marko.json": '{"tags-dir":"./page.other"}' });
+      await compiler.project.invalidate("marko.json");
+      assert.match(page(), /page\.style\.css/);
+      fs.rmdirSync(path.join(tmp, "page.other"));
+      write({ "marko.json": "{}" });
+      await compiler.project.invalidate(["marko.json", "page.other"]);
+      assert.match(page(), /page\.style\.css/);
+    });
+
+    it("revalidates a source-only template when its file appears", async () => {
+      const compiler = new Compiler({ root: tmp, translator });
+      compiler.compileSync("draft.marko", { source: "<div/>" });
+      assert.deepEqual(await compiler.project.revalidate(), []);
+      write({ "draft.marko": "<span/>" });
+      assert.deepEqual(await compiler.project.revalidate(), [
+        path.join(tmp, "draft.marko"),
+      ]);
+    });
+
+    it("initializes components on a static Lasso page", () => {
+      write({
+        "package.json": '{"dependencies":{"@lasso/marko-taglib":"*"}}',
+        "node_modules/@lasso/marko-taglib/package.json":
+          '{"name":"@lasso/marko-taglib","version":"2.0.0"}',
+        "node_modules/@lasso/marko-taglib/marko.json":
+          '{"<lasso-page>":{"renderer":"./page.js"}}',
+        "node_modules/@lasso/marko-taglib/page.js": "",
+        "page.marko":
+          "$ const title = 'Hello';\n<lasso-page/>\n<h1>${title}</h1>",
+      });
+      const compiler = new Compiler({ root: tmp, translator: classTranslator });
+      const entry = compiler.compileSync("page.marko", { entry: "client" });
+      assert.match(entry.code, /\binit\(/);
+    });
+
     it("resolves each reported path from the project, alone or in a single-use iterable", async () => {
       write({
         "src/page.marko": "<tag-a/>",
@@ -4033,6 +4141,42 @@ describe("compiler/core", () => {
       const stale = marko.project.invalidate("tags/child.marko");
       assert.match((await marko.compile("page.marko")).code, /child\.marko/);
       assert.deepEqual(await stale, [path.join(tmp, "page.marko")]);
+    });
+
+    it("stops reading value imports once Class hydration is known", async () => {
+      write({
+        "page.marko":
+          'import Child from "./tags/child.marko"\nclass {}\n<div>${Child.name}</div>',
+        "wrapper.marko":
+          'import Page from "./page.marko"\n' +
+          'import Counter from "./tags/counter.marko"\n' +
+          'import Child from "./tags/child.marko"\n' +
+          "$ const tags = [Page, Counter, Child];\n<div>${tags.length}</div>",
+        "tags/counter.marko": counter,
+        "tags/child.marko": "<",
+      });
+      const compiler = new Compiler({ root: tmp, translator: classTranslator });
+      const wrapper = path.join(tmp, "wrapper.marko");
+      for (const file of ["page.marko", wrapper]) {
+        assert.deepEqual((await compiler.analyze(file)).diagnostics, []);
+        compiler.compileSync(file, { output: "html" });
+      }
+      write({ "tags/child.marko": counter });
+      assert.deepEqual(
+        await compiler.project.invalidate("tags/child.marko"),
+        [],
+      );
+
+      write({ "tags/counter.marko": "<span/>" });
+      assert.deepEqual(
+        (await compiler.project.invalidate("tags/counter.marko")).sort(),
+        [path.join(tmp, "tags/counter.marko"), wrapper],
+      );
+      compiler.compileSync(wrapper, { output: "html" });
+      assert.deepEqual(
+        (await compiler.project.invalidate("tags/child.marko")).sort(),
+        [path.join(tmp, "tags/child.marko"), wrapper],
+      );
     });
 
     it("reports what a compile read, and what to compile again", async () => {
