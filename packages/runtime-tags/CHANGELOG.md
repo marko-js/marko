@@ -1,5 +1,41 @@
 # @marko/runtime-tags
 
+## 6.5.8
+
+### Patch Changes
+
+- [#4855](https://github.com/marko-js/marko/pull/4855) [`71a7b95`](https://github.com/marko-js/marko/commit/71a7b95ec6d15bb35d81b942b5a1d931f7915e28) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Skip resuming tag variables for assignments in discarded code.
+
+- [#4849](https://github.com/marko-js/marko/pull/4849) [`a6b0ecf`](https://github.com/marko-js/marko/commit/a6b0ecf746a27f767010edc4d1195ace14f74ef7) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Keep an uncontrolled radio group's checked radio when its default moves to another radio already in the group; before, the group could end with no radio checked, so its form sent no value. A radio created with a checked default now takes its group in Firefox as it does in Chromium, which also fixes a bound group ending with no radio checked.
+
+- [#4842](https://github.com/marko-js/marko/pull/4842) [`0ff3139`](https://github.com/marko-js/marko/commit/0ff313957b15332d9f5710d1ea0db7cdfe0b0718) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Expose the Marko AST builders and types from `@marko/compiler/types` and use that entry in both translators.
+
+- [#4840](https://github.com/marko-js/marko/pull/4840) [`6cd5e96`](https://github.com/marko-js/marko/commit/6cd5e96f07b91fe9bfbdf367b8061f873cb3ddc3) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Prevent an edit to a string from changing the initial value of an unrelated field that resumes later.
+
+- [#4850](https://github.com/marko-js/marko/pull/4850) [`d071c32`](https://github.com/marko-js/marko/commit/d071c324f3836508cac7523d73b56c9cc671cad2) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Let Rolldown 1.5 drop embed support from client bundles when a page has no embeds. Update the compiler’s bundled Babel 7 packages and the dependencies `magic-string`, `csstype` and `minimatch`.
+
+- [#4837](https://github.com/marko-js/marko/pull/4837) [`a2b9f1d`](https://github.com/marko-js/marko/commit/a2b9f1dfa7cd62e0dd3d5fdba65632f8f81f4c0a) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Release completed SSR resume callbacks so removed branches and their DOM nodes can be collected. Keep streamed content interactive when a lazy import finishes last or a pending branch is removed. The compiler and development builds now report runtime and render IDs that conflict with Object.prototype properties.
+  
+  When an embed loads first, the page waits for its own entry so nested lazy content becomes interactive. Class pages and hydrate builds without `linkAssets` now use page initialization and keep their scopes when content is detached.
+
+- [#4854](https://github.com/marko-js/marko/pull/4854) [`7f39c96`](https://github.com/marko-js/marko/commit/7f39c96f0c8987ec43fdb47dc37f6eb4be40289b) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Fix assignments to tag variables from nested sections.
+
+- [#4836](https://github.com/marko-js/marko/pull/4836) [`ccb2f88`](https://github.com/marko-js/marko/commit/ccb2f880ab2a225546c94951eb6c9f1ab746231b) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Reset controlled fields even when an input is named `elements` or `length`.
+
+- [#4834](https://github.com/marko-js/marko/pull/4834) [`1f27a09`](https://github.com/marko-js/marko/commit/1f27a0929965b5227e61eac6f011394129666d2e) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Skip creating and sending empty subscriber sets when the only branch that reads a value is absent.
+
+- [#4839](https://github.com/marko-js/marko/pull/4839) [`5e1c189`](https://github.com/marko-js/marko/commit/5e1c1890f8c3dd078d8c5d64917e98fe28f5fd08) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Release the last DOM node visited by a client template walk so removed views can be garbage collected before the next render.
+
+- [#4852](https://github.com/marko-js/marko/pull/4852) [`f8a081e`](https://github.com/marko-js/marko/commit/f8a081ece706dd26e556c8944917312c7e429dea) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Removed the `getTemplateId` compiler option. Remove the callback from compiler configuration and use `meta.id` from the compile result. For compact IDs, pass the same ordered `optimizeKnownTemplates` list to both optimized builds.
+  
+  The Tags translator now numbers registrations during analysis so independent HTML and browser builds agree. The `getTemplateId(config, request, index?)` helper in `@marko/compiler/babel-utils` now accepts an optional numeric index. Replace a boolean first argument with `{ optimize }` and string registration keys with zero-based indexes assigned by the translator per template. Upgrade the compiler and Tags translator together and rebuild both outputs.
+  
+  An empty `<@catch/>` now handles client errors after resume even when the browser bundle omits the original try body.
+
+- [#4845](https://github.com/marko-js/marko/pull/4845) [`bb08938`](https://github.com/marko-js/marko/commit/bb089384a08cead90fff838edb4e5e8e2bf00d75) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Preserve optional chaining in client updates that call a method, invoke a handler or read a computed property.
+- Updated dependencies [[`8d736d7`](https://github.com/marko-js/marko/commit/8d736d7b3e8062b63892105f6271a6cbd1b5184a), [`0ff3139`](https://github.com/marko-js/marko/commit/0ff313957b15332d9f5710d1ea0db7cdfe0b0718), [`d071c32`](https://github.com/marko-js/marko/commit/d071c324f3836508cac7523d73b56c9cc671cad2), [`f8a081e`](https://github.com/marko-js/marko/commit/f8a081ece706dd26e556c8944917312c7e429dea)]:
+  - @marko/compiler@5.45.0
+
 ## 6.5.7
 
 ### Patch Changes

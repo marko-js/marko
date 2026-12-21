@@ -1,5 +1,23 @@
 # Change Log
 
+## 5.45.0
+
+### Minor Changes
+
+- [#4842](https://github.com/marko-js/marko/pull/4842) [`0ff3139`](https://github.com/marko-js/marko/commit/0ff313957b15332d9f5710d1ea0db7cdfe0b0718) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Expose the Marko AST builders and types from `@marko/compiler/types` and use that entry in both translators.
+
+- [#4852](https://github.com/marko-js/marko/pull/4852) [`f8a081e`](https://github.com/marko-js/marko/commit/f8a081ece706dd26e556c8944917312c7e429dea) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Removed the `getTemplateId` compiler option. Remove the callback from compiler configuration and use `meta.id` from the compile result. For compact IDs, pass the same ordered `optimizeKnownTemplates` list to both optimized builds.
+  
+  The Tags translator now numbers registrations during analysis so independent HTML and browser builds agree. The `getTemplateId(config, request, index?)` helper in `@marko/compiler/babel-utils` now accepts an optional numeric index. Replace a boolean first argument with `{ optimize }` and string registration keys with zero-based indexes assigned by the translator per template. Upgrade the compiler and Tags translator together and rebuild both outputs.
+  
+  An empty `<@catch/>` now handles client errors after resume even when the browser bundle omits the original try body.
+
+### Patch Changes
+
+- [#4841](https://github.com/marko-js/marko/pull/4841) [`8d736d7`](https://github.com/marko-js/marko/commit/8d736d7b3e8062b63892105f6271a6cbd1b5184a) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Fix incorrect cache reuse when different templates share an optimized ID. Compiling a template inside a plugin now preserves the outer compile’s options, and clearing the cache in a hook no longer hides the original translation error.
+
+- [#4850](https://github.com/marko-js/marko/pull/4850) [`d071c32`](https://github.com/marko-js/marko/commit/d071c324f3836508cac7523d73b56c9cc671cad2) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Let Rolldown 1.5 drop embed support from client bundles when a page has no embeds. Update the compiler’s bundled Babel 7 packages and the dependencies `magic-string`, `csstype` and `minimatch`.
+
 ## 5.44.1
 
 ### Patch Changes
