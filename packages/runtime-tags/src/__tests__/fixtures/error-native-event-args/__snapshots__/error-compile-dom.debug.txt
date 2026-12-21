@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-native-event-args/template.marko:1:9
+    > 1 | <button on-click("save")>Save</button>
+        |         ^^^^^^^^^^^^^^^^ Unsupported arguments on the `on-click` attribute. To handle the event, pass a function instead (e.g. `on-click=myHandler` or `on-click() { ... }`).
+      2 |
