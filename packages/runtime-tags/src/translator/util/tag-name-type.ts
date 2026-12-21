@@ -244,6 +244,39 @@ const knownWrongTags = new Map([
     "fragment",
     "Marko templates and tag bodies may have multiple root nodes; no fragment wrapper is needed.",
   ],
+  [
+    "include",
+    'To render another template, import it and use it as a tag: `import Other from "./other.marko"`, then `<Other/>`. To render body content, use a [dynamic tag](https://markojs.com/docs/reference/language#dynamic-tags): `<${input.content}/>`.',
+  ],
+  [
+    "include-html",
+    "To write HTML without escaping it, use [unescaped text](https://markojs.com/docs/reference/language#unescaped-text): `$!{html}`.",
+  ],
+  [
+    "include-text",
+    "To write text, use [dynamic text](https://markojs.com/docs/reference/language#dynamic-text): `${text}`.",
+  ],
+  [
+    "macro",
+    'To declare a local tag, use the [`<define>` tag](https://markojs.com/docs/reference/core-tag#define): `<define/Greeting|{ name }|>`, then `<Greeting name="Ada"/>`.',
+  ],
+  [
+    "while",
+    "To loop, use the [`<for>` tag](https://markojs.com/docs/reference/core-tag#for): `<for|i| from=0 until=n>` or `<for|item| of=list>`.",
+  ],
+  [
+    "unless",
+    "To render content when a condition is false, use the [`<if>` tag](https://markojs.com/docs/reference/core-tag#if--else) with the condition negated: `<if=!condition>`.",
+  ],
+  [
+    "await-reorderer",
+    "Marko 6 writes out-of-order `<await>` content without it; remove the tag.",
+  ],
+  [
+    "init-components",
+    "Marko 6 makes the page interactive without it; remove the tag.",
+  ],
+  ["module-code", staticHint],
   ["async", staticHint],
   ["class", staticHint],
   ["declare", staticHint],
