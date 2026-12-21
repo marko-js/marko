@@ -18,7 +18,7 @@ import {
   getEventType,
   getKebabStyleKey,
   getStyleProperties,
-  getWrongAttrSuggestion,
+  getWrongAttrMessage,
   isEventHandler,
   stringifyClassEntry,
   stringifyStyleEntry,
@@ -1389,14 +1389,8 @@ function assertValidNativeAttrName(
   tag: t.NodePath<t.MarkoTag>,
   attr: t.MarkoAttribute,
 ) {
-  const suggestion = getWrongAttrSuggestion(attr.name);
-  if (suggestion) {
-    throw buildAttrNameError(
-      tag,
-      attr,
-      `\`${attr.name}\` is not a valid attribute, did you mean \`${suggestion}\`?`,
-    );
-  }
+  const message = getWrongAttrMessage(attr.name);
+  if (message) throw buildAttrNameError(tag, attr, message);
 }
 
 function assertNativeAttrValueType(

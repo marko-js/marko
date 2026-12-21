@@ -1,0 +1,7 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-native-tag-vue-bind-shorthand/template.marko:1:4
+    > 1 | <p :title=input.title>
+        |    ^^^^^^ `:title` is not a valid attribute, did you mean `title`?
+      2 |   Hello
+      3 | </p>
+      4 |

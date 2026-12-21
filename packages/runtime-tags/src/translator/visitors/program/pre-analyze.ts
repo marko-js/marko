@@ -8,6 +8,7 @@ import {
 import * as t from "@marko/compiler/types";
 
 import {
+  getWrongAttrMessage,
   invalidAttrNameReg,
   invalidNativeAttrNameReg,
 } from "../../../common/helpers";
@@ -175,7 +176,7 @@ function normalizeTag(tag: t.NodePath<t.MarkoTag>) {
         attributes.splice(++i, 0, buildChangeHandlerAttr(tag, attr));
         attr.bound = false;
       } else if (attr.modifier != null) {
-        attr.name += ":" + attr.modifier;
+        attr.name = `${attr.default ? "" : attr.name}:${attr.modifier}`;
       }
 
       assertAttrName(tag, attr, invalidNameReg);
@@ -197,7 +198,11 @@ function assertAttrName(
 ) {
   if (invalidNameReg.test(attr.name)) {
     if (isUnresolvedKnownWrongTag(tag)) throw tagNotFoundError(tag);
-    throw buildAttrNameError(tag, attr, "Invalid attribute name.");
+    throw buildAttrNameError(
+      tag,
+      attr,
+      getWrongAttrMessage(attr.name) || "Invalid attribute name.",
+    );
   }
 }
 
