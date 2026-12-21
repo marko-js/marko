@@ -16,7 +16,7 @@ export default {
       reportAnalyzeError(
         scriptlet,
         scriptlet.buildCodeFrameError(
-          "Scriptlets are not supported when using the tags api.",
+          "Scriptlets are not supported when using the tags api. To compute a value while rendering, use the [`<const>` tag](https://markojs.com/docs/reference/core-tag#const): `<const/total=price * quantity>`. To declare module level JavaScript, prefix the statement with `static`.",
         ),
       );
       scriptlet.skip();

@@ -1,0 +1,66 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-tag-not-found-marko-5/template.marko:1:2
+    > 1 | <include("./other.marko")/>
+        |  ^^^^^^^ Unable to find entry point for [custom tag](https://markojs.com/docs/reference/custom-tag#relative-custom-tags) `<include>`. To render another template, import it and use it as a tag: `import Other from "./other.marko"`, then `<Other/>`. To render body content, use a [dynamic tag](https://markojs.com/docs/reference/language#dynamic-tags): `<${input.content}/>`.
+      2 | <include-html("./snippet.html")/>
+      3 | <include-text("./notes.txt")/>
+      4 | <macro|{ name }| name="greeting">${name}</macro>
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-tag-not-found-marko-5/template.marko:2:2
+      1 | <include("./other.marko")/>
+    > 2 | <include-html("./snippet.html")/>
+        |  ^^^^^^^^^^^^ Unable to find entry point for [custom tag](https://markojs.com/docs/reference/custom-tag#relative-custom-tags) `<include-html>`. To write HTML without escaping it, use [unescaped text](https://markojs.com/docs/reference/language#unescaped-text): `$!{html}`.
+      3 | <include-text("./notes.txt")/>
+      4 | <macro|{ name }| name="greeting">${name}</macro>
+      5 | <while(false)>loop</while>
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-tag-not-found-marko-5/template.marko:3:2
+      1 | <include("./other.marko")/>
+      2 | <include-html("./snippet.html")/>
+    > 3 | <include-text("./notes.txt")/>
+        |  ^^^^^^^^^^^^ Unable to find entry point for [custom tag](https://markojs.com/docs/reference/custom-tag#relative-custom-tags) `<include-text>`. To write text, use [dynamic text](https://markojs.com/docs/reference/language#dynamic-text): `${text}`.
+      4 | <macro|{ name }| name="greeting">${name}</macro>
+      5 | <while(false)>loop</while>
+      6 | <unless(false)>shown</unless>
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-tag-not-found-marko-5/template.marko:4:2
+      2 | <include-html("./snippet.html")/>
+      3 | <include-text("./notes.txt")/>
+    > 4 | <macro|{ name }| name="greeting">${name}</macro>
+        |  ^^^^^ Unable to find entry point for [custom tag](https://markojs.com/docs/reference/custom-tag#relative-custom-tags) `<macro>`. To declare a local tag, use the [`<define>` tag](https://markojs.com/docs/reference/core-tag#define): `<define/Greeting|{ name }|>`, then `<Greeting name="Ada"/>`.
+      5 | <while(false)>loop</while>
+      6 | <unless(false)>shown</unless>
+      7 | <await-reorderer/>
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-tag-not-found-marko-5/template.marko:5:2
+      3 | <include-text("./notes.txt")/>
+      4 | <macro|{ name }| name="greeting">${name}</macro>
+    > 5 | <while(false)>loop</while>
+        |  ^^^^^ Unable to find entry point for [custom tag](https://markojs.com/docs/reference/custom-tag#relative-custom-tags) `<while>`. To loop, use the [`<for>` tag](https://markojs.com/docs/reference/core-tag#for): `<for|i| from=0 until=n>` or `<for|item| of=list>`.
+      6 | <unless(false)>shown</unless>
+      7 | <await-reorderer/>
+      8 | <init-components/>
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-tag-not-found-marko-5/template.marko:6:2
+      4 | <macro|{ name }| name="greeting">${name}</macro>
+      5 | <while(false)>loop</while>
+    > 6 | <unless(false)>shown</unless>
+        |  ^^^^^^ Unable to find entry point for [custom tag](https://markojs.com/docs/reference/custom-tag#relative-custom-tags) `<unless>`. To render content when a condition is false, use the [`<if>` tag](https://markojs.com/docs/reference/core-tag#if--else) with the condition negated: `<if=!condition>`.
+      7 | <await-reorderer/>
+      8 | <init-components/>
+      9 |
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-tag-not-found-marko-5/template.marko:7:2
+      5 | <while(false)>loop</while>
+      6 | <unless(false)>shown</unless>
+    > 7 | <await-reorderer/>
+        |  ^^^^^^^^^^^^^^^ Unable to find entry point for [custom tag](https://markojs.com/docs/reference/custom-tag#relative-custom-tags) `<await-reorderer>`. Marko 6 writes out-of-order `<await>` content without it; remove the tag.
+      8 | <init-components/>
+      9 |
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-tag-not-found-marko-5/template.marko:8:2
+      6 | <unless(false)>shown</unless>
+      7 | <await-reorderer/>
+    > 8 | <init-components/>
+        |  ^^^^^^^^^^^^^^^ Unable to find entry point for [custom tag](https://markojs.com/docs/reference/custom-tag#relative-custom-tags) `<init-components>`. Marko 6 makes the page interactive without it; remove the tag.
+      9 |
