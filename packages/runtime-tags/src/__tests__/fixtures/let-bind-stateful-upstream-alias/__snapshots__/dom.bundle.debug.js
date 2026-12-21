@@ -15,15 +15,15 @@ const $_return2 = ($scope) => function() {
 const $_return = ($scope) => function(v) {
 	$list$1($scope, v);
 };
-_resumed["__tests__/tags/store.marko_0/_return2"] = $_return2;
-_resumed["__tests__/tags/store.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/store.marko/fn/$_return2#1"] = $_return2;
+_resumed["__tests__/tags/store.marko/fn/$_return#0"] = $_return;
 var store_default = /*@__PURE__*/ _template("__tests__/tags/store.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<button>Clear</button><ul></ul>`)("");
 const $walks = /*@__PURE__*/ ((_w0) => `0${_w0}& b b`)("");
 const $for_content__$params = ($scope, item) => _text($scope["#text/0"], item);
-const $store = _var_resume("__tests__/template.marko_0_store#4/var", ($scope, store) => {
+const $store = _var_resume("__tests__/template.marko/var/store#0", ($scope, store) => {
 	$store_list($scope, store?.list);
 	$store_listChange($scope, store?.listChange);
 	$store_clear($scope, store?.clear);
@@ -33,7 +33,7 @@ const $list = /*@__PURE__*/ _let_change("list/9", ($scope) => $for($scope, [$sco
 const $store_list__OR__store_listChange = /*@__PURE__*/ _or(7, ($scope) => $list($scope, $scope.store_list, $scope.store_listChange), 1, "#scopeOffset/1");
 const $store_list = /*@__PURE__*/ _const("store_list", $store_list__OR__store_listChange);
 const $store_listChange = /*@__PURE__*/ _const("store_listChange", $store_list__OR__store_listChange);
-const $store_clear__script = _script("__tests__/template.marko_0_store_clear#8", ($scope) => _on($scope["#button/2"], "click", $scope.store_clear));
+const $store_clear__script = _script("__tests__/template.marko/effect/store_clear#1", ($scope) => _on($scope["#button/2"], "click", $scope.store_clear));
 const $store_clear = /*@__PURE__*/ _const("store_clear", $store_clear__script);
 function $setup($scope) {
 	$input_value($scope["#childScope/0"], ["Learn Marko", "Make a Website"]);

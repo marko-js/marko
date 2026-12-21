@@ -1,6 +1,7 @@
 import { getProgram, isAttributeTag } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
+import { ReservedId } from "../../common/types";
 import {
   addAssignedProperty,
   type Binding,
@@ -14,6 +15,7 @@ import {
   mayLeaveOut,
   isOwnBinding,
   propertiesUtil,
+  reserveId,
   getNearestDeclared,
 } from "./bindings";
 import { forEachIdentifierPath } from "./for-each-identifier";
@@ -186,6 +188,29 @@ function ensureLocalClosure(local: Binding, section: Section) {
     (local.localClosures ??= new Map()).set(section, closure);
   }
   return closure;
+}
+
+export function trackReturnedVar(
+  tag: t.NodePath<t.MarkoTag>,
+  binding: Binding,
+  scope: Binding,
+  exprs: KnownExprs | undefined,
+  section?: Section,
+) {
+  const assigned = !!(
+    tag.node.var!.type === "Identifier" &&
+    tag.scope.getBinding(tag.node.var.name)?.constantViolations.length
+  );
+  const owner = binding.section;
+  owner.returnedVars = push(owner.returnedVars, binding);
+  reserveId(scope, ReservedId.ScopeOffset);
+  return (binding.returnedBy = {
+    scope,
+    section,
+    exprs,
+    assigned,
+    id: undefined,
+  });
 }
 
 // Whether anything reads or assigns a tag's variable.
@@ -1002,7 +1027,7 @@ function mergeInto(
 ) {
   const targetExtra = extra as ReferencedExtra;
   let reads = readsByExpression.get(targetExtra) ?? undefined;
-  let { isEffect, retained } = targetExtra;
+  let { retained } = targetExtra;
 
   for (const node of nodes) {
     if (!node) continue;
@@ -1012,7 +1037,6 @@ function mergeInto(
     retained ||= extra.retained;
     if (isReferencedExtra(extra)) {
       const additionalReads = readsByExpression.get(extra);
-      isEffect ||= extra.isEffect;
       if (additionalReads) {
         forEach(additionalReads, (read) => {
           const bindingReads = read.binding.reads!;
@@ -1033,7 +1057,6 @@ function mergeInto(
   }
 
   readsByExpression.set(targetExtra, reads ?? null);
-  targetExtra.isEffect = isEffect;
   targetExtra.retained = retained;
   targetExtra.spreadFrom = getSpreadOnlyBindings(reads);
   targetExtra.section = section;

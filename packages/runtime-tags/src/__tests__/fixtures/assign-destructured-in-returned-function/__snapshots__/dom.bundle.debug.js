@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<button class=show>show</button><!><div><!> <!> <!> <!></div>";
 const $walks = " b%bD%c%c%c%l";
-const $if_content__set__script = _script("__tests__/template.marko_1_set#1", ($scope) => _on($scope["#button/0"], "click", $scope.set));
+const $if_content__set__script = _script("__tests__/template.marko/effect/set#1", ($scope) => _on($scope["#button/0"], "click", $scope.set));
 const $if_content__set = /*@__PURE__*/ _const("set", $if_content__set__script);
 const $if_content__setup = ($scope) => $if_content__set($scope, (() => () => {
 	(($result3, $a2) => ({a: $a2 = 1} = $result3, $a($scope._, $a2), $result3))({});
@@ -14,7 +14,7 @@ const $c = /*@__PURE__*/ _let("c/8", ($scope) => _text($scope["#text/4"], $scope
 const $d = /*@__PURE__*/ _let("d/9", ($scope) => _text($scope["#text/5"], $scope.d));
 const $if = /*@__PURE__*/ _if("#text/1", "<button class=set>set</button>", " ", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/10", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, true);
 }));
 function $setup($scope) {

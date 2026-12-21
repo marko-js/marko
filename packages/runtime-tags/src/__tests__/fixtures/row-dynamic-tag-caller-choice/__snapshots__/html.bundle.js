@@ -4,7 +4,7 @@ var rowsy_default = _template("b", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_label__closures = /* @__PURE__ */ new Set();
 	const $n__closures = /* @__PURE__ */ new Set();
-	const Card = { content: _content_resume("b0", ({ label, content }) => {
+	const Card = { content: _content_resume("b4", ({ label, content }) => {
 		const $scope3_id = _scope_id();
 		const $scope3_reason = _scope_reason(), $wg__label = _write_guard($scope3_reason, 1);
 		_html(`<p>${_text_mark($scope3_id, "a", label, $wg__label)}`);
@@ -38,7 +38,7 @@ var rowsy_default = _template("b", (input) => {
 			_: _scope_with_id($scope0_id)
 		});
 	}, 0, $scope0_id, "c", $wg__input_tags__OR__input_card, _write_guard($scope0_reason, 2));
-	_script($scope0_id, "b4");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: $wi__input_tags__OR__input_card && input.label,
 		h: _write_if($scope0_reason, 2) && input.card,

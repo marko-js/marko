@@ -1,14 +1,14 @@
 // tags/host.marko
 const $template$1 = "<div></div>";
 const $walks$1 = " b";
-const $extra_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/host.marko_1_input_label#0:3/subscribe");
-const $extra_content__setup__script = _script("__tests__/tags/host.marko_1", ($scope) => console.log("child mount"));
+const $extra_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/host.marko/subscribe/input_label#3");
+const $extra_content__setup__script = _script("__tests__/tags/host.marko/effect#2", ($scope) => console.log("child mount"));
 const $extra_content__setup = ($scope) => {
 	$extra_content__input_label($scope);
 	$extra_content__setup__script($scope);
 };
-const $extra_content = _content_resume("__tests__/tags/host.marko_1*content", "<em> </em>", "D ", $extra_content__setup);
-const $extra__script = _script("__tests__/tags/host.marko_0_extra#4", ($scope) => console.log("parent mount " + typeof $scope.extra, document.querySelector("em")?.textContent));
+const $extra_content = _content_resume("__tests__/tags/host.marko/content#1", "<em> </em>", "D ", $extra_content__setup);
+const $extra__script = _script("__tests__/tags/host.marko/effect/extra#0", ($scope) => console.log("parent mount " + typeof $scope.extra, document.querySelector("em")?.textContent));
 const $extra = /*@__PURE__*/ _const("extra", ($scope) => {
 	_attr_content($scope, "#div/0", $scope.extra);
 	$extra__script($scope);
@@ -31,7 +31,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if = /*@__PURE__*/ _if("#text/1", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)(" b"), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/5", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

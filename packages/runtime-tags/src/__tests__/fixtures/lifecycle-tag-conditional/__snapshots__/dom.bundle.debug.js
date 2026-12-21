@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<!><!><div id=ref></div><button id=increment>Increment</button><button id=toggle>Toggle</button>";
 const $walks = "b%c b b";
-const $if_content__x__script = _script("__tests__/template.marko_1_x#0:3", ($scope) => _lifecycle($scope, {
+const $if_content__x__script = _script("__tests__/template.marko/effect/x#1", ($scope) => _lifecycle($scope, {
 	onMount: function() {
 		document.getElementById("ref").textContent = "Mount " + $scope._.x;
 	},
@@ -17,7 +17,7 @@ const $if_content__setup = $if_content__x;
 const $x = /*@__PURE__*/ _let("x/3", $if_content__x);
 const $if = /*@__PURE__*/ _if("#text/0", 0, 0, $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/4", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$x($scope, +$scope.x + 1);
 	});

@@ -14,7 +14,7 @@ const $on = /*@__PURE__*/ _let("on/2", ($scope) => {
 		d: $scope.on
 	});
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$on($scope, !$scope.on);
 }));
 function $setup($scope) {

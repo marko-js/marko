@@ -10,9 +10,9 @@ var make_default = /*@__PURE__*/ _template("__tests__/tags/make.marko", "", "", 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<output id=out></output>${_w0}<button class=call>call</button>`)("");
 const $walks = /*@__PURE__*/ ((_w0) => `0${_w0}&b b`)("");
-const $x = _var_resume("__tests__/template.marko_0_x#6/var", /*@__PURE__*/ _const("x"));
+const $x = _var_resume("__tests__/template.marko/var/x#0", /*@__PURE__*/ _const("x"));
 const $input_title = ($scope, input_title) => $input_title$1($scope["#childScope/0"], input_title);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/2"], "click", function() {
 	document.getElementById("out").textContent = $scope.x;
 }));
 function $setup($scope) {

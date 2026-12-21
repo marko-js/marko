@@ -36,7 +36,7 @@ var thrower_default = /*@__PURE__*/ _template("__tests__/tags/thrower.marko", $t
 // tags/a-tag.marko
 const $template$1 = /*@__PURE__*/ ((_w0, _w1) => `${_w0}${_w1}<!><!>`)($template$4, $template$3);
 const $walks$1 = /*@__PURE__*/ ((_w0, _w1) => `/${_w0}&/${_w1}&%c`)("b", $walks$3);
-const $catch_content = _content_resume("__tests__/tags/a-tag.marko_2*content", "caught");
+const $catch_content = _content_resume("__tests__/tags/a-tag.marko/content#0", "caught");
 const $try_content__setup = ($scope) => $setup$2($scope["#childScope/0"]);
 const $input_n = ($scope, input_n) => $input_name($scope["#childScope/1"], input_n);
 const $try = /*@__PURE__*/ _try("#text/2", $template$2, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D l"), $try_content__setup, 0, $catch_content);

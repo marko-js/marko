@@ -28,7 +28,7 @@ var v_template_marko_hydrate_5_default = () => {};
 const $template = "<button id=counter> </button>";
 const $walks = " D l";
 const $n = /*@__PURE__*/ _let("n/2", ($scope) => _text($scope["#text/1"], $scope.n));
-const $setup__script = _script("__tests__/components/tags-counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/components/tags-counter.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

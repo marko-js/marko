@@ -19,7 +19,7 @@ var row_default = _template("__tests__/tags/row.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Label = { content: _content("__tests__/template.marko_1*content", () => {
+	const Label = { content: _content("__tests__/template.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("Label");
@@ -29,7 +29,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("</div>");
 	row_default({
 		tag: "section",
-		header: attrTag({ content: _content("__tests__/template.marko_2*content", () => {
+		header: attrTag({ content: _content("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html("Header");

@@ -28,21 +28,21 @@ var template_default = _template("a", (input) => {
 			const $scope4_id = _scope_id();
 			let n = 0;
 			_html(`<button>${_text_mark($scope4_id, "b", err.message)}</button>${_el_mark($scope4_id, "a")}`);
-			_script($scope4_id, "a0");
+			_script($scope4_id, "a4");
 			_scope($scope4_id, {
 				e: err?.message,
 				f: n
 			});
-		}, 0, "a2");
+		}, 0, "a3");
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, void 0, (outer) => {
 		const $scope3_reason = _scope_reason();
 		const $scope3_id = _scope_id();
 		_html(`<p>outer caught ${_text_mark($scope3_id, "a", outer.message, _write_guard($scope3_reason, 0) * 2)}</p>`);
 		_write_if($scope3_reason, 0) && _scope($scope3_id, {});
-	}, 0, "a3");
+	}, 0, "a2");
 	_html(`<button class=toggle>${_text_mark($scope0_id, "c", show)}</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: show,
 		e: $show__closures

@@ -5,7 +5,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	let c = input.content;
 	_html(`<button>clear</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/1", c, {});
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/tags/card.marko", 0);
 });
 
@@ -34,7 +34,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			uid: "2:7"
 		});
 	}, "key", $scope0_id, "#text/0", _write_guard($scope0_reason, 0), _write_guard($scope0_reason, 4));
-	const Field = { content: _content_resume("__tests__/template.marko_3*content", ({ show }) => {
+	const Field = { content: _content_resume("__tests__/template.marko/content#0", ({ show }) => {
 		const $scope3_id = _scope_id();
 		const $scope3_reason = _scope_reason(), $wg__show = _write_guard($scope3_reason, 0), $wi__show = _write_if($scope3_reason, 0);
 		const uid = _id();
@@ -53,7 +53,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_dynamic_tag($scope0_id, "#text/2", input.on ? Field : null, { show: input.show }, 0, 0, $wg__input_show__OR__input_on);
 	_for_of(input.rows, (row) => {
 		const $scope5_id = _scope_id();
-		card_default({ content: _content("__tests__/template.marko_6*content", () => {
+		card_default({ content: _content("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope6_id = _scope_id();
 			const uid = _id();

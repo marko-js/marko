@@ -3,7 +3,7 @@ const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
 const $if_content3__label = /*@__PURE__*/ _let("label/2", ($scope) => _text($scope["#text/1"], $scope.label));
-const $if_content3__setup__script = _script("__tests__/template.marko_3", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content3__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$if_content3__label($scope, String($if_content__getLabel_getter($scope._)()));
 }));
 const $if_content3__setup = ($scope) => {
@@ -30,5 +30,5 @@ const $input_a = /*@__PURE__*/ _const("input_a", $if_content__input_a);
 function $getLabel() {
 	return "a";
 }
-_resumed["__tests__/template.marko_2/getLabel"] = $getLabel;
+_resumed["__tests__/template.marko/fn/$getLabel#0"] = $getLabel;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

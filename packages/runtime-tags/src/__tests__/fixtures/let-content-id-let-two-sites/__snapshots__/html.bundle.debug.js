@@ -20,7 +20,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	_set_scope_reason(2);
 	const $childScope2 = _peek_scope_id();
 	inner_default({ content: c });
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		"#childScope/1": _existing_scope($childScope),
 		"#childScope/2": _existing_scope($childScope2)
@@ -36,12 +36,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			$input_label__closures ||= new Set();
-			card_default({ content: _content("__tests__/template.marko_2*content", () => {
+			card_default({ content: _content("__tests__/template.marko/content#0", () => {
 				const $scope2_reason = _scope_reason();
 				const $scope2_id = _scope_id();
 				const uid = _id();
 				_html(`<input${_attr("id", uid)}><label${_attr("for", uid)}>${_text_mark($scope2_id, "#text/2", input.label, $wg__input_label)}</label>`);
-				$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "1:17"), "__tests__/template.marko_2_input_label#0:4/subscribe", $wg__input_label);
+				$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "1:17"), "__tests__/template.marko/subscribe/input_label#1", $wg__input_label);
 			}, $scope1_id) });
 			$wi__input_show__OR__input_label && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2");
 			return 0;

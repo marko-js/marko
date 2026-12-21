@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<div id=foo></div>";
 const $walks = "b";
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	{
 		const el = document.getElementById("foo");
 		el.innerHTML = "foo";

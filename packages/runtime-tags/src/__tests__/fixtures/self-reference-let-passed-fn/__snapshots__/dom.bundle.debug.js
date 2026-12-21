@@ -1,7 +1,7 @@
 // tags/caller.marko
 const $template$1 = "<button>call</button>";
 const $walks$1 = " b";
-const $setup__script = _script("__tests__/tags/caller.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/caller.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	console.log($scope.input.fn().v);
 }));
 const $setup$1 = $setup__script;
@@ -26,5 +26,5 @@ function $setup($scope) {
 }
 const $input = ($scope, input) => $input_x($scope, input.x);
 const $a = ($scope) => () => $scope.a;
-_resumed["__tests__/template.marko_0/a"] = $a;
+_resumed["__tests__/template.marko/fn/$a#0"] = $a;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

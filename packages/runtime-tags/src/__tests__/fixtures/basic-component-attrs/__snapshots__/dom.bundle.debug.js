@@ -2,7 +2,7 @@
 const $template$1 = "<button> </button>";
 const $walks$1 = " D l";
 const $setup$1 = ($_) => {};
-const $onClick__script = _script("__tests__/tags/my-button.marko_0_onClick#4", ($scope) => _on($scope["#button/0"], "click", $scope.onClick));
+const $onClick__script = _script("__tests__/tags/my-button.marko/effect/onClick#0", ($scope) => _on($scope["#button/0"], "click", $scope.onClick));
 const $onClick$1 = /*@__PURE__*/ _const("onClick", $onClick__script);
 const $text = ($scope, text) => _text($scope["#text/1"], text);
 const $input = ($scope, input) => {
@@ -22,5 +22,5 @@ function $setup($scope) {
 const $onClick = ($scope) => function() {
 	$clickCount($scope, +$scope.clickCount + 1);
 };
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$onClick#0"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

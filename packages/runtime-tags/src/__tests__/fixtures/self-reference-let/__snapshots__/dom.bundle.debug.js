@@ -13,11 +13,11 @@ const $b = /*@__PURE__*/ _let("b/5", ($scope) => {
 	});
 });
 const $input_x = $b;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	console.log($scope.a.v, $scope.a.self() === $scope.a, $scope.a.me === $scope.a);
 }));
 const $setup = $setup__script;
 const $input = ($scope, input) => $input_x($scope, input.x);
 const $a = ($scope) => () => $scope.a;
-_resumed["__tests__/template.marko_0/a"] = $a;
+_resumed["__tests__/template.marko/fn/$a#0"] = $a;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

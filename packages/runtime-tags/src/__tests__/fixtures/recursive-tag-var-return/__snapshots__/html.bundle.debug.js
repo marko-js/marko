@@ -9,7 +9,7 @@ const $content = (input) => {
 			_set_scope_reason($wg__input_depth << 1);
 			const $childScope = _peek_scope_id();
 			let child = $content({ depth: input.depth - 1 });
-			_var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/tags/rec.marko_1_child#3/var");
+			_var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/tags/rec.marko/var/child#1");
 			_html(`<span>${_text_mark($scope1_id, "#text/2", child)}</span>`);
 			_scope($scope1_id, {
 				_: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id),
@@ -20,7 +20,7 @@ const $content = (input) => {
 	}, $scope0_id, "#text/0", $wg__input_depth, $wg__input_depth);
 	_html(`<button>${_text_mark($scope0_id, "#text/2", n)}</button>${_el_mark($scope0_id, "#button/1")}`);
 	const $return = n;
-	_script($scope0_id, "__tests__/tags/rec.marko_0");
+	_script($scope0_id, "__tests__/tags/rec.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/tags/rec.marko", 0, { n: "1:6" });
 	return $return;
 };

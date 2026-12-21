@@ -6,7 +6,7 @@ const $n = /*@__PURE__*/ _let("n/4", ($scope) => {
 	_text($scope["#text/3"], $scope.n);
 	_html($scope, $scope.n > 0 ? "<i>big</i>" : "<b>small</b>", "#text/0");
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

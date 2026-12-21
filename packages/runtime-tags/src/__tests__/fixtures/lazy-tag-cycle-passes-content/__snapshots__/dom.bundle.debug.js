@@ -19,11 +19,11 @@ let $load_B_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:b.marko.setup.
 let $load_B_tag_input_content = /*@__PURE__*/ _load_signal(($_) => import("./v:b.marko.input_content.mjs"));
 let $load_B_tag_input_depth = /*@__PURE__*/ _load_signal(($_) => import("./v:b.marko.input_depth.mjs"));
 const $input_content_direct = /*@__PURE__*/ _dynamic_tag_content("#text/1");
-const $B_content__setup__script = _script("__tests__/a.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $B_content__setup__script = _script("__tests__/a.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	console.log("a");
 }));
 const $B_content__setup = $B_content__setup__script;
-const $B_content = /*@__PURE__*/ _content("__tests__/a.marko_2*content", "<button>a</button>", " ", $B_content__setup);
+const $B_content = /*@__PURE__*/ _content("__tests__/a.marko/content#0", "<button>a</button>", " ", $B_content__setup);
 const $if_content__input_depth = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $load_B_tag_input_depth($scope["#childScope/1"], $scope._.input_depth - 1));
 const $if_content__setup = ($scope) => {
 	$if_content__input_depth._($scope);
@@ -49,11 +49,11 @@ const $walks = "b%b%c";
 const $setup = ($_) => {};
 const A = /*@__PURE__*/ _load_template("__tests__/a.marko", ($_) => import("./a.mjs").then((mod) => mod.default));
 const $input_content_direct = /*@__PURE__*/ _dynamic_tag_content("#text/1");
-const $A_content__setup__script = _script("__tests__/b.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $A_content__setup__script = _script("__tests__/b.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	console.log("b");
 }));
 const $A_content__setup = $A_content__setup__script;
-const $A_content = _content_resume("__tests__/b.marko_2*content", "<button>b</button>", " ", $A_content__setup);
+const $A_content = _content_resume("__tests__/b.marko/content#0", "<button>b</button>", " ", $A_content__setup);
 const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $A_content);
 const $if_content__input_depth = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__dynamicTag($scope, A, ($_) => ({ depth: $scope._.input_depth - 1 })));
 const $if_content__setup = $if_content__input_depth;

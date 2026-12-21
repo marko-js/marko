@@ -14,7 +14,7 @@ var frame_default = _template("__tests__/tags/frame.marko", (input) => {
 	_html(`<button>clear</button>${_el_mark($scope0_id, "#button/0")}<section>`);
 	_dynamic_tag($scope0_id, "#text/1", T, { label: input.label });
 	_html("</section>");
-	_script($scope0_id, "__tests__/tags/frame.marko_0");
+	_script($scope0_id, "__tests__/tags/frame.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: input.label,
 		T: _write_if($scope0_reason, 0) && T

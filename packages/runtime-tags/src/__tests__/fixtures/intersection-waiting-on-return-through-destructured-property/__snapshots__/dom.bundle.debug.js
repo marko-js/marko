@@ -20,7 +20,7 @@ const $other = /*@__PURE__*/ _let("other/5", ($scope) => {
 	$input_y($scope["#childScope/0"], $scope.other);
 	$other__OR__a($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	$count($scope, +$scope.count + 1);
 	$other($scope, +$scope.other + 1);
 }));
@@ -31,6 +31,6 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 const $pattern2 = ($scope, $pattern) => $a($scope, $pattern.a);
-const $r = _var_resume("__tests__/template.marko_0_r#6/var", ($scope, r) => $pattern2($scope, { ...r }));
+const $r = _var_resume("__tests__/template.marko/var/r#0", ($scope, r) => $pattern2($scope, { ...r }));
 const $a = /*@__PURE__*/ _const("a", $other__OR__a);
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

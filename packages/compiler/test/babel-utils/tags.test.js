@@ -125,17 +125,6 @@ describe("compiler/babel-utils tags", () => {
   });
 
   describe("getTemplateId", () => {
-    it("hashes the child into an optimized id", () => {
-      const opts = { optimize: true };
-      const parent = getTemplateId(opts, filename);
-      assert.equal(getTemplateId(opts, filename), parent);
-      assert.notEqual(getTemplateId(opts, filename, "child"), parent);
-      assert.equal(
-        getTemplateId(opts, filename, "child"),
-        getTemplateId(opts, filename, "child"),
-      );
-    });
-
     it("gives a property-name id to a path whose hash digest is otherwise negative", () =>
       assert.match(
         getTemplateId(
@@ -145,7 +134,7 @@ describe("compiler/babel-utils tags", () => {
         /^[a-z$][\w$]*$/i,
       ));
 
-    it("keeps known templates and their child ids distinct property names", () => {
+    it("gives known templates distinct property names without digits", () => {
       const known = Array.from({ length: 3000 }, (_, i) =>
         path.join(import.meta.dirname, `known-${i}.marko`),
       );
@@ -153,12 +142,41 @@ describe("compiler/babel-utils tags", () => {
       const ids = new Set();
       for (const template of known) {
         ids.add(getTemplateId(opts, template));
-        for (let i = 0; i < 20; i++) {
-          ids.add(getTemplateId(opts, template, `child${i}`));
-        }
       }
-      assert.equal(ids.size, known.length * 21);
-      for (const id of ids) assert.match(id, /^[a-z$][\w$]*$/i);
+      assert.equal(ids.size, known.length);
+      for (const id of ids) assert.match(id, /^[a-z$][a-z$_]*$/i);
+    });
+
+    it("uses the supplied registration index regardless of call order", () => {
+      const opts = { optimize: true, optimizeKnownTemplates: [filename] };
+      assert.equal(getTemplateId(opts, filename, 12), "a12");
+      assert.equal(getTemplateId(opts, filename, 0), "a0");
+      assert.equal(getTemplateId(opts, filename), "a");
+    });
+
+    it("appends a translator's index to the normalized path in debug builds", () => {
+      const request = path.join(markoModules.root, "a b.marko");
+      const opts = { optimizeKnownTemplates: [request] };
+      assert.equal(getTemplateId(opts, request, 0), "a%20b.marko_0");
+    });
+
+    it("separates a path from its index when hashing an unlisted template", () => {
+      const opts = { optimize: true, optimizeKnownTemplates: [filename] };
+      const id = getTemplateId(
+        opts,
+        path.join(markoModules.root, "foo.marko"),
+        12,
+      );
+      // Separate hash updates read each string backwards. An index can
+      // otherwise run into the leading digits of the path.
+      assert.notEqual(
+        id,
+        getTemplateId(opts, path.join(markoModules.root, "2foo.marko"), 1),
+      );
+      assert.notEqual(
+        id,
+        getTemplateId(opts, path.join(markoModules.root, "foo.marko12")),
+      );
     });
   });
 });

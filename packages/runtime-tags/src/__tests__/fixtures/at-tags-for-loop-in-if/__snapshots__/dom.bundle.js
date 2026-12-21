@@ -13,11 +13,11 @@ const $input_item = ($scope, input_item) => $for($scope, [input_item]);
 const $input_label = ($scope, input_label) => $input_label_text($scope, input_label?.text);
 
 // template.marko
-const $item_content6 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a5", "labeled <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
-const $item_content5 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a4", "for-if <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
-const $item_content4 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a3", "else <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
-const $item_content3 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a2", "else-if <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
-const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a1", "if <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
+const $item_content6 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a6", "labeled <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
+const $item_content5 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a5", "for-if <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
+const $item_content4 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a4", "else <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
+const $item_content3 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a3", "else-if <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
+const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a2", "if <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
 const $count__OR__mode = /*@__PURE__*/ _or(10, ($scope) => {
 	let $item2;
 	if ($scope.j === 0) forUntil($scope.i, 0, 1, (i) => $item2 = attrTags($item2, { content: $item_content2($scope, { 1: i }) }));
@@ -41,7 +41,7 @@ const $count__OR__mode = /*@__PURE__*/ _or(10, ($scope) => {
 });
 const $count = /*@__PURE__*/ _let(8, $count__OR__mode);
 const $mode = /*@__PURE__*/ _let(9, $count__OR__mode);
-const $setup__script = _script("a6", ($scope) => {
+const $setup__script = _script("a0", ($scope) => {
 	_on($scope.a, "click", function() {
 		$count($scope, +$scope.i + 1);
 	});

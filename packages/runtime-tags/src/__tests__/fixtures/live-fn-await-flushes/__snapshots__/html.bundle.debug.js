@@ -4,12 +4,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $fn2__closures = new Set();
 	const $input_promise__closures = new Set();
-	const fn = _resume_scoped(() => input.x, "__tests__/template.marko_0/fn", $scope0_id);
+	const fn = _resume_scoped(() => input.x, "__tests__/template.marko/fn/$fn#0", $scope0_id);
 	_html("<pre id=log></pre>");
-	const Use = { content: _content("__tests__/template.marko_3*content", ({ fn, where }) => {
+	const Use = { content: _content("__tests__/template.marko/content#3", ({ fn, where }) => {
 		const $scope3_id = _scope_id();
 		_scope_reason();
-		_script($scope3_id, "__tests__/template.marko_3_fn#2_where#3", 0);
+		_script($scope3_id, "__tests__/template.marko/effect/fn+where#4", 0);
 		_scope($scope3_id, {
 			fn,
 			where
@@ -33,16 +33,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				fn,
 				where: "late"
 			});
-			$wi__input_x && _subscribe($fn2__closures, _scope($scope2_id, { "#childScope/0": _existing_scope($childScope2) }, "__tests__/template.marko", "12:4"), "__tests__/template.marko_2_fn#0:6/subscribe", 0);
+			$wi__input_x && _subscribe($fn2__closures, _scope($scope2_id, { "#childScope/0": _existing_scope($childScope2) }, "__tests__/template.marko", "12:4"), "__tests__/template.marko/subscribe/fn#2", 0);
 			$wi__input_x && _resume_branch($scope2_id);
 		}, _write_guard($scope0_reason, 1));
-		$wi__input_x__OR__input_promise && _subscribe($wi__input_promise && $input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "11:2"), "__tests__/template.marko_1_input_promise#0:5/subscribe", 0);
+		$wi__input_x__OR__input_promise && _subscribe($wi__input_promise && $input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "11:2"), "__tests__/template.marko/subscribe/input_promise#1", 0);
 		$wi__input_x__OR__input_promise && _write_guard($scope0_reason, 2) && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_4*content");
+	}, void 0, "__tests__/template.marko/content#5");
 	_scope($scope0_id, {
 		input_x: input.x,
 		"#childScope/0": $wi__input_x && _existing_scope($childScope),

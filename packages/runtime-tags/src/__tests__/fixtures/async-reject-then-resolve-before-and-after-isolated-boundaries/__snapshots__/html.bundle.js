@@ -32,12 +32,12 @@ var template_default = _template("a", (input) => {
 		_await($scope7_id, "a", resolveAfter("C Value", 2), (v) => {
 			const $scope9_id = _scope_id();
 			_html(`<div>Resolved C: ${_escape(v)}</div><button>Before</button>${_el_mark($scope9_id, "b")}`);
-			_script($scope9_id, "a2");
+			_script($scope9_id, "a3");
 			_scope($scope9_id, {});
 		});
 	}, void 0, () => {
 		_scope_reason();
 		_scope_id();
 		_html("Rejected C");
-	}, 0, "a3");
+	}, 0, "a2");
 }, 1);

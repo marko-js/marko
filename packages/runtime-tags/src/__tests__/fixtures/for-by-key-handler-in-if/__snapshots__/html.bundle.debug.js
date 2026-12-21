@@ -3,7 +3,7 @@ var dismiss_button_default = _template("__tests__/tags/dismiss-button.marko", (i
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<button>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/dismiss-button.marko_0");
+	_script($scope0_id, "__tests__/tags/dismiss-button.marko/effect#0");
 	_scope($scope0_id, { input_onDismiss: input.onDismiss }, "__tests__/tags/dismiss-button.marko", 0, { input_onDismiss: ["input.onDismiss"] });
 });
 
@@ -21,7 +21,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				label: item.id,
 				onDismiss: _resume_scoped(function() {
 					document.getElementById("log").textContent = item.id;
-				}, "__tests__/template.marko_2/onDismiss", $scope2_id)
+				}, "__tests__/template.marko/fn/$onDismiss#0", $scope2_id)
 			});
 			_scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "4:4");
 		}

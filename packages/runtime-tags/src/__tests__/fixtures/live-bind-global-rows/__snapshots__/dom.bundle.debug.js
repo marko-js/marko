@@ -8,7 +8,7 @@ const $current = /*@__PURE__*/ _let_change("current/8", $clamp__OR__current);
 const $input_value__OR__input_valueChange = /*@__PURE__*/ _or(6, ($scope) => $current($scope, $scope.input_value, $scope.input_valueChange));
 const $input_value = /*@__PURE__*/ _const("input_value", $input_value__OR__input_valueChange);
 const $input_valueChange = /*@__PURE__*/ _const("input_valueChange", $input_value__OR__input_valueChange);
-const $setup__script = _script("__tests__/tags/stepper.marko_0", ($scope) => _attr_input_value_script($scope, "#input/0"));
+const $setup__script = _script("__tests__/tags/stepper.marko/effect#2", ($scope) => _attr_input_value_script($scope, "#input/0"));
 const $setup$1 = $setup__script;
 const $input = ($scope, input) => {
 	$input_max($scope, input.max);
@@ -17,8 +17,8 @@ const $input = ($scope, input) => {
 };
 const $valueChange$1 = ($scope) => (_new_current) => $current($scope, $scope.clamp(_new_current));
 const $clamp = ($scope) => (v) => Math.min($scope.input_max, Number(v));
-_resumed["__tests__/tags/stepper.marko_0/valueChange"] = $valueChange$1;
-_resumed["__tests__/tags/stepper.marko_0/clamp"] = $clamp;
+_resumed["__tests__/tags/stepper.marko/fn/$valueChange#1"] = $valueChange$1;
+_resumed["__tests__/tags/stepper.marko/fn/$clamp#0"] = $clamp;
 var stepper_default = /*@__PURE__*/ _template("__tests__/tags/stepper.marko", $template$1, " b", $setup$1, $input);
 
 // template.marko
@@ -39,5 +39,5 @@ function $setup($scope) {
 	$for($scope, [$scope.$global.rows, "id"]);
 }
 const $valueChange = ($scope) => (_new_qty) => $for_content__qty($scope, _new_qty);
-_resumed["__tests__/template.marko_1/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup);

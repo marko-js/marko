@@ -11,19 +11,19 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_title = _write_guard($scope0_reason, 0), $wi__input_title = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const { fmt, wrap, quoted, keyed, templated } = {
-		fmt: _resume_scoped((s) => s + ":" + input.title, "__tests__/template.marko_0/fmtWrapQuotedKeyedTemplated", $scope0_id),
+		fmt: _resume_scoped((s) => s + ":" + input.title, "__tests__/template.marko/fn/$fmtWrapQuotedKeyedTemplated#0", $scope0_id),
 		wrap: _resume_scoped(function(s) {
 			return "(" + s + input.title + ")";
-		}, "__tests__/template.marko_0/fmtWrapQuotedKeyedTemplated2", $scope0_id),
-		"quoted": _resume_scoped((s) => s + "'" + input.title, "__tests__/template.marko_0/fmtWrapQuotedKeyedTemplated3", $scope0_id),
-		["keyed"]: _resume_scoped((s) => s + "[" + input.title, "__tests__/template.marko_0/fmtWrapQuotedKeyedTemplated4", $scope0_id),
-		[`templated`]: _resume_scoped((s) => s + "`" + input.title, "__tests__/template.marko_0/fmtWrapQuotedKeyedTemplated5", $scope0_id)
+		}, "__tests__/template.marko/fn/$fmtWrapQuotedKeyedTemplated2#1", $scope0_id),
+		"quoted": _resume_scoped((s) => s + "'" + input.title, "__tests__/template.marko/fn/$fmtWrapQuotedKeyedTemplated3#2", $scope0_id),
+		["keyed"]: _resume_scoped((s) => s + "[" + input.title, "__tests__/template.marko/fn/$fmtWrapQuotedKeyedTemplated4#3", $scope0_id),
+		[`templated`]: _resume_scoped((s) => s + "`" + input.title, "__tests__/template.marko/fn/$fmtWrapQuotedKeyedTemplated5#4", $scope0_id)
 	};
 	const o = {
-		get: _resume_scoped((s) => s + "=" + input.title, "__tests__/template.marko_0/o", $scope0_id),
-		0: _resume_scoped((s) => s + "0" + input.title, "__tests__/template.marko_0/o2", $scope0_id)
+		get: _resume_scoped((s) => s + "=" + input.title, "__tests__/template.marko/fn/$o#5", $scope0_id),
+		0: _resume_scoped((s) => s + "0" + input.title, "__tests__/template.marko/fn/$o2#6", $scope0_id)
 	};
-	const tag = _resume_scoped((s) => s + "#" + input.title, "__tests__/template.marko_0/tag", $scope0_id);
+	const tag = _resume_scoped((s) => s + "#" + input.title, "__tests__/template.marko/fn/$tag#7", $scope0_id);
 	let show = true;
 	_html("<main>");
 	_if(() => {
@@ -67,7 +67,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0");
 	_html(`<button>t</button>${_el_mark($scope0_id, "#button/1")}</main>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#8");
 	_scope($scope0_id, {
 		input_title: input.title,
 		fmt,

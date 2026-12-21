@@ -12,7 +12,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -31,11 +31,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope1_id = _scope_id();
 		$input_suffix__closures ||= new Set();
 		const $for_content__row_label__closures = new Set();
-		_dynamic_tag($scope1_id, "#text/0", input.wrap ? card_default : "div", {}, _content_resume("__tests__/template.marko_2*content", () => {
+		_dynamic_tag($scope1_id, "#text/0", input.wrap ? card_default : "div", {}, _content_resume("__tests__/template.marko/content#0", () => {
 			const $scope2_id = _scope_id();
 			const $scope2_reason = _scope_reason();
 			_html(`<b>${_text_mark($scope2_id, "#text/0", row.label, $wg__input_rows)}${_text_mark($scope2_id, "#text/1", input.suffix, $wg__input_suffix * 2)}</b>`);
-			$wi__input_rows__OR__input_wrap__OR__input_suffix && _subscribe($wi__input_rows && $for_content__row_label__closures, _subscribe($wi__input_suffix && $input_suffix__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "4:6"), "__tests__/template.marko_2_input_suffix#0:5/subscribe", $wg__input_rows || $wg__input_suffix), "__tests__/template.marko_2_row_label#1:3/subscribe", $wg__input_rows || $wg__input_suffix);
+			$wi__input_rows__OR__input_wrap__OR__input_suffix && _subscribe($wi__input_rows && $for_content__row_label__closures, _subscribe($wi__input_suffix && $input_suffix__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "4:6"), "__tests__/template.marko/subscribe/input_suffix#1", $wg__input_rows || $wg__input_suffix), "__tests__/template.marko/subscribe/row_label#2", $wg__input_rows || $wg__input_suffix);
 		}, $scope1_id, ($scope) => [{ input_suffix: input.suffix }, {
 			row_label: row?.label,
 			_: $scope($scope0_id)

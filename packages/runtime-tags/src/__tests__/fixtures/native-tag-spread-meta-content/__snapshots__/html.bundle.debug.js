@@ -3,7 +3,7 @@ var meta_tag_default = _template("__tests__/tags/meta-tag.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<meta${_attrs(input.attrs, "#meta/0", $scope0_id, "meta")}>${_el_mark($scope0_id, "#meta/0")}`);
-	_script($scope0_id, "__tests__/tags/meta-tag.marko_0_input_attrs#3");
+	_script($scope0_id, "__tests__/tags/meta-tag.marko/effect/input_attrs#0");
 	_scope($scope0_id, {}, "__tests__/tags/meta-tag.marko", 0, { "EventAttributes:#meta/0": ["...input.attrs", "1:10"] });
 });
 
@@ -22,7 +22,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		name: "static",
 		content: "fixed"
 	} });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		description,
 		"#childScope/1": _existing_scope($childScope)

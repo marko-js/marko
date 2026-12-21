@@ -5,7 +5,7 @@ var parent_el_default = _template("__tests__/tags/parent-el.marko", (input) => {
 	let tagName = void 0;
 	_html(`<!--Body Text-->${_el_mark($scope0_id, "#comment/0")}`);
 	const $return = tagName;
-	_script($scope0_id, "__tests__/tags/parent-el.marko_0");
+	_script($scope0_id, "__tests__/tags/parent-el.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/tags/parent-el.marko", 0);
 	return $return;
 });
@@ -17,11 +17,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("<div>");
 	const $childScope = _peek_scope_id();
 	let divName = parent_el_default({});
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_divName#6/var");
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/divName#0");
 	_html(`${_text_mark($scope0_id, "#text/2", divName)}</div><span>`);
 	const $childScope2 = _peek_scope_id();
 	let spanName = parent_el_default({});
-	_var($scope0_id, "#scopeOffset/4", $childScope2, "__tests__/template.marko_0_spanName#7/var");
+	_var($scope0_id, "#scopeOffset/4", $childScope2, "__tests__/template.marko/var/spanName#1");
 	_html(`${_text_mark($scope0_id, "#text/5", spanName)}</span>`);
 	_scope($scope0_id, {
 		"#childScope/0": _existing_scope($childScope),

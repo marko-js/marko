@@ -11,7 +11,7 @@ var template_default = _template("a", (input) => {
 				const $scope2_id = _scope_id();
 				_await($scope2_id, "a", resolveAfter(0, 1), () => {
 					const $scope4_id = _scope_id();
-					_script($scope4_id, "a0", 0);
+					_script($scope4_id, "a2", 0);
 				}, 0);
 			}, () => {
 				_scope_reason();
@@ -22,6 +22,6 @@ var template_default = _template("a", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "a");
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {});
 }, 1);

@@ -12,7 +12,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -29,15 +29,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $input_note__closures = new Set();
 	const $input_w__closures = new Set();
 	_html("<main>");
-	_dynamic_tag($scope0_id, "#text/0", input.on ? card_default : "div", {}, _content_resume("__tests__/template.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/0", input.on ? card_default : "div", {}, _content_resume("__tests__/template.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_await($scope1_id, "#text/0", input.w, (w) => {
 			const $scope2_id = _scope_id();
 			_html(`<em>${_text_mark($scope2_id, "#text/0", input.note, $wg__input_note)} ${_text_mark($scope2_id, "#text/1", w, $wg__input_w * 2)}</em>`);
-			$wi__input_on__OR__input_w__OR__input_note && _subscribe($wi__input_note && $input_note__closures, _scope($scope2_id, {}, "__tests__/template.marko", "4:6"), "__tests__/template.marko_2_input_note#0:5/subscribe", $wg__input_w || $wg__input_note);
+			$wi__input_on__OR__input_w__OR__input_note && _subscribe($wi__input_note && $input_note__closures, _scope($scope2_id, {}, "__tests__/template.marko", "4:6"), "__tests__/template.marko/subscribe/input_note#2", $wg__input_w || $wg__input_note);
 		}, _write_guard($scope0_reason, 1));
-		$wi__input_on__OR__input_w__OR__input_note && _subscribe($wi__input_w && $input_w__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:6"), "__tests__/template.marko_1_input_w#0:4/subscribe", 0);
+		$wi__input_on__OR__input_w__OR__input_note && _subscribe($wi__input_w && $input_w__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:6"), "__tests__/template.marko/subscribe/input_w#1", 0);
 		$wi__input_on__OR__input_w__OR__input_note && $wg__input_w && _resume_branch($scope1_id);
 	}, $scope0_id, ($scope) => [{
 		input_note: input.note,

@@ -17,7 +17,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	$Child_withLoadAssets({ n });
 	_html(`</div><button>+</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/1": _existing_scope($childScope)

@@ -15,14 +15,14 @@ var template_default = _template("a", (input) => {
 	const $n__closures = /* @__PURE__ */ new Set();
 	let n = 0;
 	_html("<div>x");
-	_dynamic_tag($scope0_id, "a", input.show ? child_default : null, {}, _content("a0", () => {
+	_dynamic_tag($scope0_id, "a", input.show ? child_default : null, {}, _content("a1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(_text_mark($scope1_id, "a", n, 2));
-		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1");
+		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
 	}, $scope0_id), 0, _write_guard($scope0_reason, 0));
 	_html(`</div><button>inc</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: n,
 		g: $n__closures

@@ -16,7 +16,7 @@ const $if_content__setup = $if_content__count;
 const $if = /*@__PURE__*/ _if("#text/2", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c"), $if_content__setup);
 const $outer = /*@__PURE__*/ _let("outer/3", ($scope) => $if($scope, $scope.outer ? 0 : 1));
 const $count = /*@__PURE__*/ _let("count/4", $if_content__count);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$outer($scope, !$scope.outer);
 	});

@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				nonce: $global().cspNonce,
 				...ownAttrs
 			}, "#style/1", $scope1_id, "style")}>.g { color: navy }</style>${_el_mark($scope1_id, "#style/1")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#1");
 			_scope($scope1_id, {}, "__tests__/template.marko", "5:2", {
 				"EventAttributes:#style/0": ["...attrs", "6:18"],
 				"EventAttributes:#style/1": ["...ownAttrs", "7:18"]
@@ -24,6 +24,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

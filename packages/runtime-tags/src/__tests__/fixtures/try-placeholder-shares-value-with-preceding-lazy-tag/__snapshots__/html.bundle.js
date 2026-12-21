@@ -34,10 +34,10 @@ var template_default = _template("b", (input) => {
 		const shared = getShared();
 		let count = 0;
 		_html(`<button class=placeholder>${_text_mark($scope2_id, "b", count)}</button>${_el_mark($scope2_id, "a")}`);
-		_script($scope2_id, "b0");
+		_script($scope2_id, "b1");
 		_scope($scope2_id, {
 			c: shared,
 			d: count
 		});
-	}, void 0, "b1");
+	}, void 0, "b0");
 }, 1);

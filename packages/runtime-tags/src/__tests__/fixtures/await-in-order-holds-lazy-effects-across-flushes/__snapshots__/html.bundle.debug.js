@@ -4,8 +4,8 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button${_attr_class(input.id)}>${_text_mark($scope0_id, "#text/1", input.id, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "#text/2", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0_input_id#5");
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect/input_id#0");
+	_script($scope0_id, "__tests__/child.marko/effect#1");
 	_scope($scope0_id, {
 		input_id: input.id,
 		count
@@ -21,8 +21,8 @@ var reordered_default = _template("__tests__/reordered.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button${_attr_class(input.id)}>${_text_mark($scope0_id, "#text/1", input.id, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "#text/2", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/reordered.marko_0_input_id#5");
-	_script($scope0_id, "__tests__/reordered.marko_0");
+	_script($scope0_id, "__tests__/reordered.marko/effect/input_id#0");
+	_script($scope0_id, "__tests__/reordered.marko/effect#1");
 	_scope($scope0_id, {
 		input_id: input.id,
 		count
@@ -55,7 +55,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_3*content");
+	}, void 0, "__tests__/template.marko/content#0");
 	_await($scope0_id, "#text/4", resolveAfter("d", 3), (v) => {
 		const $scope5_id = _scope_id();
 		$Child_withLoadAssets({ id: v });

@@ -27,7 +27,7 @@ var list_default = /*@__PURE__*/ _template("__tests__/tags/list.marko", $templat
 const $template$1 = "<output></output>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $get__script = _script("__tests__/tags/probe.marko_0_get#3", ($scope) => {
+const $get__script = _script("__tests__/tags/probe.marko/effect/get#0", ($scope) => {
 	_debug_el_read($scope["#output/0"]).textContent = $scope.get();
 	console.log("run", $scope.get());
 });
@@ -39,9 +39,9 @@ var probe_default = /*@__PURE__*/ _template("__tests__/tags/probe.marko", $templ
 const $template = "<button>add</button><!><!>";
 const $walks = " b%c";
 const $item_content__if = /*@__PURE__*/ _if("#text/0", "<span>shown</span>");
-const $item_content__s = /*@__PURE__*/ _closure_get("s/9", ($scope) => $item_content__if($scope, $scope._.s ? 0 : 1), 0, "__tests__/tags/child.marko_2_s#1:2/subscribe");
+const $item_content__s = /*@__PURE__*/ _closure_get("s/9", ($scope) => $item_content__if($scope, $scope._.s ? 0 : 1), 0, "__tests__/tags/child.marko/subscribe/s#3");
 const $item_content__setup = $item_content__s;
-const $item_content = /*@__PURE__*/ _content("__tests__/tags/child.marko_2*content", "<!><!><!>", "b%", $item_content__setup);
+const $item_content = /*@__PURE__*/ _content("__tests__/tags/child.marko/content#2", "<!><!><!>", "b%", $item_content__setup);
 const $if_content__s__closure = /*@__PURE__*/ _closure($item_content__s);
 const $if_content__s = /*@__PURE__*/ _const("s", ($scope) => {
 	$get$1($scope["#childScope/1"], $get($scope));
@@ -58,7 +58,7 @@ const $if_content__items = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => {
 	$input_item($scope["#childScope/0"], $item);
 });
 const $items = /*@__PURE__*/ _let("items/6", $if_content__items);
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/child.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, [...$scope.items, $scope.items.length + 1]);
 }));
 function $setup($scope) {
@@ -75,5 +75,5 @@ const $input_show = /*@__PURE__*/ _const("input_show", $if_content__input_show);
 const $get = ($scope) => function() {
 	return "s:" + $scope.s;
 };
-_resumed["__tests__/tags/child.marko_1/get"] = $get;
+_resumed["__tests__/tags/child.marko/fn/$get#0"] = $get;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template, $walks, $setup, $input);

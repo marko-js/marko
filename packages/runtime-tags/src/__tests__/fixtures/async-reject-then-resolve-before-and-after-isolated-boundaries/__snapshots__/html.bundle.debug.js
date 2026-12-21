@@ -13,7 +13,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("Rejected A");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko/content#0");
 	_try($scope0_id, "#text/1", () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
@@ -25,19 +25,19 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope5_id = _scope_id();
 		_html("Rejected B");
-	}, 0, "__tests__/template.marko_5*content");
+	}, 0, "__tests__/template.marko/content#1");
 	_try($scope0_id, "#text/2", () => {
 		_scope_reason();
 		const $scope7_id = _scope_id();
 		_await($scope7_id, "#text/0", resolveAfter("C Value", 2), (v) => {
 			const $scope9_id = _scope_id();
 			_html(`<div>Resolved C: ${_escape(v)}</div><button>Before</button>${_el_mark($scope9_id, "#button/1")}`);
-			_script($scope9_id, "__tests__/template.marko_9");
+			_script($scope9_id, "__tests__/template.marko/effect#3");
 			_scope($scope9_id, {}, "__tests__/template.marko", "24:4");
 		});
 	}, void 0, () => {
 		_scope_reason();
 		const $scope8_id = _scope_id();
 		_html("Rejected C");
-	}, 0, "__tests__/template.marko_8*content");
+	}, 0, "__tests__/template.marko/content#2");
 }, 1);

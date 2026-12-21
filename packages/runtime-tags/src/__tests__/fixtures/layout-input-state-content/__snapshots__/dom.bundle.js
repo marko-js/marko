@@ -9,7 +9,7 @@ const $wrap_content = _content("a0", "<b>shown</b>");
 const $input_open = ($scope, input_open) => $input_show($scope.a, input_open);
 
 // template.marko
-const $Layout_content__setup = _script("b0", ($scope) => _on($scope.a, "click", function() {
+const $Layout_content__setup = _script("b1", ($scope) => _on($scope.a, "click", function() {
 	$open($scope._, !$scope._.b);
 }));
 const $open = /*@__PURE__*/ _let(1, ($scope) => $input_open($scope.a, $scope.b));

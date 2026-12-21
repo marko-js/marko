@@ -25,7 +25,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_prefix = _write_guard($scope0_reason, 0), $wi__input_prefix = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_prefix__closures = /* @__PURE__ */ new Set();
-	keeper_default({ content: _content_resume("a1", () => {
+	keeper_default({ content: _content_resume("a0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		const uid = _id();
@@ -33,9 +33,9 @@ var template_default = _template("a", (input) => {
 		_subscribe($wi__input_prefix && $input_prefix__closures, _scope($scope1_id, {
 			d: $wi__input_prefix && uid,
 			_: _scope_with_id($scope0_id)
-		}), "a0", $wg__input_prefix);
+		}), "a1", $wg__input_prefix);
 	}, $scope0_id) });
-	keeper_default({ content: _content_resume("a3", () => {
+	keeper_default({ content: _content_resume("a2", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		const uid = _id();
@@ -44,7 +44,7 @@ var template_default = _template("a", (input) => {
 			d: $wi__input_prefix && uid,
 			_: _scope_with_id($scope0_id),
 			Cf: $wi__input_prefix && 1
-		}), "a2", $wg__input_prefix);
+		}), "a3", $wg__input_prefix);
 	}, $scope0_id) });
 	_scope($scope0_id, {
 		e: input.prefix,

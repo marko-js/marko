@@ -1,7 +1,7 @@
 // tags/child.marko
 const $template$2 = "<button> </button><a>x</a>";
 const $walks$2 = " D l b";
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input_onToggle();
 }));
 const $setup$2 = $setup__script;
@@ -64,8 +64,8 @@ const $onToggle$1 = ($scope) => function() {
 function $hrefFor(key) {
 	return `#${key}`;
 }
-_resumed["__tests__/tags/parent.marko_1/onToggle"] = $onToggle$1;
-_resumed["__tests__/tags/parent.marko_0/hrefFor"] = $hrefFor;
+_resumed["__tests__/tags/parent.marko/fn/$onToggle#1"] = $onToggle$1;
+_resumed["__tests__/tags/parent.marko/fn/$hrefFor#0"] = $hrefFor;
 var parent_default = /*@__PURE__*/ _template("__tests__/tags/parent.marko", $template$1, "b%c", $setup$1, $input);
 
 // template.marko
@@ -82,5 +82,5 @@ function $setup($scope) {
 const $onToggle = ($scope) => function() {
 	$count($scope, +$scope.count + 1);
 };
-_resumed["__tests__/template.marko_0/onToggle"] = $onToggle;
+_resumed["__tests__/template.marko/fn/$onToggle#0"] = $onToggle;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

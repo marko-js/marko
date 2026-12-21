@@ -12,7 +12,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -33,13 +33,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $if_content__x__closures = new Set();
 			const x = input.note + "!";
 			_html(`<div></div>${_el_mark($scope1_id, "#div/0")}`);
-			_dynamic_tag($scope1_id, "#text/1", input.on ? card_default : "div", {}, _content_resume("__tests__/template.marko_2*content", () => {
+			_dynamic_tag($scope1_id, "#text/1", input.on ? card_default : "div", {}, _content_resume("__tests__/template.marko/content#1", () => {
 				const $scope2_id = _scope_id();
 				const $scope2_reason = _scope_reason();
 				_html(`<em>${_text_mark($scope2_id, "#text/0", x, $wg__input_note)}</em>`);
-				$wi__input_note__OR__input_on && _subscribe($wi__input_note && $if_content__x__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "7:8"), "__tests__/template.marko_2_x#1:2/subscribe", $wg__input_note);
+				$wi__input_note__OR__input_on && _subscribe($wi__input_note && $if_content__x__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "7:8"), "__tests__/template.marko/subscribe/x#2", $wg__input_note);
 			}, $scope1_id), 0, _write_guard($scope0_reason, 4));
-			_script($scope1_id, "__tests__/template.marko_1_x#2");
+			_script($scope1_id, "__tests__/template.marko/effect/x#0");
 			_scope($scope1_id, {
 				x,
 				_: $wi__input_note__OR__input_on && _scope_with_id($scope0_id),

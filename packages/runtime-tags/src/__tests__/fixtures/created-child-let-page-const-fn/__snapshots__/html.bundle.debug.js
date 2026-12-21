@@ -13,7 +13,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const opts = { fn: _resume_scoped(function() {
 		return "f:" + input.label;
-	}, "__tests__/template.marko_0/opts", $scope0_id) };
+	}, "__tests__/template.marko/fn/$opts#0", $scope0_id) };
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();

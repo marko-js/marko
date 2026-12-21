@@ -5,7 +5,7 @@ var template_default = _template("a", (input) => {
 	const $depth__closures = /* @__PURE__ */ new Set();
 	let depth = 1;
 	const label = "node";
-	const Tree = { content: _content("a0", ({ level }) => {
+	const Tree = { content: _content("a1", ({ level }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<span>${_escape(label)}${_escape(level)}</span>`);
@@ -21,11 +21,11 @@ var template_default = _template("a", (input) => {
 		_subscribe($depth__closures, _scope($scope1_id, {
 			f: level,
 			_: _scope_with_id($scope0_id)
-		}), "a1");
+		}), "a2");
 	}, $scope0_id) };
 	_html(`<button>deeper</button>${_el_mark($scope0_id, "a")}`);
 	Tree.content({ level: 1 });
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: depth,
 		d: label,

@@ -26,10 +26,10 @@ const $setup$1 = ($_) => {};
 var barrel_default = /*@__PURE__*/ _template("__tests__/tags/barrel.marko", "", "");
 
 // tags/v:handlers.marko.register-beta.js
-_resumed["__tests__/tags/handlers.marko_0/export/beta"] = beta;
+_resumed["__tests__/tags/handlers.marko/export/beta#1"] = beta;
 
 // tags/v:extras.marko.register-gamma.js
-_resumed["__tests__/tags/extras.marko_0/export/gamma"] = gamma;
+_resumed["__tests__/tags/extras.marko/export/gamma#0"] = gamma;
 
 // template.marko
 const $template = "<button>go</button><div> </div>";
@@ -37,7 +37,7 @@ const $walks = " bD l";
 const $first = /*@__PURE__*/ _let("first/2");
 const $second = /*@__PURE__*/ _let("second/3");
 const $message = /*@__PURE__*/ _let("message/4", ($scope) => _text($scope["#text/1"], $scope.message));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$message($scope, $scope.second($scope.first($scope.message)));
 }));
 function $setup($scope) {

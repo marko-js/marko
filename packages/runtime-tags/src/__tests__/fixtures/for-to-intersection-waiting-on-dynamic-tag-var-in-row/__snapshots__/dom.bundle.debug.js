@@ -27,7 +27,7 @@ const $for_content__l = /*@__PURE__*/ _let("l/4", ($scope) => {
 	$for_content2__l($scope);
 });
 const $for_content__short = /*@__PURE__*/ _let("short/6", $for_content__useChild__OR__short);
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/3"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	$for_content__short($scope, true);
 	$for_content__l($scope, [{ name: "z" }]);
 }));
@@ -44,7 +44,7 @@ const $for_content__setup = ($scope) => {
 const $for_content__for = /*@__PURE__*/ _for_to_unkeyed("#text/2", "<span> </span>", "D ", $for_content2__setup);
 const $for_content__l_length__OR__r = /*@__PURE__*/ _or(9, ($scope) => $for_content__for($scope, [$scope.r ? 0 : $scope.l_length - 1]), 1, "#scopeOffset/1");
 const $for_content__l_length = /*@__PURE__*/ _const("l_length", $for_content__l_length__OR__r);
-const $for_content__r = _var_resume("__tests__/template.marko_1_r#8/var", /*@__PURE__*/ _const("r", $for_content__l_length__OR__r));
+const $for_content__r = _var_resume("__tests__/template.marko/var/r#0", /*@__PURE__*/ _const("r", $for_content__l_length__OR__r));
 const $useChild = /*@__PURE__*/ _let("useChild/1");
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<!><!><!><button>go</button>", "b1b%b ", $for_content__setup);
 function $setup($scope) {

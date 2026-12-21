@@ -22,7 +22,7 @@ var static_child_default = /*@__PURE__*/ _template("__tests__/tags/static-child.
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1) => `${_w0}${_w1}<button class=inc>inc</button>`)($template$2, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => `/${_w0}&/${_w1}& b`)($walks$2, "b");
-const $item_content = /*@__PURE__*/ _content("__tests__/template.marko_7*content", "item");
+const $item_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "item");
 const $n = /*@__PURE__*/ _let("n/3", ($scope) => {
 	let $item;
 	if ($scope.n) {
@@ -30,7 +30,7 @@ const $n = /*@__PURE__*/ _let("n/3", ($scope) => {
 	}
 	$input_item($scope["#childScope/0"], $item);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

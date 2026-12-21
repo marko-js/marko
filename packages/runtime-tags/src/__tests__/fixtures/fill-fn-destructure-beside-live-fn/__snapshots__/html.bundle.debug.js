@@ -10,8 +10,8 @@ var card_default = _template("__tests__/tags/card/index.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_title = _write_guard($scope0_reason, 0), $wi__input_title = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const [fmt] = [_resume_scoped((s) => s + ":" + input.title, "__tests__/template.marko_0/fmt", $scope0_id)];
-	const tag = _resume_scoped((s) => s + "#" + input.title, "__tests__/template.marko_0/tag", $scope0_id);
+	const [fmt] = [_resume_scoped((s) => s + ":" + input.title, "__tests__/template.marko/fn/$fmt#0", $scope0_id)];
+	const tag = _resume_scoped((s) => s + "#" + input.title, "__tests__/template.marko/fn/$tag#1", $scope0_id);
 	let show = true;
 	_html("<main>");
 	_if(() => {
@@ -31,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0");
 	_html(`<button>t</button>${_el_mark($scope0_id, "#button/1")}</main>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#2");
 	_scope($scope0_id, {
 		input_title: input.title,
 		fmt,

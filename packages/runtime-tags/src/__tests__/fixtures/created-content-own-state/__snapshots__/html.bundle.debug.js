@@ -24,16 +24,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	wrap_default({
 		show: input.show,
-		content: _content_resume("__tests__/template.marko_1*content", () => {
+		content: _content_resume("__tests__/template.marko/content#0", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			let c = 0;
 			_html(`<button>${_text_mark($scope1_id, "#text/1", c)} ${_text_mark($scope1_id, "#text/2", input.id, _write_guard($scope0_reason, 2) * 2)}</button>${_el_mark($scope1_id, "#button/0")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#1");
 			_subscribe($wi__input_id && $input_id__closures, _scope($scope1_id, {
 				c,
 				_: $wi__input_show__OR__input_id && _scope_with_id($scope0_id)
-			}, "__tests__/template.marko", "1:2", { c: "2:8" }), "__tests__/template.marko_1_input_id#0:4/subscribe");
+			}, "__tests__/template.marko", "1:2", { c: "2:8" }), "__tests__/template.marko/subscribe/input_id#2");
 		}, $scope0_id)
 	});
 	$wi__input_show__OR__input_id && _scope($scope0_id, {

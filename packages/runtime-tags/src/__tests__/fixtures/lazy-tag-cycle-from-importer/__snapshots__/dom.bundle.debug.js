@@ -18,7 +18,7 @@ const $if_content__setup = ($scope) => {
 	$load_B_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 };
 const $n = /*@__PURE__*/ _let("n/7", ($scope) => _text($scope["#text/2"], $scope.n));
-const $setup__script = _script("__tests__/a.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/a.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {
@@ -41,7 +41,7 @@ const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $if_content__input_depth = /*@__PURE__*/ _if_closure("#text/3", 0, ($scope) => $if_content__dynamicTag($scope, a_default, ($_) => ({ depth: $scope._.input_depth - 1 })));
 const $if_content__setup = $if_content__input_depth;
 const $n = /*@__PURE__*/ _let("n/7", ($scope) => _text($scope["#text/2"], $scope.n));
-const $setup__script = _script("__tests__/b.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/b.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

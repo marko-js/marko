@@ -27,7 +27,6 @@ import {
 import {
   addStatement,
   buildSignalFn,
-  getResumeRegistryId,
   getSignal,
   initValue,
   signalHasWork,
@@ -113,7 +112,7 @@ export default {
               ]);
             } else {
               const registerReason = childSection.rendererReason;
-              const registryId = getResumeRegistryId(childSection, "content");
+              const registryId = childSection.contentId!;
               const objProps: t.ObjectExpression["properties"] = [];
               forEach(childSection.localClosures, (closure) => {
                 const closureSignal = getSignal(childSection, closure);

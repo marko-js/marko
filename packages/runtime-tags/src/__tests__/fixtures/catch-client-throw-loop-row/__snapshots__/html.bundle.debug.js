@@ -13,17 +13,17 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope2_id = _scope_id();
 			let n = 0;
 			_html(`<button>${_text_mark($scope2_id, "#text/1", item.fail ? boom() : item.id, $wg__input_items)}${_text_mark($scope2_id, "#text/2", n ? boom() : "", 2)}</button>${_el_mark($scope2_id, "#button/0")}`);
-			_script($scope2_id, "__tests__/template.marko_2");
+			_script($scope2_id, "__tests__/template.marko/effect#0");
 			_subscribe($wi__input_items && $for_content__item_fail__closures, _scope($scope2_id, {
 				n,
 				_: $wi__input_items && _scope_with_id($scope1_id)
-			}, "__tests__/template.marko", "5:4", { n: "6:10" }), "__tests__/template.marko_2_item_fail#1:3/subscribe");
+			}, "__tests__/template.marko", "5:4", { n: "6:10" }), "__tests__/template.marko/subscribe/item_fail#1");
 		}, void 0, (err) => {
 			const $scope3_reason = _scope_reason();
 			const $scope3_id = _scope_id();
 			_html(`<b>${_text_mark($scope3_id, "#text/0", err.message, _write_guard($scope3_reason, 0))}</b>`);
 			_write_if($scope3_reason, 0) && _scope($scope3_id, {}, "__tests__/template.marko", "8:6");
-		}, 0, "__tests__/template.marko_3*content");
+		}, 0, "__tests__/template.marko/content#2");
 		$wi__input_items && _scope($scope1_id, { "ClosureScopes:item_fail/5": $for_content__item_fail__closures }, "__tests__/template.marko", "4:2");
 	}, "id", $scope0_id, "#text/0", $wg__input_items, $wg__input_items);
 	$wi__input_items && _scope($scope0_id, {}, "__tests__/template.marko", 0);

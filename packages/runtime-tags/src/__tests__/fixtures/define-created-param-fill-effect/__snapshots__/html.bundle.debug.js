@@ -3,7 +3,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	let o = true;
-	const Panel = { content: _content("__tests__/template.marko_2*content", ({ isOpen, label }) => {
+	const Panel = { content: _content("__tests__/template.marko/content#1", ({ isOpen, label }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_if(() => {
@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope2_id, "#text/0", 1, 1, 0, 0, 1);
-		_script($scope2_id, "__tests__/template.marko_2_label#4");
+		_script($scope2_id, "__tests__/template.marko/effect/label#2");
 		_scope($scope2_id, { label }, "__tests__/template.marko", "2:2", { label: "2:25" });
 	}, $scope0_id) };
 	_if(() => {
@@ -34,7 +34,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0", 1, _write_guard($scope0_reason, 0));
 	_html(`<button id=t>toggle</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: _write_if($scope0_reason, 0) && input.label,
 		o

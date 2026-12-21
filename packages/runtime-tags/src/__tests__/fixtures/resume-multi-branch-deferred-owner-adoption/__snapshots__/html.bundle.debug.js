@@ -6,7 +6,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			_html(`<span>${_text_mark($scope1_id, "#text/0", input.item, $wg__input_item)}</span>`);
-			_script($scope1_id, "__tests__/tags/child.marko_1_input#0:2", $wg__input_item);
+			_script($scope1_id, "__tests__/tags/child.marko/effect/input#0", $wg__input_item);
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/child.marko", "1:2");
 			$wg__input_item || _resume_branch($scope1_id);
 			return 0;
@@ -25,7 +25,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const log = _el($scope0_id, "__tests__/template.marko_0_#div#2");
+	const log = _el($scope0_id, "__tests__/template.marko/getter/log#0");
 	let items = ["first", "second"];
 	let show = false;
 	_html(`<button id=show>show</button>${_el_mark($scope0_id, "#button/0")}<button id=clear>clear</button>${_el_mark($scope0_id, "#button/1")}<div></div>${_el_mark($scope0_id, "#div/2")}`);
@@ -45,6 +45,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			"#childScope/0": _existing_scope($childScope)
 		}, "__tests__/template.marko", "7:2", { item: "7:6" });
 	}, 0, $scope0_id, "#text/3", 1, 1, 0, 0, 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, { show }, "__tests__/template.marko", 0, { show: "2:6" });
 }, 1);

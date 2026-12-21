@@ -34,7 +34,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<button id=add>add</button>${_el_mark($scope0_id, "#button/0")}<button id=mode>mode</button>${_el_mark($scope0_id, "#button/1")}`);
 	let $item;
 	if (true) {
-		forUntil(3, 0, 1, (i) => $item = attrTags($item, { content: _content("__tests__/template.marko_1*content", () => {
+		forUntil(3, 0, 1, (i) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#1", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`static ${_text_mark($scope1_id, "#text/0", i, _write_guard($scope1_reason, 0) * 2)}`);
@@ -45,7 +45,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	let $item2;
 	if (mode === 0) {
-		forUntil(count, 0, 1, (i) => $item2 = attrTags($item2, { content: _content("__tests__/template.marko_2*content", () => {
+		forUntil(count, 0, 1, (i) => $item2 = attrTags($item2, { content: _content("__tests__/template.marko/content#2", () => {
 			const $scope2_reason = _scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`if ${_text_mark($scope2_id, "#text/0", i, _write_guard($scope2_reason, 0) * 2)}`);
@@ -57,7 +57,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	let $item3;
 	if (mode === 0) {} else if (mode === 1) {
-		forUntil(count, 0, 1, (i) => $item3 = attrTags($item3, { content: _content("__tests__/template.marko_3*content", () => {
+		forUntil(count, 0, 1, (i) => $item3 = attrTags($item3, { content: _content("__tests__/template.marko/content#3", () => {
 			const $scope3_reason = _scope_reason();
 			const $scope3_id = _scope_id();
 			_html(`else-if ${_text_mark($scope3_id, "#text/0", i, _write_guard($scope3_reason, 0) * 2)}`);
@@ -70,7 +70,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let $item4;
 	if (mode !== 2) {} else {
 		if (count) {
-			forUntil(count, 0, 1, (i) => $item4 = attrTags($item4, { content: _content("__tests__/template.marko_4*content", () => {
+			forUntil(count, 0, 1, (i) => $item4 = attrTags($item4, { content: _content("__tests__/template.marko/content#4", () => {
 				const $scope4_reason = _scope_reason();
 				const $scope4_id = _scope_id();
 				_html(`else ${_text_mark($scope4_id, "#text/0", i, _write_guard($scope4_reason, 0) * 2)}`);
@@ -84,7 +84,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let $item5;
 	forUntil(count, 0, 1, (j) => {
 		if (j % 2 === mode % 2) {
-			$item5 = attrTags($item5, { content: _content("__tests__/template.marko_5*content", () => {
+			$item5 = attrTags($item5, { content: _content("__tests__/template.marko/content#5", () => {
 				const $scope5_reason = _scope_reason();
 				const $scope5_id = _scope_id();
 				_html(`for-if ${_text_mark($scope5_id, "#text/0", j, _write_guard($scope5_reason, 0) * 2)}`);
@@ -100,7 +100,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	if (mode === 0) {
 		$label = attrTag({ text: "zero" });
 	} else {
-		forUntil(count, 0, 1, (i) => $item6 = attrTags($item6, { content: _content("__tests__/template.marko_6*content", () => {
+		forUntil(count, 0, 1, (i) => $item6 = attrTags($item6, { content: _content("__tests__/template.marko/content#6", () => {
 			const $scope6_reason = _scope_reason();
 			const $scope6_id = _scope_id();
 			_html(`labeled ${_text_mark($scope6_id, "#text/0", i, _write_guard($scope6_reason, 0) * 2)}`);
@@ -112,7 +112,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		label: $label,
 		item: $item6
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		mode,

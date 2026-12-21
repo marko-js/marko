@@ -9,7 +9,7 @@ var styled_default = _template("__tests__/tags/styled.marko", (input) => {
 		nonce: $global().cspNonce,
 		...input.attrs
 	}, "#style/1", $scope0_id, "style")}>.e { color: teal }</style>${_el_mark($scope0_id, "#style/1")}`);
-	_script($scope0_id, "__tests__/tags/styled.marko_0_input_attrs#4");
+	_script($scope0_id, "__tests__/tags/styled.marko/effect/input_attrs#0");
 	_scope($scope0_id, {}, "__tests__/tags/styled.marko", 0, {
 		"EventAttributes:#script/0": ["...input.attrs", "1:17"],
 		"EventAttributes:#style/1": ["...input.attrs", "2:16"]
@@ -31,6 +31,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { input_attrs: input.attrs }, "__tests__/template.marko", 0, { input_attrs: ["input.attrs"] });
 }, 1);

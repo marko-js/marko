@@ -6,15 +6,15 @@ var shape_default = _template("__tests__/tags/shape.marko", (input) => {
 	let n = 0;
 	const f = _resume_scoped(function() {
 		return input.a;
-	}, "__tests__/tags/shape.marko_0/f", $scope0_id);
-	const D = { content: _content("__tests__/tags/shape.marko_1*content", ({ on }) => {
+	}, "__tests__/tags/shape.marko/fn/$f#0", $scope0_id);
+	const D = { content: _content("__tests__/tags/shape.marko/content#2", ({ on }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason(), $wg__on = _write_guard($scope1_reason, 0), $wi__on = _write_if($scope1_reason, 0);
 		_if(() => {
 			if (on) {
 				const $scope2_id = _scope_id();
 				_html(`<span>${_text_mark($scope2_id, "#text/0", f(), $wg__input_a)}</span>`);
-				($wi__input_a || $wi__on) && _subscribe($wi__input_a && $f2__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/shape.marko", "2:52"), "__tests__/tags/shape.marko_2_f#0:10/subscribe", $wg__input_a);
+				($wi__input_a || $wi__on) && _subscribe($wi__input_a && $f2__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/shape.marko", "2:52"), "__tests__/tags/shape.marko/subscribe/f#3", $wg__input_a);
 				return 0;
 			}
 		}, $scope1_id, "#text/0", $wg__on, $wg__on, 0, 0, 1);
@@ -27,7 +27,7 @@ var shape_default = _template("__tests__/tags/shape.marko", (input) => {
 	const $childScope2 = _peek_scope_id();
 	D.content({ on: input.y });
 	_html(`<button>${_text_mark($scope0_id, "#text/3", n)}</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/tags/shape.marko_0");
+	_script($scope0_id, "__tests__/tags/shape.marko/effect#1");
 	_scope($scope0_id, {
 		input_a: $wi__input_x__OR__input_y && input.a,
 		n,

@@ -9,7 +9,7 @@ const $input_a = /*@__PURE__*/ _const("input_a", $input_a__OR__input_b);
 const $input_b = /*@__PURE__*/ _const("input_b", $input_a__OR__input_b);
 const $if = /*@__PURE__*/ _if("#text/0", "<p> </p>", "D ", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/8", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {
@@ -21,5 +21,5 @@ const $input = ($scope, input) => {
 	$input_b($scope, input.b);
 };
 const $fmt = ($scope) => () => $scope.input_a + ":" + $scope.input_b;
-_resumed["__tests__/template.marko_0/fmt"] = $fmt;
+_resumed["__tests__/template.marko/fn/$fmt#0"] = $fmt;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

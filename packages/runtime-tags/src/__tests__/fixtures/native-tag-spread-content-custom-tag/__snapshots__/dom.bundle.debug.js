@@ -2,7 +2,7 @@
 const $template$2 = "<button></button>";
 const $walks$2 = " b";
 const $setup$2 = ($_) => {};
-const $input__script = _script("__tests__/tags/btn.marko_0_input#2", ($scope) => _attrs_script($scope, "#button/0"));
+const $input__script = _script("__tests__/tags/btn.marko/effect/input#0", ($scope) => _attrs_script($scope, "#button/0"));
 const $input$1 = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs_content($scope, "#button/0", $scope.input);
 	$input__script($scope);
@@ -25,10 +25,10 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
-const $item_content2 = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "Two");
-const $item_content__count = /*@__PURE__*/ _closure_get("count/2", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko_1_count#0:1/subscribe");
+const $item_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#3", "Two");
+const $item_content__count = /*@__PURE__*/ _closure_get("count/2", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#2");
 const $item_content__setup = $item_content__count;
-const $item_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "One <!>", "b%", $item_content__setup);
+const $item_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "One <!>", "b%", $item_content__setup);
 const $count__closure = /*@__PURE__*/ _closure($item_content__count);
 const $count = /*@__PURE__*/ _let("count/1", ($scope) => {
 	$input_item($scope["#childScope/0"], attrTags(attrTag({
@@ -43,5 +43,5 @@ function $setup($scope) {
 const $onClick = ($scope) => function() {
 	$count($scope, +$scope.count + 1);
 };
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$onClick#0"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

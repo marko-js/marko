@@ -11,7 +11,7 @@ const $template = $template$1;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D l");
 const $x_getter = /*@__PURE__*/ _hoist("x");
 const $x = /*@__PURE__*/ _const("x", ($scope) => _debug_assert_hoist($scope.x));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => $x_getter($scope)());
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => $x_getter($scope)());
 function $setup($scope) {
 	$input_fn($scope["#childScope/0"], () => $x_getter($scope)());
 	$x($scope, 1);

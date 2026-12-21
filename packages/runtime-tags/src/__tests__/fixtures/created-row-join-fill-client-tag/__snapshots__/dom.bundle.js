@@ -13,20 +13,20 @@ _resumed.b0 = $valueChange;
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><button>+</button>`)("");
 const $walks = /*@__PURE__*/ ((_w0) => `0${_w0}&b%b b`)("");
 const $if_content__input_settled__OR__bounty__OR__t = /*@__PURE__*/ _or(1, ($scope) => _text($scope.a, $scope._.c + $scope._._.j + $scope._._.i), 2);
-const $if_content__input_settled = /*@__PURE__*/ _closure_get(11, $if_content__input_settled__OR__bounty__OR__t, ($scope) => $scope._._, "c1");
+const $if_content__input_settled = /*@__PURE__*/ _closure_get(11, $if_content__input_settled__OR__bounty__OR__t, ($scope) => $scope._._, "c2");
 const $if_content__setup$1 = ($scope) => {
 	$if_content__input_settled($scope);
 	$if_content__bounty($scope);
 	$if_content__t._($scope);
 };
-const $if_content__bounty = /*@__PURE__*/ _closure_get(12, $if_content__input_settled__OR__bounty__OR__t, ($scope) => $scope._._, "c2");
+const $if_content__bounty = /*@__PURE__*/ _closure_get(12, $if_content__input_settled__OR__bounty__OR__t, ($scope) => $scope._._, "c3");
 const $if_content__t = /*@__PURE__*/ _if_closure(0, 0, $if_content__input_settled__OR__bounty__OR__t);
 const $for_content__if = /*@__PURE__*/ _if(0, "<span> </span>", "D ", $if_content__setup$1);
 const $for_content__input_type = /*@__PURE__*/ _for_closure(2, ($scope) => $for_content__if($scope, $scope._.h ? 0 : 1), 10);
 const $for_content__setup = $for_content__input_type;
 const $for_content__$params = /* @__PURE__ */ _const(2, $if_content__t);
 const $bounty = _var_resume("c0", /*@__PURE__*/ _const(9, /* @__PURE__ */ _closure($if_content__bounty)));
-const $setup__script$1 = _script("c3", ($scope) => _on($scope.d, "click", function() {
+const $setup__script$1 = _script("c1", ($scope) => _on($scope.d, "click", function() {
 	_var_change($scope.a, +$scope.j + 1);
 }));
 function $setup($scope) {

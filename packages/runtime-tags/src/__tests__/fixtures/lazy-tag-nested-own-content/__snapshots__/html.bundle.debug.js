@@ -5,7 +5,7 @@ var press_button_default = _template("__tests__/tags/press-button.marko", (input
 	_html("<button>");
 	_dynamic_tag($scope0_id, "#text/1", input.content, {}, 0, 0, _write_guard($scope0_reason, 0));
 	_html(`</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/press-button.marko_0_input_onPress#4");
+	_script($scope0_id, "__tests__/tags/press-button.marko/effect/input_onPress#0");
 	_scope($scope0_id, { input_onPress: input.onPress }, "__tests__/tags/press-button.marko", 0, { input_onPress: ["input.onPress"] });
 });
 
@@ -32,12 +32,12 @@ var grand_child_default = _template("__tests__/grand-child.marko", (input) => {
 	press_button_default({
 		onPress: _resume_scoped(function() {
 			count++;
-		}, "__tests__/grand-child.marko_0/onPress", $scope0_id),
-		content: _content("__tests__/grand-child.marko_1*content", () => {
+		}, "__tests__/grand-child.marko/fn/$onPress#0", $scope0_id),
+		content: _content("__tests__/grand-child.marko/content#2", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`count:${_text_mark($scope1_id, "#text/0", count, 2)}`);
-			_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/grand-child.marko", "2:2"), "__tests__/grand-child.marko_1_count#0:2/subscribe");
+			_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/grand-child.marko", "2:2"), "__tests__/grand-child.marko/subscribe/count#3");
 		}, $scope0_id)
 	});
 	_set_scope_reason(2);
@@ -45,8 +45,8 @@ var grand_child_default = _template("__tests__/grand-child.marko", (input) => {
 	forOf([10], (step) => $button = attrTags($button, {
 		onPress: _resume_locals(function() {
 			count += step;
-		}, "__tests__/grand-child.marko_0/onPress2", { "step/7": step }, $scope0_id),
-		content: _content("__tests__/grand-child.marko_2*content", () => {
+		}, "__tests__/grand-child.marko/fn/$onPress2#1", { "step/7": step }, $scope0_id),
+		content: _content("__tests__/grand-child.marko/content#4", () => {
 			const $scope2_reason = _scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`add ${_text_mark($scope2_id, "#text/0", step, _write_guard($scope2_reason, 0) * 2)}`);

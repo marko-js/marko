@@ -16,7 +16,7 @@ var tags_layout_default = _template("__tests__/components/tags-layout.marko", (i
 	_html("</div><span id=inner>");
 	_dynamic_tag($scope0_id, "#text/2", inner.content, {}, 0, 0, _write_guard($scope0_reason, 0));
 	_html("</span>");
-	_script($scope0_id, "__tests__/components/tags-layout.marko_0_stuff#10");
+	_script($scope0_id, "__tests__/components/tags-layout.marko/effect/stuff#0");
 	_scope($scope0_id, {}, "__tests__/components/tags-layout.marko", 0, { "EventAttributes:#div/0": ["...stuff", "3:21"] });
 });
 

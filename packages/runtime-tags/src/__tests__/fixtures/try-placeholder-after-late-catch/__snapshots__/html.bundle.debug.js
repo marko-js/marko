@@ -14,14 +14,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_html(`<b>${_text_mark($scope5_id, "#text/0", v, $wg__input_a)}</b>`);
 			$wi__input_a && _scope($scope5_id, {}, "__tests__/template.marko", "3:6");
 		}, $wg__input_a);
-		$wi__input_a && _subscribe($input_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:4"), "__tests__/template.marko_1_input_a#0:4/subscribe", 0);
+		$wi__input_a && _subscribe($input_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:4"), "__tests__/template.marko/subscribe/input_a#0", 0);
 		$wi__input_a && _resume_branch($scope1_id);
 	}, void 0, (err) => {
 		const $scope4_reason = _scope_reason();
 		const $scope4_id = _scope_id();
 		_html(`<em>${_text_mark($scope4_id, "#text/0", err.message, _write_guard($scope4_reason, 0))}</em>`);
 		_write_if($scope4_reason, 0) && _scope($scope4_id, {}, "__tests__/template.marko", "6:6");
-	}, 0, "__tests__/template.marko_4*content");
+	}, 0, "__tests__/template.marko/content#3");
 	_await($scope0_id, "#text/1", input.x, (x) => {
 		const $scope2_id = _scope_id();
 		_await($scope2_id, "#text/0", input.c, (c) => {
@@ -37,14 +37,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_html(`<span>${_text_mark($scope8_id, "#text/0", d, $wg__input_d)}</span>`);
 				$wi__input_d && _scope($scope8_id, {}, "__tests__/template.marko", "15:8");
 			}, $wg__input_d);
-			$wi__input_d && _subscribe($input_d__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "14:6"), "__tests__/template.marko_3_input_d#0:7/subscribe", 0);
+			$wi__input_d && _subscribe($input_d__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "14:6"), "__tests__/template.marko/subscribe/input_d#2", 0);
 			$wi__input_d && _resume_branch($scope3_id);
 		}, () => {
 			_scope_reason();
 			const $scope7_id = _scope_id();
 			_html("<i>loading</i>");
-		}, void 0, "__tests__/template.marko_7*content");
-		$wi__input_c__OR__input_d && _subscribe($wi__input_c && $input_c__closures, _scope($scope2_id, {}, "__tests__/template.marko", "10:4"), "__tests__/template.marko_2_input_c#0:6/subscribe", 0);
+		}, void 0, "__tests__/template.marko/content#4");
+		$wi__input_c__OR__input_d && _subscribe($wi__input_c && $input_c__closures, _scope($scope2_id, {}, "__tests__/template.marko", "10:4"), "__tests__/template.marko/subscribe/input_c#1", 0);
 		$wi__input_c__OR__input_d && $wg__input_c && _resume_branch($scope2_id);
 	}, _write_guard($scope0_reason, 0));
 	_html("</main>");

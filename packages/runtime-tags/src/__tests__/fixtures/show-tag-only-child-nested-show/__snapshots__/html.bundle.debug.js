@@ -10,7 +10,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<p>${_text_mark($scope0_id, "#text/2", n)}</p>`);
 	_show_end($scope0_id, "#text/3", visible, 1, 0, 0, 1);
 	_show_end($scope0_id, "#section/1", visible, 1, 1, "</section>");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		visible,
 		n

@@ -5,7 +5,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let x = 1;
 	let direction = void 0;
 	_html(`<button class=up>up</button>${_el_mark($scope0_id, "#button/0")}<button class=down>down</button>${_el_mark($scope0_id, "#button/1")}<button class=change>${_text_mark($scope0_id, "#text/3", x)}</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		x,
 		direction

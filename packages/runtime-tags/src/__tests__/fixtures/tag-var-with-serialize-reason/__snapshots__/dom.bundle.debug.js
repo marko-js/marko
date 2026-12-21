@@ -16,7 +16,7 @@ const $count = /*@__PURE__*/ _let("count/4", ($scope) => {
 	_text($scope["#text/1"], $scope.count);
 	$input_value($scope["#childScope/2"], $scope.count);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -25,5 +25,5 @@ function $setup($scope) {
 	$count($scope, 1);
 	$setup__script($scope);
 }
-const $x = _var_resume("__tests__/template.marko_0_x#6/var", ($scope, x) => {});
+const $x = _var_resume("__tests__/template.marko/var/x#0", ($scope, x) => {});
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

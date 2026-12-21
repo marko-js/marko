@@ -21,7 +21,7 @@ var template_default = _template("a", (input) => {
 		const $scope4_id = _scope_id();
 		_html(`<em>${_text_mark($scope4_id, "a", err.message, _write_guard($scope4_reason, 0))}</em>`);
 		_write_if($scope4_reason, 0) && _scope($scope4_id, {});
-	}, 0, "a1");
+	}, 0, "a3");
 	_await($scope0_id, "b", input.x, (x) => {
 		const $scope2_id = _scope_id();
 		_await($scope2_id, "a", input.c, (c) => {
@@ -43,8 +43,8 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("<i>loading</i>");
-		}, void 0, "a3");
-		$wi__input_c__OR__input_d && _subscribe($wi__input_c && $input_c__closures, _scope($scope2_id, {}), "a4", 0);
+		}, void 0, "a4");
+		$wi__input_c__OR__input_d && _subscribe($wi__input_c && $input_c__closures, _scope($scope2_id, {}), "a1", 0);
 		$wi__input_c__OR__input_d && $wg__input_c && _resume_branch($scope2_id);
 	}, _write_guard($scope0_reason, 0));
 	_html("</main>");

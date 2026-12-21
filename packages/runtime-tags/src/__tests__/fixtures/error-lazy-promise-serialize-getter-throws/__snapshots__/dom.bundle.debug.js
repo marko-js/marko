@@ -10,7 +10,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 // child.marko
 const $template = "";
 const $walks = "";
-const $promise__script = _script("__tests__/child.marko_0_promise#0", ($scope) => (async () => {
+const $promise__script = _script("__tests__/child.marko/effect/promise#0", ($scope) => (async () => {
 	console.log(await $scope.promise);
 })());
 const $promise = /*@__PURE__*/ _const("promise", $promise__script);

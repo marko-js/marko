@@ -2,10 +2,10 @@
 const $template = "<button> </button><!><!>";
 const $walks = " D l%c";
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "loading");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#2", "loading");
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<div> </div>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
-const $try_content__value = /*@__PURE__*/ _closure_get("value/4", ($scope) => $try_content__await_promise($scope, resolveAfter($scope._.value, 1)), 0, "__tests__/template.marko_1_value#0:3/subscribe");
+const $try_content__value = /*@__PURE__*/ _closure_get("value/4", ($scope) => $try_content__await_promise($scope, resolveAfter($scope._.value, 1)), 0, "__tests__/template.marko/subscribe/value#1");
 const $try_content__setup = ($scope) => {
 	$try_content__value($scope);
 	$await_content($scope);
@@ -16,7 +16,7 @@ const $value = /*@__PURE__*/ _let("value/3", ($scope) => {
 	$value__closure($scope);
 });
 const $try = /*@__PURE__*/ _try("#text/2", "<!><!><!>", "b%", $try_content__setup, $placeholder_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$value($scope, +$scope.value + 1);
 }));
 function $setup($scope) {

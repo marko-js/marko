@@ -9,7 +9,7 @@ const $results = /*@__PURE__*/ _let("results/5", ($scope) => {
 	$results_length($scope, $scope.results?.length);
 	$for($scope, [$scope.results]);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$open($scope, !$scope.open);
 	});

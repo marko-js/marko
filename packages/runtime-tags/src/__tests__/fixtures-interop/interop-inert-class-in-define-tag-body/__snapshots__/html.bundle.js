@@ -16,11 +16,11 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button id=tags>${_text_mark($scope0_id, "b", count)}</button>${_el_mark($scope0_id, "a")}`);
-	({ content: _content("a0", () => {
+	({ content: _content("a1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_dynamic_tag($scope1_id, "a", _marko_template, { value: "Hello World" }, 0, 0, 0);
 	}, $scope0_id) }).content({});
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { d: count });
 }, 1);

@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<!><!><span> </span>";
 const $walks = "b%bD l";
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/0"], "click", function() {
 	$last($scope._, $scope.fn());
 }));
 const $for_content__setup = $for_content__setup__script;
@@ -19,6 +19,6 @@ function $of2() {
 function $of() {
 	return "a";
 }
-_resumed["__tests__/template.marko_0/of2"] = $of2;
-_resumed["__tests__/template.marko_0/of"] = $of;
+_resumed["__tests__/template.marko/fn/$of2#1"] = $of2;
+_resumed["__tests__/template.marko/fn/$of#0"] = $of;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

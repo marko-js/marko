@@ -26,7 +26,7 @@ var template_default = _template("a", (input) => {
 			_html(_text_mark($scope3_id, "a", v, $wg__input_promise));
 			$wi__input_promise && _scope($scope3_id, {});
 		}, $wg__input_promise);
-		$wi__input_promise && _subscribe($input_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a2", 0);
+		$wi__input_promise && _subscribe($input_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a3", 0);
 		$wi__input_promise && _resume_branch($scope2_id);
 	}, () => {
 		_scope_reason();
@@ -38,9 +38,9 @@ var template_default = _template("a", (input) => {
 		_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			a: $wi__input_label && _existing_scope($childScope)
-		}), "a1", 0);
+		}), "a2", 0);
 		_write_guard($scope0_reason, 0) && _resume_branch($scope1_id);
-	}, void 0, "a3");
+	}, void 0, "a1");
 	_scope($scope0_id, {
 		d: input.label,
 		f: $wi__input_label && $input_label__closures,

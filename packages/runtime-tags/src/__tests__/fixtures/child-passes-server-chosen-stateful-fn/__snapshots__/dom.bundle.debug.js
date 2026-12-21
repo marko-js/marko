@@ -2,7 +2,7 @@
 const $template$2 = "<output></output>";
 const $walks$2 = " b";
 const $setup$2 = ($_) => {};
-const $input__script = _script("__tests__/tags/label-view.marko_0_input#2", ($scope) => {
+const $input__script = _script("__tests__/tags/label-view.marko/effect/input#0", ($scope) => {
 	_debug_el_read($scope["#output/0"]).textContent = $scope.input.get();
 	console.log("run", $scope.input.get());
 });
@@ -24,7 +24,7 @@ const $input_upper__OR__up__OR__low = /*@__PURE__*/ _or(10, ($scope) => $input_g
 const $up2 = /*@__PURE__*/ _const("up", $input_upper__OR__up__OR__low);
 const $input_title__OR__n = /*@__PURE__*/ _or(7, ($scope) => $up2($scope, $up($scope)));
 const $n = /*@__PURE__*/ _let("n/6", $input_title__OR__n);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/1"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {
@@ -43,6 +43,6 @@ const $input = ($scope, input) => {
 };
 const $up = ($scope) => () => "U" + $scope.input_title + $scope.n;
 const $low = ($scope) => () => "l" + $scope.input_title;
-_resumed["__tests__/template.marko_0/up"] = $up;
-_resumed["__tests__/template.marko_0/low"] = $low;
+_resumed["__tests__/template.marko/fn/$up#0"] = $up;
+_resumed["__tests__/template.marko/fn/$low#1"] = $low;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

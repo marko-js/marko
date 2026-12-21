@@ -2,7 +2,7 @@
 const $template = "<button class=child> </button>";
 const $walks = " D l";
 const $count = /*@__PURE__*/ _let("count/5", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, $scope.count + Object.keys($scope.input_shared).length);
 }));
 function $setup($scope) {
@@ -21,7 +21,7 @@ let $load_Child_tag_input_shared = /*@__PURE__*/ _load_signal(($_) => import("./
 const $await_content3__$params = ($scope, c) => _text($scope["#text/0"], c);
 const $placeholder_content3__shared = /*@__PURE__*/ _const("shared", ($scope) => $load_Child_tag_input_shared($scope["#childScope/1"], $scope.shared));
 const $placeholder_content3__count = /*@__PURE__*/ _let("count/5", ($scope) => _text($scope["#text/3"], $scope.count));
-const $placeholder_content3__setup__script = _script("__tests__/template.marko_8", ($scope) => _on($scope["#button/2"], "click", function() {
+const $placeholder_content3__setup__script = _script("__tests__/template.marko/effect#3", ($scope) => _on($scope["#button/2"], "click", function() {
 	$placeholder_content3__count($scope, $scope.count + Object.keys($scope.shared).length);
 }));
 const $placeholder_content3__setup = ($scope) => {
@@ -30,7 +30,7 @@ const $placeholder_content3__setup = ($scope) => {
 	$placeholder_content3__count($scope, 0);
 	$placeholder_content3__setup__script($scope);
 };
-const $placeholder_content3 = _content_resume("__tests__/template.marko_8*content", "<!><!><button class=placeholder> </button>", "b%/&b D ", $placeholder_content3__setup);
+const $placeholder_content3 = _content_resume("__tests__/template.marko/content#2", "<!><!><button class=placeholder> </button>", "b%/&b D ", $placeholder_content3__setup);
 const $await_content3 = /*@__PURE__*/ _await_content("#text/0", " ", " ");
 const $try_content3__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content3__$params);
 const $try_content3__setup = ($scope) => {
@@ -40,7 +40,7 @@ const $try_content3__setup = ($scope) => {
 const $await_content2__try = /*@__PURE__*/ _try("#text/1", "<!><!><!>", "b%", $try_content3__setup, $placeholder_content3);
 const $await_content2__setup = $await_content2__try;
 const $await_content2__$params = ($scope, b) => _text($scope["#text/0"], b);
-const $placeholder_content2 = _content_resume("__tests__/template.marko_5*content", "middle");
+const $placeholder_content2 = _content_resume("__tests__/template.marko/content#1", "middle");
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<!><!><!>", "%b%", $await_content2__setup);
 const $try_content2__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
 const $try_content2__setup = ($scope) => {
@@ -50,7 +50,7 @@ const $try_content2__setup = ($scope) => {
 const $await_content__try = /*@__PURE__*/ _try("#text/1", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content2);
 const $await_content__setup = $await_content__try;
 const $await_content__$params = ($scope, a) => _text($scope["#text/0"], a);
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "outer");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#0", "outer");
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<!><!><!>", "%b%", $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $try_content__setup = ($scope) => {

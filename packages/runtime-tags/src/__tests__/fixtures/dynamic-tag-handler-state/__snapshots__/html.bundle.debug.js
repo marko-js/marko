@@ -5,11 +5,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let n = 0;
 	const attrs = { onClick: _resume_scoped(function() {
 		n++;
-	}, "__tests__/template.marko_0/attrs", $scope0_id) };
+	}, "__tests__/template.marko/fn/$attrs#0", $scope0_id) };
 	_dynamic_tag($scope0_id, "#text/0", input.tag, {
 		...attrs,
 		id: "spread"
-	}, _content_resume("__tests__/template.marko_1*content", () => {
+	}, _content_resume("__tests__/template.marko/content#2", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("spread");
@@ -17,9 +17,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_dynamic_tag($scope0_id, "#text/1", input.tag, {
 		onClick: _resume_scoped(function() {
 			n += 10;
-		}, "__tests__/template.marko_0/onClick", $scope0_id),
+		}, "__tests__/template.marko/fn/$onClick#1", $scope0_id),
 		id: "inline"
-	}, _content_resume("__tests__/template.marko_2*content", () => {
+	}, _content_resume("__tests__/template.marko/content#3", () => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		_html("inline");
@@ -27,7 +27,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_dynamic_tag($scope0_id, "#text/2", input.tag, {
 		...attrs,
 		id: "aliased"
-	}, _content_resume("__tests__/template.marko_3*content", () => {
+	}, _content_resume("__tests__/template.marko/content#4", () => {
 		const $scope3_id = _scope_id();
 		_scope_reason();
 		_html("aliased");

@@ -23,15 +23,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	my_for_default({
 		to: input.to,
-		content: _content_resume("__tests__/template.marko_1*content", (i) => {
+		content: _content_resume("__tests__/template.marko/content#0", (i) => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<button class=r>${_text_mark($scope1_id, "#text/1", n)}</button>${_el_mark($scope1_id, "#button/0")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#1");
 			_subscribe($n__closures, _scope($scope1_id, {
 				i,
 				_: _scope_with_id($scope0_id)
-			}, "__tests__/template.marko", "2:2", { i: "2:9" }), "__tests__/template.marko_1_n#0:4/subscribe");
+			}, "__tests__/template.marko", "2:2", { i: "2:9" }), "__tests__/template.marko/subscribe/n#2");
 		}, $scope0_id)
 	});
 	_scope($scope0_id, {

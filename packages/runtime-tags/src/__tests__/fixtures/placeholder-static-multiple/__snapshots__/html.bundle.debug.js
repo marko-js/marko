@@ -4,6 +4,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let mounted = void 0;
 	_html(`<div>${_text_mark($scope0_id, "#text/0", mounted ? `${_to_text("A")}B${_to_text(mounted && "C")}D` : "")}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

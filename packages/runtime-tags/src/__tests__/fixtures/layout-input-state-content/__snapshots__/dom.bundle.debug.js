@@ -18,7 +18,7 @@ var wrap_default = /*@__PURE__*/ _template("__tests__/tags/wrap.marko", $templat
 const $template$1 = /*@__PURE__*/ ((_w0) => `<html><body><main>${_w0}<!></main></body></html>`)($template$2);
 const $walks$1 = /*@__PURE__*/ ((_w0) => `F/${_w0}&%n`)("b%c");
 const $input_content_direct = /*@__PURE__*/ _dynamic_tag_content("#text/1");
-const $wrap_content = _content_resume("__tests__/layout.marko_1*content", "<b>shown</b>");
+const $wrap_content = _content_resume("__tests__/layout.marko/content#0", "<b>shown</b>");
 function $setup$1($scope) {
 	$input_content$1($scope["#childScope/0"], $wrap_content($scope));
 }
@@ -34,11 +34,11 @@ var layout_default = /*@__PURE__*/ _template("__tests__/layout.marko", $template
 // template.marko
 const $template = $template$1;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1);
-const $Layout_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Layout_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope._, !$scope._.open);
 }));
 const $Layout_content__setup = $Layout_content__setup__script;
-const $Layout_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<button>toggle</button>", " ", $Layout_content__setup);
+const $Layout_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<button>toggle</button>", " ", $Layout_content__setup);
 const $open = /*@__PURE__*/ _let("open/1", ($scope) => $input_open($scope["#childScope/0"], $scope.open));
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);

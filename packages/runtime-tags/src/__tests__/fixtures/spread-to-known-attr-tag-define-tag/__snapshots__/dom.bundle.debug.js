@@ -5,10 +5,10 @@ const $Wrap_content__walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Child_content_
 const $Wrap_content__template = $Child_content__template;
 const $template = $Wrap_content__template;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Wrap_content__walks);
-const $option_content3 = /*@__PURE__*/ _content("__tests__/template.marko_6*content", "Three");
-const $option_content2 = /*@__PURE__*/ _content("__tests__/template.marko_5*content", "Two");
-const $option_content = /*@__PURE__*/ _content("__tests__/template.marko_4*content", "One");
-const $for_content__option__script = _script("__tests__/template.marko_3_option#2", ($scope) => _attrs_script($scope, "#option/0"));
+const $option_content3 = /*@__PURE__*/ _content("__tests__/template.marko/content#5", "Three");
+const $option_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#4", "Two");
+const $option_content = /*@__PURE__*/ _content("__tests__/template.marko/content#3", "One");
+const $for_content__option__script = _script("__tests__/template.marko/effect/option#2", ($scope) => _attrs_script($scope, "#option/0"));
 const $for_content__option = /*@__PURE__*/ _const("option", ($scope) => {
 	_attrs_content($scope, "#option/0", $scope.option);
 	$for_content__option__script($scope);

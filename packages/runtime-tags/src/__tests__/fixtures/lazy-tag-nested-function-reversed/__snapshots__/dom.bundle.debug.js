@@ -19,14 +19,14 @@ function $setup($scope) {
 function $onPress() {
 	console.log("pressed");
 }
-_resumed["__tests__/child.marko_0/onPress"] = $onPress;
+_resumed["__tests__/child.marko/fn/$onPress#0"] = $onPress;
 var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, $walks, $setup);
 
 // grand-child.marko
 const $template = "<button>press</button>";
 const $walks = " b";
 const $setup = ($_) => {};
-const $input_onPress__script = _script("__tests__/grand-child.marko_0_input_onPress#3", ($scope) => _on($scope["#button/0"], "click", $scope.input_onPress));
+const $input_onPress__script = _script("__tests__/grand-child.marko/effect/input_onPress#0", ($scope) => _on($scope["#button/0"], "click", $scope.input_onPress));
 const $input_onPress = /*@__PURE__*/ _const("input_onPress", $input_onPress__script);
 const $input = ($scope, input) => $input_onPress($scope, input.onPress);
 var grand_child_default = /*@__PURE__*/ _template("__tests__/grand-child.marko", $template, " b", 0, $input);

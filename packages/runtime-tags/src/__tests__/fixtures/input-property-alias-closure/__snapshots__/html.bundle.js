@@ -14,11 +14,11 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	Child.content({
 		text: input.text,
-		content: _content("a2", () => {
+		content: _content("a1", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(_text_mark($scope2_id, "a", input.text, $wg__input_text * 2));
-			$wi__input_text && _subscribe($input_text__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_text);
+			$wi__input_text && _subscribe($input_text__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_text);
 		}, $scope0_id)
 	});
 	$wi__input_text && _scope($scope0_id, {

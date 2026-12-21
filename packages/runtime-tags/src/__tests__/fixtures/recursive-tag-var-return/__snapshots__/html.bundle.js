@@ -9,7 +9,7 @@ const $content = (input) => {
 			_set_scope_reason($wg__input_depth << 1);
 			const $childScope = _peek_scope_id();
 			let child = $content({ depth: input.depth - 1 });
-			_var($scope1_id, "b", $childScope, "b0");
+			_var($scope1_id, "b", $childScope, "b1");
 			_html(`<span>${_text_mark($scope1_id, "c", child)}</span>`);
 			_scope($scope1_id, {
 				_: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id),
@@ -20,7 +20,7 @@ const $content = (input) => {
 	}, $scope0_id, "a", $wg__input_depth, $wg__input_depth);
 	_html(`<button>${_text_mark($scope0_id, "c", n)}</button>${_el_mark($scope0_id, "b")}`);
 	const $return = n;
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, { g: n });
 	return $return;
 };

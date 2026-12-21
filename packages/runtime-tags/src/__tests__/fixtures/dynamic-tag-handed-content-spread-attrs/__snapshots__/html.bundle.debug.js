@@ -22,13 +22,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	one_default({
 		attrs: { title: input.y },
-		content: _content_resume("__tests__/template.marko_1*content", () => {
+		content: _content_resume("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html("A");
 		}, $scope0_id)
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		z,
 		"#childScope/1": _write_if($scope0_reason, 0) && _existing_scope($childScope)

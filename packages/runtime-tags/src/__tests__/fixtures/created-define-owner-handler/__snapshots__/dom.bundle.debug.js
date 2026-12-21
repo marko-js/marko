@@ -21,8 +21,8 @@ const $Panel_content__walks = " D l";
 const $Panel_content__template = "<button> </button>";
 const $template = $Panel_content__template;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Panel_content__walks);
-const $Panel_content__k = /*@__PURE__*/ _closure_get("k/5", ($scope) => _text($scope["#text/1"], $scope._.k), 0, "__tests__/tags/card.marko_1_k#0:4/subscribe");
-const $Panel_content__setup__script = _script("__tests__/tags/card.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Panel_content__k = /*@__PURE__*/ _closure_get("k/5", ($scope) => _text($scope["#text/1"], $scope._.k), 0, "__tests__/tags/card.marko/subscribe/k#2");
+const $Panel_content__setup__script = _script("__tests__/tags/card.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$k($scope._, +$scope._.k + 1);
 }));
 const $Panel_content__setup = ($scope) => {

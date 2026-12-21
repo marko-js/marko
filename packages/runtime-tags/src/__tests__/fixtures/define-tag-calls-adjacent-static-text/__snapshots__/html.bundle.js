@@ -3,7 +3,7 @@ var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let n = 0;
-	const D = { content: _content("a0", () => {
+	const D = { content: _content("a1", () => {
 		_scope_id();
 		_scope_reason();
 		_html("Z");
@@ -20,6 +20,6 @@ var template_default = _template("a", (input) => {
 		}
 	}, $scope0_id, "d");
 	_html(`<button>inc</button>${_el_mark($scope0_id, "e")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { f: n });
 }, 1);

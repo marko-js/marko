@@ -17,7 +17,7 @@ var template_default = _template("a", (input) => {
 	const $input_label__closures = /* @__PURE__ */ new Set();
 	const $input_show__closures = /* @__PURE__ */ new Set();
 	const $input_items__closures = /* @__PURE__ */ new Set();
-	card_default({ content: _content("a3", () => {
+	card_default({ content: _content("a0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_if(() => {
@@ -25,7 +25,7 @@ var template_default = _template("a", (input) => {
 				const $scope2_id = _scope_id();
 				const uid = _id();
 				_html(`<input${_attr("id", uid)}><label${_attr("for", uid)}>${_text_mark($scope2_id, "c", input.label, $wg__input_label)}</label>`);
-				_write_if($scope0_reason, 0) && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_label);
+				_write_if($scope0_reason, 0) && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a3", $wg__input_label);
 				return 0;
 			}
 		}, $scope1_id, "a", $wg__input_show, $wg__input_show);

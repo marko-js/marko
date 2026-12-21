@@ -27,7 +27,7 @@ var template_default = _template("a", (input) => {
 	_for_of(input.rows, (row) => {
 		const $scope1_id = _scope_id();
 		$input_label__closures ||= /* @__PURE__ */ new Set();
-		card_default({ content: _content("a1", () => {
+		card_default({ content: _content("a0", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_set_scope_reason($wg__input_label << 1);
@@ -36,7 +36,7 @@ var template_default = _template("a", (input) => {
 			$wi__input_rows__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 				_: _scope_with_id($scope1_id),
 				a: $wi__input_label && _existing_scope($childScope)
-			}), "a0", 0);
+			}), "a1", 0);
 			$wi__input_rows__OR__input_label && $wg__input_label && _resume_branch($scope2_id);
 		}, $scope1_id) });
 		$wi__input_rows__OR__input_label && _scope($scope1_id, { _: _scope_with_id($scope0_id) });

@@ -6,11 +6,11 @@ const $if_content__setup = ($scope) => {
 	$load_First_setup($scope, $scope.b, $scope.a);
 	$load_Second_setup($scope, $scope.d, $scope.c);
 };
-const $placeholder_content = _content("c1", "<em>loading</em>");
+const $placeholder_content = _content("c2", "<em>loading</em>");
 const $try_content__if = /*@__PURE__*/ _if(0, "<!><!><!><!>", "b%/&b%/&", $if_content__setup);
-const $try_content__show = /*@__PURE__*/ _closure_get(3, ($scope) => $try_content__if($scope, $scope._.c ? 0 : 1), 0, "c0");
+const $try_content__show = /*@__PURE__*/ _closure_get(3, ($scope) => $try_content__if($scope, $scope._.c ? 0 : 1), 0, "c1");
 const $show = /*@__PURE__*/ _let(2, /* @__PURE__ */ _closure($try_content__show));
-const $setup__script = _script("c2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("c0", ($scope) => _on($scope.a, "click", function() {
 	$show($scope, true);
 }));
 

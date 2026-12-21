@@ -16,13 +16,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $scope2_id = _scope_id();
 				const ready = check(input.fail);
 				_html("<p>Ready</p>");
-				$wi__input_show__OR__input_fail && _subscribe($wi__input_fail && $input_fail__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:6"), "__tests__/template.marko_2_input_fail#0:4/subscribe", 0);
+				$wi__input_show__OR__input_fail && _subscribe($wi__input_fail && $input_fail__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:6"), "__tests__/template.marko/subscribe/input_fail#0", 0);
 				$wi__input_show__OR__input_fail && _write_guard($scope0_reason, 2) && _resume_branch($scope2_id);
 			}, void 0, () => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html("Unavailable");
-			}, 0, "__tests__/template.marko_3*content");
+			}, 0, "__tests__/template.marko/content#1");
 			$wi__input_show__OR__input_fail && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:4");
 			return 0;
 		}

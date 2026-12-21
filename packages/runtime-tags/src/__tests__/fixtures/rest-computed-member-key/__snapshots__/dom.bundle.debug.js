@@ -14,7 +14,7 @@ const $pattern2 = ($scope, $pattern) => {
 	_text($scope["#text/0"], $pattern.a);
 	$pattern_b($scope, $pattern.b);
 };
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/4"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/4"], "click", function() {
 	$scope.o[$scope.rest] = 1;
 	$scope.o[$scope.$pattern_b] = 2;
 	$scope.o[$scope.key] = 3;

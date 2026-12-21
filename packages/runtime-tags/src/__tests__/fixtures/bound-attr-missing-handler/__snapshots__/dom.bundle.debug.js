@@ -6,7 +6,7 @@ const $state = ($scope, state) => {
 	$state_x($scope, state.x);
 	$state_xChange($scope, state.xChange);
 };
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$n($scope, +$scope.n + 1);
 	});

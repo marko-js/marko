@@ -18,7 +18,7 @@ const $l = /*@__PURE__*/ _let("l/7", ($scope) => {
 const $for = /*@__PURE__*/ _for_to_unkeyed("#text/2", "<span> </span>", "D ", $for_content__setup);
 const $l_length__OR__r = /*@__PURE__*/ _or(10, ($scope) => $for($scope, [$scope.r ? 0 : $scope.l_length - 1]), 1, "#scopeOffset/1");
 const $l_length = /*@__PURE__*/ _const("l_length", $l_length__OR__r);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	$l($scope, [{ name: "z" }]);
 }));
 function $setup($scope) {
@@ -30,7 +30,7 @@ function $setup($scope) {
 	]);
 	$setup__script($scope);
 }
-const $r = _var_resume("__tests__/template.marko_0_r#9/var", /*@__PURE__*/ _const("r", $l_length__OR__r));
+const $r = _var_resume("__tests__/template.marko/var/r#0", /*@__PURE__*/ _const("r", $l_length__OR__r));
 const $input_short = ($scope, input_short) => $input_v($scope["#childScope/0"], input_short);
 const $input = ($scope, input) => $input_short($scope, input.short);
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

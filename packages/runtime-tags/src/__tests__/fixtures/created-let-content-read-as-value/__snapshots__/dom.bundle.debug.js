@@ -2,9 +2,9 @@
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $outer_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko_2_input_label#0:4/subscribe");
+const $outer_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_label#1");
 const $outer_content__setup = $outer_content__input_label;
-const $outer_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<em>static <!></em>", "Db%", $outer_content__setup);
+const $outer_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<em>static <!></em>", "Db%", $outer_content__setup);
 const $if_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $outer_content($scope));
@@ -36,7 +36,7 @@ const $o = /*@__PURE__*/ _let("o/6", ($scope) => {
 	$dynamicTag($scope, $scope.o);
 });
 const $input_content = $o;
-const $setup__script = _script("__tests__/tags/outer.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/outer.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$o($scope, undefined);
 }));
 const $setup = $setup__script;

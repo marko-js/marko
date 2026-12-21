@@ -2,7 +2,7 @@
 const $template = "<button><!>:<!></button>";
 const $walks = " D%c%l";
 const $count = /*@__PURE__*/ _let("count/6", ($scope) => _text($scope["#text/2"], $scope.count));
-const $setup__script = _script("__tests__/lazy-child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/lazy-child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -17,7 +17,7 @@ var lazy_child_default = /*@__PURE__*/ _template("__tests__/lazy-child.marko", $
 const $template$1 = "<button><!>:<!></button>";
 const $walks$1 = " D%c%l";
 const $count = /*@__PURE__*/ _let("count/6", ($scope) => _text($scope["#text/2"], $scope.count));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup$1($scope) {
@@ -51,7 +51,7 @@ const $Outer_content__setup = ($scope) => {
 	$Inner_content__setup($scope["#childScope/0"]);
 };
 const $OwnBody_content__count = /*@__PURE__*/ _let("count/2", ($scope) => _text($scope["#text/1"], $scope.count));
-const $OwnBody_content__setup__script = _script("__tests__/template.marko_6", ($scope) => _on($scope["#button/0"], "click", function() {
+const $OwnBody_content__setup__script = _script("__tests__/template.marko/effect#9", ($scope) => _on($scope["#button/0"], "click", function() {
 	$OwnBody_content__count($scope, +$scope.count + 1);
 }));
 const $OwnBody_content__setup = ($scope) => {
@@ -68,20 +68,20 @@ const $catch_content__setup = ($scope) => {
 	$Outer_content__setup($scope["#childScope/4"]);
 };
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_5*content", /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `<b> </b>${_w0}${_w1}${_w2}${_w3}<!>`)($LazyBody_content__template, $ChildBody_content__template, $OwnBody_content__template, $Outer_content__template), /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `D l/${_w0}&/${_w1}&/${_w2}&/${_w3}&b`)($LazyBody_content__walks, $ChildBody_content__walks, $OwnBody_content__walks, $Outer_content__walks), $catch_content__setup, $catch_content__$params);
-const $try_content__input_error = /*@__PURE__*/ _closure_get("input_error/6", ($scope) => _text($scope["#text/0"], $scope._.input_error ? boom($scope._.input_error) : "ok"), 0, "__tests__/template.marko_4_input_error#0:4/subscribe");
+const $catch_content = _content_resume("__tests__/template.marko/content#7", /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `<b> </b>${_w0}${_w1}${_w2}${_w3}<!>`)($LazyBody_content__template, $ChildBody_content__template, $OwnBody_content__template, $Outer_content__template), /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `D l/${_w0}&/${_w1}&/${_w2}&/${_w3}&b`)($LazyBody_content__walks, $ChildBody_content__walks, $OwnBody_content__walks, $Outer_content__walks), $catch_content__setup, $catch_content__$params);
+const $try_content__input_error = /*@__PURE__*/ _closure_get("input_error/6", ($scope) => _text($scope["#text/0"], $scope._.input_error ? boom($scope._.input_error) : "ok"), 0, "__tests__/template.marko/subscribe/input_error#6");
 const $try_content__setup = $try_content__input_error;
-const $Inner_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $load_LazyChild_tag_input_label($scope["#childScope/1"], $scope._.input_label), 0, "__tests__/template.marko_3_input_label#0:3/subscribe");
+const $Inner_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $load_LazyChild_tag_input_label($scope["#childScope/1"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#5");
 const $Inner_content__setup = ($scope) => {
 	$Inner_content__input_label($scope);
 	$load_LazyChild_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 };
-const $ChildBody_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $input_label$1($scope["#childScope/0"], $scope._.input_label), 0, "__tests__/template.marko_2_input_label#0:3/subscribe");
+const $ChildBody_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $input_label$1($scope["#childScope/0"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#3");
 const $ChildBody_content__setup = ($scope) => {
 	$ChildBody_content__input_label($scope);
 	$setup$1($scope["#childScope/0"]);
 };
-const $LazyBody_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $load_LazyChild_tag_input_label($scope["#childScope/1"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:3/subscribe");
+const $LazyBody_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $load_LazyChild_tag_input_label($scope["#childScope/1"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#1");
 const $LazyBody_content__setup = ($scope) => {
 	$LazyBody_content__input_label($scope);
 	$load_LazyChild_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);

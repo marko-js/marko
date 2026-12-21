@@ -4,7 +4,7 @@
   <style
     class="sM_1"
   >
-    .sM_1~*{--M_a0:red;}
+    .sM_1~*{--M_a:red;}
   </style>
   <circle
     cx="5"
@@ -26,7 +26,7 @@ document.querySelector("button").click();
   <style
     class="sM_1"
   >
-    .sM_1~*{--M_a0:blue;}
+    .sM_1~*{--M_a:blue;}
   </style>
   <circle
     cx="5"
@@ -40,5 +40,5 @@ document.querySelector("button").click();
 ```
 ## Change
 ```
-UPDATE: .sM_1::text ".sM_1~*{--M_a0:red;}" => ".sM_1~*{--M_a0:blue;}"
+UPDATE: .sM_1::text ".sM_1~*{--M_a:red;}" => ".sM_1~*{--M_a:blue;}"
 ```

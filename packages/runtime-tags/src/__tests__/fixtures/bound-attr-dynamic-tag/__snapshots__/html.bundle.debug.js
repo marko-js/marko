@@ -8,11 +8,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		a,
 		aChange: _resume_scoped(function(v) {
 			a = v;
-		}, "__tests__/template.marko_0/state", $scope0_id),
+		}, "__tests__/template.marko/fn/$state#0", $scope0_id),
 		b,
 		bChange: _resume_scoped(function(v) {
 			b = v;
-		}, "__tests__/template.marko_0/state2", $scope0_id)
+		}, "__tests__/template.marko/fn/$state2#1", $scope0_id)
 	};
 	const tag = "input";
 	_dynamic_tag($scope0_id, "#text/0", tag, {

@@ -21,7 +21,7 @@ const $after = ($scope, after) => {
 	_attr($scope["#input/2"], "id", after);
 	_attr($scope["#label/3"], "for", after);
 };
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$on($scope, !$scope.on);
 }));
 function $setup($scope) {

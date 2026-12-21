@@ -6,11 +6,11 @@ const $value = /*@__PURE__*/ _let("value/3", ($scope) => {
 	_text($scope["#text/1"], $scope.value);
 	_text($scope["#text/2"], typeof $scope.value);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _attr_input_value_script($scope, "#input/0"));
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _attr_input_value_script($scope, "#input/0"));
 function $setup($scope) {
 	$value($scope, 0);
 	$setup__script($scope);
 }
 const $valueChange = ($scope) => (_new_value) => $value($scope, parseInt(_new_value));
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

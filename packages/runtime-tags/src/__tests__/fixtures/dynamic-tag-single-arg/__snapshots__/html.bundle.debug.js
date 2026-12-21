@@ -16,6 +16,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let x = 1;
 	_html(`<button>Count: ${_text_mark($scope0_id, "#text/1", x, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/2", tags[0], [x], 0, 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { x }, "__tests__/template.marko", 0, { x: "3:6" });
 }, 1);

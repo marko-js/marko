@@ -31,7 +31,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if = /*@__PURE__*/ _if("#text/3", /*@__PURE__*/ ((_w0) => `<!><!>${_w0}<!>`)($template$1), /*@__PURE__*/ ((_w0) => `b%/&b/${_w0}&b`)($walks$1), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/4", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, true);
 }));
 function $setup($scope) {

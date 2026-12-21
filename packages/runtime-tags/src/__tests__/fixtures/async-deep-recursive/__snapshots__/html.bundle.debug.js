@@ -15,7 +15,7 @@ const $content = (input) => {
 					_set_scope_reason($wg__input_level << 1);
 					const $childScope = _peek_scope_id();
 					$content({ level: input.level - 1 });
-					$wi__input_level && _subscribe($input_level__closures, _scope($scope3_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/tags/recurse.marko", "7:7"), "__tests__/tags/recurse.marko_3_input_level#0:3/subscribe", 0);
+					$wi__input_level && _subscribe($input_level__closures, _scope($scope3_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/tags/recurse.marko", "7:7"), "__tests__/tags/recurse.marko/subscribe/input_level#0", 0);
 					$wi__input_level && _resume_branch($scope3_id);
 				}, $wg__input_level);
 				$wi__input_level && _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/recurse.marko", "5:5");
@@ -23,7 +23,7 @@ const $content = (input) => {
 				_scope_reason();
 				const $scope4_id = _scope_id();
 				_html("LOADING...");
-			}, void 0, "__tests__/tags/recurse.marko_4*content");
+			}, void 0, "__tests__/tags/recurse.marko/content#1");
 			_html(`</div>${_el_mark($scope1_id, "#div/0", $wg__input_level)}`);
 			$wi__input_level && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/recurse.marko", "3:1");
 			return 0;

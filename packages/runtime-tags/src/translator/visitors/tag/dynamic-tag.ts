@@ -10,9 +10,8 @@ import {
 import * as t from "@marko/compiler/types";
 
 import { isEventHandler } from "../../../common/helpers";
-import { ReservedId } from "../../../common/types";
 import { assertNoNativeAttrTags } from "../../util/assert";
-import { type Binding, BindingType, reserveId } from "../../util/bindings";
+import { type Binding, BindingType } from "../../util/bindings";
 import { setTagContentDerives } from "../../util/content-derives";
 import {
   generateUidIdentifier,
@@ -37,6 +36,7 @@ import {
   isTagVarUsed,
   mergeReferences,
   trackParamsReferences,
+  trackReturnedVar,
   trackVarReferences,
   getReferencedBindings,
 } from "../../util/references";
@@ -67,7 +67,6 @@ import {
 } from "../../util/sections";
 import {
   addValue,
-  getResumeRegistryId,
   getSignal,
   initValue,
   type Signal,
@@ -87,10 +86,7 @@ import {
   tagNotFoundError,
 } from "../../util/tag-name-type";
 import { propsToExpression, translateAttrs } from "../../util/translate-attrs";
-import translateVar, {
-  buildVarChange,
-  isTagVarAssigned,
-} from "../../util/translate-var";
+import translateVar, { buildVarChange } from "../../util/translate-var";
 import type { TemplateVisitor } from "../../util/visitors";
 import { getMarkerGuard, getWriteReason } from "../../util/write-guard";
 import * as writer from "../../util/writer";
@@ -188,12 +184,8 @@ export default {
       ));
 
       if (hasVar) {
-        tagSection.hasReturnedVar = true;
-        trackVarReferences(tag, BindingType.derived)!.returnedBy = {
-          scope: nodeBinding,
-          exprs: { value: tagExtra },
-        };
-        reserveId(nodeBinding, ReservedId.ScopeOffset);
+        const binding = trackVarReferences(tag, BindingType.derived)!;
+        trackReturnedVar(tag, binding, nodeBinding, { value: tagExtra });
       }
 
       const bodySection = ensureBodySection(tagBody);
@@ -296,6 +288,7 @@ export default {
       const nodeBinding = tagExtra.nodeBinding!;
       const isClassAPI = tagExtra.featureType === "class";
       const markerReason = getWriteReason(nodeBinding);
+      const varBinding = node.var?.extra?.binding;
       let tagExpression = node.name;
 
       if (isClassAPI) {
@@ -428,10 +421,7 @@ export default {
         // For a debug build's check that the tag it renders is not lazy.
         const debugTagVar = !isOptimize() && node.var && t.numericLiteral(1);
         // The resumed variable's id, which `_var` wires.
-        const varId =
-          node.var &&
-          isTagVarResumed(tag) &&
-          getResumeRegistryId(tagSection, node.var.extra?.binding, "var");
+        const returned = varBinding?.returnedBy;
         const scopeIdArg = getScopeIdIdentifier(tagSection);
         const accessorArg = getScopeAccessorLiteral(nodeBinding);
         // Fallback content for a null or string renderer, as the DOM passes.
@@ -450,11 +440,10 @@ export default {
           debugTagVar,
         );
 
-        if (varId) {
+        if (returned?.id) {
           const dynamicScopeIdentifier = generateUidIdentifier(
             tag.get("name").toString() + "_scope",
           );
-          const mutatesTagVar = isTagVarAssigned(tag);
           statements.push(
             t.variableDeclaration("const", [
               t.variableDeclarator(
@@ -471,8 +460,8 @@ export default {
                 getScopeIdIdentifier(tagSection),
                 getScopeOffsetAccessorLiteral(nodeBinding),
                 dynamicScopeIdentifier,
-                t.stringLiteral(varId),
-                mutatesTagVar
+                t.stringLiteral(returned.id),
+                returned.assigned
                   ? getScopeAccessorLiteral(nodeBinding)
                   : undefined,
               ),
@@ -491,11 +480,9 @@ export default {
         let tagVarSignal: Signal | undefined;
         // Only a read or assigned variable resumes the scope offset its
         // branch's renders run before.
-        if (tag.node.var && isTagVarResumed(tag)) {
-          const varBinding = tag.node.var.extra!.binding!;
+        if (varBinding?.returnedBy?.id) {
+          enableDynamicTagVar(tag, varBinding);
           tagVarSignal = initValue(varBinding);
-          tagVarSignal.register = true;
-          tagVarSignal.referenced = true;
           tagVarSignal.buildAssignment = (valueSection, value) =>
             buildVarChange(
               t.memberExpression(
@@ -567,7 +554,6 @@ export default {
           ];
         }
 
-        enableDynamicTagVar(tag);
         if (!isClassAPI) {
           if (mayHaveNativeAttr(tag, isEventOrChangeHandler)) {
             importRuntimeFeature("dynamic-tag-script");
@@ -586,15 +572,13 @@ export default {
 
 // A branch the tag creates runs its renders before the variable's readers; a
 // native one binds the element, resuming as a getter over the tag's node visit.
-function enableDynamicTagVar(tag: t.NodePath<t.MarkoTag>) {
-  if (!tag.node.var || !isTagVarResumed(tag)) return;
-
+function enableDynamicTagVar(tag: t.NodePath<t.MarkoTag>, binding: Binding) {
   importRuntimeFeature("dynamic-tag-var");
 
   // A returned or passed on value serializes in another template's scope.
   if (
     tag.node.extra!.tagNameType !== TagNameType.CustomTag &&
-    !tag.node.var.extra!.binding!.pruned
+    !binding.pruned
   ) {
     const accessor = getScopeAccessorLiteral(
       tag.node.extra!.nodeBinding!,
@@ -623,10 +607,4 @@ function mayHaveNativeAttr(
     }
   }
   return false;
-}
-
-// Whether the child's variable is wired back to this tag on resume: only once
-// something reads the value, or writes it back through the tag.
-function isTagVarResumed(tag: t.NodePath<t.MarkoTag>) {
-  return !tag.node.var!.extra!.binding!.pruned || isTagVarAssigned(tag);
 }

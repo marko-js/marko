@@ -7,7 +7,7 @@ var ctl_default = _template("__tests__/tags/ctl.marko", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			_html(`<button>${_text_mark($scope1_id, "#text/1", count)}</button>${_el_mark($scope1_id, "#button/0")}`);
-			_script($scope1_id, "__tests__/tags/ctl.marko_1");
+			_script($scope1_id, "__tests__/tags/ctl.marko/effect#0");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/ctl.marko", "2:2");
 			return 0;
 		}
@@ -31,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		show: true,
 		countChange: _resume_scoped(function(v) {
 			total = v * 10;
-		}, "__tests__/template.marko_0/countChange", $scope0_id)
+		}, "__tests__/template.marko/fn/$countChange#0", $scope0_id)
 	});
 	_html(`<span>${_text_mark($scope0_id, "#text/1", total)}</span>`);
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);

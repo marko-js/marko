@@ -7,9 +7,9 @@ const $Let_content__setup = ($scope) => {
 	$Let_content__internal($scope, 0);
 };
 const $a__OR__b = /*@__PURE__*/ _or(6, ($scope) => _text($scope["#text/3"], `${$scope.a},${$scope.b}`), 1, "#scopeOffset/1");
-const $a = _var_resume("__tests__/template.marko_0_a#4/var", /*@__PURE__*/ _const("a", $a__OR__b));
+const $a = _var_resume("__tests__/template.marko/var/a#1", /*@__PURE__*/ _const("a", $a__OR__b));
 const $b = /*@__PURE__*/ _let("b/5", $a__OR__b);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/2"], "click", function() {
 	_var_change($scope["#childScope/0"], +$scope.a + 1, "a");
 	$b($scope, +$scope.b + 1);
 }));
@@ -20,5 +20,5 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 const $valueChange = ($scope) => (_new_internal) => $Let_content__internal($scope, _new_internal);
-_resumed["__tests__/template.marko_1/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

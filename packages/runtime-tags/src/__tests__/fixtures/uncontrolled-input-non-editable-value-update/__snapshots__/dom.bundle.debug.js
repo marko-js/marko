@@ -12,7 +12,7 @@ const $value = /*@__PURE__*/ _let("value/11", ($scope) => {
 	_attr($scope["#input/6"], "value", $scope.value);
 	_attr_input_value_dynamic_default($scope, "#input/7", $scope.value);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/8"], "click", function() {
 		$value($scope, "b");
 	});

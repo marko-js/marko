@@ -3,7 +3,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let x = 1;
-	const MyTag = { content: _content("__tests__/template.marko_1*content", ({ number }) => {
+	const MyTag = { content: _content("__tests__/template.marko/content#1", ({ number }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<div>${_text_mark($scope1_id, "#text/0", number)}</div>`);
@@ -13,7 +13,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	MyTag.content({ number: x });
 	_html(`<button>${_text_mark($scope0_id, "#text/2", x)}</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		x,
 		"#childScope/0": _existing_scope($childScope)

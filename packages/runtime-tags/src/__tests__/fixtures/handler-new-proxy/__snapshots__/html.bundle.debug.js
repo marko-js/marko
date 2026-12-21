@@ -8,9 +8,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let a = 1;
 	let b = 1;
 	_html(`<button id=direct>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}<button id=const>${_text_mark($scope0_id, "#text/3", count)}</button>${_el_mark($scope0_id, "#button/2")}<button id=assign>${_text_mark($scope0_id, "#text/5", a)} ${_text_mark($scope0_id, "#text/6", b, 2)}</button>${_el_mark($scope0_id, "#button/4")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
-	_script($scope0_id, "__tests__/template.marko_0_increment#8");
-	_script($scope0_id, "__tests__/template.marko_0_count#7");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
+	_script($scope0_id, "__tests__/template.marko/effect/increment#1");
+	_script($scope0_id, "__tests__/template.marko/effect/count#2");
 	_scope($scope0_id, {
 		count,
 		increment,

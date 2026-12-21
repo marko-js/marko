@@ -5,7 +5,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	_for_to(input.count, 0, 1, (i) => {
 		const $scope1_id = _scope_id();
 		_html(`<p>item ${_escape(i)}</p>`);
-		_script($scope1_id, "__tests__/tags/child.marko_1", 0);
+		_script($scope1_id, "__tests__/tags/child.marko/effect#0", 0);
 		$wi__input_count && _scope($scope1_id, {}, "__tests__/tags/child.marko", "2:2");
 		_resume_branch($scope1_id);
 	}, 0, $scope0_id, "#text/0", $wg__input_count, $wg__input_count, 0, 0, 1);
@@ -29,7 +29,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/2");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		outer,
 		count

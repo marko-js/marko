@@ -14,9 +14,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("<output id=out></output>");
 	const $childScope = _peek_scope_id();
 	let x = make_default({ title: input.title });
-	$wi__input_title && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_x#6/var");
+	$wi__input_title && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/x#0");
 	_html(`<button class=call>call</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		x,
 		"#childScope/0": $wi__input_title && _existing_scope($childScope)

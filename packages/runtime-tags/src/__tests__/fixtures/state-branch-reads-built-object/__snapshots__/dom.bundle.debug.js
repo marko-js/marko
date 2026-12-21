@@ -5,7 +5,7 @@ const $if_content__b = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => _text
 const $if_content__setup = $if_content__b;
 const $if = /*@__PURE__*/ _if("#text/0", "<i> </i>", "D ", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

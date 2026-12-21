@@ -65,7 +65,7 @@ const $inc = /*@__PURE__*/ _let("inc/3", ($scope) => {
 });
 const $inc_status = /*@__PURE__*/ _const("inc_status");
 const $inc_pending = /*@__PURE__*/ _const("inc_pending");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$inc($scope, { status: "resolved" });
 }));
 function $setup($scope) {

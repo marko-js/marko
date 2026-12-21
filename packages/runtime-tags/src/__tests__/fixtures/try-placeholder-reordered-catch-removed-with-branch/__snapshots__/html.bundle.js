@@ -24,7 +24,7 @@ var template_default = _template("a", (input) => {
 						_scope_reason();
 						_scope_id();
 						_html("loading");
-					}, void 0, "a2");
+					}, void 0, "a5");
 				}, 0);
 			}, () => {
 				_scope_reason();
@@ -34,14 +34,14 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<span>${_text_mark($scope2_id, "a", count)}</span>`);
-				_script($scope2_id, "a0");
-				_subscribe($count__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1");
-			}, "a3", "a4");
+				_script($scope2_id, "a2");
+				_subscribe($count__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a3");
+			}, "a4", "a1");
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "d");
-	_script($scope0_id, "a5");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		e: count,
 		g: $count__closures

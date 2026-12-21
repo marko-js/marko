@@ -18,7 +18,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<button id=rename>rename</button>${_el_mark($scope0_id, "#button/0")}`);
 	_set_scope_reason(2);
 	let $item;
-	forOf(items, (item) => $item = attrTags($item, { content: _content("__tests__/template.marko_1*content", () => {
+	forOf(items, (item) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#1", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<p>${_text_mark($scope1_id, "#text/0", item.text, _write_guard($scope1_reason, 1))}|${_text_mark($scope1_id, "#text/1", JSON.stringify(item), _write_guard($scope1_reason, 2) * 2)}</p>`);
@@ -26,7 +26,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) }));
 	const $childScope = _peek_scope_id();
 	list_default({ item: $item });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		items,
 		"#childScope/1": _existing_scope($childScope)

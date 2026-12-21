@@ -2,7 +2,7 @@
 const $template = "<button class=open>inc</button><!><!>";
 const $walks = " b%c";
 const $if_content__n__OR__y = /*@__PURE__*/ _or(2, ($scope) => _text($scope["#text/0"], $scope.y + $scope._.n));
-const $if_content__y__script = _script("__tests__/template.marko_1_y#1", ($scope) => console.log("const", $scope.y));
+const $if_content__y__script = _script("__tests__/template.marko/effect/y#1", ($scope) => console.log("const", $scope.y));
 const $if_content__y = /*@__PURE__*/ _const("y", ($scope) => {
 	$if_content__n__OR__y($scope);
 	$if_content__y__script($scope);
@@ -14,7 +14,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if_content__n = /*@__PURE__*/ _if_closure("#text/1", 0, $if_content__n__OR__y);
 const $n = /*@__PURE__*/ _let("n/6", $if_content__n);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

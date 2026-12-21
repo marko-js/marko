@@ -5,7 +5,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	let a = input.label;
 	let o = { label: a };
 	_html(`<p>${_escape(o.label)}</p><button>log</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, { o_label: o?.label }, "__tests__/tags/card.marko", 0, { o_label: ["o.label", "2:6"] });
 });
 

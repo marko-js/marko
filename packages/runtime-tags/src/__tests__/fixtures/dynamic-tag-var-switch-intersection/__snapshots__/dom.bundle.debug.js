@@ -24,7 +24,7 @@ const $a__OR__v_n = /*@__PURE__*/ _or(10, ($scope) => _text($scope["#text/3"], $
 const $a = /*@__PURE__*/ _let("a/6", $a__OR__v_n);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", 0, ($_) => $v);
 const $Tag = /*@__PURE__*/ _let("Tag/7", ($scope) => $dynamicTag($scope, $scope.Tag));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/2"], "click", function() {
 		$a($scope, +$scope.a + 1);
 		$Tag($scope, $scope.Tag === one_default ? two_default : one_default);
@@ -42,6 +42,6 @@ function $setup($scope) {
 	$Tag($scope, one_default);
 	$setup__script($scope);
 }
-const $v = _var_resume("__tests__/template.marko_0_v#8/var", ($scope, v) => $v_n($scope, v?.n));
+const $v = _var_resume("__tests__/template.marko/var/v#0", ($scope, v) => $v_n($scope, v?.n));
 const $v_n = /*@__PURE__*/ _const("v_n", $a__OR__v_n);
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

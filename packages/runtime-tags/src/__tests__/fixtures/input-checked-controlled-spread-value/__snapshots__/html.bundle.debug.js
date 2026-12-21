@@ -6,11 +6,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<input${_attrs({
 		type: "radio",
 		checked,
-		checkedChange: _resume_scoped((_new_checked) => checked = _new_checked, "__tests__/template.marko_0/checkedChange", $scope0_id),
+		checkedChange: _resume_scoped((_new_checked) => checked = _new_checked, "__tests__/template.marko/fn/$checkedChange#0", $scope0_id),
 		value: "x",
 		...input.rest
 	}, "#input/0", $scope0_id, "input")}>${_el_mark($scope0_id, "#input/0")}`);
-	_script($scope0_id, "__tests__/template.marko_0_input_rest#3_checked#4");
+	_script($scope0_id, "__tests__/template.marko/effect/input_rest+checked#1");
 	_scope($scope0_id, {
 		input_rest: input.rest,
 		checked: _write_if($scope0_reason, 0) && checked

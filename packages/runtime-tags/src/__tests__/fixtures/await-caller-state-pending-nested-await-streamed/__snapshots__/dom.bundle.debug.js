@@ -2,15 +2,15 @@
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $await_content2__$params = ($scope, y) => _text($scope["#text/0"], y);
-const $placeholder_content = _content_resume("__tests__/tags/show-await.marko_3*content", "<i>inner loading</i>");
+const $placeholder_content = _content_resume("__tests__/tags/show-await.marko/content#2", "<i>inner loading</i>");
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<em> </em>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
-const $try_content__input_inner = /*@__PURE__*/ _closure_get("input_inner/7", ($scope) => $try_content__await_promise($scope, $scope._._.input_inner), ($scope) => $scope._._, "__tests__/tags/show-await.marko_2_input_inner#0:5/subscribe");
+const $try_content__input_inner = /*@__PURE__*/ _closure_get("input_inner/7", ($scope) => $try_content__await_promise($scope, $scope._._.input_inner), ($scope) => $scope._._, "__tests__/tags/show-await.marko/subscribe/input_inner#1");
 const $try_content__setup = ($scope) => {
 	$try_content__input_inner($scope);
 	$await_content2($scope);
 };
-const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/6", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/show-await.marko_1_input_label#0:4/subscribe");
+const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/6", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/show-await.marko/subscribe/input_label#0");
 const $await_content__try = /*@__PURE__*/ _try("#text/2", "<!><!><!>", "b%", $try_content__setup, $placeholder_content);
 const $await_content__setup = ($scope) => {
 	$await_content__input_label($scope);
@@ -37,7 +37,7 @@ const $template = /*@__PURE__*/ ((_w0) => `<button class=open>pend</button><butt
 const $walks = /*@__PURE__*/ ((_w0) => ` b b/${_w0}&b`)("b%c");
 const $p = /*@__PURE__*/ _let("p/7", ($scope) => $input_promise($scope["#childScope/2"], $scope.p));
 const $resolve = /*@__PURE__*/ _let("resolve/8", ($scope) => _attr($scope["#button/1"], "disabled", !$scope.resolve));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$p($scope, new Promise((r) => {
 			$resolve($scope, r);

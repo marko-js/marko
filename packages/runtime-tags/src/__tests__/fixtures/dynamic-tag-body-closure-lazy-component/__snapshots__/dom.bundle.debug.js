@@ -6,7 +6,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($sco
 const $if_content__setup = $if_content__input_content;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {
@@ -21,9 +21,9 @@ var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $templat
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
-const $inputtype_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/5", ($scope) => _text($scope["#text/0"], $scope._.input_depth), 0, "__tests__/tags/heading.marko_1_input_depth#0:4/subscribe");
+const $inputtype_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/5", ($scope) => _text($scope["#text/0"], $scope._.input_depth), 0, "__tests__/tags/heading.marko/subscribe/input_depth#1");
 const $inputtype_content__setup = $inputtype_content__input_depth;
-const $inputtype_content = /*@__PURE__*/ _content("__tests__/tags/heading.marko_1*content", "depth <!>", "b%", $inputtype_content__setup);
+const $inputtype_content = /*@__PURE__*/ _content("__tests__/tags/heading.marko/content#0", "depth <!>", "b%", $inputtype_content__setup);
 _content_closures_resume($inputtype_content);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputtype_content);
 const $input_type = $dynamicTag;
@@ -41,7 +41,7 @@ const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
 const $load_Card_trigger = /*@__PURE__*/ _load_trigger("ready:__tests__/tags/card.marko", /*@__PURE__*/ _load_idle_trigger());
 const Card = /*@__PURE__*/ _load_template("__tests__/tags/card.marko", /*@__PURE__*/ $load_Card_trigger(($_) => import("./card.mjs").then((mod) => mod.default)));
 const $depth = /*@__PURE__*/ _let("depth/2", ($scope) => $input_depth($scope["#childScope/1"], $scope.depth));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$depth($scope, +$scope.depth + 1);
 }));
 function $setup($scope) {

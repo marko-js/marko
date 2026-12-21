@@ -23,13 +23,13 @@ var template_default = _template("b", (input) => {
 			label: "x",
 			value
 		});
-		_subscribe($value__closures, _subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b0"), "b1");
+		_subscribe($value__closures, _subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1"), "b2");
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading...");
-	}, void 0, "b2");
-	_script($scope0_id, "b3");
+	}, void 0, "b3");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		d: show,
 		e: value,

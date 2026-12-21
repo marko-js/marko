@@ -21,7 +21,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<button id=add>add</button>${_el_mark($scope0_id, "#button/0")}<button id=toggle>toggle</button>${_el_mark($scope0_id, "#button/1")}<button id=rename>rename</button>${_el_mark($scope0_id, "#button/2")}`);
 	_set_scope_reason(2);
 	let $item;
-	forUntil(count, 0, 1, (i) => $item = attrTags($item, { content: _content("__tests__/template.marko_1*content", () => {
+	forUntil(count, 0, 1, (i) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#1", () => {
 		const $scope1_reason = _scope_reason(), $wg__i = _write_guard($scope1_reason, 0), $wi__i = _write_if($scope1_reason, 0);
 		const $scope1_id = _scope_id();
 		const $item_content__i__closures = new Set();
@@ -33,11 +33,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "#text/0", 1, 1, 0, 0, 1);
-		_dynamic_tag($scope1_id, "#text/1", show ? "b" : "i", {}, _content("__tests__/template.marko_4*content", () => {
+		_dynamic_tag($scope1_id, "#text/1", show ? "b" : "i", {}, _content("__tests__/template.marko/content#5", () => {
 			const $scope4_id = _scope_id();
 			const $scope4_reason = _scope_reason();
 			_html(`tag ${_text_mark($scope4_id, "#text/0", i, $wg__i * 2)}`);
-			_subscribe($wi__i && $item_content__i__closures, _scope($scope4_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "13:10"), "__tests__/template.marko_4_i#1:3/subscribe", $wg__i);
+			_subscribe($wi__i && $item_content__i__closures, _scope($scope4_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "13:10"), "__tests__/template.marko/subscribe/i#6", $wg__i);
 		}, $scope1_id));
 		_for_until(2, 0, 1, (j) => {
 			const $scope5_id = _scope_id();
@@ -48,13 +48,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			i,
 			_: _scope_with_id($scope0_id),
 			"ClosureScopes:i/9": $wi__i && $item_content__i__closures
-		}, "__tests__/template.marko", "11:6", { i: "10:8" }), "__tests__/template.marko_1_show#0:6/subscribe");
+		}, "__tests__/template.marko", "11:6", { i: "10:8" }), "__tests__/template.marko/subscribe/show#2");
 	}, $scope0_id) }));
 	const $childScope = _peek_scope_id();
 	list_default({ item: $item });
 	_set_scope_reason(2);
 	let $item2;
-	forOf(items, (item) => $item2 = attrTags($item2, { content: _content("__tests__/template.marko_2*content", () => {
+	forOf(items, (item) => $item2 = attrTags($item2, { content: _content("__tests__/template.marko/content#3", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
 		_if(() => {
@@ -69,11 +69,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			item_text: item?.text,
 			_: _scope_with_id($scope0_id),
 			"ClosureSignalIndex:show/8": 1
-		}, "__tests__/template.marko", "21:6", { item_text: 0 }), "__tests__/template.marko_2_show#0:6/subscribe");
+		}, "__tests__/template.marko", "21:6", { item_text: 0 }), "__tests__/template.marko/subscribe/show#4");
 	}, $scope0_id) }));
 	const $childScope2 = _peek_scope_id();
 	list_default({ item: $item2 });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		show,

@@ -7,7 +7,7 @@ const $value = /*@__PURE__*/ _let("value/7", ($scope) => {
 	_attr_textarea_value($scope, "#textarea/4", $scope.value, undefined);
 	_attr_textarea_value($scope, "#textarea/5", $scope.value, undefined);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_attr_textarea_value_script($scope, "#textarea/4");
 	_attr_textarea_value_script($scope, "#textarea/5");
 	_on($scope["#button/6"], "click", function() {

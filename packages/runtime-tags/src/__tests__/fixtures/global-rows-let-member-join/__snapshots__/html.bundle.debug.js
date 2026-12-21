@@ -3,7 +3,7 @@ var number_stepper_default = _template("__tests__/tags/number-stepper.marko", (i
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<button class=dec>-</button>${_el_mark($scope0_id, "#button/0")}<span class=v>${_text_mark($scope0_id, "#text/1", input.value, _write_guard($scope0_reason, 0))}</span><button class=inc>+</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/tags/number-stepper.marko_0");
+	_script($scope0_id, "__tests__/tags/number-stepper.marko/effect#0");
 	_scope($scope0_id, {
 		input_valueChange: input.valueChange,
 		input_value: input.value,
@@ -30,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $childScope = _peek_scope_id();
 		number_stepper_default({
 			value: qty,
-			valueChange: _resume_scoped((_new_qty) => qty = _new_qty, "__tests__/template.marko_1/valueChange", $scope1_id),
+			valueChange: _resume_scoped((_new_qty) => qty = _new_qty, "__tests__/template.marko/fn/$valueChange#0", $scope1_id),
 			max: row.qty
 		});
 		_html(`<button class=sell>Sell ${_text_mark($scope1_id, "#text/2", qty * item.value, 2)}</button></form></article>`);

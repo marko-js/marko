@@ -3,8 +3,8 @@ const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $await_content__g = /*@__PURE__*/ _let_change("g/6", ($scope) => _text($scope["#text/0"], $scope.g));
 const $await_content__input_label__OR__a = /*@__PURE__*/ _or(5, ($scope) => $await_content__g($scope, $scope.a + ":" + $scope._.input_label, $valueChange($scope)));
-const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", $await_content__input_label__OR__a, 0, "__tests__/tags/show-await.marko_1_input_label#0:4/subscribe");
-const $await_content__setup__script = _script("__tests__/tags/show-await.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", $await_content__input_label__OR__a, 0, "__tests__/tags/show-await.marko/subscribe/input_label#2");
+const $await_content__setup__script = _script("__tests__/tags/show-await.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$await_content__g($scope, "q");
 }));
 const $await_content__setup = ($scope) => {
@@ -26,7 +26,7 @@ const $input_label$1 = /*@__PURE__*/ _const("input_label", $input_label__closure
 const $valueChange = ($scope) => function(v) {
 	$await_content__a($scope, v);
 };
-_resumed["__tests__/tags/show-await.marko_1/valueChange"] = $valueChange;
+_resumed["__tests__/tags/show-await.marko/fn/$valueChange#0"] = $valueChange;
 var show_await_default = /*@__PURE__*/ _template("__tests__/tags/show-await.marko", $template$1, "b%c", $setup$1, $input$1);
 
 // template.marko
@@ -41,7 +41,7 @@ const $if_content__setup = ($scope) => {
 const $if_content__l = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $input_label$1($scope["#childScope/0"], $scope._.l));
 const $l = /*@__PURE__*/ _let("l/7", $if_content__l);
 const $input_label = $l;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$l($scope, "z");
 }));
 const $setup = $setup__script;

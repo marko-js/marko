@@ -2,7 +2,7 @@
 var hello_setter_default = _template("__tests__/tags/hello-setter.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	_script($scope0_id, "__tests__/tags/hello-setter.marko_0_el#2", 0);
+	_script($scope0_id, "__tests__/tags/hello-setter.marko/effect/el#0", 0);
 	_scope($scope0_id, { el: input.el }, "__tests__/tags/hello-setter.marko", 0, { el: "1:10" });
 });
 
@@ -10,7 +10,7 @@ var hello_setter_default = _template("__tests__/tags/hello-setter.marko", (input
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const el = _el($scope0_id, "__tests__/template.marko_0_#div#0");
+	const el = _el($scope0_id, "__tests__/template.marko/getter/el#0");
 	_html(`<div></div>${_el_mark($scope0_id, "#div/0")}`);
 	hello_setter_default({ el });
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);

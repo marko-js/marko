@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`<li class=${row.id === selected ? "\"row active\"" : "row"}${_attr("data-active", selected === row.id)}>${_escape(row.id)}</li>${_el_mark($scope1_id, "#li/0")}`);
 		_scope($scope1_id, {}, "__tests__/template.marko", "11:4");
 	}, "id", $scope0_id, "#ul/4", 1, 1, 1, "</ul>", 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		rows,
 		selected

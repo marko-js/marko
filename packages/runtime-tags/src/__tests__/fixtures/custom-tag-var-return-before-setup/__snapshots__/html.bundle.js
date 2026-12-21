@@ -34,7 +34,7 @@ var template_default = _template("a", (input) => {
 		const $scope1_id = _scope_id();
 		const $childScope = _peek_scope_id();
 		let v = child_default({ x: item });
-		_var($scope1_id, "b", $childScope, "a0");
+		_var($scope1_id, "b", $childScope, "a1");
 		_html(`<p>${_text_mark($scope1_id, "c", v)}</p>`);
 		_set_scope_reason(2);
 		const $childScope2 = _peek_scope_id();
@@ -44,24 +44,24 @@ var template_default = _template("a", (input) => {
 			d: _existing_scope($childScope2)
 		});
 	}, 0, $scope0_id, "b");
-	const Count = { content: _content("a2", ({ x }) => {
+	const Count = { content: _content("a3", ({ x }) => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		const $childScope3 = _peek_scope_id();
 		let v = child_default({ x });
-		_var($scope2_id, "b", $childScope3, "a1");
+		_var($scope2_id, "b", $childScope3, "a2");
 		_html(`<p class=define>${_text_mark($scope2_id, "c", v)}</p>`);
 		_scope($scope2_id, { a: _existing_scope($childScope3) });
 	}, $scope0_id) };
 	_set_scope_reason(2);
 	const $childScope4 = _peek_scope_id();
 	Count.content({ x: list.length });
-	wrap_default({ content: _content("a4", ({ value }) => {
+	wrap_default({ content: _content("a5", ({ value }) => {
 		const $scope3_reason = _scope_reason(), $wi__value = _write_if($scope3_reason, 0);
 		const $scope3_id = _scope_id();
 		const $childScope5 = _peek_scope_id();
 		let v = child_default({ x: value });
-		$wi__value && _var($scope3_id, "b", $childScope5, "a3");
+		$wi__value && _var($scope3_id, "b", $childScope5, "a4");
 		_html(`<p class=wrap>${_text_mark($scope3_id, "c", v, _write_guard($scope3_reason, 0))}</p>`);
 		$wi__value && _scope($scope3_id, { a: _existing_scope($childScope5) });
 	}, $scope0_id) });
@@ -82,11 +82,11 @@ var template_default = _template("a", (input) => {
 		const $scope6_id = _scope_id();
 		const $childScope6 = _peek_scope_id();
 		let v = child_default({ x: err.message });
-		$wi__err_message && _var($scope6_id, "b", $childScope6, "a5");
+		$wi__err_message && _var($scope6_id, "b", $childScope6, "a6");
 		_html(`<p class=catch>${_text_mark($scope6_id, "c", v, _write_guard($scope6_reason, 0))}</p>`);
 		$wi__err_message && _scope($scope6_id, { a: _existing_scope($childScope6) });
-	}, 0, "a6");
-	_script($scope0_id, "a7");
+	}, 0, "a7");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		g: list,
 		c: _existing_scope($childScope4)

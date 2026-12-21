@@ -17,11 +17,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const b = 2;
 	let c = 3;
 	_html(`<button></button>${_el_mark($scope0_id, "#button/0")}`);
-	custom_tag_default({ content: _content("__tests__/template.marko_1*content", () => {
+	custom_tag_default({ content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`${_escape(a)} ${_escape(b)} ${_text_mark($scope1_id, "#text/2", c, 2)}`);
-		_subscribe($c__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:2"), "__tests__/template.marko_1_c#0:4/subscribe");
+		_subscribe($c__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:2"), "__tests__/template.marko/subscribe/c#2");
 	}, $scope0_id) });
 	_html("<div>");
 	if (Math.random()) {
@@ -32,11 +32,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_subscribe($c__closures, _scope($scope3_id, {
 				_: _scope_with_id($scope2_id),
 				"ClosureSignalIndex:c/6": 1
-			}, "__tests__/template.marko", "11:6"), "__tests__/template.marko_3_c#0:4/subscribe");
+			}, "__tests__/template.marko", "11:6"), "__tests__/template.marko/subscribe/c#3");
 		}
 		_scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "10:4");
 	}
 	_html("</div>");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { "ClosureScopes:c/6": $c__closures }, "__tests__/template.marko", 0);
 }, 1);

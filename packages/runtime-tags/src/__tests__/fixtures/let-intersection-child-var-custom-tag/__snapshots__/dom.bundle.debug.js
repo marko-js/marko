@@ -4,7 +4,7 @@ const $walks$1 = "";
 const $setup$1 = ($_) => {};
 const subsByKey = {};
 const $value = /*@__PURE__*/ _let("value/3", ($scope) => _return($scope, $scope.value));
-const $input_value__script = _script("__tests__/tags/let-global.marko_0_input_value#2", ($scope) => {
+const $input_value__script = _script("__tests__/tags/let-global.marko/effect/input_value#1", ($scope) => {
 	{
 		const subs = subsByKey[$scope.input_value] ??= new Set();
 		const sub = () => $value($scope, $scope.$global[$scope.input_value]);
@@ -23,7 +23,7 @@ const $valueChange = ($scope) => function(next) {
 	$scope.$global[$scope.input_value] = next;
 	subsByKey[$scope.input_value]?.forEach((cb) => cb());
 };
-_resumed["__tests__/tags/let-global.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/tags/let-global.marko/fn/$valueChange#0"] = $valueChange;
 var let_global_default = /*@__PURE__*/ _template("__tests__/tags/let-global.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$1), $input);
 
 // template.marko
@@ -34,12 +34,12 @@ const $b = /*@__PURE__*/ _let("b/7", ($scope) => {
 	_text($scope["#text/3"], $scope.b);
 	$a__OR__b($scope);
 });
-const $a = _var_resume("__tests__/template.marko_0_a#6/var", /*@__PURE__*/ _const("a", ($scope) => {
+const $a = _var_resume("__tests__/template.marko/var/a#0", /*@__PURE__*/ _const("a", ($scope) => {
 	_text($scope["#text/2"], $scope.a);
 	$b($scope, $scope.a + 1);
 	$a__OR__b($scope);
 }));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/4"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/4"], "click", function() {
 	_var_change($scope["#childScope/0"], 2, "a");
 	$b($scope, 2);
 }));

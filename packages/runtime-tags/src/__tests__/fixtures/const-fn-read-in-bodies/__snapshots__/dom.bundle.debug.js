@@ -2,7 +2,7 @@
 const $template$1 = "<button class=inc> </button>";
 const $walks$1 = " D l";
 const $n = /*@__PURE__*/ _let("n/2", ($scope) => _text($scope["#text/1"], $scope.n));
-const $setup__script = _script("__tests__/tags/counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/counter.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup$1($scope) {
@@ -20,11 +20,11 @@ const $if_content2__h = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => _tex
 const $if_content2__setup = $if_content2__h;
 const $if_content__g = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => _text($scope["#text/0"], $scope._.g()));
 const $if_content__setup = $if_content__g;
-const $await_content__f = /*@__PURE__*/ _closure_get("f/13", ($scope) => _text($scope["#text/1"], $scope._.f()), 0, "__tests__/template.marko_3_f#0:10/subscribe");
+const $await_content__f = /*@__PURE__*/ _closure_get("f/13", ($scope) => _text($scope["#text/1"], $scope._.f()), 0, "__tests__/template.marko/subscribe/f#5");
 const $await_content__setup = $await_content__f;
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $Show_content__if = /*@__PURE__*/ _if("#text/0", "<i> </i>", "D ", $if_content2__setup);
-const $Show_content__input_x = /*@__PURE__*/ _closure_get("input_x/12", ($scope) => $Show_content__if($scope, $scope._.input_x ? 0 : 1), 0, "__tests__/template.marko_2_input_x#0:8/subscribe");
+const $Show_content__input_x = /*@__PURE__*/ _closure_get("input_x/12", ($scope) => $Show_content__if($scope, $scope._.input_x ? 0 : 1), 0, "__tests__/template.marko/subscribe/input_x#4");
 const $Show_content__setup = $Show_content__input_x;
 const $Show_content__h = /*@__PURE__*/ _const("h", $if_content2__h);
 const $Show_content__v = /*@__PURE__*/ _const("v", ($scope) => $Show_content__h($scope, $h($scope)));
@@ -85,7 +85,7 @@ const $g = ($scope) => function() {
 const $f = ($scope) => function() {
 	return $scope.input_a;
 };
-_resumed["__tests__/template.marko_2/h"] = $h;
-_resumed["__tests__/template.marko_1/g"] = $g;
-_resumed["__tests__/template.marko_0/f"] = $f;
+_resumed["__tests__/template.marko/fn/$h#2"] = $h;
+_resumed["__tests__/template.marko/fn/$g#1"] = $g;
+_resumed["__tests__/template.marko/fn/$f#0"] = $f;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

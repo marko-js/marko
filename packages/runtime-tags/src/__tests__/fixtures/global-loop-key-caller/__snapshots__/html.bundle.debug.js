@@ -24,7 +24,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1);
 	const $childScope2 = _peek_scope_id();
 	rows_default({ n: input.m });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/1": _existing_scope($childScope),

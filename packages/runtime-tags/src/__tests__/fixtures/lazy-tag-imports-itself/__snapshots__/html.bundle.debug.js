@@ -18,7 +18,7 @@ var under_default = _template("__tests__/under.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/3", $wg__input_depth, $wg__input_depth);
-	_script($scope0_id, "__tests__/under.marko_0");
+	_script($scope0_id, "__tests__/under.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/under.marko", 0, { n: "2:6" });
 });
 

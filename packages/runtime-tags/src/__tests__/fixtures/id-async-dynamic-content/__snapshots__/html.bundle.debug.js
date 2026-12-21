@@ -32,7 +32,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope2_id = _scope_id();
 			_await($scope2_id, "#text/0", item.promise, (ready) => {
 				const $scope3_id = _scope_id();
-				_dynamic_tag($scope3_id, "#text/0", input.loaded ? loaded_default : "section", { name: ready }, _content_resume("__tests__/template.marko_4*content", () => {
+				_dynamic_tag($scope3_id, "#text/0", input.loaded ? loaded_default : "section", { name: ready }, _content_resume("__tests__/template.marko/content#2", () => {
 					const $scope4_id = _scope_id();
 					const $scope4_reason = _scope_reason();
 					field_default({ name: item.key });
@@ -42,15 +42,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					{ _: $scope($scope1_id) },
 					{ _: $scope($scope2_id) }
 				]), 0, $wg__input_items__OR__input_loaded);
-				$wi__input_items__OR__input_loaded && _subscribe($wi__input_loaded && $input_loaded__closures, _scope($scope3_id, { ready: $wi__input_loaded && ready }, "__tests__/template.marko", "5:4", { ready: "5:10" }), "__tests__/template.marko_3_input_loaded#0:4/subscribe", $wg__input_items__OR__input_loaded);
+				$wi__input_items__OR__input_loaded && _subscribe($wi__input_loaded && $input_loaded__closures, _scope($scope3_id, { ready: $wi__input_loaded && ready }, "__tests__/template.marko", "5:4", { ready: "5:10" }), "__tests__/template.marko/subscribe/input_loaded#1", $wg__input_items__OR__input_loaded);
 			}, $wg__input_items__OR__input_loaded);
-			$wi__input_items__OR__input_loaded && _subscribe($wi__input_items && $for_content__item_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "3:3"), "__tests__/template.marko_2_item_promise#1:3/subscribe", 0);
+			$wi__input_items__OR__input_loaded && _subscribe($wi__input_items && $for_content__item_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "3:3"), "__tests__/template.marko/subscribe/item_promise#0", 0);
 			$wi__input_items__OR__input_loaded && $wg__input_items && _resume_branch($scope2_id);
 		}, () => {
 			_scope_reason();
 			const $scope5_id = _scope_id();
 			field_default({ name: "loading" });
-		}, void 0, "__tests__/template.marko_5*content");
+		}, void 0, "__tests__/template.marko/content#3");
 		$wi__input_items__OR__input_loaded && _scope($scope1_id, {
 			"#LoopKey": $wi__input_loaded && item?.key,
 			_: _scope_with_id($scope0_id),

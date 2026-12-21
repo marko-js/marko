@@ -30,7 +30,7 @@ const $if_content__setup = ($scope) => {
 };
 const $p = /*@__PURE__*/ _let("p/6", $if_content__p);
 const $input_promise = $p;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, Promise.resolve("swapped"));
 }));
 const $setup = $setup__script;

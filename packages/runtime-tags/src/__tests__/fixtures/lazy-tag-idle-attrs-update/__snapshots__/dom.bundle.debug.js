@@ -13,7 +13,7 @@ const $load_Child_trigger = /*@__PURE__*/ _load_trigger("ready:__tests__/child.m
 let $load_Child_setup = /*@__PURE__*/ _load_setup(/*@__PURE__*/ $load_Child_trigger(($_) => import("./v:child.marko.setup.mjs")));
 let $load_Child_tag_input_value = /*@__PURE__*/ _load_signal(/*@__PURE__*/ $load_Child_trigger(($_) => import("./v:child.marko.input_value.mjs")));
 const $value = /*@__PURE__*/ _let("value/3", ($scope) => $load_Child_tag_input_value($scope["#childScope/2"], $scope.value));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$value($scope, +$scope.value + 1);
 }));
 function $setup($scope) {

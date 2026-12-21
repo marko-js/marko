@@ -13,14 +13,14 @@ const $walks = "b%c";
 let $load_GrandChild_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:grand-child.marko.setup.mjs"));
 let $load_GrandChild_tag_input_content = /*@__PURE__*/ _load_signal(($_) => import("./v:grand-child.marko.input_content.mjs"));
 const $GrandChild_content__count = /*@__PURE__*/ _let("count/2", ($scope) => _text($scope["#text/1"], $scope.count));
-const $GrandChild_content__setup__script = _script("__tests__/child.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $GrandChild_content__setup__script = _script("__tests__/child.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$GrandChild_content__count($scope, +$scope.count + 1);
 }));
 const $GrandChild_content__setup = ($scope) => {
 	$GrandChild_content__count($scope, 0);
 	$GrandChild_content__setup__script($scope);
 };
-const $GrandChild_content = /*@__PURE__*/ _content("__tests__/child.marko_2*content", "<button> </button>", " D ", $GrandChild_content__setup);
+const $GrandChild_content = /*@__PURE__*/ _content("__tests__/child.marko/content#0", "<button> </button>", " D ", $GrandChild_content__setup);
 const $for_content__setup = ($scope) => {
 	$load_GrandChild_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 	$load_GrandChild_tag_input_content($scope["#childScope/1"], $GrandChild_content($scope));

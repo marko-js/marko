@@ -31,13 +31,13 @@ var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
 const $template = "<button id=tags> </button><!><!>";
 const $walks = " D l%c";
 _resumed["__tests__/components/class-inner.marko"] = _marko_template$1;
-const $classinner_content = _content_resume("__tests__/components/tags-mid.marko_1*content", "<span>deep body</span>");
+const $classinner_content = _content_resume("__tests__/components/tags-mid.marko/content#2", "<span>deep body</span>");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/2", $classinner_content);
 const $count = /*@__PURE__*/ _let("count/3", ($scope) => {
 	_text($scope["#text/1"], $scope.count);
 	$dynamicTag($scope, _marko_template$1, ($_) => ({ onChange: $onChange($scope) }));
 });
-const $setup__script = _script("__tests__/components/tags-mid.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/components/tags-mid.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -47,7 +47,7 @@ function $setup($scope) {
 const $onChange = ($scope) => function() {
 	$count($scope, +$scope.count + 1);
 };
-_resumed["__tests__/components/tags-mid.marko_0/onChange"] = $onChange;
+_resumed["__tests__/components/tags-mid.marko/fn/$onChange#0"] = $onChange;
 var tags_mid_default = /*@__PURE__*/ _template("__tests__/components/tags-mid.marko", $template, $walks, $setup);
 
 // template.marko

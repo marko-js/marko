@@ -26,9 +26,9 @@ var forward_default = /*@__PURE__*/ _template("__tests__/tags/forward.marko", $t
 const $template$5 = $template$6;
 const $walks$5 = /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D%l");
 const $forward_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
-const $forward_content__input_content = /*@__PURE__*/ _closure_get("input_content/4", ($scope) => $forward_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/forward-body.marko_1_input_content#0:3/subscribe");
+const $forward_content__input_content = /*@__PURE__*/ _closure_get("input_content/4", ($scope) => $forward_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/forward-body.marko/subscribe/input_content#1");
 const $forward_content__setup$1 = $forward_content__input_content;
-const $forward_content$1 = /*@__PURE__*/ _content("__tests__/tags/forward-body.marko_1*content", "<!><!><!>", "b%", $forward_content__setup$1);
+const $forward_content$1 = /*@__PURE__*/ _content("__tests__/tags/forward-body.marko/content#0", "<!><!><!>", "b%", $forward_content__setup$1);
 function $setup$5($scope) {
 	$input_content_direct($scope["#childScope/0"], $forward_content$1($scope));
 }
@@ -56,9 +56,9 @@ const $Wrap_content2__content = $Wrap_content2__dynamicTag;
 const $Wrap_content2__$params = ($scope, $params2) => $Wrap_content2__$temp($scope, $params2[0]);
 const $Wrap_content2__$temp = ($scope, $temp) => $Wrap_content2__content($scope, $temp.content);
 const $Wrap_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
-const $Wrap_content__input_content = /*@__PURE__*/ _closure_get("input_content/4", ($scope) => $Wrap_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/forward-define.marko_1_input_content#0:3/subscribe");
+const $Wrap_content__input_content = /*@__PURE__*/ _closure_get("input_content/4", ($scope) => $Wrap_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/forward-define.marko/subscribe/input_content#1");
 const $Wrap_content__setup = $Wrap_content__input_content;
-const $Wrap_content = /*@__PURE__*/ _content("__tests__/tags/forward-define.marko_1*content", "<!><!><!>", "b%", $Wrap_content__setup);
+const $Wrap_content = /*@__PURE__*/ _content("__tests__/tags/forward-define.marko/content#0", "<!><!><!>", "b%", $Wrap_content__setup);
 function $setup$3($scope) {
 	$content_direct($scope["#childScope/0"], $Wrap_content($scope));
 }
@@ -73,7 +73,7 @@ const $Inner_content__template = "<!><!><!>";
 const $template$2 = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Inner_content__template);
 const $walks$2 = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Inner_content__walks);
 const $Inner_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
-const $Inner_content__input_content = /*@__PURE__*/ _closure_get("input_content/4", ($scope) => $Inner_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/forward-inner.marko_1_input_content#0:3/subscribe");
+const $Inner_content__input_content = /*@__PURE__*/ _closure_get("input_content/4", ($scope) => $Inner_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/forward-inner.marko/subscribe/input_content#1");
 const $Inner_content__setup = $Inner_content__input_content;
 function $setup$2($scope) {
 	$scope["#childScope/0"]._ = $scope;
@@ -104,46 +104,46 @@ const $forwardbody_content3__setup = ($scope) => {
 	$setup$7($scope["#childScope/0"]);
 	$input_label($scope["#childScope/0"], "created");
 };
-const $forwardbody_content3 = /*@__PURE__*/ _content("__tests__/template.marko_13*content", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forwardbody_content3__setup);
+const $forwardbody_content3 = /*@__PURE__*/ _content("__tests__/template.marko/content#11", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forwardbody_content3__setup);
 const $if_content__setup = ($scope) => {
 	$setup$5($scope["#childScope/0"]);
 	$input_content$4($scope["#childScope/0"], $forwardbody_content3($scope));
 };
-const $named_content = /*@__PURE__*/ _content("__tests__/template.marko_11*content", "<em>none</em>");
-const $forwardinner_content2 = /*@__PURE__*/ _content("__tests__/template.marko_10*content", "<em>none</em>");
+const $named_content = /*@__PURE__*/ _content("__tests__/template.marko/content#10", "<em>none</em>");
+const $forwardinner_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#9", "<em>none</em>");
 const $forwardinner_content__setup = ($scope) => {
 	$setup$7($scope["#childScope/0"]);
 	$input_label($scope["#childScope/0"], "inner");
 };
-const $forwardinner_content = /*@__PURE__*/ _content("__tests__/template.marko_9*content", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forwardinner_content__setup);
-const $forwarddefine_content2 = /*@__PURE__*/ _content("__tests__/template.marko_8*content", "<em>none</em>");
+const $forwardinner_content = /*@__PURE__*/ _content("__tests__/template.marko/content#8", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forwardinner_content__setup);
+const $forwarddefine_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#7", "<em>none</em>");
 const $forwarddefine_content__setup = ($scope) => {
 	$setup$7($scope["#childScope/0"]);
 	$input_label($scope["#childScope/0"], "define");
 };
-const $forwarddefine_content = /*@__PURE__*/ _content("__tests__/template.marko_7*content", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forwarddefine_content__setup);
+const $forwarddefine_content = /*@__PURE__*/ _content("__tests__/template.marko/content#6", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forwarddefine_content__setup);
 const $forwardattr_content__setup = ($scope) => {
 	$setup$7($scope["#childScope/0"]);
 	$input_label($scope["#childScope/0"], "attr");
 };
-const $forwardattr_content = /*@__PURE__*/ _content("__tests__/template.marko_6*content", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forwardattr_content__setup);
-const $forwardbody_content2 = /*@__PURE__*/ _content("__tests__/template.marko_5*content", "<em>none</em>");
+const $forwardattr_content = /*@__PURE__*/ _content("__tests__/template.marko/content#5", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forwardattr_content__setup);
+const $forwardbody_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#4", "<em>none</em>");
 const $forwardbody_content__setup = ($scope) => {
 	$setup$7($scope["#childScope/0"]);
 	$input_label($scope["#childScope/0"], "body");
 };
-const $forwardbody_content = /*@__PURE__*/ _content("__tests__/template.marko_4*content", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forwardbody_content__setup);
-const $forward_content2 = /*@__PURE__*/ _content("__tests__/template.marko_3*content", "<em>none</em>");
+const $forwardbody_content = /*@__PURE__*/ _content("__tests__/template.marko/content#3", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forwardbody_content__setup);
+const $forward_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#2", "<em>none</em>");
 const $forward_content__setup = ($scope) => {
 	$setup$7($scope["#childScope/0"]);
 	$input_label($scope["#childScope/0"], "direct");
 };
-const $forward_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forward_content__setup);
+const $forward_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $forward_content__setup);
 const $Labeled_content__setup = ($scope) => {
 	$setup$7($scope["#childScope/0"]);
 	$input_label($scope["#childScope/0"], "defined");
 };
-const $Labeled_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $Labeled_content__setup);
+const $Labeled_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", $template$7, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$7), $Labeled_content__setup);
 const $Labeled = ($scope, Labeled) => $input_content$5($scope["#childScope/5"], Labeled);
 function $setup($scope) {
 	$input_content_direct($scope["#childScope/0"], $forward_content($scope));

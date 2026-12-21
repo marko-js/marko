@@ -15,11 +15,11 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><!><!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&%b%c`)($walks$1);
 const $el3_getter = /*@__PURE__*/ _hoist("#p/0", "ClosureScopes:4");
-const $inputshowsectionnull_content = /*@__PURE__*/ _content("__tests__/template.marko_4*content", "<p></p>", " ", 0, 0, "ClosureScopes:4");
+const $inputshowsectionnull_content = /*@__PURE__*/ _content("__tests__/template.marko/content#5", "<p></p>", " ", 0, 0, "ClosureScopes:4");
 const $inputshowChildnull_content__$el2_getter = /*@__PURE__*/ _hoist("#div/0", "ClosureScopes:3");
 const $el2_getter = /*@__PURE__*/ _hoist("#div/0", "ClosureScopes:3", "ClosureScopes:2");
-const $child_content2 = /*@__PURE__*/ _content("__tests__/template.marko_3*content", "<div></div>", " ", 0, 0, "ClosureScopes:3");
-const $inputshowChildnull_content__setup__script = _script("__tests__/template.marko_2", ($scope) => {
+const $child_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#4", "<div></div>", " ", 0, 0, "ClosureScopes:3");
+const $inputshowChildnull_content__setup__script = _script("__tests__/template.marko/effect#3", ($scope) => {
 	for (const el of $inputshowChildnull_content__$el2_getter($scope)) {
 		el.classList.add("inner");
 	}
@@ -28,10 +28,10 @@ const $inputshowChildnull_content__setup = ($scope) => {
 	$input_content($scope["#childScope/0"], $child_content2($scope));
 	$inputshowChildnull_content__setup__script($scope);
 };
-const $inputshowChildnull_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($walks$1), $inputshowChildnull_content__setup, 0, "ClosureScopes:2");
+const $inputshowChildnull_content = /*@__PURE__*/ _content("__tests__/template.marko/content#2", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($walks$1), $inputshowChildnull_content__setup, 0, "ClosureScopes:2");
 const $el_getter = /*@__PURE__*/ _hoist("#span/0", "ClosureScopes:1");
-const $child_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<span></span>", " ", 0, 0, "ClosureScopes:1");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $child_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<span></span>", " ", 0, 0, "ClosureScopes:1");
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	for (const el of $el_getter($scope)) {
 		el.innerHTML = "Hoist from custom tag";
 	}

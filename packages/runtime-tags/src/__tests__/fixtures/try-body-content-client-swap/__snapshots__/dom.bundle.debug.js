@@ -5,16 +5,16 @@ function boom() {
 	throw new Error("SHOWN_message");
 }
 const $try_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
-const $try_content__input_content = /*@__PURE__*/ _closure_get("input_content/5", ($scope) => $try_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/wrapper.marko_2_input_content#0:3/subscribe");
+const $try_content__input_content = /*@__PURE__*/ _closure_get("input_content/5", ($scope) => $try_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/wrapper.marko/subscribe/input_content#2");
 const $try_content__setup = ($scope) => {
 	$try_content__input_content($scope);
 	$try_content__input_fail($scope);
 };
-const $try_content__input_fail = /*@__PURE__*/ _closure_get("input_fail/6", ($scope) => _text($scope["#text/0"], $scope._.input_fail ? boom() : "ok"), 0, "__tests__/tags/wrapper.marko_2_input_fail#0:4/subscribe");
+const $try_content__input_fail = /*@__PURE__*/ _closure_get("input_fail/6", ($scope) => _text($scope["#text/0"], $scope._.input_fail ? boom() : "ok"), 0, "__tests__/tags/wrapper.marko/subscribe/input_fail#3");
 const $catch_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
-const $catch_content__input_content = /*@__PURE__*/ _closure_get("input_content/5", ($scope) => $catch_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/wrapper.marko_1_input_content#0:3/subscribe");
+const $catch_content__input_content = /*@__PURE__*/ _closure_get("input_content/5", ($scope) => $catch_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/wrapper.marko/subscribe/input_content#1");
 const $catch_content__setup = $catch_content__input_content;
-const $catch_content = _content_resume("__tests__/tags/wrapper.marko_1*content", "<!><!><!>", "b%", $catch_content__setup);
+const $catch_content = _content_resume("__tests__/tags/wrapper.marko/content#0", "<!><!><!>", "b%", $catch_content__setup);
 const $try = /*@__PURE__*/ _try("#text/0", "<p> </p><!><!>", "D l%", $try_content__setup, 0, $catch_content);
 const $setup$1 = $try;
 const $input$1 = ($scope, input) => {
@@ -30,12 +30,12 @@ var wrapper_default = /*@__PURE__*/ _template("__tests__/tags/wrapper.marko", $t
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<button> </button>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` D l/${_w0}&b`)("b%c");
-const $B_content__input_label = /*@__PURE__*/ _closure_get("input_label/10", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko_2_input_label#0:5/subscribe");
+const $B_content__input_label = /*@__PURE__*/ _closure_get("input_label/10", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#4");
 const $B_content__setup = $B_content__input_label;
-const $B_content = _content_resume("__tests__/template.marko_2*content", "<i>B <!></i>", "Db%", $B_content__setup);
-const $A_content__input_label = /*@__PURE__*/ _closure_get("input_label/10", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:5/subscribe");
+const $B_content = _content_resume("__tests__/template.marko/content#3", "<i>B <!></i>", "Db%", $B_content__setup);
+const $A_content__input_label = /*@__PURE__*/ _closure_get("input_label/10", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#2");
 const $A_content__setup = $A_content__input_label;
-const $A_content = _content_resume("__tests__/template.marko_1*content", "<em>A <!></em>", "Db%", $A_content__setup);
+const $A_content = _content_resume("__tests__/template.marko/content#1", "<em>A <!></em>", "Db%", $A_content__setup);
 const $alt__OR__A__OR__B = /*@__PURE__*/ _or(9, ($scope) => $input_content($scope["#childScope/2"], $scope.alt ? $scope.A : $scope.B), 2);
 const $alt = /*@__PURE__*/ _let("alt/6", ($scope) => {
 	_text($scope["#text/1"], $scope.alt ? "A" : "B");
@@ -43,7 +43,7 @@ const $alt = /*@__PURE__*/ _let("alt/6", ($scope) => {
 });
 const $A = /*@__PURE__*/ _const("A", $alt__OR__A__OR__B);
 const $B = /*@__PURE__*/ _const("B", $alt__OR__A__OR__B);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$alt($scope, !$scope.alt);
 }));
 function $setup($scope) {

@@ -1,7 +1,7 @@
 // tags/number-stepper.marko
 const $template$1 = "<button class=dec>-</button><span class=v> </span><button class=inc>+</button>";
 const $walks$1 = " bD l b";
-const $setup__script = _script("__tests__/tags/number-stepper.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/tags/number-stepper.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$scope.input_valueChange(Math.max(1, $scope.input_value - 1));
 	});
@@ -51,5 +51,5 @@ function $setup($scope) {
 	$p($scope, $scope.$global.data.player);
 }
 const $valueChange = ($scope) => (_new_qty) => $for_content__qty($scope, _new_qty);
-_resumed["__tests__/template.marko_1/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup);

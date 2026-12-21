@@ -13,7 +13,7 @@ const $template = "<button class=call>call</button>";
 const $walks = " b";
 const $r = /*@__PURE__*/ _const("r");
 const $input_onRead = ($scope, input_onRead) => $r($scope, input_onRead());
-const $setup__script = _script("__tests__/tags/reader.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/reader.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	document.getElementById("out").textContent = $scope.r;
 }));
 const $setup = $setup__script;

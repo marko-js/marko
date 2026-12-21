@@ -17,7 +17,7 @@ var template_default = _template("a", (input) => {
 		_for_to(2, 0, 1, (j) => {
 			const $scope2_id = _scope_id();
 			let ref = child_default({ value: `${i},${j}` });
-			_script($scope2_id, "a0", 0);
+			_script($scope2_id, "a2", 0);
 			_scope($scope2_id, {
 				d: ref,
 				_: _scope_with_id($scope1_id)
@@ -26,6 +26,6 @@ var template_default = _template("a", (input) => {
 		_script($scope1_id, "a1", 0);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, 0, $scope0_id, "d", 1, 0);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {});
 }, 1);

@@ -2,7 +2,7 @@
 const $template$1 = "<img>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $input__script = _script("__tests__/tags/my-img.marko_0_input#2", ($scope) => _attrs_script($scope, "#img/0"));
+const $input__script = _script("__tests__/tags/my-img.marko/effect/input#0", ($scope) => _attrs_script($scope, "#img/0"));
 const $input = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs($scope, "#img/0", $scope.input);
 	$input__script($scope);
@@ -17,7 +17,7 @@ const $cls = /*@__PURE__*/ _let("cls/2", ($scope) => $input($scope["#childScope/
 	src: "x.png",
 	alt: "pic"
 }));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$cls($scope, $scope.cls === "a" ? "b" : "a");
 }));
 function $setup($scope) {

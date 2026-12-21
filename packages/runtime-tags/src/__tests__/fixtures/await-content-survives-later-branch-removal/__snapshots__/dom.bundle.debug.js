@@ -2,7 +2,7 @@
 const $template$1 = "<button class=inc> </button>";
 const $walks$1 = " D l";
 const $count = /*@__PURE__*/ _let("count/2", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script$1 = _script("__tests__/tags/counter.marko_0", ($scope) => {
+const $setup__script$1 = _script("__tests__/tags/counter.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$count($scope, +$scope.count + 1);
 	});
@@ -36,7 +36,7 @@ const $await_content = /*@__PURE__*/ _await_content("#text/0", "<!><!><!>", "b%"
 const $await_promise = /*@__PURE__*/ _await_promise("#text/0");
 const $await_content3 = /*@__PURE__*/ _await_content("#text/2", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $await_content3__setup);
 const $await_promise2 = /*@__PURE__*/ _await_promise("#text/2");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/4"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/4"], "click", function() {
 	$show($scope, false);
 }));
 function $setup($scope) {

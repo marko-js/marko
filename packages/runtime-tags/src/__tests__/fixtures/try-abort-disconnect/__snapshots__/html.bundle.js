@@ -18,7 +18,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("caught-a");
-	}, 0, "a1");
+	}, 0, "a2");
 	_try($scope0_id, "b", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
@@ -27,7 +27,7 @@ var template_default = _template("a", (input) => {
 			_html(`<p>B:${_text_mark($scope6_id, "a", (console.log("body-ran:b", v), v), $wg__input_b * 2)}</p>`);
 			$wi__input_b && _scope($scope6_id, {});
 		}, $wg__input_b);
-		$wi__input_b && _subscribe($input_b__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a2", 0);
+		$wi__input_b && _subscribe($input_b__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a1", 0);
 		$wi__input_b && _resume_branch($scope2_id);
 	}, void 0, () => {
 		_scope_reason();

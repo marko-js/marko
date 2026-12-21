@@ -2,7 +2,7 @@
 var log_effect_default = _template("__tests__/tags/log-effect.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	_script($scope0_id, "__tests__/tags/log-effect.marko_0_input_id#2", 0);
+	_script($scope0_id, "__tests__/tags/log-effect.marko/effect/input_id#0", 0);
 	_scope($scope0_id, { input_id: input.id }, "__tests__/tags/log-effect.marko", 0, { input_id: ["input.id"] });
 });
 
@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#0");
 	_try($scope0_id, "#text/2", () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
@@ -37,5 +37,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope5_id = _scope_id();
 		_html(_text_mark($scope5_id, "#text/0", err.message, _write_guard($scope5_reason, 0) * 2));
 		_write_if($scope5_reason, 0) && _scope($scope5_id, {}, "__tests__/template.marko", "16:4");
-	}, 0, "__tests__/template.marko_5*content");
+	}, 0, "__tests__/template.marko/content#1");
 }, 1);

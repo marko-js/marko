@@ -5,7 +5,7 @@ const $live = /*@__PURE__*/ _const("live", ($scope) => $live_nested($scope, $sco
 const $live_nested = /*@__PURE__*/ _const("live_nested");
 const $box = /*@__PURE__*/ _let("box/5");
 const $log = /*@__PURE__*/ _let("log/6", ($scope) => _text($scope["#text/2"], $scope.log));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$scope.live.open = true;
 		$scope.live.nested.depth = 2;

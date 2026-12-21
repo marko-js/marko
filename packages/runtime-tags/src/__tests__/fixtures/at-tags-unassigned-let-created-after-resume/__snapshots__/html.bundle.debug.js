@@ -17,7 +17,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	let show = true;
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1);
 	let $item;
-	forOf(input.items, (item) => $item = attrTags($item, { content: _content("__tests__/tags/child.marko_1*content", () => {
+	forOf(input.items, (item) => $item = attrTags($item, { content: _content("__tests__/tags/child.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		if (show) {
@@ -43,7 +43,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	const $childScope = _peek_scope_id();
 	child_default({ items });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		items,
 		"#childScope/1": _existing_scope($childScope)

@@ -1,13 +1,13 @@
 // template.marko
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 let $load_Child_tag_input_label = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_label.mjs"));
-const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $load_Child_tag_input_label($scope.c, $scope._.d), 0, "b0");
+const $catch_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $load_Child_tag_input_label($scope.c, $scope._.d), 0, "b1");
 const $catch_content__setup = ($scope) => {
 	$catch_content__input_label($scope);
 	$load_Child_setup($scope, $scope.c, $scope.b);
 };
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
-const $catch_content = _content("b2", "<b> </b><!><!>", "D l%/&", $catch_content__setup, $catch_content__$params);
+const $catch_content = _content("b0", "<b> </b><!><!>", "D l%/&", $catch_content__setup, $catch_content__$params);
 
 // child.marko
 var child_exports = /* @__PURE__ */ __exportAll({});

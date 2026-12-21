@@ -10,7 +10,7 @@ const $if_content__setup = ($scope) => {
 	_var($scope, "#childScope/0", $if_content__child);
 };
 const $if_content__input_label = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $Rec_content__tag_input_label($scope["#childScope/0"], $scope._.input_label));
-const $if_content__child = _var_resume("__tests__/template.marko_2_child#3/var", ($scope, child) => _text($scope["#text/2"], child));
+const $if_content__child = _var_resume("__tests__/template.marko/var/child#2", ($scope, child) => _text($scope["#text/2"], child));
 const $Rec_content__if = /*@__PURE__*/ _if("#text/0", /*@__PURE__*/ ((_w0) => `<!>${_w0}<span> </span>`)($Rec_content__template), /*@__PURE__*/ ((_w0) => `b0${_w0}&D l`)($Rec_content__walks), $if_content__setup);
 const $Rec_content__tag_input_depth = /*@__PURE__*/ _const("input_depth", ($scope) => {
 	$Rec_content__if($scope, $scope.input_depth ? 0 : 1);
@@ -29,7 +29,7 @@ const $label = /*@__PURE__*/ _let("label/4", ($scope) => {
 	$Rec_content__tag_input_label($scope["#childScope/1"], $scope.label);
 	_text($scope["#text/3"], $scope.label);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$label($scope, $scope.label + "a");
 }));
 function $setup($scope) {

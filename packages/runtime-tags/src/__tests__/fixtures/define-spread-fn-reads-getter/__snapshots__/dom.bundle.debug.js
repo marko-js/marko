@@ -6,7 +6,7 @@ const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&`)($Btn_content__walks);
 function show(getEl) {
 	getEl().textContent = "pressed";
 }
-const $Btn_content__input__script = _script("__tests__/template.marko_1_input#2", ($scope) => _attrs_script($scope, "#button/0"));
+const $Btn_content__input__script = _script("__tests__/template.marko/effect/input#2", ($scope) => _attrs_script($scope, "#button/0"));
 const $Btn_content__input = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs($scope, "#button/0", $scope.input);
 	$Btn_content__input__script($scope);
@@ -19,5 +19,5 @@ function $setup($scope) {
 const $onClick = ($scope) => function() {
 	show($el_getter($scope));
 };
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$onClick#0"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

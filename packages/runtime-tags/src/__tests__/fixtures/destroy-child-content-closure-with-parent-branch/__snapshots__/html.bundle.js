@@ -27,21 +27,21 @@ var template_default = _template("a", (input) => {
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
-			c1_default({ content: _content("a2", () => {
+			c1_default({ content: _content("a1", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_set_scope_reason(2);
 				const $childScope = _peek_scope_id();
 				c2_default({ tab: attrTag({
 					x: v,
-					content: _content("a0", () => {
+					content: _content("a3", () => {
 						_scope_reason();
 					}, $scope2_id)
 				}) });
 				_subscribe($v__closures, _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
 					a: _existing_scope($childScope)
-				}), "a1", 0);
+				}), "a2", 0);
 				_resume_branch($scope2_id);
 			}, $scope1_id) });
 			_scope($scope1_id, {});
@@ -49,6 +49,6 @@ var template_default = _template("a", (input) => {
 		}
 	}, $scope0_id, "a");
 	_html(`<button></button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { d: $v__closures });
 }, 1);

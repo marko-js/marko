@@ -14,12 +14,12 @@ var template_default = _template("a", (input) => {
 				_await($scope2_id, "a", resolveAfter(0, 1), () => {
 					const $scope3_id = _scope_id();
 					_html(_text_mark($scope3_id, "a", show));
-					_script($scope3_id, "a0");
-					_subscribe($show__closures, _scope($scope3_id, {}), "a1");
+					_script($scope3_id, "a1");
+					_subscribe($show__closures, _scope($scope3_id, {}), "a2");
 				});
 				_await($scope2_id, "b", resolveAfter(0, 1), () => {
 					const $scope5_id = _scope_id();
-					_script($scope5_id, "a2", 0);
+					_script($scope5_id, "a4", 0);
 					_resume_branch($scope5_id);
 				}, 0);
 				_scope($scope2_id, { _: _scope_with_id($scope1_id) });
@@ -32,6 +32,6 @@ var template_default = _template("a", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "b");
-	_script($scope0_id, "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { d: $show__closures });
 }, 1);

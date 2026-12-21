@@ -3,7 +3,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_name = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	_html(`<div>${_text_mark($scope0_id, "#text/0", input.name, $wg__input_name)}</div>`);
-	_script($scope0_id, "__tests__/tags/child.marko_0_name#3_write#4", $wg__input_name);
+	_script($scope0_id, "__tests__/tags/child.marko/effect/name+write#0", $wg__input_name);
 	_scope($scope0_id, {
 		name: input.name,
 		write: input.write
@@ -25,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	];
 	const write = _resume_scoped(function(msg) {
 		((el) => el())(_el_read_error).innerHTML += "\n" + msg;
-	}, "__tests__/template.marko_0/write", $scope0_id);
+	}, "__tests__/template.marko/fn/$write#0", $scope0_id);
 	_html(`<button>Toggle</button>${_el_mark($scope0_id, "#button/0")}<div></div>${_el_mark($scope0_id, "#div/1")}`);
 	_for_of(items, (outerItem) => {
 		const $scope1_id = _scope_id();
@@ -51,7 +51,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html("</div>");
 		_scope($scope1_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", "7:2");
 	}, 0, $scope0_id, "#text/2", 1, 1, 0, 0, 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		items,
 		write

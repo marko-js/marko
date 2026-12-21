@@ -19,21 +19,21 @@ const $if = /*@__PURE__*/ _if(0, "<section><!></section>", "D%", $if_content__in
 const $input_show$1 = ($scope, input_show) => $if($scope, input_show ? 0 : 1);
 
 // tags/child.marko
-const $try_content__input_id = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._._.f), ($scope) => $scope._._, "b1");
+const $try_content__input_id = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._._.f), ($scope) => $scope._._, "b5");
 const $try_content__setup = $try_content__input_id;
-const $placeholder_content__input_id = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._._.f), ($scope) => $scope._._, "b0");
-const $placeholder_content = _content("b2", "loading <!>", "b%", $placeholder_content__input_id);
+const $placeholder_content__input_id = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._._.f), ($scope) => $scope._._, "b4");
+const $placeholder_content = _content("b3", "loading <!>", "b%", $placeholder_content__input_id);
 const $wrap_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(0);
 const $wrap_content__input_which__OR__input_id = /*@__PURE__*/ _or(2, ($scope) => $wrap_content__dynamicTag($scope, $scope._.e ? one_default : two_default, ($_) => ({ id: $scope._.f })));
-const $wrap_content__input_which = /*@__PURE__*/ _closure_get(6, $wrap_content__input_which__OR__input_id, 0, "b3");
+const $wrap_content__input_which = /*@__PURE__*/ _closure_get(6, $wrap_content__input_which__OR__input_id, 0, "b1");
 const $wrap_content__try = /*@__PURE__*/ _try(1, "<p> </p>", "D ", $try_content__setup, $placeholder_content);
 const $wrap_content__setup = ($scope) => {
 	$wrap_content__input_which($scope);
 	$wrap_content__input_id($scope);
 	$wrap_content__try($scope);
 };
-const $wrap_content__input_id = /*@__PURE__*/ _closure_get(7, $wrap_content__input_which__OR__input_id, 0, "b4");
-const $wrap_content = _content("b5", "<!><!><!><!>", "b%b%", $wrap_content__setup);
+const $wrap_content__input_id = /*@__PURE__*/ _closure_get(7, $wrap_content__input_which__OR__input_id, 0, "b2");
+const $wrap_content = _content("b0", "<!><!><!><!>", "b%b%", $wrap_content__setup);
 const $input_show = ($scope, input_show) => $input_show$1($scope.a, input_show);
 const $input_which__closure = /*@__PURE__*/ _closure($wrap_content__input_which);
 const $input_which$1 = /*@__PURE__*/ _const(4, $input_which__closure);

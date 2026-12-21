@@ -19,7 +19,7 @@ const $items__OR__r = /*@__PURE__*/ _or(8, ($scope) => $for($scope, [$scope.r ? 
 const $items = /*@__PURE__*/ _let("items/4", $items__OR__r);
 const $selected = /*@__PURE__*/ _let("selected/5", $for_content__selected);
 const $short = /*@__PURE__*/ _let("short/6", ($scope) => $input_v($scope["#childScope/0"], $scope.short));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	$short($scope, true);
 	$selected($scope, 3);
 }));
@@ -34,5 +34,5 @@ function $setup($scope) {
 	$short($scope, false);
 	$setup__script($scope);
 }
-const $r = _var_resume("__tests__/template.marko_0_r#7/var", /*@__PURE__*/ _const("r", $items__OR__r));
+const $r = _var_resume("__tests__/template.marko/var/r#0", /*@__PURE__*/ _const("r", $items__OR__r));
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

@@ -11,14 +11,14 @@ function $setup($scope) {
 }
 
 // template.marko
-const $catch_content__v = _var_resume("a5", ($scope, v) => _text($scope.c, v));
+const $catch_content__v = _var_resume("a6", ($scope, v) => _text($scope.c, v));
 const $catch_content__$params = ($scope, err) => $input_x$1($scope.a, err?.message);
 const $catch_content__setup = ($scope) => _var($scope, 0, $catch_content__v);
-const $catch_content = _content("a6", /*@__PURE__*/ ((_w0) => `${_w0}<p class=catch> </p>`)(""), /*@__PURE__*/ ((_w0) => `0${_w0}&D l`)(""), $catch_content__setup, $catch_content__$params);
-const $wrap_content__v = _var_resume("a3", ($scope, v) => _text($scope.c, v));
-const $Count_content__v = _var_resume("a1", ($scope, v) => _text($scope.c, v));
+const $catch_content = _content("a7", /*@__PURE__*/ ((_w0) => `${_w0}<p class=catch> </p>`)(""), /*@__PURE__*/ ((_w0) => `0${_w0}&D l`)(""), $catch_content__setup, $catch_content__$params);
+const $wrap_content__v = _var_resume("a4", ($scope, v) => _text($scope.c, v));
+const $Count_content__v = _var_resume("a2", ($scope, v) => _text($scope.c, v));
 const $Count_content__x = ($scope, x) => $input_x$1($scope.a, x);
-const $for_content__v = _var_resume("a0", ($scope, v) => _text($scope.c, v));
+const $for_content__v = _var_resume("a1", ($scope, v) => _text($scope.c, v));
 const $for_content__item = ($scope, item) => {
 	$input_x$1($scope.a, item);
 	$input_x($scope.d, item);
@@ -34,6 +34,6 @@ const $list = /*@__PURE__*/ _let(6, ($scope) => {
 	$for($scope, [$scope.g]);
 });
 const $list_length = /*@__PURE__*/ _const(7, ($scope) => $Count_content__x($scope.c, $scope.h));
-const $setup__script = _script("a7", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$list($scope, [...$scope.g, "c"]);
 }));

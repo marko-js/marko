@@ -3,7 +3,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_note = _write_guard($scope0_reason, 2), $wi__input_on = _write_if($scope0_reason, 1), $wi__input_note = _write_if($scope0_reason, 2), $wi__input_on__OR__input_note = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_note__closures = new Set();
-	const Wrap = { content: _content_resume("__tests__/template.marko_2*content", ({ content }) => {
+	const Wrap = { content: _content_resume("__tests__/template.marko/content#2", ({ content }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		let open = true;
@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope2_id, "#text/1");
-		_script($scope2_id, "__tests__/template.marko_2");
+		_script($scope2_id, "__tests__/template.marko/effect#3");
 		_scope($scope2_id, {
 			content,
 			open
@@ -26,11 +26,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		});
 	}, $scope0_id) };
 	_html("<main>");
-	_dynamic_tag($scope0_id, "#text/0", input.on ? Wrap : "div", {}, _content_resume("__tests__/template.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/0", input.on ? Wrap : "div", {}, _content_resume("__tests__/template.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<em>${_text_mark($scope1_id, "#text/0", input.note, $wg__input_note)}</em>`);
-		$wi__input_on__OR__input_note && _subscribe($wi__input_note && $input_note__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:6"), "__tests__/template.marko_1_input_note#0:4/subscribe", $wg__input_note);
+		$wi__input_on__OR__input_note && _subscribe($wi__input_note && $input_note__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:6"), "__tests__/template.marko/subscribe/input_note#1", $wg__input_note);
 	}, $scope0_id, ($scope) => [{ input_note: input.note }]), 0, _write_guard($scope0_reason, 1));
 	_html("</main>");
 	$wi__input_on__OR__input_note && _scope($scope0_id, {

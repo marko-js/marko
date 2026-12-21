@@ -8,6 +8,6 @@ const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function
 }));
 
 // template.marko
-const $inputonCarddiv_content__x = /*@__PURE__*/ _closure_get(8, ($scope) => _text($scope.a, $scope._.c), 0, "a1");
-const $inputonCarddiv_content = _content("a0", "<em> </em>", "D ", $inputonCarddiv_content__x);
-const $if_content__x__script = _script("a2", ($scope) => $scope.a.textContent = $scope.c);
+const $inputonCarddiv_content__x = /*@__PURE__*/ _closure_get(8, ($scope) => _text($scope.a, $scope._.c), 0, "a2");
+const $inputonCarddiv_content = _content("a1", "<em> </em>", "D ", $inputonCarddiv_content__x);
+const $if_content__x__script = _script("a0", ($scope) => $scope.a.textContent = $scope.c);

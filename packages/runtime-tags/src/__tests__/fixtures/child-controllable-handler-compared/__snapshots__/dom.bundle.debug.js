@@ -2,7 +2,7 @@
 const $template$1 = "<!><!><button class=toggle>t</button>";
 const $walks$1 = "b%b b";
 const $if_content__count = /*@__PURE__*/ _let_change("count/2", ($scope) => _text($scope["#text/0"], $scope.count));
-const $if_content__input_onCount__script = _script("__tests__/tags/counter/index.marko_1_input_onCount#0:4", ($scope) => {
+const $if_content__input_onCount__script = _script("__tests__/tags/counter/index.marko/effect/input_onCount#1", ($scope) => {
 	{
 		const log = document.getElementById("log");
 		log.textContent += log.fn === $scope._.input_onCount ? "same;" : "new;";
@@ -13,7 +13,7 @@ const $if_content__input_onCount = /*@__PURE__*/ _if_closure("#text/0", 0, ($sco
 	$if_content__count($scope, 0, $scope._.input_onCount);
 	$if_content__input_onCount__script($scope);
 });
-const $if_content__setup__script = _script("__tests__/tags/counter/index.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $if_content__setup__script = _script("__tests__/tags/counter/index.marko/effect#2", ($scope) => _on($scope["#button/1"], "click", function() {
 	$if_content__count($scope, +$scope.count + 1);
 }));
 const $if_content__setup$1 = ($scope) => {
@@ -22,7 +22,7 @@ const $if_content__setup$1 = ($scope) => {
 };
 const $if$1 = /*@__PURE__*/ _if("#text/0", "<span>Seen <!></span><button class=add>+</button>", "Db%l ", $if_content__setup$1);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if$1($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/counter/index.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/counter/index.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -57,5 +57,5 @@ const $input = ($scope, input) => {
 const $onCount = ($scope) => (next) => {
 	$last($scope, next);
 };
-_resumed["__tests__/template.marko_0/onCount"] = $onCount;
+_resumed["__tests__/template.marko/fn/$onCount#0"] = $onCount;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

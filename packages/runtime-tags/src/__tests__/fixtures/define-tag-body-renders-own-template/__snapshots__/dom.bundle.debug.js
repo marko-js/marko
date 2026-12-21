@@ -50,7 +50,7 @@ const $input_depth = /*@__PURE__*/ _const("input_depth", ($scope) => {
 	$if($scope, $scope.input_depth ? 0 : 1);
 	$if_content__input_depth($scope);
 });
-const $setup__script = _script("__tests__/tags/countdown-buttons.marko_0", ($scope) => _on($scope["#button/0"], "click", function(e) {
+const $setup__script = _script("__tests__/tags/countdown-buttons.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function(e) {
 	e.target.textContent = "clicked";
 }));
 const $setup = $setup__script;

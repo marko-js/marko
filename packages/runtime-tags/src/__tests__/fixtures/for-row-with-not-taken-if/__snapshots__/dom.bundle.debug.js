@@ -9,7 +9,7 @@ const $for_content__i = ($scope, i) => {
 const $for_content__$params = ($scope, i) => $for_content__i($scope, i);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/1", "<div>item <!></div><!><!>", "Db%l%", 0, $for_content__$params);
 const $items = /*@__PURE__*/ _let("items/2", ($scope) => $for($scope, [$scope.items]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, [1]);
 }));
 function $setup($scope) {

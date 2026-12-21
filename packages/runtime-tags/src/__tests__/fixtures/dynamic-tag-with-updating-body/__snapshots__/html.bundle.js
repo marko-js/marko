@@ -13,12 +13,12 @@ var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let tagName = "div";
-	_dynamic_tag($scope0_id, "a", tagName, {}, _content_resume("a0", () => {
+	_dynamic_tag($scope0_id, "a", tagName, {}, _content_resume("a1", () => {
 		_scope_id();
 		_scope_reason();
 		counter_default({});
 	}, $scope0_id));
 	_html(`<button id=changeTag></button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { c: tagName });
 }, 1);

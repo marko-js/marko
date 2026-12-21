@@ -26,11 +26,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let count = 0;
 	_dynamic_tag($scope0_id, "#text/0", _marko_template, { onClick: _resume_scoped(function() {
 		count++;
-	}, "__tests__/template.marko_0/onClick", $scope0_id) }, _content_resume("__tests__/template.marko_1*content", () => {
+	}, "__tests__/template.marko/fn/$onClick#0", $scope0_id) }, _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(_text_mark($scope1_id, "#text/0", count, 2));
-		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2"), "__tests__/template.marko_1_count#0:1/subscribe");
+		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2"), "__tests__/template.marko/subscribe/count#2");
 	}, $scope0_id));
 	_scope($scope0_id, {
 		count,

@@ -16,7 +16,7 @@ const $value = /*@__PURE__*/ _let("value/6", ($scope) => {
 	_text($scope["#text/2"], $scope.value.has($scope.value.get("value")));
 });
 const $input_data = $value;
-const $setup__script = _script("__tests__/tags/outer.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/outer.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$value($scope, new Map($scope.value));
 }));
 const $setup$1 = $setup__script;
@@ -31,9 +31,9 @@ const $if_content__setup = ($scope) => {
 	$if_content__Body_content._($scope);
 	$setup$1($scope["#childScope/0"]);
 };
-const $Body_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:3/subscribe");
+const $Body_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#1");
 const $Body_content__setup = $Body_content__input_label;
-const $Body_content = _content_resume("__tests__/template.marko_1*content", "<em> </em>", "D ", $Body_content__setup);
+const $Body_content = _content_resume("__tests__/template.marko/content#0", "<em> </em>", "D ", $Body_content__setup);
 const $Body = ($scope, Body) => $Body_content2($scope, Body.content);
 const $Body_content2 = /*@__PURE__*/ _const("Body_content");
 function $setup($scope) {

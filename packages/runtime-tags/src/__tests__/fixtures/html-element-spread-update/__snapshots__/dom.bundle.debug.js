@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<html><head><title>t</title></head><body><button> </button></body></html>";
 const $walks = " DbE n";
-const $attrs2__script = _script("__tests__/template.marko_0_attrs#3", ($scope) => _attrs_script($scope, "#html/0"));
+const $attrs2__script = _script("__tests__/template.marko/effect/attrs#1", ($scope) => _attrs_script($scope, "#html/0"));
 const $attrs2 = /*@__PURE__*/ _const("attrs", ($scope) => {
 	_attrs($scope, "#html/0", $scope.attrs);
 	$attrs2__script($scope);
@@ -19,5 +19,5 @@ function $setup($scope) {
 const $attrs = ($scope) => function() {
 	$count($scope, +$scope.count + 1);
 };
-_resumed["__tests__/template.marko_0/attrs"] = $attrs;
+_resumed["__tests__/template.marko/fn/$attrs#0"] = $attrs;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

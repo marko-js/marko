@@ -3,7 +3,7 @@ const $template$1 = "<button> </button>";
 const $walks$1 = " D l";
 const $input__OR__count = /*@__PURE__*/ _or(5, ($scope) => _text($scope["#text/1"], $scope.input.format($scope.count)));
 const $count = /*@__PURE__*/ _let("count/4", $input__OR__count);
-const $setup__script = _script("__tests__/tags/counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/counter.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup$1($scope) {
@@ -30,6 +30,6 @@ function $formatNumber(n) {
 function $formatNumber2(n) {
 	return "$" + n.toFixed(2);
 }
-_resumed["__tests__/template.marko_0/formatNumber"] = $formatNumber;
-_resumed["__tests__/template.marko_0/formatNumber2"] = $formatNumber2;
+_resumed["__tests__/template.marko/fn/$formatNumber#0"] = $formatNumber;
+_resumed["__tests__/template.marko/fn/$formatNumber2#1"] = $formatNumber2;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

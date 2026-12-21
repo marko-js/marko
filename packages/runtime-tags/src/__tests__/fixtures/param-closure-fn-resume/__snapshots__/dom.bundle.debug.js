@@ -15,14 +15,14 @@ const $input = ($scope, input) => {
 const $bar = ($scope) => function(test) {
 	return $scope.input_c + test;
 };
-_resumed["__tests__/tags/child.marko_0/bar"] = $bar;
+_resumed["__tests__/tags/child.marko/fn/$bar#0"] = $bar;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, "b%c", 0, $input);
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button>toggle</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)("b%c");
 const $show = /*@__PURE__*/ _let("show/2", ($scope) => $input_show($scope["#childScope/0"], $scope.show));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

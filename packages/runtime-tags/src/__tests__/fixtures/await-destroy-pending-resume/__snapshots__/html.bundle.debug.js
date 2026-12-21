@@ -16,18 +16,18 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_html(`<span>${_text_mark($scope4_id, "#text/0", data)}</span>`);
 					_scope($scope4_id, {}, "__tests__/template.marko", "8:6");
 				});
-				_subscribe($value__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:4"), "__tests__/template.marko_2_value#0:2/subscribe", 0);
+				_subscribe($value__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:4"), "__tests__/template.marko/subscribe/value#1", 0);
 				_resume_branch($scope2_id);
 			}, () => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html("loading");
-			}, void 0, "__tests__/template.marko_3*content");
+			}, void 0, "__tests__/template.marko/content#2");
 			_scope($scope1_id, {}, "__tests__/template.marko", "5:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		value,
 		"ClosureScopes:value/3": $value__closures

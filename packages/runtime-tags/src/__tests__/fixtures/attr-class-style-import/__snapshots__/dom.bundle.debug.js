@@ -25,7 +25,7 @@ const $on = /*@__PURE__*/ _let("on/7", ($scope) => {
 	$input_on($scope["#childScope/5"], $scope.on);
 	$if($scope, $scope.on ? 0 : 1);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$on($scope, !$scope.on);
 }));
 function $setup($scope) {

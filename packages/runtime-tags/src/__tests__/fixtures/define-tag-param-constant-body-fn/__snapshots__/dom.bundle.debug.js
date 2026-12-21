@@ -14,7 +14,7 @@ const $D_content__on = ($scope, on) => $D_content__if($scope, on ? 0 : 1);
 const $D_content__$params = ($scope, $params2) => $D_content__$temp($scope, $params2[0]);
 const $D_content__$temp = ($scope, $temp) => $D_content__on($scope, $temp.on);
 const $n = /*@__PURE__*/ _let("n/3", ($scope) => _text($scope["#text/2"], $scope.n));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

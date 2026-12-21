@@ -4,14 +4,14 @@ const $Wrap_content2__template = "<p> </p><div><!></div>";
 const $template = "<!><!><button>+</button>";
 const $walks = "b%b b";
 const $content_direct = /*@__PURE__*/ _dynamic_tag_content("#text/1");
-const $Wrap_content2__count = /*@__PURE__*/ _closure_get("count/8", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko_3_count#0:6/subscribe");
+const $Wrap_content2__count = /*@__PURE__*/ _closure_get("count/8", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#6");
 const $Wrap_content2__setup = $Wrap_content2__count;
 const $Wrap_content2__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $Wrap_content2__content = $Wrap_content2__dynamicTag;
 const $Wrap_content2__$params = ($scope, $params2) => $Wrap_content2__$temp($scope, $params2[0]);
 const $Wrap_content2__$temp = ($scope, $temp) => $Wrap_content2__content($scope, $temp.content);
-const $Wrap_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", ($scope) => _text($scope["#text/1"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko_2_input_label#0:5/subscribe");
-const $Wrap_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Wrap_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", ($scope) => _text($scope["#text/1"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_label#3");
+const $Wrap_content__setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/0"], "click", function() {
 	$if_content__n($scope._, +$scope._.n + 1);
 }));
 const $Wrap_content__setup = ($scope) => {
@@ -19,8 +19,8 @@ const $Wrap_content__setup = ($scope) => {
 	$Wrap_content__n($scope);
 	$Wrap_content__setup__script($scope);
 };
-const $Wrap_content__n = /*@__PURE__*/ _closure_get("n/9", ($scope) => _text($scope["#text/2"], $scope._.n), 0, "__tests__/template.marko_2_n#1:1/subscribe");
-const $Wrap_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<button><!>:<!></button>", " D%c%", $Wrap_content__setup);
+const $Wrap_content__n = /*@__PURE__*/ _closure_get("n/9", ($scope) => _text($scope["#text/2"], $scope._.n), 0, "__tests__/template.marko/subscribe/n#4");
+const $Wrap_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<button><!>:<!></button>", " D%c%", $Wrap_content__setup);
 const $if_content__n__closure = /*@__PURE__*/ _closure($Wrap_content__n);
 const $if_content__n = /*@__PURE__*/ _let("n/1", $if_content__n__closure);
 const $if_content__setup = ($scope) => {
@@ -31,7 +31,7 @@ const $if_content__setup = ($scope) => {
 };
 const $count__closure = /*@__PURE__*/ _closure($Wrap_content2__count);
 const $count = /*@__PURE__*/ _let("count/6", $count__closure);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

@@ -9,7 +9,7 @@ const $if_content__setup = ($scope) => {
 };
 const $Tree_content__if = /*@__PURE__*/ _if(2, /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($Tree_content__template), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($Tree_content__walks), $if_content__setup);
 const $Tree_content__depth__OR__level = /*@__PURE__*/ _or(6, ($scope) => $Tree_content__if($scope, $scope.f < $scope._.c ? 0 : 1));
-const $Tree_content__depth = /*@__PURE__*/ _closure_get(4, $Tree_content__depth__OR__level, 0, "a1");
+const $Tree_content__depth = /*@__PURE__*/ _closure_get(4, $Tree_content__depth__OR__level, 0, "a2");
 const $Tree_content__setup = ($scope) => {
 	$Tree_content__depth($scope);
 	$Tree_content__label($scope);
@@ -21,6 +21,6 @@ const $Tree_content__level = /*@__PURE__*/ _const(5, ($scope) => {
 	$if_content__level($scope);
 });
 const $depth = /*@__PURE__*/ _let(2, /* @__PURE__ */ _closure($Tree_content__depth));
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$depth($scope, +$scope.c + 1);
 }));

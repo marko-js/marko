@@ -15,14 +15,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $n__closures = new Set();
 	let n = 0;
 	_html("<div>x");
-	_dynamic_tag($scope0_id, "#text/0", input.show ? child_default : null, {}, _content("__tests__/template.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/0", input.show ? child_default : null, {}, _content("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(_text_mark($scope1_id, "#text/0", n, 2));
-		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:10"), "__tests__/template.marko_1_n#0:5/subscribe");
+		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:10"), "__tests__/template.marko/subscribe/n#2");
 	}, $scope0_id), 0, _write_guard($scope0_reason, 0));
 	_html(`</div><button>inc</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"ClosureScopes:n/6": $n__closures

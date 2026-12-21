@@ -4,7 +4,7 @@ const $walks$1 = " bD%l";
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $c = /*@__PURE__*/ _let("c/5", ($scope) => $dynamicTag($scope, $scope.c));
 const $input_content = /*@__PURE__*/ _const("input_content", ($scope) => $c($scope, $scope.input_content));
-const $setup__script = _script("__tests__/tags/keep.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/keep.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$c($scope, $scope.input_content);
 }));
 const $setup$1 = $setup__script;
@@ -15,13 +15,13 @@ var keep_default = /*@__PURE__*/ _template("__tests__/tags/keep.marko", $templat
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $keep_content__input_note = /*@__PURE__*/ _closure_get("input_note/5", ($scope) => _text($scope["#text/1"], $scope._._.input_note), ($scope) => $scope._._, "__tests__/template.marko_2_input_note#0:4/subscribe");
+const $keep_content__input_note = /*@__PURE__*/ _closure_get("input_note/5", ($scope) => _text($scope["#text/1"], $scope._._.input_note), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_note#1");
 const $keep_content__setup = ($scope) => {
 	$keep_content__input_note($scope);
 	$keep_content__b($scope);
 };
-const $keep_content__b = /*@__PURE__*/ _closure_get("b/6", ($scope) => _text($scope["#text/0"], $scope._.b), 0, "__tests__/template.marko_2_b#1:2/subscribe");
-const $keep_content = _content_resume("__tests__/template.marko_2*content", "<!>:<!>", "%c%", $keep_content__setup);
+const $keep_content__b = /*@__PURE__*/ _closure_get("b/6", ($scope) => _text($scope["#text/0"], $scope._.b), 0, "__tests__/template.marko/subscribe/b#2");
+const $keep_content = _content_resume("__tests__/template.marko/content#0", "<!>:<!>", "%c%", $keep_content__setup);
 const $for_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $keep_content($scope));

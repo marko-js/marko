@@ -6,8 +6,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const y = count + 1;
 	const z = count + 2;
 	_html(`<button>inc</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/template.marko_0_y#2_z#3");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect/y+z#0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		count,
 		y,

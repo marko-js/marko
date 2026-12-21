@@ -5,7 +5,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let count = 0;
 	let log = "";
 	_html(`<button class=inc>inc</button>${_el_mark($scope0_id, "#button/0")}<button class=act>act</button>${_el_mark($scope0_id, "#button/1")}<div class=log>${_text_mark($scope0_id, "#text/2", log)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		log

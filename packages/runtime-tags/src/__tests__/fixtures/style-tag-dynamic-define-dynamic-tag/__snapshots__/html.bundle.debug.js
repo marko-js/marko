@@ -5,7 +5,7 @@ var v_template_marko_default = "\n    .box { color: var(--M_packages-1bruntime-1
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const Box = { content: _content_resume("__tests__/template.marko_1*content", ({ color }) => {
+	const Box = { content: _content_resume("__tests__/template.marko/content#0", ({ color }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`${_style_html(`--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bstyle-19tag-19dynamic-19define-19dynamic-19tag-1btemplate-1amarko_0:${_escape_style_value(color)};`)}${_el_mark($scope1_id, "#style/0", _write_guard($scope1_reason, 0))}<div class=box>Hi</div>`);

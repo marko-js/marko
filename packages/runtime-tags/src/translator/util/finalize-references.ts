@@ -3,6 +3,7 @@ import * as t from "@marko/compiler/types";
 
 import {
   type Binding,
+  type BindingGetter,
   BindingType,
   type Intersection,
   type ParamBinding,
@@ -26,7 +27,6 @@ import {
   concat,
   filter,
   forEach,
-  first,
   last,
   type Opt,
   type SortedOneMany,
@@ -65,6 +65,7 @@ import {
   setResolvedFunctionReads,
   setResolvedReads,
 } from "./references";
+import { allocateRegistrationId, allocateSectionResumeIds } from "./resume-ids";
 import {
   getForClosureIndex,
   forEachSection,
@@ -310,10 +311,10 @@ function resolveBindings() {
       }
     }
 
-    if (binding.hoists) {
-      const highestHoistSection = first(binding.hoists);
+    const { hoistTo } = binding;
+    if (hoistTo) {
       addAlwaysReason(binding);
-      if (highestHoistSection !== binding.section) {
+      if (hoistTo !== binding.section) {
         binding.section.hoisted = bindingUtil.add(
           binding.section.hoisted,
           binding,
@@ -324,7 +325,7 @@ function resolveBindings() {
       // optional branch's own scopes already are.
       for (
         let section = binding.section;
-        section !== highestHoistSection;
+        section !== hoistTo;
         section = section.parent!
       ) {
         if (!isOptionalBranch(section)) {
@@ -333,7 +334,7 @@ function resolveBindings() {
             ALWAYS,
           );
         }
-        if (section.parent !== highestHoistSection) {
+        if (section.parent !== hoistTo) {
           section.parent!.isHoistThrough = true;
         }
       }
@@ -496,6 +497,7 @@ export function allocateIds(
       }
     });
     closureIdEnds.set(section, closureId);
+    allocateSectionResumeIds(section);
   });
 }
 
@@ -512,7 +514,7 @@ export function getLastOwnSourceReturn(
   bindings: ReferencedBindings,
   section: Section,
 ) {
-  if (!section.hasReturnedVar) return;
+  if (!section.returnedVars) return;
   let last: Binding | undefined;
   const seen = new Set<Binding>();
   // Another section's tag has no scope offset on this scope.
@@ -841,13 +843,21 @@ function addBindingGetter(
   read: Read,
   expr: ReferencedExtra,
 ) {
-  const getters = (binding.getters ??= new Map());
   const section = hoistSection === true ? binding.section : hoistSection;
-  getters.set(
-    section,
-    getters.get(section) ||
-      (!read.extra.invoked && !isClientOnlyRead(read, expr)),
-  );
+  const getters = (binding.getters ??= new Map<Section, BindingGetter>());
+  let getter = getters.get(section);
+  if (!getter) {
+    getter = { hoisted: false, id: undefined };
+    getters.set(section, getter);
+  }
+  getter.hoisted ||= hoistSection !== true;
+  if (!getter.id && !read.extra.invoked && !isClientOnlyRead(read, expr)) {
+    getter.id = allocateRegistrationId("getter", binding);
+  }
+}
+
+function outermostSection(current: Section | undefined, section: Section) {
+  return !current || section.depth < current.depth ? section : current;
 }
 
 // The server never runs an effect it does not send (a handler, a script), nor
@@ -912,10 +922,8 @@ function resolveReferencedBindings(
       addBindingGetter(binding, hoistSection, read, expr);
       // A hoisted read calls the getter from the section the getter is in.
       if (hoistSection !== true) {
-        binding.hoists = sectionUtil.add(binding.hoists, hoistSection);
-        if (!hoistedSection || hoistSection.depth < hoistedSection.depth) {
-          hoistedSection = hoistSection;
-        }
+        binding.hoistTo = outermostSection(binding.hoistTo, hoistSection);
+        hoistedSection = outermostSection(hoistedSection, hoistSection);
       }
     } else {
       const isChangeHandlerRead = extra.assignmentTo === binding;
@@ -954,12 +962,8 @@ function resolveReferencedBindings(
           }
         }
         // The outermost read bounds the owner chain.
-        if (
-          closure &&
-          (!closureSection || closure.section.depth < closureSection.depth)
-        ) {
-          closureSection = closure.section;
-        }
+        if (closure)
+          closureSection = outermostSection(closureSection, closure.section);
       }
     }
     allBindings = bindingUtil.add(allBindings, binding);

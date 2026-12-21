@@ -5,10 +5,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let foo = { bar: "bar" };
 	const baz = {
 		foo,
-		bar: _resume_scoped(() => foo.bar, "__tests__/template.marko_0/baz", $scope0_id)
+		bar: _resume_scoped(() => foo.bar, "__tests__/template.marko/fn/$baz#0", $scope0_id)
 	};
 	_html(`<div></div>${_el_mark($scope0_id, "#div/0")}`);
-	_script($scope0_id, "__tests__/template.marko_0_baz#2");
+	_script($scope0_id, "__tests__/template.marko/effect/baz#1");
 	_scope($scope0_id, {
 		foo,
 		baz

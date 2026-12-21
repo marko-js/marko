@@ -2,7 +2,7 @@
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
-const $if_content__input__script = _script("__tests__/tags/child.marko_1_input#0:2", ($scope) => _lifecycle($scope, { onDestroy: function() {
+const $if_content__input__script = _script("__tests__/tags/child.marko/effect/input#0", ($scope) => _lifecycle($scope, { onDestroy: function() {
 	$scope._.input.log().append(`destroyed ${$scope._.input.item}`);
 } }));
 const $if_content__input = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__input__script);
@@ -32,11 +32,11 @@ const $for_content__show = /*@__PURE__*/ _for_closure("#text/3", $for_content__s
 const $for_content__setup = $for_content__show;
 const $for_content__item = /*@__PURE__*/ _const("item", $for_content__show__OR__item);
 const $for_content__$params = $for_content__item;
-const $log_getter = _el_resume("__tests__/template.marko_0_#div#2", "#div/2");
+const $log_getter = _el_resume("__tests__/template.marko/getter/log#0", "#div/2");
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/3", /*@__PURE__*/ ((_w0) => `<div>${_w0}</div>`)($template$1), /*@__PURE__*/ ((_w0) => `D/${_w0}&l`)("b%c"), $for_content__setup, $for_content__$params);
 const $items = /*@__PURE__*/ _let("items/4", ($scope) => $for($scope, [$scope.items]));
 const $show = /*@__PURE__*/ _let("show/5", $for_content__show);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$show($scope, true);
 	});

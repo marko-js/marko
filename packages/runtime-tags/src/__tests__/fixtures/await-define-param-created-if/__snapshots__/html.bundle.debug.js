@@ -4,14 +4,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let n = 0;
 	_html(`<button class=open>inc</button>${_el_mark($scope0_id, "#button/0")}`);
-	const Show = { content: _content("__tests__/template.marko_2*content", ({ p, label }) => {
+	const Show = { content: _content("__tests__/template.marko/content#1", ({ p, label }) => {
 		const $scope2_id = _scope_id();
 		const $Show_content__label__closures = new Set();
 		const $scope2_reason = _scope_reason(), $wi__label = _write_if($scope2_reason, 2);
 		_await($scope2_id, "#text/0", p, (x) => {
 			const $scope3_id = _scope_id();
 			_html(`<p>${_text_mark($scope3_id, "#text/0", label, _write_guard($scope2_reason, 2))}:${_text_mark($scope3_id, "#text/1", x, 2)}</p>`);
-			_subscribe($wi__label && $Show_content__label__closures, _scope($scope3_id, {}, "__tests__/template.marko", "4:4"), "__tests__/template.marko_3_label#2:4/subscribe");
+			_subscribe($wi__label && $Show_content__label__closures, _scope($scope3_id, {}, "__tests__/template.marko", "4:4"), "__tests__/template.marko/subscribe/label#2");
 		});
 		$wi__label && _scope($scope2_id, { "ClosureScopes:label/9": $Show_content__label__closures }, "__tests__/template.marko", "3:2");
 	}, $scope0_id) };
@@ -31,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: _write_if($scope0_reason, 0) && input.label,
 		n

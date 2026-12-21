@@ -12,31 +12,31 @@ var list_default = /*@__PURE__*/ _template("__tests__/tags/list.marko", $templat
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1, _w2, _w3, _w4) => `<button id=rename>rename</button>${_w0}${_w1}${_w2}${_w3}${_w4}<!>`)($template$1, $template$1, $template$1, $template$1, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1, _w2, _w3, _w4) => ` b/${_w0}&/${_w1}&/${_w2}&/${_w3}&/${_w4}&b`)("b%c", "b%c", "b%c", "b%c", "b%c");
-const $item_content5 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_6*content", "<p> </p>", "D "), { row_idChange: ($scope) => _text($scope["#text/0"], typeof $scope.row_idChange) });
-const $for_content__firstExtra = /*@__PURE__*/ _closure_get("firstExtra/18", ($scope) => _text($scope["#text/0"], $scope._._.firstExtra), ($scope) => $scope._._, "__tests__/template.marko_5_firstExtra#0:15/subscribe");
+const $item_content5 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#9", "<p> </p>", "D "), { row_idChange: ($scope) => _text($scope["#text/0"], typeof $scope.row_idChange) });
+const $for_content__firstExtra = /*@__PURE__*/ _closure_get("firstExtra/18", ($scope) => _text($scope["#text/0"], $scope._._.firstExtra), ($scope) => $scope._._, "__tests__/template.marko/subscribe/firstExtra#8");
 const $for_content__setup = $for_content__firstExtra;
-const $item_content4__b = /*@__PURE__*/ _closure_get("b/16", ($scope) => _text($scope["#text/1"], $scope._.b), 0, "__tests__/template.marko_4_b#0:12/subscribe");
+const $item_content4__b = /*@__PURE__*/ _closure_get("b/16", ($scope) => _text($scope["#text/1"], $scope._.b), 0, "__tests__/template.marko/subscribe/b#6");
 const $item_content4__setup = ($scope) => {
 	$item_content4__b($scope);
 	$item_content4__r($scope);
 };
-const $item_content4__r__script = _script("__tests__/template.marko_4_r2#0:13", ($scope) => _attrs_script($scope, "#p/0"));
+const $item_content4__r__script = _script("__tests__/template.marko/effect/r2#5", ($scope) => _attrs_script($scope, "#p/0"));
 const $item_content4__r = /*@__PURE__*/ _closure_get("r2/17", ($scope) => {
 	_attrs($scope, "#p/0", $scope._.r2);
 	$item_content4__r__script($scope);
-}, 0, "__tests__/template.marko_4_r2#0:13/subscribe");
-const $item_content4 = /*@__PURE__*/ _content("__tests__/template.marko_4*content", "<p> </p>", " D ", $item_content4__setup);
-const $item_content3 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_3*content", "<b><!><!></b>", "D%b%"), {
+}, 0, "__tests__/template.marko/subscribe/r2#7");
+const $item_content4 = /*@__PURE__*/ _content("__tests__/template.marko/content#4", "<p> </p>", " D ", $item_content4__setup);
+const $item_content3 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#3", "<b><!><!></b>", "D%b%"), {
 	first: ($scope) => _text($scope["#text/0"], $scope.first),
 	$temp2_1: ($scope) => _text($scope["#text/1"], $scope.$temp2_1)
 });
-const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_2*content", "<p><!>:<!></p>", "D%c%"), {
+const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#2", "<p><!>:<!></p>", "D%c%"), {
 	id: ($scope) => _text($scope["#text/0"], $scope.id),
 	$temp_extra: ($scope) => _text($scope["#text/1"], $scope.$temp_extra)
 });
 const $item_content__for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<i> </i>", "D ", $for_content__setup);
 const $item_content__setup = ($scope) => $item_content__for($scope, [[0]]);
-const $item_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<!><!><!>", "b%", $item_content__setup);
+const $item_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<!><!><!>", "b%", $item_content__setup);
 const $items = /*@__PURE__*/ _let("items/10", ($scope) => {
 	let $item;
 	forOf($scope.items, ({ id, ...rest }) => $item = attrTags($item, { content: $item_content2($scope, {
@@ -52,7 +52,7 @@ const $items = /*@__PURE__*/ _let("items/10", ($scope) => {
 const $temp4 = /*@__PURE__*/ _const("$temp3", ($scope) => $firstExtra($scope, $scope.$temp3?.extra));
 const $firstExtra__closure = /*@__PURE__*/ _closure($for_content__firstExtra);
 const $firstExtra = /*@__PURE__*/ _const("firstExtra", $firstExtra__closure);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, $scope.items.map((it) => ({
 		...it,
 		extra: it.extra + "!"

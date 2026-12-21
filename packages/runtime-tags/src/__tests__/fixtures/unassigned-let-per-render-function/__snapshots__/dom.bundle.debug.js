@@ -2,7 +2,7 @@
 const $template$1 = "<button>show</button><output> </output>";
 const $walks$1 = " bD l";
 const $shown = /*@__PURE__*/ _let("shown/4", ($scope) => _text($scope["#text/1"], $scope.shown));
-const $setup__script = _script("__tests__/tags/shower.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/shower.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$shown($scope, $scope.input.getId());
 }));
 function $setup$1($scope) {
@@ -40,5 +40,5 @@ const $input = ($scope, input) => {
 const $getId = ($scope) => function() {
 	return $scope.uid;
 };
-_resumed["__tests__/template.marko_0/getId"] = $getId;
+_resumed["__tests__/template.marko/fn/$getId#0"] = $getId;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

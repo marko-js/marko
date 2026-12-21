@@ -9,7 +9,7 @@ var child_default = _template("b", (input) => {
 var swatch_default = _template("c", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	_html(`${_style_html(`--M_c0:${_escape_style_value(input.color)};`)}${_el_mark($scope0_id, "a", _write_guard($scope0_reason, 0))}<div class=swatch></div>`);
+	_html(`${_style_html(`--M_c:${_escape_style_value(input.color)};`)}${_el_mark($scope0_id, "a", _write_guard($scope0_reason, 0))}<div class=swatch></div>`);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {});
 });
 
@@ -20,7 +20,7 @@ var template_default = _template("a", (input) => {
 	_content("a1", ({ color }) => {
 		_scope_id();
 		_scope_reason();
-		_html(`${_style_html(`--M_a0:${_escape_style_value(color)};`)}<div class=box></div>`);
+		_html(`${_style_html(`--M_a:${_escape_style_value(color)};`)}<div class=box></div>`);
 	}, $scope0_id);
 	_content("a2", ({ value }) => {
 		const $scope3_id = _scope_id();

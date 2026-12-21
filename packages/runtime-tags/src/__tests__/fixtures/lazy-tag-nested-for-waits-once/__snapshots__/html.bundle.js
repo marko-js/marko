@@ -13,12 +13,12 @@ var child_default = _template("a", (input) => {
 	_scope_id();
 	forUntil(3, 0, 1, () => {
 		const $scope1_id = _scope_id();
-		$GrandChild_withLoadAssets({ content: _content("a1", () => {
+		$GrandChild_withLoadAssets({ content: _content("a0", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			let count = 0;
 			_html(`<button>${_text_mark($scope2_id, "b", count)}</button>${_el_mark($scope2_id, "a")}`);
-			_script($scope2_id, "a0");
+			_script($scope2_id, "a1");
 			_scope($scope2_id, { c: count });
 		}, $scope1_id) });
 	});

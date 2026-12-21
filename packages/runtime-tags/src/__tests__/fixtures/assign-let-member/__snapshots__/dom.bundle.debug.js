@@ -15,7 +15,7 @@ const $settings = /*@__PURE__*/ _let("settings/14", ($scope) => {
 	_text($scope["#text/10"], $scope.settings.lastTag);
 	_text($scope["#text/11"], $scope.settings.copy?.w);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/12"], "click", function() {
 		$scope.settings.theme = "light";
 		$scope.settings.count += $scope.settings.step;

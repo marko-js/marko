@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const message = $global$1.settings.message;
 		let clicked = false;
 		_html(`<button>${_text_mark($scope2_id, "#text/1", clicked ? message : error.message)}</button>${_el_mark($scope2_id, "#button/0")}`);
-		_script($scope2_id, "__tests__/template.marko_2");
+		_script($scope2_id, "__tests__/template.marko/effect#1");
 		_scope($scope2_id, {
 			error_message: error?.message,
 			message,
@@ -26,5 +26,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			message: "8:12",
 			clicked: "9:10"
 		});
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko/content#0");
 }, 1);

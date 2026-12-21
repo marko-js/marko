@@ -27,6 +27,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			$Child_withLoadAssets({ value: "loading" });
-		}, void 0, "__tests__/template.marko_4*content");
+		}, void 0, "__tests__/template.marko/content#0");
 	}, 0);
 }, 1);

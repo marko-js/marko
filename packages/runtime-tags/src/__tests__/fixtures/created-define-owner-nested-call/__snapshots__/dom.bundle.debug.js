@@ -30,7 +30,7 @@ const $if_content2__setup = ($scope) => {
 	$if_content2__k._($scope);
 	$scope["#childScope/0"]._ = $scope._;
 };
-const $if_content__input_w = /*@__PURE__*/ _closure_get("input_w/7", ($scope) => _text($scope["#text/0"], $scope._._.input_w), ($scope) => $scope._._, "__tests__/tags/card.marko_2_input_w#0:5/subscribe");
+const $if_content__input_w = /*@__PURE__*/ _closure_get("input_w/7", ($scope) => _text($scope["#text/0"], $scope._._.input_w), ($scope) => $scope._._, "__tests__/tags/card.marko/subscribe/input_w#2");
 const $if_content__setup = $if_content__input_w;
 const $Panel_content__if = /*@__PURE__*/ _if("#text/0", "<p> </p>", "D ", $if_content__setup);
 const $Panel_content__open = ($scope, open) => $Panel_content__if($scope, open ? 0 : 1);
@@ -44,7 +44,7 @@ const $input_w = /*@__PURE__*/ _const("input_w", ($scope) => {
 	$if($scope, $scope.input_w ? 0 : 1);
 	$input_w__closure($scope);
 });
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$k($scope, 0);
 }));
 const $setup = $setup__script;

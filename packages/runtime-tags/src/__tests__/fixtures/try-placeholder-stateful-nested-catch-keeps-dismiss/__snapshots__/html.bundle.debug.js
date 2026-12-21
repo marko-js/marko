@@ -3,7 +3,7 @@ var note_default = _template("__tests__/tags/note.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	_html(`<span>${_text_mark($scope0_id, "#text/0", input.label, $wg__input_label)}</span>`);
-	_script($scope0_id, "__tests__/tags/note.marko_0_input_label#3", $wg__input_label);
+	_script($scope0_id, "__tests__/tags/note.marko/effect/input_label#0", $wg__input_label);
 	_scope($scope0_id, { input_label: input.label }, "__tests__/tags/note.marko", 0, { input_label: ["input.label"] });
 	$wg__input_label || _resume_branch($scope0_id);
 });
@@ -31,12 +31,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope4_id = _scope_id();
 			_html(`<b>${_text_mark($scope4_id, "#text/0", err.message, _write_guard($scope4_reason, 0))}</b>`);
 			_write_if($scope4_reason, 0) && _scope($scope4_id, {}, "__tests__/template.marko", "10:6");
-		}, 0, "__tests__/template.marko_4*content");
+		}, 0, "__tests__/template.marko/content#1");
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		note_default({ label: "placeholder" });
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#0");
 	_await($scope0_id, "#text/1", resolveAfter("after", 3), (v) => {
 		const $scope7_id = _scope_id();
 		_html(`<p>${_escape(v)}</p>`);

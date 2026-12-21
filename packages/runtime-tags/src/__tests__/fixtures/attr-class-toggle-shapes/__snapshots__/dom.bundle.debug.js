@@ -7,7 +7,7 @@ const $on = /*@__PURE__*/ _let("on/5", ($scope) => {
 	_attr_class($scope["#div/3"], ["f", $scope.on ? "g" : "h"]);
 	_attr_class_names($scope["#div/4"], "j k", $scope.on);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$on($scope, !$scope.on);
 }));
 function $setup($scope) {

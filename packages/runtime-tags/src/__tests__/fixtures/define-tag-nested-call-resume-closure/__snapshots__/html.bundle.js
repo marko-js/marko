@@ -3,13 +3,13 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_x = _write_guard($scope0_reason, 0), $wi__input_x = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_x__closures = /* @__PURE__ */ new Set();
-	const E = { content: _content("a0", () => {
+	const E = { content: _content("a1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<span>${_text_mark($scope1_id, "a", input.x, $wg__input_x)}</span>`);
-		_subscribe($wi__input_x && $input_x__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_x);
+		_subscribe($wi__input_x && $input_x__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_x);
 	}, $scope0_id) };
-	const D = { content: _content("a2", ({ on }) => {
+	const D = { content: _content("a3", ({ on }) => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		_if(() => {
@@ -27,7 +27,7 @@ var template_default = _template("a", (input) => {
 	_set_scope_reason(2);
 	const $childScope = _peek_scope_id();
 	D.content({ on });
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		e: input.x,
 		f: on,

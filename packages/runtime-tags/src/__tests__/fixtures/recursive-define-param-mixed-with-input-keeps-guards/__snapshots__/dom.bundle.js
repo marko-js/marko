@@ -1,6 +1,6 @@
 // tags/child.marko
 const $if_content__input_x__OR__a = /*@__PURE__*/ _or(1, ($scope) => $Rec_content__a($scope.a, $scope._.e || $scope._._.d));
-const $if_content__input_x = /*@__PURE__*/ _closure_get(4, $if_content__input_x__OR__a, ($scope) => $scope._._, "b0");
+const $if_content__input_x = /*@__PURE__*/ _closure_get(4, $if_content__input_x__OR__a, ($scope) => $scope._._, "b1");
 const $if_content__a = /*@__PURE__*/ _if_closure(1, 0, $if_content__input_x__OR__a);
 const $Rec_content__a = /*@__PURE__*/ _const(4, ($scope) => {
 	_text($scope.a, $scope.e);

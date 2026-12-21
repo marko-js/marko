@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 					_html(_text_mark($scope5_id, "a", value));
 					_scope($scope5_id, {});
 				});
-				_subscribe($tab__closures, _scope($scope2_id, { Cd: 1 }), "a0", 0);
+				_subscribe($tab__closures, _scope($scope2_id, { Cd: 1 }), "a2", 0);
 				return 0;
 			}
 		}, $scope1_id, "a");
@@ -25,8 +25,8 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("LOADING");
-	}, void 0, "a2");
-	_script($scope0_id, "a3");
+	}, void 0, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: tab,
 		d: $tab__closures

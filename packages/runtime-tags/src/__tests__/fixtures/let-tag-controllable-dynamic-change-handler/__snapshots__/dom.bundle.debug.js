@@ -12,7 +12,7 @@ const $yChange2 = /*@__PURE__*/ _let("yChange/6", ($scope) => {
 	$z($scope, void 0, $scope.yChange);
 	$x__OR__yChange($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$y($scope, +$scope.y + 1);
 	});
@@ -28,5 +28,5 @@ function $setup($scope) {
 const $yChange = ($scope) => function(newValue) {
 	$x($scope, newValue + 1);
 };
-_resumed["__tests__/template.marko_0/yChange"] = $yChange;
+_resumed["__tests__/template.marko/fn/$yChange#0"] = $yChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

@@ -28,9 +28,9 @@ var mid_default = /*@__PURE__*/ _template("__tests__/tags/mid.marko", $template$
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($walks$1);
 const $B_content__$params = ($scope, $params3) => _text($scope["#text/0"], $params3[0].label);
-const $B_content = _content_resume("__tests__/template.marko_2*content", "<b> </b>", "D ", 0, $B_content__$params);
+const $B_content = _content_resume("__tests__/template.marko/content#1", "<b> </b>", "D ", 0, $B_content__$params);
 const $A_content__$params = ($scope, $params2) => _text($scope["#text/0"], $params2[0].label);
-const $A_content = _content_resume("__tests__/template.marko_1*content", "<em> </em>", "D ", 0, $A_content__$params);
+const $A_content = _content_resume("__tests__/template.marko/content#0", "<em> </em>", "D ", 0, $A_content__$params);
 const $input_a__OR__A__OR__B = /*@__PURE__*/ _or(7, ($scope) => $input_renderer($scope["#childScope/0"], $scope.input_a ? $scope.A : $scope.B), 2);
 const $A = /*@__PURE__*/ _const("A", $input_a__OR__A__OR__B);
 const $B = /*@__PURE__*/ _const("B", $input_a__OR__A__OR__B);

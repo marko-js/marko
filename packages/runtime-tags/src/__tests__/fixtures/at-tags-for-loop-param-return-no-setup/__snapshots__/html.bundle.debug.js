@@ -6,7 +6,7 @@ var list_default = _template("__tests__/tags/list.marko", (input) => {
 		const $scope1_id = _scope_id();
 		const $itemcontent_scope = _peek_scope_id();
 		let value = _dynamic_tag($scope1_id, "#text/0", item.content, {}, 0, 0, 1, 1);
-		_var($scope1_id, "#scopeOffset/1", $itemcontent_scope, "__tests__/tags/list.marko_1_value#6/var");
+		_var($scope1_id, "#scopeOffset/1", $itemcontent_scope, "__tests__/tags/list.marko/var/value#0");
 		_html(`<span>${_text_mark($scope1_id, "#text/2", value)}</span>`);
 		_scope($scope1_id, {}, "__tests__/tags/list.marko", "1:2");
 	}, 0, $scope0_id, "#text/0", $wg__input_item, $wg__input_item);
@@ -21,7 +21,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<button>more</button>${_el_mark($scope0_id, "#button/0")}`);
 	_set_scope_reason(2);
 	let $item;
-	forUntil(count, 0, 1, (n) => $item = attrTags($item, { content: _content("__tests__/template.marko_1*content", () => {
+	forUntil(count, 0, 1, (n) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		const $return = n * 10;
@@ -29,7 +29,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) }));
 	const $childScope = _peek_scope_id();
 	list_default({ item: $item });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		"#childScope/1": _existing_scope($childScope)

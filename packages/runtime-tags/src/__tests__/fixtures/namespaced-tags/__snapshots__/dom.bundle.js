@@ -1,10 +1,10 @@
 // template.marko
-const $Child_content2 = _content("a1", "Hi");
-const $Child_content = _content("a0", "Hi");
+const $Child_content2 = _content("a5", "Hi");
+const $Child_content = _content("a4", "Hi");
 const $Parent_content__input_value = /*@__PURE__*/ _closure_get(14, ($scope) => _html($scope, $scope._.k, "a"), 0, "a3");
 const $Parent_content = _content("a2", "<!>", "%", $Parent_content__input_value);
 const $dynamicTag3 = /*@__PURE__*/ _dynamic_tag(5, $Parent_content);
-const $Parent__OR__Child__script = _script("a4", ($scope) => {
+const $Parent__OR__Child__script = _script("a0", ($scope) => {
 	$scope.l;
 	$scope.m;
 	for (const node of $scope.a.querySelectorAll("a")) if (node.getAttribute("ns") !== node.namespaceURI) node.setAttribute("ns", node.namespaceURI);
@@ -21,7 +21,7 @@ const $Child = /*@__PURE__*/ _let(12, ($scope) => {
 	$dynamicTag2($scope, $scope.m, ($_) => ({ href: "#bar" }));
 	$Parent__OR__Child($scope);
 });
-const $setup__script = _script("a5", ($scope) => {
+const $setup__script = _script("a1", ($scope) => {
 	_on($scope.g, "click", function() {
 		$Parent($scope, $scope.l === "div" ? "svg" : "div");
 	});

@@ -23,11 +23,11 @@ var template_default = _template("a", (input) => {
 		selected: input.x,
 		tab: attrTags(attrTag({
 			id: 1,
-			content: _content_resume("a2", () => {
+			content: _content_resume("a1", () => {
 				_scope_reason();
 				const $scope1_id = _scope_id();
 				_html(`A${_text_mark($scope1_id, "a", input.y, $wg__input_y * 2)}`);
-				_write_if($scope0_reason, 0) && _subscribe($wi__input_y && $input_y__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0", $wg__input_y);
+				_write_if($scope0_reason, 0) && _subscribe($wi__input_y && $input_y__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_y);
 			}, $scope0_id)
 		}), {
 			id: 2,
@@ -35,11 +35,11 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`B${_text_mark($scope2_id, "a", s, 2)}`);
-				_subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a1");
+				_subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a4");
 			}, $scope0_id)
 		})
 	});
-	_script($scope0_id, "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: $wi__input_x && input.y,
 		g: s,

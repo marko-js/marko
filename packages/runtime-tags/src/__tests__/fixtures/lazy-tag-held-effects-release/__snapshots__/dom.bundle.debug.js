@@ -48,7 +48,7 @@ var grand_child_default = /*@__PURE__*/ _template("__tests__/grand-child.marko",
 const $template = "";
 const $walks = "";
 const $setup = ($_) => {};
-const $input_id__script = _script("__tests__/tags/log-effect.marko_0_input_id#2", ($scope) => document.getElementById("log").textContent += "[" + $scope.input_id + "]");
+const $input_id__script = _script("__tests__/tags/log-effect.marko/effect/input_id#0", ($scope) => document.getElementById("log").textContent += "[" + $scope.input_id + "]");
 const $input_id = /*@__PURE__*/ _const("input_id", $input_id__script);
 const $input = ($scope, input) => $input_id($scope, input.id);
 var log_effect_default = /*@__PURE__*/ _template("__tests__/tags/log-effect.marko", "", "", 0, $input);

@@ -2,7 +2,7 @@
 const $template = "<pre></pre>";
 const $walks = " b";
 const $setup = ($_) => {};
-const $opts__script = _script("__tests__/template.marko_0_opts#4", ($scope) => {
+const $opts__script = _script("__tests__/template.marko/effect/opts#0", ($scope) => {
 	{
 		if ($scope.opts) {
 			$scope.opts.seen = true;

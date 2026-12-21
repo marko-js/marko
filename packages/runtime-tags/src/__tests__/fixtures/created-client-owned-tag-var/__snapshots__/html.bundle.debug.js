@@ -18,9 +18,9 @@ var wrap_default = _template("__tests__/tags/wrap.marko", (input) => {
 			_set_scope_reason($wg__input_label << 1);
 			const $childScope = _peek_scope_id();
 			let v = card_default({ x: input.label });
-			$wi__input_label && _var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/tags/wrap.marko_1_v#4/var");
+			$wi__input_label && _var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/tags/wrap.marko/var/v#0");
 			_html(`<p>${_text_mark($scope1_id, "#text/2", v, $wg__input_label)}</p><button class=log>log</button>${_el_mark($scope1_id, "#button/3")}`);
-			_script($scope1_id, "__tests__/tags/wrap.marko_1");
+			_script($scope1_id, "__tests__/tags/wrap.marko/effect#1");
 			_scope($scope1_id, {
 				v,
 				_: $wi__input_label && _scope_with_id($scope0_id),
@@ -44,7 +44,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		label,
 		show: input.show
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		label,
 		"#childScope/1": _existing_scope($childScope)

@@ -9,7 +9,7 @@ var grand_default = /*@__PURE__*/ _template("__tests__/tags/grand.marko", "", ""
 // tags/child.marko
 const $template$1 = "";
 const $walks$1 = /*@__PURE__*/ ((_w0) => `0${_w0}&`)("");
-const $g = _var_resume("__tests__/tags/child.marko_0_g#5/var", /*@__PURE__*/ _const("g", ($scope) => _return($scope, $scope.g)));
+const $g = _var_resume("__tests__/tags/child.marko/var/g#0", /*@__PURE__*/ _const("g", ($scope) => _return($scope, $scope.g)));
 const $input_v = ($scope, input_v) => $input_v$1($scope["#childScope/0"], input_v);
 const $input = ($scope, input) => $input_v($scope, input.v);
 function $setup$1($scope) {
@@ -30,7 +30,7 @@ const $for_content__for = /*@__PURE__*/ _for_to_unkeyed("#text/2", "<span> </spa
 const $for_content__l_length__OR__r = /*@__PURE__*/ _or(8, ($scope) => $for_content__for($scope, [$scope.r ? 0 : $scope.l_length - 1]), 1, "#scopeOffset/1");
 const $for_content__l_length = /*@__PURE__*/ _const("l_length", $for_content__l_length__OR__r);
 const $for_content__short = /*@__PURE__*/ _let("short/6", ($scope) => $input_v($scope["#childScope/0"], $scope.short));
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/3"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	$for_content__short($scope, true);
 	$for_content__l($scope, [{ name: "z" }]);
 }));
@@ -45,7 +45,7 @@ const $for_content__setup = ($scope) => {
 	$for_content__short($scope, false);
 	$for_content__setup__script($scope);
 };
-const $for_content__r = _var_resume("__tests__/template.marko_1_r#7/var", /*@__PURE__*/ _const("r", $for_content__l_length__OR__r));
+const $for_content__r = _var_resume("__tests__/template.marko/var/r#0", /*@__PURE__*/ _const("r", $for_content__l_length__OR__r));
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/0", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><button>go</button>`)($template$1), /*@__PURE__*/ ((_w0) => `0${_w0}&b%b b`)($walks$1), $for_content__setup);
 function $setup($scope) {
 	$for($scope, [[0, 1]]);

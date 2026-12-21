@@ -2,15 +2,15 @@
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 let $load_Child_tag_input_label = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_label.mjs"));
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
-const $catch_content = _content("b1", "<span class=err> </span>", "D ", 0, $catch_content__$params);
-const $placeholder_content = _content("b0", "loading");
+const $catch_content = _content("b2", "<span class=err> </span>", "D ", 0, $catch_content__$params);
+const $placeholder_content = _content("b1", "loading");
 const $try_content__setup = ($scope) => {
 	$load_Child_setup($scope, $scope.b, $scope.a);
 	$load_Child_tag_input_label($scope.b, "x");
 };
 const $if = /*@__PURE__*/ _if(1, "<!><!><!>", "b%", /* @__PURE__ */ _try(0, "<!><!><!>", "b%/&", $try_content__setup, $placeholder_content, $catch_content));
 const $mounted = /*@__PURE__*/ _let(2, ($scope) => $if($scope, $scope.c ? 0 : 1));
-const $setup__script = _script("b2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
 	$mounted($scope, true);
 }));
 

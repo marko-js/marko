@@ -7,7 +7,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_attr_select_value($scope0_id, "#select/0", v, _resume_scoped(function(nv) {
 		calls++;
 		v = nv;
-	}, "__tests__/template.marko_0/valueChange", $scope0_id), () => {
+	}, "__tests__/template.marko/fn/$valueChange#0", $scope0_id), () => {
 		_html("<select>");
 		_await($scope0_id, "#text/1", resolveAfter([
 			"a",
@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html("</select>");
 	});
 	_html(`${_el_mark($scope0_id, "#select/0")}<div>${_text_mark($scope0_id, "#text/2", v)}:${_text_mark($scope0_id, "#text/3", calls, 2)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		v,
 		calls

@@ -6,7 +6,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($sco
 const $if_content__setup = $if_content__input_content;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script$1 = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$2($scope) {
@@ -20,7 +20,7 @@ var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $templat
 // tags/holder.marko
 const $template$1 = "<section></section>";
 const $walks$1 = " b";
-const $frag_content = _content_resume("__tests__/tags/holder.marko_1*content", "<em>held</em>");
+const $frag_content = _content_resume("__tests__/tags/holder.marko/content#0", "<em>held</em>");
 const $frag = ($scope, frag) => $frag_content2($scope, frag.content);
 const $input_mode__OR__frag_content = /*@__PURE__*/ _or(6, ($scope) => _attr_content($scope, "#section/0", $scope.input_mode ? $scope.frag_content : null));
 const $frag_content2 = /*@__PURE__*/ _const("frag_content", $input_mode__OR__frag_content);
@@ -34,13 +34,13 @@ var holder_default = /*@__PURE__*/ _template("__tests__/tags/holder.marko", $tem
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<main><!></main><button class=m>m</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&D%l b`)(" b");
-const $inputonCarddiv_content__input_note = /*@__PURE__*/ _closure_get("input_note/10", ($scope) => _text($scope["#text/0"], $scope._.input_note), 0, "__tests__/template.marko_1_input_note#0:7/subscribe");
+const $inputonCarddiv_content__input_note = /*@__PURE__*/ _closure_get("input_note/10", ($scope) => _text($scope["#text/0"], $scope._.input_note), 0, "__tests__/template.marko/subscribe/input_note#2");
 const $inputonCarddiv_content__setup = $inputonCarddiv_content__input_note;
-const $inputonCarddiv_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<em> </em>", "D ", $inputonCarddiv_content__setup);
+const $inputonCarddiv_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<em> </em>", "D ", $inputonCarddiv_content__setup);
 _content_closures_resume($inputonCarddiv_content);
 const $input_mode__OR__m = /*@__PURE__*/ _or(9, ($scope) => $input_mode$1($scope["#childScope/0"], $scope.m || $scope.input_mode));
 const $m = /*@__PURE__*/ _let("m/8", $input_mode__OR__m);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$m($scope, !$scope.m);
 }));
 function $setup($scope) {

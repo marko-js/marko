@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_label = _write_if($scope0_reason, 1), $wi__input_label__OR__input_show = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Card = { content: _content("__tests__/template.marko_2*content", ({ opts }) => {
+	const Card = { content: _content("__tests__/template.marko/content#0", ({ opts }) => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		let o = opts;

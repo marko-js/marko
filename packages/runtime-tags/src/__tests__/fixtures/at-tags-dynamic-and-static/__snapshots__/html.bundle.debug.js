@@ -19,7 +19,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	forIn({
 		a: 1,
 		b: 2
-	}, (a, v) => $item = attrTags($item, { content: _content("__tests__/template.marko_1*content", () => {
+	}, (a, v) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`${_text_mark($scope1_id, "#text/0", a, _write_guard($scope1_reason, 1) * 2)}:${_text_mark($scope1_id, "#text/1", v, _write_guard($scope1_reason, 2) * 2)}`);
@@ -27,7 +27,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) }));
 	hello_default({
 		item: $item,
-		other: attrTag({ content: _content("__tests__/template.marko_2*content", () => {
+		other: attrTag({ content: _content("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html("other");

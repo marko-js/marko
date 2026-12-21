@@ -25,7 +25,7 @@ const $content = (input) => {
 			}
 		}, $scope1_id, "#text/4", $wg__input_comments__OR__input_path, $wg__input_comments, 0, 0, 1);
 		_html(`</li>${_el_mark($scope1_id, "#li/0")}`);
-		_script($scope1_id, "__tests__/tags/comments.marko_1");
+		_script($scope1_id, "__tests__/tags/comments.marko/effect#0");
 		_scope($scope1_id, {
 			"#LoopKey": _write_if($scope0_reason, 2) && i,
 			id: $wi__input_comments && id,

@@ -18,11 +18,11 @@ var template_default = _template("b", (input) => {
 		_await($scope1_id, "a", resolveAfter("b", 1), (v) => {
 			const $scope3_id = _scope_id();
 			$Child_withLoadAssets({ value: v });
-			_script($scope3_id, "b0", 0);
+			_script($scope3_id, "b1", 0);
 		}, 0);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		$Child_withLoadAssets({ value: "p" });
-	}, void 0, "b1");
+	}, void 0, "b0");
 }, 1);

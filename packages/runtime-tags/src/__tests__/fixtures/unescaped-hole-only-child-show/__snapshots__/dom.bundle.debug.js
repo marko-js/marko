@@ -9,7 +9,7 @@ const $if_content__setup = ($scope) => {
 const $if_content__show = /*@__PURE__*/ _show("#text/2", "#text/0");
 const $if_content__open = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__show($scope, $scope._.open));
 const $open = /*@__PURE__*/ _let("open/5", $if_content__open);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

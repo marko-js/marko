@@ -1,13 +1,13 @@
 // template.marko
 const $template = "<div><svg><!><!></svg><math><!><!></math><!><button class=toggle-parent>Toggle Parent</button><button class=toggle-child>Toggle Child</button></div>";
 const $walks = " E%b%lD%b%l%b b l";
-const $Child_content2 = _content_resume("__tests__/template.marko_3*content", "Hi");
-const $Child_content = _content_resume("__tests__/template.marko_2*content", "Hi");
-const $Parent_content__input_value = /*@__PURE__*/ _closure_get("input_value/14", ($scope) => _html($scope, $scope._.input_value, "#text/0"), 0, "__tests__/template.marko_1_input_value#0:10/subscribe");
+const $Child_content2 = _content_resume("__tests__/template.marko/content#5", "Hi");
+const $Child_content = _content_resume("__tests__/template.marko/content#4", "Hi");
+const $Parent_content__input_value = /*@__PURE__*/ _closure_get("input_value/14", ($scope) => _html($scope, $scope._.input_value, "#text/0"), 0, "__tests__/template.marko/subscribe/input_value#3");
 const $Parent_content__setup = $Parent_content__input_value;
-const $Parent_content = _content_resume("__tests__/template.marko_1*content", "<!>", "%", $Parent_content__setup);
+const $Parent_content = _content_resume("__tests__/template.marko/content#2", "<!>", "%", $Parent_content__setup);
 const $dynamicTag3 = /*@__PURE__*/ _dynamic_tag("#text/5", $Parent_content);
-const $Parent__OR__Child__script = _script("__tests__/template.marko_0_Parent#11_Child#12", ($scope) => {
+const $Parent__OR__Child__script = _script("__tests__/template.marko/effect/Parent+Child#0", ($scope) => {
 	$scope.Parent;
 	$scope.Child;
 	for (const node of _debug_el_read($scope["#div/0"]).querySelectorAll("a")) {
@@ -28,7 +28,7 @@ const $Child = /*@__PURE__*/ _let("Child/12", ($scope) => {
 	$dynamicTag2($scope, $scope.Child, ($_) => ({ href: "#bar" }));
 	$Parent__OR__Child($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/6"], "click", function() {
 		$Parent($scope, $scope.Parent === "div" ? "svg" : "div");
 	});

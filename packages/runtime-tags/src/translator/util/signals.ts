@@ -1,8 +1,4 @@
-import {
-  getFile,
-  getProgram,
-  getTemplateId,
-} from "@marko/compiler/babel-utils";
+import { getFile, getProgram } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
 import { toAccess } from "../../html/serializer";
@@ -30,15 +26,7 @@ import { getAccessorPrefix, getAccessorProp } from "./get-accessor-enums";
 import { getDeclaredBindingExpression } from "./get-declared-binding-expression";
 import { isOptimize, isOutputHTML } from "./marko-config";
 import { buildRegistration } from "./module-registrations";
-import {
-  every,
-  first,
-  forEach,
-  type Opt,
-  push,
-  reduce,
-  some,
-} from "./optional";
+import { every, first, forEach, type Opt, push, some } from "./optional";
 import { getReadReplacement } from "./read-replacement";
 import {
   getNodeReasons,
@@ -53,7 +41,6 @@ import {
   getReferencedBindings,
   getReferencedBindingsInFunction,
   hasResumableAssignment,
-  hasResumableWriter,
   isAssignedBindingExtra,
   isPureExpr,
   isRegisteredFnExtra,
@@ -138,10 +125,6 @@ export interface Signal {
   referencedBindings: ReferencedBindings;
   section: Section;
   build: undefined | (() => t.Expression | undefined);
-  register?: boolean;
-  // Other emitted statements reference this signal's identifier directly (eg
-  // the `_var` setup call), so even an empty signal keeps its declaration.
-  referenced?: boolean;
   values: Array<{
     signal: Signal;
     /** None for a signal that runs on the scope alone. */
@@ -155,7 +138,6 @@ export interface Signal {
   /** The `$signal` controller resets each run makes before its render. */
   abortResets: t.Statement[] | undefined;
   effect: t.Statement[];
-  hasHTMLEffect: boolean;
   storesValue: boolean;
   forceStore: boolean;
   inline: { value: t.Expression | undefined } | undefined;
@@ -293,24 +275,20 @@ export function getBindingGetterIdentifier(binding: Binding, section: Section) {
   return identifier;
 }
 
+export function getSignalBindings(section: Section, refs: ReferencedBindings) {
+  if (refs && !Array.isArray(refs)) {
+    if (refs.type === BindingType.constant) return;
+    if (refs.section !== section) return refs.canonical;
+  }
+  return refs;
+}
+
 export function getSignal(
   section: Section,
   referencedBindings: ReferencedBindings,
   name?: string,
 ) {
-  if (referencedBindings && !Array.isArray(referencedBindings)) {
-    if (referencedBindings.type === BindingType.constant) {
-      return getSignal(section, undefined);
-    }
-
-    if (referencedBindings.section !== section) {
-      const canonicalReference = referencedBindings.canonical;
-      if (canonicalReference !== referencedBindings) {
-        return getSignal(section, canonicalReference);
-      }
-    }
-  }
-
+  referencedBindings = getSignalBindings(section, referencedBindings);
   const signals = getSignals(section);
   let signal = signals.get(referencedBindings)!;
   if (!signal) {
@@ -341,7 +319,6 @@ export function getSignal(
         render: [],
         abortResets: undefined,
         effect: [],
-        hasHTMLEffect: false,
         build: undefined,
         export: !!exportName,
         storesValue: !!(
@@ -351,7 +328,7 @@ export function getSignal(
             referencedBindings.type === BindingType.let ||
             referencedBindings.section !== section ||
             referencedBindings.closureSections ||
-            referencedBindings.hoists ||
+            referencedBindings.hoistTo ||
             referencedBindings.localOf ||
             getWriteReason(referencedBindings))
         ),
@@ -426,13 +403,13 @@ export function getSignal(
               );
           // Keyed on this subscriber section, as the HTML registration is: a
           // sibling closure section's id is one nothing looks up.
-          const resumeId = getClosureSubscribeId(section, closure);
+          const resumeId = section.subscribeIds?.get(closure);
           return callRuntime(
             "_closure_get",
             getClosureAccessorLiteral(closure),
             render,
             getOwnerScope,
-            resumeId,
+            resumeId && t.stringLiteral(resumeId),
           );
         }
 
@@ -490,19 +467,6 @@ export function getSignal(
     }
   }
   return signal;
-}
-
-// The id a subscriber that resumes after its owner subscribes by, for a dynamic
-// closure the client can change (state no resumed instance writes never does).
-function getClosureSubscribeId(section: Section, closure: Binding) {
-  const { sources } = closure;
-  if (
-    sources &&
-    isDynamicClosure(section, closure) &&
-    (!sources.state || some(sources.state, hasResumableWriter))
-  ) {
-    return t.stringLiteral(getResumeRegistryId(section, closure, "subscribe"));
-  }
 }
 
 export function initValue(binding: Binding, isLet = false) {
@@ -576,7 +540,7 @@ export function signalHasWork(signal: Signal): boolean {
       (binding.closureSections ||
         binding.type === BindingType.dom ||
         (binding.section === signal.section &&
-          (binding.hoists ||
+          (binding.hoistTo ||
             binding.aliases ||
             hasNonConstantPropertyAlias(binding))))
     ) {
@@ -703,7 +667,7 @@ function isInlinedValue(signal: Signal) {
     Array.isArray(binding) ||
     binding.reads?.size !== 1 ||
     signal.storesValue ||
-    signal.referenced ||
+    binding.returnedBy ||
     binding.exposed ||
     binding.assignments ||
     binding.aliases ||
@@ -776,7 +740,7 @@ export function buildSignalFn(signal: Signal): t.Expression {
     }
 
     const assertHoist =
-      binding.hoists &&
+      binding.hoistTo &&
       callDebugRuntime(
         "_debug_assert_hoist",
         createScopeReadExpression(binding),
@@ -1090,32 +1054,6 @@ export function addValue(
   );
 }
 
-export function getResumeRegistryId(
-  section: Section,
-  referencedBindings: string | ReferencedBindings,
-  type?: string,
-) {
-  const {
-    markoOpts,
-    opts: { filename },
-  } = getFile();
-  // Every segment is self-delimiting (`#id` per binding, `*` for string kinds),
-  // and a binding another section owns names that section, since ids restart.
-  let name = "";
-  if (referencedBindings) {
-    if (typeof referencedBindings === "string") {
-      name += `*${referencedBindings}`;
-    } else {
-      name = reduce(referencedBindings, appendBindingKey, name, section);
-    }
-  }
-  return getTemplateId(
-    markoOpts,
-    filename as string,
-    `${section.id}${name}${type ? "/" + type : ""}`,
-  );
-}
-
 // Writes the section's signals, returning its setup's identifier once written.
 export function writeSignals(section: Section) {
   const seen = new Set<Signal>();
@@ -1152,9 +1090,7 @@ export function writeSignals(section: Section) {
         effectIdentifier,
         callRuntime(
           "_script",
-          t.stringLiteral(
-            getResumeRegistryId(section, signal.referencedBindings),
-          ),
+          t.stringLiteral(section.effectIds!.get(signal.referencedBindings)!),
           effectFn,
         ),
       );
@@ -1162,6 +1098,12 @@ export function writeSignals(section: Section) {
 
     let signalDeclaration: t.Statement | undefined;
     if (signal.build) {
+      // A tag references even an empty return signal in its setup.
+      const binding = signal.referencedBindings;
+      const returned =
+        binding && !Array.isArray(binding) && binding.section === section
+          ? binding.returnedBy
+          : undefined;
       let value = signal.build();
       // A built bare identifier, or one a `_const`/`_let` store takes as its
       // fn, references its forward target when the module evaluates.
@@ -1171,7 +1113,7 @@ export function writeSignals(section: Section) {
 
       if (
         !value ||
-        (!signal.referenced &&
+        (!returned &&
           t.isFunction(value) &&
           t.isBlockStatement(value.body) &&
           !value.body.body.length)
@@ -1183,14 +1125,8 @@ export function writeSignals(section: Section) {
         trimEmptyArgs(value.arguments as t.Expression[]);
       }
 
-      if (signal.register) {
-        value = callRuntime(
-          "_var_resume",
-          t.stringLiteral(
-            getResumeRegistryId(section, signal.referencedBindings, "var"),
-          ),
-          value,
-        );
+      if (returned?.id) {
+        value = callRuntime("_var_resume", t.stringLiteral(returned.id), value);
       }
 
       if (buildsEagerForward) forEach(signal.forwards, writeSignal);
@@ -1233,7 +1169,7 @@ export function writeSignals(section: Section) {
 
 function writeBindingGetters(binding: Binding) {
   if (!binding.getters) return;
-  for (const [section, hasReference] of binding.getters) {
+  for (const [section, getter] of binding.getters) {
     const getterIdentifier = getBindingGetterIdentifier(binding, section);
     const accessors: t.Expression[] = [getScopeAccessorLiteral(binding, true)];
     forEachAncestorSection(
@@ -1247,25 +1183,13 @@ function writeBindingGetters(binding: Binding) {
       t.variableDeclaration("const", [
         t.variableDeclarator(
           getterIdentifier,
-          sectionUtil.has(binding.hoists, section)
-            ? hasReference
-              ? callRuntime(
-                  "_hoist_resume",
-                  t.stringLiteral(
-                    getResumeRegistryId(section, binding, "hoist"),
-                  ),
-                  ...accessors,
-                )
-              : callRuntime("_hoist", ...accessors)
-            : hasReference
-              ? callRuntime(
-                  "_el_resume",
-                  t.stringLiteral(
-                    getResumeRegistryId(binding.section, binding),
-                  ),
-                  ...accessors,
-                )
-              : callRuntime("_el", ...accessors),
+          getter.id
+            ? callRuntime(
+                getter.hoisted ? "_hoist_resume" : "_el_resume",
+                t.stringLiteral(getter.id),
+                ...accessors,
+              )
+            : callRuntime(getter.hoisted ? "_hoist" : "_el", ...accessors),
         ),
       ]),
     );
@@ -1371,11 +1295,6 @@ function toReturnedFunction(rawFn: t.Function, prologue?: t.Statement[]) {
     : [t.returnStatement(fn)];
 }
 
-export function addHTMLEffectCall(section: Section, expr?: t.NodeExtra) {
-  const signal = getSignal(section, getReferencedBindings(expr));
-  signal.hasHTMLEffect = true;
-}
-
 export function writeHTMLResumeStatements(
   path: t.NodePath<t.MarkoTag> | t.NodePath<t.Program>,
 ) {
@@ -1394,7 +1313,6 @@ export function writeHTMLResumeStatements(
   }
 
   const body = bodyPath.node.body as t.Statement[];
-  const allSignals = Array.from(getSignals(section).values());
   const scopeIdIdentifier = getScopeIdIdentifier(section);
   const nodeReasons = getNodeReasons(section);
   const markerAlwaysWritten = some(nodeReasons, isAlwaysWritten, section);
@@ -1477,12 +1395,12 @@ export function writeHTMLResumeStatements(
             linkReasons = sourcesUtil.add(linkReasons, closureScopesReason!);
           }
           addWriteScopeBuilder(section, (expr) => {
-            const resumeId = getClosureSubscribeId(section, closure);
+            const resumeId = section.subscribeIds?.get(closure);
             return callRuntime(
               "_subscribe",
               subscribeArg,
               expr,
-              resumeId,
+              resumeId && t.stringLiteral(resumeId),
               resumeId && getSectionMarkerGuard(),
             );
           });
@@ -1493,17 +1411,14 @@ export function writeHTMLResumeStatements(
     }
   });
 
-  // Effects carry no order (CONTEXT.md Effect), so neither this loop's direction
-  // nor its place after the section's body holds one.
-  for (let i = allSignals.length; i--;) {
-    if (allSignals[i].hasHTMLEffect) {
-      const signalRefs = allSignals[i].referencedBindings;
+  if (section.effectIds) {
+    for (const id of section.effectIds.values()) {
       body.push(
         t.expressionStatement(
           callRuntime(
             "_script",
             scopeIdIdentifier,
-            t.stringLiteral(getResumeRegistryId(section, signalRefs)),
+            t.stringLiteral(id),
             getSectionMarkerGuard(),
           ),
         ),
@@ -1733,7 +1648,7 @@ function isAlwaysWritten(reason: Reason, section: Section) {
 
 function pushAssertHoist(binding: Binding, body: t.Statement[]) {
   const assertHoist =
-    binding.hoists &&
+    binding.hoistTo &&
     binding.type !== BindingType.dom &&
     callDebugRuntime("_debug_assert_hoist", t.identifier(binding.name));
   if (assertHoist) body.push(t.expressionStatement(assertHoist));
@@ -2054,10 +1969,6 @@ export function pushLocalProperty(
       getDeclaredBindingExpression(binding),
     ),
   );
-}
-
-function appendBindingKey(name: string, binding: Binding, section: Section) {
-  return `${name}_${binding.name}#${binding.section === section ? "" : binding.section.id + ":"}${binding.id}`;
 }
 
 // State a resumed handler or effect can assign, which queues the scope's render.

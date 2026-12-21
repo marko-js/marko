@@ -19,19 +19,19 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_html(`<em>${_text_mark($scope4_id, "#text/0", v, $wg__input_p)}</em>`);
 					$wi__input_p && _scope($scope4_id, {}, "__tests__/template.marko", "5:6");
 				}, $wg__input_p);
-				_subscribe($wi__input_p && $input_p__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "4:4"), "__tests__/template.marko_3_input_p#0:5/subscribe", 0);
+				_subscribe($wi__input_p && $input_p__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "4:4"), "__tests__/template.marko/subscribe/input_p#3", 0);
 				$wg__input_p && _resume_branch($scope3_id);
 			}, void 0, (err) => {
 				const $scope2_reason = _scope_reason(), $wg__err_message = _write_guard($scope2_reason, 0);
 				const $scope2_id = _scope_id();
 				_html(`<p>${_text_mark($scope2_id, "#text/0", input.title, $wg__input_title)} ${_text_mark($scope2_id, "#text/1", err.message, $wg__err_message * 2)}</p>`);
-				_subscribe($wi__input_title && $input_title__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "8:6"), "__tests__/template.marko_2_input_title#0:4/subscribe", $wg__input_title || $wg__err_message);
-			}, 0, "__tests__/template.marko_2*content");
+				_subscribe($wi__input_title && $input_title__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "8:6"), "__tests__/template.marko/subscribe/input_title#2", $wg__input_title || $wg__err_message);
+			}, 0, "__tests__/template.marko/content#1");
 			_scope($scope1_id, {}, "__tests__/template.marko", "3:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_title: input.title,
 		input_p: input.p,

@@ -11,7 +11,7 @@ const $state_a = /*@__PURE__*/ _const("state_a", ($scope) => $a($scope, $scope.s
 const $a = ($scope) => _text($scope["#text/3"], $scope.state_a);
 const $state_b = /*@__PURE__*/ _const("state_b");
 const $log = /*@__PURE__*/ _let("log/9", ($scope) => _text($scope["#text/4"], $scope.log));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$state($scope, {
 			a: $scope.state_a + 1,

@@ -12,7 +12,7 @@ const $walks = "b%b b";
 const $if_content__count = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_value($scope["#childScope/0"], $scope._.count));
 const $if_content__setup = $if_content__count;
 const $count = /*@__PURE__*/ _let("count/5", $if_content__count);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

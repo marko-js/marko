@@ -13,8 +13,8 @@ const $if = /*@__PURE__*/ _if(1, "<!><!><!>", "b%", $if_content__setup);
 const $input_content = /*@__PURE__*/ _const(5, $if_content__input_content);
 
 // tags/outer.marko
-const $wrap_content__input_value = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "b0");
-const $wrap_content = _content("b1", " ", " ", $wrap_content__input_value);
+const $wrap_content__input_value = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "b1");
+const $wrap_content = _content("b0", " ", " ", $wrap_content__input_value);
 const $input_show = ($scope, input_show) => $input($scope.a, {
 	show: input_show,
 	content: $wrap_content($scope)

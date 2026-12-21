@@ -7,7 +7,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 		_html(`<span${_attrs(item, "#span/0", $scope1_id, "span")}>`);
 		_dynamic_tag($scope1_id, "#text/1", desc, {}, 0, 0, $wg__input_foo);
 		_html(`</span>${_el_mark($scope1_id, "#span/0")}`);
-		_script($scope1_id, "__tests__/tags/child.marko_1_item#5");
+		_script($scope1_id, "__tests__/tags/child.marko/effect/item#0");
 		_scope($scope1_id, {}, "__tests__/tags/child.marko", "2:2", { "EventAttributes:#span/0": ["...item", "3:12"] });
 	}, 0, $scope0_id, "#text/0", $wg__input_foo, $wg__input_foo, 0, 0, 1);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/tags/child.marko", 0);
@@ -23,7 +23,7 @@ var wrap_default = _template("__tests__/tags/wrap.marko", (input) => {
 	_dynamic_tag($scope0_id, "#text/0", _class ? "span" : "div", {
 		...rest,
 		class: _class
-	}, _content("__tests__/tags/wrap.marko_1*content", () => {
+	}, _content("__tests__/tags/wrap.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_set_scope_reason($wg__input_foo << 1);
@@ -32,7 +32,7 @@ var wrap_default = _template("__tests__/tags/wrap.marko", (input) => {
 		$wi__input_foo__OR__input_class__OR__rest && _subscribe($wi__input_foo && $input_foo__closures, _scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			"#childScope/0": $wi__input_foo && _existing_scope($childScope)
-		}, "__tests__/tags/wrap.marko", "2:4"), "__tests__/tags/wrap.marko_1_input_foo#0:3/subscribe", 0);
+		}, "__tests__/tags/wrap.marko", "2:4"), "__tests__/tags/wrap.marko/subscribe/input_foo#1", 0);
 		$wi__input_foo__OR__input_class__OR__rest && $wg__input_foo && _resume_branch($scope1_id);
 	}, $scope0_id), 0, _write_guard($scope0_reason, 0));
 	$wi__input_foo__OR__input_class__OR__rest && _scope($scope0_id, {
@@ -59,14 +59,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		...input,
 		foo: attrTags(attrTag({
 			value: 1,
-			desc: attrTag({ content: _content_resume("__tests__/template.marko_1*content", () => {
+			desc: attrTag({ content: _content_resume("__tests__/template.marko/content#0", () => {
 				_scope_reason();
 				const $scope1_id = _scope_id();
 				_html("One");
 			}, $scope0_id) })
 		}), {
 			value: 1,
-			desc: attrTag({ content: _content_resume("__tests__/template.marko_2*content", () => {
+			desc: attrTag({ content: _content_resume("__tests__/template.marko/content#1", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_html("Two");

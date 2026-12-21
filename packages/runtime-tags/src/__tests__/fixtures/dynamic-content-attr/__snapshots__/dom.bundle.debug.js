@@ -2,12 +2,12 @@
 const $template = "<button></button>";
 const $walks = " b";
 let sideEffect = 3;
-const $MyThing_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko_1_count#0:1/subscribe");
+const $MyThing_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#2");
 const $MyThing_content__setup = ($scope) => {
 	$MyThing_content__count($scope);
 	_text($scope["#text/1"], sideEffect++);
 };
-const $MyThing_content = _content_resume("__tests__/template.marko_1*content", "<!> <!>", "%c%", $MyThing_content__setup);
+const $MyThing_content = _content_resume("__tests__/template.marko/content#1", "<!> <!>", "%c%", $MyThing_content__setup);
 const $count__OR__MyThing = /*@__PURE__*/ _or(3, ($scope) => _attr_content($scope, "#button/0", ($scope.count, $scope.MyThing)));
 const $count__closure = /*@__PURE__*/ _closure($MyThing_content__count);
 const $count = /*@__PURE__*/ _let("count/1", ($scope) => {
@@ -15,7 +15,7 @@ const $count = /*@__PURE__*/ _let("count/1", ($scope) => {
 	$count__closure($scope);
 });
 const $MyThing = /*@__PURE__*/ _const("MyThing", $count__OR__MyThing);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

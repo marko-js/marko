@@ -9,8 +9,8 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 		let s = x;
 		let c = s;
 		_html(`<p>${_text_mark($scope1_id, "#text/0", x, _write_guard($scope0_reason, 0))}</p><span></span>${_el_mark($scope1_id, "#span/1")}<button class=set>set</button>${_el_mark($scope1_id, "#button/2")}`);
-		_script($scope1_id, "__tests__/tags/show-await.marko_1_m#5_n#6_s#8_c#9");
-		_script($scope1_id, "__tests__/tags/show-await.marko_1");
+		_script($scope1_id, "__tests__/tags/show-await.marko/effect/m+n+s+c#2");
+		_script($scope1_id, "__tests__/tags/show-await.marko/effect#3");
 		_scope($scope1_id, {
 			m,
 			n,
@@ -18,10 +18,10 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 			c,
 			"TagVariableChange:n": _resume_scoped(function(v) {
 				m = v + "?";
-			}, "__tests__/tags/show-await.marko_1/valueChange", $scope1_id) || void 0,
+			}, "__tests__/tags/show-await.marko/fn/$valueChange#0", $scope1_id) || void 0,
 			"TagVariableChange:c": _resume_scoped(function(v) {
 				s = v;
-			}, "__tests__/tags/show-await.marko_1/valueChange2", $scope1_id) || void 0
+			}, "__tests__/tags/show-await.marko/fn/$valueChange2#1", $scope1_id) || void 0
 		}, "__tests__/tags/show-await.marko", "1:2", {
 			m: "2:8",
 			n: "3:8",
@@ -52,6 +52,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { p: _write_if($scope0_reason, 0) && p }, "__tests__/template.marko", 0, { p: "1:6" });
 }, 1);

@@ -15,7 +15,7 @@ var probe_default = _template("__tests__/tags/probe.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<output></output>${_el_mark($scope0_id, "#output/0")}`);
-	_script($scope0_id, "__tests__/tags/probe.marko_0_get#3");
+	_script($scope0_id, "__tests__/tags/probe.marko/effect/get#0");
 	_scope($scope0_id, { get: input.get }, "__tests__/tags/probe.marko", 0, { get: "1:10" });
 });
 
@@ -32,7 +32,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 			const s = input.show;
 			_set_scope_reason(2);
 			let $item;
-			forOf(items, (item) => $item = attrTags($item, { content: _content("__tests__/tags/child.marko_2*content", () => {
+			forOf(items, (item) => $item = attrTags($item, { content: _content("__tests__/tags/child.marko/content#2", () => {
 				const $scope2_reason = _scope_reason();
 				const $scope2_id = _scope_id();
 				_if(() => {
@@ -43,14 +43,14 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 						return 0;
 					}
 				}, $scope2_id, "#text/0", $wg__input_show, $wg__input_show, 0, 0, 1);
-				_subscribe($wi__input_show && $if_content__s__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/child.marko", "7:8"), "__tests__/tags/child.marko_2_s#1:2/subscribe", $wg__input_show);
+				_subscribe($wi__input_show && $if_content__s__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/child.marko", "7:8"), "__tests__/tags/child.marko/subscribe/s#3", $wg__input_show);
 			}, $scope1_id) }));
 			const $childScope = _peek_scope_id();
 			list_default({ item: $item });
 			const $childScope2 = _peek_scope_id();
 			probe_default({ get: _resume_scoped(function() {
 				return "s:" + s;
-			}, "__tests__/tags/child.marko_1/get", $scope1_id) });
+			}, "__tests__/tags/child.marko/fn/$get#0", $scope1_id) });
 			_scope($scope1_id, {
 				s,
 				_: _scope_with_id($scope0_id),
@@ -61,7 +61,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "__tests__/tags/child.marko_0");
+	_script($scope0_id, "__tests__/tags/child.marko/effect#1");
 	_scope($scope0_id, {
 		input_show: _write_if($scope0_reason, 0) && input.show,
 		items

@@ -2,7 +2,7 @@
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
-const $for_content__setup__script = _script("__tests__/tags/menu.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/tags/menu.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.option_onSelect();
 }));
 const $for_content__setup$1 = $for_content__setup__script;
@@ -39,5 +39,5 @@ const $onSelect = ($locals) => function() {
 	const $scope = $locals._;
 	document.getElementById("log").textContent = $scope["#LoopKey"] + $locals["n/9"];
 };
-_resumed["__tests__/template.marko_1/onSelect"] = $onSelect;
+_resumed["__tests__/template.marko/fn/$onSelect#0"] = $onSelect;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup);

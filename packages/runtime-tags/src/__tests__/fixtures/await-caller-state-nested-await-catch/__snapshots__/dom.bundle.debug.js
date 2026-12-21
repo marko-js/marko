@@ -1,12 +1,12 @@
 // tags/show-await.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $catch_content = _content_resume("__tests__/tags/show-await.marko_4*content", "<span>caught</span>");
-const $await_content2__x = /*@__PURE__*/ _closure_get("x/6", ($scope) => _text($scope["#text/0"], $scope._._.x), ($scope) => $scope._._, "__tests__/tags/show-await.marko_3_x#1:3/subscribe");
+const $catch_content = _content_resume("__tests__/tags/show-await.marko/content#2", "<span>caught</span>");
+const $await_content2__x = /*@__PURE__*/ _closure_get("x/6", ($scope) => _text($scope["#text/0"], $scope._._.x), ($scope) => $scope._._, "__tests__/tags/show-await.marko/subscribe/x#1");
 const $await_content2__setup = $await_content2__x;
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<b> </b>", "D ", $await_content2__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0");
-const $try_content__input_other = /*@__PURE__*/ _closure_get("input_other/5", ($scope) => $try_content__await_promise($scope, $scope._._.input_other), ($scope) => $scope._._, "__tests__/tags/show-await.marko_2_input_other#0:4/subscribe");
+const $try_content__input_other = /*@__PURE__*/ _closure_get("input_other/5", ($scope) => $try_content__await_promise($scope, $scope._._.input_other), ($scope) => $scope._._, "__tests__/tags/show-await.marko/subscribe/input_other#0");
 const $try_content__setup = ($scope) => {
 	$try_content__input_other($scope);
 	$await_content2($scope);
@@ -36,7 +36,7 @@ const $template = /*@__PURE__*/ ((_w0) => `<button class=swap>swap</button>${_w0
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
 const $p = /*@__PURE__*/ _let("p/6", ($scope) => $input_promise$1($scope["#childScope/1"], $scope.p));
 const $input_promise = $p;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, Promise.resolve("swapped"));
 }));
 function $setup($scope) {

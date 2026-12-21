@@ -13,15 +13,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (true) {
 			const $scope2_id = _scope_id();
 			_html(`<div>${_text_mark($scope2_id, "#text/0", a)}</div><div>${_text_mark($scope2_id, "#text/1", b)}</div>`);
-			_subscribe($b__closures, _subscribe($a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "9:4"), "__tests__/template.marko_2_a#0:2/subscribe"), "__tests__/template.marko_2_b#0:3/subscribe");
+			_subscribe($b__closures, _subscribe($a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "9:4"), "__tests__/template.marko/subscribe/a#1"), "__tests__/template.marko/subscribe/b#2");
 		}
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:2");
 	}, void 0, () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("error");
-	}, 0, "__tests__/template.marko_3*content");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, 0, "__tests__/template.marko/content#3");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		a,
 		b,

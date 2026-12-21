@@ -6,7 +6,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	let otherState = input["value"];
 	let thirdState = input.value;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", input.value, $wg__input_value)}|${_text_mark($scope0_id, "#text/2", state, 2)}</button>${_el_mark($scope0_id, "#button/0")}<button>${_text_mark($scope0_id, "#text/4", input.value, $wg__input_value)}|${_text_mark($scope0_id, "#text/5", otherState, 2)}</button>${_el_mark($scope0_id, "#button/3")}<button>${_text_mark($scope0_id, "#text/7", input.value, $wg__input_value)}|${_text_mark($scope0_id, "#text/8", thirdState, 2)}</button>${_el_mark($scope0_id, "#button/6")}`);
-	_script($scope0_id, "__tests__/tags/child.marko_0");
+	_script($scope0_id, "__tests__/tags/child.marko/effect#0");
 	_scope($scope0_id, {
 		input_value: _write_if($scope0_reason, 1) && input.value,
 		input_valueChange: _write_if($scope0_reason, 0) && input.valueChange,
@@ -37,7 +37,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	child_default({
 		value: source,
-		valueChange: _resume_scoped((_new_source) => source = _new_source, "__tests__/template.marko_0/valueChange", $scope0_id)
+		valueChange: _resume_scoped((_new_source) => source = _new_source, "__tests__/template.marko/fn/$valueChange#0", $scope0_id)
 	});
 	_html(`source=${_text_mark($scope0_id, "#text/1", source, 2)}`);
 	_scope($scope0_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", 0);

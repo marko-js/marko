@@ -18,13 +18,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "#text/0");
-		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2"), "__tests__/template.marko_1_show#0:5/subscribe");
+		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2"), "__tests__/template.marko/subscribe/show#1");
 	}, void 0, (err) => {
 		const $scope5_reason = _scope_reason();
 		const $scope5_id = _scope_id();
 		_html(`caught ${_text_mark($scope5_id, "#text/0", err.message, _write_guard($scope5_reason, 0) * 2)}`);
 		_write_if($scope5_reason, 0) && _scope($scope5_id, {}, "__tests__/template.marko", "8:4");
-	}, 0, "__tests__/template.marko_5*content");
+	}, 0, "__tests__/template.marko/content#5");
 	_try($scope0_id, "#text/2", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
@@ -42,7 +42,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					const $scope10_id = _scope_id();
 					_html(`caught ${_text_mark($scope10_id, "#text/0", err.message, _write_guard($scope10_reason, 0) * 2)}`);
 					_write_if($scope10_reason, 0) && _scope($scope10_id, {}, "__tests__/template.marko", "15:8");
-				}, 0, "__tests__/template.marko_10*content");
+				}, 0, "__tests__/template.marko/content#7");
 				_scope($scope8_id, {}, "__tests__/template.marko", "12:4");
 				return 0;
 			}
@@ -50,13 +50,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_subscribe($show__closures, _scope($scope2_id, {
 			_: _scope_with_id($scope0_id),
 			"ClosureSignalIndex:show/6": 1
-		}, "__tests__/template.marko", "11:2"), "__tests__/template.marko_2_show#0:5/subscribe");
+		}, "__tests__/template.marko", "11:2"), "__tests__/template.marko/subscribe/show#2");
 	}, void 0, (err) => {
 		const $scope7_reason = _scope_reason();
 		const $scope7_id = _scope_id();
 		_html(`outer caught ${_text_mark($scope7_id, "#text/0", err.message, _write_guard($scope7_reason, 0) * 2)}`);
 		_write_if($scope7_reason, 0) && _scope($scope7_id, {}, "__tests__/template.marko", "18:4");
-	}, 0, "__tests__/template.marko_7*content");
+	}, 0, "__tests__/template.marko/content#6");
 	_try($scope0_id, "#text/3", () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
@@ -75,7 +75,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_html(_escape((() => {
 						throw new Error("catch");
 					})()));
-				}, 0, "__tests__/template.marko_14*content");
+				}, 0, "__tests__/template.marko/content#9");
 				_scope($scope12_id, {}, "__tests__/template.marko", "22:4");
 				return 0;
 			}
@@ -83,13 +83,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_subscribe($show__closures, _scope($scope3_id, {
 			_: _scope_with_id($scope0_id),
 			"ClosureSignalIndex:show/6": 2
-		}, "__tests__/template.marko", "21:2"), "__tests__/template.marko_3_show#0:5/subscribe");
+		}, "__tests__/template.marko", "21:2"), "__tests__/template.marko/subscribe/show#3");
 	}, void 0, (err) => {
 		const $scope11_reason = _scope_reason();
 		const $scope11_id = _scope_id();
 		_html(`outer caught ${_text_mark($scope11_id, "#text/0", err.message, _write_guard($scope11_reason, 0) * 2)}`);
 		_write_if($scope11_reason, 0) && _scope($scope11_id, {}, "__tests__/template.marko", "30:4");
-	}, 0, "__tests__/template.marko_11*content");
+	}, 0, "__tests__/template.marko/content#8");
 	_try($scope0_id, "#text/4", () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
@@ -109,7 +109,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 						throw new Error(`catch of ${err.message}`);
 					})(), _write_guard($scope18_reason, 0) * 2));
 					_write_if($scope18_reason, 0) && _scope($scope18_id, {}, "__tests__/template.marko", "37:8");
-				}, 0, "__tests__/template.marko_18*content");
+				}, 0, "__tests__/template.marko/content#11");
 				_scope($scope16_id, {}, "__tests__/template.marko", "34:4");
 				return 0;
 			}
@@ -117,13 +117,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_subscribe($show__closures, _scope($scope4_id, {
 			_: _scope_with_id($scope0_id),
 			"ClosureSignalIndex:show/6": 3
-		}, "__tests__/template.marko", "33:2"), "__tests__/template.marko_4_show#0:5/subscribe");
+		}, "__tests__/template.marko", "33:2"), "__tests__/template.marko/subscribe/show#4");
 	}, void 0, (err) => {
 		const $scope15_reason = _scope_reason();
 		const $scope15_id = _scope_id();
 		_html(`outer caught ${_text_mark($scope15_id, "#text/0", err.message, _write_guard($scope15_reason, 0) * 2)}`);
 		_write_if($scope15_reason, 0) && _scope($scope15_id, {}, "__tests__/template.marko", "42:4");
-	}, 0, "__tests__/template.marko_15*content");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, 0, "__tests__/template.marko/content#10");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { "ClosureScopes:show/6": $show__closures }, "__tests__/template.marko", 0);
 }, 1);

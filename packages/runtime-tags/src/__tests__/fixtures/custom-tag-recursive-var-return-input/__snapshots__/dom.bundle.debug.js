@@ -9,7 +9,7 @@ const $if_content__setup = ($scope) => {
 	_var($scope, "#childScope/0", $if_content__child);
 };
 const $if_content__input_label = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_label($scope["#childScope/0"], $scope._.input_label));
-const $if_content__child = _var_resume("__tests__/tags/countdown.marko_1_child#3/var", ($scope, child) => _text($scope["#text/2"], child));
+const $if_content__child = _var_resume("__tests__/tags/countdown.marko/var/child#0", ($scope, child) => _text($scope["#text/2"], child));
 const $if = /*@__PURE__*/ _if("#text/0", /*@__PURE__*/ ((_w0) => `<!>${_w0}<span> </span>`)($template$1), /*@__PURE__*/ ((_w0) => `b0${_w0}&D l`)("b%c"), $if_content__setup);
 const $input_depth = /*@__PURE__*/ _const("input_depth", ($scope) => {
 	$if($scope, $scope.input_depth ? 0 : 1);
@@ -32,7 +32,7 @@ const $label = /*@__PURE__*/ _let("label/4", ($scope) => {
 	$input_label($scope["#childScope/1"], $scope.label);
 	_text($scope["#text/3"], $scope.label);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$label($scope, $scope.label + "a");
 }));
 function $setup($scope) {

@@ -3,15 +3,15 @@ const $template = "<div></div><section></section><!><!><button></button>";
 const $walks = " b b%b%b b";
 const $inputtag_content__$label = ($scope, $label2) => _text($scope["#text/0"], void 0 !== $label2 ? $label2 : "body");
 const $inputtag_content__$params = ($scope, $params4) => $inputtag_content__$label($scope, $params4[0]);
-const $inputtag_content = _content_resume("__tests__/template.marko_3*content", " ", " ", 0, $inputtag_content__$params);
+const $inputtag_content = _content_resume("__tests__/template.marko/content#4", " ", " ", 0, $inputtag_content__$params);
 const $Count_content__$pattern = ($scope, $pattern2) => _text($scope["#text/0"], $pattern2.count);
 const $Count_content__$pattern2 = ($scope, $pattern) => $Count_content__$pattern($scope, void 0 !== $pattern ? $pattern : { count: 1 });
 const $Count_content__$params = ($scope, $params3) => $Count_content__$pattern2($scope, $params3[0]);
-const $Count_content = _content_resume("__tests__/template.marko_2*content", "<b> </b>", "D ", 0, $Count_content__$params);
+const $Count_content = _content_resume("__tests__/template.marko/content#3", "<b> </b>", "D ", 0, $Count_content__$params);
 const $Label_content__$label = ($scope, $label) => _text($scope["#text/0"], void 0 !== $label ? $label : "none");
 const $Label_content__$params = ($scope, $params2) => $Label_content__$label($scope, $params2[0]);
-const $Label_content = _content_resume("__tests__/template.marko_1*content", "<i> </i>", "D ", 0, $Label_content__$params);
-const $on__OR__Label__OR__Count__script = _script("__tests__/template.marko_0_on#8_Label#9_Count#11", ($scope) => _attrs_script($scope, "#section/1"));
+const $Label_content = _content_resume("__tests__/template.marko/content#2", "<i> </i>", "D ", 0, $Label_content__$params);
+const $on__OR__Label__OR__Count__script = _script("__tests__/template.marko/effect/on+Label+Count#1", ($scope) => _attrs_script($scope, "#section/1"));
 const $on__OR__Label__OR__Count = /*@__PURE__*/ _or(12, ($scope) => {
 	_attr_content($scope, "#div/0", $scope.on ? $scope.Label : $scope.Count);
 	_attrs_content($scope, "#section/1", $scope.on ? { content: $scope.Count } : { content: $scope.Label });
@@ -31,7 +31,7 @@ const $Count = /*@__PURE__*/ _const("Count", ($scope) => {
 	$Count_content2($scope, $scope.Count.content);
 	$on__OR__Label__OR__Count($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/4"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/4"], "click", function() {
 	$on($scope, !$scope.on);
 }));
 function $setup($scope) {

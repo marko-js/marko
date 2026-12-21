@@ -7,9 +7,9 @@ var template_default = _template("a", (input) => {
 	_await($scope0_id, "b", Promise.resolve(n), (x) => {
 		const $scope1_id = _scope_id();
 		_html(`<p>${_text_mark($scope1_id, "a", x)}</p>`);
-		_script($scope1_id, "a0");
+		_script($scope1_id, "a1");
 		_scope($scope1_id, { c: x });
 	});
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { c: n });
 }, 1);

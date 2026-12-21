@@ -24,7 +24,7 @@ var tree_default = /*@__PURE__*/ _template("__tests__/tags/tree.marko", $templat
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&`)($walks$1);
-const $getTitle2__script = _script("__tests__/template.marko_0_getTitle#4", ($scope) => console.log("run", $scope.getTitle()));
+const $getTitle2__script = _script("__tests__/template.marko/effect/getTitle#1", ($scope) => console.log("run", $scope.getTitle()));
 const $getTitle2 = /*@__PURE__*/ _const("getTitle", ($scope) => {
 	$input_get($scope["#childScope/0"], $scope.getTitle);
 	$getTitle2__script($scope);
@@ -35,5 +35,5 @@ function $setup($scope) {
 }
 const $input = ($scope, input) => $input_title($scope, input.title);
 const $getTitle = ($scope) => () => $scope.input_title;
-_resumed["__tests__/template.marko_0/getTitle"] = $getTitle;
+_resumed["__tests__/template.marko/fn/$getTitle#0"] = $getTitle;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

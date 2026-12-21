@@ -2,13 +2,13 @@
 const $template$1 = "<!><!><button class=s>+</button>";
 const $walks$1 = "b%b b";
 const $if_content__s__OR__fmt__OR__v = /*@__PURE__*/ _or(1, ($scope) => _text($scope["#text/0"], $scope._._.fmt($scope._.v + $scope._._.s)), 2);
-const $if_content__s = /*@__PURE__*/ _closure_get("s/10", $if_content__s__OR__fmt__OR__v, ($scope) => $scope._._, "__tests__/tags/card.marko_2_s#0:7/subscribe");
+const $if_content__s = /*@__PURE__*/ _closure_get("s/10", $if_content__s__OR__fmt__OR__v, ($scope) => $scope._._, "__tests__/tags/card.marko/subscribe/s#2");
 const $if_content__setup = ($scope) => {
 	$if_content__s($scope);
 	$if_content__fmt($scope);
 	$if_content__v._($scope);
 };
-const $if_content__fmt = /*@__PURE__*/ _closure_get("fmt/11", $if_content__s__OR__fmt__OR__v, ($scope) => $scope._._, "__tests__/tags/card.marko_2_fmt#0:8/subscribe");
+const $if_content__fmt = /*@__PURE__*/ _closure_get("fmt/11", $if_content__s__OR__fmt__OR__v, ($scope) => $scope._._, "__tests__/tags/card.marko/subscribe/fmt#3");
 const $if_content__v = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__s__OR__fmt__OR__v);
 const $for_content__if = /*@__PURE__*/ _if("#text/0", "<span> </span>", "D ", $if_content__setup);
 const $for_content__input_sel = /*@__PURE__*/ _for_selector("#text/0", "input_sel", ($scope) => $for_content__if($scope, $scope["#LoopKey"] === $scope._.input_sel ? 0 : 1));
@@ -17,7 +17,7 @@ const $for_content__$params = ($scope, $_, v) => $for_content__v($scope, v);
 const $for_content__v = /*@__PURE__*/ _const("v", $if_content__v);
 const $s__closure = /*@__PURE__*/ _closure($if_content__s);
 const $s = /*@__PURE__*/ _let("s/7", $s__closure);
-const $setup__script$1 = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/card.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$s($scope, +$scope.s + 1);
 }));
 function $setup$1($scope) {
@@ -36,7 +36,7 @@ const $input$1 = ($scope, input) => {
 };
 const $input_sel$1 = /*@__PURE__*/ _const("input_sel", $for_content__input_sel);
 const $fmt = ($scope) => (v) => $scope.input_prefix + v;
-_resumed["__tests__/tags/card.marko_0/fmt"] = $fmt;
+_resumed["__tests__/tags/card.marko/fn/$fmt#0"] = $fmt;
 var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $template$1, $walks$1, $setup$1, $input$1);
 
 // template.marko
@@ -44,7 +44,7 @@ const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button class=p>p</button>`)
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)($walks$1);
 const $input_dyn__OR__input_prefix__OR__pre = /*@__PURE__*/ _or(9, ($scope) => $input_prefix$1($scope["#childScope/0"], $scope.input_dyn ? $scope.pre : $scope.input_prefix), 2);
 const $pre = /*@__PURE__*/ _let("pre/8", $input_dyn__OR__input_prefix__OR__pre);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$pre($scope, $scope.pre + "!");
 }));
 function $setup($scope) {

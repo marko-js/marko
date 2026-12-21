@@ -7,7 +7,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			const $scope1_id = _scope_id();
 			let f = input.fn;
 			_html(`<button>${_text_mark($scope1_id, "#text/1", f())}</button>${_el_mark($scope1_id, "#button/0")}`);
-			_script($scope1_id, "__tests__/tags/card.marko_1");
+			_script($scope1_id, "__tests__/tags/card.marko/effect#0");
 			_scope($scope1_id, { _: _write_if($scope0_reason, 2) && _scope_with_id($scope0_id) }, "__tests__/tags/card.marko", "1:2");
 			return 0;
 		}
@@ -25,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		show: input.show,
 		fn: _resume_scoped(function() {
 			return "f:" + input.label;
-		}, "__tests__/template.marko_0/fn", $scope0_id)
+		}, "__tests__/template.marko/fn/$fn#0", $scope0_id)
 	});
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {
 		input_label: _write_if($scope0_reason, 1) && input.label,

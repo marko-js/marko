@@ -5,7 +5,7 @@ const $if_content__setup = ($scope) => {
 	$scope.a._ = $scope._;
 	$MyTag_content__setup($scope.a);
 };
-const $MyTag_content__x = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "a1");
+const $MyTag_content__x = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "a2");
 const $MyTag_content__setup = $MyTag_content__x;
 const $if = /*@__PURE__*/ _if(1, $MyTag_content__template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($MyTag_content__walks), $if_content__setup);
 const $x__closure = /*@__PURE__*/ _closure($MyTag_content__x);
@@ -14,6 +14,6 @@ const $x = /*@__PURE__*/ _let(4, ($scope) => {
 	$if($scope, ($scope.e, 0));
 	$x__closure($scope);
 });
-const $setup__script = _script("a2", ($scope) => _on($scope.c, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.c, "click", function() {
 	$x($scope, +$scope.e + 1);
 }));

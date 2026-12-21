@@ -4,14 +4,14 @@ var child_default = _template("b", (input) => {
 	const $scope0_id = _scope_id();
 	const $n__closures = /* @__PURE__ */ new Set();
 	let n = 0;
-	({ content: _content("b0", () => {
+	({ content: _content("b1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<p>${_text_mark($scope1_id, "a", n)}</p>`);
-		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1");
+		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b2");
 	}, $scope0_id) }).content({});
 	_html(`<button>+</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		c: n,
 		d: $n__closures

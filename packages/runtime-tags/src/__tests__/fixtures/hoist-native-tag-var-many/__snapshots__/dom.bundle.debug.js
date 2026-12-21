@@ -11,7 +11,7 @@ const $for = /*@__PURE__*/ _for_to_unkeyed("#text/0", "<div></div>", " ");
 const $for2 = /*@__PURE__*/ _for_to_unkeyed("#text/1", "<div></div>", " ");
 const $to = /*@__PURE__*/ _let("to/3", ($scope) => $for2($scope, [$scope.to]));
 const $for3 = /*@__PURE__*/ _for_to_unkeyed("#text/2", "<ul></ul>", " ", $for_content3__setup);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	{
 		const el = $el_getter($scope)();
 		if (el) {

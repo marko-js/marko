@@ -12,7 +12,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -42,15 +42,15 @@ var heading_default = _template("__tests__/tags/heading.marko", (input) => {
 	const $input_type__closures = new Set();
 	_set_scope_reason($wg__input_n << 1);
 	let $item;
-	forUntil(input.n, 0, 1, (i) => $item = attrTags($item, { content: _content("__tests__/tags/heading.marko_1*content", () => {
+	forUntil(input.n, 0, 1, (i) => $item = attrTags($item, { content: _content("__tests__/tags/heading.marko/content#0", () => {
 		const $scope1_reason = _scope_reason(), $wg__i = _write_guard($scope1_reason, 0), $wi__i = _write_if($scope1_reason, 0);
 		const $scope1_id = _scope_id();
 		const $item_content__i__closures = new Set();
-		_dynamic_tag($scope1_id, "#text/0", input.type, {}, _content_resume("__tests__/tags/heading.marko_2*content", () => {
+		_dynamic_tag($scope1_id, "#text/0", input.type, {}, _content_resume("__tests__/tags/heading.marko/content#2", () => {
 			const $scope2_id = _scope_id();
 			const $scope2_reason = _scope_reason();
 			_html(`item ${_text_mark($scope2_id, "#text/0", i, $wg__i * 2)} of ${_text_mark($scope2_id, "#text/1", input.n, $wg__input_n * 2)}`);
-			($wi__input_n__OR__input_type || $wi__i) && _subscribe($wi__i && $item_content__i__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/heading.marko", "3:15"), "__tests__/tags/heading.marko_2_input_n#0:3/subscribe", $wg__input_n || $wg__i), "__tests__/tags/heading.marko_2_i#1:1/subscribe", $wg__input_n || $wg__i);
+			($wi__input_n__OR__input_type || $wi__i) && _subscribe($wi__i && $item_content__i__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/heading.marko", "3:15"), "__tests__/tags/heading.marko/subscribe/input_n#3", $wg__input_n || $wg__i), "__tests__/tags/heading.marko/subscribe/i#4", $wg__input_n || $wg__i);
 		}, $scope1_id, ($scope) => [{ input_n: input.n }, {
 			i,
 			_: $scope($scope0_id)
@@ -59,7 +59,7 @@ var heading_default = _template("__tests__/tags/heading.marko", (input) => {
 			i: $wi__input_type && i,
 			_: $wi__input_n__OR__input_type && _scope_with_id($scope0_id),
 			"ClosureScopes:i/7": $wi__i && $item_content__i__closures
-		}, "__tests__/tags/heading.marko", "3:6", { i: "2:8" }), "__tests__/tags/heading.marko_1_input_type#0:4/subscribe", $wg__input_type);
+		}, "__tests__/tags/heading.marko", "3:6", { i: "2:8" }), "__tests__/tags/heading.marko/subscribe/input_type#1", $wg__input_type);
 	}, $scope0_id) }));
 	const $childScope = _peek_scope_id();
 	list_default({ item: $item });

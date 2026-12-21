@@ -13,12 +13,12 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $count__closures = new Set();
 	let count = 0;
-	$GrandChild_withLoadAssets({ content: _content("__tests__/child.marko_1*content", () => {
+	$GrandChild_withLoadAssets({ content: _content("__tests__/child.marko/content#0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<button>count:${_text_mark($scope1_id, "#text/1", count, 2)}</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/child.marko_1");
-		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/child.marko", "4:2"), "__tests__/child.marko_1_count#0:2/subscribe");
+		_script($scope1_id, "__tests__/child.marko/effect#1");
+		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/child.marko", "4:2"), "__tests__/child.marko/subscribe/count#2");
 	}, $scope0_id) });
 	_scope($scope0_id, {
 		count,

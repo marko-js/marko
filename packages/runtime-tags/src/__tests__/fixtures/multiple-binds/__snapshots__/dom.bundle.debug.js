@@ -7,7 +7,7 @@ const $count__OR__$valueChange = /*@__PURE__*/ _or(5, ($scope) => {
 });
 const $count = /*@__PURE__*/ _let("count/3", $count__OR__$valueChange);
 const $valueChange3 = /*@__PURE__*/ _const("$valueChange", $count__OR__$valueChange);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$count($scope, +$scope.count + 1);
 	});
@@ -20,5 +20,5 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 const $valueChange2 = ($scope) => (_new_count) => $count($scope, _new_count);
-_resumed["__tests__/template.marko_0/valueChange2"] = $valueChange2;
+_resumed["__tests__/template.marko/fn/$valueChange2#0"] = $valueChange2;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

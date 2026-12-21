@@ -31,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		title: "tb"
 	}];
 	_html(`<button id=rename>rename</button>${_el_mark($scope0_id, "#button/0")}`);
-	const Row = { content: _content("__tests__/template.marko_2*content", ({ text }) => {
+	const Row = { content: _content("__tests__/template.marko/content#2", ({ text }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_html(`<em>${_text_mark($scope2_id, "#text/0", text, _write_guard($scope2_reason, 0))}</em>`);
@@ -39,7 +39,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) };
 	_set_scope_reason(2);
 	let $item;
-	forOf(items, (item) => $item = attrTags($item, { content: _content("__tests__/template.marko_1*content", () => {
+	forOf(items, (item) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#1", () => {
 		const $scope1_reason = _scope_reason(), $wg__item_text = _write_guard($scope1_reason, 2), $wi__item_text = _write_if($scope1_reason, 2);
 		const $scope1_id = _scope_id();
 		_set_scope_reason(_write_guard($scope1_reason, 0) << 1 | _write_guard($scope1_reason, 1) << 3 | $wg__item_text << 5);
@@ -72,7 +72,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) }));
 	const $childScope4 = _peek_scope_id();
 	list_default({ item: $item });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		show,
 		items,

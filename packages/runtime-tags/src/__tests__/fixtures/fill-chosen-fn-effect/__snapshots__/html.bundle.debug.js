@@ -2,8 +2,8 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_upper = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const fa = _resume_scoped(() => "a:" + ((el) => el())(_el_read_error).id, "__tests__/template.marko_0/fa", $scope0_id);
-	const fb = _resume_scoped(() => "b:" + ((el) => el())(_el_read_error).id, "__tests__/template.marko_0/fb", $scope0_id);
+	const fa = _resume_scoped(() => "a:" + ((el) => el())(_el_read_error).id, "__tests__/template.marko/fn/$fa#0", $scope0_id);
+	const fb = _resume_scoped(() => "b:" + ((el) => el())(_el_read_error).id, "__tests__/template.marko/fn/$fb#1", $scope0_id);
 	const pick = input.upper ? fa : fb;
 	let open = false;
 	_html(`<pre id=log></pre><div id=d></div>${_el_mark($scope0_id, "#div/0")}<main>`);
@@ -16,8 +16,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/1", 1, 1, 0, 0, 1);
 	_html(`<button>+</button>${_el_mark($scope0_id, "#button/2")}</main>`);
-	_script($scope0_id, "__tests__/template.marko_0_pick#9");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect/pick#2");
+	_script($scope0_id, "__tests__/template.marko/effect#3");
 	_scope($scope0_id, {
 		fa: $wi__input_upper && fa,
 		fb: $wi__input_upper && fb,

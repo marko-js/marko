@@ -11,7 +11,7 @@ const $if_content__setup = ($scope) => {
 };
 const $D_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", 0, 0, 1);
 const $D_content__input_content__OR__depth = /*@__PURE__*/ _or(5, ($scope) => $D_content__dynamicTag($scope, $scope._.input_content, ($_) => [$scope.depth]));
-const $D_content__input_content = /*@__PURE__*/ _closure_get("input_content/4", $D_content__input_content__OR__depth, 0, "__tests__/tags/c2.marko_1_input_content#0:3/subscribe");
+const $D_content__input_content = /*@__PURE__*/ _closure_get("input_content/4", $D_content__input_content__OR__depth, 0, "__tests__/tags/c2.marko/subscribe/input_content#1");
 const $D_content__setup = $D_content__input_content;
 const $D_content__if = /*@__PURE__*/ _if("#text/1", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($D_content__template), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($D_content__walks), $if_content__setup);
 const $D_content__depth = /*@__PURE__*/ _const("depth", ($scope) => {
@@ -35,7 +35,7 @@ var c2_default = /*@__PURE__*/ _template("__tests__/tags/c2.marko", $template$1,
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($walks$1);
 const $c2_content__$params = ($scope, $params2) => _text($scope["#text/0"], $params2[0]);
-const $c2_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", " ", " ", 0, $c2_content__$params);
+const $c2_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", " ", " ", 0, $c2_content__$params);
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $c2_content($scope));

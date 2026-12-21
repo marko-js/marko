@@ -4,7 +4,7 @@ const $walks = " b";
 function $setup($scope) {
 	_attr_nonce($scope, "#script/0");
 }
-const $input_attrs__script = _script("__tests__/template.marko_0_input_attrs#3", ($scope) => _attrs_script($scope, "#script/0"));
+const $input_attrs__script = _script("__tests__/template.marko/effect/input_attrs#0", ($scope) => _attrs_script($scope, "#script/0"));
 const $input_attrs = /*@__PURE__*/ _const("input_attrs", ($scope) => {
 	_attrs($scope, "#script/0", {
 		nonce: $scope.$global.cspNonce,

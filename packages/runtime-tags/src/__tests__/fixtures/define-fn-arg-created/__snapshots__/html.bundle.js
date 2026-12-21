@@ -3,7 +3,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	let count = 0;
-	const Row = { content: _content("a1", ({ fn, label }) => {
+	const Row = { content: _content("a2", ({ fn, label }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_html(`<p>${_text_mark($scope2_id, "a", fn() + label)}</p>`);
@@ -29,7 +29,7 @@ var template_default = _template("a", (input) => {
 		}
 	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0), 0, 0, 1);
 	_html(`<button>+</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a1");
 	_scope($scope0_id, {
 		f: _write_if($scope0_reason, 0) && input.label,
 		g: count

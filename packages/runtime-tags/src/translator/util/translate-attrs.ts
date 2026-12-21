@@ -26,7 +26,7 @@ import {
   getSectionForBody,
   type Section,
 } from "./sections";
-import { getContentClosureValues, getResumeRegistryId } from "./signals";
+import { getContentClosureValues } from "./signals";
 import { getLiteralName, toObjectProperty } from "./to-property-name";
 import { getScopeReasonStatement } from "./write-guard";
 
@@ -372,7 +372,7 @@ function buildContent(body: t.NodePath<t.MarkoTagBody>) {
 
       return callRuntime(
         serialized ? "_content_resume" : "_content",
-        t.stringLiteral(getResumeRegistryId(bodySection, "content")),
+        t.stringLiteral(bodySection.contentId!),
         t.arrowFunctionExpression(
           body.node.params,
           t.blockStatement(body.node.body),

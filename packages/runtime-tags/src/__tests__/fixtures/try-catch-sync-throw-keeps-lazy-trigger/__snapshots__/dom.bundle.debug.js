@@ -2,7 +2,7 @@
 const $template = "<span> </span>";
 const $walks = "D l";
 const $input_value = ($scope, input_value) => _text($scope["#text/0"], input_value);
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => console.log("loaded"));
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => console.log("loaded"));
 const $setup = $setup__script;
 const $input = ($scope, input) => $input_value($scope, input.value);
 var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, "D l", $setup, $input);
@@ -14,7 +14,7 @@ const $load_Child_trigger = /*@__PURE__*/ _load_trigger("ready:__tests__/child.m
 let $load_Child_setup = /*@__PURE__*/ _load_setup(/*@__PURE__*/ $load_Child_trigger(($_) => import("./v:child.marko.setup.mjs")));
 let $load_Child_tag_input_value = /*@__PURE__*/ _load_signal(/*@__PURE__*/ $load_Child_trigger(($_) => import("./v:child.marko.input_value.mjs")));
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "caught <!>", "b%", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", "caught <!>", "b%", 0, $catch_content__$params);
 const $try_content__setup = ($scope) => {
 	$load_Child_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 	$load_Child_tag_input_value($scope["#childScope/1"], 1);

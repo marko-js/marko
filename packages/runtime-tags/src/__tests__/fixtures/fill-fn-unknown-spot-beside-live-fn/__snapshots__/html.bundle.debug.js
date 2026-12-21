@@ -12,11 +12,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const key = input.key;
 	const o = {
-		[key]: _resume_scoped((s) => s + ":" + input.title, "__tests__/template.marko_0/o", $scope0_id),
+		[key]: _resume_scoped((s) => s + ":" + input.title, "__tests__/template.marko/fn/$o#0", $scope0_id),
 		key: input.title
 	};
-	const [first] = [...input.pre, _resume_scoped((s) => s + "=" + input.title, "__tests__/template.marko_0/first", $scope0_id)];
-	const tag = _resume_scoped((s) => s + "#" + input.title, "__tests__/template.marko_0/tag", $scope0_id);
+	const [first] = [...input.pre, _resume_scoped((s) => s + "=" + input.title, "__tests__/template.marko/fn/$first#1", $scope0_id)];
+	const tag = _resume_scoped((s) => s + "#" + input.title, "__tests__/template.marko/fn/$tag#2", $scope0_id);
 	let show = true;
 	_html("<main>");
 	_if(() => {
@@ -41,7 +41,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0");
 	_html(`<button>t</button>${_el_mark($scope0_id, "#button/1")}</main>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#3");
 	_scope($scope0_id, {
 		input_title: input.title,
 		input_pre: $wi__input_title && input.pre,

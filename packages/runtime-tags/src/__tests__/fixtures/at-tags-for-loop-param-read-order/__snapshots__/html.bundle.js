@@ -18,7 +18,7 @@ var template_default = _template("a", (input) => {
 	_html(`<button id=rename>rename</button>${_el_mark($scope0_id, "a")}`);
 	_set_scope_reason(2);
 	let $item;
-	forOf(items, (item) => $item = attrTags($item, { content: _content("a0", () => {
+	forOf(items, (item) => $item = attrTags($item, { content: _content("a1", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<p>${_text_mark($scope1_id, "a", item.text, _write_guard($scope1_reason, 1))}|${_text_mark($scope1_id, "b", JSON.stringify(item), _write_guard($scope1_reason, 2) * 2)}</p>`);
@@ -26,7 +26,7 @@ var template_default = _template("a", (input) => {
 	}, $scope0_id) }));
 	const $childScope = _peek_scope_id();
 	list_default({ item: $item });
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: items,
 		b: _existing_scope($childScope)

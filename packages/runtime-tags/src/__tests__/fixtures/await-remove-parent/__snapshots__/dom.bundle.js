@@ -1,5 +1,5 @@
 // template.marko
-const $await_content__setup = _script("a0", ($scope) => document.querySelector("#outside").textContent = "Fail");
+const $await_content__setup = _script("a2", ($scope) => document.querySelector("#outside").textContent = "Fail");
 const $placeholder_content = _content("a1", "loading...");
 const $await_content = /*@__PURE__*/ _await_content(0, 0, 0, $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise(0);
@@ -9,4 +9,4 @@ const $try_content__setup = ($scope) => {
 };
 const $if = /*@__PURE__*/ _if(0, "<!><!><!>", "b%", /* @__PURE__ */ _try(0, "<!><!><!>", "b%", $try_content__setup, $placeholder_content));
 const $show = /*@__PURE__*/ _let(1, ($scope) => $if($scope, $scope.b ? 0 : 1));
-const $setup__script = _script("a2", ($scope) => $show($scope, 0));
+const $setup__script = _script("a0", ($scope) => $show($scope, 0));

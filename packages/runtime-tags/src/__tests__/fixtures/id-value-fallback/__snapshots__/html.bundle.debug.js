@@ -31,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let local = "given";
 	const localId = local || _id();
 	_html(`<label${_attr("for", localId)}>local</label>${_el_mark($scope0_id, "#label/4")}<input${_attr("id", localId)}>${_el_mark($scope0_id, "#input/5")}<button>toggle</button>${_el_mark($scope0_id, "#button/6")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		heading: _write_if($scope0_reason, 2) && heading,
 		local

@@ -18,11 +18,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_await($scope1_id, "#text/0", resolveAfter("b", 1), (v) => {
 			const $scope3_id = _scope_id();
 			$Child_withLoadAssets({ value: v });
-			_script($scope3_id, "__tests__/template.marko_3", 0);
+			_script($scope3_id, "__tests__/template.marko/effect#1", 0);
 		}, 0);
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		$Child_withLoadAssets({ value: "p" });
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#0");
 }, 1);

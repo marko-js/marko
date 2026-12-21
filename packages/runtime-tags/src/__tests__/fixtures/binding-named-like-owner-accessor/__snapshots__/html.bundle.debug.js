@@ -11,11 +11,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			if (_) {
 				const $scope2_id = _scope_id();
 				_html(`<span>${_text_mark($scope2_id, "#text/0", _ + count)}</span>`);
-				_subscribe($count__closures, _scope($scope2_id, {}, "__tests__/template.marko", "4:4"), "__tests__/template.marko_2_count#0:2/subscribe");
+				_subscribe($count__closures, _scope($scope2_id, {}, "__tests__/template.marko", "4:4"), "__tests__/template.marko/subscribe/count#1");
 				return 0;
 			}
 		}, $scope1_id, "#text/2", 1, 1, 0, 0, 1);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#0");
 		_scope($scope1_id, {}, "__tests__/template.marko", "2:2");
 	}, 0, $scope0_id, "#text/0");
 	_if(() => {
@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope3_id = _scope_id();
 			let _ = count;
 			_html(`<button class=mul>${_text_mark($scope3_id, "#text/1", _)}</button>${_el_mark($scope3_id, "#button/0")}`);
-			_script($scope3_id, "__tests__/template.marko_3");
+			_script($scope3_id, "__tests__/template.marko/effect#2");
 			_scope($scope3_id, { "_/2": _ }, "__tests__/template.marko", "8:2", { "_/2": "9:8" });
 			return 0;
 		}

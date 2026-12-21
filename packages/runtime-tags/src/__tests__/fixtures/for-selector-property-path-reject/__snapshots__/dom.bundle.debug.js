@@ -2,7 +2,7 @@
 const $template = "<table><tbody></tbody></table>";
 const $walks = "D l";
 const $for_content__selected = /*@__PURE__*/ _for_closure("#tbody/0", ($scope) => _attr_class_item($scope["#tr/0"], "danger", $scope._.selected.id === $scope["#LoopKey"] || $scope._.selected === $scope["#LoopKey"]), 3);
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$selected($scope._, { id: $scope["#LoopKey"] });
 }));
 const $for_content__setup = ($scope) => {

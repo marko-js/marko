@@ -11,7 +11,7 @@ var tags_a_exports = /* @__PURE__ */ __exportAll({
 const $template$2 = "<button id=a>a <!> <!></button>";
 const $walks$2 = " Db%c%l";
 const $n = /*@__PURE__*/ _let("n/6", ($scope) => _text($scope["#text/2"], $scope.n));
-const $setup__script = _script("__tests__/components/tags-a.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/components/tags-a.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup$2($scope) {

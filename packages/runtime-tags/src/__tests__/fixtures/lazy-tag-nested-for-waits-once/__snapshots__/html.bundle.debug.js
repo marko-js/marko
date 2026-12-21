@@ -13,12 +13,12 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	forUntil(3, 0, 1, () => {
 		const $scope1_id = _scope_id();
-		$GrandChild_withLoadAssets({ content: _content("__tests__/child.marko_2*content", () => {
+		$GrandChild_withLoadAssets({ content: _content("__tests__/child.marko/content#0", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			let count = 0;
 			_html(`<button>${_text_mark($scope2_id, "#text/1", count)}</button>${_el_mark($scope2_id, "#button/0")}`);
-			_script($scope2_id, "__tests__/child.marko_2");
+			_script($scope2_id, "__tests__/child.marko/effect#1");
 			_scope($scope2_id, { count }, "__tests__/child.marko", "4:4", { count: "5:10" });
 		}, $scope1_id) });
 	});

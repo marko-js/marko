@@ -15,7 +15,7 @@ const $value = /*@__PURE__*/ _let("value/6", ($scope) => {
 	_text($scope["#text/1"], $scope.value);
 });
 const $options_ = /*@__PURE__*/ _const("options_0", ($scope) => $value($scope, $scope.options_0));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_attr_select_value_script($scope, "#select/0");
 	_on($scope["#select/0"], "change", console.log);
 	_on($scope["#select/0"], "input", console.log);
@@ -35,5 +35,5 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 const $valueChange = ($scope) => (_new_value) => $value($scope, _new_value);
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

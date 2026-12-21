@@ -23,15 +23,15 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	my_for_default({
 		to: input.to,
-		content: _content_resume("a2", (i) => {
+		content: _content_resume("a0", (i) => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<button class=r>${_text_mark($scope1_id, "b", n)}</button>${_el_mark($scope1_id, "a")}`);
-			_script($scope1_id, "a0");
+			_script($scope1_id, "a1");
 			_subscribe($n__closures, _scope($scope1_id, {
 				d: i,
 				_: _scope_with_id($scope0_id)
-			}), "a1");
+			}), "a2");
 		}, $scope0_id)
 	});
 	_scope($scope0_id, {

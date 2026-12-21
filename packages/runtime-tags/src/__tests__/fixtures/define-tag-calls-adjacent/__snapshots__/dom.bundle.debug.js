@@ -3,11 +3,11 @@ const $D_content__walks = "%b";
 const $D_content__template = "<!>";
 const $template = /*@__PURE__*/ ((_w0, _w1) => `${_w0}${_w1}<button>inc</button>`)($D_content__template, $D_content__template);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => `/${_w0}&/${_w1}& b`)($D_content__walks, $D_content__walks);
-const $D_content__n = /*@__PURE__*/ _closure_get("n/4", ($scope) => _text($scope["#text/0"], $scope._.n), 0, "__tests__/template.marko_1_n#0:3/subscribe");
+const $D_content__n = /*@__PURE__*/ _closure_get("n/4", ($scope) => _text($scope["#text/0"], $scope._.n), 0, "__tests__/template.marko/subscribe/n#2");
 const $D_content__setup = $D_content__n;
 const $n__closure = /*@__PURE__*/ _closure($D_content__n);
 const $n = /*@__PURE__*/ _let("n/3", $n__closure);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

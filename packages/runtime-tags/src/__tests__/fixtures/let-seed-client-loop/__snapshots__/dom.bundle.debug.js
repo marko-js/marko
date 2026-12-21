@@ -11,7 +11,7 @@ const $for_content__setup = ($scope) => {
 const $for_content__input_w = /*@__PURE__*/ _for_closure("#text/1", ($scope) => _text($scope["#text/2"], $scope._.input_w), 8);
 const $for = /*@__PURE__*/ _for_until_unkeyed("#text/1", "<p><!>:<!> <!></p>", "D%c%c%", $for_content__setup);
 const $n = /*@__PURE__*/ _let("n/6", ($scope) => $for($scope, [$scope.n]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

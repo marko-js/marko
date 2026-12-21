@@ -2,7 +2,7 @@
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $for_content__selected = /*@__PURE__*/ _for_selector("#ul/0", "selected", ($scope) => _attr_class_item($scope["#li/0"], "danger", $scope._._.selected === $scope["#LoopKey"]), ($scope) => $scope._);
-const $for_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/1"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$selected($scope._._, $scope["#LoopKey"]);
 }));
 const $for_content__setup = ($scope) => {
@@ -10,7 +10,7 @@ const $for_content__setup = ($scope) => {
 	$for_content__setup__script($scope);
 };
 const $for_content__$params = ($scope, row) => _text($scope["#text/2"], row?.label);
-const $await_content__selected = /*@__PURE__*/ _closure_get("selected/2", $for_content__selected, 0, "__tests__/template.marko_1_selected#0:1/subscribe");
+const $await_content__selected = /*@__PURE__*/ _closure_get("selected/2", $for_content__selected, 0, "__tests__/template.marko/subscribe/selected#0");
 const $await_content__setup = $await_content__selected;
 const $await_content__for = /*@__PURE__*/ _for_of("#ul/0", "<li><button class=select> </button></li>", " D D ", $for_content__setup, $for_content__$params);
 const $await_content__$params = ($scope, rows) => $await_content__for($scope, [rows, "id"]);

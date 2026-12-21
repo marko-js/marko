@@ -3,7 +3,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<div></div>${_el_mark($scope0_id, "#div/0")}`);
-	const $return = _resume_scoped(() => (html) => ((el) => el())(_el_read_error).innerHTML = html, "__tests__/tags/child.marko_0/_return", $scope0_id);
+	const $return = _resume_scoped(() => (html) => ((el) => el())(_el_read_error).innerHTML = html, "__tests__/tags/child.marko/fn/$_return#0", $scope0_id);
 	_scope($scope0_id, {}, "__tests__/tags/child.marko", 0);
 	return $return;
 });
@@ -12,7 +12,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 var thing_default = _template("__tests__/tags/thing.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	_script($scope0_id, "__tests__/tags/thing.marko_0_input_value#2", 0);
+	_script($scope0_id, "__tests__/tags/thing.marko/effect/input_value#0", 0);
 	_scope($scope0_id, { input_value: input.value }, "__tests__/tags/thing.marko", 0, { input_value: ["input.value"] });
 });
 
@@ -20,7 +20,7 @@ var thing_default = _template("__tests__/tags/thing.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 0), $wi__input_show = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $setHtml_getter = _hoist($scope0_id, "__tests__/template.marko_0_setHtml#2:2/hoist");
+	const $setHtml_getter = _hoist($scope0_id, "__tests__/template.marko/getter/setHtml#0");
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
@@ -29,7 +29,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					const $scope2_id = _scope_id();
 					const $Child_scope = _peek_scope_id();
 					let setHtml = _dynamic_tag($scope2_id, "#text/0", 1 && child_default, {}, 0, 0, 1, 1);
-					_var($scope2_id, "#scopeOffset/1", $Child_scope, "__tests__/template.marko_2_setHtml#2/var");
+					_var($scope2_id, "#scopeOffset/1", $Child_scope, "__tests__/template.marko/var/setHtml#2");
 					_scope($scope2_id, { setHtml }, "__tests__/template.marko", "4:4", { setHtml: "5:20" });
 					_debug_assert_hoist(setHtml);
 					return 0;
@@ -45,7 +45,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope3_id = _scope_id();
 			const $Child_scope2 = _peek_scope_id();
 			let setHtml2 = _dynamic_tag($scope3_id, "#text/0", 1 && child_default, {}, 0, 0, 1, 1);
-			_var($scope3_id, "#scopeOffset/1", $Child_scope2, "__tests__/template.marko_3_setHtml2#2/var");
+			_var($scope3_id, "#scopeOffset/1", $Child_scope2, "__tests__/template.marko/var/setHtml2#3");
 			_scope($scope3_id, { setHtml2 }, "__tests__/template.marko", "15:2", { setHtml2: "16:18" });
 			_debug_assert_hoist(setHtml2);
 			return 0;
@@ -56,7 +56,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope4_id = _scope_id();
 			const $Child_scope3 = _peek_scope_id();
 			let setHtml3 = _dynamic_tag($scope4_id, "#text/0", 1 && child_default, {}, 0, 0, 1, 1);
-			_var($scope4_id, "#scopeOffset/1", $Child_scope3, "__tests__/template.marko_4_setHtml3#2/var");
+			_var($scope4_id, "#scopeOffset/1", $Child_scope3, "__tests__/template.marko/var/setHtml3#4");
 			_scope($scope4_id, { setHtml3 }, "__tests__/template.marko", "24:2", { setHtml3: "25:18" });
 			_debug_assert_hoist(setHtml3);
 			return 0;
@@ -64,9 +64,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id, "#text/3", 1, 0);
 	if (true) {
 		const $scope5_id = _scope_id();
-		_script($scope5_id, "__tests__/template.marko_5", 0);
+		_script($scope5_id, "__tests__/template.marko/effect#5", 0);
 		_scope($scope5_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "28:2");
 	}
-	_script($scope0_id, "__tests__/template.marko_0", $wg__input_show);
+	_script($scope0_id, "__tests__/template.marko/effect#1", $wg__input_show);
 	$wi__input_show && _scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

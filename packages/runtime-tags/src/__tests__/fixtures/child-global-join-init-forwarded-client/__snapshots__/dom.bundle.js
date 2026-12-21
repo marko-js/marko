@@ -1,9 +1,9 @@
 // tags/child.marko
-const $if_content__input_a__script = _script("b0", ($scope) => $scope.a.textContent = "s:" + $scope._.f);
+const $if_content__input_a__script = _script("b1", ($scope) => $scope.a.textContent = "s:" + $scope._.f);
 const $if_content__input_a = /*@__PURE__*/ _if_closure(1, 0, $if_content__input_a__script);
 const $if = /*@__PURE__*/ _if(1, "<div></div>", " ", $if_content__input_a);
 const $open = /*@__PURE__*/ _let(8, ($scope) => $if($scope, $scope.i ? 0 : 1));
-const $setup__script$1 = _script("b1", ($scope) => _on($scope.c, "click", function() {
+const $setup__script$1 = _script("b0", ($scope) => _on($scope.c, "click", function() {
 	$open($scope, !$scope.i);
 }));
 const $input_a__OR__input_b = /*@__PURE__*/ _or(7, ($scope) => _text($scope.a, $scope.f + $scope.g));

@@ -21,7 +21,7 @@ const $if = /*@__PURE__*/ _if("#text/2", "<!><!><!>", "b%/&", $if_content__setup
 const $showTag = /*@__PURE__*/ _let("showTag/4", ($scope) => $if($scope, $scope.showTag ? 0 : 1));
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/3");
 const $showDynamic = /*@__PURE__*/ _let("showDynamic/5", ($scope) => $dynamicTag($scope, $scope.showDynamic ? Child : null, ($_) => ({ label: "dynamic" })));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$showTag($scope, true);
 	});

@@ -8,7 +8,7 @@ const $n = /*@__PURE__*/ _let("n/5", ($scope) => {
 	_text($scope["#text/2"], $scope.n);
 	$if($scope, $scope.n > 0 ? 0 : 1);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/4"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/4"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

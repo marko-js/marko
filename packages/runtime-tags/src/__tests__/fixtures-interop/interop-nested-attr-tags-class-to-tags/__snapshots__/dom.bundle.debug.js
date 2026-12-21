@@ -5,7 +5,7 @@ const $template = "<button id=tags> </button><div><!></div>";
 const $walks = " D lD%l";
 const $input_stuff_content_direct = /*@__PURE__*/ _dynamic_tag_content("#text/2");
 const $count = /*@__PURE__*/ _let("count/7", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/components/tags-layout.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/components/tags-layout.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

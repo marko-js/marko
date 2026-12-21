@@ -18,7 +18,7 @@ const $for = /*@__PURE__*/ _for_of("#text/2", "<span> </span>", " D ", $for_cont
 const $items__OR__r = /*@__PURE__*/ _or(11, ($scope) => $for($scope, [$scope.r ? $scope.items.slice(0, 1) : $scope.items, "id"]), 1, "#scopeOffset/1");
 const $items = /*@__PURE__*/ _let("items/8", $items__OR__r);
 const $selected = /*@__PURE__*/ _let("selected/9", $for_content__selected);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/3"], "click", function() {
 		$items($scope, $scope.items.slice(0, 2));
 		$selected($scope, 3);
@@ -37,7 +37,7 @@ function $setup($scope) {
 	$selected($scope, 1);
 	$setup__script($scope);
 }
-const $r = _var_resume("__tests__/template.marko_0_r#10/var", /*@__PURE__*/ _const("r", $items__OR__r));
+const $r = _var_resume("__tests__/template.marko/var/r#0", /*@__PURE__*/ _const("r", $items__OR__r));
 const $input_short = ($scope, input_short) => $input_v($scope["#childScope/0"], input_short);
 const $input = ($scope, input) => $input_short($scope, input.short);
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

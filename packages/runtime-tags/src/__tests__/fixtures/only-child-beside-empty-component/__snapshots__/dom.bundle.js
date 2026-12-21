@@ -4,7 +4,7 @@ const $input_v = /*@__PURE__*/ _const(2, $input_v__script);
 
 // template.marko
 const $for_content__$params = ($scope, item) => _text($scope.a, item);
-const $Nothing_content__v__script = _script("a1", ($scope) => void $scope.c);
+const $Nothing_content__v__script = _script("a2", ($scope) => void $scope.c);
 const $Nothing_content__v = /*@__PURE__*/ _const(2, $Nothing_content__v__script);
 const $if = /*@__PURE__*/ _if(0, "<span>on</span>");
 const $for = /*@__PURE__*/ _for_of_unkeyed(3, "<li> </li>", "D ", 0, $for_content__$params);
@@ -15,6 +15,6 @@ const $open = /*@__PURE__*/ _let(6, ($scope) => {
 	$if($scope, $scope.g ? 0 : 1);
 	$for($scope, [$scope.g ? [1, 2] : [1]]);
 });
-const $setup__script = _script("a2", ($scope) => _on($scope.f, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.f, "click", function() {
 	$open($scope, !$scope.g);
 }));

@@ -4,7 +4,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const promise = resolveAfter("hello", 3);
 	_html("<div id=ref>0</div>");
-	_script($scope0_id, "__tests__/child.marko_0_promise#0", 0);
+	_script($scope0_id, "__tests__/child.marko/effect/promise#0", 0);
 	_scope($scope0_id, { promise }, "__tests__/child.marko", 0, { promise: "3:8" });
 });
 
@@ -33,5 +33,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`caught ${_text_mark($scope4_id, "#text/0", err.message, _write_guard($scope4_reason, 0) * 2)}`);
 		$Child_withLoadAssets({});
 		_write_if($scope4_reason, 0) && _scope($scope4_id, {}, "__tests__/template.marko", "13:4");
-	}, "__tests__/template.marko_2*content", "__tests__/template.marko_4*content");
+	}, "__tests__/template.marko/content#0", "__tests__/template.marko/content#1");
 }, 1);

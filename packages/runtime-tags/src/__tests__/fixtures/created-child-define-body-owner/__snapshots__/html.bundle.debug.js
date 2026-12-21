@@ -4,15 +4,15 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $n__closures = new Set();
 	let n = 0;
-	const Count = { content: _content("__tests__/tags/child.marko_1*content", () => {
+	const Count = { content: _content("__tests__/tags/child.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<p>${_text_mark($scope1_id, "#text/0", n)}</p>`);
-		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/child.marko", "2:2"), "__tests__/tags/child.marko_1_n#0:2/subscribe");
+		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/child.marko", "2:2"), "__tests__/tags/child.marko/subscribe/n#2");
 	}, $scope0_id) };
 	Count.content({});
 	_html(`<button>+</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/child.marko_0");
+	_script($scope0_id, "__tests__/tags/child.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"ClosureScopes:n/3": $n__closures

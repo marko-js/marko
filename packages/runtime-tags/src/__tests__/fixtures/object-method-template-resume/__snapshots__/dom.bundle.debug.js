@@ -23,7 +23,7 @@ const $count = /*@__PURE__*/ _let("count/2", ($scope) => {
 	$if_content__count($scope);
 });
 const $picker2 = /*@__PURE__*/ _const("picker");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -34,5 +34,5 @@ function $setup($scope) {
 function $picker() {
 	return child_default;
 }
-_resumed["__tests__/template.marko_0/picker"] = $picker;
+_resumed["__tests__/template.marko/fn/$picker#0"] = $picker;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

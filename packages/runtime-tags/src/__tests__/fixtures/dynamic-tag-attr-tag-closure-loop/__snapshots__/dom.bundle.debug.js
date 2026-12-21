@@ -17,7 +17,7 @@ const $if_content__input_item = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope)
 const $if_content__setup = $if_content__input_item;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -32,9 +32,9 @@ var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $templat
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $item_content__input_text = /*@__PURE__*/ _closure_get("input_text/5", ($scope) => _text($scope["#text/1"], $scope._.input_text), 0, "__tests__/tags/heading.marko_1_input_text#0:4/subscribe");
+const $item_content__input_text = /*@__PURE__*/ _closure_get("input_text/5", ($scope) => _text($scope["#text/1"], $scope._.input_text), 0, "__tests__/tags/heading.marko/subscribe/input_text#1");
 const $item_content__setup = $item_content__input_text;
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/tags/heading.marko_1*content", "item <!> <!>", "b%c%", $item_content__setup), { i: ($scope) => _text($scope["#text/0"], $scope.i) });
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/tags/heading.marko/content#0", "item <!> <!>", "b%c%", $item_content__setup), { i: ($scope) => _text($scope["#text/0"], $scope.i) });
 _content_closures_resume($item_content, 1);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $input_type = ($scope, input_type) => $dynamicTag($scope, input_type, ($_) => {

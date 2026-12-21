@@ -21,7 +21,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if_content__n = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $input_promise($scope["#childScope/0"], Promise.resolve($scope._.n)));
 const $n = /*@__PURE__*/ _let("n/6", $if_content__n);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, $scope.n ? 0 : 1);
 }));
 function $setup($scope) {

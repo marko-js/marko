@@ -8,8 +8,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		value,
 		valueChange: _resume_scoped(function(v) {
 			value = v;
-		}, "__tests__/template.marko_0/valueChange", $scope0_id)
-	}, _content("__tests__/template.marko_1*content", () => {
+		}, "__tests__/template.marko/fn/$valueChange#0", $scope0_id)
+	}, _content("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<option${_attr_option_value("a")}>A</option><option${_attr_option_value("b")}>B</option><option${_attr_option_value("c")}>C</option>`);

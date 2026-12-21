@@ -27,12 +27,12 @@ var template_default = _template("c", (input) => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_if(() => {}, $scope1_id, "a");
-		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c0");
+		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c1");
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>loading</em>");
-	}, void 0, "c1");
-	_script($scope0_id, "c2");
+	}, void 0, "c2");
+	_script($scope0_id, "c0");
 	_scope($scope0_id, { d: $show__closures });
 }, 1);

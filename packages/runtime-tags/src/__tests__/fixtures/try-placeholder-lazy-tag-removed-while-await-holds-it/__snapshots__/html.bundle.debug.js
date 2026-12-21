@@ -38,19 +38,19 @@ var template_default = _template("__tests__/template.marko", (input) => {
 							return 0;
 						}
 					}, $scope3_id, "#text/0");
-					_subscribe($show__closures, _scope($scope3_id, { settled }, "__tests__/template.marko", "15:6", { settled: "15:12" }), "__tests__/template.marko_3_show#0:5/subscribe");
+					_subscribe($show__closures, _scope($scope3_id, { settled }, "__tests__/template.marko", "15:6", { settled: "15:12" }), "__tests__/template.marko/subscribe/show#3");
 				});
-				_subscribe($value__closures, _scope($scope2_id, {}, "__tests__/template.marko", "14:4"), "__tests__/template.marko_2_value#0:6/subscribe", 0);
+				_subscribe($value__closures, _scope($scope2_id, {}, "__tests__/template.marko", "14:4"), "__tests__/template.marko/subscribe/value#2", 0);
 				return 0;
 			}
 		}, $scope1_id, "#text/0");
-		_subscribe($on__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "11:2"), "__tests__/template.marko_1_on#0:4/subscribe");
+		_subscribe($on__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "11:2"), "__tests__/template.marko/subscribe/on#1");
 	}, () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html("<em>loading</em>");
-	}, void 0, "__tests__/template.marko_4*content");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, void 0, "__tests__/template.marko/content#4");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		show,
 		value,

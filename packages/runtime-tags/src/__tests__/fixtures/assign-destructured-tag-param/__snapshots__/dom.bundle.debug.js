@@ -7,7 +7,7 @@ const $Label_content__walks = " D%c%l";
 const $Label_content__template = "<button class=label><!> <!></button>";
 const $template = /*@__PURE__*/ ((_w0, _w1, _w2) => `${_w0}<!>${_w1}${_w2}<div><!> <!> <!> <!></div>`)($Counter_content__template, $Pair_content__template, $Label_content__template);
 const $walks = /*@__PURE__*/ ((_w0, _w1, _w2) => `/${_w0}&%b/${_w1}&/${_w2}&D%c%c%c%l`)($Counter_content__walks, $Pair_content__walks, $Label_content__walks);
-const $Label_content__textChange__script = _script("__tests__/template.marko_4_textChange#5", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Label_content__textChange__script = _script("__tests__/template.marko/effect/textChange#10", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.textChange($scope.text + "!");
 }));
 const $Label_content__textChange = /*@__PURE__*/ _const("textChange", ($scope) => {
@@ -20,7 +20,7 @@ const $Label_content__$temp = ($scope, $temp4) => {
 	$Label_content__textChange($scope, $temp4.textChange);
 	$Label_content__text($scope, $temp4.text);
 };
-const $Pair_content__$sideChange__script = _script("__tests__/template.marko_3_$sideChange#6", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Pair_content__$sideChange__script = _script("__tests__/template.marko/effect/$sideChange#8", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.$sideChange(+$scope.side - 1);
 }));
 const $Pair_content__$sideChange = /*@__PURE__*/ _const("$sideChange", $Pair_content__$sideChange__script);
@@ -31,7 +31,7 @@ const $Pair_content__tag_input_pair = ($scope, $pair) => {
 };
 const $Pair_content__$params = ($scope, $params4) => $Pair_content__$temp($scope, $params4[0]);
 const $Pair_content__$temp = ($scope, $temp3) => $Pair_content__tag_input_pair($scope, $temp3.pair);
-const $for_content__$amountChange__script = _script("__tests__/template.marko_2_$amountChange#5", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__$amountChange__script = _script("__tests__/template.marko/effect/$amountChange#6", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.$amountChange($scope.amount + 5);
 }));
 const $for_content__$amountChange = /*@__PURE__*/ _const("$amountChange", $for_content__$amountChange__script);
@@ -40,7 +40,7 @@ const $for_content__$params = ($scope, $temp2) => {
 	$for_content__amount($scope, $temp2.amount);
 	$for_content__$amountChange($scope, $temp2.amountChange);
 };
-const $Counter_content__$valueChange__script = _script("__tests__/template.marko_1_$valueChange#5", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Counter_content__$valueChange__script = _script("__tests__/template.marko/effect/$valueChange#5", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.$valueChange(+$scope.value + 1);
 }));
 const $Counter_content__$valueChange = /*@__PURE__*/ _const("$valueChange", $Counter_content__$valueChange__script);
@@ -89,8 +89,8 @@ const $pair2 = ($scope) => function(next) {
 };
 const $textChange = ($scope) => (_new_label) => $label($scope, _new_label);
 const $valueChange2 = ($scope) => (_new_count) => $count($scope, _new_count);
-_resumed["__tests__/template.marko_0/of"] = $of;
-_resumed["__tests__/template.marko_0/pair2"] = $pair2;
-_resumed["__tests__/template.marko_0/textChange"] = $textChange;
-_resumed["__tests__/template.marko_0/valueChange2"] = $valueChange2;
+_resumed["__tests__/template.marko/fn/$of#1"] = $of;
+_resumed["__tests__/template.marko/fn/$pair2#2"] = $pair2;
+_resumed["__tests__/template.marko/fn/$textChange#3"] = $textChange;
+_resumed["__tests__/template.marko/fn/$valueChange2#0"] = $valueChange2;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

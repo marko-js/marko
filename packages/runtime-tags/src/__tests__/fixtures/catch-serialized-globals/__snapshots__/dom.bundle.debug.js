@@ -5,7 +5,7 @@ const $await_content__$params = ($scope, data) => _text($scope["#text/0"], data)
 const $catch_content__error_message__OR__message__OR__clicked = /*@__PURE__*/ _or(7, ($scope) => _text($scope["#text/1"], $scope.clicked ? $scope.message : $scope.error_message), 2);
 const $catch_content__message = /*@__PURE__*/ _const("message", $catch_content__error_message__OR__message__OR__clicked);
 const $catch_content__clicked = /*@__PURE__*/ _let("clicked/6", $catch_content__error_message__OR__message__OR__clicked);
-const $catch_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $catch_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$catch_content__clicked($scope, true);
 }));
 const $catch_content__setup = ($scope) => {
@@ -15,7 +15,7 @@ const $catch_content__setup = ($scope) => {
 };
 const $catch_content__error_message = /*@__PURE__*/ _const("error_message", $catch_content__error_message__OR__message__OR__clicked);
 const $catch_content__$params = ($scope, error) => $catch_content__error_message($scope, error?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "<button> </button>", " D ", $catch_content__setup, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", "<button> </button>", " D ", $catch_content__setup, $catch_content__$params);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", " ", " ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $try_content__setup = ($scope) => {

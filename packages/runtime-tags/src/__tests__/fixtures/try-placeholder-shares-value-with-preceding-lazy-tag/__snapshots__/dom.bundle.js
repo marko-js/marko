@@ -5,7 +5,7 @@ function getShared() {
 }
 const $placeholder_content__shared = /*@__PURE__*/ _const(2);
 const $placeholder_content__count = /*@__PURE__*/ _let(3, ($scope) => _text($scope.b, $scope.d));
-const $placeholder_content__setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
+const $placeholder_content__setup__script = _script("b1", ($scope) => _on($scope.a, "click", function() {
 	$placeholder_content__count($scope, $scope.d + Object.keys($scope.c).length);
 }));
 const $placeholder_content__setup = ($scope) => {
@@ -13,7 +13,7 @@ const $placeholder_content__setup = ($scope) => {
 	$placeholder_content__count($scope, 0);
 	$placeholder_content__setup__script($scope);
 };
-const $placeholder_content = _content("b1", "<button class=placeholder> </button>", " D ", $placeholder_content__setup);
+const $placeholder_content = _content("b0", "<button class=placeholder> </button>", " D ", $placeholder_content__setup);
 
 // child.marko
 const $count = /*@__PURE__*/ _let(5, ($scope) => _text($scope.b, $scope.f));

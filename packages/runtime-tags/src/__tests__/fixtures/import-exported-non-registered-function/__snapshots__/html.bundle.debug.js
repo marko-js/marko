@@ -18,7 +18,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	const $childScope = _peek_scope_id();
 	greeting_default({ message: shout(message) });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		message,
 		"#childScope/1": _existing_scope($childScope)

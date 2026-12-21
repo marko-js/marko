@@ -21,7 +21,7 @@ const $Wrapper_content__$params = ($scope, $params2) => $Wrapper_content__input(
 const $Wrapper_content__input = ($scope, input) => $Wrapper_content__input_value($scope, input.value);
 const $if = /*@__PURE__*/ _if("#text/1", /*@__PURE__*/ ((_w0) => `${_w0}<div>Value: <!></div>`)(""), /*@__PURE__*/ ((_w0) => `0${_w0}&0&Db%l`)(""), $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/2", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

@@ -6,7 +6,7 @@ var counter_default = _template("__tests__/tags/counter.marko", (input) => {
 	_html(`<button>${_text_mark($scope0_id, "#text/1", ((() => {
 		if (clickCount > 0) throw new Error("This should not have executed since the parent removes this component when the count is greater than 0");
 	})(), clickCount))}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/counter.marko_0");
+	_script($scope0_id, "__tests__/tags/counter.marko/effect#0");
 	_scope($scope0_id, {
 		input_onCount: input.onCount,
 		clickCount
@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let show = true;
 	const onCount = _resume_scoped(function(count) {
 		show = count < 1;
-	}, "__tests__/template.marko_0/onCount", $scope0_id);
+	}, "__tests__/template.marko/fn/$onCount#0", $scope0_id);
 	_html("<div>");
 	_if(() => {
 		if (show) {

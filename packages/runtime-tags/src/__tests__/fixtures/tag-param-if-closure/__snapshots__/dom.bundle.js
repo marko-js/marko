@@ -6,6 +6,6 @@ const $Foo_content__if = /*@__PURE__*/ _if(0, " ", " ", /* @__PURE__ */ _closure
 const $Foo_content__$params = ($scope, $params3) => $Foo_content__if($scope, $params3[0] ? 0 : 1);
 const $Foo_content = _content("a1", "<!><!><!>", "b%", 0, $Foo_content__$params);
 const $count = /*@__PURE__*/ _let(2, ($scope) => $Foo_content2__input_value($scope.b, $scope.c));
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$count($scope, +$scope.c + 1);
 }));

@@ -11,7 +11,7 @@ const $count = /*@__PURE__*/ _let("count/3", ($scope) => {
 	$for_content__count($scope);
 });
 const $for = /*@__PURE__*/ _for_to_unkeyed("#text/0", "<!>-<!>", "%c%", $for_content__setup);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

@@ -16,12 +16,12 @@ const $if_content__setup = ($scope) => {
 	$setup($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $if_content__child);
 };
-const $if_content__child = _var_resume("__tests__/tags/rec.marko_1_child#3/var", ($scope, child) => _text($scope["#text/2"], child));
+const $if_content__child = _var_resume("__tests__/tags/rec.marko/var/child#1", ($scope, child) => _text($scope["#text/2"], child));
 const $n = /*@__PURE__*/ _let("n/6", ($scope) => {
 	_text($scope["#text/2"], $scope.n);
 	_return($scope, $scope.n);
 });
-const $setup__script = _script("__tests__/tags/rec.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/rec.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

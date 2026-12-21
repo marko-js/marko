@@ -9,7 +9,7 @@ const $state_n = /*@__PURE__*/ _const("state_n", ($scope) => $n($scope, $scope.s
 const $n = ($scope) => _text($scope["#text/2"], $scope.state_n);
 const $state_tag = /*@__PURE__*/ _const("state_tag");
 const $log = /*@__PURE__*/ _let("log/7", ($scope) => _text($scope["#text/3"], $scope.log));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$state($scope, {
 			n: $scope.state_n + 1,

@@ -4,17 +4,17 @@ function boom() {
 }
 const $if_content2__setup = ($scope) => _text($scope.a, boom());
 const $try_content__if = /*@__PURE__*/ _if(0, " ", " ", $if_content2__setup);
-const $try_content__fail = /*@__PURE__*/ _closure_get(7, ($scope) => $try_content__if($scope, $scope._.f ? 0 : 1), 0, "b1");
+const $try_content__fail = /*@__PURE__*/ _closure_get(7, ($scope) => $try_content__if($scope, $scope._.f ? 0 : 1), 0, "b3");
 const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(0);
-const $if_content__input_content = /*@__PURE__*/ _closure_get(6, ($scope) => $if_content__dynamicTag($scope, $scope._._.e), ($scope) => $scope._._, "b0");
+const $if_content__input_content = /*@__PURE__*/ _closure_get(6, ($scope) => $if_content__dynamicTag($scope, $scope._._.e), ($scope) => $scope._._, "b2");
 const $catch_content__if = /*@__PURE__*/ _if(1, "<!><!><!>", "b%", $if_content__input_content);
 const $catch_content__err = ($scope, err) => {
 	_text($scope.a, err?.message);
 	$catch_content__if($scope, err ? 0 : 1);
 };
-const $catch_content = _content("b2", "<i> </i><!><!>", "D l%", 0, $catch_content__err);
+const $catch_content = _content("b1", "<i> </i><!><!>", "D l%", 0, $catch_content__err);
 const $fail = /*@__PURE__*/ _let(5, /* @__PURE__ */ _closure($try_content__fail));
-const $setup__script = _script("b3", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
 	$fail($scope, true);
 }));
 

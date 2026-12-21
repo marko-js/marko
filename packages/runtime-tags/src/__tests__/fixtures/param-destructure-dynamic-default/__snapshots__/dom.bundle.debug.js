@@ -11,7 +11,7 @@ const $ChildB_content__count__OR__$bar = /*@__PURE__*/ _or(11, ($scope) => _text
 const $ChildB_content__count = /*@__PURE__*/ _closure_get("count/8", ($scope) => {
 	$ChildB_content__count__OR__foo($scope);
 	$ChildB_content__count__OR__$bar($scope);
-}, 0, "__tests__/template.marko_2_count#0:7/subscribe");
+}, 0, "__tests__/template.marko/subscribe/count#4");
 const $ChildB_content__setup = $ChildB_content__count;
 const $ChildB_content__$bar = /*@__PURE__*/ _const("$bar2", $ChildB_content__count__OR__$bar);
 const $ChildB_content__foo = /*@__PURE__*/ _const("foo", ($scope) => {
@@ -30,7 +30,7 @@ const $ChildA_content__count__OR__$bar = /*@__PURE__*/ _or(11, ($scope) => _text
 const $ChildA_content__count = /*@__PURE__*/ _closure_get("count/8", ($scope) => {
 	$ChildA_content__count__OR__$foo($scope);
 	$ChildA_content__count__OR__$bar($scope);
-}, 0, "__tests__/template.marko_1_count#0:7/subscribe");
+}, 0, "__tests__/template.marko/subscribe/count#2");
 const $ChildA_content__setup = $ChildA_content__count;
 const $ChildA_content__$bar = /*@__PURE__*/ _const("$bar", $ChildA_content__count__OR__$bar);
 const $ChildA_content__foo = /*@__PURE__*/ _const("foo", ($scope) => {
@@ -45,7 +45,7 @@ const $ChildA_content__$temp = ($scope, $temp) => {
 };
 const $count__closure = /*@__PURE__*/ _closure($ChildA_content__count, $ChildB_content__count);
 const $count = /*@__PURE__*/ _let("count/7", $count__closure);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/6"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/6"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

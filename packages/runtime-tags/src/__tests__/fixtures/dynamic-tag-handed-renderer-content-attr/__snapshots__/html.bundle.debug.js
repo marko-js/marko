@@ -42,11 +42,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	one_default({
 		Tag: card_default,
 		show: input.x === 1,
-		content: _content_resume("__tests__/template.marko_1*content", () => {
+		content: _content_resume("__tests__/template.marko/content#0", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`A${_text_mark($scope1_id, "#text/0", input.y, $wg__input_y * 2)}`);
-			$wi__input_x__OR__input_y && _subscribe($wi__input_y && $input_y__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2"), "__tests__/template.marko_1_input_y#0:4/subscribe", $wg__input_y);
+			$wi__input_x__OR__input_y && _subscribe($wi__input_y && $input_y__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2"), "__tests__/template.marko/subscribe/input_y#1", $wg__input_y);
 		}, $scope0_id, ($scope) => [{ input_y: input.y }])
 	});
 	$wi__input_x__OR__input_y && _scope($scope0_id, {

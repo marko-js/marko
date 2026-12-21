@@ -12,7 +12,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_show_end($scope0_id, "#text/3", inner, 1, 0, 0, 1);
 	_html(" after");
 	_show_end($scope0_id, "#text/4", outer);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		outer,
 		inner

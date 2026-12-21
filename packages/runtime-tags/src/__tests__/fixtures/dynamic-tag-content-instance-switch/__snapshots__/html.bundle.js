@@ -5,13 +5,13 @@ var provider_default = _template("b", (input) => {
 	const $count__closures = /* @__PURE__ */ new Set();
 	let count = input.n;
 	_html(`<button class=bump>bump</button>${_el_mark($scope0_id, "a")}`);
-	const $return = { content: _content_resume("b0", () => {
+	const $return = { content: _content_resume("b1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<div>value ${_text_mark($scope1_id, "a", count, 2)}</div>`);
-		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1");
+		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b2");
 	}, $scope0_id) };
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		e: count,
 		g: $count__closures

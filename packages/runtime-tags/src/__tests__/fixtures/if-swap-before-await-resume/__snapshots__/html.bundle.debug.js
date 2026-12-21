@@ -10,7 +10,7 @@ var cart_state_default = _template("__tests__/tags/cart-state.marko", (input) =>
 	const $scope0_id = _scope_id();
 	let cart = null;
 	const $return = { cart };
-	_script($scope0_id, "__tests__/tags/cart-state.marko_0", 0);
+	_script($scope0_id, "__tests__/tags/cart-state.marko/effect#0", 0);
 	_resume_branch($scope0_id);
 	return $return;
 });
@@ -21,7 +21,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $childScope = _peek_scope_id();
 	let { cart } = cart_state_default({});
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_$pattern#4/var");
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/$pattern#0");
 	const hasHydrate = cart !== null;
 	_html("<header><div>");
 	_await($scope0_id, "#text/2", resolveAfter([

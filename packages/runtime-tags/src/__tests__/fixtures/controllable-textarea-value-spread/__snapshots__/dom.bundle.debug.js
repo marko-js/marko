@@ -2,7 +2,7 @@
 const $template$1 = "<textarea></textarea>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $input__script = _script("__tests__/tags/my-textarea.marko_0_input#2", ($scope) => _attrs_script($scope, "#textarea/0"));
+const $input__script = _script("__tests__/tags/my-textarea.marko/effect/input#0", ($scope) => _attrs_script($scope, "#textarea/0"));
 const $input = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs($scope, "#textarea/0", $scope.input, _controllable_textarea);
 	$input__script($scope);
@@ -23,5 +23,5 @@ function $setup($scope) {
 	$value($scope, "hello");
 }
 const $valueChange = ($scope) => (_new_value) => $value($scope, _new_value);
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

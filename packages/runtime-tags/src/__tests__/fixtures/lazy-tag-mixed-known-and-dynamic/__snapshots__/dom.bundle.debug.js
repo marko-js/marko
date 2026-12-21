@@ -19,7 +19,7 @@ const $value = /*@__PURE__*/ _let("value/6", ($scope) => {
 	$load_Child_tag_input_value($scope["#childScope/3"], $scope.value);
 	$show__OR__value($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$show($scope, !$scope.show);
 	});

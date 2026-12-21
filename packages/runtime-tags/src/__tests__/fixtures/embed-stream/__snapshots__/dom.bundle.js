@@ -6,7 +6,7 @@ const $await_content__value = /*@__PURE__*/ _let(3, ($scope) => {
 	$await_content__if($scope, $scope.d > 0 ? 0 : 1);
 	$if_content__value($scope);
 });
-const $await_content__setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
+const $await_content__setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
 	$await_content__value($scope, +$scope.d + 1);
 }));
-const $placeholder_content = _content("a1", "loading...");
+const $placeholder_content = _content("a0", "loading...");

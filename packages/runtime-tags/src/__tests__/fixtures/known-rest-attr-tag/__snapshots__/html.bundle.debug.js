@@ -16,7 +16,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 		}, $scope1_id, "#text/0", $wg__input_button, $wg__input_button);
 		$wi__input_button && _scope($scope1_id, {}, "__tests__/tags/child.marko", "3:4");
 	}, 0, $scope0_id, "#div/0", $wg__input_button, 1, $wg__input_button, "</div>");
-	_script($scope0_id, "__tests__/tags/child.marko_0_htmlInput#4");
+	_script($scope0_id, "__tests__/tags/child.marko/effect/htmlInput#0");
 	_scope($scope0_id, {}, "__tests__/tags/child.marko", 0, { "EventAttributes:#div/0": ["...htmlInput", "2:9"] });
 });
 
@@ -26,7 +26,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	child_default({ button: attrTag({
 		onClick: function() {},
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html("one");

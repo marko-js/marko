@@ -7,7 +7,7 @@ var tags_spread_default = _template("__tests__/components/tags-spread.marko", (i
 	_html("<div");
 	_attrs_content(input, "#div/0", $scope0_id, "div");
 	_html(`</div>${_el_mark($scope0_id, "#div/0")}`);
-	_script($scope0_id, "__tests__/components/tags-spread.marko_0_input#2");
+	_script($scope0_id, "__tests__/components/tags-spread.marko/effect/input#0");
 	_scope($scope0_id, {}, "__tests__/components/tags-spread.marko", 0, { "EventAttributes:#div/0": ["...input", "2:9"] });
 });
 
@@ -19,7 +19,7 @@ var tags_passthrough_default = _template("__tests__/components/tags-passthrough.
 	_html(`<div${_attrs(input, "#div/0", $scope0_id, "div")}>`);
 	_dynamic_tag($scope0_id, "#text/1", input.content, {}, 0, 0, _write_guard($scope0_reason, 0));
 	_html(`</div>${_el_mark($scope0_id, "#div/0")}`);
-	_script($scope0_id, "__tests__/components/tags-passthrough.marko_0_input#3");
+	_script($scope0_id, "__tests__/components/tags-passthrough.marko/effect/input#0");
 	_scope($scope0_id, {}, "__tests__/components/tags-passthrough.marko", 0, { "EventAttributes:#div/0": ["...input", "2:9"] });
 });
 

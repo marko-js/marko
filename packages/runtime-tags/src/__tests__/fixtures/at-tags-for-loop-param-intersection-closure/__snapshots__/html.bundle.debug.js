@@ -21,18 +21,18 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		1,
 		2,
 		3
-	], (item) => $item = attrTags($item, { content: _content("__tests__/template.marko_1*content", () => {
+	], (item) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(_text_mark($scope1_id, "#text/0", item * mult, 2));
 		_subscribe($mult__closures, _scope($scope1_id, {
 			item,
 			_: _scope_with_id($scope0_id)
-		}, "__tests__/template.marko", "4:5", { item: "3:7" }), "__tests__/template.marko_1_mult#0:3/subscribe");
+		}, "__tests__/template.marko", "4:5", { item: "3:7" }), "__tests__/template.marko/subscribe/mult#2");
 	}, $scope0_id) }));
 	list_default({ item: $item });
 	_html(`<button>Multiplier: ${_text_mark($scope0_id, "#text/2", mult, 2)}</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		mult,
 		"ClosureScopes:mult/4": $mult__closures

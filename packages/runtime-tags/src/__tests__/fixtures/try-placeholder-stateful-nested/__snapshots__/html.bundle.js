@@ -33,7 +33,7 @@ var template_default = _template("a", (input) => {
 						c: inner,
 						a: _existing_scope($childScope),
 						Ce: 1
-					}), "a0", 0);
+					}), "a2", 0);
 					_resume_branch($scope4_id);
 				});
 				_scope($scope3_id, { _: _scope_with_id($scope2_id) });
@@ -41,8 +41,8 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				note_default({ label: "inner placeholder" });
-			}, void 0, "a1");
-			_subscribe($clicks__closures, _scope($scope2_id, {}), "a2");
+			}, void 0, "a4");
+			_subscribe($clicks__closures, _scope($scope2_id, {}), "a1");
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, () => {
@@ -50,7 +50,7 @@ var template_default = _template("a", (input) => {
 		_scope_id();
 		note_default({ label: "outer placeholder" });
 	}, void 0, "a3");
-	_script($scope0_id, "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: clicks,
 		e: $clicks__closures

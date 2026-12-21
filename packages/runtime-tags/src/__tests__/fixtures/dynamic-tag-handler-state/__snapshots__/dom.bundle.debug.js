@@ -1,9 +1,9 @@
 // template.marko
 const $template = "<!><!><!><!><div> </div>";
 const $walks = "b%b%b%bD l";
-const $inputtag_content3 = _content_resume("__tests__/template.marko_3*content", "aliased");
-const $inputtag_content2 = _content_resume("__tests__/template.marko_2*content", "inline");
-const $inputtag_content = _content_resume("__tests__/template.marko_1*content", "spread");
+const $inputtag_content3 = _content_resume("__tests__/template.marko/content#4", "aliased");
+const $inputtag_content2 = _content_resume("__tests__/template.marko/content#3", "inline");
+const $inputtag_content = _content_resume("__tests__/template.marko/content#2", "spread");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputtag_content);
 const $input_tag__OR__attrs = /*@__PURE__*/ _or(10, ($scope) => $dynamicTag($scope, $scope.input_tag, ($_) => ({
 	...$scope.attrs,
@@ -43,6 +43,6 @@ const $attrs = ($scope) => function() {
 const $onClick = ($scope) => function() {
 	$n($scope, $scope.n + 10);
 };
-_resumed["__tests__/template.marko_0/attrs"] = $attrs;
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$attrs#0"] = $attrs;
+_resumed["__tests__/template.marko/fn/$onClick#1"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

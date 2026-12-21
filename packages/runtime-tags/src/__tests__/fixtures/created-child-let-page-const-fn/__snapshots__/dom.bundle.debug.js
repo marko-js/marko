@@ -25,5 +25,5 @@ const $input = ($scope, input) => {
 const $opts = ($scope) => function() {
 	return "f:" + $scope.input_label;
 };
-_resumed["__tests__/template.marko_0/opts"] = $opts;
+_resumed["__tests__/template.marko/fn/$opts#0"] = $opts;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

@@ -8,8 +8,8 @@ var counter_default = _template("b", (input) => {
 			const $scope1_id = _scope_id();
 			let count = 0;
 			_html(`<span>Seen ${_text_mark($scope1_id, "a", count, 2)}</span><button class=add>+</button>${_el_mark($scope1_id, "b")}`);
-			_script($scope1_id, "b0");
 			_script($scope1_id, "b1");
+			_script($scope1_id, "b2");
 			_scope($scope1_id, {
 				c: count,
 				d: input.onCount || void 0
@@ -18,7 +18,7 @@ var counter_default = _template("b", (input) => {
 		}
 	}, $scope0_id, "a");
 	_html(`<button class=toggle>t</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		e: input.onCount,
 		f: open

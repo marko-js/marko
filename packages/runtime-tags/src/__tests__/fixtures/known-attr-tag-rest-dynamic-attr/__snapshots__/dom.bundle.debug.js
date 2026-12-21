@@ -2,7 +2,7 @@
 const $template$1 = "<div>Body</div>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $attrs__script = _script("__tests__/tags/child.marko_0_attrs#4", ($scope) => _attrs_script($scope, "#div/0"));
+const $attrs__script = _script("__tests__/tags/child.marko/effect/attrs#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $attrs = /*@__PURE__*/ _const("attrs", ($scope) => {
 	_attrs($scope, "#div/0", $scope.attrs);
 	$attrs__script($scope);
@@ -15,7 +15,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 const $template = /*@__PURE__*/ ((_w0) => `<button>grow</button>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&`)(" b");
 const $cls = /*@__PURE__*/ _let("cls/2", ($scope) => $attrs($scope["#childScope/1"], { class: $scope.cls }));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$cls($scope, $scope.cls + "a");
 }));
 function $setup($scope) {

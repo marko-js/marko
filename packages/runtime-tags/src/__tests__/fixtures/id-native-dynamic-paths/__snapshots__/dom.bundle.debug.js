@@ -8,7 +8,7 @@ const $Tag_content__uid = ($scope, uid) => {
 	_attr($scope["#input/1"], "id", uid);
 };
 const $Tag_content__setup = ($scope) => $Tag_content__uid($scope, _id($scope));
-const $Tag_content = /*@__PURE__*/ _content("__tests__/template.marko_4*content", "<label>attr</label><input>", " b ", $Tag_content__setup);
+const $Tag_content = /*@__PURE__*/ _content("__tests__/template.marko/content#2", "<label>attr</label><input>", " b ", $Tag_content__setup);
 const $Wrap_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $Wrap_content__content__OR__Tag = /*@__PURE__*/ _or(6, ($scope) => $Wrap_content__dynamicTag($scope, $scope.Tag, ($_) => ({ content: $scope.content })));
 const $Wrap_content__Tag = /*@__PURE__*/ _const("Tag", $Wrap_content__content__OR__Tag);
@@ -41,7 +41,7 @@ const $Body_content__uid = ($scope, uid) => {
 	_attr($scope["#input/1"], "id", uid);
 };
 const $Body_content__setup = ($scope) => $Body_content__uid($scope, _id($scope));
-const $Body_content = _content_resume("__tests__/template.marko_1*content", "<label>body</label><input>", " b ", $Body_content__setup);
+const $Body_content = _content_resume("__tests__/template.marko/content#0", "<label>body</label><input>", " b ", $Body_content__setup);
 const $Body = /*@__PURE__*/ _const("Body");
 function $setup($scope) {
 	$Body($scope, { content: $Body_content($scope) });

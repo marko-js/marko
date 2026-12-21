@@ -11,7 +11,7 @@ var handlers_default = /*@__PURE__*/ _template("__tests__/tags/handlers.marko", 
 const $template$1 = "<button>press</button><div> </div>";
 const $walks$1 = " bD l";
 const $label = /*@__PURE__*/ _let("label/4", ($scope) => _text($scope["#text/1"], $scope.label));
-const $setup__script = _script("__tests__/tags/press.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/press.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$label($scope, $scope.input.format($scope.label));
 }));
 function $setup$1($scope) {
@@ -22,7 +22,7 @@ const $input = /*@__PURE__*/ _const("input");
 var press_default = /*@__PURE__*/ _template("__tests__/tags/press.marko", $template$1, $walks$1, $setup$1, $input);
 
 // tags/v:handlers.marko.register-shout.js
-_resumed["__tests__/tags/handlers.marko_0/export/shout"] = shout;
+_resumed["__tests__/tags/handlers.marko/export/shout#0"] = shout;
 
 // template.marko
 const $template = $template$1;

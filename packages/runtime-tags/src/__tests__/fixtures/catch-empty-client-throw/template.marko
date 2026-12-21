@@ -1,0 +1,13 @@
+static function boom(): never {
+  throw new Error("boom");
+}
+<let/failed=0/>
+<button onClick() { failed++ }>fail</button>
+<try>
+  <span>${failed >= 1 ? boom() : "first"}</span>
+  <@catch/>
+</try>
+<try>
+  <span>${failed >= 2 ? boom() : "second"}</span>
+  <@catch|err|><b>${err.message}</b></@catch>
+</try>

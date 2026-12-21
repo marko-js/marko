@@ -45,7 +45,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_color = _write_guard($scope0_reason, 6), $wi__input_color = _write_if($scope0_reason, 6), $wi__input_color__OR__input_show = _write_if($scope0_reason, 2), $wg__input_show = _write_guard($scope0_reason, 9);
 	const $scope0_id = _scope_id();
 	const $input_color__closures = new Set();
-	const Box = { content: _content("__tests__/template.marko_5*content", ({ color }) => {
+	const Box = { content: _content("__tests__/template.marko/content#2", ({ color }) => {
 		const $scope5_id = _scope_id();
 		const $scope5_reason = _scope_reason();
 		_html(`${_style_html(`--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bstyle-19tag-19dynamic-19closures-1btemplate-1amarko_0:${_escape_style_value(color)};`)}${_el_mark($scope5_id, "#style/0", _write_guard($scope5_reason, 0))}<div class=box></div>`);
@@ -81,16 +81,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope2 = _peek_scope_id();
 	reveal_default({
 		show: input.show,
-		content: _content_resume("__tests__/template.marko_4*content", () => {
+		content: _content_resume("__tests__/template.marko/content#0", () => {
 			const $scope4_reason = _scope_reason();
 			const $scope4_id = _scope_id();
 			_html(`${_style_html(`--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bstyle-19tag-19dynamic-19closures-1btemplate-1amarko_3:${_escape_style_value(input.color)};`)}${_el_mark($scope4_id, "#style/0", $wg__input_color)}<div class=content></div>`);
-			$wi__input_color__OR__input_show && _subscribe($wi__input_color && $input_color__closures, _scope($scope4_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "26:2"), "__tests__/template.marko_4_input_color#0:8/subscribe", $wg__input_color);
+			$wi__input_color__OR__input_show && _subscribe($wi__input_color && $input_color__closures, _scope($scope4_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "26:2"), "__tests__/template.marko/subscribe/input_color#1", $wg__input_color);
 		}, $scope0_id)
 	});
 	_set_scope_reason(_write_guard($scope0_reason, 10) << 1);
 	let $item;
-	forOf(input.colors, (color) => $item = attrTags($item, { content: _content("__tests__/template.marko_6*content", () => {
+	forOf(input.colors, (color) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#3", () => {
 		const $scope6_reason = _scope_reason();
 		const $scope6_id = _scope_id();
 		_html(`${_style_html(`--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bstyle-19tag-19dynamic-19closures-1btemplate-1amarko_4:${_escape_style_value(color)};`)}${_el_mark($scope6_id, "#style/0", _write_guard($scope6_reason, 0))}<div class=item></div>`);

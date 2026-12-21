@@ -4,7 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let n = 1;
 	_html(`<button>inc ${_text_mark($scope0_id, "#text/1", n, 2)}</button>${_el_mark($scope0_id, "#button/0")}<title>&amp; &#38; &#x26; &lt; ${_escape(input.a)} - ${_escape(n)}</title>${_el_mark($scope0_id, "#title/2")}<title>&amp; &#38; &#x26; &lt; ${_escape(input.a)} - ${_escape(n)}</title>${_el_mark($scope0_id, "#title/3")}<title>&amp; &#38; &#x26; &lt;</title>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_a: input.a,
 		n

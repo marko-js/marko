@@ -6,7 +6,7 @@
     }
   },
   "html": {
-    "min": 83,
-    "brotli": 79
+    "min": 82,
+    "brotli": 69
   }
 }

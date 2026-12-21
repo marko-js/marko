@@ -4,7 +4,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let f = input.fn;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", f())}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/tags/card.marko", 0);
 });
 
@@ -12,7 +12,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_label = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
-	const Wrap = { content: _content("__tests__/template.marko_2*content", (w) => {
+	const Wrap = { content: _content("__tests__/template.marko/content#0", (w) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		const $childScope = _peek_scope_id();

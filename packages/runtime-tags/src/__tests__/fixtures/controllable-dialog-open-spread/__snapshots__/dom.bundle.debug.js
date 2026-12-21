@@ -2,7 +2,7 @@
 const $template$1 = "<dialog></dialog>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $input__script = _script("__tests__/tags/my-dialog.marko_0_input#2", ($scope) => _attrs_script($scope, "#dialog/0"));
+const $input__script = _script("__tests__/tags/my-dialog.marko/effect/input#0", ($scope) => _attrs_script($scope, "#dialog/0"));
 const $input = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs_content($scope, "#dialog/0", $scope.input, _controllable_open);
 	$input__script($scope);
@@ -23,5 +23,5 @@ function $setup($scope) {
 	$open($scope, true);
 }
 const $openChange = ($scope) => (_new_open) => $open($scope, _new_open);
-_resumed["__tests__/template.marko_0/openChange"] = $openChange;
+_resumed["__tests__/template.marko/fn/$openChange#0"] = $openChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

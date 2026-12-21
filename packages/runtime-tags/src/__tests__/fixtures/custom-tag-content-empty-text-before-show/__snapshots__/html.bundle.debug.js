@@ -10,7 +10,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	child_default({ content: _content("__tests__/template.marko_1*content", () => {
+	child_default({ content: _content("__tests__/template.marko/content#0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html("<t hidden><button>go</button></t>");

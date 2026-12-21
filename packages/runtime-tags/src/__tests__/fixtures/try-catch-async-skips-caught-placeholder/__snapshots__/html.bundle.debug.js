@@ -24,9 +24,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					const $scope7_id = _scope_id();
 					let count = 0;
 					_html(`<button>placeholder ${_text_mark($scope7_id, "#text/1", count, 2)}</button>${_el_mark($scope7_id, "#button/0")}`);
-					_script($scope7_id, "__tests__/template.marko_7");
+					_script($scope7_id, "__tests__/template.marko/effect#4");
 					_scope($scope7_id, { count }, "__tests__/template.marko", "10:10", { count: "11:16" });
-				}, void 0, "__tests__/template.marko_7*content");
+				}, void 0, "__tests__/template.marko/content#3");
 				_html(_escape((() => {
 					throw new Error("ERROR!");
 				})()));
@@ -36,16 +36,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope4_id = _scope_id();
 			_html(`caught ${_text_mark($scope4_id, "#text/0", err.message, _write_guard($scope4_reason, 0) * 2)}`);
 			_write_if($scope4_reason, 0) && _scope($scope4_id, {}, "__tests__/template.marko", "18:6");
-		}, 0, "__tests__/template.marko_4*content");
+		}, 0, "__tests__/template.marko/content#2");
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#1");
 	_await($scope0_id, "#text/3", resolveAfter("done", 2), (done) => {
 		const $scope9_id = _scope_id();
 		_html(_escape(done));
 	}, 0);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/template.marko", 0, { count: "3:6" });
 }, 1);

@@ -1,15 +1,15 @@
 // template.marko
-const $placeholder_content = _content("a2", "loading...");
+const $placeholder_content = _content("a3", "loading...");
 const $await_content__value_a__OR__value_b = /*@__PURE__*/ _or(1, ($scope) => _text($scope.a, $scope._._.d + $scope._._.e));
-const $await_content__value_a = /*@__PURE__*/ _closure_get(5, $await_content__value_a__OR__value_b, ($scope) => $scope._._, "a0");
-const $await_content__value_b = /*@__PURE__*/ _closure_get(6, $await_content__value_a__OR__value_b, ($scope) => $scope._._, "a1");
+const $await_content__value_a = /*@__PURE__*/ _closure_get(5, $await_content__value_a__OR__value_b, ($scope) => $scope._._, "a1");
+const $await_content__value_b = /*@__PURE__*/ _closure_get(6, $await_content__value_a__OR__value_b, ($scope) => $scope._._, "a2");
 const $value = /*@__PURE__*/ _let(2, ($scope) => {
 	$value_a($scope, $scope.c?.a);
 	$value_b($scope, $scope.c?.b);
 });
 const $value_a = /*@__PURE__*/ _const(3, /* @__PURE__ */ _closure($await_content__value_a));
 const $value_b = /*@__PURE__*/ _const(4, /* @__PURE__ */ _closure($await_content__value_b));
-const $setup__script = _script("a3", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$value($scope, {
 		a: $scope.d + 1,
 		b: 1

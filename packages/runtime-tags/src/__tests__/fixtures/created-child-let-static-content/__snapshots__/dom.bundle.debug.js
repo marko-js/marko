@@ -2,7 +2,7 @@
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $card_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<em>static</em>");
+const $card_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<em>static</em>");
 const $if_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $card_content($scope));
@@ -18,7 +18,7 @@ const $walks = "D b%l";
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $c = /*@__PURE__*/ _let("c/5", ($scope) => $dynamicTag($scope, $scope.c));
 const $input_content = $c;
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$c($scope, undefined);
 }));
 const $setup = $setup__script;

@@ -3,7 +3,7 @@ const $template = "<div></div><section></section><!><span> </span>";
 const $walks = " b b%bD l";
 const $for_content__setup = ($scope) => _text($scope["#text/0"], $scope["#LoopKey"]);
 const $if_content2__count = /*@__PURE__*/ _if_closure("#section/1", 0, ($scope) => _text($scope["#text/1"], $scope._.count));
-const $if_content2__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content2__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	document.title = "param " + $scope._.count;
 }));
 const $if_content2__setup = ($scope) => {
@@ -11,7 +11,7 @@ const $if_content2__setup = ($scope) => {
 	$if_content2__setup__script($scope);
 };
 const $if_content__count = /*@__PURE__*/ _if_closure("#div/0", 0, ($scope) => _text($scope["#text/1"], $scope._.count));
-const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	document.title = "own " + $scope._.count;
 }));
 const $if_content__setup = ($scope) => {

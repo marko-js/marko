@@ -3,7 +3,7 @@ const $template$1 = "<button> </button>";
 const $walks$1 = " D l";
 const $f = /*@__PURE__*/ _let("f/5", ($scope) => _text($scope["#text/1"], $scope.f()));
 const $input_fn = $f;
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$f($scope, () => "x");
 }));
 const $setup$1 = $setup__script;
@@ -17,7 +17,7 @@ const $setup = ($_) => {};
 const $await_content__input_label__OR__v = /*@__PURE__*/ _or(3, ($scope) => $input_fn($scope["#childScope/0"], function() {
 	return $scope.v + ":" + $scope._._.input_label;
 }));
-const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", $await_content__input_label__OR__v, ($scope) => $scope._._, "__tests__/template.marko_2_input_label#0:4/subscribe");
+const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", $await_content__input_label__OR__v, ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_label#0");
 const $await_content__setup = ($scope) => {
 	$await_content__input_label($scope);
 	$setup$1($scope["#childScope/0"]);

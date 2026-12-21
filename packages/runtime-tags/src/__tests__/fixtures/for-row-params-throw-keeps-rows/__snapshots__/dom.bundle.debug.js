@@ -8,7 +8,7 @@ function check(item) {
 const $for_content__$params = ($scope, item) => _text($scope["#text/0"], check(item));
 const $for = /*@__PURE__*/ _for_of("#text/2", "<li> </li>", "D ", 0, $for_content__$params);
 const $items = /*@__PURE__*/ _let("items/3", ($scope) => $for($scope, [$scope.items, "id"]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$items($scope, [{
 			id: 5,

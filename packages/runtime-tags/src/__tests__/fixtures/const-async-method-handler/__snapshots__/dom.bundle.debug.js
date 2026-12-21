@@ -7,10 +7,10 @@ function $setup($scope) {
 	$loaded($scope, "no");
 	$handlers2($scope, { load: $handlers($scope) });
 }
-const $handlers_load__script = _script("__tests__/template.marko_0_handlers_load#4", ($scope) => _on($scope["#button/0"], "click", $scope.handlers_load));
+const $handlers_load__script = _script("__tests__/template.marko/effect/handlers_load#1", ($scope) => _on($scope["#button/0"], "click", $scope.handlers_load));
 const $handlers_load = /*@__PURE__*/ _const("handlers_load", $handlers_load__script);
 const $handlers = ($scope) => async function() {
 	$loaded($scope, await Promise.resolve("yes"));
 };
-_resumed["__tests__/template.marko_0/handlers"] = $handlers;
+_resumed["__tests__/template.marko/fn/$handlers#0"] = $handlers;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

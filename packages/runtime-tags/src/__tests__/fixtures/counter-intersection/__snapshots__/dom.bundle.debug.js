@@ -10,7 +10,7 @@ const $b = /*@__PURE__*/ _let("b/6", ($scope) => {
 	_text($scope["#text/3"], $scope.b);
 	$a__OR__b($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$a($scope, 10);
 	});

@@ -14,15 +14,15 @@ const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}& b`)("D%l");
 const $el2_getter = /*@__PURE__*/ _hoist("#span/0", "BranchScopes:#text/1", "ClosureScopes:1");
 const $el1_getter = /*@__PURE__*/ _hoist("#p/0", "BranchScopes:#text/0", "ClosureScopes:1");
 const $wrap_content__if = /*@__PURE__*/ _if("#text/0", "<p></p>", " ");
-const $wrap_content__input_a = /*@__PURE__*/ _closure_get("input_a/6", ($scope) => $wrap_content__if($scope, $scope._.input_a ? 0 : 1), 0, "__tests__/template.marko_1_input_a#0:4/subscribe");
+const $wrap_content__input_a = /*@__PURE__*/ _closure_get("input_a/6", ($scope) => $wrap_content__if($scope, $scope._.input_a ? 0 : 1), 0, "__tests__/template.marko/subscribe/input_a#2");
 const $wrap_content__setup = ($scope) => {
 	$wrap_content__input_a($scope);
 	$wrap_content__input_b($scope);
 };
 const $wrap_content__if2 = /*@__PURE__*/ _if("#text/1", "<span></span>", " ");
-const $wrap_content__input_b = /*@__PURE__*/ _closure_get("input_b/7", ($scope) => $wrap_content__if2($scope, $scope._.input_b ? 0 : 1), 0, "__tests__/template.marko_1_input_b#0:5/subscribe");
-const $wrap_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<!><!><!><!>", "b%b%", $wrap_content__setup, 0, "ClosureScopes:1");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $wrap_content__input_b = /*@__PURE__*/ _closure_get("input_b/7", ($scope) => $wrap_content__if2($scope, $scope._.input_b ? 0 : 1), 0, "__tests__/template.marko/subscribe/input_b#3");
+const $wrap_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<!><!><!><!>", "b%b%", $wrap_content__setup, 0, "ClosureScopes:1");
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	for (const el of $el1_getter($scope)) el.textContent = "a";
 	for (const el of $el2_getter($scope)) el.textContent = "b";
 }));

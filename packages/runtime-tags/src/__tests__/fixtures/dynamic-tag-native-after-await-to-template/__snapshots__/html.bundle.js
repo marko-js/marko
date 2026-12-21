@@ -19,11 +19,11 @@ var template_default = _template("a", (input) => {
 		_html(`<span>${_text_mark($scope1_id, "a", v, $wg__input_p)}</span>`);
 		_write_if($scope0_reason, 0) && _scope($scope1_id, {});
 	}, $wg__input_p);
-	_dynamic_tag($scope0_id, "c", "b", {}, _content_resume("a0", () => {
+	_dynamic_tag($scope0_id, "c", "b", {}, _content_resume("a1", () => {
 		_scope_id();
 		_scope_reason();
 		_html("body");
 	}, $scope0_id));
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { g: native });
 }, 1);

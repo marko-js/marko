@@ -19,7 +19,7 @@ const $child_content2__$params = ($scope, $params3) => {
 	_text($scope["#text/1"], $params3[1]);
 	_text($scope["#text/2"], $params3[2]);
 };
-const $child_content2 = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<div><!>-<!>-<!></div>", "D%c%c%", 0, $child_content2__$params);
+const $child_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<div><!>-<!>-<!></div>", "D%c%c%", 0, $child_content2__$params);
 const $child_content__$params = ($scope, $params2) => {
 	$child_content__others($scope, (([, ...others]) => others)($params2));
 	_text($scope["#text/0"], $params2[0]);
@@ -27,7 +27,7 @@ const $child_content__$params = ($scope, $params2) => {
 	_text($scope["#text/2"], $params2[2]);
 };
 const $child_content__others = ($scope, others) => _text($scope["#text/3"], others.length);
-const $child_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<div><!>|<!>|<!>|<!></div>", "D%c%c%c%", 0, $child_content__$params);
+const $child_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<div><!>|<!>|<!>|<!></div>", "D%c%c%c%", 0, $child_content__$params);
 function $setup($scope) {
 	$input_content($scope["#childScope/0"], $child_content($scope));
 	$input_content($scope["#childScope/1"], $child_content2($scope));

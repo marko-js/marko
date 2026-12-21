@@ -3,7 +3,7 @@ var my_button_default = _template("__tests__/tags/my-button.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_value_text = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	_html(`<button>${_text_mark($scope0_id, "#text/1", input.value.text, $wg__input_value_text)} ${_text_mark($scope0_id, "#text/2", input.value.text, $wg__input_value_text * 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/my-button.marko_0_onClick#5");
+	_script($scope0_id, "__tests__/tags/my-button.marko/effect/onClick#0");
 	_scope($scope0_id, { onClick: input.onClick }, "__tests__/tags/my-button.marko", 0, { onClick: "1:10" });
 });
 
@@ -18,14 +18,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		value: { text: clickCount },
 		onClick: _resume_scoped(function() {
 			clickCount++;
-		}, "__tests__/template.marko_0/onClick", $scope0_id)
+		}, "__tests__/template.marko/fn/$onClick#0", $scope0_id)
 	});
 	_set_scope_reason(2);
 	const $childScope2 = _peek_scope_id();
 	my_button_default({
 		onClick: _resume_scoped(function() {
 			clickCount++;
-		}, "__tests__/template.marko_0/onClick2", $scope0_id),
+		}, "__tests__/template.marko/fn/$onClick2#1", $scope0_id),
 		value: attrTag({ text: clickCount })
 	});
 	_scope($scope0_id, {

@@ -22,7 +22,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 				if (input.show) {
 					const $scope2_id = _scope_id();
 					_html(`<i>${_text_mark($scope2_id, "#text/0", input.a + ":" + JSON.stringify(b), $wg__input_b__OR__input_a)}</i>`);
-					$wi__input_show__OR__input_b__OR__input_a && _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/panel.marko", "9:6"), "__tests__/tags/panel.marko_2_input_a#0:5/subscribe", $wg__input_b__OR__input_a);
+					$wi__input_show__OR__input_b__OR__input_a && _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/panel.marko", "9:6"), "__tests__/tags/panel.marko/subscribe/input_a#0", $wg__input_b__OR__input_a);
 					return 0;
 				}
 			}, $scope1_id, "#span/1", $wg__input_show__OR__input_b, $wg__input_show, $wg__input_show, "</span>", 1);
@@ -70,7 +70,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/1");
 	_html(`<button>+</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		"#childScope/0": _existing_scope($childScope)

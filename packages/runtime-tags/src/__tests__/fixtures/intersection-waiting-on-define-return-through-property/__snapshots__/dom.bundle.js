@@ -8,10 +8,10 @@ const $other = /*@__PURE__*/ _let(5, ($scope) => {
 	$Child_content__input_y($scope.a, $scope.f);
 	$other__OR__o_a($scope);
 });
-const $setup__script = _script("a2", ($scope) => _on($scope.d, "click", function() {
+const $setup__script = _script("a1", ($scope) => _on($scope.d, "click", function() {
 	$count($scope, +$scope.e + 1);
 	$other($scope, +$scope.f + 1);
 }));
 const $o = ($scope, o) => $o_a($scope, o.a);
-const $r = _var_resume("a1", ($scope, r) => $o($scope, { ...r }));
+const $r = _var_resume("a0", ($scope, r) => $o($scope, { ...r }));
 const $o_a = /*@__PURE__*/ _const(8, $other__OR__o_a);

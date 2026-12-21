@@ -8,7 +8,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	});
 	const $textarea_input = input.attrs;
 	_html(`${_el_mark($scope0_id, "#select/0")}<textarea${_attrs($textarea_input, "#textarea/1", $scope0_id, "textarea")}>${_attrs_textarea_value($scope0_id, "#textarea/1", $textarea_input)}</textarea>${_el_mark($scope0_id, "#textarea/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0_attrs#4");
+	_script($scope0_id, "__tests__/template.marko/effect/attrs#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0, {
 		"ControlledHandler:#select/0": ["...attrs", "2:12"],
 		"EventAttributes:#select/0": ["...attrs", "2:12"],

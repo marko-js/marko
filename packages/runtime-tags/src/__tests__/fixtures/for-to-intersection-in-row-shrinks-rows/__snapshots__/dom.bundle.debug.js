@@ -11,7 +11,7 @@ const $for_content__for = /*@__PURE__*/ _for_to_unkeyed("#text/0", "<span> </spa
 const $for_content__outer__OR__l_length__OR__short = /*@__PURE__*/ _or(7, ($scope) => $for_content__for($scope, [$scope.short ? $scope.outer : $scope.l_length - 1]), 2);
 const $for_content__l_length = /*@__PURE__*/ _const("l_length", $for_content__outer__OR__l_length__OR__short);
 const $for_content__short = /*@__PURE__*/ _let("short/6", $for_content__outer__OR__l_length__OR__short);
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$for_content__short($scope, true);
 	$for_content__l($scope, [{ name: "z" }]);
 }));

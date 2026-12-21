@@ -17,8 +17,8 @@ var my_for_default = /*@__PURE__*/ _template("__tests__/tags/my-for.marko", $tem
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
-const $myfor_content__n = /*@__PURE__*/ _closure_get("n/5", ($scope) => _text($scope["#text/1"], $scope._.n), 0, "__tests__/template.marko_1_n#0:4/subscribe");
-const $myfor_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $myfor_content__n = /*@__PURE__*/ _closure_get("n/5", ($scope) => _text($scope["#text/1"], $scope._.n), 0, "__tests__/template.marko/subscribe/n#2");
+const $myfor_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope._, $scope._.n + ($scope.i + 1));
 }));
 const $myfor_content__setup = ($scope) => {
@@ -27,7 +27,7 @@ const $myfor_content__setup = ($scope) => {
 };
 const $myfor_content__$params = ($scope, $params2) => $myfor_content__i($scope, $params2[0]);
 const $myfor_content__i = /*@__PURE__*/ _const("i");
-const $myfor_content = _content_resume("__tests__/template.marko_1*content", "<button class=r> </button>", " D ", $myfor_content__setup, $myfor_content__$params);
+const $myfor_content = _content_resume("__tests__/template.marko/content#0", "<button class=r> </button>", " D ", $myfor_content__setup, $myfor_content__$params);
 const $n__closure = /*@__PURE__*/ _closure($myfor_content__n);
 const $n = /*@__PURE__*/ _let("n/4", $n__closure);
 function $setup($scope) {

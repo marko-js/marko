@@ -6,7 +6,7 @@ var checkbox_default = _template("__tests__/tags/checkbox.marko", (input) => {
 		type: "checkbox",
 		...input
 	}, "#input/0", $scope0_id, "input")}>${_el_mark($scope0_id, "#input/0")}`);
-	_script($scope0_id, "__tests__/tags/checkbox.marko_0_input#2");
+	_script($scope0_id, "__tests__/tags/checkbox.marko/effect/input#0");
 	_scope($scope0_id, {}, "__tests__/tags/checkbox.marko", 0, {
 		"ControlledHandler:#input/0": ["...input", "1:27"],
 		"EventAttributes:#input/0": ["...input", "1:27"]
@@ -18,7 +18,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let checkedValue = ["a", "b"];
-	const $checkedValueChange = _resume_scoped((_new_checkedValue) => checkedValue = _new_checkedValue, "__tests__/template.marko_0/checkedValueChange2", $scope0_id);
+	const $checkedValueChange = _resume_scoped((_new_checkedValue) => checkedValue = _new_checkedValue, "__tests__/template.marko/fn/$checkedValueChange2#0", $scope0_id);
 	const $childScope = _peek_scope_id();
 	checkbox_default({
 		checkedValue,

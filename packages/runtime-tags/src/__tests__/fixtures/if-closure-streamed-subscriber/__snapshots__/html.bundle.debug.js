@@ -15,15 +15,15 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 				_await($scope2_id, "#text/0", input.promise, (label) => {
 					const $scope3_id = _scope_id();
 					_html(`<span>${_text_mark($scope3_id, "#text/0", label, $wg__input_promise)} ${_text_mark($scope3_id, "#text/1", input.value, $wg__input_value * 2)}</span>`);
-					$wi__input_show__OR__input_promise__OR__input_value && _subscribe($wi__input_value && $input_value__closures, _scope($scope3_id, {}, "__tests__/tags/panel.marko", "3:6"), "__tests__/tags/panel.marko_3_input_value#0:5/subscribe", $wg__input_promise || $wg__input_value);
+					$wi__input_show__OR__input_promise__OR__input_value && _subscribe($wi__input_value && $input_value__closures, _scope($scope3_id, {}, "__tests__/tags/panel.marko", "3:6"), "__tests__/tags/panel.marko/subscribe/input_value#1", $wg__input_promise || $wg__input_value);
 				}, _write_guard($scope0_reason, 1));
-				$wi__input_show__OR__input_promise__OR__input_value && _subscribe($wi__input_promise && $input_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/panel.marko", "2:4"), "__tests__/tags/panel.marko_2_input_promise#0:4/subscribe", 0);
+				$wi__input_show__OR__input_promise__OR__input_value && _subscribe($wi__input_promise && $input_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/panel.marko", "2:4"), "__tests__/tags/panel.marko/subscribe/input_promise#0", 0);
 				$wi__input_show__OR__input_promise__OR__input_value && $wg__input_promise && _resume_branch($scope2_id);
 			}, () => {
 				_scope_reason();
 				const $scope4_id = _scope_id();
 				_html("loading");
-			}, void 0, "__tests__/tags/panel.marko_4*content");
+			}, void 0, "__tests__/tags/panel.marko/content#2");
 			$wi__input_show__OR__input_promise__OR__input_value && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/panel.marko", "1:2");
 			return 0;
 		}
@@ -52,7 +52,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		value,
 		promise: input.promise
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		value,
 		"#childScope/1": _existing_scope($childScope)

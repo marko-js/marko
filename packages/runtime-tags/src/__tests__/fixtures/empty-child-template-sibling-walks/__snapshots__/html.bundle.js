@@ -25,10 +25,10 @@ var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let n = 0;
-	const Foo = { content: _content("a0", ({ n }) => {
+	const Foo = { content: _content("a1", ({ n }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
-		_script($scope1_id, "a1", 0);
+		_script($scope1_id, "a2", 0);
 		_scope($scope1_id, { c: n });
 	}, $scope0_id) };
 	_html("<div>");
@@ -49,7 +49,7 @@ var template_default = _template("a", (input) => {
 	const $childScope5 = _peek_scope_id();
 	Foo.content({ n });
 	_html(` more <span>${_text_mark($scope0_id, "o", n)}</span><i>${_text_mark($scope0_id, "p", n)}</i></p><button></button>${_el_mark($scope0_id, "q")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		r: n,
 		a: _existing_scope($childScope),

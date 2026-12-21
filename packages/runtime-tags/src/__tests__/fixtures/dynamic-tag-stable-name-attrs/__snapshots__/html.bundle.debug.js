@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const Row = { content: _content_resume("__tests__/template.marko_1*content", ({ label }) => {
+	const Row = { content: _content_resume("__tests__/template.marko/content#0", ({ label }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<b>R${_text_mark($scope1_id, "#text/0", label, _write_guard($scope1_reason, 0) * 2)}</b>`);

@@ -18,12 +18,12 @@ const $foo = ($scope, foo) => {
 	$renamed($scope, foo);
 };
 const $renamed = ($scope, foo) => _text($scope["#text/2"], foo);
-const $fooChange2__script = _script("__tests__/template.marko_0_$fooChange#7", ($scope) => _on($scope["#button/0"], "click", function() {
+const $fooChange2__script = _script("__tests__/template.marko/effect/$fooChange#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.$fooChange($scope.bar + 1);
 }));
 const $fooChange2 = /*@__PURE__*/ _const("$fooChange", $fooChange2__script);
 const $obj = ($scope) => function(v) {
 	$bar($scope, v);
 };
-_resumed["__tests__/template.marko_0/obj"] = $obj;
+_resumed["__tests__/template.marko/fn/$obj#0"] = $obj;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

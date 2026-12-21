@@ -9,7 +9,7 @@ const $n = /*@__PURE__*/ _let("n/3", ($scope) => {
 });
 const $money = /*@__PURE__*/ _const("money", $n__OR__money);
 const $day = /*@__PURE__*/ _const("day", $n__OR__day);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, $scope.n + 1e3);
 }));
 function $setup($scope) {

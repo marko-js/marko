@@ -2,7 +2,7 @@
 const $template = "<input>";
 const $walks = " b";
 const $setup = ($_) => {};
-const $input_attrs__OR__input_more__script = _script("__tests__/template.marko_0_input_attrs#3_input_more#4", ($scope) => _attrs_script($scope, "#input/0"));
+const $input_attrs__OR__input_more__script = _script("__tests__/template.marko/effect/input_attrs+input_more#0", ($scope) => _attrs_script($scope, "#input/0"));
 const $input_attrs__OR__input_more = /*@__PURE__*/ _or(5, ($scope) => {
 	_attrs($scope, "#input/0", {
 		...$scope.input_attrs,

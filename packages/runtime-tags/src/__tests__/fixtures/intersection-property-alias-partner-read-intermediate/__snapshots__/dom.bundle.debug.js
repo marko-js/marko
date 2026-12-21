@@ -15,7 +15,7 @@ function $setup$1($scope) {
 }
 const $input_inc_pending__OR__upper = /*@__PURE__*/ _or(10, ($scope) => _attr_class($scope["#span/0"], [$scope.upper, $scope.input_inc_pending && "pending"]));
 const $upper = /*@__PURE__*/ _const("upper", $input_inc_pending__OR__upper);
-const $item_status__script = _script("__tests__/tags/row.marko_0_item_status#8", ($scope) => console.log($scope.item_status));
+const $item_status__script = _script("__tests__/tags/row.marko/effect/item_status#0", ($scope) => console.log($scope.item_status));
 const $item_status = /*@__PURE__*/ _const("item_status", ($scope) => {
 	$upper($scope, $scope.item_status.toUpperCase());
 	$item_status__script($scope);
@@ -32,7 +32,7 @@ var row_default = /*@__PURE__*/ _template("__tests__/tags/row.marko", $template$
 const $template = /*@__PURE__*/ ((_w0) => `<button>pend</button>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&`)(" b");
 const $inc = /*@__PURE__*/ _let("inc/2", ($scope) => $input_inc($scope["#childScope/1"], $scope.inc));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$inc($scope, {
 		status: "open",
 		pending: true

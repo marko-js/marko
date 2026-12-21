@@ -4,7 +4,7 @@ const $walks$1 = " bD%l";
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $value = /*@__PURE__*/ _let("value/5", ($scope) => $dynamicTag($scope, $scope.value));
 const $input_content = $value;
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$value($scope, undefined);
 }));
 const $setup$1 = $setup__script;
@@ -19,9 +19,9 @@ const $if_content__setup = ($scope) => {
 	$if_content__Body_content._($scope);
 	$setup$1($scope["#childScope/0"]);
 };
-const $Body_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:3/subscribe");
+const $Body_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#1");
 const $Body_content__setup = $Body_content__input_label;
-const $Body_content = _content_resume("__tests__/template.marko_1*content", "<em> </em>", "D ", $Body_content__setup);
+const $Body_content = _content_resume("__tests__/template.marko/content#0", "<em> </em>", "D ", $Body_content__setup);
 const $Body = ($scope, Body) => $Body_content2($scope, Body.content);
 const $Body_content2 = /*@__PURE__*/ _const("Body_content");
 function $setup($scope) {

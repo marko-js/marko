@@ -40,11 +40,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		$input_note__closures ||= new Set();
 		const $for_content__a__closures = new Set();
 		let $item;
-		forOf(input.bs, (b) => $item = attrTags($item, { content: _content_resume("__tests__/template.marko_2*content", () => {
+		forOf(input.bs, (b) => $item = attrTags($item, { content: _content_resume("__tests__/template.marko/content#1", () => {
 			const $scope2_reason = _scope_reason(), $wg__b = _write_guard($scope2_reason, 0);
 			const $scope2_id = _scope_id();
 			_html(`${_text_mark($scope2_id, "#text/0", a, $wg__input_as * 2)}:${_text_mark($scope2_id, "#text/1", b, $wg__b * 2)}:${_text_mark($scope2_id, "#text/2", input.note, $wg__input_note * 2)}`);
-			($wi__input_as__OR__input_on__OR__input_bs__OR__input_note || _write_if($scope2_reason, 0)) && _subscribe($wi__input_as && $for_content__a__closures, _subscribe($wi__input_note && $input_note__closures, _scope($scope2_id, { _: $wi__input_as__OR__input_on__OR__input_bs__OR__input_note && _scope_with_id($scope1_id) }, "__tests__/template.marko", "8:8"), "__tests__/template.marko_2_input_note#0:8/subscribe", $wg__input_as || $wg__input_note || $wg__b), "__tests__/template.marko_2_a#1:3/subscribe", $wg__input_as || $wg__input_note || $wg__b);
+			($wi__input_as__OR__input_on__OR__input_bs__OR__input_note || _write_if($scope2_reason, 0)) && _subscribe($wi__input_as && $for_content__a__closures, _subscribe($wi__input_note && $input_note__closures, _scope($scope2_id, { _: $wi__input_as__OR__input_on__OR__input_bs__OR__input_note && _scope_with_id($scope1_id) }, "__tests__/template.marko", "8:8"), "__tests__/template.marko/subscribe/input_note#2", $wg__input_as || $wg__input_note || $wg__b), "__tests__/template.marko/subscribe/a#3", $wg__input_as || $wg__input_note || $wg__b);
 		}, $scope1_id, () => [{ b }]) }));
 		_dynamic_tag($scope1_id, "#text/0", input.on ? list_default : list2_default, { item: $item }, 0, 0, _write_guard($scope0_reason, 2));
 		$wi__input_as__OR__input_on__OR__input_bs__OR__input_note && _scope($scope1_id, {
@@ -53,7 +53,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			"ClosureScopes:a/13": $wi__input_as && $for_content__a__closures
 		}, "__tests__/template.marko", "5:2", { a: "5:6" });
 	}, 0, $scope0_id, "#text/2", _write_guard($scope0_reason, 3), $wg__input_as);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_on: _write_if($scope0_reason, 1) && input.on,
 		input_bs: _write_if($scope0_reason, 0) && input.bs,

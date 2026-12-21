@@ -5,7 +5,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	let shared = input.shared;
 	let count = 0;
 	_html(`<button${_attr_class(input.label)}>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "#text/2", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: input.label,
 		shared,
@@ -49,13 +49,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_html(_text_mark($scope5_id, "#text/0", value));
 					_scope($scope5_id, {}, "__tests__/template.marko", "13:6");
 				});
-				_subscribe($tick__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "11:4"), "__tests__/template.marko_2_tick#0:7/subscribe", 0);
+				_subscribe($tick__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "11:4"), "__tests__/template.marko/subscribe/tick#1", 0);
 				_resume_branch($scope2_id);
 			}, () => {
 				_scope_reason();
 				const $scope4_id = _scope_id();
 				_html("loading");
-			}, void 0, "__tests__/template.marko_4*content");
+			}, void 0, "__tests__/template.marko/content#2");
 			_scope($scope1_id, {}, "__tests__/template.marko", "10:2");
 			return 0;
 		}
@@ -67,7 +67,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			shared
 		});
 	}, 0);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		shared,
 		tick,

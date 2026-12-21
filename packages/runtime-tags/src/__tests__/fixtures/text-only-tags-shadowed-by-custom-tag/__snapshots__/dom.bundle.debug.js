@@ -21,15 +21,15 @@ var textarea_default = /*@__PURE__*/ _template("__tests__/tags/textarea.marko", 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<button>inc</button>${_w0}${_w1}`)($template$2, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => ` b/${_w0}&/${_w1}&`)("D%l", "D%l");
-const $textarea_content__n = /*@__PURE__*/ _closure_get("n/4", ($scope) => _text($scope["#text/0"], $scope._.n), 0, "__tests__/template.marko_2_n#0:3/subscribe");
+const $textarea_content__n = /*@__PURE__*/ _closure_get("n/4", ($scope) => _text($scope["#text/0"], $scope._.n), 0, "__tests__/template.marko/subscribe/n#4");
 const $textarea_content__setup = $textarea_content__n;
-const $textarea_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "textarea <!>", "b%", $textarea_content__setup);
-const $title_content__n = /*@__PURE__*/ _closure_get("n/4", ($scope) => _text($scope["#text/0"], $scope._.n), 0, "__tests__/template.marko_1_n#0:3/subscribe");
+const $textarea_content = /*@__PURE__*/ _content("__tests__/template.marko/content#3", "textarea <!>", "b%", $textarea_content__setup);
+const $title_content__n = /*@__PURE__*/ _closure_get("n/4", ($scope) => _text($scope["#text/0"], $scope._.n), 0, "__tests__/template.marko/subscribe/n#2");
 const $title_content__setup = $title_content__n;
-const $title_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "title <!>", "b%", $title_content__setup);
+const $title_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "title <!>", "b%", $title_content__setup);
 const $n__closure = /*@__PURE__*/ _closure($title_content__n, $textarea_content__n);
 const $n = /*@__PURE__*/ _let("n/3", $n__closure);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

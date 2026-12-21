@@ -13,7 +13,7 @@ const $template = "<button>x</button><!><!>";
 const $walks = " b%c";
 const $if_content__field = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $input_content($scope["#childScope/0"], $scope._.field));
 const $if_content__setup = $if_content__field;
-const $Field_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", ($scope) => _text($scope["#text/2"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:4/subscribe");
+const $Field_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", ($scope) => _text($scope["#text/2"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#2");
 const $Field_content__uid = ($scope, uid) => {
 	_attr($scope["#input/0"], "id", uid);
 	_attr($scope["#label/1"], "for", uid);
@@ -22,14 +22,14 @@ const $Field_content__setup = ($scope) => {
 	$Field_content__input_label($scope);
 	$Field_content__uid($scope, _id($scope));
 };
-const $Field_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<input><label> </label>", " b D ", $Field_content__setup);
+const $Field_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<input><label> </label>", " b D ", $Field_content__setup);
 const $if = /*@__PURE__*/ _if("#text/1", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D%l"), $if_content__setup);
 const $field = /*@__PURE__*/ _let("field/6", ($scope) => {
 	$if($scope, $scope.field ? 0 : 1);
 	$if_content__field($scope);
 });
 const $Field = $field;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$field($scope, undefined);
 }));
 function $setup($scope) {

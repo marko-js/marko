@@ -5,7 +5,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	let shared = input.shared;
 	let count = 0;
 	_html(`<button${_attr_class(input.label)}>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "#text/2", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: input.label,
 		shared,
@@ -40,7 +40,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_4*content");
+	}, void 0, "__tests__/template.marko/content#0");
 	_await($scope0_id, "#text/1", resolveAfter("streamed", 2), (label) => {
 		const $scope3_id = _scope_id();
 		$Child_withLoadAssets({

@@ -14,7 +14,7 @@ const $callNullary2 = /*@__PURE__*/ _const("callNullary");
 const $nullary2 = /*@__PURE__*/ _const("nullary", ($scope) => _debug_assert_hoist($scope.nullary));
 const $callDefaulted2 = /*@__PURE__*/ _const("callDefaulted");
 const $defaulted2 = /*@__PURE__*/ _const("defaulted", ($scope) => _debug_assert_hoist($scope.defaulted));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#8", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$scope.first();
 	});
@@ -65,12 +65,12 @@ const $callDefaulted = ($scope) => () => {
 function $defaulted(a, b = "def") {
 	return a + ":" + b;
 }
-_resumed["__tests__/template.marko_0/first"] = $first;
-_resumed["__tests__/template.marko_0/second"] = $second;
-_resumed["__tests__/template.marko_0/viaAlias"] = $viaAlias;
-_resumed["__tests__/template.marko_0/third"] = $third;
-_resumed["__tests__/template.marko_0/callNullary"] = $callNullary;
-_resumed["__tests__/template.marko_0/nullary"] = $nullary;
-_resumed["__tests__/template.marko_0/callDefaulted"] = $callDefaulted;
-_resumed["__tests__/template.marko_0/defaulted"] = $defaulted;
+_resumed["__tests__/template.marko/fn/$first#0"] = $first;
+_resumed["__tests__/template.marko/fn/$second#1"] = $second;
+_resumed["__tests__/template.marko/fn/$viaAlias#2"] = $viaAlias;
+_resumed["__tests__/template.marko/fn/$third#3"] = $third;
+_resumed["__tests__/template.marko/fn/$callNullary#4"] = $callNullary;
+_resumed["__tests__/template.marko/fn/$nullary#5"] = $nullary;
+_resumed["__tests__/template.marko/fn/$callDefaulted#6"] = $callDefaulted;
+_resumed["__tests__/template.marko/fn/$defaulted#7"] = $defaulted;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

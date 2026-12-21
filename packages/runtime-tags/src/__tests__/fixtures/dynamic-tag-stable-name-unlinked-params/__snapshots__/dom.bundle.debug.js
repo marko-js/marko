@@ -10,8 +10,8 @@ const $Box_content__$params = ($scope, $params2) => {
 	$Box_content__content($scope, $params2[0].content);
 };
 const $Box_content__content = /*@__PURE__*/ _const("content", $if_content__content);
-const $Box_content = _content_resume("__tests__/template.marko_2*content", "<!><!><!>", "b%", 0, $Box_content__$params);
-const $Row_content = _content_resume("__tests__/template.marko_1*content", "<b>R</b>");
+const $Box_content = _content_resume("__tests__/template.marko/content#1", "<!><!><!>", "b%", 0, $Box_content__$params);
+const $Row_content = _content_resume("__tests__/template.marko/content#0", "<b>R</b>");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $input_show__OR__Row__OR__Tag = /*@__PURE__*/ _or(6, ($scope) => $dynamicTag($scope, $scope.Box, ($_) => ({
 	show: $scope.input_show,

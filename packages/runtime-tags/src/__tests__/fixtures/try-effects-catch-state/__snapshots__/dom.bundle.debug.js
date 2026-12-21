@@ -2,15 +2,15 @@
 const $template = "<div></div><!><!>";
 const $walks = " b%c";
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", " ", " ", 0, $catch_content__$params);
-const $try_content__clickCount__script = _script("__tests__/template.marko_1_clickCount#0:2", ($scope) => _debug_el_read($scope._["#div/0"]).textContent = $scope._.clickCount);
+const $catch_content = _content_resume("__tests__/template.marko/content#3", " ", " ", 0, $catch_content__$params);
+const $try_content__clickCount__script = _script("__tests__/template.marko/effect/clickCount#0", ($scope) => _debug_el_read($scope._["#div/0"]).textContent = $scope._.clickCount);
 const $try_content__clickCount = /*@__PURE__*/ _closure_get("clickCount/3", ($scope) => {
 	_text($scope["#text/1"], (() => {
 		if ($scope._.clickCount > 1) throw new Error("ERROR!");
 	})());
 	$try_content__clickCount__script($scope);
-}, 0, "__tests__/template.marko_1_clickCount#0:2/subscribe");
-const $try_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+}, 0, "__tests__/template.marko/subscribe/clickCount#2");
+const $try_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$clickCount($scope._, +$scope._.clickCount + 1);
 }));
 const $try_content__setup = ($scope) => {

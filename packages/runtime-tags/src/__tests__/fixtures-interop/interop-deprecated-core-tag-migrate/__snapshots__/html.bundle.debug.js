@@ -4,8 +4,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button id=inc>inc</button>${_el_mark($scope0_id, "#button/0")}<div id=out></div>`);
-	_script($scope0_id, "__tests__/template.marko_0_greeting#3_count#4");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect/greeting+count#0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		greeting: input.greeting,
 		count

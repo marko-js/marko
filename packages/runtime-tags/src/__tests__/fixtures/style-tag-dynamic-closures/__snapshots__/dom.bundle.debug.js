@@ -31,17 +31,17 @@ const $Box_content__template = "<style></style><div class=box></div>";
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<!><!><!><!>${_w0}${_w1}<!>`)($template$2, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => `b%b%b%b/${_w0}&/${_w1}&b`)("b%c", "b%c");
 const $item_content__setup = ($scope) => _style_shell($scope, "#style/0");
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_6*content", "<style></style><div class=item></div>", " ", $item_content__setup), { color: ($scope) => _style_rule_item($scope["#style/0"], "--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bstyle-19tag-19dynamic-19closures-1btemplate-1amarko_4", $scope.color) });
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#3", "<style></style><div class=item></div>", " ", $item_content__setup), { color: ($scope) => _style_rule_item($scope["#style/0"], "--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bstyle-19tag-19dynamic-19closures-1btemplate-1amarko_4", $scope.color) });
 const $Box_content__setup = ($scope) => _style_shell($scope, "#style/0");
 const $Box_content__color = /*@__PURE__*/ _const("color", ($scope) => _style_rule_item($scope["#style/0"], "--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bstyle-19tag-19dynamic-19closures-1btemplate-1amarko_0", $scope.color));
 const $Box_content__$params = ($scope, $params2) => $Box_content__$temp($scope, $params2[0]);
 const $Box_content__$temp = ($scope, $temp) => $Box_content__color($scope, $temp.color);
-const $reveal_content__input_color = /*@__PURE__*/ _closure_get("input_color/13", ($scope) => _style_rule_item($scope["#style/0"], "--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bstyle-19tag-19dynamic-19closures-1btemplate-1amarko_3", $scope._.input_color), 0, "__tests__/template.marko_4_input_color#0:8/subscribe");
+const $reveal_content__input_color = /*@__PURE__*/ _closure_get("input_color/13", ($scope) => _style_rule_item($scope["#style/0"], "--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bstyle-19tag-19dynamic-19closures-1btemplate-1amarko_3", $scope._.input_color), 0, "__tests__/template.marko/subscribe/input_color#1");
 const $reveal_content__setup = ($scope) => {
 	$reveal_content__input_color($scope);
 	_style_shell($scope, "#style/0");
 };
-const $reveal_content = _content_resume("__tests__/template.marko_4*content", "<style></style><div class=content></div>", " ", $reveal_content__setup);
+const $reveal_content = _content_resume("__tests__/template.marko/content#0", "<style></style><div class=content></div>", " ", $reveal_content__setup);
 const $if_content__input_color = /*@__PURE__*/ _if_closure("#text/2", 0, ($scope) => $Box_content__color($scope["#childScope/0"], $scope._.input_color));
 const $if_content__setup = ($scope) => {
 	$if_content__input_color._($scope);

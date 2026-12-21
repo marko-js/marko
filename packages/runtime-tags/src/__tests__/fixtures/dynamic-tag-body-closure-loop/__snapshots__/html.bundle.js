@@ -32,15 +32,15 @@ var heading_default = _template("c", (input) => {
 	const $input_type__closures = /* @__PURE__ */ new Set();
 	_set_scope_reason($wg__input_n << 1);
 	let $item;
-	forUntil(input.n, 0, 1, (i) => $item = attrTags($item, { content: _content("c4", () => {
+	forUntil(input.n, 0, 1, (i) => $item = attrTags($item, { content: _content("c0", () => {
 		const $scope1_reason = _scope_reason(), $wg__i = _write_guard($scope1_reason, 0), $wi__i = _write_if($scope1_reason, 0);
 		const $scope1_id = _scope_id();
 		const $item_content__i__closures = /* @__PURE__ */ new Set();
-		_dynamic_tag($scope1_id, "a", input.type, {}, _content_resume("c0", () => {
+		_dynamic_tag($scope1_id, "a", input.type, {}, _content_resume("c2", () => {
 			const $scope2_id = _scope_id();
 			_scope_reason();
 			_html(`item ${_text_mark($scope2_id, "a", i, $wg__i * 2)} of ${_text_mark($scope2_id, "b", input.n, $wg__input_n * 2)}`);
-			($wi__input_n__OR__input_type || $wi__i) && _subscribe($wi__i && $item_content__i__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c1", $wg__input_n || $wg__i), "c2", $wg__input_n || $wg__i);
+			($wi__input_n__OR__input_type || $wi__i) && _subscribe($wi__i && $item_content__i__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c3", $wg__input_n || $wg__i), "c4", $wg__input_n || $wg__i);
 		}, $scope1_id, ($scope) => [{ d: input.n }, {
 			b: i,
 			_: $scope($scope0_id)
@@ -49,7 +49,7 @@ var heading_default = _template("c", (input) => {
 			b: $wi__input_type && i,
 			_: $wi__input_n__OR__input_type && _scope_with_id($scope0_id),
 			h: $wi__i && $item_content__i__closures
-		}), "c3", $wg__input_type);
+		}), "c1", $wg__input_type);
 	}, $scope0_id) }));
 	const $childScope = _peek_scope_id();
 	list_default({ item: $item });

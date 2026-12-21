@@ -7,7 +7,7 @@ const $input_item = ($scope, input_item) => $for($scope, [input_item]);
 // template.marko
 const $if_content__aa = /*@__PURE__*/ _if_closure(2, 0, ($scope) => _text($scope.a, $scope._.d));
 const $item_content__if = /*@__PURE__*/ _if(2, "<span> </span>", "D ", $if_content__aa);
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a0", "<p><!>:<!></p><!><!>", "D%c%l%", /* @__PURE__ */ _closure_get(5, ($scope) => $item_content__if($scope, $scope._.d ? 0 : 1))), {
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a1", "<p><!>:<!></p><!><!>", "D%c%l%", /* @__PURE__ */ _closure_get(5, ($scope) => $item_content__if($scope, $scope._.d ? 0 : 1))), {
 	3($scope) {
 		_text($scope.b, $scope.d);
 		$if_content__aa($scope);
@@ -22,6 +22,6 @@ const $items = /*@__PURE__*/ _let(4, ($scope) => {
 	}) }));
 	$input_item($scope.b, $item);
 });
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$items($scope, $scope.e.map((it) => ({ a: (it.a || "y") + "!" })));
 }));

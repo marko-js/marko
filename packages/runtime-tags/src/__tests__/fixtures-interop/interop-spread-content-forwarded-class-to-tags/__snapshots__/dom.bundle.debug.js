@@ -3,7 +3,7 @@ var import_vdom = require_vdom();
 const $template$1 = "<div></div>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $input__script = _script("__tests__/components/tags-spread.marko_0_input#2", ($scope) => _attrs_script($scope, "#div/0"));
+const $input__script = _script("__tests__/components/tags-spread.marko/effect/input#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $input$1 = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs_content($scope, "#div/0", $scope.input);
 	$input__script($scope);

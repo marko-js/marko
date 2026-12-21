@@ -2,7 +2,7 @@
 const $content$1 = (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_depth = _write_guard($scope0_reason, 0), $wi__input_depth = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Level = { content: _content("__tests__/tags/countdown.marko_2*content", ({ depth }) => {
+	const Level = { content: _content("__tests__/tags/countdown.marko/content#0", ({ depth }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason(), $wg__depth = _write_guard($scope2_reason, 0);
 		_html(`<span>${_text_mark($scope2_id, "#text/0", depth, $wg__depth)}</span>`);
@@ -32,7 +32,7 @@ var countdown_default = _template("__tests__/tags/countdown.marko", $content$1);
 const $content = (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_depth = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Level = { content: _content("__tests__/tags/countdown-buttons.marko_2*content", ({ depth }) => {
+	const Level = { content: _content("__tests__/tags/countdown-buttons.marko/content#1", ({ depth }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_set_scope_reason(_write_guard($scope2_reason, 0) << 1);
@@ -54,7 +54,7 @@ const $content = (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/2", $wg__input_depth, $wg__input_depth);
-	_script($scope0_id, "__tests__/tags/countdown-buttons.marko_0");
+	_script($scope0_id, "__tests__/tags/countdown-buttons.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/tags/countdown-buttons.marko", 0);
 };
 var countdown_buttons_default = _template("__tests__/tags/countdown-buttons.marko", $content);

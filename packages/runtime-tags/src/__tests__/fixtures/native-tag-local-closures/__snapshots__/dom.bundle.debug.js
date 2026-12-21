@@ -3,8 +3,8 @@ const $Child_content__walks = "b%c";
 const $Child_content__template = "<!><!><!>";
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button>Add</button>`)($Child_content__template);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)($Child_content__walks);
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_3*content", " ", " "), { i: ($scope) => _text($scope["#text/0"], $scope.i) });
-const $for_content__item__script = _script("__tests__/template.marko_2_item#2", ($scope) => _attrs_script($scope, "#div/0"));
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#3", " ", " "), { i: ($scope) => _text($scope["#text/0"], $scope.i) });
+const $for_content__item__script = _script("__tests__/template.marko/effect/item#2", ($scope) => _attrs_script($scope, "#div/0"));
 const $for_content__item = /*@__PURE__*/ _const("item", ($scope) => {
 	_attrs_content($scope, "#div/0", $scope.item);
 	$for_content__item__script($scope);
@@ -19,7 +19,7 @@ const $size = /*@__PURE__*/ _let("size/2", ($scope) => {
 	forUntil($scope.size, 0, 1, (i) => $item = attrTags($item, { content: $item_content($scope, { i }) }));
 	$Child_content__input_item($scope["#childScope/0"], $item);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$size($scope, +$scope.size + 1);
 }));
 function $setup($scope) {

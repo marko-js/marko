@@ -8,7 +8,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (clickCount < 3) {
 			const $scope1_id = _scope_id();
 			_html(`<button>${_text_mark($scope1_id, "#text/1", clickCount)}</button>${_el_mark($scope1_id, "#button/0")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#0");
 			_scope($scope1_id, {}, "__tests__/template.marko", "3:4");
 			return 0;
 		} else {

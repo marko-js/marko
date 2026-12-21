@@ -8,7 +8,7 @@ var first_default = /*@__PURE__*/ _template("__tests__/first.marko", $template, 
 const $template = "<button class=count> </button>";
 const $walks = " D l";
 const $count = /*@__PURE__*/ _let("count/2", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/second.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/second.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -27,7 +27,7 @@ let $load_Second_setup = /*@__PURE__*/ _load_setup(/*@__PURE__*/ $load_Second_tr
 const $if_content__setup = ($scope) => $load_Second_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 const $if = /*@__PURE__*/ _if("#text/5", "<!><!><!>", "b%/&", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/6", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

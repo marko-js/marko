@@ -16,7 +16,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
 const $child_content__$params = ($scope, $params2) => _text($scope["#text/0"], $params2[0]);
-const $child_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", " ", " ", 0, $child_content__$params);
+const $child_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", " ", " ", 0, $child_content__$params);
 function $setup($scope) {
 	$input_content($scope["#childScope/0"], $child_content($scope));
 	$input_value($scope["#childScope/0"], "Hi");

@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<button>inc</button><input><input><input>";
 const $walks = " b b b b";
-const $v__OR__rest__script = _script("__tests__/template.marko_0_v#4_rest#5", ($scope) => {
+const $v__OR__rest__script = _script("__tests__/template.marko/effect/v+rest#3", ($scope) => {
 	_attrs_script($scope, "#input/1");
 	_attrs_script($scope, "#input/2");
 });
@@ -20,7 +20,7 @@ const $v = /*@__PURE__*/ _let("v/4", ($scope) => {
 	_attr_input_value($scope, "#input/3", $scope.v, $valueChange($scope));
 	$v__OR__rest($scope);
 });
-const $rest__script = _script("__tests__/template.marko_0_rest#5", ($scope) => _attrs_script($scope, "#input/3"));
+const $rest__script = _script("__tests__/template.marko/effect/rest#1", ($scope) => _attrs_script($scope, "#input/3"));
 const $rest = /*@__PURE__*/ _const("rest", ($scope) => {
 	_attrs_partial($scope, "#input/3", $scope.rest, {
 		value: 1,
@@ -29,7 +29,7 @@ const $rest = /*@__PURE__*/ _const("rest", ($scope) => {
 	$v__OR__rest($scope);
 	$rest__script($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$v($scope, $scope.v + "!");
 	});
@@ -41,5 +41,5 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 const $valueChange = ($scope) => (_new_v) => $v($scope, _new_v);
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

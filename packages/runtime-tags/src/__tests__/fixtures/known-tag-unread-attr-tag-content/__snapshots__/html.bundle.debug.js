@@ -22,7 +22,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(34);
 	let $item;
 	if (n) {
-		$item = attrTag({ content: _content("__tests__/template.marko_7*content", () => {
+		$item = attrTag({ content: _content("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope7_id = _scope_id();
 			_html("item");
@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	});
 	static_child_default({});
 	_html(`<button class=inc>inc</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/0": _existing_scope($childScope)

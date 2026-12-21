@@ -24,7 +24,7 @@ var template_default = _template("a", (input) => {
 				_html(`<p>${_text_mark($scope5_id, "a", v, $wg__input_rows)}</p>`);
 				$wi__input_rows && _scope($scope5_id, {});
 			}, $wg__input_rows);
-			$wi__input_rows && _subscribe($for_content__row_promise__closures, _scope($scope4_id, { _: _scope_with_id($scope1_id) }), "a0", 0);
+			$wi__input_rows && _subscribe($for_content__row_promise__closures, _scope($scope4_id, { _: _scope_with_id($scope1_id) }), "a2", 0);
 			$wi__input_rows && _resume_branch($scope4_id);
 		}, () => {
 			_scope_reason();
@@ -47,7 +47,7 @@ var template_default = _template("a", (input) => {
 				_: _scope_with_id($scope1_id),
 				a: _write_if($scope3_reason, 0) && _existing_scope($childScope)
 			});
-		}, "a1", "a2");
+		}, "a0", "a1");
 		_scope($scope1_id, {
 			M: row?.key,
 			_: _scope_with_id($scope0_id),

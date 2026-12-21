@@ -3,7 +3,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	const $Item_content__subscribers = new Set();
-	const Item = { content: _content("__tests__/template.marko_1*content", () => {
+	const Item = { content: _content("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<span>x</span>${_el_mark($scope1_id, "#span/0")}`);
@@ -24,8 +24,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope4_id = _scope_id();
 			_html(`caught ${_text_mark($scope4_id, "#text/0", err.message, _write_guard($scope4_reason, 0) * 2)}`);
 			_write_if($scope4_reason, 0) && _scope($scope4_id, {}, "__tests__/template.marko", "11:6");
-		}, 0, "__tests__/template.marko_4*content");
+		}, 0, "__tests__/template.marko/content#2");
 	}, 0);
-	_script($scope0_id, "__tests__/template.marko_0", 0);
+	_script($scope0_id, "__tests__/template.marko/effect#0", 0);
 	_scope($scope0_id, { "ClosureScopes:1": $Item_content__subscribers }, "__tests__/template.marko", 0);
 }, 1);

@@ -32,11 +32,11 @@ var parent_default = _template("b", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("loading");
-		}, void 0, "b0");
+		}, void 0, "b2");
 		_script($scope1_id, "b1");
 		_scope($scope1_id, { g: second });
 	});
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, { e: first });
 });
 

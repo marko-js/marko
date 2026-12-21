@@ -19,7 +19,7 @@ const $setup = ($_) => {};
 const $if_content__a__OR__c = /*@__PURE__*/ _or(5, ($scope) => _text($scope["#text/0"], $scope.a + $scope.c));
 const $if_content__a = /*@__PURE__*/ _let("a/2", $if_content__a__OR__c);
 const $if_content__input_x = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__a($scope, $scope._.input_x));
-const $if_content__setup__script = _script("__tests__/tags/view.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $if_content__setup__script = _script("__tests__/tags/view.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$if_content__a($scope, +$scope.a + 1);
 }));
 const $if_content__setup = ($scope) => {

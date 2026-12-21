@@ -5,7 +5,7 @@ const $for_content__$params = ($scope, x) => _text($scope["#text/0"], x);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#table/0", "<div> </div>", "D ", 0, $for_content__$params);
 const $list = /*@__PURE__*/ _let("list/4", ($scope) => $for($scope, [$scope.list]));
 const $count = /*@__PURE__*/ _let("count/5", ($scope) => _text($scope["#text/2"], $scope.count));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$count($scope, +$scope.count + 1);
 	});

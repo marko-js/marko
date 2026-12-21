@@ -43,7 +43,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		row: attrTags(attrTag({ x: 1 }), { x: 2 }),
 		other: attrTag({ y: 1 })
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		cond,
 		"#childScope/1": _existing_scope($childScope)

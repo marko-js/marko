@@ -3,7 +3,7 @@ var c2_default = _template("__tests__/tags/c2.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = new Set();
-	const D = { content: _content("__tests__/tags/c2.marko_1*content", ({ depth }) => {
+	const D = { content: _content("__tests__/tags/c2.marko/content#0", ({ depth }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_dynamic_tag($scope1_id, "#text/0", input.content, [depth], 0, 1, $wg__input_content);
@@ -18,7 +18,7 @@ var c2_default = _template("__tests__/tags/c2.marko", (input) => {
 		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, {
 			depth,
 			_: _scope_with_id($scope0_id)
-		}, "__tests__/tags/c2.marko", "1:2", { depth: "1:13" }), "__tests__/tags/c2.marko_1_input_content#0:3/subscribe", $wg__input_content);
+		}, "__tests__/tags/c2.marko", "1:2", { depth: "1:13" }), "__tests__/tags/c2.marko/subscribe/input_content#1", $wg__input_content);
 	}, $scope0_id) };
 	D.content({ depth: 1 });
 	$wi__input_content && _scope($scope0_id, { "ClosureScopes:input_content/4": $input_content__closures }, "__tests__/tags/c2.marko", 0, { input_content: ["input.content"] });
@@ -28,7 +28,7 @@ var c2_default = _template("__tests__/tags/c2.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	c2_default({ content: _content("__tests__/template.marko_1*content", (p) => {
+	c2_default({ content: _content("__tests__/template.marko/content#0", (p) => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(_text_mark($scope1_id, "#text/0", p, _write_guard($scope1_reason, 0) * 2));

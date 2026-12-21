@@ -6,7 +6,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let value = 1;
 	let x = value;
 	_html(`<button id=or>or</button>${_el_mark($scope0_id, "#button/0")}<button id=and>and</button>${_el_mark($scope0_id, "#button/1")}<button id=nullish>nullish</button>${_el_mark($scope0_id, "#button/2")}<div>value=${_text_mark($scope0_id, "#text/3", value, 2)} changes=${_text_mark($scope0_id, "#text/4", changes, 2)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		changes,
 		value,
@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		"TagVariableChange:x": _resume_scoped(function(v) {
 			value = v;
 			changes++;
-		}, "__tests__/template.marko_0/valueChange", $scope0_id) || void 0
+		}, "__tests__/template.marko/fn/$valueChange#0", $scope0_id) || void 0
 	}, "__tests__/template.marko", 0, {
 		changes: "1:6",
 		value: "2:6",

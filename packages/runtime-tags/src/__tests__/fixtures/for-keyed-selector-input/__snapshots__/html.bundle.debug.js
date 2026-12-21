@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_: _scope_with_id($scope0_id)
 		}, "__tests__/template.marko", "4:4", { "#LoopKey": ["row.id", "4:8"] });
 	}, "id", $scope0_id, "#ul/1", 1, $wg__input_rows, $wg__input_rows, "</ul>", 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_selected: ($wg__input_rows || $rendered) && input.selected,
 		enabled

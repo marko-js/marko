@@ -20,16 +20,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	let n = 0;
-	const low = _resume_scoped(() => "l" + input.title, "__tests__/template.marko_0/low", $scope0_id);
+	const low = _resume_scoped(() => "l" + input.title, "__tests__/template.marko/fn/$low#0", $scope0_id);
 	_set_scope_reason(162 | _write_guard($scope0_reason, 0) << 3);
 	const $childScope = _peek_scope_id();
 	label_view_default({
-		a: _resume_scoped(() => "x" + n, "__tests__/template.marko_0/a", $scope0_id),
+		a: _resume_scoped(() => "x" + n, "__tests__/template.marko/fn/$a#1", $scope0_id),
 		b: low,
 		flag: false
 	});
 	_html(`<button>more</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#2");
 	_scope($scope0_id, {
 		input_title: input.title,
 		n,

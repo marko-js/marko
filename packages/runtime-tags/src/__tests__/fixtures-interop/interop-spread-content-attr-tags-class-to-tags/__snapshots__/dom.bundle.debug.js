@@ -4,7 +4,7 @@ var import_attr_tag = require_attr_tag();
 const $template = "<section></section>";
 const $walks = " b";
 const $setup = ($_) => {};
-const $for_content__item__script = _script("__tests__/components/tags-list.marko_1_item#2", ($scope) => _attrs_script($scope, "#div/0"));
+const $for_content__item__script = _script("__tests__/components/tags-list.marko/effect/item#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $for_content__item = /*@__PURE__*/ _const("item", ($scope) => {
 	_attrs_content($scope, "#div/0", $scope.item);
 	$for_content__item__script($scope);

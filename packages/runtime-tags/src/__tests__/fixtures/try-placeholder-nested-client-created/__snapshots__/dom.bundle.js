@@ -1,7 +1,7 @@
 // template.marko
 const $await_content2__$params = ($scope, y) => _text($scope.a, y);
 const $await_content__$params = ($scope, x) => _text($scope.a, x);
-const $placeholder_content2 = _content("a0", "<u>inner loading</u>");
+const $placeholder_content2 = _content("a2", "<u>inner loading</u>");
 const $await_content = /*@__PURE__*/ _await_content(0, "<span> </span>", "D ");
 const $try_content2__await_promise = /*@__PURE__*/ _await_promise(0, $await_content__$params);
 const $try_content2__setup = ($scope) => {
@@ -19,6 +19,6 @@ const $try_content__setup = ($scope) => {
 };
 const $if = /*@__PURE__*/ _if(1, "<!><!><!>", "b%", /* @__PURE__ */ _try(0, "<!><!><!><!>", "b%b%", $try_content__setup, $placeholder_content));
 const $show = /*@__PURE__*/ _let(2, ($scope) => $if($scope, $scope.c ? 0 : 1));
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$show($scope, true);
 }));

@@ -29,10 +29,10 @@ function $setup($scope) {
 	$clickOnceCount($scope, 0);
 	$clickTwiceCount($scope, 0);
 }
-const $onClickOnce2__script = _script("__tests__/template.marko_0_onClickOnce#9", ($scope) => _on($scope["#button/2"], "click", $scope.onClickOnce));
-const $onClickOnce2 = _var_resume("__tests__/template.marko_0_onClickOnce#9/var", /*@__PURE__*/ _const("onClickOnce", $onClickOnce2__script));
-const $onClickTwice2__script = _script("__tests__/template.marko_0_onClickTwice#11", ($scope) => _on($scope["#button/6"], "click", $scope.onClickTwice));
-const $onClickTwice2 = _var_resume("__tests__/template.marko_0_onClickTwice#11/var", /*@__PURE__*/ _const("onClickTwice", $onClickTwice2__script));
+const $onClickOnce2__script = _script("__tests__/template.marko/effect/onClickOnce#7", ($scope) => _on($scope["#button/2"], "click", $scope.onClickOnce));
+const $onClickOnce2 = _var_resume("__tests__/template.marko/var/onClickOnce#4", /*@__PURE__*/ _const("onClickOnce", $onClickOnce2__script));
+const $onClickTwice2__script = _script("__tests__/template.marko/effect/onClickTwice#6", ($scope) => _on($scope["#button/6"], "click", $scope.onClickTwice));
+const $onClickTwice2 = _var_resume("__tests__/template.marko/var/onClickTwice#5", /*@__PURE__*/ _const("onClickTwice", $onClickTwice2__script));
 const $_return2 = ($scope) => function() {
 	if ($scope.call) {
 		$Twice_content__call($scope, +$scope.call - 1);
@@ -51,8 +51,8 @@ const $onClickOnce = ($scope) => function() {
 const $onClickTwice = ($scope) => function() {
 	$clickTwiceCount($scope, +$scope.clickTwiceCount + 1);
 };
-_resumed["__tests__/template.marko_2/_return2"] = $_return2;
-_resumed["__tests__/template.marko_1/_return"] = $_return;
-_resumed["__tests__/template.marko_0/onClickOnce"] = $onClickOnce;
-_resumed["__tests__/template.marko_0/onClickTwice"] = $onClickTwice;
+_resumed["__tests__/template.marko/fn/$_return2#2"] = $_return2;
+_resumed["__tests__/template.marko/fn/$_return#0"] = $_return;
+_resumed["__tests__/template.marko/fn/$onClickOnce#1"] = $onClickOnce;
+_resumed["__tests__/template.marko/fn/$onClickTwice#3"] = $onClickTwice;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

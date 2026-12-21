@@ -25,12 +25,12 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	let count = my_let_default({ value: 0 });
 	_var($scope0_id, "b", $childScope, "a0");
-	my_tag_default({ content: _content("a3", () => {
+	my_tag_default({ content: _content("a1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<button>${_text_mark($scope1_id, "b", count)}</button>${_el_mark($scope1_id, "a")}`);
-		_script($scope1_id, "a1");
-		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
+		_script($scope1_id, "a2");
+		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a3");
 	}, $scope0_id) });
 	_scope($scope0_id, {
 		d: count,

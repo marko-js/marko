@@ -25,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		value: count,
 		onIncrement: _resume_scoped(function() {
 			count++;
-		}, "__tests__/template.marko_0/onIncrement", $scope0_id)
+		}, "__tests__/template.marko/fn/$onIncrement#0", $scope0_id)
 	});
 	_html(`<div id=tags-api>${_text_mark($scope0_id, "#text/1", count)}</div>`);
 	_scope($scope0_id, { count }, "__tests__/template.marko", 0, { count: "1:6" });

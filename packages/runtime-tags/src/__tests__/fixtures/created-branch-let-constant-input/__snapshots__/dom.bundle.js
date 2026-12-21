@@ -9,5 +9,5 @@ const $if_content__setup__script = _script("c0", ($scope) => _on($scope.a, "clic
 }));
 
 // template.marko
-const $outer_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "a0");
-const $outer_content = _content("a1", "<em>static <!></em>", "Db%", $outer_content__input_label);
+const $outer_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "a1");
+const $outer_content = _content("a0", "<em>static <!></em>", "Db%", $outer_content__input_label);

@@ -6,7 +6,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 		throw new Error("getter failed");
 	} };
 	_html(`<button>x</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, { obj }, "__tests__/child.marko", 0, { obj: "1:8" });
 });
 
@@ -24,5 +24,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope2_id = _scope_id();
 		_html(`caught ${_text_mark($scope2_id, "#text/0", err.message, _write_guard($scope2_reason, 0) * 2)}`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {}, "__tests__/template.marko", "5:4");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko/content#0");
 }, 1);

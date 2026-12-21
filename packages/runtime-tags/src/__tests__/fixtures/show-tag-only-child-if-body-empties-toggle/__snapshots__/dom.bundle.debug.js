@@ -7,7 +7,7 @@ const $n = /*@__PURE__*/ _let("n/3", ($scope) => {
 	$if($scope, $scope.n === 0 ? 0 : 1);
 	$show($scope, $scope.n !== 2);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, ($scope.n + 1) % 3);
 }));
 function $setup($scope) {

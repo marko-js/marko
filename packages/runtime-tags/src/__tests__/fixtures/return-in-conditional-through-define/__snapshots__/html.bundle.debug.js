@@ -10,7 +10,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Wrapper = { content: _content("__tests__/template.marko_1*content", (input) => {
+	const Wrapper = { content: _content("__tests__/template.marko/content#1", (input) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		const $return = input.value;
@@ -28,6 +28,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, 1, 0, 0, 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { open }, "__tests__/template.marko", 0, { open: "5:6" });
 }, 1);

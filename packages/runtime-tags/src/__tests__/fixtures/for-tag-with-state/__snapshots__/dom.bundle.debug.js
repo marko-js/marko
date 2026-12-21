@@ -8,7 +8,7 @@ const $for_content__$params = ($scope, val) => _text($scope["#text/1"], val);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<div><!>: <!></div>", "D%c%", $for_content__setup, $for_content__$params);
 const $for2 = /*@__PURE__*/ _for_of_unkeyed("#text/1", "<div><!>: <!></div>", "D%c%", $for_content2__setup, $for_content2__$params);
 const $arrB = /*@__PURE__*/ _let("arrB/3", ($scope) => $for2($scope, [$scope.arrB]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => $arrB($scope, [1, 2]));
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => $arrB($scope, [1, 2]));
 function $setup($scope) {
 	$for($scope, [[
 		1,

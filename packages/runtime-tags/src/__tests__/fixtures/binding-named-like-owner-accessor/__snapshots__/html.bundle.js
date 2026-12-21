@@ -11,11 +11,11 @@ var template_default = _template("a", (input) => {
 			if (_) {
 				const $scope2_id = _scope_id();
 				_html(`<span>${_text_mark($scope2_id, "a", _ + count)}</span>`);
-				_subscribe($count__closures, _scope($scope2_id, {}), "a0");
+				_subscribe($count__closures, _scope($scope2_id, {}), "a1");
 				return 0;
 			}
 		}, $scope1_id, "c", 1, 1, 0, 0, 1);
-		_script($scope1_id, "a1");
+		_script($scope1_id, "a0");
 		_scope($scope1_id, {});
 	}, 0, $scope0_id, "a");
 	_if(() => {

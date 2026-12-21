@@ -11,13 +11,13 @@ function $setup$2($scope) {
 const $_return = ($scope) => function(next) {
 	$value($scope, next);
 };
-_resumed["__tests__/tags/child.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/child.marko/fn/$_return#0"] = $_return;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$2));
 
 // tags/runner/index.marko
 const $template$1 = "<button>run</button>";
 const $walks$1 = " b";
-const $setup__script$1 = _script("__tests__/tags/runner/index.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/runner/index.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input.run();
 }));
 const $setup$1 = $setup__script$1;
@@ -27,7 +27,7 @@ var runner_default = /*@__PURE__*/ _template("__tests__/tags/runner/index.marko"
 // template.marko
 const $template = "<button class=show>show</button><!><!><!>";
 const $walks = " b%b%c";
-const $if_content2__$pattern = _var_resume("__tests__/template.marko_2_$pattern2#5/var", ($scope, $pattern2) => {
+const $if_content2__$pattern = _var_resume("__tests__/template.marko/var/$pattern2#2", ($scope, $pattern2) => {
 	$if_content2__valueChange($scope, $pattern2.valueChange);
 	$if_content2__value($scope, $pattern2.value);
 });
@@ -46,7 +46,7 @@ const $if_content2__setup = ($scope) => {
 	$setup$1($scope["#childScope/2"]);
 	_var($scope, "#childScope/0", $if_content2__$pattern);
 };
-const $if_content__$pattern = _var_resume("__tests__/template.marko_1_$pattern#5/var", ($scope, $pattern) => {
+const $if_content__$pattern = _var_resume("__tests__/template.marko/var/$pattern#1", ($scope, $pattern) => {
 	$if_content__value($scope, $pattern.value);
 	$if_content__valueChange($scope, $pattern.valueChange);
 });
@@ -71,7 +71,7 @@ const $show = /*@__PURE__*/ _let("show/3", ($scope) => {
 	$if($scope, $scope.show ? 0 : 1);
 	$if2($scope, $scope.show ? 0 : 1);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, true);
 }));
 function $setup($scope) {

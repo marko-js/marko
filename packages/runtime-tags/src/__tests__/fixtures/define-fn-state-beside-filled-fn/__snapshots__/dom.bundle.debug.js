@@ -12,7 +12,7 @@ const $Row_content__$temp = ($scope, $temp) => {
 	$Row_content__b($scope, $temp.b);
 };
 const $count = /*@__PURE__*/ _let("count/5", ($scope) => $Row_content__a($scope["#childScope/0"], $a($scope)));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -23,6 +23,6 @@ const $input_x = /*@__PURE__*/ _const("input_x", ($scope) => $Row_content__b($sc
 const $input = ($scope, input) => $input_x($scope, input.x);
 const $a = ($scope) => () => $scope.count;
 const $b = ($scope) => () => $scope.input_x;
-_resumed["__tests__/template.marko_0/a"] = $a;
-_resumed["__tests__/template.marko_0/b"] = $b;
+_resumed["__tests__/template.marko/fn/$a#0"] = $a;
+_resumed["__tests__/template.marko/fn/$b#1"] = $b;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

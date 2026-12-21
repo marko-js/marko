@@ -10,19 +10,19 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_await($scope1_id, "#text/0", resolveAfter(1, 1), (x) => {
 			const $scope2_id = _scope_id();
 			_html(`<button>${_text_mark($scope2_id, "#text/1", value)}</button>${_el_mark($scope2_id, "#button/0")}`);
-			_script($scope2_id, "__tests__/template.marko_2");
-			_subscribe($value__closures, _scope($scope2_id, {}, "__tests__/template.marko", "5:4"), "__tests__/template.marko_2_value#0:2/subscribe");
+			_script($scope2_id, "__tests__/template.marko/effect#0");
+			_subscribe($value__closures, _scope($scope2_id, {}, "__tests__/template.marko", "5:4"), "__tests__/template.marko/subscribe/value#1");
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2");
 	}, () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("loading button");
-	}, void 0, "__tests__/template.marko_3*content");
+	}, void 0, "__tests__/template.marko/content#2");
 	_await($scope0_id, "#text/1", value ? value : resolveAfter(value, 3), (v) => {
 		const $scope4_id = _scope_id();
 		_html(`<div>${_text_mark($scope4_id, "#text/0", v)}</div>`);
-		_script($scope4_id, "__tests__/template.marko_4_v#2");
+		_script($scope4_id, "__tests__/template.marko/effect/v#3");
 		_scope($scope4_id, { v }, "__tests__/template.marko", "10:2", { v: "10:8" });
 	});
 	_scope($scope0_id, {

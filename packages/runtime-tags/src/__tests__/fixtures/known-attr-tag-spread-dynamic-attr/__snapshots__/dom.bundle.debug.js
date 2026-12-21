@@ -2,7 +2,7 @@
 const $template$1 = "<div>Body</div>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $attrs__script = _script("__tests__/tags/child.marko_0_attrs#4", ($scope) => _attrs_script($scope, "#div/0"));
+const $attrs__script = _script("__tests__/tags/child.marko/effect/attrs#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $attrs = /*@__PURE__*/ _const("attrs", ($scope) => {
 	_attrs($scope, "#div/0", $scope.attrs);
 	$attrs__script($scope);
@@ -19,7 +19,7 @@ const $obj = /*@__PURE__*/ _let("obj/2", ($scope) => {
 	$obj_class($scope, $scope.obj?.class);
 });
 const $obj_class = /*@__PURE__*/ _const("obj_class");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$obj($scope, { class: $scope.obj_class + "a" });
 }));
 function $setup($scope) {

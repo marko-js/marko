@@ -12,7 +12,7 @@ const $on = /*@__PURE__*/ _let("on/5", ($scope) => {
 	_attr_class_names($scope["#div/3"], "p q", $scope.on);
 	_attr_style($scope["#div/4"], { "color ": $scope.on && "red" });
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$on($scope, !$scope.on);
 }));
 function $setup($scope) {

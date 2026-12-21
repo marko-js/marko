@@ -14,9 +14,9 @@ const $input = ($scope, input) => $input_content($scope, input.content);
 var card_default = /*@__PURE__*/ _template("a", $template, "D%l", 0, $input);
 
 // child.marko
-const $nativeaCard_content = _content("b0", "body");
+const $nativeaCard_content = _content("b1", "body");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag(1, $nativeaCard_content);
 const $native = /*@__PURE__*/ _let(2, ($scope) => $dynamicTag($scope, $scope.c ? "a" : card_default));
-const $setup__script = _script("b1", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
 	$native($scope, !$scope.c);
 }));

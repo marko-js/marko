@@ -13,13 +13,13 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			const $scope3_id = _scope_id();
 			_html(`<p>${_escape(row.key)}${_text_mark($scope3_id, "b", check(row.fail), $wg__input_rows * 2)}</p>`);
-			$wi__input_rows && _subscribe($for_content__row_fail__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_rows);
+			$wi__input_rows && _subscribe($for_content__row_fail__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }), "a1", $wg__input_rows);
 		}, void 0, () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`Unavailable ${_escape(row.key)}`);
 			_scope($scope2_id, { _: _scope_with_id($scope1_id) });
-		}, 0, "a1");
+		}, 0, "a0");
 		_scope($scope1_id, {
 			M: row?.key,
 			f: $wi__input_rows && $for_content__row_fail__closures

@@ -2,15 +2,15 @@
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
-const $if_content3__b = /*@__PURE__*/ _closure_get("b/9", ($scope) => _text($scope["#text/0"], JSON.stringify($scope._._.b)), ($scope) => $scope._._, "__tests__/tags/panel.marko_3_b#0:6/subscribe");
+const $if_content3__b = /*@__PURE__*/ _closure_get("b/9", ($scope) => _text($scope["#text/0"], JSON.stringify($scope._._.b)), ($scope) => $scope._._, "__tests__/tags/panel.marko/subscribe/b#2");
 const $if_content3__setup = $if_content3__b;
 const $if_content2__input_a__OR__b = /*@__PURE__*/ _or(1, ($scope) => _text($scope["#text/0"], $scope._._.input_a + ":" + JSON.stringify($scope._._.b)));
-const $if_content2__input_a = /*@__PURE__*/ _closure_get("input_a/8", $if_content2__input_a__OR__b, ($scope) => $scope._._, "__tests__/tags/panel.marko_2_input_a#0:5/subscribe");
+const $if_content2__input_a = /*@__PURE__*/ _closure_get("input_a/8", $if_content2__input_a__OR__b, ($scope) => $scope._._, "__tests__/tags/panel.marko/subscribe/input_a#0");
 const $if_content2__setup = ($scope) => {
 	$if_content2__input_a($scope);
 	$if_content2__b($scope);
 };
-const $if_content2__b = /*@__PURE__*/ _closure_get("b/9", $if_content2__input_a__OR__b, ($scope) => $scope._._, "__tests__/tags/panel.marko_2_b#0:6/subscribe");
+const $if_content2__b = /*@__PURE__*/ _closure_get("b/9", $if_content2__input_a__OR__b, ($scope) => $scope._._, "__tests__/tags/panel.marko/subscribe/b#1");
 const $if_content__if = /*@__PURE__*/ _if("#div/0", "<em> </em>", "D ", $if_content3__setup);
 const $if_content__if2 = /*@__PURE__*/ _if("#span/1", "<i> </i>", "D ", $if_content2__setup);
 const $if_content__input_show = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => {
@@ -50,7 +50,7 @@ const $count = /*@__PURE__*/ _let("count/7", ($scope) => {
 	$if($scope, $scope.count > 5 ? 0 : 1);
 	$if_content__count($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

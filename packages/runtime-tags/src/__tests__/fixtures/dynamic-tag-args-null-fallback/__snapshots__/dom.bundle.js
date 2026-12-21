@@ -6,13 +6,13 @@ const $input = ($scope, input) => $input_($scope, input[0]);
 var custom_tag_default = /*@__PURE__*/ _template("b", $template, $walks, 0, $input);
 
 // template.marko
-const $x_content = _content("a0", "Fallback Body");
+const $x_content = _content("a1", "Fallback Body");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag(0, $x_content, 0, 1);
 const $x = /*@__PURE__*/ _let(2, ($scope) => $dynamicTag($scope, $scope.c, ($_) => [
 	1,
 	2,
 	{ content: $x_content($scope) }
 ]));
-const $setup__script = _script("a1", ($scope) => _on($scope.b, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.b, "click", function() {
 	$x($scope, $scope.c ? null : custom_tag_default);
 }));

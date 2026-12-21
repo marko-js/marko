@@ -51,39 +51,39 @@ var param_host_default = _template("c", (input) => {
 	const $childScope = _peek_scope_id();
 	toggle_if_default({
 		open: input.open,
-		content: _content_resume("c1", () => {
+		content: _content_resume("c0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<p>if ${_text_mark($scope1_id, "a", input.label, $wg__input_label * 2)}</p>`);
-			$wi__input_open__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c0", $wg__input_label);
+			$wi__input_open__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c1", $wg__input_label);
 		}, $scope0_id)
 	});
 	_set_scope_reason($wg__input_open << 1 | $wg__input_open << 3);
 	const $childScope2 = _peek_scope_id();
 	toggle_for_default({
 		open: input.open,
-		content: _content_resume("c3", () => {
+		content: _content_resume("c2", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`<p>for ${_text_mark($scope2_id, "a", input.label, $wg__input_label * 2)}</p>`);
 			$wi__input_open__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 				_: _scope_with_id($scope0_id),
 				Ci: $wi__input_label && 1
-			}), "c2", $wg__input_label);
+			}), "c3", $wg__input_label);
 		}, $scope0_id)
 	});
 	_set_scope_reason($wg__input_open << 1 | $wg__input_open << 3);
 	const $childScope3 = _peek_scope_id();
 	toggle_tag_default({
 		open: input.open,
-		content: _content_resume("c5", () => {
+		content: _content_resume("c4", () => {
 			_scope_reason();
 			const $scope3_id = _scope_id();
 			_html(`<p>tag ${_text_mark($scope3_id, "a", input.label, $wg__input_label * 2)}</p>`);
 			$wi__input_open__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, {
 				_: _scope_with_id($scope0_id),
 				Ci: $wi__input_label && 2
-			}), "c4", $wg__input_label);
+			}), "c5", $wg__input_label);
 		}, $scope0_id)
 	});
 	_dynamic_tag($scope0_id, "d", input.open ? "div" : "section", {}, _content("c6", () => {
@@ -114,39 +114,39 @@ var const_host_default = _template("b", (input) => {
 	const $childScope = _peek_scope_id();
 	toggle_if_default({
 		open: show,
-		content: _content_resume("b1", () => {
+		content: _content_resume("b0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<p>if ${_text_mark($scope1_id, "a", input.label, $wg__input_label * 2)}</p>`);
-			$wi__input_open__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b0", $wg__input_label);
+			$wi__input_open__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1", $wg__input_label);
 		}, $scope0_id)
 	});
 	_set_scope_reason($wg__input_open << 1 | $wg__input_open << 3);
 	const $childScope2 = _peek_scope_id();
 	toggle_for_default({
 		open: show,
-		content: _content_resume("b3", () => {
+		content: _content_resume("b2", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`<p>for ${_text_mark($scope2_id, "a", input.label, $wg__input_label * 2)}</p>`);
 			$wi__input_open__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 				_: _scope_with_id($scope0_id),
 				Cj: $wi__input_label && 1
-			}), "b2", $wg__input_label);
+			}), "b3", $wg__input_label);
 		}, $scope0_id)
 	});
 	_set_scope_reason($wg__input_open << 1 | $wg__input_open << 3);
 	const $childScope3 = _peek_scope_id();
 	toggle_tag_default({
 		open: show,
-		content: _content_resume("b5", () => {
+		content: _content_resume("b4", () => {
 			_scope_reason();
 			const $scope3_id = _scope_id();
 			_html(`<p>tag ${_text_mark($scope3_id, "a", input.label, $wg__input_label * 2)}</p>`);
 			$wi__input_open__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, {
 				_: _scope_with_id($scope0_id),
 				Cj: $wi__input_label && 2
-			}), "b4", $wg__input_label);
+			}), "b5", $wg__input_label);
 		}, $scope0_id)
 	});
 	_dynamic_tag($scope0_id, "d", show ? "div" : "section", {}, _content("b6", () => {

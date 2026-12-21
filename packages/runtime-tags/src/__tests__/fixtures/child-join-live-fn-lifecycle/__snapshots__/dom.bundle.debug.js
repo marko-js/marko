@@ -2,7 +2,7 @@
 const $template$1 = "<p> </p>";
 const $walks$1 = "D l";
 const $setup$1 = ($_) => {};
-const $input_b__OR__fmt__script = _script("__tests__/tags/child.marko_0_input_b#4_fmt#5", ($scope) => _lifecycle($scope, { onUpdate: function() {
+const $input_b__OR__fmt__script = _script("__tests__/tags/child.marko/effect/input_b+fmt#1", ($scope) => _lifecycle($scope, { onUpdate: function() {
 	console.log("update", $scope.fmt() + $scope.input_b);
 } }));
 const $input_b__OR__fmt = /*@__PURE__*/ _or(6, ($scope) => {
@@ -17,14 +17,14 @@ const $input$1 = ($scope, input) => {
 	$input_b$1($scope, input.b);
 };
 const $fmt = ($scope) => () => $scope.input_a + "!";
-_resumed["__tests__/tags/child.marko_0/fmt"] = $fmt;
+_resumed["__tests__/tags/child.marko/fn/$fmt#0"] = $fmt;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, "D l", 0, $input$1);
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1) => `${_w0}${_w1}<button>+</button>`)($template$1, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => `/${_w0}&/${_w1}& b`)("D l", "D l");
 const $n = /*@__PURE__*/ _let("n/7", ($scope) => $input_b$1($scope["#childScope/0"], $scope.n));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

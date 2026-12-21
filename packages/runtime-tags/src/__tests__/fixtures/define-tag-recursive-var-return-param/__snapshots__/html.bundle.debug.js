@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Rec = { content: _content("__tests__/template.marko_1*content", (input) => {
+	const Rec = { content: _content("__tests__/template.marko/content#0", (input) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		let s = 0;
@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					depth: input.depth - 1,
 					label: s
 				});
-				_var($scope2_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_2_child#3/var");
+				_var($scope2_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/child#2");
 				_html(`<span>${_text_mark($scope2_id, "#text/2", child)}</span>`);
 				_scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
@@ -26,7 +26,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			}
 		}, $scope1_id, "#text/0", 1, 0);
 		_html(`<button>${_text_mark($scope1_id, "#text/2", s)}</button>${_el_mark($scope1_id, "#button/1")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_scope($scope1_id, { s }, "__tests__/template.marko", "1:2", { s: "2:8" });
 		return $return;
 	}, $scope0_id) };

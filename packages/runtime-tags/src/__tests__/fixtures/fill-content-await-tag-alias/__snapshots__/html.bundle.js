@@ -17,7 +17,7 @@ var inner_default = _template("c", (input) => {
 	const $showSecond__closures = /* @__PURE__ */ new Set();
 	let showSecond = false;
 	_html("<main>");
-	frame_default({ content: _content("c3", () => {
+	frame_default({ content: _content("c1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_await($scope1_id, "a", input.first, (value) => {
@@ -25,11 +25,11 @@ var inner_default = _template("c", (input) => {
 			_html(`<p>${_text_mark($scope2_id, "a", value)}</p>`);
 			_scope($scope2_id, {});
 		});
-		_subscribe($showSecond__closures, _subscribe($wi__input_first && $input_first__closures, _subscribe($wi__input_second && $input_second__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c0", 0), "c1", 0), "c2", 0);
+		_subscribe($showSecond__closures, _subscribe($wi__input_first && $input_first__closures, _subscribe($wi__input_second && $input_second__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c2", 0), "c3", 0), "c4", 0);
 		_resume_branch($scope1_id);
 	}, $scope0_id) });
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "b")}</main>`);
-	_script($scope0_id, "c4");
+	_script($scope0_id, "c0");
 	_scope($scope0_id, {
 		e: input.second,
 		f: input.first,

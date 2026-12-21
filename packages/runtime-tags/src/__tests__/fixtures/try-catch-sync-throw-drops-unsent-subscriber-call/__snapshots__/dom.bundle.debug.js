@@ -4,7 +4,7 @@ const $Item_content__template = "<span>x</span>";
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<!><!>`)($Item_content__template);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&%c`)($Item_content__walks);
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_4*content", "caught <!>", "b%", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#2", "caught <!>", "b%", 0, $catch_content__$params);
 const $try_content__setup = ($scope) => _text($scope["#text/1"], (() => {
 	throw new Error("ERROR!");
 })());
@@ -13,7 +13,7 @@ const $await_content__setup = $await_content__try;
 const $el_getter = /*@__PURE__*/ _hoist("#span/0", "ClosureScopes:1");
 const $await_content = /*@__PURE__*/ _await_content("#text/1", "<!><!><!>", "b%", $await_content__setup);
 const $await_promise = /*@__PURE__*/ _await_promise("#text/1");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	for (const e of $el_getter($scope)) e.textContent = "y";
 });
 function $setup($scope) {

@@ -5,7 +5,7 @@ const $for_content__setup = ($scope) => _text($scope["#text/0"], $scope["#LoopKe
 const $for_content__$params = ($scope, $_, value) => _text($scope["#text/1"], value);
 const $for = /*@__PURE__*/ _for_in("#text/0", "<p><!>:<!></p>", "D%c%", $for_content__setup, $for_content__$params);
 const $entries = /*@__PURE__*/ _let("entries/2", ($scope) => $for($scope, [$scope.entries, (key) => key]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$entries($scope, {
 		b: 2,
 		c: 3

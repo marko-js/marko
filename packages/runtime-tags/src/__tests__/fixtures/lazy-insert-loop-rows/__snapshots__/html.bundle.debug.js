@@ -4,7 +4,7 @@ var lazy_default = _template("__tests__/lazy.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button class=child>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "#text/2", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/lazy.marko_0");
+	_script($scope0_id, "__tests__/lazy.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/lazy.marko", 0, { count: "1:6" });
 });
 
@@ -30,6 +30,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		$Lazy_withLoadAssets({ label: item });
 		_scope($scope2_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", "7:2");
 	}, 0, $scope0_id, "#text/2");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { items }, "__tests__/template.marko", 0, { items: "2:6" });
 }, 1);

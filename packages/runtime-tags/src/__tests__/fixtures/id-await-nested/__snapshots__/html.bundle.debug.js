@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				field_default({ name: inner });
 				$wi__input_items && _scope($scope3_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", "3:6");
 			}, $wg__input_items);
-			$wi__input_items && _subscribe($for_content__item_inner__closures, _scope($scope2_id, {}, "__tests__/template.marko", "2:4"), "__tests__/template.marko_2_item_inner#1:4/subscribe", 0);
+			$wi__input_items && _subscribe($for_content__item_inner__closures, _scope($scope2_id, {}, "__tests__/template.marko", "2:4"), "__tests__/template.marko/subscribe/item_inner#0", 0);
 			$wi__input_items && _resume_branch($scope2_id);
 		}, $wg__input_items);
 		$wi__input_items && _scope($scope1_id, { "ClosureScopes:item_inner/5": $for_content__item_inner__closures }, "__tests__/template.marko", "1:2");

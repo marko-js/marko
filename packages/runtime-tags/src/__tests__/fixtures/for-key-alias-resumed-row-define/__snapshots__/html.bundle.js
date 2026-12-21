@@ -5,7 +5,7 @@ var template_default = _template("a", (input) => {
 	let show = true;
 	_for_of(["a", "b"], (item, index) => {
 		const $scope1_id = _scope_id();
-		const Key = { content: _content("a0", () => {
+		const Key = { content: _content("a1", () => {
 			const $scope2_id = _scope_id();
 			_scope_reason();
 			_html(_escape(index));
@@ -25,6 +25,6 @@ var template_default = _template("a", (input) => {
 		});
 	}, 0, $scope0_id, "a", 1, 0);
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { c: show });
 }, 1);

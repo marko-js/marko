@@ -13,11 +13,11 @@ var show_await_default = _template("b", (input) => {
 				$wi__input_label && _subscribe($input_label__closures, _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
 					Cf: 1
-				}), "b0", $wg__input_label);
+				}), "b1", $wg__input_label);
 				return 0;
 			}
 		}, $scope1_id, "c", $wg__input_label, $wg__input_label, 0, 0, 1);
-		_write_if($scope0_reason, 0) && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {}), "b1", $wg__input_promise || $wg__input_label);
+		_write_if($scope0_reason, 0) && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {}), "b0", $wg__input_promise || $wg__input_label);
 	}, _write_guard($scope0_reason, 0));
 	$wi__input_label && _scope($scope0_id, { f: $input_label__closures });
 });

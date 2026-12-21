@@ -4,7 +4,7 @@ var lazy_default = _template("__tests__/lazy.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button class=child>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "#text/2", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/lazy.marko_0");
+	_script($scope0_id, "__tests__/lazy.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/lazy.marko", 0, { count: "1:6" });
 });
 
@@ -25,18 +25,18 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_set_scope_reason(2);
 				const $childScope = _peek_scope_id();
 				$Lazy_withLoadAssets({ label: input.label + x });
-				_script($scope2_id, "__tests__/template.marko_2_x#3", 0);
+				_script($scope2_id, "__tests__/template.marko/effect/x#1", 0);
 				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 					x,
 					"#childScope/1": _existing_scope($childScope)
-				}, "__tests__/template.marko", "5:4", { x: "5:10" }), "__tests__/template.marko_2_input_label#0:5/subscribe", 0);
+				}, "__tests__/template.marko", "5:4", { x: "5:10" }), "__tests__/template.marko/subscribe/input_label#2", 0);
 				_write_guard($scope0_reason, 1) && _resume_branch($scope2_id);
 			});
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, $wg__input_show);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: ($wg__input_show || $input_label__closures) && input.label,
 		n,

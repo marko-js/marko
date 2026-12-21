@@ -6,8 +6,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let other = 0;
 	let log = "";
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "#button/0")}<button class=bump>bump</button>${_el_mark($scope0_id, "#button/1")}<button class=act>act</button>${_el_mark($scope0_id, "#button/2")}<div class=state>${_text_mark($scope0_id, "#text/3", enabled)}:${_text_mark($scope0_id, "#text/4", other, 2)}</div><div class=log>${_text_mark($scope0_id, "#text/5", log)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0_enabled#6");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect/enabled#0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		enabled,
 		other,

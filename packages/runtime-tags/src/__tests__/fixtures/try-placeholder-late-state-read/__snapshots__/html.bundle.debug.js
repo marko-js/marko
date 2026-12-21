@@ -13,18 +13,18 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_await($scope3_id, "#text/0", resolveAfter("done", 2), () => {
 				const $scope4_id = _scope_id();
 				_html(`<b>loaded ${_text_mark($scope4_id, "#text/0", clicks, 2)}</b>`);
-				_subscribe($clicks__closures, _scope($scope4_id, { "ClosureSignalIndex:clicks/4": 1 }, "__tests__/template.marko", "10:6"), "__tests__/template.marko_4_clicks#0:3/subscribe");
+				_subscribe($clicks__closures, _scope($scope4_id, { "ClosureSignalIndex:clicks/4": 1 }, "__tests__/template.marko", "10:6"), "__tests__/template.marko/subscribe/clicks#3");
 			});
 			_scope($scope3_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:4");
 		}, () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`<i>loading ${_text_mark($scope2_id, "#text/0", clicks, 2)}</i>`);
-			_subscribe($clicks__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "7:6"), "__tests__/template.marko_2_clicks#0:3/subscribe");
-		}, void 0, "__tests__/template.marko_2*content");
+			_subscribe($clicks__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "7:6"), "__tests__/template.marko/subscribe/clicks#2");
+		}, void 0, "__tests__/template.marko/content#1");
 		_scope($scope1_id, {}, "__tests__/template.marko", "5:2");
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		clicks,
 		"ClosureScopes:clicks/4": $clicks__closures

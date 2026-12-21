@@ -13,7 +13,7 @@ var outer_default = _template("__tests__/tags/outer.marko", (input) => {
 function $fn(v) {
 	return "f-" + v;
 }
-_resume("__tests__/template.marko_0/fn", $fn);
+_resume("__tests__/template.marko/fn/$fn#0", $fn);
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();

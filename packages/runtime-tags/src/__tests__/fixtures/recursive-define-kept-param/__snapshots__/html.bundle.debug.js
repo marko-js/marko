@@ -12,7 +12,7 @@ var keeper_default = _template("__tests__/tags/keeper.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/keeper.marko_0");
+	_script($scope0_id, "__tests__/tags/keeper.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -26,7 +26,7 @@ var keeper_default = _template("__tests__/tags/keeper.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Level = { content: _content("__tests__/template.marko_1*content", ({ n, label, content }) => {
+	const Level = { content: _content("__tests__/template.marko/content#0", ({ n, label, content }) => {
 		const $scope1_id = _scope_id();
 		const $Level_content__n__closures = new Set();
 		let $Level_content__label__closures;
@@ -40,11 +40,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				Level.content({
 					n: n - 1,
 					label,
-					content: _content_resume("__tests__/template.marko_3*content", () => {
+					content: _content_resume("__tests__/template.marko/content#1", () => {
 						const $scope3_reason = _scope_reason();
 						const $scope3_id = _scope_id();
 						_html(`<em>${_escape(n)}:${_text_mark($scope3_id, "#text/1", label, $wg__label * 2)}</em>`);
-						_subscribe($wi__label && $Level_content__label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "3:6"), "__tests__/template.marko_3_label#1:5/subscribe", $wg__label);
+						_subscribe($wi__label && $Level_content__label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "3:6"), "__tests__/template.marko/subscribe/label#3", $wg__label);
 					}, $scope2_id)
 				});
 				_scope($scope2_id, {

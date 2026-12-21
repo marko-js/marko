@@ -5,7 +5,7 @@ var _2counters_default = _template("__tests__/tags/2counters.marko", (input) => 
 	let count1 = input.count1;
 	let count2 = input.count2;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", count1)}</button>${_el_mark($scope0_id, "#button/0")}<button>${_text_mark($scope0_id, "#text/3", count2)}</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/tags/2counters.marko_0");
+	_script($scope0_id, "__tests__/tags/2counters.marko/effect#0");
 	_scope($scope0_id, {
 		input_count1: _write_if($scope0_reason, 1) && input.count1,
 		input_count1Change: _write_if($scope0_reason, 0) && input.count1Change,
@@ -37,9 +37,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	_2counters_default({
 		count1,
-		count1Change: _resume_scoped((_new_count1) => count1 = _new_count1, "__tests__/template.marko_0/count1Change", $scope0_id),
+		count1Change: _resume_scoped((_new_count1) => count1 = _new_count1, "__tests__/template.marko/fn/$count1Change#0", $scope0_id),
 		count2,
-		count2Change: _resume_scoped((_new_count2) => count2 = _new_count2, "__tests__/template.marko_0/count2Change", $scope0_id)
+		count2Change: _resume_scoped((_new_count2) => count2 = _new_count2, "__tests__/template.marko/fn/$count2Change#1", $scope0_id)
 	});
 	_html(`<div>${_text_mark($scope0_id, "#text/1", count1)} ${_text_mark($scope0_id, "#text/2", count2, 2)}</div>`);
 	_scope($scope0_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", 0);

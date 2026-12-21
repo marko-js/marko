@@ -2,11 +2,11 @@
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Wrap = { content: _content("a0", ({ "aChange": $aChange, a }) => {
+	const Wrap = { content: _content("a1", ({ "aChange": $aChange, a }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<input${_attr_input_value($scope1_id, "a", a, $aChange)}>${_el_mark($scope1_id, "a")}<input${_attr_input_value($scope1_id, "b", a, $aChange)}>${_el_mark($scope1_id, "b")}<input${_attr_input_value($scope1_id, "c", a, $aChange)}>${_el_mark($scope1_id, "c")}`);
-		_script($scope1_id, "a1");
+		_script($scope1_id, "a2");
 		_scope($scope1_id, {
 			f: $aChange,
 			g: a
@@ -17,7 +17,7 @@ var template_default = _template("a", (input) => {
 	_set_scope_reason(10);
 	const $childScope = _peek_scope_id();
 	Wrap.content({ a: "z1" });
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: n,
 		c: _existing_scope($childScope)

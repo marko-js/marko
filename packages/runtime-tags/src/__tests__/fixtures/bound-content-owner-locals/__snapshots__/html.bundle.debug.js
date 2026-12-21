@@ -8,11 +8,11 @@ var host_default = _template("__tests__/tags/host.marko", (input) => {
 			const $scope1_id = _scope_id();
 			$input_label__closures ||= new Set();
 			let $item;
-			forOf(input.items, (entry) => $item = attrTags($item, { content: _content_resume("__tests__/tags/host.marko_2*content", () => {
+			forOf(input.items, (entry) => $item = attrTags($item, { content: _content_resume("__tests__/tags/host.marko/content#0", () => {
 				const $scope2_reason = _scope_reason(), $wg__entry_text = _write_guard($scope2_reason, 0);
 				const $scope2_id = _scope_id();
 				_html(`<i>${_text_mark($scope2_id, "#text/0", entry.text, $wg__entry_text)}:${_text_mark($scope2_id, "#text/1", input.label, $wg__input_label * 2)}</i>`);
-				($wi__input_show__OR__input_wrap__OR__input_items__OR__input_label || _write_if($scope2_reason, 0)) && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: $wi__input_show__OR__input_wrap__OR__input_items__OR__input_label && _scope_with_id($scope1_id) }, "__tests__/tags/host.marko", "4:8"), "__tests__/tags/host.marko_2_input_label#0:6/subscribe", $wg__input_label || $wg__entry_text);
+				($wi__input_show__OR__input_wrap__OR__input_items__OR__input_label || _write_if($scope2_reason, 0)) && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: $wi__input_show__OR__input_wrap__OR__input_items__OR__input_label && _scope_with_id($scope1_id) }, "__tests__/tags/host.marko", "4:8"), "__tests__/tags/host.marko/subscribe/input_label#1", $wg__input_label || $wg__entry_text);
 			}, $scope1_id, ($scope) => [
 				{ entry_text: entry?.text },
 				{ input_label: input.label },
@@ -46,7 +46,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		show: input.show,
 		items: input.items,
 		label: input.label,
-		wrap: attrTag({ content: _content_resume("__tests__/template.marko_1*content", ({ item }) => {
+		wrap: attrTag({ content: _content_resume("__tests__/template.marko/content#0", ({ item }) => {
 			const $scope1_reason = _scope_reason(), $wg__item = _write_guard($scope1_reason, 0);
 			const $scope1_id = _scope_id();
 			let open = true;
@@ -63,7 +63,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					return 0;
 				}
 			}, $scope1_id, "#text/1");
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#1");
 			_scope($scope1_id, {
 				item,
 				open

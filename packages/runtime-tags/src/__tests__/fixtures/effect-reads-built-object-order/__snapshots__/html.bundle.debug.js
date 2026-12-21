@@ -9,7 +9,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		b
 	};
 	_html(`<p>${_text_mark($scope0_id, "#text/0", input.x, $wg__input_x)}</p>`);
-	_script($scope0_id, "__tests__/template.marko_0_c#8", $wg__input_x);
+	_script($scope0_id, "__tests__/template.marko/effect/c#0", $wg__input_x);
 	_scope($scope0_id, {
 		a: _write_if($scope0_reason, 0) && a,
 		b: _write_if($scope0_reason, 1) && b,

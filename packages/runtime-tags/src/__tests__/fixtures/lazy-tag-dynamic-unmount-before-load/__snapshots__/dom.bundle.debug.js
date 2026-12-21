@@ -2,7 +2,7 @@
 const $template = "<span> </span>";
 const $walks = "D l";
 const $input_value = ($scope, input_value) => _text($scope["#text/0"], input_value);
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => console.log("SHOULD NOT LOG"));
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => console.log("SHOULD NOT LOG"));
 const $setup = $setup__script;
 const $input = ($scope, input) => $input_value($scope, input.value);
 var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, "D l", $setup, $input);
@@ -11,9 +11,9 @@ var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, 
 const $template = "<button>Toggle</button><!><!>";
 const $walks = " b%c";
 const Child = /*@__PURE__*/ _load_template("__tests__/child.marko", ($_) => import("./child.mjs").then((mod) => mod.default));
-const $placeholder_content = _content_resume("__tests__/template.marko_3*content", "Loading...");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#2", "Loading...");
 const $await_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
-const $await_content__show = /*@__PURE__*/ _closure_get("show/3", ($scope) => $await_content__dynamicTag($scope, $scope._._.show ? Child : null, ($_) => ({ value: 1 })), ($scope) => $scope._._, "__tests__/template.marko_2_show#0:2/subscribe");
+const $await_content__show = /*@__PURE__*/ _closure_get("show/3", ($scope) => $await_content__dynamicTag($scope, $scope._._.show ? Child : null, ($_) => ({ value: 1 })), ($scope) => $scope._._, "__tests__/template.marko/subscribe/show#1");
 const $await_content__setup = $await_content__show;
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<!><!><!>", "b%", $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0");
@@ -24,7 +24,7 @@ const $try_content__setup = ($scope) => {
 const $show__closure = /*@__PURE__*/ _closure($await_content__show);
 const $show = /*@__PURE__*/ _let("show/2", $show__closure);
 const $try = /*@__PURE__*/ _try("#text/1", "<!><!><!>", "b%", $try_content__setup, $placeholder_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

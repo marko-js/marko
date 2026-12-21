@@ -21,7 +21,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 const $template = "<p> </p>";
 const $walks = "D l";
 const $setup = ($_) => {};
-const $name__script = _script("__tests__/tags/child.marko_0_name#3", ($scope) => {
+const $name__script = _script("__tests__/tags/child.marko/effect/name#0", ($scope) => {
 	_lifecycle($scope, { onDestroy: function() {
 		console.log(`lifecycle ${$scope.name} destroyed`);
 	} });

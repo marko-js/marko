@@ -13,7 +13,7 @@ var template_default = _template("a", (input) => {
 	let show = false;
 	_dynamic_tag($scope0_id, "a", show, {
 		x: 1,
-		item: attrTag({ content: _content("a0", () => {
+		item: attrTag({ content: _content("a2", () => {
 			_scope_reason();
 			_scope_id();
 			_html("Item");
@@ -24,6 +24,6 @@ var template_default = _template("a", (input) => {
 		_html("Hello");
 	}, $scope0_id));
 	_html(`<button></button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { c: show });
 }, 1);

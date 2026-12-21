@@ -10,13 +10,13 @@ var template_default = _template("a", (input) => {
 		let m = 0;
 		const label = "n0";
 		_html(`<button${_attr_class("row" + item)}>${_text_mark($scope1_id, "b", "0:n0")}</button>${_el_mark($scope1_id, "a")}`);
-		_script($scope1_id, "a0");
+		_script($scope1_id, "a1");
 		_scope($scope1_id, {
 			d: m,
 			e: label
 		});
 	}, (x) => x, $scope0_id, "b", 1, 1, 0, 0, 1);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: items,
 		d: n

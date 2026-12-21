@@ -21,12 +21,12 @@ const $if_content__setup = ($scope) => {
 };
 const $if_content__if = /*@__PURE__*/ _if("#text/2", "<em> </em>", "D ", $if_content2__setup);
 const $if_content__shown = /*@__PURE__*/ _if_closure("#text/2", 0, ($scope) => $if_content__if($scope, $scope._.shown ? 0 : 1));
-const $if_content__v = _var_resume("__tests__/tags/rec.marko_1_v#3/var", /*@__PURE__*/ _const("v", $if_content2__v));
+const $if_content__v = _var_resume("__tests__/tags/rec.marko/var/v#1", /*@__PURE__*/ _const("v", $if_content2__v));
 const $shown = /*@__PURE__*/ _let("shown/6", ($scope) => {
 	_return($scope, $scope.shown ? "on" : "off");
 	$if_content__shown($scope);
 });
-const $setup__script = _script("__tests__/tags/rec.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/rec.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$shown($scope, !$scope.shown);
 }));
 function $setup($scope) {

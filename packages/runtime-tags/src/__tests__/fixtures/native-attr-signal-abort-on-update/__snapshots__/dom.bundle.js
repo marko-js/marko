@@ -4,7 +4,7 @@ function watch(signal, name, value) {
 	signal.onabort = () => console.log("abort", name, value);
 	return value;
 }
-const $if_content__input_attrs__OR__count__script = _script("a0", ($scope) => _attrs_script($scope, "a"));
+const $if_content__input_attrs__OR__count__script = _script("a1", ($scope) => _attrs_script($scope, "a"));
 const $if_content__input_attrs__OR__count = /*@__PURE__*/ _or(3, ($scope) => {
 	$signalReset($scope, 0);
 	_attrs_content($scope, "a", {
@@ -36,7 +36,7 @@ const $count = /*@__PURE__*/ _let(7, ($scope) => {
 	$if($scope, $scope.h ? 0 : 1);
 	$if_content__count($scope);
 });
-const $setup__script = _script("a1", ($scope) => {
+const $setup__script = _script("a0", ($scope) => {
 	_on($scope.b, "click", function() {
 		$count($scope, +$scope.h + 1);
 	});

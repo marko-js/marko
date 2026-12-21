@@ -4,12 +4,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_x__closures = new Set();
 	let show = true;
-	const Show = { content: _content("__tests__/template.marko_1*content", ({ v }) => {
+	const Show = { content: _content("__tests__/template.marko/content#2", ({ v }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason(), $wi__v = _write_if($scope1_reason, 0), $wg__v = _write_guard($scope1_reason, 0);
 		const f = _resume_scoped(function() {
 			return v;
-		}, "__tests__/template.marko_1/f", $scope1_id);
+		}, "__tests__/template.marko/fn/$f#0", $scope1_id);
 		_if(() => {
 			if (input.x) {
 				const $scope3_id = _scope_id();
@@ -25,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}, "__tests__/template.marko", "2:2", {
 			v: "2:16",
 			f: "3:10"
-		}), "__tests__/template.marko_1_input_x#0:4/subscribe", $wg__input_x);
+		}), "__tests__/template.marko/subscribe/input_x#3", $wg__input_x);
 	}, $scope0_id) };
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "#button/0")}`);
 	_if(() => {
@@ -38,7 +38,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		input_x: input.x,
 		input_a: input.a,

@@ -1,9 +1,9 @@
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
-const $row_content__input_label = /*@__PURE__*/ _closure_get("input_label/4", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:3/subscribe");
+const $row_content__input_label = /*@__PURE__*/ _closure_get("input_label/4", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#1");
 const $row_content__setup = $row_content__input_label;
-const $row_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<em>row <!></em>", "Db%", $row_content__setup);
+const $row_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<em>row <!></em>", "Db%", $row_content__setup);
 function $setup($scope) {
 	$input_row($scope["#childScope/0"], attrTag({ content: $row_content($scope) }));
 }
@@ -18,7 +18,7 @@ const $walks = "b%c";
 const $setup = ($_) => {};
 const $for_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $for_content__c = /*@__PURE__*/ _let("c/5", ($scope) => $for_content__dynamicTag($scope, $scope.c));
-const $for_content__setup__script = _script("__tests__/tags/list.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/tags/list.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$for_content__c($scope, undefined);
 }));
 const $for_content__setup = $for_content__setup__script;

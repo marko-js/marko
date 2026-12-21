@@ -17,13 +17,13 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html(" loading");
-				_script($scope3_id, "a0", 0);
+				_script($scope3_id, "a2", 0);
 				_resume_branch($scope3_id);
 			}, void 0, "a1");
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "b");
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {});
 }, 1);

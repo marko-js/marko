@@ -9,7 +9,7 @@ const $if_content__setup = ($scope) => {
 	$if_content__await_promise($scope, rejectAfter(new Error("nope"), 1));
 };
 const $catch_content__n = /*@__PURE__*/ _let("n/6", ($scope) => _text($scope["#text/2"], $scope.n));
-const $catch_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $catch_content__setup__script = _script("__tests__/template.marko/effect#3", ($scope) => _on($scope["#button/0"], "click", function() {
 	$catch_content__n($scope, +$scope.n + 1);
 }));
 const $catch_content__setup = ($scope) => {
@@ -17,9 +17,9 @@ const $catch_content__setup = ($scope) => {
 	$catch_content__setup__script($scope);
 };
 const $catch_content__$params = ($scope, err) => _text($scope["#text/1"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "<button><!> <!></button>", " D%c%", $catch_content__setup, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#2", "<button><!> <!></button>", " D%c%", $catch_content__setup, $catch_content__$params);
 const $try_content__if = /*@__PURE__*/ _if("#text/0", "<span>before</span><!><!>", "b%", $if_content__setup);
-const $try_content__show = /*@__PURE__*/ _closure_get("show/4", ($scope) => $try_content__if($scope, $scope._.show ? 0 : 1), 0, "__tests__/template.marko_1_show#0:3/subscribe");
+const $try_content__show = /*@__PURE__*/ _closure_get("show/4", ($scope) => $try_content__if($scope, $scope._.show ? 0 : 1), 0, "__tests__/template.marko/subscribe/show#1");
 const $try_content__setup = $try_content__show;
 const $show__closure = /*@__PURE__*/ _closure($try_content__show);
 const $show = /*@__PURE__*/ _let("show/3", ($scope) => {
@@ -27,7 +27,7 @@ const $show = /*@__PURE__*/ _let("show/3", ($scope) => {
 	$show__closure($scope);
 });
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content__setup, 0, $catch_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

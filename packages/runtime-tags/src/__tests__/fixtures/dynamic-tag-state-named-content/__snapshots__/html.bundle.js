@@ -19,11 +19,11 @@ var template_default = _template("a", (input) => {
 		const $scope1_id = _scope_id();
 		$input_note__closures ||= /* @__PURE__ */ new Set();
 		const $for_content__b__closures = /* @__PURE__ */ new Set();
-		keep_default({ content: _content_resume("a2", () => {
+		keep_default({ content: _content_resume("a0", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`${_text_mark($scope2_id, "a", b, $wg__input_bs)}:${_text_mark($scope2_id, "b", input.note, $wg__input_note * 2)}`);
-			_subscribe($wi__input_bs && $for_content__b__closures, _subscribe($wi__input_note && $input_note__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_bs || $wg__input_note), "a1", $wg__input_bs || $wg__input_note);
+			_subscribe($wi__input_bs && $for_content__b__closures, _subscribe($wi__input_note && $input_note__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", $wg__input_bs || $wg__input_note), "a2", $wg__input_bs || $wg__input_note);
 		}, $scope1_id) });
 		_scope($scope1_id, {
 			c: b,

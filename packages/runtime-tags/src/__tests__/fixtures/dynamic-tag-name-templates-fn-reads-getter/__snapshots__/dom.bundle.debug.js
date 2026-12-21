@@ -1,7 +1,7 @@
 // tags/child.marko
 const $template$1 = "<button>press</button>";
 const $walks$1 = " b";
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input_onPress();
 }));
 const $setup$1 = $setup__script;
@@ -23,5 +23,5 @@ const $input = ($scope, input) => $input_show($scope, input.show);
 const $onPress = ($scope) => function() {
 	show($el_getter($scope));
 };
-_resumed["__tests__/template.marko_0/onPress"] = $onPress;
+_resumed["__tests__/template.marko/fn/$onPress#0"] = $onPress;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

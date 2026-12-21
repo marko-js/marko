@@ -11,10 +11,10 @@ var card_default = /*@__PURE__*/ _template("__tests__/card.marko", $template$1, 
 // child.marko
 const $template = "<button class=toggle>toggle</button><!><!>";
 const $walks = " b%c";
-const $nativeaCard_content = _content_resume("__tests__/child.marko_1*content", "body");
+const $nativeaCard_content = _content_resume("__tests__/child.marko/content#1", "body");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1", $nativeaCard_content);
 const $native = /*@__PURE__*/ _let("native/2", ($scope) => $dynamicTag($scope, $scope.native ? "a" : card_default));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$native($scope, !$scope.native);
 }));
 function $setup($scope) {
@@ -28,7 +28,7 @@ const $template = "<button class=load>load</button><!><!><!>";
 const $walks = "b%b%/&c";
 const $load_Child_trigger = /*@__PURE__*/ _load_trigger("ready:__tests__/child.marko", /*@__PURE__*/ _load_event_trigger("click", ".load"));
 let $load_Child_setup = /*@__PURE__*/ _load_setup(/*@__PURE__*/ $load_Child_trigger(($_) => import("./v:child.marko.setup.mjs")));
-const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#span/0"], "click", function() {
+const $if_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#span/0"], "click", function() {
 	$show($scope._, !$scope._.show);
 }));
 const $if_content__setup = $if_content__setup__script;

@@ -1,8 +1,8 @@
 // template.marko
 const $template = "<!><!><!>";
 const $walks = "b%c";
-const $for_content2__selected = /*@__PURE__*/ _closure_get("selected/3", ($scope) => _attr_class_item($scope["#li/0"], "danger", $scope._._.selected === $scope["#LoopKey"]), ($scope) => $scope._._, "__tests__/template.marko_2_selected#0:1/subscribe");
-const $for_content2__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/1"], "click", function() {
+const $for_content2__selected = /*@__PURE__*/ _closure_get("selected/3", ($scope) => _attr_class_item($scope["#li/0"], "danger", $scope._._.selected === $scope["#LoopKey"]), ($scope) => $scope._._, "__tests__/template.marko/subscribe/selected#1");
+const $for_content2__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$selected($scope._._, $scope["#LoopKey"]);
 }));
 const $for_content2__setup = ($scope) => {

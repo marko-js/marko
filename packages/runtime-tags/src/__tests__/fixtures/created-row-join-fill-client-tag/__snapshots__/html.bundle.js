@@ -29,7 +29,7 @@ var row_list_default = _template("c", (input) => {
 				const $scope2_id = _scope_id();
 				$rendered = 1;
 				_html(`<span>${_text_mark($scope2_id, "a", t + bounty + input.settled)}</span>`);
-				_subscribe($bounty__closures, _subscribe($wi__input_settled && $input_settled__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c1"), "c2");
+				_subscribe($bounty__closures, _subscribe($wi__input_settled && $input_settled__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c2"), "c3");
 				return 0;
 			}
 		}, $scope1_id, "a", $wg__input_tally__OR__input_type, $wg__input_type, 0, 0, 1);
@@ -39,7 +39,7 @@ var row_list_default = _template("c", (input) => {
 		});
 	}, 0, $scope0_id, "c", $wg__input_tally__OR__input_type, $wg__input_tally);
 	_html(`<button>+</button>${_el_mark($scope0_id, "d")}`);
-	_script($scope0_id, "c3");
+	_script($scope0_id, "c1");
 	_scope($scope0_id, {
 		h: _write_if($scope0_reason, 1) && input.type,
 		i: ($wg__input_tally || $input_settled__closures) && input.settled,

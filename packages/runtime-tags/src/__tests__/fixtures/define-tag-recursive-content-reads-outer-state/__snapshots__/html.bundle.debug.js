@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Rec = { content: _content("__tests__/template.marko_1*content", ({ depth, content }) => {
+	const Rec = { content: _content("__tests__/template.marko/content#0", ({ depth, content }) => {
 		const $scope1_id = _scope_id();
 		let $Rec_content__label__closures;
 		const $scope1_reason = _scope_reason();
@@ -24,18 +24,18 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_set_scope_reason(0);
 				Rec.content({
 					depth: depth + 1,
-					content: _content_resume("__tests__/template.marko_4*content", () => {
+					content: _content_resume("__tests__/template.marko/content#2", () => {
 						_scope_reason();
 						const $scope4_id = _scope_id();
 						_html(`<em>held ${_text_mark($scope4_id, "#text/0", label, 2)}</em>`);
-						_subscribe($Rec_content__label__closures, _scope($scope4_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "7:6"), "__tests__/template.marko_4_label#1:9/subscribe");
+						_subscribe($Rec_content__label__closures, _scope($scope4_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "7:6"), "__tests__/template.marko/subscribe/label#3");
 					}, $scope2_id)
 				});
 				_scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:4");
 				return 0;
 			}
 		}, $scope1_id, "#text/3", 0, 0);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_scope($scope1_id, {
 			content,
 			shown,

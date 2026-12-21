@@ -9,7 +9,7 @@ const $count2$1 = /*@__PURE__*/ _let_change("count2/14", ($scope) => _text($scop
 const $input_count2__OR__input_count2Change = /*@__PURE__*/ _or(11, ($scope) => $count2$1($scope, $scope.input_count2, $scope.input_count2Change));
 const $input_count2 = /*@__PURE__*/ _const("input_count2", $input_count2__OR__input_count2Change);
 const $input_count2Change = /*@__PURE__*/ _const("input_count2Change", $input_count2__OR__input_count2Change);
-const $setup__script = _script("__tests__/tags/2counters.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/tags/2counters.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$count$1($scope, +$scope.count1 + 1);
 	});
@@ -46,6 +46,6 @@ function $setup($scope) {
 }
 const $count2Change = ($scope) => (_new_count2) => $count2($scope, _new_count2);
 const $count1Change = ($scope) => (_new_count1) => $count($scope, _new_count1);
-_resumed["__tests__/template.marko_0/count2Change"] = $count2Change;
-_resumed["__tests__/template.marko_0/count1Change"] = $count1Change;
+_resumed["__tests__/template.marko/fn/$count2Change#1"] = $count2Change;
+_resumed["__tests__/template.marko/fn/$count1Change#0"] = $count1Change;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

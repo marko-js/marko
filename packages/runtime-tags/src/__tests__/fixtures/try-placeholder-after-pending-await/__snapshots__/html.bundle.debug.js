@@ -17,13 +17,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_html(`<span>${_text_mark($scope4_id, "#text/0", b, $wg__input_b)}</span>`);
 			$wi__input_b && _scope($scope4_id, {}, "__tests__/template.marko", "6:6");
 		}, $wg__input_b);
-		$wi__input_b && _subscribe($input_b__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:4"), "__tests__/template.marko_1_input_b#0:5/subscribe", 0);
+		$wi__input_b && _subscribe($input_b__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:4"), "__tests__/template.marko/subscribe/input_b#0", 0);
 		$wi__input_b && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("<i>loading</i>");
-	}, void 0, "__tests__/template.marko_3*content");
+	}, void 0, "__tests__/template.marko/content#1");
 	_html("</main>");
 	$wi__input_b && _scope($scope0_id, { "ClosureScopes:input_b/6": $input_b__closures }, "__tests__/template.marko", 0);
 }, 1);

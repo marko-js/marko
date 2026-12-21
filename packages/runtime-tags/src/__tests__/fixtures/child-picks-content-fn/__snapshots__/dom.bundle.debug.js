@@ -17,15 +17,15 @@ var pick_default = /*@__PURE__*/ _template("__tests__/tags/pick.marko", $templat
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<button>s</button>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
-const $b_content__s = /*@__PURE__*/ _closure_get("s/8", ($scope) => _text($scope["#text/0"], $scope._.s), 0, "__tests__/template.marko_2_s#0:6/subscribe");
+const $b_content__s = /*@__PURE__*/ _closure_get("s/8", ($scope) => _text($scope["#text/0"], $scope._.s), 0, "__tests__/template.marko/subscribe/s#4");
 const $b_content__setup = $b_content__s;
-const $b_content = _content_resume("__tests__/template.marko_2*content", "B<!>", "b%", $b_content__setup);
-const $a_content__input_x = /*@__PURE__*/ _closure_get("input_x/7", ($scope) => _text($scope["#text/0"], $scope._.input_x), 0, "__tests__/template.marko_1_input_x#0:5/subscribe");
+const $b_content = _content_resume("__tests__/template.marko/content#3", "B<!>", "b%", $b_content__setup);
+const $a_content__input_x = /*@__PURE__*/ _closure_get("input_x/7", ($scope) => _text($scope["#text/0"], $scope._.input_x), 0, "__tests__/template.marko/subscribe/input_x#2");
 const $a_content__setup = $a_content__input_x;
-const $a_content = _content_resume("__tests__/template.marko_1*content", "A<!>", "b%", $a_content__setup);
+const $a_content = _content_resume("__tests__/template.marko/content#1", "A<!>", "b%", $a_content__setup);
 const $s__closure = /*@__PURE__*/ _closure($b_content__s);
 const $s = /*@__PURE__*/ _let("s/6", $s__closure);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$s($scope, +$scope.s + 1);
 }));
 function $setup($scope) {

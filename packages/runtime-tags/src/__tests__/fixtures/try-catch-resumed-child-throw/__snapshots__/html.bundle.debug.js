@@ -15,7 +15,7 @@ var boom_default = _template("__tests__/tags/boom/index.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0");
 	_html(`<button>${_text_mark($scope0_id, "#text/2", n)}</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/boom/index.marko_0");
+	_script($scope0_id, "__tests__/tags/boom/index.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/tags/boom/index.marko", 0, { n: "1:6" });
 });
 
@@ -34,5 +34,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope2_id = _scope_id();
 		_html(`caught ${_text_mark($scope2_id, "#text/0", err.message, _write_guard($scope2_reason, 0) * 2)}`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {}, "__tests__/template.marko", "2:4");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko/content#0");
 }, 1);

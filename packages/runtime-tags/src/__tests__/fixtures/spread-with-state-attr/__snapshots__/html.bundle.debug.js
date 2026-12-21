@@ -9,8 +9,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		...input.attrs
 	}, "#div/0", $scope0_id, "div");
 	_html(`</div>${_el_mark($scope0_id, "#div/0")}<button>update</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
-	_script($scope0_id, "__tests__/template.marko_0_input_attrs#4_title#5");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
+	_script($scope0_id, "__tests__/template.marko/effect/input_attrs+title#1");
 	_scope($scope0_id, {
 		input_attrs: input.attrs,
 		title: _write_if($scope0_reason, 0) && title

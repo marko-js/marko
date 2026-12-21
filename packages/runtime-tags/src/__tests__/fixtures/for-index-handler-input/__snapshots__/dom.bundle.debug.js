@@ -1,7 +1,7 @@
 // tags/dismiss-button.marko
 const $template$1 = "<button> </button>";
 const $walks$1 = " D l";
-const $setup__script$1 = _script("__tests__/tags/dismiss-button.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/dismiss-button.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input_onDismiss();
 }));
 const $setup$1 = $setup__script$1;
@@ -23,7 +23,7 @@ const $for_content__setup = ($scope) => {
 const $for_content__$params = ($scope, item) => $input_label($scope["#childScope/0"], item);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/1", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $for_content__setup, $for_content__$params);
 const $items = /*@__PURE__*/ _let("items/2", ($scope) => $for($scope, [$scope.items]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, [...$scope.items, "c"]);
 }));
 function $setup($scope) {
@@ -33,5 +33,5 @@ function $setup($scope) {
 const $onDismiss = ($scope) => function() {
 	document.getElementById("log").textContent = $scope["#LoopKey"];
 };
-_resumed["__tests__/template.marko_1/onDismiss"] = $onDismiss;
+_resumed["__tests__/template.marko/fn/$onDismiss#0"] = $onDismiss;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

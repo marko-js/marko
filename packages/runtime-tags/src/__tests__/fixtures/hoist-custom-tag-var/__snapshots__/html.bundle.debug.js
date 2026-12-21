@@ -3,7 +3,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<div></div>${_el_mark($scope0_id, "#div/0")}`);
-	const $return = _resume_scoped(() => (html) => ((el) => el())(_el_read_error).innerHTML = html, "__tests__/tags/child.marko_0/_return", $scope0_id);
+	const $return = _resume_scoped(() => (html) => ((el) => el())(_el_read_error).innerHTML = html, "__tests__/tags/child.marko/fn/$_return#0", $scope0_id);
 	_scope($scope0_id, {}, "__tests__/tags/child.marko", 0);
 	return $return;
 });
@@ -12,7 +12,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 var thing_default = _template("__tests__/tags/thing.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	_script($scope0_id, "__tests__/tags/thing.marko_0_input_value#2", 0);
+	_script($scope0_id, "__tests__/tags/thing.marko/effect/input_value#0", 0);
 	_scope($scope0_id, { input_value: input.value }, "__tests__/tags/thing.marko", 0, { input_value: ["input.value"] });
 });
 
@@ -20,7 +20,7 @@ var thing_default = _template("__tests__/tags/thing.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 0), $wi__input_show = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $setHtml_getter = _hoist($scope0_id, "__tests__/template.marko_0_setHtml#2:2/hoist");
+	const $setHtml_getter = _hoist($scope0_id, "__tests__/template.marko/getter/setHtml#0");
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
@@ -58,7 +58,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id, "#text/3", 1, 0, 0, 0, 1);
 	if (true) {
 		const $scope5_id = _scope_id();
-		_script($scope5_id, "__tests__/template.marko_5", 0);
+		_script($scope5_id, "__tests__/template.marko/effect#2", 0);
 		_scope($scope5_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "26:2");
 	}
 	_if(() => {
@@ -70,6 +70,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/5", 1, 0, 0, 0, 1);
-	_script($scope0_id, "__tests__/template.marko_0", $wg__input_show);
+	_script($scope0_id, "__tests__/template.marko/effect#1", $wg__input_show);
 	$wi__input_show && _scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

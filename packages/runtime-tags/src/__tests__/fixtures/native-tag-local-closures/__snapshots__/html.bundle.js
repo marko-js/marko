@@ -11,14 +11,14 @@ var template_default = _template("a", (input) => {
 			_html("<div");
 			_attrs_content(item, "a", $scope2_id, "div");
 			_html(`</div>${_el_mark($scope2_id, "a")}`);
-			_script($scope2_id, "a0");
+			_script($scope2_id, "a2");
 			_scope($scope2_id, {});
 		}, 0, $scope1_id, "a", 1, 1, 0, 0, 1);
 		_scope($scope1_id, {});
 	}, $scope0_id) };
 	_set_scope_reason(2);
 	let $item;
-	forUntil(size, 0, 1, (i) => $item = attrTags($item, { content: _content("a2", () => {
+	forUntil(size, 0, 1, (i) => $item = attrTags($item, { content: _content("a3", () => {
 		const $scope3_reason = _scope_reason();
 		const $scope3_id = _scope_id();
 		_html(_text_mark($scope3_id, "a", i, _write_guard($scope3_reason, 0)));
@@ -27,7 +27,7 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	Child.content({ item: $item });
 	_html(`<button>Add</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: size,
 		a: _existing_scope($childScope)

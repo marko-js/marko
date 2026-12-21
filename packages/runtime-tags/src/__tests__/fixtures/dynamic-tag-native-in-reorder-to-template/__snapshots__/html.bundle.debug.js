@@ -22,25 +22,25 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_await($scope1_id, "#text/0", input.p, (v) => {
 			const $scope2_id = _scope_id();
 			const $await_content__v__closures = new Set();
-			_dynamic_tag($scope2_id, "#text/0", native ? "b" : card_default, {}, _content_resume("__tests__/template.marko_4*content", () => {
+			_dynamic_tag($scope2_id, "#text/0", native ? "b" : card_default, {}, _content_resume("__tests__/template.marko/content#4", () => {
 				const $scope4_id = _scope_id();
 				const $scope4_reason = _scope_reason();
 				_html(_text_mark($scope4_id, "#text/0", v, $wg__input_p * 2));
-				_subscribe($wi__input_p && $await_content__v__closures, _scope($scope4_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "7:8"), "__tests__/template.marko_4_v#2:2/subscribe", $wg__input_p);
+				_subscribe($wi__input_p && $await_content__v__closures, _scope($scope4_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "7:8"), "__tests__/template.marko/subscribe/v#5", $wg__input_p);
 			}, $scope2_id));
 			_subscribe($native__closures, _scope($scope2_id, {
 				v,
 				"ClosureScopes:v/8": $wi__input_p && $await_content__v__closures
-			}, "__tests__/template.marko", "6:4", { v: "6:10" }), "__tests__/template.marko_2_native#0:5/subscribe");
+			}, "__tests__/template.marko", "6:4", { v: "6:10" }), "__tests__/template.marko/subscribe/native#2");
 		});
-		_subscribe($wi__input_p && $input_p__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2"), "__tests__/template.marko_1_input_p#0:4/subscribe", 0);
+		_subscribe($wi__input_p && $input_p__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2"), "__tests__/template.marko/subscribe/input_p#1", 0);
 		$wg__input_p && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_3*content");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, void 0, "__tests__/template.marko/content#3");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		native,
 		"ClosureScopes:native/7": $native__closures,

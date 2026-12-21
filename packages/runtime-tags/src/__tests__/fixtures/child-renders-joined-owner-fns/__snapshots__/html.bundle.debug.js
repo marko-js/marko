@@ -19,8 +19,8 @@ var label_view_default = _template("__tests__/tags/label-view.marko", (input) =>
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_title = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const up = _resume_scoped(() => "U" + input.title, "__tests__/template.marko_0/up", $scope0_id);
-	const low = _resume_scoped(() => "l" + input.title, "__tests__/template.marko_0/low", $scope0_id);
+	const up = _resume_scoped(() => "U" + input.title, "__tests__/template.marko/fn/$up#0", $scope0_id);
+	const low = _resume_scoped(() => "l" + input.title, "__tests__/template.marko/fn/$low#1", $scope0_id);
 	_set_scope_reason($wg__input_title << 1 | $wg__input_title << 3 | $wg__input_title << 5 | $wg__input_title << 7);
 	const $childScope = _peek_scope_id();
 	label_view_default({

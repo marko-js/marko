@@ -4,7 +4,7 @@ const $walks = "b%bD l";
 const $for_content__checked = /*@__PURE__*/ _let_change("checked/6", ($scope) => _attr_input_checked($scope, "#input/0", $scope.checked, $checkedChange($scope)));
 const $for_content__states__OR__state = /*@__PURE__*/ _or(3, ($scope) => $for_content__checked($scope, $scope.state, $valueChange($scope)));
 const $for_content__states = /*@__PURE__*/ _for_closure("#text/0", $for_content__states__OR__state, 3);
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _attr_input_checked_script($scope, "#input/0"));
+const $for_content__setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _attr_input_checked_script($scope, "#input/0"));
 const $for_content__setup = ($scope) => {
 	$for_content__states._($scope);
 	$for_content__setup__script($scope);
@@ -33,6 +33,6 @@ const $valueChange = ($scope) => function(value) {
 	newStates[$scope["#LoopKey"]] = value;
 	$states($scope._, newStates);
 };
-_resumed["__tests__/template.marko_1/checkedChange"] = $checkedChange;
-_resumed["__tests__/template.marko_1/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$checkedChange#1"] = $checkedChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

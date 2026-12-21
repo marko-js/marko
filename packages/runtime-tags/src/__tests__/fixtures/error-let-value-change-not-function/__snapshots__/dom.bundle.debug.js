@@ -13,7 +13,7 @@ const $template = "<button> </button>";
 const $walks = " D l";
 const $count = /*@__PURE__*/ _let_change("count/5", ($scope) => _text($scope["#text/1"], $scope.count));
 const $input_change = ($scope, input_change) => $count($scope, 0, input_change);
-const $setup__script = _script("__tests__/tags/counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/counter.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 const $setup = $setup__script;

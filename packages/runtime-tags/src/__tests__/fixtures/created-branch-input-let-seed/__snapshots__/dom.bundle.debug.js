@@ -6,7 +6,7 @@ const $if_content__a__OR__b = /*@__PURE__*/ _or(4, ($scope) => _text($scope["#te
 const $if_content__a = /*@__PURE__*/ _let("a/2", $if_content__a__OR__b);
 const $if_content__input_a = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__a($scope, $scope._.input_a));
 const $if_content__b = /*@__PURE__*/ _let("b/3", $if_content__a__OR__b);
-const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $if_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$if_content__b($scope, +$scope.b + 1);
 }));
 const $if_content__setup = ($scope) => {

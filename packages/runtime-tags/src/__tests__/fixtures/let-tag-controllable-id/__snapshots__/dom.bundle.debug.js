@@ -8,7 +8,7 @@ const $x = /*@__PURE__*/ _let("x/3", ($scope) => {
 	$x__OR__handler($scope);
 });
 const $handler2 = /*@__PURE__*/ _let("handler/4", $x__OR__handler);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$y($scope, +$scope.y + 1);
 }));
 function $setup($scope) {
@@ -19,5 +19,5 @@ function $setup($scope) {
 const $handler = ($scope) => function(newValue) {
 	$x($scope, newValue + 1);
 };
-_resumed["__tests__/template.marko_0/handler"] = $handler;
+_resumed["__tests__/template.marko/fn/$handler#0"] = $handler;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

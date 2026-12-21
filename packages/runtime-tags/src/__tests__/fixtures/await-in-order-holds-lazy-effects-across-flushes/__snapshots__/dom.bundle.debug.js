@@ -2,14 +2,14 @@
 const $template = "<button><!>:<!></button>";
 const $walks = " D%c%l";
 const $count = /*@__PURE__*/ _let("count/6", ($scope) => _text($scope["#text/2"], $scope.count));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
 	$count($scope, 0);
 	$setup__script($scope);
 }
-const $input_id__script = _script("__tests__/child.marko_0_input_id#5", ($scope) => document.getElementById("log").textContent += "[" + $scope.input_id + "]");
+const $input_id__script = _script("__tests__/child.marko/effect/input_id#0", ($scope) => document.getElementById("log").textContent += "[" + $scope.input_id + "]");
 const $input_id = /*@__PURE__*/ _const("input_id", ($scope) => {
 	_attr_class($scope["#button/0"], $scope.input_id);
 	_text($scope["#text/1"], $scope.input_id);
@@ -22,14 +22,14 @@ var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, 
 const $template = "<button><!>:<!></button>";
 const $walks = " D%c%l";
 const $count = /*@__PURE__*/ _let("count/6", ($scope) => _text($scope["#text/2"], $scope.count));
-const $setup__script = _script("__tests__/reordered.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/reordered.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
 	$count($scope, 0);
 	$setup__script($scope);
 }
-const $input_id__script = _script("__tests__/reordered.marko_0_input_id#5", ($scope) => document.getElementById("log").textContent += "[" + $scope.input_id + "]");
+const $input_id__script = _script("__tests__/reordered.marko/effect/input_id#0", ($scope) => document.getElementById("log").textContent += "[" + $scope.input_id + "]");
 const $input_id = /*@__PURE__*/ _const("input_id", ($scope) => {
 	_attr_class($scope["#button/0"], $scope.input_id);
 	_text($scope["#text/1"], $scope.input_id);
@@ -49,7 +49,7 @@ const $await_content3__setup = ($scope) => $load_Child_setup($scope, $scope["#ch
 const $await_content3__$params = ($scope, v) => $load_Child_tag_input_id($scope["#childScope/1"], v);
 const $await_content2__setup = ($scope) => $load_Reordered_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 const $await_content2__$params = ($scope, v) => $load_Reordered_tag_input_id($scope["#childScope/1"], v);
-const $placeholder_content = _content_resume("__tests__/template.marko_3*content", "loading");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#0", "loading");
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<!><!><!>", "b%/&", $await_content2__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
 const $try_content__setup = ($scope) => {

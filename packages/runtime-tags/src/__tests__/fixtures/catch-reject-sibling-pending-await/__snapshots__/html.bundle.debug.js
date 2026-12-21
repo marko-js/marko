@@ -26,17 +26,17 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $scope5_id = _scope_id();
 				_html(`caught: ${_text_mark($scope5_id, "#text/0", err.message, _write_guard($scope5_reason, 0) * 2)}`);
 				_write_if($scope5_reason, 0) && _scope($scope5_id, {}, "__tests__/template.marko", "18:8");
-			}, 0, "__tests__/template.marko_5*content");
+			}, 0, "__tests__/template.marko/content#3");
 			_html(`<div>changes: ${_text_mark($scope2_id, "#text/2", changes, 2)}</div>${_el_mark($scope2_id, "#div/1")}`);
-			_script($scope2_id, "__tests__/template.marko_2");
-			_subscribe($changes__closures, _scope($scope2_id, {}, "__tests__/template.marko", "10:4"), "__tests__/template.marko_2_changes#0:1/subscribe");
+			_script($scope2_id, "__tests__/template.marko/effect#0");
+			_subscribe($changes__closures, _scope($scope2_id, {}, "__tests__/template.marko", "10:4"), "__tests__/template.marko/subscribe/changes#1");
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "8:2");
 	}, () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("loading outer...");
-	}, void 0, "__tests__/template.marko_3*content");
+	}, void 0, "__tests__/template.marko/content#2");
 	_scope($scope0_id, {
 		changes,
 		"ClosureScopes:changes/2": $changes__closures

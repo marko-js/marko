@@ -4,7 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_x__closures = /* @__PURE__ */ new Set();
 	let show = true;
-	const Show = { content: _content("a1", ({ v }) => {
+	const Show = { content: _content("a2", ({ v }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason(), $wi__v = _write_if($scope1_reason, 0), $wg__v = _write_guard($scope1_reason, 0);
 		const f = _resume_scoped(function() {
@@ -22,7 +22,7 @@ var template_default = _template("a", (input) => {
 			d: $wi__input_x && v,
 			e: $wi__input_x && f,
 			_: _scope_with_id($scope0_id)
-		}), "a2", $wg__input_x);
+		}), "a3", $wg__input_x);
 	}, $scope0_id) };
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "a")}`);
 	_if(() => {
@@ -35,7 +35,7 @@ var template_default = _template("a", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "b");
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a1");
 	_scope($scope0_id, {
 		e: input.x,
 		f: input.a,

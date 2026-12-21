@@ -24,9 +24,9 @@ var b_default = /*@__PURE__*/ _template("__tests__/tags/b.marko", $template$1, $
 const $template = "<div><!></div><!><!>";
 const $walks = "D%l%c";
 const $setup = ($_) => {};
-const $inputtagBA_content__input_name = /*@__PURE__*/ _closure_get("input_name/7", ($scope) => _text($scope["#text/0"], $scope._.input_name), 0, "__tests__/template.marko_1_input_name#0:5/subscribe");
+const $inputtagBA_content__input_name = /*@__PURE__*/ _closure_get("input_name/7", ($scope) => _text($scope["#text/0"], $scope._.input_name), 0, "__tests__/template.marko/subscribe/input_name#1");
 const $inputtagBA_content__setup = $inputtagBA_content__input_name;
-const $inputtagBA_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", " ", " ", $inputtagBA_content__setup);
+const $inputtagBA_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", " ", " ", $inputtagBA_content__setup);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputtagBA_content);
 const $input_tag = ($scope, input_tag) => $dynamicTag($scope, input_tag !== b_default && a_default, ($_) => ({ label: "left" }));
 const $dynamicTag2 = /*@__PURE__*/ _dynamic_tag("#text/1");

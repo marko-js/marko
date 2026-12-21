@@ -13,7 +13,7 @@ const $if_content__setup = $if_content__T;
 const $if = /*@__PURE__*/ _if(1, "<!><!><!>", "b%", $if_content__setup);
 const $show = /*@__PURE__*/ _let(6, ($scope) => $if($scope, $scope.g ? 0 : 1));
 const $T = /*@__PURE__*/ _let(7, $if_content__T);
-const $setup__script = _script("b2", ($scope) => _on($scope.c, "click", function() {
+const $setup__script = _script("b0", ($scope) => _on($scope.c, "click", function() {
 	$show($scope, !$scope.g);
 	$T($scope, null);
 }));

@@ -10,7 +10,7 @@ var wrapper_default = /*@__PURE__*/ _template("__tests__/tags/wrapper.marko", $t
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
-const $wrapper_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "Hello");
+const $wrapper_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "Hello");
 function $setup($scope) {
 	$input_content($scope["#childScope/0"], $wrapper_content($scope));
 }

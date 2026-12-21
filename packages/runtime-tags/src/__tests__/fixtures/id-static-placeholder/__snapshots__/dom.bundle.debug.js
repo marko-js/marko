@@ -70,10 +70,10 @@ const $placeholder_content__setup = ($scope) => {
 	$placeholder_content__for4($scope, [2]);
 	$placeholder_content__for5($scope, [[0, 1]]);
 };
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "<!><!><!><!><!><!><!>", "b%b%b%b%b%", $placeholder_content__setup);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#1", "<!><!><!><!><!><!><!>", "b%b%b%b%b%", $placeholder_content__setup);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<p> </p>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
-const $try_content__input_promise = /*@__PURE__*/ _closure_get("input_promise/4", ($scope) => $try_content__await_promise($scope, $scope._.input_promise), 0, "__tests__/template.marko_1_input_promise#0:3/subscribe");
+const $try_content__input_promise = /*@__PURE__*/ _closure_get("input_promise/4", ($scope) => $try_content__await_promise($scope, $scope._.input_promise), 0, "__tests__/template.marko/subscribe/input_promise#0");
 const $try_content__setup = ($scope) => {
 	$try_content__input_promise($scope);
 	$await_content($scope);

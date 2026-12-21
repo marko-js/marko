@@ -9,8 +9,8 @@ var tags_child_default = _template("b", (input) => {
 		_await($scope1_id, "a", resolveAfter("value", 1), (value) => {
 			const $scope2_id = _scope_id();
 			_html(_escape(value));
-			_script($scope2_id, "b0", 0);
-			_subscribe($wi__input_name && $input_name__closures, _scope($scope2_id, {}), "b1", 0);
+			_script($scope2_id, "b1", 0);
+			_subscribe($wi__input_name && $input_name__closures, _scope($scope2_id, {}), "b2", 0);
 			_write_guard($scope0_reason, 0) && _resume_branch($scope2_id);
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
@@ -19,8 +19,8 @@ var tags_child_default = _template("b", (input) => {
 		const $scope3_id = _scope_id();
 		_html(_text_mark($scope3_id, "a", err.message, _write_guard($scope3_reason, 0) * 2));
 		_write_if($scope3_reason, 0) && _scope($scope3_id, {});
-	}, 0, "b2");
-	_script($scope0_id, "b3", 0);
+	}, 0, "b3");
+	_script($scope0_id, "b0", 0);
 	_scope($scope0_id, {
 		d: input.name,
 		e: $wi__input_name && $input_name__closures

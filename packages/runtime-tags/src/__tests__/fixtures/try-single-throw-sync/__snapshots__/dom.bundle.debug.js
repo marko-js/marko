@@ -2,7 +2,7 @@
 const $template = "Before<!>After";
 const $walks = "b%c";
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", " ", " ", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", " ", " ", 0, $catch_content__$params);
 const $try_content__setup = ($scope) => _text($scope["#text/0"], (() => {
 	throw new Error("ERROR!");
 })());

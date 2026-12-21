@@ -17,7 +17,7 @@ var show_await_default = _template("c", (input) => {
 		let b = x;
 		let c = b;
 		let d = c;
-		_html(`${_style_html(`--M_c0:${_escape_style_value(c)};`)}${_el_mark($scope1_id, "a")}<p class=v>${_escape(b)}|${_text_mark($scope1_id, "c", c, 2)}|${_text_mark($scope1_id, "d", d, 2)}</p>`);
+		_html(`${_style_html(`--M_c:${_escape_style_value(c)};`)}${_el_mark($scope1_id, "a")}<p class=v>${_escape(b)}|${_text_mark($scope1_id, "c", c, 2)}|${_text_mark($scope1_id, "d", d, 2)}</p>`);
 		const $childScope = _peek_scope_id();
 		card_default({ label: x });
 		_scope($scope1_id, { e: _write_if($scope0_reason, 0) && _existing_scope($childScope) });

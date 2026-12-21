@@ -4,10 +4,10 @@ const $walks = "b%b%c";
 let $load_B_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:b.marko.setup.mjs"));
 let $load_B_tag_input_content = /*@__PURE__*/ _load_signal(($_) => import("./v:b.marko.input_content.mjs"));
 let $load_B_tag_input_depth = /*@__PURE__*/ _load_signal(($_) => import("./v:b.marko.input_depth.mjs"));
-const $B_content__setup = _script("a0", ($scope) => _on($scope.a, "click", function() {
+const $B_content__setup = _script("a1", ($scope) => _on($scope.a, "click", function() {
 	console.log("a");
 }));
-const $B_content = /*@__PURE__*/ _content("a1", "<button>a</button>", " ", $B_content__setup);
+const $B_content = /*@__PURE__*/ _content("a0", "<button>a</button>", " ", $B_content__setup);
 const $if_content__input_depth = /*@__PURE__*/ _if_closure(0, 0, ($scope) => $load_B_tag_input_depth($scope.b, $scope._.e - 1));
 const $if_content__setup = ($scope) => {
 	$if_content__input_depth._($scope);

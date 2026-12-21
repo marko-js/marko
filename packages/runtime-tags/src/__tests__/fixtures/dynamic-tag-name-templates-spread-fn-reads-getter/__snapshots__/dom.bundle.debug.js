@@ -2,7 +2,7 @@
 const $template$1 = "<button>press</button>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $input__script = _script("__tests__/tags/child.marko_0_input#2", ($scope) => _attrs_script($scope, "#button/0"));
+const $input__script = _script("__tests__/tags/child.marko/effect/input#0", ($scope) => _attrs_script($scope, "#button/0"));
 const $input$1 = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs($scope, "#button/0", $scope.input);
 	$input__script($scope);
@@ -23,5 +23,5 @@ const $input = ($scope, input) => $input_show($scope, input.show);
 const $onClick = ($scope) => function() {
 	show($el_getter($scope));
 };
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$onClick#0"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

@@ -52,15 +52,15 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 // template.marko
 const $template = "<!><!><!><!>";
 const $walks = "b%b%c";
-const $inputuseClassClassLayoutsection_content__count = /*@__PURE__*/ _closure_get("count/6", ($scope) => _text($scope["#text/1"], $scope._.count), 0, "__tests__/template.marko_1_count#0:5/subscribe");
-const $inputuseClassClassLayoutsection_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $inputuseClassClassLayoutsection_content__count = /*@__PURE__*/ _closure_get("count/6", ($scope) => _text($scope["#text/1"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#2");
+const $inputuseClassClassLayoutsection_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope._, +$scope._.count + 1);
 }));
 const $inputuseClassClassLayoutsection_content__setup = ($scope) => {
 	$inputuseClassClassLayoutsection_content__count($scope);
 	$inputuseClassClassLayoutsection_content__setup__script($scope);
 };
-const $inputuseClassClassLayoutsection_content = _content_resume("__tests__/template.marko_1*content", "<button id=tags> </button>", " D ", $inputuseClassClassLayoutsection_content__setup);
+const $inputuseClassClassLayoutsection_content = _content_resume("__tests__/template.marko/content#0", "<button id=tags> </button>", " D ", $inputuseClassClassLayoutsection_content__setup);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $count__closure = /*@__PURE__*/ _closure($inputuseClassClassLayoutsection_content__count);
 const $count = /*@__PURE__*/ _let("count/5", $count__closure);

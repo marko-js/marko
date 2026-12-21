@@ -4,7 +4,7 @@ var grand_child_default = _template("__tests__/grand-child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let value = input.value;
 	_html(`<button class=grand-child>grand-child:${_text_mark($scope0_id, "#text/1", value, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/grand-child.marko_0");
+	_script($scope0_id, "__tests__/grand-child.marko/effect#0");
 	_scope($scope0_id, {
 		input_value: _write_if($scope0_reason, 1) && input.value,
 		input_valueChange: _write_if($scope0_reason, 0) && input.valueChange,
@@ -29,7 +29,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	$GrandChild_withLoadAssets({
 		value,
-		valueChange: _resume_scoped((_new_value) => value = _new_value, "__tests__/child.marko_0/valueChange", $scope0_id)
+		valueChange: _resume_scoped((_new_value) => value = _new_value, "__tests__/child.marko/fn/$valueChange#0", $scope0_id)
 	});
 	_scope($scope0_id, { "#childScope/3": _existing_scope($childScope) }, "__tests__/child.marko", 0);
 });
@@ -44,7 +44,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	const $childScope = _peek_scope_id();
 	$Child_withLoadAssets({ count });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		"#childScope/3": _existing_scope($childScope)

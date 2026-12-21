@@ -2,7 +2,7 @@
 const $template = "a<!>d";
 const $walks = "b%c";
 const $catch_content__$params = ($scope, error) => _text($scope["#text/0"], error?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", " ", " ", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", " ", " ", 0, $catch_content__$params);
 const $try_content__setup = ($scope) => _text($scope["#text/0"], (() => {
 	throw new Error("ERROR!");
 })());

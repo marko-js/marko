@@ -39,7 +39,7 @@ var v_template_marko_hydrate_5_default = () => {};
 const $template = "<div></div>";
 const $walks = " b";
 const $setup = ($_) => {};
-const $input__script = _script("__tests__/components/tags-spread.marko_0_input#2", ($scope) => _attrs_script($scope, "#div/0"));
+const $input__script = _script("__tests__/components/tags-spread.marko/effect/input#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $input = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs_content($scope, "#div/0", $scope.input);
 	$input__script($scope);

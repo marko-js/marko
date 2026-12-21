@@ -9,6 +9,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, "#script/0", $scope0_id, "script")}>
   A
 <\/script>${_el_mark($scope0_id, "#script/0")}`);
-	_script($scope0_id, "__tests__/template.marko_0_input_attrs#3");
+	_script($scope0_id, "__tests__/template.marko/effect/input_attrs#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0, { "EventAttributes:#script/0": ["...input.attrs", "1:30"] });
 }, 1);

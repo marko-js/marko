@@ -15,20 +15,20 @@ const $_return2 = ($scope) => function() {
 const $_return = ($scope) => function(v) {
 	$list($scope, v);
 };
-_resumed["__tests__/tags/store.marko_0/_return2"] = $_return2;
-_resumed["__tests__/tags/store.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/store.marko/fn/$_return2#1"] = $_return2;
+_resumed["__tests__/tags/store.marko/fn/$_return#0"] = $_return;
 var store_default = /*@__PURE__*/ _template("__tests__/tags/store.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<button>Clear</button><ul></ul>`)("");
 const $walks = /*@__PURE__*/ ((_w0) => `0${_w0}& b b`)("");
 const $for_content__$params = ($scope, item) => _text($scope["#text/0"], item);
-const $store = _var_resume("__tests__/template.marko_0_store#4/var", ($scope, store) => {
+const $store = _var_resume("__tests__/template.marko/var/store#0", ($scope, store) => {
 	$for($scope, [store.list]);
 	$clear($scope, store.clear);
 });
 const $for = /*@__PURE__*/ _for_of_unkeyed("#ul/3", "<li> </li>", "D ", 0, $for_content__$params);
-const $clear__script = _script("__tests__/template.marko_0_clear#6", ($scope) => _on($scope["#button/2"], "click", $scope.clear));
+const $clear__script = _script("__tests__/template.marko/effect/clear#1", ($scope) => _on($scope["#button/2"], "click", $scope.clear));
 const $clear = /*@__PURE__*/ _const("clear", $clear__script);
 function $setup($scope) {
 	$input_value($scope["#childScope/0"], ["Learn Marko", "Make a Website"]);

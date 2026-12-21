@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Card = { content: _content("__tests__/template.marko_1*content", (input) => {
+	const Card = { content: _content("__tests__/template.marko/content#1", (input) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		const { title } = input;
@@ -17,7 +17,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		body: "static"
 	});
 	_html(`<button></button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		t,
 		"#childScope/0": _existing_scope($childScope)

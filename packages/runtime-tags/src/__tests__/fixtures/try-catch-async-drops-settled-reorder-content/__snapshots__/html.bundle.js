@@ -22,20 +22,20 @@ var template_default = _template("a", (input) => {
 					_scope_reason();
 					_scope_id();
 					_html("inner loading");
-				}, void 0, "a0");
-				_script($scope5_id, "a1", 0);
+				}, void 0, "a3");
+				_script($scope5_id, "a2", 0);
 			}, 0);
 		}, void 0, (err) => {
 			const $scope4_reason = _scope_reason();
 			const $scope4_id = _scope_id();
 			_html(`caught ${_text_mark($scope4_id, "a", err.message, _write_guard($scope4_reason, 0) * 2)}`);
 			_write_if($scope4_reason, 0) && _scope($scope4_id, {});
-		}, 0, "a2");
+		}, 0, "a1");
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a3");
+	}, void 0, "a0");
 	_await($scope0_id, "b", resolveAfter("done", 2), (done) => {
 		_scope_id();
 		_html(_escape(done));

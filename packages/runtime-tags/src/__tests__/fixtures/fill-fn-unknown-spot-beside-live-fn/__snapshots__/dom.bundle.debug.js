@@ -47,7 +47,7 @@ const $first2 = /*@__PURE__*/ _const("first", $if_content__first);
 const $input_pre = /*@__PURE__*/ _const("input_pre", $input_title__OR__input_pre);
 const $if = /*@__PURE__*/ _if("#text/0", /*@__PURE__*/ ((_w0, _w1, _w2) => `${_w0}${_w1}${_w2}<p> </p>`)($template$1, $template$1, $template$1), /*@__PURE__*/ ((_w0, _w1, _w2) => `/${_w0}&/${_w1}&/${_w2}&D l`)("D l", "D l", "D l"), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/15", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#3", ($scope) => _on($scope["#button/1"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {
@@ -62,7 +62,7 @@ const $input = ($scope, input) => {
 const $o = ($scope) => (s) => s + ":" + $scope.input_title;
 const $tag = ($scope) => (s) => s + "#" + $scope.input_title;
 const $first = ($scope) => (s) => s + "=" + $scope.input_title;
-_resumed["__tests__/template.marko_0/o"] = $o;
-_resumed["__tests__/template.marko_0/tag"] = $tag;
-_resumed["__tests__/template.marko_0/first"] = $first;
+_resumed["__tests__/template.marko/fn/$o#0"] = $o;
+_resumed["__tests__/template.marko/fn/$tag#2"] = $tag;
+_resumed["__tests__/template.marko/fn/$first#1"] = $first;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

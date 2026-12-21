@@ -30,13 +30,13 @@ var template_default = _template("a", (input) => {
 				const $scope5_id = _scope_id();
 				_html(`caught ${_text_mark($scope5_id, "a", err.message, _write_guard($scope5_reason, 0) * 2)}`);
 				_write_if($scope5_reason, 0) && _scope($scope5_id, {});
-			}, 0, "a0");
+			}, 0, "a1");
 		}, 0);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a1");
+	}, void 0, "a0");
 	_await($scope0_id, "b", resolveAfter("done", 3), (done) => {
 		_scope_id();
 		_html(_escape(done));

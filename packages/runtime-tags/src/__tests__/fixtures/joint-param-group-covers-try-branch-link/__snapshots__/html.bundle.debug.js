@@ -21,7 +21,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 			_html(`<em>${_text_mark($scope5_id, "#text/0", v, $wg__input_slow)}</em>`);
 			$wi__input_slow && _scope($scope5_id, {}, "__tests__/tags/child.marko", "10:4");
 		}, $wg__input_slow);
-		$wi__input_slow && _subscribe($input_slow__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/child.marko", "9:2"), "__tests__/tags/child.marko_3_input_slow#0:5/subscribe", 0);
+		$wi__input_slow && _subscribe($input_slow__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/child.marko", "9:2"), "__tests__/tags/child.marko/subscribe/input_slow#3", 0);
 		$wi__input_slow && _resume_branch($scope3_id);
 	}, () => {
 		_scope_reason();
@@ -30,15 +30,15 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 			const $scope2_reason = _scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`<p>${_text_mark($scope2_id, "#text/0", check(input.title, input.fail), $wg__input_title__OR__input_fail)}</p>`);
-			_subscribe($wi__input_fail && $input_fail__closures, _subscribe($wi__input_title && $input_title__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/child.marko", "14:6"), "__tests__/tags/child.marko_2_input_title#0:3/subscribe", $wg__input_title__OR__input_fail), "__tests__/tags/child.marko_2_input_fail#0:4/subscribe", $wg__input_title__OR__input_fail);
+			_subscribe($wi__input_fail && $input_fail__closures, _subscribe($wi__input_title && $input_title__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/child.marko", "14:6"), "__tests__/tags/child.marko/subscribe/input_title#1", $wg__input_title__OR__input_fail), "__tests__/tags/child.marko/subscribe/input_fail#2", $wg__input_title__OR__input_fail);
 		}, void 0, (err) => {
 			const $scope4_reason = _scope_reason();
 			const $scope4_id = _scope_id();
 			_html(`<p>${_text_mark($scope4_id, "#text/0", err.message, _write_guard($scope4_reason, 0))}</p>`);
 			_write_if($scope4_reason, 0) && _scope($scope4_id, {}, "__tests__/tags/child.marko", "16:8");
-		}, 0, "__tests__/tags/child.marko_4*content");
+		}, 0, "__tests__/tags/child.marko/content#4");
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/child.marko", "13:4");
-	}, void 0, "__tests__/tags/child.marko_1*content");
+	}, void 0, "__tests__/tags/child.marko/content#0");
 	_scope($scope0_id, {
 		input_title: input.title,
 		input_fail: input.fail,
@@ -119,7 +119,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		title: "t",
 		fail: n > 5
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/1": _existing_scope($childScope),

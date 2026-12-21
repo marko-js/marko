@@ -5,7 +5,7 @@ function $setup$1($scope) {
 	_attr_nonce($scope, "#script/0");
 	_attr_nonce($scope, "#style/1");
 }
-const $input_attrs__script = _script("__tests__/tags/styled.marko_0_input_attrs#4", ($scope) => {
+const $input_attrs__script = _script("__tests__/tags/styled.marko/effect/input_attrs#0", ($scope) => {
 	_attrs_script($scope, "#script/0");
 	_attrs_script($scope, "#style/1");
 });
@@ -33,7 +33,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if = /*@__PURE__*/ _if("#text/1", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/5", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, true);
 }));
 function $setup($scope) {

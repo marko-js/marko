@@ -13,11 +13,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_name = _write_guard($scope0_reason, 0), $wi__input_name = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $name__closures = new Set();
-	layout_default({ content: _content("__tests__/template.marko_1*content", () => {
+	layout_default({ content: _content("__tests__/template.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<h1>Hello ${_text_mark($scope1_id, "#text/0", input.name, $wg__input_name * 2)}</h1>`);
-		$wi__input_name && _subscribe($name__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2"), "__tests__/template.marko_1_name#0:3/subscribe", $wg__input_name);
+		$wi__input_name && _subscribe($name__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2"), "__tests__/template.marko/subscribe/name#1", $wg__input_name);
 	}, $scope0_id) });
 	$wi__input_name && _scope($scope0_id, { "ClosureScopes:name/4": $name__closures }, "__tests__/template.marko", 0);
 }, 1);

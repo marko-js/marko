@@ -18,14 +18,14 @@ const $input$1 = ($scope, input) => {
 const $f = ($scope) => function(t) {
 	return t + $scope.input_a + $scope.input_b + $scope.input_c;
 };
-_resumed["__tests__/tags/code-block.marko_0/f"] = $f;
+_resumed["__tests__/tags/code-block.marko/fn/$f#0"] = $f;
 var code_block_default = /*@__PURE__*/ _template("__tests__/tags/code-block.marko", $template$1, "D l", 0, $input$1);
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<button>b</button>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&`)("D l");
 const $b = /*@__PURE__*/ _let("b/7", ($scope) => $input_b($scope["#childScope/1"], $scope.b));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$b($scope, $scope.b + "!");
 }));
 function $setup($scope) {

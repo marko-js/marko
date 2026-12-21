@@ -5,7 +5,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const promise = resolveAfter({ get bad() {
 		throw new Error("getter failed");
 	} }, 1);
-	_script($scope0_id, "__tests__/child.marko_0_promise#0", 0);
+	_script($scope0_id, "__tests__/child.marko/effect/promise#0", 0);
 	_scope($scope0_id, { promise }, "__tests__/child.marko", 0, { promise: "3:8" });
 });
 

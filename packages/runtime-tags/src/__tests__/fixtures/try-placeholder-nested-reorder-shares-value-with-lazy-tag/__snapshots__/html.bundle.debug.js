@@ -4,7 +4,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button class=child>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, {
 		input_shared: input.shared,
 		count
@@ -45,7 +45,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 						$Child_withLoadAssets({ shared });
 						let count = 0;
 						_html(`<button class=placeholder>${_text_mark($scope8_id, "#text/3", count)}</button>${_el_mark($scope8_id, "#button/2")}`);
-						_script($scope8_id, "__tests__/template.marko_8");
+						_script($scope8_id, "__tests__/template.marko/effect#3");
 						_scope($scope8_id, {
 							shared,
 							count
@@ -53,17 +53,17 @@ var template_default = _template("__tests__/template.marko", (input) => {
 							shared: "14:20",
 							count: "16:18"
 						});
-					}, void 0, "__tests__/template.marko_8*content");
+					}, void 0, "__tests__/template.marko/content#2");
 				}, 0);
 			}, () => {
 				_scope_reason();
 				const $scope5_id = _scope_id();
 				_html("middle");
-			}, void 0, "__tests__/template.marko_5*content");
+			}, void 0, "__tests__/template.marko/content#1");
 		}, 0);
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("outer");
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#0");
 }, 1);

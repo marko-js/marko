@@ -16,15 +16,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_subscribe($count__closures, _subscribe($wi__input_message && $input_message__closures, _scope($scope2_id, {
 			_: _scope_with_id($scope0_id),
 			"ClosureSignalIndex:input_message/7": $wi__input_message && 1
-		}, "__tests__/template.marko", "6:4"), "__tests__/template.marko_2_input_message#0:5/subscribe"), "__tests__/template.marko_2_count#0:6/subscribe");
+		}, "__tests__/template.marko", "6:4"), "__tests__/template.marko/subscribe/input_message#3"), "__tests__/template.marko/subscribe/count#4");
 	}, void 0, (err) => {
 		const $scope1_reason = _scope_reason(), $wg__err_message = _write_guard($scope1_reason, 0);
 		const $scope1_id = _scope_id();
 		_html(`<b>${_text_mark($scope1_id, "#text/0", err.message, $wg__err_message)} ${_text_mark($scope1_id, "#text/1", input.message, $wg__input_message * 2)}</b>`);
-		_subscribe($wi__input_message && $input_message__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "8:6"), "__tests__/template.marko_1_input_message#0:5/subscribe", $wg__input_message || $wg__err_message);
-	}, 0, "__tests__/template.marko_1*content");
+		_subscribe($wi__input_message && $input_message__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "8:6"), "__tests__/template.marko/subscribe/input_message#2", $wg__input_message || $wg__err_message);
+	}, 0, "__tests__/template.marko/content#1");
 	_html(`<button>${_text_mark($scope0_id, "#text/2", count)}</button>${_el_mark($scope0_id, "#button/1")}</main>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_message: input.message,
 		count,

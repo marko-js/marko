@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<button>pick</button><input><span> </span>";
 const $walks = " b bD l";
-const $v__OR__rest__script = _script("__tests__/template.marko_0_v#3_rest#4", ($scope) => _attrs_script($scope, "#input/1"));
+const $v__OR__rest__script = _script("__tests__/template.marko/effect/v+rest#0", ($scope) => _attrs_script($scope, "#input/1"));
 const $v__OR__rest = /*@__PURE__*/ _or(5, ($scope) => {
 	_attrs($scope, "#input/1", {
 		type: "radio",
@@ -15,7 +15,7 @@ const $v = /*@__PURE__*/ _let("v/3", ($scope) => {
 	$v__OR__rest($scope);
 });
 const $rest = /*@__PURE__*/ _const("rest", $v__OR__rest);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$v($scope, $scope.v === "a" ? "z" : "a");
 }));
 function $setup($scope) {

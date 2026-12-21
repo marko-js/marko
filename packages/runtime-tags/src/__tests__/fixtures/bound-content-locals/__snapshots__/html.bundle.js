@@ -28,7 +28,7 @@ var template_default = _template("a", (input) => {
 				const $scope2_reason = _scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<em>${_text_mark($scope2_id, "a", item.text, _write_guard($scope2_reason, 0))} ${_text_mark($scope2_id, "b", n, 2)}</em>`);
-				_subscribe($n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0");
+				_subscribe($n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a2");
 			}, $scope1_id, () => [{ 2: item?.text }]) }));
 			const $childScope = _peek_scope_id();
 			list_default({ item: $item });
@@ -39,7 +39,7 @@ var template_default = _template("a", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "b", _write_guard($scope0_reason, 0), _write_guard($scope0_reason, 1));
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: _write_if($scope0_reason, 1) && input.items,
 		g: n,

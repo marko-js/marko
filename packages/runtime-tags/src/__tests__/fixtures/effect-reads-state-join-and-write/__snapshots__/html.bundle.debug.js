@@ -5,8 +5,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let n = 0;
 	const x = n + input.label;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", x)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/template.marko_0_input_other#5_x#8");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect/input_other+x#0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		input_label: input.label,
 		input_other: input.other,

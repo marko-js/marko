@@ -18,12 +18,12 @@ const $x = /*@__PURE__*/ _let("x/5", ($scope) => {
 	_text($scope["#text/1"], $scope.x);
 	$dynamicTag($scope, tags[0], ($_) => [$scope.x]);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$x($scope, +$scope.x + 1);
 }));
 function $setup($scope) {
 	$x($scope, 1);
 	$setup__script($scope);
 }
-const $y = _var_resume("__tests__/template.marko_0_y#6/var", ($scope, y) => _text($scope["#text/4"], y));
+const $y = _var_resume("__tests__/template.marko/var/y#0", ($scope, y) => _text($scope["#text/4"], y));
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

@@ -24,12 +24,12 @@ var swatch_default = _template("__tests__/tags/swatch.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Box = { content: _content("__tests__/template.marko_1*content", ({ color }) => {
+	const Box = { content: _content("__tests__/template.marko/content#1", ({ color }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`${_style_html(`--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bcustom-19tag-19var-19return-19before-19sibling-19setup-1btemplate-1amarko_0:${_escape_style_value(color)};`)}<div class=box></div>`);
 	}, $scope0_id) };
-	const Later = { content: _content("__tests__/template.marko_3*content", ({ value }) => {
+	const Later = { content: _content("__tests__/template.marko/content#2", ({ value }) => {
 		const $scope3_id = _scope_id();
 		const $scope3_reason = _scope_reason();
 		_await($scope3_id, "#text/0", value, (v) => {
@@ -52,6 +52,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/4");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { open }, "__tests__/template.marko", 0, { open: "17:6" });
 }, 1);

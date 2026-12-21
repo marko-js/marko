@@ -6,7 +6,7 @@ var c2_default = _template("b", (input) => {
 	_if(() => {
 		if (input.on) {
 			const $scope2_id = _scope_id();
-			_script($scope2_id, "b0", 0);
+			_script($scope2_id, "b2", 0);
 			_write_if($scope0_reason, 0) && _scope($scope2_id, {});
 			_resume_branch($scope2_id);
 			return 0;
@@ -22,7 +22,7 @@ var c2_default = _template("b", (input) => {
 		}
 	}, $scope0_id, "b", 1, $wg__input_on);
 	_html(`<button class=inc></button>${_el_mark($scope0_id, "c")}`);
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, { g: n });
 });
 

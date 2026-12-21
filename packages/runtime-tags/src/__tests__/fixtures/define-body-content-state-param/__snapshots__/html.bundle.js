@@ -35,10 +35,10 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`A${_text_mark($scope1_id, "a", input.y, $wg__input_y * 2)}`);
-			_subscribe($wi__input_y && $input_y__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0", $wg__input_y);
+			_subscribe($wi__input_y && $input_y__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_y);
 		}, $scope0_id)
 	});
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		e: input.y,
 		f: s,

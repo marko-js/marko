@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	let $item;
 	if (x) {
-		$item = attrTag({ content: _content("__tests__/template.marko_1*content", (y) => {
+		$item = attrTag({ content: _content("__tests__/template.marko/content#1", (y) => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`y: ${_text_mark($scope1_id, "#text/0", y, _write_guard($scope1_reason, 0) * 2)}`);
@@ -24,7 +24,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	hello_default({ item: $item });
 	_html(`<button>Toggle</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		x,
 		"#childScope/0": _existing_scope($childScope)

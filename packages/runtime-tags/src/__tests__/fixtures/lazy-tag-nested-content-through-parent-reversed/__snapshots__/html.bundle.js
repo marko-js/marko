@@ -22,7 +22,7 @@ const $GrandChild_withLoadAssets = withLoadAssets(() => grand_child_default, "b"
 var parent_default = _template("c", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	$Child_withLoadAssets({ content: _content("c2", () => {
+	$Child_withLoadAssets({ content: _content("c0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		$GrandChild_withLoadAssets({ content: _content("c1", () => {
@@ -30,7 +30,7 @@ var parent_default = _template("c", (input) => {
 			const $scope2_id = _scope_id();
 			let count = 0;
 			_html(`<button>count:${_text_mark($scope2_id, "b", count, 2)}</button>${_el_mark($scope2_id, "a")}`);
-			_script($scope2_id, "c0");
+			_script($scope2_id, "c2");
 			_scope($scope2_id, { c: count });
 		}, $scope1_id) });
 	}, $scope0_id) });

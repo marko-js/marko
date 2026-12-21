@@ -25,22 +25,22 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $n__closures = new Set();
 	let n = 1;
 	_html(`<button>inc</button>${_el_mark($scope0_id, "#button/0")}`);
-	title_default({ content: _content("__tests__/template.marko_1*content", () => {
+	title_default({ content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`title ${_text_mark($scope1_id, "#text/0", n, 2)}`);
-		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2"), "__tests__/template.marko_1_n#0:3/subscribe");
+		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2"), "__tests__/template.marko/subscribe/n#2");
 	}, $scope0_id) });
-	textarea_default({ content: _content("__tests__/template.marko_2*content", () => {
+	textarea_default({ content: _content("__tests__/template.marko/content#3", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`textarea ${_text_mark($scope2_id, "#text/0", n, 2)}`);
 		_subscribe($n__closures, _scope($scope2_id, {
 			_: _scope_with_id($scope0_id),
 			"ClosureSignalIndex:n/4": 1
-		}, "__tests__/template.marko", "4:2"), "__tests__/template.marko_2_n#0:3/subscribe");
+		}, "__tests__/template.marko", "4:2"), "__tests__/template.marko/subscribe/n#4");
 	}, $scope0_id) });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"ClosureScopes:n/4": $n__closures

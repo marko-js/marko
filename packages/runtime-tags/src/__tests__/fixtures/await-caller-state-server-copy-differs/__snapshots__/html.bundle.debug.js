@@ -29,7 +29,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 		$wi__input_promise__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {
 			x: $wi__input_label && x,
 			"#childScope/6": $wi__input_promise && _existing_scope($childScope)
-		}, "__tests__/tags/show-await.marko", "1:2", { x: "1:8" }), "__tests__/tags/show-await.marko_1_input_label#0:4/subscribe", $wg__input_promise__OR__input_label || $wg__input_promise || $wg__input_label);
+		}, "__tests__/tags/show-await.marko", "1:2", { x: "1:8" }), "__tests__/tags/show-await.marko/subscribe/input_label#0", $wg__input_promise__OR__input_label || $wg__input_promise || $wg__input_label);
 	}, $wg__input_promise__OR__input_label);
 	$wi__input_promise__OR__input_label && _scope($scope0_id, {
 		input_label: $wi__input_promise && input.label,
@@ -49,6 +49,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		promise: p,
 		label: input.label
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", 0);
 }, 1);

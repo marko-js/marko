@@ -2,10 +2,10 @@
 var make_default = _template("__tests__/tags/make.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const get = _resume_scoped(() => input.v, "__tests__/tags/make.marko_0/get", $scope0_id);
+	const get = _resume_scoped(() => input.v, "__tests__/tags/make.marko/fn/$get#0", $scope0_id);
 	_html(`<p></p>${_el_mark($scope0_id, "#p/0")}`);
 	const $return = get;
-	_script($scope0_id, "__tests__/tags/make.marko_0_get#4");
+	_script($scope0_id, "__tests__/tags/make.marko/effect/get#1");
 	_scope($scope0_id, {
 		input_v: input.v,
 		get
@@ -22,7 +22,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $childScope = _peek_scope_id();
 	let fn = make_default({ v: input.v });
-	$wi__input_v && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_fn#6/var");
+	$wi__input_v && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/fn#0");
 	_html(`<div>${_text_mark($scope0_id, "#text/2", fn(), _write_guard($scope0_reason, 0))}</div>`);
 	$wi__input_v && _scope($scope0_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", 0);
 }, 1);

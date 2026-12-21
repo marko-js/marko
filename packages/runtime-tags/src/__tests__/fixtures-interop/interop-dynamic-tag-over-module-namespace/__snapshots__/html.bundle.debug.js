@@ -7,7 +7,7 @@ var tags_a_default = _template("__tests__/components/tags-a.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let n = 0;
 	_html(`<button id=a>a ${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0) * 2)} ${_text_mark($scope0_id, "#text/2", n, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/components/tags-a.marko_0");
+	_script($scope0_id, "__tests__/components/tags-a.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/components/tags-a.marko", 0, { n: "1:6" });
 });
 

@@ -8,7 +8,7 @@ const $for_content__$params = ($scope, item, index) => {
 };
 const $for = /*@__PURE__*/ _for_of("#ul/0", "<li><!>:<!>=<!></li>", "D%c%c%", $for_content__setup, $for_content__$params);
 const $items = /*@__PURE__*/ _let("items/4", ($scope) => $for($scope, [$scope.items, "id"]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$items($scope, [...$scope.items.slice(1), $scope.items[0]]);
 	});

@@ -15,7 +15,7 @@ const $Panel_content__$temp = ($scope, $temp) => {
 };
 const $input_show__OR__open = /*@__PURE__*/ _or(7, ($scope) => $Panel_content__isOpen($scope["#childScope/0"], $scope.open || $scope.input_show));
 const $open = /*@__PURE__*/ _let("open/6", $input_show__OR__open);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

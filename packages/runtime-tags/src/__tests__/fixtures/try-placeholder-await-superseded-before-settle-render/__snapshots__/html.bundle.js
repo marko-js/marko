@@ -25,15 +25,15 @@ var template_default = _template("a", (input) => {
 		_subscribe($value__closures, _scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			a: _existing_scope($childScope)
-		}), "a0", 0);
+		}), "a2", 0);
 		_resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("LOADING");
-	}, void 0, "a1");
-	_script($scope0_id, "a2");
-	_script($scope0_id, "a3");
+	}, void 0, "a3");
+	_script($scope0_id, "a0");
+	_script($scope0_id, "a1");
 	_scope($scope0_id, {
 		d: value,
 		e: $value__closures

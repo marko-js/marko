@@ -15,12 +15,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#1");
 	_await($scope0_id, "#text/3", resolveAfter("b", 2), (v) => {
 		const $scope4_id = _scope_id();
 		_html(_escape(v));
 	}, 0);
 	_html("</main>"), _trailers("</body></html>");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/template.marko", 0, { count: "2:6" });
 }, 1);

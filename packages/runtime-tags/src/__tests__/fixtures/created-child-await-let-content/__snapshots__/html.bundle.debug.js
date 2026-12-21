@@ -8,8 +8,8 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 		let c = input.content;
 		_html(`<button>clear</button>${_el_mark($scope1_id, "#button/0")}`);
 		_dynamic_tag($scope1_id, "#text/1", c, {});
-		_script($scope1_id, "__tests__/tags/card.marko_1");
-		_subscribe($wi__input_content && $input_content__closures, _scope($scope1_id, {}, "__tests__/tags/card.marko", "2:2"), "__tests__/tags/card.marko_1_input_content#0:3/subscribe");
+		_script($scope1_id, "__tests__/tags/card.marko/effect#0");
+		_subscribe($wi__input_content && $input_content__closures, _scope($scope1_id, {}, "__tests__/tags/card.marko", "2:2"), "__tests__/tags/card.marko/subscribe/input_content#1");
 	});
 	$wi__input_content && _scope($scope0_id, { "ClosureScopes:input_content/4": $input_content__closures }, "__tests__/tags/card.marko", 0);
 });
@@ -23,11 +23,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			$input_label__closures ||= new Set();
-			card_default({ content: _content("__tests__/template.marko_2*content", () => {
+			card_default({ content: _content("__tests__/template.marko/content#0", () => {
 				const $scope2_reason = _scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<em>static ${_text_mark($scope2_id, "#text/0", input.label, $wg__input_label * 2)}</em>`);
-				$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "1:17"), "__tests__/template.marko_2_input_label#0:4/subscribe", $wg__input_label);
+				$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "1:17"), "__tests__/template.marko/subscribe/input_label#1", $wg__input_label);
 			}, $scope1_id) });
 			$wi__input_show__OR__input_label && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2");
 			return 0;

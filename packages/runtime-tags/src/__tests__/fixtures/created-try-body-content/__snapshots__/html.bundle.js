@@ -15,13 +15,13 @@ var wrapper_default = _template("b", (input) => {
 		_write_if($scope0_reason, 0) && _subscribe($wi__input_fail && $input_fail__closures, _subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, {
 			_: _scope_with_id($scope0_id),
 			Cf: $wi__input_content && 1
-		}), "b1", $wg__input_content || $wg__input_fail), "b2", $wg__input_content || $wg__input_fail);
+		}), "b2", $wg__input_content || $wg__input_fail), "b3", $wg__input_content || $wg__input_fail);
 	}, void 0, () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_dynamic_tag($scope1_id, "a", input.content, {}, 0, 0, $wg__input_content);
-		_subscribe($wi__input_content && $input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b0", $wg__input_content);
-	}, 0, "b3");
+		_subscribe($wi__input_content && $input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1", $wg__input_content);
+	}, 0, "b0");
 	_scope($scope0_id, {
 		d: input.content,
 		f: $wi__input_content && $input_content__closures,
@@ -36,20 +36,20 @@ var template_default = _template("a", (input) => {
 	const $input_label__closures = /* @__PURE__ */ new Set();
 	let count = 0;
 	_html(`<button>${_text_mark($scope0_id, "b", count)}</button>${_el_mark($scope0_id, "a")}`);
-	const A = { content: _content_resume("a0", () => {
+	const A = { content: _content_resume("a1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<em>A ${_text_mark($scope1_id, "a", input.label, $wg__input_label * 2)}</em>`);
-		_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_label);
+		_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_label);
 	}, $scope0_id) };
-	const B = { content: _content_resume("a2", () => {
+	const B = { content: _content_resume("a3", () => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		_html(`<i>B ${_text_mark($scope2_id, "a", input.label, $wg__input_label * 2)}</i>`);
 		_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 			_: _scope_with_id($scope0_id),
 			Cl: $wi__input_label && 1
-		}), "a3", $wg__input_label);
+		}), "a4", $wg__input_label);
 	}, $scope0_id) };
 	_if(() => {
 		if (input.show) {
@@ -67,7 +67,7 @@ var template_default = _template("a", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "c", 1, _write_guard($scope0_reason, 2));
-	_script($scope0_id, "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: input.label,
 		h: _write_if($scope0_reason, 2) && input.alt,

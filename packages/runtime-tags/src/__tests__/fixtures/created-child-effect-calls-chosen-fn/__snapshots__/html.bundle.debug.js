@@ -3,7 +3,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	_html(`<span>${_text_mark($scope0_id, "#text/0", input.label, $wg__input_label)}</span>`);
-	_script($scope0_id, "__tests__/tags/child.marko_0_fn#3", $wg__input_label);
+	_script($scope0_id, "__tests__/tags/child.marko/effect/fn#0", $wg__input_label);
 	_scope($scope0_id, { fn: input.fn }, "__tests__/tags/child.marko", 0, { fn: "1:10" });
 });
 
@@ -16,12 +16,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		flag = 1;
 		const m = document.querySelector("main");
 		m.dataset.a = String(+(m.dataset.a || 0) + 1);
-	}, "__tests__/template.marko_0/fa", $scope0_id);
+	}, "__tests__/template.marko/fn/$fa#0", $scope0_id);
 	const fb = _resume_scoped(function() {
 		flag = 2;
 		const m = document.querySelector("main");
 		m.dataset.b = String(+(m.dataset.b || 0) + 1);
-	}, "__tests__/template.marko_0/fb", $scope0_id);
+	}, "__tests__/template.marko/fn/$fb#1", $scope0_id);
 	_html("<main>");
 	_if(() => {
 		if (input.show) {

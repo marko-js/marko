@@ -4,7 +4,7 @@ const $walks = "Db%l b b";
 const $for_content__$params = ($scope, x) => _html($scope, x, "#text/0");
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<!>", "%", 0, $for_content__$params);
 const $list = /*@__PURE__*/ _let("list/3", ($scope) => $for($scope, [$scope.list]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$list($scope, [`<b>${$scope.list.length}</b><i>${$scope.list.length}</i>`, ...$scope.list]);
 	});

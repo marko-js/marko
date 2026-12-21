@@ -12,7 +12,7 @@ const $for_content__$params = $for_content__value;
 const $role = /*@__PURE__*/ _let("role/3", $for_content__role);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#form/0", "<input type=radio name=untouched><input type=radio name=picked>", " b ", $for_content__setup, $for_content__$params);
 const $roles = /*@__PURE__*/ _let("roles/4", ($scope) => $for($scope, [$scope.roles]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$role($scope, "user");
 	});

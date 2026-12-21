@@ -2,7 +2,7 @@
 var row_default = _template("__tests__/tags/row.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const Item = { content: _content("__tests__/tags/row.marko_1*content", ({ label }) => {
+	const Item = { content: _content("__tests__/tags/row.marko/content#0", ({ label }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<li>${_text_mark($scope1_id, "#text/0", label, _write_guard($scope1_reason, 0))}</li>`);
@@ -28,6 +28,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope($scope1_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", "3:4");
 	}, 0, $scope0_id, "#ul/0", 1, 1, 1, "</ul>", 1);
 	_html(`<button id=add>Add</button>${_el_mark($scope0_id, "#button/1")}<button id=remove>Remove</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { labels }, "__tests__/template.marko", 0, { labels: "1:6" });
 }, 1);

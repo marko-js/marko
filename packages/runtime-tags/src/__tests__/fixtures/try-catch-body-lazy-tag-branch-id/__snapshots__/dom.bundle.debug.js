@@ -1,7 +1,7 @@
 // child.marko
 const $template = "<span>child</span>";
 const $walks = "b";
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => console.log("child"));
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => console.log("child"));
 const $setup = $setup__script;
 var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, "b", $setup);
 
@@ -10,7 +10,7 @@ const $template = "<!><!><!>";
 const $walks = "b%c";
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", " ", " ", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", " ", " ", 0, $catch_content__$params);
 const $try_content__setup = ($scope) => $load_Child_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%/&", $try_content__setup, 0, $catch_content);
 const $setup = $try;

@@ -1,12 +1,12 @@
 // tags/child.marko
 const $template$2 = "<p> </p><!><button class=t>t</button>";
 const $walks$2 = "D l%b b";
-const $if_content__input_a__script = _script("__tests__/tags/child.marko_1_input_a#0:5", ($scope) => _debug_el_read($scope["#div/0"]).textContent = "s:" + $scope._.input_a);
+const $if_content__input_a__script = _script("__tests__/tags/child.marko/effect/input_a#1", ($scope) => _debug_el_read($scope["#div/0"]).textContent = "s:" + $scope._.input_a);
 const $if_content__input_a = /*@__PURE__*/ _if_closure("#text/1", 0, $if_content__input_a__script);
 const $if_content__setup = $if_content__input_a;
 const $if = /*@__PURE__*/ _if("#text/1", "<div></div>", " ", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/8", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script$1 = _script("__tests__/tags/child.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/child.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$2($scope) {
@@ -40,7 +40,7 @@ var mid_default = /*@__PURE__*/ _template("__tests__/tags/mid.marko", $template$
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<button class=n>+</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}& b`)($walks$1);
 const $n = /*@__PURE__*/ _let("n/2", ($scope) => $input_b($scope["#childScope/0"], $scope.n));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

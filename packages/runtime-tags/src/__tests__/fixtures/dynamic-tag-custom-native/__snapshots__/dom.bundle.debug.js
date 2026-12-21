@@ -11,7 +11,7 @@ const $template = "<button></button><!><!>";
 const $walks = " b%c";
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $tagName = /*@__PURE__*/ _let("tagName/2", ($scope) => $dynamicTag($scope, $scope.tagName, ($_) => ({ id: "dynamic" })));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$tagName($scope, $scope.tagName === child_default ? "div" : child_default);
 }));
 function $setup($scope) {

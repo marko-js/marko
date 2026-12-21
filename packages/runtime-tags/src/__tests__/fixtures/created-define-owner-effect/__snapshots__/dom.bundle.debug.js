@@ -23,18 +23,18 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 // tags/card.marko
 const $template = "<button>x</button>";
 const $walks = "/& b";
-const $Panel_content__input_w__OR__k__script = _script("__tests__/tags/card.marko_1_input_w#0:5_k#0:6", ($scope) => console.log("k", $scope._.k, $scope._.input_w));
+const $Panel_content__input_w__OR__k__script = _script("__tests__/tags/card.marko/effect/input_w+k#2", ($scope) => console.log("k", $scope._.k, $scope._.input_w));
 const $Panel_content__input_w__OR__k = /*@__PURE__*/ _or(0, $Panel_content__input_w__OR__k__script);
-const $Panel_content__input_w = /*@__PURE__*/ _closure_get("input_w/7", $Panel_content__input_w__OR__k, 0, "__tests__/tags/card.marko_1_input_w#0:5/subscribe");
+const $Panel_content__input_w = /*@__PURE__*/ _closure_get("input_w/7", $Panel_content__input_w__OR__k, 0, "__tests__/tags/card.marko/subscribe/input_w#3");
 const $Panel_content__setup = ($scope) => {
 	$Panel_content__input_w($scope);
 	$Panel_content__k($scope);
 };
-const $Panel_content__k = /*@__PURE__*/ _closure_get("k/8", $Panel_content__input_w__OR__k, 0, "__tests__/tags/card.marko_1_k#0:6/subscribe");
+const $Panel_content__k = /*@__PURE__*/ _closure_get("k/8", $Panel_content__input_w__OR__k, 0, "__tests__/tags/card.marko/subscribe/k#4");
 const $k__closure = /*@__PURE__*/ _closure($Panel_content__k);
 const $k = /*@__PURE__*/ _let("k/6", $k__closure);
 const $input_n = $k;
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$k($scope, +$scope.k + 1);
 }));
 function $setup($scope) {

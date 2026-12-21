@@ -13,7 +13,7 @@ var greeting_default = /*@__PURE__*/ _template("__tests__/tags/greeting.marko", 
 const $template = /*@__PURE__*/ ((_w0) => `<button>add</button>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&`)("D l");
 const $message = /*@__PURE__*/ _let("message/2", ($scope) => $input_message($scope["#childScope/1"], shout($scope.message)));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$message($scope, $scope.message + "!");
 }));
 function $setup($scope) {

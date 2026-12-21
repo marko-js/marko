@@ -19,7 +19,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	my_for_default({
 		to: 5,
-		content: _content("__tests__/template.marko_1*content", (i) => {
+		content: _content("__tests__/template.marko/content#0", (i) => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(_text_mark($scope1_id, "#text/0", i, _write_guard($scope1_reason, 0) * 2));

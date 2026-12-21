@@ -18,12 +18,12 @@ var list_default = /*@__PURE__*/ _template("__tests__/tags/list.marko", $templat
 // template.marko
 const $template = "<!><!><button>toggle</button>";
 const $walks = "b%b b";
-const $item_content2 = /*@__PURE__*/ _content("__tests__/template.marko_3*content", "two");
-const $item_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "one");
-const $hiddenhidden1List_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<em>after</em>");
+const $item_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#3", "two");
+const $item_content = /*@__PURE__*/ _content("__tests__/template.marko/content#2", "one");
+const $hiddenhidden1List_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<em>after</em>");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $hiddenhidden1List_content);
 const $hidden = /*@__PURE__*/ _let("hidden/2", ($scope) => $dynamicTag($scope, $scope.hidden ? +$scope.hidden - 1 : list_default, ($_) => ({ item: attrTags(attrTag({ content: $item_content($scope) }), { content: $item_content2($scope) }) })));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$hidden($scope, !$scope.hidden);
 }));
 function $setup($scope) {

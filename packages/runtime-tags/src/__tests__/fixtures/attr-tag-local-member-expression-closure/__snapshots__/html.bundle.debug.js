@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Child = { content: _content("__tests__/template.marko_1*content", ({ item: items }) => {
+	const Child = { content: _content("__tests__/template.marko/content#0", ({ item: items }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_for_of(items, (item) => {
@@ -13,7 +13,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	forOf([[{ text: "hello" }, { text: "world" }]], (texts) => {
 		const $scope2_id = _scope_id();
 		let $item;
-		forOf(texts, (item) => $item = attrTags($item, { content: _content("__tests__/template.marko_4*content", () => {
+		forOf(texts, (item) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#1", () => {
 			const $scope4_reason = _scope_reason();
 			const $scope4_id = _scope_id();
 			_html(_text_mark($scope4_id, "#text/0", item.text, _write_guard($scope4_reason, 0) * 2));

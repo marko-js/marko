@@ -3,7 +3,7 @@ const $template = "<p> </p><button>+</button>";
 const $walks = "D l b";
 const $count__OR__b = /*@__PURE__*/ _or(7, ($scope) => _text($scope["#text/0"], $scope.count + ":" + JSON.stringify($scope.b)));
 const $count = /*@__PURE__*/ _let("count/5", $count__OR__b);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

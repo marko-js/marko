@@ -8,7 +8,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	};
 	let log = "";
 	_html(`<button class=bump>bump</button>${_el_mark($scope0_id, "#button/0")}<button class=show>show</button>${_el_mark($scope0_id, "#button/1")}<div class=n>${_text_mark($scope0_id, "#text/2", state.n)}</div><div class=log>${_text_mark($scope0_id, "#text/3", log)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		state_n: state.n,
 		state_tag: state.tag,

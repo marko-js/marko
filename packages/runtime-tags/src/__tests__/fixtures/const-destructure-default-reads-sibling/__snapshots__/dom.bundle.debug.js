@@ -9,7 +9,7 @@ const $value = /*@__PURE__*/ _let("value/4", ($scope) => {
 });
 const $a = /*@__PURE__*/ _const("a", ($scope) => _text($scope["#text/0"], $scope.a));
 const $value_b = /*@__PURE__*/ _const("$b");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/2"], "click", function() {
 		$value($scope, {
 			a: 2,

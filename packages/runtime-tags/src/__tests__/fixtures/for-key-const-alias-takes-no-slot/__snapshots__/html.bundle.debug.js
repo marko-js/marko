@@ -15,7 +15,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "#text/2");
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_scope($scope1_id, {
 			"#LoopKey": key,
 			count,
@@ -26,6 +26,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		});
 	}, 0, $scope0_id, "#text/0", 1, 0);
 	_html(`<button class=toggle></button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { show }, "__tests__/template.marko", 0, { show: "1:6" });
 }, 1);

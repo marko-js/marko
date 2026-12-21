@@ -13,7 +13,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let n = input.n;
-	wrap_default({ content: _content("__tests__/tags/card.marko_1*content", () => {
+	wrap_default({ content: _content("__tests__/tags/card.marko/content#0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<b>${_escape(n)}</b>`);

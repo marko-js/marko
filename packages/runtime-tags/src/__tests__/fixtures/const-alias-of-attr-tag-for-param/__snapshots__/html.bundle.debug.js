@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1);
 	let $row;
-	forOf(input.items, (item) => $row = attrTags($row, { content: _content("__tests__/template.marko_1*content", () => {
+	forOf(input.items, (item) => $row = attrTags($row, { content: _content("__tests__/template.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<span>${_text_mark($scope1_id, "#text/0", item, _write_guard($scope1_reason, 0))}</span>`);

@@ -15,7 +15,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $wrap_content__subscribers = new Set();
 	const $input_a__closures = new Set();
 	const $input_b__closures = new Set();
-	wrap_default({ content: _content("__tests__/template.marko_1*content", () => {
+	wrap_default({ content: _content("__tests__/template.marko/content#1", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_if(() => {
@@ -34,10 +34,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "#text/1", 1, $wg__input_b, 0, 0, 1);
-		_subscribe($wi__input_b && $input_b__closures, _subscribe($wi__input_a && $input_a__closures, _subscribe($wrap_content__subscribers, _scope($scope1_id, { _: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2")), "__tests__/template.marko_1_input_a#0:4/subscribe", $wg__input_a || $wg__input_b), "__tests__/template.marko_1_input_b#0:5/subscribe", $wg__input_a || $wg__input_b);
+		_subscribe($wi__input_b && $input_b__closures, _subscribe($wi__input_a && $input_a__closures, _subscribe($wrap_content__subscribers, _scope($scope1_id, { _: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2")), "__tests__/template.marko/subscribe/input_a#2", $wg__input_a || $wg__input_b), "__tests__/template.marko/subscribe/input_b#3", $wg__input_a || $wg__input_b);
 	}, $scope0_id) });
 	_html(`<button>set</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		"ClosureScopes:1": $wrap_content__subscribers,
 		"ClosureScopes:input_a/6": $wi__input_a && $input_a__closures,

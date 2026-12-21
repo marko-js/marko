@@ -19,7 +19,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_if(() => {
 		if (show) {
 			const $scope1_id = _scope_id();
-			svg_and_html_default({ content: _content("__tests__/template.marko_2*content", () => {
+			svg_and_html_default({ content: _content("__tests__/template.marko/content#2", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_html("<a href=#>Link</a>");
@@ -28,7 +28,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#div/1", 1, 1, 1, "</div>");
-	_script($scope0_id, "__tests__/template.marko_0_show#2");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect/show#0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, { show }, "__tests__/template.marko", 0, { show: "1:6" });
 }, 1);

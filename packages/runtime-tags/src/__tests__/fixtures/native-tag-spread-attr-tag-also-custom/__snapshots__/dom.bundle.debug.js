@@ -1,7 +1,7 @@
 // template.marko
 const $template = $template$1;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1);
-const $head_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "Hello");
+const $head_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "Hello");
 function $setup($scope) {
 	$input_head($scope["#childScope/0"], attrTag({
 		class: "h",
@@ -24,7 +24,7 @@ var echo_default = /*@__PURE__*/ _template("__tests__/tags/echo.marko", $templat
 const $template = /*@__PURE__*/ ((_w0) => `<div></div>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&`)("D%l");
 const $setup = ($_) => {};
-const $input_head__script = _script("__tests__/tags/my-box.marko_0_input_head#4", ($scope) => _attrs_script($scope, "#div/0"));
+const $input_head__script = _script("__tests__/tags/my-box.marko/effect/input_head#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $input_head = /*@__PURE__*/ _const("input_head", ($scope) => {
 	_attrs_content($scope, "#div/0", $scope.input_head);
 	$input_content($scope["#childScope/1"], $scope.input_head?.content);

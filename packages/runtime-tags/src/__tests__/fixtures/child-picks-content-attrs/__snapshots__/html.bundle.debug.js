@@ -29,20 +29,20 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	pick_default({
 		on: input.on,
 		title: input.title,
-		a: attrTag({ content: _content_resume("__tests__/template.marko_1*content", () => {
+		a: attrTag({ content: _content_resume("__tests__/template.marko/content#1", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`A${_text_mark($scope1_id, "#text/0", input.x, $wg__input_x * 2)}`);
-			_write_if($scope0_reason, 1) && _subscribe($wi__input_x && $input_x__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:4"), "__tests__/template.marko_1_input_x#0:5/subscribe", $wg__input_x);
+			_write_if($scope0_reason, 1) && _subscribe($wi__input_x && $input_x__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:4"), "__tests__/template.marko/subscribe/input_x#2", $wg__input_x);
 		}, $scope0_id) }),
-		b: attrTag({ content: _content_resume("__tests__/template.marko_2*content", () => {
+		b: attrTag({ content: _content_resume("__tests__/template.marko/content#3", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`B${_text_mark($scope2_id, "#text/0", s, 2)}`);
-			_subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:4"), "__tests__/template.marko_2_s#0:7/subscribe");
+			_subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:4"), "__tests__/template.marko/subscribe/s#4");
 		}, $scope0_id) })
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_x: $wi__input_on__OR__input_title && input.x,
 		s,

@@ -2,7 +2,7 @@
 const $template = "<p>paragraph</p><button></button>";
 const $walks = " b b";
 const $className = /*@__PURE__*/ _let("className/2", ($scope) => _attr_class($scope["#p/0"], $scope.className));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$className($scope, $scope.className === "A" ? "B" : "A");
 }));
 function $setup($scope) {

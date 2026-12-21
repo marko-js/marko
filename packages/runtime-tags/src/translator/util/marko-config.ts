@@ -1,8 +1,4 @@
-import {
-  getFile,
-  getTemplateId,
-  type TemplateFile,
-} from "@marko/compiler/babel-utils";
+import { getFile, type TemplateFile } from "@marko/compiler/babel-utils";
 import type * as t from "@marko/compiler/types";
 
 export function isOutputHTML() {
@@ -21,12 +17,8 @@ export function isOptimize() {
   return getMarkoOpts().optimize;
 }
 
-export function getReadyId(
-  { filename }: t.BabelFile | TemplateFile = getFile(),
-) {
+export function getReadyId(file: t.BabelFile | TemplateFile) {
   const markoOpts = getMarkoOpts();
   if (!markoOpts.linkAssets) return undefined;
-  return (
-    (markoOpts.optimize ? "_" : "ready:") + getTemplateId(markoOpts, filename)
-  );
+  return (markoOpts.optimize ? "_" : "ready:") + file.metadata.marko.id;
 }

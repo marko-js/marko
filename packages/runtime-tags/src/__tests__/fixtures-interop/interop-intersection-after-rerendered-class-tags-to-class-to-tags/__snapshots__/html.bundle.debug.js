@@ -6,7 +6,7 @@ var tags_child_default = _template("__tests__/tags/tags-child.marko", (input) =>
 	let n = 0;
 	const doubled = n * 2;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", input.value + ":" + doubled)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/tags-child.marko_0");
+	_script($scope0_id, "__tests__/tags/tags-child.marko/effect#0");
 	_scope($scope0_id, {
 		input_value: input.value,
 		n,
@@ -40,6 +40,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let y = 1;
 	_html(`<button></button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/1", _marko_template, { value: y });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { y }, "__tests__/template.marko", 0, { y: "1:6" });
 }, 1);

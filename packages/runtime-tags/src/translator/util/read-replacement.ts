@@ -21,7 +21,7 @@ import {
   localsIdentifier,
   scopeIdentifier,
 } from "./scope-read";
-import { type Section, sectionUtil } from "./sections";
+import type { Section } from "./sections";
 import { getBindingGetterIdentifier, getSignals, type Signal } from "./signals";
 import {
   getMemberExpressionPropString,
@@ -173,9 +173,9 @@ function getHTMLReadBase(
 ) {
   if (hoistSection === true) {
     // As for a hoist below, a getter only client code reads has a stand-in.
-    return binding.getters!.get(binding.section)
-      ? sectionUtil.has(binding.hoists, binding.section) &&
-          getBindingGetterIdentifier(binding, binding.section)
+    const getter = binding.getters!.get(binding.section)!;
+    return getter.id
+      ? getter.hoisted && getBindingGetterIdentifier(binding, binding.section)
       : importRuntime("_el_read_error");
   }
 
@@ -184,7 +184,7 @@ function getHTMLReadBase(
     // for it; the stand-in throws when called, as the getter does.
     return binding.aliasOf
       ? callRuntime("_hoist_read_error")
-      : binding.getters!.get(hoistSection)
+      : binding.getters!.get(hoistSection)!.id
         ? getBindingGetterIdentifier(binding, hoistSection)
         : importRuntime("_hoist_read_error");
   }

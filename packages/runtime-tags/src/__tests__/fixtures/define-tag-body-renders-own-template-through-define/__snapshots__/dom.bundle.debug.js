@@ -35,7 +35,7 @@ const $if_content__setup = ($scope) => {
 const $if = /*@__PURE__*/ _if("#text/2", $Level_content__template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Level_content__walks), $if_content__setup);
 const $input_depth__OR__open = /*@__PURE__*/ _or(8, ($scope) => $if($scope, $scope.open && $scope.input_depth ? 0 : 1));
 const $open = /*@__PURE__*/ _let("open/7", $input_depth__OR__open);
-const $setup__script = _script("__tests__/tags/tree.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/tree.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<button> </button><!><!>";
 const $walks = " D l%c";
-const $await_content__count = /*@__PURE__*/ _closure_get("count/7", ($scope) => _text($scope["#text/2"], $scope._.count), 0, "__tests__/template.marko_1_count#0:6/subscribe");
+const $await_content__count = /*@__PURE__*/ _closure_get("count/7", ($scope) => _text($scope["#text/2"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#1");
 const $await_content__setup = $await_content__count;
 const $await_content__$params = ($scope, $temp) => {
 	_text($scope["#text/0"], $temp.name);
@@ -12,7 +12,7 @@ const $count = /*@__PURE__*/ _let("count/6", ($scope) => {
 	_text($scope["#text/1"], $scope.count);
 	$count__closure($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

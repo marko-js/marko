@@ -4,14 +4,14 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_p__closures = /* @__PURE__ */ new Set();
 	let v = 0;
-	const D = { content: _content("a0", ({ q }) => {
+	const D = { content: _content("a1", ({ q }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(_text_mark($scope1_id, "a", input.p1 + q, 2));
 		_subscribe($wi__input_p && $input_p__closures, _scope($scope1_id, {
 			d: $wi__input_p && q,
 			_: _scope_with_id($scope0_id)
-		}), "a1");
+		}), "a2");
 	}, $scope0_id) };
 	_for_of([1, 2], (i) => {
 		const $scope2_id = _scope_id();
@@ -24,7 +24,7 @@ var template_default = _template("a", (input) => {
 			a: _existing_scope($childScope)
 		});
 	}, 0, $scope0_id, "a", 1, 0);
-	_script($scope0_id, "a2", 0);
+	_script($scope0_id, "a0", 0);
 	_scope($scope0_id, {
 		d: input.p1,
 		f: $wi__input_p && $input_p__closures

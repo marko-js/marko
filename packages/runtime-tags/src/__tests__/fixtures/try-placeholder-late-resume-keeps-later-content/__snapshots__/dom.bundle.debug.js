@@ -1,10 +1,10 @@
 // template.marko
 const $template = "<pre id=log></pre><button class=inc> </button><button class=hide></button><!><!><!>";
 const $walks = "b D l b%b%c";
-const $placeholder_content = _content_resume("__tests__/template.marko_5*content", "loading");
-const $await_content2__count = /*@__PURE__*/ _closure_get("count/7", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko_4_count#0:5/subscribe");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#3", "loading");
+const $await_content2__count = /*@__PURE__*/ _closure_get("count/7", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#2");
 const $await_content2__setup = $await_content2__count;
-const $await_content__count = /*@__PURE__*/ _closure_get("count/7", ($scope) => _text($scope["#text/1"], $scope._._._.count), ($scope) => $scope._._._, "__tests__/template.marko_3_count#0:5/subscribe");
+const $await_content__count = /*@__PURE__*/ _closure_get("count/7", ($scope) => _text($scope["#text/1"], $scope._._._.count), ($scope) => $scope._._._, "__tests__/template.marko/subscribe/count#1");
 const $await_content__setup = $await_content__count;
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<span class=body><!><!></span>", "D%b%", $await_content__setup);
@@ -24,7 +24,7 @@ const $if = /*@__PURE__*/ _if("#text/3", "<!><!><!>", "b%", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/6", ($scope) => $if($scope, $scope.show ? 0 : 1));
 const $await_content2 = /*@__PURE__*/ _await_content("#text/4", "<span class=after> </span>", "D ", $await_content2__setup);
 const $await_promise = /*@__PURE__*/ _await_promise("#text/4");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$count($scope, +$scope.count + 1);
 	});

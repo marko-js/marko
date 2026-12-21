@@ -8,7 +8,7 @@ const $if_content__input_a = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) =>
 	$if_content__input_a__OR__x($scope);
 });
 const $if_content__k = /*@__PURE__*/ _const("k");
-const $if_content__y__script = _script("__tests__/template.marko_1_y#6", ($scope) => _debug_el_read($scope["#span/0"]).dataset.y = String($scope.y));
+const $if_content__y__script = _script("__tests__/template.marko/effect/y#1", ($scope) => _debug_el_read($scope["#span/0"]).dataset.y = String($scope.y));
 const $if_content__y = /*@__PURE__*/ _let("y/6", ($scope) => {
 	$if_content__k($scope, $scope.y + 1);
 	$if_content__y__script($scope);
@@ -17,7 +17,7 @@ const $if_content__x = /*@__PURE__*/ _let("x/4", ($scope) => {
 	$if_content__y($scope, $scope.x);
 	$if_content__input_a__OR__x($scope);
 });
-const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/2"], "click", function() {
+const $if_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$if_content__x($scope, $scope.k + 1);
 }));
 const $if_content__setup = ($scope) => {

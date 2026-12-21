@@ -21,18 +21,18 @@ const $template = "<button class=first>first</button><button class=show>show</bu
 const $walks = " b b b%b%c";
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 let $load_Child_tag_input_value = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_value.mjs"));
-const $placeholder_content = _content_resume("__tests__/template.marko_4*content", "<em>loading</em>");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#3", "<em>loading</em>");
 const $if_content2__setup = ($scope) => {
 	$load_Child_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 	$load_Child_tag_input_value($scope["#childScope/1"], 0);
 };
-const $if_content__count = /*@__PURE__*/ _closure_get("count/9", ($scope) => $load_Child_tag_input_value($scope["#childScope/1"], $scope._._.count), ($scope) => $scope._._, "__tests__/template.marko_2_count#0:7/subscribe");
+const $if_content__count = /*@__PURE__*/ _closure_get("count/9", ($scope) => $load_Child_tag_input_value($scope["#childScope/1"], $scope._._.count), ($scope) => $scope._._, "__tests__/template.marko/subscribe/count#2");
 const $if_content__setup = ($scope) => {
 	$if_content__count($scope);
 	$load_Child_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 };
 const $try_content__if = /*@__PURE__*/ _if("#text/0", "<!><!><!>", "b%/&", $if_content__setup);
-const $try_content__show = /*@__PURE__*/ _closure_get("show/8", ($scope) => $try_content__if($scope, $scope._.show ? 0 : 1), 0, "__tests__/template.marko_1_show#0:6/subscribe");
+const $try_content__show = /*@__PURE__*/ _closure_get("show/8", ($scope) => $try_content__if($scope, $scope._.show ? 0 : 1), 0, "__tests__/template.marko/subscribe/show#1");
 const $try_content__setup = $try_content__show;
 const $if = /*@__PURE__*/ _if("#text/3", "<!><!><!>", "b%/&", $if_content2__setup);
 const $first = /*@__PURE__*/ _let("first/5", ($scope) => $if($scope, $scope.first ? 0 : 1));
@@ -41,7 +41,7 @@ const $show = /*@__PURE__*/ _let("show/6", $show__closure);
 const $count__closure = /*@__PURE__*/ _closure($if_content__count);
 const $count = /*@__PURE__*/ _let("count/7", $count__closure);
 const $try = /*@__PURE__*/ _try("#text/4", "<!><!><!>", "b%", $try_content__setup, $placeholder_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$first($scope, true);
 	});

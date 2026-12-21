@@ -6,7 +6,7 @@ const $Outer_content__template = /*@__PURE__*/ ((_w0) => `<i> </i>${_w0}`)($Inne
 const $template$1 = $Outer_content__template;
 const $walks$1 = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Outer_content__walks);
 const $Inner_content__x__OR__p = /*@__PURE__*/ _or(4, ($scope) => _text($scope["#text/0"], $scope._.x + $scope.p));
-const $Inner_content__x = /*@__PURE__*/ _closure_get("x/5", $Inner_content__x__OR__p, 0, "__tests__/tags/child.marko_2_x#1:4/subscribe");
+const $Inner_content__x = /*@__PURE__*/ _closure_get("x/5", $Inner_content__x__OR__p, 0, "__tests__/tags/child.marko/subscribe/x#3");
 const $Inner_content__setup = $Inner_content__x;
 const $Inner_content__p = /*@__PURE__*/ _const("p", $Inner_content__x__OR__p);
 const $Inner_content__$params = ($scope, $params3) => $Inner_content__$temp($scope, $params3[0]);
@@ -14,7 +14,7 @@ const $Inner_content__$temp = ($scope, $temp2) => $Inner_content__p($scope, $tem
 const $Outer_content__input_label = /*@__PURE__*/ _closure_get("input_label/4", ($scope) => {
 	_text($scope["#text/0"], $scope._.input_label);
 	$Inner_content__p($scope["#childScope/1"], $scope._.input_label);
-}, 0, "__tests__/tags/child.marko_1_input_label#0:3/subscribe");
+}, 0, "__tests__/tags/child.marko/subscribe/input_label#1");
 const $Outer_content__setup = ($scope) => {
 	$Outer_content__input_label($scope);
 	$scope["#childScope/1"]._ = $scope;
@@ -38,7 +38,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<button>inc</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}& b`)($walks$1);
 const $n = /*@__PURE__*/ _let("n/2", ($scope) => $input_label($scope["#childScope/0"], $scope.n));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

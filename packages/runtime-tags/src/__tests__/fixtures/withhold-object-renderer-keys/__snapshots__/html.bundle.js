@@ -44,14 +44,14 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	holder_default({ mode: input.mode });
 	_html("<main>");
-	_dynamic_tag($scope0_id, "b", input.on ? card_default : "div", {}, _content_resume("a0", () => {
+	_dynamic_tag($scope0_id, "b", input.on ? card_default : "div", {}, _content_resume("a1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<em>${_text_mark($scope1_id, "a", input.note, $wg__input_note)}</em>`);
-		_write_if($scope0_reason, 0) && _subscribe($wi__input_note && $input_note__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_note);
+		_write_if($scope0_reason, 0) && _subscribe($wi__input_note && $input_note__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_note);
 	}, $scope0_id, ($scope) => [{ h: input.note }]), 0, _write_guard($scope0_reason, 1));
 	_html(`</main><button class=m>m</button>${_el_mark($scope0_id, "c")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: input.mode,
 		h: _write_if($scope0_reason, 1) && input.note,

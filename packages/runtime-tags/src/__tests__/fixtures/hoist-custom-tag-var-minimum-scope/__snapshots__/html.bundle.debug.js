@@ -2,7 +2,7 @@
 var child_default = _template("__tests__/tags/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $return = _resume_scoped(() => input.value, "__tests__/tags/child.marko_0/_return", $scope0_id);
+	const $return = _resume_scoped(() => input.value, "__tests__/tags/child.marko/fn/$_return#0", $scope0_id);
 	_scope($scope0_id, { input_value: input.value }, "__tests__/tags/child.marko", 0, { input_value: ["input.value"] });
 	return $return;
 });
@@ -17,16 +17,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_for_to(2, 0, 1, (j) => {
 			const $scope2_id = _scope_id();
 			let ref = child_default({ value: `${i},${j}` });
-			_script($scope2_id, "__tests__/template.marko_2", 0);
+			_script($scope2_id, "__tests__/template.marko/effect#2", 0);
 			_scope($scope2_id, {
 				ref,
 				_: _scope_with_id($scope1_id)
 			}, "__tests__/template.marko", "7:4", { ref: "9:12" });
 			_debug_assert_hoist(ref);
 		}, 0, $scope1_id, "#text/0", 1, 0);
-		_script($scope1_id, "__tests__/template.marko_1", 0);
+		_script($scope1_id, "__tests__/template.marko/effect#1", 0);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2");
 	}, 0, $scope0_id, "#text/3", 1, 0);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

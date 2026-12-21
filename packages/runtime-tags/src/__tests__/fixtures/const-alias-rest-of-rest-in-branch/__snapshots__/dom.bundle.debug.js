@@ -7,7 +7,7 @@ const $if_content__setup = ($scope) => {
 	$if_content__b._($scope);
 	$if_content__r._($scope);
 };
-const $if_content__r__script = _script("__tests__/template.marko_1_r2#0:9", ($scope) => _attrs_script($scope, "#span/0"));
+const $if_content__r__script = _script("__tests__/template.marko/effect/r2#0", ($scope) => _attrs_script($scope, "#span/0"));
 const $if_content__r = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => {
 	_attrs($scope, "#span/0", $scope._.r2);
 	$if_content__r__script($scope);

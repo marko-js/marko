@@ -14,7 +14,7 @@ const $await_content__input_label__OR__x = /*@__PURE__*/ _or(9, ($scope) => _tex
 const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => {
 	_text($scope["#text/1"], $scope._.input_label);
 	$await_content__input_label__OR__x($scope);
-}, 0, "__tests__/tags/show-await.marko_1_input_label#0:4/subscribe");
+}, 0, "__tests__/tags/show-await.marko/subscribe/input_label#0");
 const $await_content__setup = $await_content__input_label;
 const $await_content__upper = ($scope, upper) => _text($scope["#text/3"], upper);
 const $await_content__x = /*@__PURE__*/ _const("x", ($scope) => {
@@ -44,7 +44,7 @@ const $template = /*@__PURE__*/ ((_w0) => `<button class=swap>swap</button>${_w0
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
 const $p = /*@__PURE__*/ _let("p/6", ($scope) => $input_promise$1($scope["#childScope/1"], $scope.p));
 const $input_promise = $p;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, Promise.resolve("swapped"));
 }));
 function $setup($scope) {

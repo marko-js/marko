@@ -34,11 +34,11 @@ const $content = (input) => {
 			$content({
 				n: input.n - 1,
 				label: input.label,
-				content: _content_resume("c2", () => {
+				content: _content_resume("c0", () => {
 					_scope_reason();
 					const $scope2_id = _scope_id();
 					_html(`<em>${_text_mark($scope2_id, "a", input.n, $wg__input_n)}:${_text_mark($scope2_id, "b", input.label, $wg__input_label * 2)}</em>`);
-					_subscribe($wi__input_label && $input_label__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c0", $wg__input_n || $wg__input_label), "c1", $wg__input_n || $wg__input_label);
+					_subscribe($wi__input_label && $input_label__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c1", $wg__input_n || $wg__input_label), "c2", $wg__input_n || $wg__input_label);
 				}, $scope1_id)
 			});
 			_scope($scope1_id, {

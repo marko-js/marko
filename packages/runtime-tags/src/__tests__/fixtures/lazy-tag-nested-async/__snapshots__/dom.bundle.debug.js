@@ -15,7 +15,7 @@ const $template = "<button id=child>child:<!></button><!><!>";
 const $walks = " Db%l%c";
 let $load_GrandChild_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:grand-child.marko.setup.mjs"));
 let $load_GrandChild_tag_input_value = /*@__PURE__*/ _load_signal(($_) => import("./v:grand-child.marko.input_value.mjs"));
-const $await_content__count = /*@__PURE__*/ _closure_get("count/7", ($scope) => $load_GrandChild_tag_input_value($scope["#childScope/2"], $scope._.count), 0, "__tests__/child.marko_1_count#0:6/subscribe");
+const $await_content__count = /*@__PURE__*/ _closure_get("count/7", ($scope) => $load_GrandChild_tag_input_value($scope["#childScope/2"], $scope._.count), 0, "__tests__/child.marko/subscribe/count#1");
 const $await_content__setup = ($scope) => {
 	$await_content__count($scope);
 	$load_GrandChild_setup($scope, $scope["#childScope/2"], $scope["#text/1"]);
@@ -29,7 +29,7 @@ const $count = /*@__PURE__*/ _let("count/6", ($scope) => {
 const $input_value = $count;
 const $await_content = /*@__PURE__*/ _await_content("#text/2", "<span id=child-await> </span><!><!>", "D l%/&", $await_content__setup);
 const $await_promise = /*@__PURE__*/ _await_promise("#text/2", $await_content__$params);
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -51,7 +51,7 @@ const $input_value = ($scope, input_value) => {
 };
 const $await_content = /*@__PURE__*/ _await_content("#text/3", "<span id=grand-await> </span>", "D ");
 const $await_promise = /*@__PURE__*/ _await_promise("#text/3", $await_content__$params);
-const $setup__script = _script("__tests__/grand-child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/grand-child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

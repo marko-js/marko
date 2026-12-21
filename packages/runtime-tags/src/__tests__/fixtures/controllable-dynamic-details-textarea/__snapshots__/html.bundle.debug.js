@@ -11,8 +11,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		open,
 		openChange: _resume_scoped(function(next) {
 			open = next;
-		}, "__tests__/template.marko_0/openChange", $scope0_id)
-	}, _content("__tests__/template.marko_1*content", () => {
+		}, "__tests__/template.marko/fn/$openChange#0", $scope0_id)
+	}, _content("__tests__/template.marko/content#2", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("<summary>toggle</summary>");
@@ -20,9 +20,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			value: text,
 			valueChange: _resume_scoped(function(next) {
 				text = next;
-			}, "__tests__/template.marko_1/valueChange", $scope1_id)
+			}, "__tests__/template.marko/fn/$valueChange#1", $scope1_id)
 		});
-		_subscribe($text__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:4"), "__tests__/template.marko_1_text#0:4/subscribe");
+		_subscribe($text__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:4"), "__tests__/template.marko/subscribe/text#3");
 	}, $scope0_id));
 	_html(`<output>${_text_mark($scope0_id, "#text/1", open ? "open" : "closed")}/${_text_mark($scope0_id, "#text/2", text, 2)}</output>`);
 	_scope($scope0_id, {

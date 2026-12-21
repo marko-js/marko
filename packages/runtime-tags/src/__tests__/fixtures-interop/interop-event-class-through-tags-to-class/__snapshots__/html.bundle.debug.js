@@ -22,7 +22,7 @@ var tags_child_default = _template("__tests__/components/tags-child.marko", (inp
 	const $scope0_id = _scope_id();
 	_dynamic_tag($scope0_id, "#text/0", _marko_template$1, { "on-change": _resume_scoped(function() {
 		input.onChange?.();
-	}, "__tests__/components/tags-child.marko_0/onchange", $scope0_id) }, 0, 0, _write_guard($scope0_reason, 0));
+	}, "__tests__/components/tags-child.marko/fn/$onchange#0", $scope0_id) }, 0, 0, _write_guard($scope0_reason, 0));
 	_scope($scope0_id, { input_onChange: input.onChange }, "__tests__/components/tags-child.marko", 0, { input_onChange: ["input.onChange"] });
 });
 

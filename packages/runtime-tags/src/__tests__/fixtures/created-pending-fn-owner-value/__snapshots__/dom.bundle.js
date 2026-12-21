@@ -13,12 +13,12 @@ function $setup($scope) {
 const $input_fn = /*@__PURE__*/ _const(4, $input_fn__OR__open);
 
 // template.marko
-const $placeholder_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $input_fn($scope.a, $fn($scope)), 0, "a1");
+const $placeholder_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $input_fn($scope.a, $fn($scope)), 0, "a2");
 const $placeholder_content__setup = ($scope) => {
 	$placeholder_content__input_label($scope);
 	$setup($scope.a);
 };
-const $placeholder_content = _content("a3", $template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks), $placeholder_content__setup);
+const $placeholder_content = _content("a1", $template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks), $placeholder_content__setup);
 const $fn = ($scope) => function() {
 	return "f:" + $scope._.d;
 };

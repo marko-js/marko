@@ -19,7 +19,7 @@ var template_default = _template("b", (input) => {
 			const $scope4_id = _scope_id();
 			let count = 0;
 			_html(`<button>${_escape(value)} ${_text_mark($scope4_id, "c", count, 2)}</button>${_el_mark($scope4_id, "a")}`);
-			_script($scope4_id, "b0");
+			_script($scope4_id, "b3");
 			_scope($scope4_id, { f: count });
 		});
 		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1");
@@ -28,7 +28,7 @@ var template_default = _template("b", (input) => {
 		_scope_id();
 		_html("loading");
 	}, void 0, "b2");
-	_script($scope0_id, "b3", 0);
+	_script($scope0_id, "b0", 0);
 	_scope($scope0_id, { c: $show__closures });
 	_resume_branch($scope0_id);
 }, 1);

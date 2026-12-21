@@ -15,11 +15,11 @@ var template_default = _template("a", (input) => {
 			_subscribe($clickCount__closures, _scope($scope2_id, {
 				_: _scope_with_id($scope1_id),
 				Cd: 1
-			}), "a0");
+			}), "a3");
 		});
+		_script($scope1_id, "a0");
 		_script($scope1_id, "a1");
-		_script($scope1_id, "a2");
-		_subscribe($clickCount__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a3");
+		_subscribe($clickCount__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
 	}, void 0, (err) => {
 		const $scope3_reason = _scope_reason();
 		const $scope3_id = _scope_id();

@@ -1,14 +1,14 @@
 // tags/c2.marko
 const $template = "<!><!><button class=inc></button>";
 const $walks = "b%b b";
-const $for_content__n__script = _script("b0", ($scope) => _lifecycle($scope, { onDestroy: function() {
+const $for_content__n__script = _script("b1", ($scope) => _lifecycle($scope, { onDestroy: function() {
 	console.log("destroy", $scope._.c);
 } }));
 const $for_content__n = /*@__PURE__*/ _for_closure(0, $for_content__n__script, 3);
 const $for_content__setup$1 = $for_content__n;
 const $n = /*@__PURE__*/ _let(2, $for_content__n);
 const $for$1 = /*@__PURE__*/ _for_of(0, 0, 0, $for_content__setup$1);
-const $setup__script$1 = _script("b1", ($scope) => _on($scope.b, "click", function() {
+const $setup__script$1 = _script("b0", ($scope) => _on($scope.b, "click", function() {
 	$n($scope, +$scope.c + 1);
 }));
 function $setup($scope) {

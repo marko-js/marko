@@ -27,7 +27,7 @@ var template_default = _template("b", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("loading");
-		}, void 0, "b0");
+		}, void 0, "b1");
 		_await($scope1_id, "b", rejectAfter(/* @__PURE__ */ new Error("ERROR!"), 0), (v) => {
 			_scope_id();
 			_html(_escape(v));
@@ -38,5 +38,5 @@ var template_default = _template("b", (input) => {
 		$Child_withLoadAssets({ value: "catch" });
 		_html(` caught ${_text_mark($scope2_id, "c", err.message, _write_guard($scope2_reason, 0) * 2)}`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {});
-	}, 0, "b1");
+	}, 0, "b0");
 }, 1);

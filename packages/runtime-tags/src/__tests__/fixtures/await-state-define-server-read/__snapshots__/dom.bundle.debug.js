@@ -8,7 +8,7 @@ const $await_content__setup = ($scope) => {
 	$Row_content__setup($scope["#childScope/0"]);
 };
 const $await_content__$params = ($scope, x) => $Row_content__r_v($scope["#childScope/0"], x);
-const $Row_content__input_label = /*@__PURE__*/ _closure_get("input_label/6", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:4/subscribe");
+const $Row_content__input_label = /*@__PURE__*/ _closure_get("input_label/6", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#2");
 const $Row_content__setup = $Row_content__input_label;
 const $Row_content__r_v = ($scope, r_v) => _text($scope["#text/1"], r_v);
 const $Row_content__$params = ($scope, $params2) => $Row_content__r($scope, $params2[0]);
@@ -16,7 +16,7 @@ const $Row_content__r = ($scope, r) => $Row_content__r_v($scope, r.v);
 const $await_content = /*@__PURE__*/ _await_content("#text/1", $Row_content__template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Row_content__walks), $await_content__setup);
 const $await_promise = /*@__PURE__*/ _await_promise("#text/1", $await_content__$params);
 const $n = /*@__PURE__*/ _let("n/5", ($scope) => $await_promise($scope, Promise.resolve($scope.n)));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

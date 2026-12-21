@@ -19,7 +19,7 @@ const $setup__script = _script("c0", ($scope) => _on($scope.a, "click", function
 }));
 
 // template.marko
-const $relay_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._._.e), ($scope) => $scope._._, "a2");
-const $relay_content = _content("a3", "<em>relayed <!></em>", "Db%", $relay_content__input_label);
-const $card_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._._.e), ($scope) => $scope._._, "a0");
-const $card_content = _content("a1", "<em>static <!></em>", "Db%", $card_content__input_label);
+const $relay_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._._.e), ($scope) => $scope._._, "a3");
+const $relay_content = _content("a2", "<em>relayed <!></em>", "Db%", $relay_content__input_label);
+const $card_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._._.e), ($scope) => $scope._._, "a1");
+const $card_content = _content("a0", "<em>static <!></em>", "Db%", $card_content__input_label);

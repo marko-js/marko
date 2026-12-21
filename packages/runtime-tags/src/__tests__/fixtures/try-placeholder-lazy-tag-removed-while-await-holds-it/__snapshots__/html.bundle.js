@@ -28,19 +28,19 @@ var template_default = _template("b", (input) => {
 				_await($scope2_id, "a", value, (settled) => {
 					const $scope3_id = _scope_id();
 					_if(() => {}, $scope3_id, "a");
-					_subscribe($show__closures, _scope($scope3_id, { c: settled }), "b0");
+					_subscribe($show__closures, _scope($scope3_id, { c: settled }), "b3");
 				});
-				_subscribe($value__closures, _scope($scope2_id, {}), "b1", 0);
+				_subscribe($value__closures, _scope($scope2_id, {}), "b2", 0);
 				return 0;
 			}
 		}, $scope1_id, "a");
-		_subscribe($on__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b2");
+		_subscribe($on__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1");
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>loading</em>");
-	}, void 0, "b3");
-	_script($scope0_id, "b4");
+	}, void 0, "b4");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: show,
 		g: value,

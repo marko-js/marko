@@ -16,7 +16,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 const $template = " <span></span>";
 const $walks = "b b";
 const $setup = ($_) => {};
-const $input_class__OR__rest__script = _script("__tests__/tags/child.marko_0__class#3_rest#4", ($scope) => _attrs_script($scope, "#span/0"));
+const $input_class__OR__rest__script = _script("__tests__/tags/child.marko/effect/_class+rest#0", ($scope) => _attrs_script($scope, "#span/0"));
 const $input_class__OR__rest = /*@__PURE__*/ _or(5, ($scope) => {
 	_attrs_content($scope, "#span/0", {
 		class: $scope._class,

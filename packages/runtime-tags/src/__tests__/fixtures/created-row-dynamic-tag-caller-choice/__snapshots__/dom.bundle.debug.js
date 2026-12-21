@@ -14,7 +14,7 @@ const $Card_content__$params = ($scope, $params2) => {
 	$Card_content__content($scope, $params2[0].content);
 };
 const $Card_content__content = /*@__PURE__*/ _const("content", $if_content__content);
-const $Card_content = _content_resume("__tests__/tags/rowsy.marko_3*content", "<p><!><!></p>", "D%b%", 0, $Card_content__$params);
+const $Card_content = _content_resume("__tests__/tags/rowsy.marko/content#4", "<p><!><!></p>", "D%b%", 0, $Card_content__$params);
 const $for_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $for_content__input_card__OR__Card__OR__Label__OR__tag = /*@__PURE__*/ _or(3, ($scope) => $for_content__dynamicTag($scope, $scope._.input_card ? $scope._.Card : "span", ($_) => ({
 	label: $scope.tag,
@@ -30,13 +30,13 @@ const $for_content__Card = /*@__PURE__*/ _for_closure("#text/2", $for_content__i
 const $for_content__Label = /*@__PURE__*/ _for_closure("#text/2", $for_content__input_card__OR__Card__OR__Label__OR__tag, 15);
 const $for_content__tag = /*@__PURE__*/ _const("tag", $for_content__input_card__OR__Card__OR__Label__OR__tag);
 const $for_content__$params = $for_content__tag;
-const $Label_content__input_label = /*@__PURE__*/ _closure_get("input_label/11", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/rowsy.marko_1_input_label#0:5/subscribe");
+const $Label_content__input_label = /*@__PURE__*/ _closure_get("input_label/11", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/rowsy.marko/subscribe/input_label#2");
 const $Label_content__setup = ($scope) => {
 	$Label_content__input_label($scope);
 	$Label_content__n($scope);
 };
-const $Label_content__n = /*@__PURE__*/ _closure_get("n/14", ($scope) => _text($scope["#text/1"], $scope._.n), 0, "__tests__/tags/rowsy.marko_1_n#0:9/subscribe");
-const $Label_content = /*@__PURE__*/ _content("__tests__/tags/rowsy.marko_1*content", "<em><!> <!></em>", "D%c%", $Label_content__setup);
+const $Label_content__n = /*@__PURE__*/ _closure_get("n/14", ($scope) => _text($scope["#text/1"], $scope._.n), 0, "__tests__/tags/rowsy.marko/subscribe/n#3");
+const $Label_content = /*@__PURE__*/ _content("__tests__/tags/rowsy.marko/content#1", "<em><!> <!></em>", "D%c%", $Label_content__setup);
 _content_closures_resume($Label_content);
 const $Card = /*@__PURE__*/ _const("Card");
 const $n__closure = /*@__PURE__*/ _closure($Label_content__n);
@@ -45,7 +45,7 @@ const $n = /*@__PURE__*/ _let("n/9", ($scope) => {
 	$n__closure($scope);
 });
 const $Label = /*@__PURE__*/ _const("Label");
-const $setup__script$1 = _script("__tests__/tags/rowsy.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/rowsy.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup$1($scope) {
@@ -79,7 +79,7 @@ const $if_content__setup = ($scope) => {
 const $if_content__input_tags = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_tags$1($scope["#childScope/0"], $scope._.input_tags));
 const $if_content__card = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_card($scope["#childScope/0"], $scope._.card));
 const $card = /*@__PURE__*/ _let("card/7", $if_content__card);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$card($scope, !$scope.card);
 }));
 function $setup($scope) {

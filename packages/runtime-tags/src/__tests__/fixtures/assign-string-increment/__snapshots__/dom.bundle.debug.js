@@ -3,7 +3,7 @@ const $template = "<button id=post>post</button><button id=pre>pre</button><butt
 const $walks = " b b bD%c%l";
 const $x = /*@__PURE__*/ _let("x/5", ($scope) => _text($scope["#text/3"], $scope.x));
 const $seen = /*@__PURE__*/ _let("seen/6", ($scope) => _text($scope["#text/4"], $scope.seen));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$seen($scope, String($x($scope, +$scope.x + 1) - 1));
 	});

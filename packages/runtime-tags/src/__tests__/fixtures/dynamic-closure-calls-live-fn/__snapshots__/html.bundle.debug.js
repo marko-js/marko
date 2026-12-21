@@ -5,7 +5,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 	let $f2__closures;
 	const f = _resume_scoped(function() {
 		return input.a;
-	}, "__tests__/tags/panel.marko_0/f", $scope0_id);
+	}, "__tests__/tags/panel.marko/fn/$f#0", $scope0_id);
 	let out = "";
 	_if(() => {
 		if (input.y) {
@@ -14,8 +14,8 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 			forOf([1], (i) => {
 				const $scope2_id = _scope_id();
 				_html(`<button class=read>${_text_mark($scope2_id, "#text/1", f(), _write_guard($scope0_reason, 0))}</button>${_el_mark($scope2_id, "#button/0")}`);
-				_script($scope2_id, "__tests__/tags/panel.marko_2");
-				_subscribe($wi__input_a && $f2__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/panel.marko", "4:4"), "__tests__/tags/panel.marko_2_f#0:6/subscribe");
+				_script($scope2_id, "__tests__/tags/panel.marko/effect#1");
+				_subscribe($wi__input_a && $f2__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/panel.marko", "4:4"), "__tests__/tags/panel.marko/subscribe/f#2");
 			});
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/panel.marko", "3:2");
 			return 0;
@@ -44,7 +44,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		a: input.a,
 		y
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		y,
 		"#childScope/1": _existing_scope($childScope)

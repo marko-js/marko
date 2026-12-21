@@ -22,13 +22,13 @@ var template_default = _template("a", (input) => {
 		$wi__input_id && _subscribe($input_id__closures, _scope($scope3_id, {
 			_: _scope_with_id($scope0_id),
 			Cg: 1
-		}), "a1", $wg__input_id);
+		}), "a2", $wg__input_id);
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`loading ${_text_mark($scope2_id, "a", input.id, $wg__input_id * 2)}`);
-		_subscribe($wi__input_id && $input_id__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a0", $wg__input_id);
-	}, void 0, "a2");
+		_subscribe($wi__input_id && $input_id__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_id);
+	}, void 0, "a0");
 	_scope($scope0_id, {
 		f: input.id,
 		g: $wi__input_id && $input_id__closures

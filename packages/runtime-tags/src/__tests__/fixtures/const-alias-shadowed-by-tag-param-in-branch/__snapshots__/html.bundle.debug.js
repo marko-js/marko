@@ -10,7 +10,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		forOf([1], (input) => {
 			const $scope2_id = _scope_id();
 			_html(`<span>${_text_mark($scope2_id, "#text/0", value, $wg__input_value)}${_escape(input)}</span>`);
-			$wi__input_value && _subscribe($value__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "1:35"), "__tests__/template.marko_2_value#0:3/subscribe", $wg__input_value);
+			$wi__input_value && _subscribe($value__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "1:35"), "__tests__/template.marko/subscribe/value#0", $wg__input_value);
 		});
 		$wi__input_value && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2");
 	}

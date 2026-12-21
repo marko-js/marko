@@ -1,7 +1,7 @@
 // tags/dismiss-button.marko
 const $template$1 = "<button> </button>";
 const $walks$1 = " D l";
-const $setup__script = _script("__tests__/tags/dismiss-button.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/dismiss-button.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input_onDismiss();
 }));
 const $setup$1 = $setup__script;
@@ -29,5 +29,5 @@ function $setup($scope) {
 const $onDismiss = ($scope) => function() {
 	document.getElementById("log").textContent = $scope["#LoopKey"];
 };
-_resumed["__tests__/template.marko_1/onDismiss"] = $onDismiss;
+_resumed["__tests__/template.marko/fn/$onDismiss#0"] = $onDismiss;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup);

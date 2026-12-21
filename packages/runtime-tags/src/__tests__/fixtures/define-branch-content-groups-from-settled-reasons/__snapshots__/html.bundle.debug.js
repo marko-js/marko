@@ -4,7 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_a__closures = new Set();
 	const $input_b__closures = new Set();
-	const Box = { content: _content("__tests__/template.marko_2*content", ({ open, content }) => {
+	const Box = { content: _content("__tests__/template.marko/content#3", ({ open, content }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_if(() => {
@@ -21,11 +21,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	Box.content({
 		open: input.open,
-		content: _content_resume("__tests__/template.marko_1*content", () => {
+		content: _content_resume("__tests__/template.marko/content#0", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`${_text_mark($scope1_id, "#text/0", input.a, $wg__input_a * 2)} ${_text_mark($scope1_id, "#text/1", input.b, $wg__input_b * 2)}`);
-			$wi__input_open__OR__input_a__OR__input_b && _subscribe($wi__input_b && $input_b__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:2"), "__tests__/template.marko_1_input_a#0:4/subscribe", $wg__input_a || $wg__input_b), "__tests__/template.marko_1_input_b#0:5/subscribe", $wg__input_a || $wg__input_b);
+			$wi__input_open__OR__input_a__OR__input_b && _subscribe($wi__input_b && $input_b__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:2"), "__tests__/template.marko/subscribe/input_a#1", $wg__input_a || $wg__input_b), "__tests__/template.marko/subscribe/input_b#2", $wg__input_a || $wg__input_b);
 		}, $scope0_id)
 	});
 	$wi__input_open__OR__input_a__OR__input_b && _scope($scope0_id, {

@@ -11,9 +11,9 @@ const $setup = $setup__script;
 // template.marko
 const $wrapper_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => $input_fn($scope.a, function() {
 	return "f:" + $scope._.e;
-}), 0, "a0");
+}), 0, "a1");
 const $wrapper_content__setup = ($scope) => {
 	$wrapper_content__input_label($scope);
 	$setup($scope.a);
 };
-const $wrapper_content = _content("a1", $template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks), $wrapper_content__setup);
+const $wrapper_content = _content("a0", $template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks), $wrapper_content__setup);

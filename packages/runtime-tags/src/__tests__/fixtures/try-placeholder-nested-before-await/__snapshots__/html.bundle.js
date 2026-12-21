@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("inner loading");
-		}, void 0, "a0");
+		}, void 0, "a1");
 		_await($scope1_id, "b", resolveAfter("outer", 2), (y) => {
 			_scope_id();
 			_html(`<div>${_escape(y)}</div>`);
@@ -25,5 +25,5 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("outer loading");
-	}, void 0, "a1");
+	}, void 0, "a0");
 }, 1);

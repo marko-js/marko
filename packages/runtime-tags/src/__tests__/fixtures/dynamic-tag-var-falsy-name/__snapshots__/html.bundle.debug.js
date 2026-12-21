@@ -12,23 +12,23 @@ var wrapper_default = _template("__tests__/tags/wrapper/index.marko", (input) =>
 var child_default = _template("__tests__/tags/child/index.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_a11yText = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $btn_getter = _hoist($scope0_id, "__tests__/tags/child/index.marko_0_$btn#1:2/hoist");
+	const $btn_getter = _hoist($scope0_id, "__tests__/tags/child/index.marko/getter/$btn#0");
 	const $wrapper_content__subscribers = new Set();
 	const $input_a11yText__closures = new Set();
-	wrapper_default({ content: _content("__tests__/tags/child/index.marko_1*content", () => {
+	wrapper_default({ content: _content("__tests__/tags/child/index.marko/content#2", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		const $inputa11yTextbutton_scope = _peek_scope_id();
-		let $btn = _dynamic_tag($scope1_id, "#text/0", input.a11yText && "button", { "aria-label": input.a11yText }, _content("__tests__/tags/child/index.marko_2*content", () => {
+		let $btn = _dynamic_tag($scope1_id, "#text/0", input.a11yText && "button", { "aria-label": input.a11yText }, _content("__tests__/tags/child/index.marko/content#4", () => {
 			const $scope2_id = _scope_id();
 			_scope_reason();
 			_html("content");
 		}, $scope1_id), 0, 1, 1);
-		_var($scope1_id, "#scopeOffset/1", $inputa11yTextbutton_scope, "__tests__/tags/child/index.marko_1_$btn#2/var");
+		_var($scope1_id, "#scopeOffset/1", $inputa11yTextbutton_scope, "__tests__/tags/child/index.marko/var/$btn#1");
 		_subscribe($wi__input_a11yText && $input_a11yText__closures, _subscribe($wrapper_content__subscribers, _scope($scope1_id, {
 			$btn,
 			_: $wi__input_a11yText && _scope_with_id($scope0_id)
-		}, "__tests__/tags/child/index.marko", "1:2", { $btn: "2:36" })), "__tests__/tags/child/index.marko_1_input_a11yText#0:3/subscribe");
+		}, "__tests__/tags/child/index.marko", "1:2", { $btn: "2:36" })), "__tests__/tags/child/index.marko/subscribe/input_a11yText#3");
 		_debug_assert_hoist($btn);
 	}, $scope0_id) });
 	const $return = { btn: $btn_getter };

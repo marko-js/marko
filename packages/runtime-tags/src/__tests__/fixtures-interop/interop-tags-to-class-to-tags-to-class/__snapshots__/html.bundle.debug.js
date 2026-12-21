@@ -36,8 +36,8 @@ var tags_child_default = _template("__tests__/components/tags-child.marko", (inp
 	_attrs_content(input.foo, "#div/1", $scope0_id, "div");
 	_html(`</div>${_el_mark($scope0_id, "#div/1")}`);
 	_dynamic_tag($scope0_id, "#text/2", _marko_template$1, { label: `${input.count} ${input.n} ${m}` });
-	_script($scope0_id, "__tests__/components/tags-child.marko_0_input_foo#5");
-	_script($scope0_id, "__tests__/components/tags-child.marko_0");
+	_script($scope0_id, "__tests__/components/tags-child.marko/effect/input_foo#0");
+	_script($scope0_id, "__tests__/components/tags-child.marko/effect#1");
 	_scope($scope0_id, {
 		input_count: input.count,
 		input_n: input.n,
@@ -90,6 +90,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let count = 0;
 	_html(`<button id=tags>tags</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/1", _marko_template, { count });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/template.marko", 0, { count: "1:6" });
 }, 1);

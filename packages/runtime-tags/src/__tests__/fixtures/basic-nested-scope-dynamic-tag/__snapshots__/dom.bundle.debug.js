@@ -11,15 +11,15 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 // template.marko
 const $template = "<!><!><!>";
 const $walks = "b%c";
-const $inputtagChild_content__count = /*@__PURE__*/ _closure_get("count/5", ($scope) => _text($scope["#text/1"], $scope._.count), 0, "__tests__/template.marko_1_count#0:4/subscribe");
-const $inputtagChild_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $inputtagChild_content__count = /*@__PURE__*/ _closure_get("count/5", ($scope) => _text($scope["#text/1"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#2");
+const $inputtagChild_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope._, +$scope._.count + 1);
 }));
 const $inputtagChild_content__setup = ($scope) => {
 	$inputtagChild_content__count($scope);
 	$inputtagChild_content__setup__script($scope);
 };
-const $inputtagChild_content = _content_resume("__tests__/template.marko_1*content", "<button> </button>", " D ", $inputtagChild_content__setup);
+const $inputtagChild_content = _content_resume("__tests__/template.marko/content#0", "<button> </button>", " D ", $inputtagChild_content__setup);
 const $count__closure = /*@__PURE__*/ _closure($inputtagChild_content__count);
 const $count = /*@__PURE__*/ _let("count/4", $count__closure);
 function $setup($scope) {

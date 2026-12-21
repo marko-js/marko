@@ -2,8 +2,8 @@
 const $template = "<!><!><button class=toggle> </button>";
 const $walks = "b%b D l";
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_3*content", "<p> </p>", "D ", 0, $catch_content__$params);
-const $if_content__show = /*@__PURE__*/ _closure_get("show/4", ($scope) => _text($scope["#text/0"], $scope._._.show), ($scope) => $scope._._, "__tests__/template.marko_2_show#0:3/subscribe");
+const $catch_content = _content_resume("__tests__/template.marko/content#2", "<p> </p>", "D ", 0, $catch_content__$params);
+const $if_content__show = /*@__PURE__*/ _closure_get("show/4", ($scope) => _text($scope["#text/0"], $scope._._.show), ($scope) => $scope._._, "__tests__/template.marko/subscribe/show#1");
 const $if_content__setup = $if_content__show;
 const $try_content__if = /*@__PURE__*/ _if("#text/0", "<span> </span>", "D ", $if_content__setup);
 const $try_content__setup = ($scope) => {
@@ -18,7 +18,7 @@ const $show = /*@__PURE__*/ _let("show/3", ($scope) => {
 	$show__closure($scope);
 });
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%b%", $try_content__setup, 0, $catch_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

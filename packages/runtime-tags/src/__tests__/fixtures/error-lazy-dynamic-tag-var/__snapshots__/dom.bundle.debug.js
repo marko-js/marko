@@ -17,5 +17,5 @@ const $Tag = /*@__PURE__*/ _let("Tag/3", ($scope) => $dynamicTag($scope, $scope.
 function $setup($scope) {
 	$Tag($scope, Some);
 }
-const $v = _var_resume("__tests__/template.marko_0_v#4/var", ($scope, v) => _text($scope["#text/2"], String(v && v.n)));
+const $v = _var_resume("__tests__/template.marko/var/v#0", ($scope, v) => _text($scope["#text/2"], String(v && v.n)));
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

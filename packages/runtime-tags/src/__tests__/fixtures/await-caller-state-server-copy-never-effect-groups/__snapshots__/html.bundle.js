@@ -3,19 +3,19 @@ var show_await_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_promise = _write_guard($scope0_reason, 1), $wi__input_promise = _write_if($scope0_reason, 1), $wi__input_label = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
 	const $input_promise__closures = /* @__PURE__ */ new Set();
-	const Row = { content: _content("b1", ({ text }) => {
+	const Row = { content: _content("b0", ({ text }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason(), $wg__text = _write_guard($scope1_reason, 0), $wi__text = _write_if($scope1_reason, 0);
 		_await($scope1_id, "a", text && input.promise, (x) => {
 			const $scope2_id = _scope_id();
 			_html(`<p>${_text_mark($scope2_id, "a", x, $wg__input_promise || $wg__text)}</p>`);
-			_script($scope2_id, "b0", $wg__input_promise || $wg__text);
+			_script($scope2_id, "b2", $wg__input_promise || $wg__text);
 			_scope($scope2_id, { c: x });
 		});
 		($wi__input_promise || $wi__text) && _subscribe($wi__input_promise && $input_promise__closures, _scope($scope1_id, {
 			d: $wi__input_promise && text,
 			_: _scope_with_id($scope0_id)
-		}), "b2", 0);
+		}), "b1", 0);
 		($wi__input_promise || $wi__text) && $wg__input_promise && _resume_branch($scope1_id);
 	}, $scope0_id) };
 	_set_scope_reason(_write_guard($scope0_reason, 2) << 1);

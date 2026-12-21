@@ -4,7 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	const a = "abc";
-	const Foo = { content: _content("a0", (input) => {
+	const Foo = { content: _content("a2", (input) => {
 		const $scope3_id = _scope_id();
 		_scope_reason();
 		_dynamic_tag($scope3_id, "a", input.content, [input.value], 0, 1);
@@ -29,7 +29,7 @@ var template_default = _template("a", (input) => {
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 		}, $scope0_id)
 	});
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: count,
 		d: a,

@@ -25,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}
 	const $childScope = _peek_scope_id();
 	child_default({ scope: $scope });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		cond,
 		"#childScope/1": _existing_scope($childScope)

@@ -17,9 +17,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope1_id = _scope_id();
 			const $childScope = _peek_scope_id();
 			let v = card_default({ opts: { label: input.label } });
-			$wi__input_label && _var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_1_v#4/var");
+			$wi__input_label && _var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/v#0");
 			_html(`<p>${_escape(v)}</p><button>log</button>${_el_mark($scope1_id, "#button/3")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#1");
 			_scope($scope1_id, {
 				v,
 				_: $wi__input_label && _scope_with_id($scope0_id),

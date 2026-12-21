@@ -2,7 +2,7 @@
 var import_vdom = require_vdom();
 const $template = "<button id=tags> </button><div></div>";
 const $walks = " D l b";
-const $attrs__script = _script("__tests__/components/tags-child.marko_0_attrs#7", ($scope) => _attrs_script($scope, "#div/2"));
+const $attrs__script = _script("__tests__/components/tags-child.marko/effect/attrs#0", ($scope) => _attrs_script($scope, "#div/2"));
 const $attrs = /*@__PURE__*/ _const("attrs", ($scope) => {
 	_attrs_content($scope, "#div/2", $scope.attrs);
 	$attrs__script($scope);
@@ -15,7 +15,7 @@ const $m = /*@__PURE__*/ _let("m/5", ($scope) => {
 	_text($scope["#text/1"], $scope.m);
 	$input__OR__m($scope);
 });
-const $setup__script = _script("__tests__/components/tags-child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/components/tags-child.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$m($scope, +$scope.m + 1);
 }));
 function $setup($scope) {

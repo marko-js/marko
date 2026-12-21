@@ -2,7 +2,7 @@
 const $template$3 = "<button class=inc></button>";
 const $walks$3 = " b";
 const $setup$3 = ($_) => {};
-const $input_button__script = _script("__tests__/tags/spread-attr-tag.marko_0_input_button#3", ($scope) => _attrs_script($scope, "#button/0"));
+const $input_button__script = _script("__tests__/tags/spread-attr-tag.marko/effect/input_button#0", ($scope) => _attrs_script($scope, "#button/0"));
 const $input_button = /*@__PURE__*/ _const("input_button", ($scope) => {
 	_attrs_partial_content($scope, "#button/0", $scope.input_button, { class: 1 });
 	$input_button__script($scope);
@@ -14,7 +14,7 @@ var spread_attr_tag_default = /*@__PURE__*/ _template("__tests__/tags/spread-att
 const $template$2 = "<button class=dec></button>";
 const $walks$2 = " b";
 const $setup$2 = ($_) => {};
-const $input__script = _script("__tests__/tags/spread-input.marko_0_input#2", ($scope) => _attrs_script($scope, "#button/0"));
+const $input__script = _script("__tests__/tags/spread-input.marko/effect/input#0", ($scope) => _attrs_script($scope, "#button/0"));
 const $input$1 = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs_partial_content($scope, "#button/0", $scope.input, { class: 1 });
 	$input__script($scope);
@@ -24,7 +24,7 @@ var spread_input_default = /*@__PURE__*/ _template("__tests__/tags/spread-input.
 // tags/run-menu.marko
 const $template$1 = "<button class=run>run</button>";
 const $walks$1 = " b";
-const $setup__script = _script("__tests__/tags/run-menu.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/run-menu.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	const menu = $scope.input_menu;
 	menu.item.run();
 }));
@@ -36,12 +36,12 @@ var run_menu_default = /*@__PURE__*/ _template("__tests__/tags/run-menu.marko", 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1, _w2) => `${_w0}${_w1}${_w2}`)($template$3, $template$2, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1, _w2) => `/${_w0}&/${_w1}&/${_w2}&`)(" b", " b", " b");
-const $spreadinput_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko_2_count#0:3/subscribe");
+const $spreadinput_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#6");
 const $spreadinput_content__setup = $spreadinput_content__count;
-const $spreadinput_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", " ", " ", $spreadinput_content__setup);
-const $button_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko_1_count#0:3/subscribe");
+const $spreadinput_content = /*@__PURE__*/ _content("__tests__/template.marko/content#5", " ", " ", $spreadinput_content__setup);
+const $button_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#4");
 const $button_content__setup = $button_content__count;
-const $button_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", " ", " ", $button_content__setup);
+const $button_content = /*@__PURE__*/ _content("__tests__/template.marko/content#3", " ", " ", $button_content__setup);
 const $count__closure = /*@__PURE__*/ _closure($button_content__count, $spreadinput_content__count);
 const $count = /*@__PURE__*/ _let("count/3", $count__closure);
 function $setup($scope) {
@@ -66,7 +66,7 @@ const $onClick2 = ($scope) => function() {
 const $onClick = ($scope) => function() {
 	$count($scope, +$scope.count + 1);
 };
-_resumed["__tests__/template.marko_0/run"] = $run;
-_resumed["__tests__/template.marko_0/onClick2"] = $onClick2;
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$run#2"] = $run;
+_resumed["__tests__/template.marko/fn/$onClick2#1"] = $onClick2;
+_resumed["__tests__/template.marko/fn/$onClick#0"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

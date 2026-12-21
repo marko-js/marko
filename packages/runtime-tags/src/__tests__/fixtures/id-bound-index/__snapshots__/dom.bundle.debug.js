@@ -11,15 +11,15 @@ function $setup$1($scope) {
 const $_return = ($scope) => function(next) {
 	$last($scope, next);
 };
-_resumed["__tests__/tags/store.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/store.marko/fn/$_return#0"] = $_return;
 var store_default = /*@__PURE__*/ _template("__tests__/tags/store.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $if_content__count = /*@__PURE__*/ _let_change("count/2", ($scope) => _text($scope["#text/0"], $scope.count));
-const $if_content__store_set = /*@__PURE__*/ _closure_get("store_set/15", ($scope) => $if_content__count($scope, 0, $scope._._.store_set), ($scope) => $scope._._, "__tests__/template.marko_3_store_set#1:12/subscribe");
-const $if_content__setup__script = _script("__tests__/template.marko_3", ($scope) => _on($scope["#button/1"], "click", function() {
+const $if_content__store_set = /*@__PURE__*/ _closure_get("store_set/15", ($scope) => $if_content__count($scope, 0, $scope._._.store_set), ($scope) => $scope._._, "__tests__/template.marko/subscribe/store_set#3");
+const $if_content__setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/1"], "click", function() {
 	$if_content__count($scope, +$scope.count + 1);
 }));
 const $if_content__setup = ($scope) => {
@@ -28,7 +28,7 @@ const $if_content__setup = ($scope) => {
 };
 const $for_content2__if = /*@__PURE__*/ _if("#text/0", "<span>Seen <!></span><button>+</button>", "Db%l ", $if_content__setup);
 const $for_content2__input_show__OR__name__OR__other = /*@__PURE__*/ _or(3, ($scope) => $for_content2__if($scope, $scope._._.input_show && $scope.other === $scope._.name ? 0 : 1), 2);
-const $for_content2__input_show = /*@__PURE__*/ _closure_get("input_show/4", $for_content2__input_show__OR__name__OR__other, ($scope) => $scope._._, "__tests__/template.marko_2_input_show#0:3/subscribe");
+const $for_content2__input_show = /*@__PURE__*/ _closure_get("input_show/4", $for_content2__input_show__OR__name__OR__other, ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_show#1");
 const $for_content2__setup = ($scope) => {
 	$for_content2__input_show($scope);
 	$for_content2__name._($scope);
@@ -36,7 +36,7 @@ const $for_content2__setup = ($scope) => {
 const $for_content2__name = /*@__PURE__*/ _for_closure("#text/7", $for_content2__input_show__OR__name__OR__other, 14);
 const $for_content2__other = /*@__PURE__*/ _const("other", $for_content2__input_show__OR__name__OR__other);
 const $for_content2__$params = $for_content2__other;
-const $for_content__store = _var_resume("__tests__/template.marko_1_store#10/var", ($scope, store) => {
+const $for_content__store = _var_resume("__tests__/template.marko/var/store#0", ($scope, store) => {
 	_text($scope["#text/6"], store?.last);
 	$for_content__store_set($scope, store?.set);
 });

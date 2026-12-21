@@ -4,7 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	let other = 1;
-	const Child = { content: _content("a0", (input) => {
+	const Child = { content: _content("a2", (input) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		const $return = { a: input.x + input.y };
@@ -20,10 +20,10 @@ var template_default = _template("a", (input) => {
 		x: count,
 		y: other
 	});
-	_var($scope0_id, "b", $childScope, "a1");
+	_var($scope0_id, "b", $childScope, "a0");
 	const o = { ...r };
 	_html(`<p>${_text_mark($scope0_id, "c", o.a + other)}</p><button>inc</button>${_el_mark($scope0_id, "d")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a1");
 	_scope($scope0_id, {
 		e: count,
 		f: other,

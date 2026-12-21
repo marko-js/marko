@@ -13,7 +13,7 @@ const $Lazy_withLoadAssets = withLoadAssets(() => lazy_default, "a", flush, "_a"
 var template_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Row = { content: _content("b0", ({ label }) => {
+	const Row = { content: _content("b1", ({ label }) => {
 		_scope_id();
 		_scope_reason();
 		_set_scope_reason(0);
@@ -29,6 +29,6 @@ var template_default = _template("b", (input) => {
 		}
 	}, $scope0_id, "b", $wg__input_show, $wg__input_show);
 	_if(() => {}, $scope0_id, "c");
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {});
 }, 1);

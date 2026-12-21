@@ -5,14 +5,14 @@ const $Outer_content2__walks = /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($Inner_conte
 const $Outer_content2__template = /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($Inner_content__template);
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($Outer_content2__template);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($Outer_content2__walks);
-const $Inner_content2__outer_label = /*@__PURE__*/ _closure_get("outer_label/5", ($scope) => _text($scope["#text/0"], $scope._.outer_label), 0, "__tests__/template.marko_5_outer_label#3:3/subscribe");
+const $Inner_content2__outer_label = /*@__PURE__*/ _closure_get("outer_label/5", ($scope) => _text($scope["#text/0"], $scope._.outer_label), 0, "__tests__/template.marko/subscribe/outer_label#6");
 const $Inner_content2__setup = ($scope) => {
 	$Inner_content2__outer_label($scope);
 	$Inner_content2__outer_content($scope);
 };
 const $Inner_content2__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
-const $Inner_content2__outer_content = /*@__PURE__*/ _closure_get("outer_content/6", ($scope) => $Inner_content2__dynamicTag($scope, $scope._.outer_content), 0, "__tests__/template.marko_5_outer_content#3:4/subscribe");
-const $Inner_content2 = _content_resume("__tests__/template.marko_5*content", "outer <!>: <!><!>", "b%c%", $Inner_content2__setup);
+const $Inner_content2__outer_content = /*@__PURE__*/ _closure_get("outer_content/6", ($scope) => $Inner_content2__dynamicTag($scope, $scope._.outer_content), 0, "__tests__/template.marko/subscribe/outer_content#7");
+const $Inner_content2 = _content_resume("__tests__/template.marko/content#5", "outer <!>: <!><!>", "b%c%", $Inner_content2__setup);
 const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $if_content__dynamicTag($scope, $scope._.input_content));
 const $if_content__setup = $if_content__input_content;
@@ -31,7 +31,7 @@ const $Outer_content2__outer = ($scope, outer) => {
 };
 const $Inner_content__if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $Inner_content__open = /*@__PURE__*/ _let("open/5", ($scope) => $Inner_content__if($scope, $scope.open ? 0 : 1));
-const $Inner_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Inner_content__setup__script = _script("__tests__/template.marko/effect#3", ($scope) => _on($scope["#button/0"], "click", function() {
 	$Inner_content__open($scope, !$scope.open);
 }));
 const $Inner_content__setup = ($scope) => {
@@ -41,9 +41,9 @@ const $Inner_content__setup = ($scope) => {
 const $Inner_content__tag_input_content = /*@__PURE__*/ _const("input_content", $if_content__input_content);
 const $Inner_content__$params = ($scope, $params2) => $Inner_content__input($scope, $params2[0]);
 const $Inner_content__input = ($scope, input) => $Inner_content__tag_input_content($scope, input.content);
-const $Outer_content__input_label = /*@__PURE__*/ _closure_get("input_label/4", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:3/subscribe");
+const $Outer_content__input_label = /*@__PURE__*/ _closure_get("input_label/4", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#1");
 const $Outer_content__setup = $Outer_content__input_label;
-const $Outer_content = _content_resume("__tests__/template.marko_1*content", "label: <!>", "b%", $Outer_content__setup);
+const $Outer_content = _content_resume("__tests__/template.marko/content#0", "label: <!>", "b%", $Outer_content__setup);
 function $setup($scope) {
 	$Outer_content2__setup($scope["#childScope/0"]);
 	$Outer_content2__tag_input_content($scope["#childScope/0"], $Outer_content($scope));

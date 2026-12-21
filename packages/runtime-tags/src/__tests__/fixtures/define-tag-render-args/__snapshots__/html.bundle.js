@@ -3,7 +3,7 @@ var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let x = 1;
-	const MyTag = { content: _content("a0", (a, b, $c) => {
+	const MyTag = { content: _content("a1", (a, b, $c) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		const c = void 0 !== $c ? $c : a + 1;
@@ -19,7 +19,7 @@ var template_default = _template("a", (input) => {
 	_set_scope_reason(42);
 	const $childScope2 = _peek_scope_id();
 	MyTag.content(x);
-	const Outer = { content: _content("a1", (v) => {
+	const Outer = { content: _content("a2", (v) => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		_set_scope_reason(42);
@@ -31,7 +31,7 @@ var template_default = _template("a", (input) => {
 	const $childScope4 = _peek_scope_id();
 	Outer.content(x);
 	_html(`<button>${_text_mark($scope0_id, "e", x)}</button>${_el_mark($scope0_id, "d")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: x,
 		a: _existing_scope($childScope),

@@ -16,6 +16,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_show_end($scope1_id, "#text/1", $show, 1, 0, 0, 1);
 		_scope($scope1_id, {}, "__tests__/template.marko", "5:4");
 	}, 0, $scope0_id, "#ul/2", 1, 1, 1, "</ul>");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { labels }, "__tests__/template.marko", 0, { labels: "1:6" });
 }, 1);

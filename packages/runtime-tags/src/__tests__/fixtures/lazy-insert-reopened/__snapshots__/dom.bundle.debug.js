@@ -2,7 +2,7 @@
 const $template = "<button class=child><!>:<!></button>";
 const $walks = " D%c%l";
 const $count = /*@__PURE__*/ _let("count/6", ($scope) => _text($scope["#text/2"], $scope.count));
-const $setup__script = _script("__tests__/lazy.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/lazy.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -29,7 +29,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if2 = /*@__PURE__*/ _if("#text/2", "<!><!><!>", "b%/&", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/7", ($scope) => $if2($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

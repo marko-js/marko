@@ -2,7 +2,7 @@
 const $template = "<output id=out></output><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.f();
 }));
 const $for_content__setup = $for_content__setup__script;
@@ -20,6 +20,6 @@ function $api() {
 const $go = ($scope) => () => {
 	document.getElementById("out").textContent = "v:" + $scope.input_title;
 };
-_resumed["__tests__/template.marko_0/api"] = $api;
-_resumed["__tests__/template.marko_0/go"] = $go;
+_resumed["__tests__/template.marko/fn/$api#1"] = $api;
+_resumed["__tests__/template.marko/fn/$go#0"] = $go;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

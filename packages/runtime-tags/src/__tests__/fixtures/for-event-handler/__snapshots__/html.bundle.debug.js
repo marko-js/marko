@@ -6,7 +6,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_for_to(num, 0, 1, (i) => {
 		const $scope1_id = _scope_id();
 		_html(`<button>${_escape(i)}</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#0");
 		_scope($scope1_id, {}, "__tests__/template.marko", "3:2");
 	}, 0, $scope0_id, "#text/0", 1, 1, 0, 0, 1);
 	_scope($scope0_id, { num }, "__tests__/template.marko", 0, { num: "1:6" });

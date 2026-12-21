@@ -21,7 +21,7 @@ var template_default = _template("a", (input) => {
 	_set_scope_reason(42);
 	let $item;
 	let $other;
-	$item = attrTag({ content: _content("a0", () => {
+	$item = attrTag({ content: _content("a1", () => {
 		_scope_reason();
 		_scope_id();
 		_html("A");
@@ -31,7 +31,7 @@ var template_default = _template("a", (input) => {
 		item: $item,
 		other: $other
 	});
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: mode,
 		b: _existing_scope($childScope)

@@ -26,12 +26,12 @@ _resumed["__tests__/tags/a.marko"] = a_default;
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<button>toggle</button>${_w0}<!><!>`)($template$2);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&%c`)($walks$2);
-const $xBTag_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "Hello");
+const $xBTag_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "Hello");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/2", $xBTag_content);
 const $Tag__OR__x = /*@__PURE__*/ _or(5, ($scope) => $dynamicTag($scope, $scope.x ? b_default : $scope.Tag, ($_) => ({ label: "second" })));
 const $Tag = /*@__PURE__*/ _const("Tag", $Tag__OR__x);
 const $x = /*@__PURE__*/ _let("x/4", $Tag__OR__x);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$x($scope, !$scope.x);
 }));
 function $setup($scope) {

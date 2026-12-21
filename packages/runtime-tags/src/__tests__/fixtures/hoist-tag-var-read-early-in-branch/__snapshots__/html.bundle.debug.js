@@ -7,12 +7,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (true) {
 			const $scope1_id = _scope_id();
 			_html(`<button>${_text_mark($scope1_id, "#text/1", out)}</button>${_el_mark($scope1_id, "#button/0")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#1");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/0", 1, 0, 0, 0, 1);
-	const read = _resume_scoped(() => input.x, "__tests__/template.marko_0/read", $scope0_id);
+	const read = _resume_scoped(() => input.x, "__tests__/template.marko/fn/$read#0", $scope0_id);
 	_html(`<div>${_text_mark($scope0_id, "#text/1", read(), $wg__input_x)}</div>`);
 	_scope($scope0_id, {
 		input_x: input.x,

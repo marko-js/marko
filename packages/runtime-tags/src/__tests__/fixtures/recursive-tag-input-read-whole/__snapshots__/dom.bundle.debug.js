@@ -27,7 +27,7 @@ var tree_default = /*@__PURE__*/ _template("__tests__/tags/tree.marko", $templat
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button>deeper</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)($walks$1);
 const $depth = /*@__PURE__*/ _let("depth/2", ($scope) => $input_depth($scope["#childScope/0"], $scope.depth));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$depth($scope, +$scope.depth + 1);
 }));
 function $setup($scope) {

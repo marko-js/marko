@@ -8,7 +8,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			_html(`<span${_attrs(r2, "#span/0", $scope1_id, "span")}>${_text_mark($scope1_id, "#text/1", r1.b, $wg__input_o)}</span>${_el_mark($scope1_id, "#span/0")}`);
-			_script($scope1_id, "__tests__/template.marko_1_r2#0:9");
+			_script($scope1_id, "__tests__/template.marko/effect/r2#0");
 			_scope($scope1_id, { _: _write_if($scope0_reason, 1) && _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2", { "EventAttributes:#span/0": ["...r2", "2:49"] });
 			return 0;
 		}

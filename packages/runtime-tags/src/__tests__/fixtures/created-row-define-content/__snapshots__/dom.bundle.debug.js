@@ -3,28 +3,28 @@ const $Card_content__walks = "D%b%l";
 const $Card_content__template = "<p><!><!></p>";
 const $template = "<!><!><!>";
 const $walks = "b%c";
-const $rowcardCardspan_content__row_label = /*@__PURE__*/ _closure_get("row_label/13", ($scope) => _text($scope["#text/0"], $scope._.row_label), 0, "__tests__/template.marko_7_row_label#2:7/subscribe");
+const $rowcardCardspan_content__row_label = /*@__PURE__*/ _closure_get("row_label/13", ($scope) => _text($scope["#text/0"], $scope._.row_label), 0, "__tests__/template.marko/subscribe/row_label#9");
 const $rowcardCardspan_content__setup = ($scope) => {
 	$rowcardCardspan_content__row_label($scope);
 	$rowcardCardspan_content__n($scope);
 };
-const $rowcardCardspan_content__n = /*@__PURE__*/ _closure_get("n/15", ($scope) => _text($scope["#text/1"], $scope._.n), 0, "__tests__/template.marko_7_n#2:11/subscribe");
-const $rowcardCardspan_content = /*@__PURE__*/ _content("__tests__/template.marko_7*content", "<b><!> <!></b>", "D%c%", $rowcardCardspan_content__setup);
+const $rowcardCardspan_content__n = /*@__PURE__*/ _closure_get("n/15", ($scope) => _text($scope["#text/1"], $scope._.n), 0, "__tests__/template.marko/subscribe/n#10");
+const $rowcardCardspan_content = /*@__PURE__*/ _content("__tests__/template.marko/content#8", "<b><!> <!></b>", "D%c%", $rowcardCardspan_content__setup);
 _content_closures_resume($rowcardCardspan_content);
-const $Card_content2__row_label = /*@__PURE__*/ _closure_get("row_label/13", ($scope) => _text($scope["#text/0"], $scope._.row_label), 0, "__tests__/template.marko_6_row_label#2:7/subscribe");
+const $Card_content2__row_label = /*@__PURE__*/ _closure_get("row_label/13", ($scope) => _text($scope["#text/0"], $scope._.row_label), 0, "__tests__/template.marko/subscribe/row_label#6");
 const $Card_content2__setup = ($scope) => {
 	$Card_content2__row_label($scope);
 	$Card_content2__n($scope);
 };
-const $Card_content2__n = /*@__PURE__*/ _closure_get("n/15", ($scope) => _text($scope["#text/1"], $scope._.n), 0, "__tests__/template.marko_6_n#2:11/subscribe");
-const $Card_content2 = /*@__PURE__*/ _content("__tests__/template.marko_6*content", "<i><!> <!></i>", "D%c%", $Card_content2__setup);
-const $Label_content__row_label = /*@__PURE__*/ _closure_get("row_label/13", ($scope) => _text($scope["#text/0"], $scope._.row_label), 0, "__tests__/template.marko_5_row_label#2:7/subscribe");
+const $Card_content2__n = /*@__PURE__*/ _closure_get("n/15", ($scope) => _text($scope["#text/1"], $scope._.n), 0, "__tests__/template.marko/subscribe/n#7");
+const $Card_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#5", "<i><!> <!></i>", "D%c%", $Card_content2__setup);
+const $Label_content__row_label = /*@__PURE__*/ _closure_get("row_label/13", ($scope) => _text($scope["#text/0"], $scope._.row_label), 0, "__tests__/template.marko/subscribe/row_label#3");
 const $Label_content__setup = ($scope) => {
 	$Label_content__row_label($scope);
 	$Label_content__n($scope);
 };
-const $Label_content__n = /*@__PURE__*/ _closure_get("n/15", ($scope) => _text($scope["#text/1"], $scope._.n), 0, "__tests__/template.marko_5_n#2:11/subscribe");
-const $Label_content = /*@__PURE__*/ _content("__tests__/template.marko_5*content", "<em><!> <!></em>", "D%c%", $Label_content__setup);
+const $Label_content__n = /*@__PURE__*/ _closure_get("n/15", ($scope) => _text($scope["#text/1"], $scope._.n), 0, "__tests__/template.marko/subscribe/n#4");
+const $Label_content = /*@__PURE__*/ _content("__tests__/template.marko/content#2", "<em><!> <!></em>", "D%c%", $Label_content__setup);
 _content_closures_resume($Label_content);
 const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $if_content__content = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $if_content__dynamicTag($scope, $scope._.content));
@@ -53,7 +53,7 @@ const $for_content__n = /*@__PURE__*/ _let("n/11", ($scope) => {
 	$for_content__n__closure($scope);
 });
 const $for_content__Label = /*@__PURE__*/ _const("Label");
-const $for_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$for_content__n($scope, +$scope.n + 1);
 }));
 const $for_content__setup = ($scope) => {
@@ -87,7 +87,7 @@ const $Card_content__$temp = ($scope, $temp) => {
 	$Card_content__label($scope, $temp.label);
 	$Card_content__tag_input_content($scope, $temp.content);
 };
-const $Card_content = _content_resume("__tests__/template.marko_1*content", $Card_content__template, $Card_content__walks, 0, $Card_content__$params);
+const $Card_content = _content_resume("__tests__/template.marko/content#0", $Card_content__template, $Card_content__walks, 0, $Card_content__$params);
 const $Card = /*@__PURE__*/ _const("Card");
 function $setup($scope) {
 	$Card($scope, { content: $Card_content($scope) });

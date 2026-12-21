@@ -1,14 +1,14 @@
 // template.marko
 const $template = "<button></button><div id=one>Fail</div><div id=two>Fail</div><!><!>";
 const $walks = " d%c";
-const $await_content2__setup__script = _script("__tests__/template.marko_5", ($scope) => onAbort($scope, 0, () => document.querySelector("#two").textContent = "Pass"));
+const $await_content2__setup__script = _script("__tests__/template.marko/effect#4", ($scope) => onAbort($scope, 0, () => document.querySelector("#two").textContent = "Pass"));
 const $await_content2__setup = ($scope) => {
 	$signalReset($scope, 0);
 	$await_content2__setup__script($scope);
 };
-const $placeholder_content = _content_resume("__tests__/template.marko_4*content", "loading...");
-const $await_content__show = /*@__PURE__*/ _closure_get("show/3", ($scope) => _text($scope["#text/0"], $scope._._._.show), ($scope) => $scope._._._, "__tests__/template.marko_3_show#0:2/subscribe");
-const $await_content__setup__script = _script("__tests__/template.marko_3", ($scope) => onAbort($scope, 0, () => document.querySelector("#one").textContent = "Pass"));
+const $placeholder_content = _content_resume("__tests__/template.marko/content#3", "loading...");
+const $await_content__show = /*@__PURE__*/ _closure_get("show/3", ($scope) => _text($scope["#text/0"], $scope._._._.show), ($scope) => $scope._._._, "__tests__/template.marko/subscribe/show#2");
+const $await_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => onAbort($scope, 0, () => document.querySelector("#one").textContent = "Pass"));
 const $await_content__setup = ($scope) => {
 	$signalReset($scope, 0);
 	$await_content__show($scope);
@@ -32,7 +32,7 @@ const $show = /*@__PURE__*/ _let("show/2", ($scope) => {
 	$if($scope, $scope.show ? 0 : 1);
 	$show__closure($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, 0);
 }));
 function $setup($scope) {

@@ -19,13 +19,13 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("loading inner");
-			}, void 0, "a0");
+			}, void 0, "a1");
 		}, 0);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading outer");
-	}, void 0, "a1");
+	}, void 0, "a0");
 	_try($scope0_id, "b", () => {
 		_scope_reason();
 		const $scope7_id = _scope_id();

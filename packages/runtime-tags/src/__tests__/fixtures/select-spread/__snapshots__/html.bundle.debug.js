@@ -9,8 +9,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`<select${_attrs($select_input, "#select/1", $scope0_id, "select")}><option${_attr_option_value("a")}>a</option><option${_attr_option_value(n)}>dyn</option>${_el_mark($scope0_id, "#option/2")}</select>`);
 	});
 	_html(_el_mark($scope0_id, "#select/1"));
-	_script($scope0_id, "__tests__/template.marko_0_input_rest#5");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect/input_rest#0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0, {
 		"ControlledHandler:#select/1": ["...input.rest", "3:12"],
 		"EventAttributes:#select/1": ["...input.rest", "3:12"]

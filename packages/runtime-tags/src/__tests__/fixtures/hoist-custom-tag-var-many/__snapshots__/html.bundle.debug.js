@@ -3,7 +3,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<div></div>${_el_mark($scope0_id, "#div/0")}`);
-	const $return = _resume_scoped(() => (html) => ((el) => el())(_el_read_error).innerHTML = html, "__tests__/tags/child.marko_0/_return", $scope0_id);
+	const $return = _resume_scoped(() => (html) => ((el) => el())(_el_read_error).innerHTML = html, "__tests__/tags/child.marko/fn/$_return#0", $scope0_id);
 	_scope($scope0_id, {}, "__tests__/tags/child.marko", 0);
 	return $return;
 });
@@ -39,5 +39,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html("</ul>");
 		_scope($scope3_id, {}, "__tests__/template.marko", "22:2");
 	}, 0, $scope0_id, "#text/2", 1, 0, 0, 0, 1);
-	_script($scope0_id, "__tests__/template.marko_0", 0);
+	_script($scope0_id, "__tests__/template.marko/effect#0", 0);
 }, 1);

@@ -2,10 +2,10 @@
 const $template = "<button id=a>a</button><button id=b>b <!></button>";
 const $walks = " b Db%l";
 const $obj = ($scope, obj) => $obj_go($scope, obj.go);
-const $obj_go__script = _script("__tests__/template.marko_0_obj_go#4", ($scope) => _on($scope["#button/0"], "click", $scope.obj_go));
+const $obj_go__script = _script("__tests__/template.marko/effect/obj_go#1", ($scope) => _on($scope["#button/0"], "click", $scope.obj_go));
 const $obj_go = /*@__PURE__*/ _const("obj_go", $obj_go__script);
 const $n = /*@__PURE__*/ _let("n/5", ($scope) => _text($scope["#text/2"], $scope.n));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

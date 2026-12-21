@@ -23,7 +23,7 @@ var template_default = _template("a", (input) => {
 	_set_scope_reason(42);
 	const $childScope = _peek_scope_id();
 	pick_default({ a: obj.a });
-	const Show = { content: _content("a0", ({ a, ...r1 }) => {
+	const Show = { content: _content("a1", ({ a, ...r1 }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		const { a: picked, ...q1 } = r1;
@@ -41,7 +41,7 @@ var template_default = _template("a", (input) => {
 			i: r1.b,
 			k: q2?.a,
 			_: _scope_with_id($scope0_id)
-		}), "a1");
+		}), "a2");
 	}, $scope0_id) };
 	_set_scope_reason(682);
 	const $childScope2 = _peek_scope_id();
@@ -59,7 +59,7 @@ var template_default = _template("a", (input) => {
 		}
 	}, $scope0_id, "f", 1, 0, 0, 0, 1);
 	_html(`<button class=update>Update</button>${_el_mark($scope0_id, "g")}<button class=toggle>Toggle</button>${_el_mark($scope0_id, "h")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		j: obj.a,
 		k: obj.b,

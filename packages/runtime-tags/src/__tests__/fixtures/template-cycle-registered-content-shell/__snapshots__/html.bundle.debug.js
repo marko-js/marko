@@ -22,11 +22,11 @@ var tree_b_default = _template("__tests__/tags/tree-b.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	wrap_default({
 		show: input.show,
-		content: _content_resume("__tests__/tags/tree-b.marko_1*content", () => {
+		content: _content_resume("__tests__/tags/tree-b.marko/content#0", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<span>${_text_mark($scope1_id, "#text/0", input.depth, $wg__input_depth)}</span>`);
-			$wi__input_show__OR__input_depth && _subscribe($wi__input_depth && $input_depth__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/tree-b.marko", "1:2"), "__tests__/tags/tree-b.marko_1_input_depth#0:5/subscribe", $wg__input_depth);
+			$wi__input_show__OR__input_depth && _subscribe($wi__input_depth && $input_depth__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/tree-b.marko", "1:2"), "__tests__/tags/tree-b.marko/subscribe/input_depth#1", $wg__input_depth);
 		}, $scope0_id)
 	});
 	_if(() => {
@@ -63,7 +63,7 @@ var tree_a_default = _template("__tests__/tags/tree-a.marko", (input) => {
 		show: input.show,
 		depth: input.depth
 	});
-	_script($scope0_id, "__tests__/tags/tree-a.marko_0");
+	_script($scope0_id, "__tests__/tags/tree-a.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		"#childScope/2": _write_if($scope0_reason, 0) && _existing_scope($childScope)

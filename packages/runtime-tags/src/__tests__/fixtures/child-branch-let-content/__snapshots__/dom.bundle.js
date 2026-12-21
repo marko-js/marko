@@ -6,5 +6,5 @@ const $if_content__setup__script = _script("b0", ($scope) => _on($scope.a, "clic
 }));
 
 // template.marko
-const $card_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "a0");
-const $card_content = _content("a1", "<em>static <!></em>", "Db%", $card_content__input_label);
+const $card_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "a1");
+const $card_content = _content("a0", "<em>static <!></em>", "Db%", $card_content__input_label);

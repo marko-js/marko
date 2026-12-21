@@ -4,7 +4,7 @@ var v_show_await_marko_default = "\n    :root { color: var(--M_packages-1bruntim
 // tags/show-await.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _style_rule_item($scope["#style/0"], "--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bawait-19caller-19state-19created-19style-19groups-1btags-1bshow-19await-1amarko_1", $scope._.input_label), 0, "__tests__/tags/show-await.marko_1_input_label#0:4/subscribe");
+const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _style_rule_item($scope["#style/0"], "--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bawait-19caller-19state-19created-19style-19groups-1btags-1bshow-19await-1amarko_1", $scope._.input_label), 0, "__tests__/tags/show-await.marko/subscribe/input_label#0");
 const $await_content__setup = ($scope) => {
 	$await_content__input_label($scope);
 	_style_shell($scope, "#style/0");
@@ -53,7 +53,7 @@ const $if_content__setup = ($scope) => {
 const $if_content__p = /*@__PURE__*/ _if_closure("#text/3", 0, ($scope) => $input_promise$1($scope["#childScope/0"], $scope._.p));
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content2__setup);
 const $prefixes = /*@__PURE__*/ _let("prefixes/9", ($scope) => $if($scope, $scope.prefixes ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$prefixes($scope, true);
 	});

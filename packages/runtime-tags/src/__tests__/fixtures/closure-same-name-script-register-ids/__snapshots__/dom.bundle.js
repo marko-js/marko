@@ -1,5 +1,5 @@
 // template.marko
-const $wrap_content2__x = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.d), 0, "a0");
+const $wrap_content2__x = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.d), 0, "a7");
 const $wrap_content__x__script = _script("a3", ($scope) => console.log("outer", $scope._.d));
 const $wrap_content__x = /*@__PURE__*/ _closure_get(4, $wrap_content__x__script, 0, "a5");
 const $wrap_content__x2__closure = /*@__PURE__*/ _closure($wrap_content2__x);
@@ -17,6 +17,6 @@ const $x = /*@__PURE__*/ _let(3, ($scope) => {
 	_text($scope.b, $scope.d);
 	$x__closure($scope);
 });
-const $setup__script = _script("a7", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$x($scope, +$scope.d + 1);
 }));

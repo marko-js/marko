@@ -20,13 +20,13 @@ const $walks = "b%c";
 const $setup = ($_) => {};
 const $inputtag_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $inputtag_content__input_bold__OR__input_label = /*@__PURE__*/ _or(1, ($scope) => $inputtag_content__dynamicTag($scope, $scope._.input_bold ? bold_default : italic_default, ($_) => ({ label: $scope._.input_label })));
-const $inputtag_content__input_bold = /*@__PURE__*/ _closure_get("input_bold/6", $inputtag_content__input_bold__OR__input_label, 0, "__tests__/template.marko_1_input_bold#0:4/subscribe");
+const $inputtag_content__input_bold = /*@__PURE__*/ _closure_get("input_bold/6", $inputtag_content__input_bold__OR__input_label, 0, "__tests__/template.marko/subscribe/input_bold#1");
 const $inputtag_content__setup = ($scope) => {
 	$inputtag_content__input_bold($scope);
 	$inputtag_content__input_label($scope);
 };
-const $inputtag_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", $inputtag_content__input_bold__OR__input_label, 0, "__tests__/template.marko_1_input_label#0:5/subscribe");
-const $inputtag_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<!><!><!>", "b%", $inputtag_content__setup);
+const $inputtag_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", $inputtag_content__input_bold__OR__input_label, 0, "__tests__/template.marko/subscribe/input_label#2");
+const $inputtag_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<!><!><!>", "b%", $inputtag_content__setup);
 _content_closures_resume($inputtag_content);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputtag_content);
 const $input_tag = $dynamicTag;

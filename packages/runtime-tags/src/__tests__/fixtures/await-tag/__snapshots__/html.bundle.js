@@ -8,20 +8,20 @@ var template_default = _template("a", (input) => {
 	_await($scope0_id, "a", Promise.resolve("a"), (value) => {
 		const $scope1_id = _scope_id();
 		_html(`Got: ${_escape(value)} ${_text_mark($scope1_id, "b", count, 2)}`);
-		_subscribe($count__closures, _scope($scope1_id, {}), "a0");
+		_subscribe($count__closures, _scope($scope1_id, {}), "a1");
 	});
 	_await($scope0_id, "b", resolveAfter("b", 2), (value) => {
 		const $scope2_id = _scope_id();
 		_html(`Got: ${_escape(value)} ${_text_mark($scope2_id, "b", count, 2)}`);
-		_subscribe($count__closures, _scope($scope2_id, { Cf: 1 }), "a1");
+		_subscribe($count__closures, _scope($scope2_id, { Cf: 1 }), "a2");
 	});
 	_await($scope0_id, "c", resolveAfter("c", 1), (value) => {
 		const $scope3_id = _scope_id();
 		_html(`Got: ${_escape(value)} ${_text_mark($scope3_id, "b", count, 2)}`);
-		_subscribe($count__closures, _scope($scope3_id, { Cf: 2 }), "a2");
+		_subscribe($count__closures, _scope($scope3_id, { Cf: 2 }), "a3");
 	});
 	_html(`<button>Inc</button>${_el_mark($scope0_id, "d")}</div>`);
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		e: count,
 		f: $count__closures

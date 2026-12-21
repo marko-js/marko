@@ -9,16 +9,16 @@ function $setup$1($scope) {
 }
 const $input = ($scope, input) => $input_content($scope, input.content);
 const $_return = ($scope) => () => (html) => _debug_el_read($scope["#div/1"]).innerHTML = html;
-_resumed["__tests__/tags/child.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/child.marko/fn/$_return#0"] = $_return;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, $walks$1, /*@__PURE__*/ _debug_return_setup($setup$1), $input);
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b0${_w0}&`)($walks$1);
-const $child_content__setHtml__script = _script("__tests__/template.marko_1_setHtml#0:2", ($scope) => _debug_assert_init($scope._, "setHtml")("Hello world"));
+const $child_content__setHtml__script = _script("__tests__/template.marko/effect/setHtml#1", ($scope) => _debug_assert_init($scope._, "setHtml")("Hello world"));
 const $child_content__setHtml = /*@__PURE__*/ _closure_get("setHtml/3", $child_content__setHtml__script);
 const $child_content__setup = $child_content__setHtml;
-const $child_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", 0, 0, $child_content__setup);
+const $child_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", 0, 0, $child_content__setup);
 const $setHtml = /*@__PURE__*/ _const("setHtml");
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);

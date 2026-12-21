@@ -3,7 +3,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	let count = 0;
-	const Row = { content: _content("a2", ({ a, b }) => {
+	const Row = { content: _content("a3", ({ a, b }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<p>${_text_mark($scope1_id, "a", a() + b())}</p>`);
@@ -19,7 +19,7 @@ var template_default = _template("a", (input) => {
 		b: _resume_scoped(() => input.x, "a1", $scope0_id)
 	});
 	_html(`<button>+</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a2");
 	_scope($scope0_id, {
 		e: input.x,
 		f: count,

@@ -22,16 +22,16 @@ var template_default = _template("a", (input) => {
 		const $for_content__row_label__closures = /* @__PURE__ */ new Set();
 		const $for_content__n__closures = /* @__PURE__ */ new Set();
 		let n = 0;
-		const Label = { content: _content_resume("a1", () => {
+		const Label = { content: _content_resume("a2", () => {
 			const $scope5_id = _scope_id();
 			_scope_reason();
 			_html(`<em>${_text_mark($scope5_id, "a", row.label, $wg__input_rows)} ${_text_mark($scope5_id, "b", n, 2)}</em>`);
-			_subscribe($for_content__n__closures, _subscribe($wi__input_rows && $for_content__row_label__closures, _scope($scope5_id, { _: _scope_with_id($scope2_id) }), "a2"), "a3");
+			_subscribe($for_content__n__closures, _subscribe($wi__input_rows && $for_content__row_label__closures, _scope($scope5_id, { _: _scope_with_id($scope2_id) }), "a3"), "a4");
 		}, $scope2_id, ($scope) => [{ h: row?.label }]) };
 		_html(`<section><button>${_text_mark($scope2_id, "b", n)}</button>${_el_mark($scope2_id, "a")}`);
 		Card.content({
 			label: "direct",
-			content: _content("a6", () => {
+			content: _content("a5", () => {
 				_scope_reason();
 				const $scope6_id = _scope_id();
 				_html(`<i>${_text_mark($scope6_id, "a", row.label, $wg__input_rows)} ${_text_mark($scope6_id, "b", n, 2)}</i>`);
@@ -39,10 +39,10 @@ var template_default = _template("a", (input) => {
 					_: _scope_with_id($scope2_id),
 					Cn: $wi__input_rows && 1,
 					Cp: 1
-				}), "a4"), "a5");
+				}), "a6"), "a7");
 			}, $scope2_id)
 		});
-		_dynamic_tag($scope2_id, "d", row.card ? Card : "span", { label: "dynamic" }, _content_resume("a7", () => {
+		_dynamic_tag($scope2_id, "d", row.card ? Card : "span", { label: "dynamic" }, _content_resume("a8", () => {
 			const $scope7_id = _scope_id();
 			_scope_reason();
 			_html(`<b>${_text_mark($scope7_id, "a", row.label, $wg__input_rows)} ${_text_mark($scope7_id, "b", n, 2)}</b>`);
@@ -50,7 +50,7 @@ var template_default = _template("a", (input) => {
 				_: _scope_with_id($scope2_id),
 				Cn: $wi__input_rows && 2,
 				Cp: 2
-			}), "a8"), "a9");
+			}), "a9"), "a10");
 		}, $scope2_id, ($scope2) => [{ h: row?.label }]), 0, $wg__input_rows);
 		_for_of(row.tags, (tag) => {
 			const $scope3_id = _scope_id();
@@ -61,7 +61,7 @@ var template_default = _template("a", (input) => {
 			$wi__input_rows && _scope($scope3_id, { _: _scope_with_id($scope2_id) });
 		}, 0, $scope2_id, "e", $wg__input_rows, $wg__input_rows);
 		_html("</section>");
-		_script($scope2_id, "a10");
+		_script($scope2_id, "a1");
 		_scope($scope2_id, {
 			l: n,
 			m: $wi__input_rows && Label,

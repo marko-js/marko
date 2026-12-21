@@ -5,7 +5,7 @@ const $setup$1 = ($_) => {};
 const $if_content3__b = /*@__PURE__*/ _if_closure("#div/0", 0, ($scope) => _text($scope["#text/0"], JSON.stringify($scope._.b)));
 const $if_content3__setup = $if_content3__b;
 const $if_content2__input_a__OR__b = /*@__PURE__*/ _or(1, ($scope) => _text($scope["#text/0"], $scope._._.input_a + ":" + JSON.stringify($scope._.b)));
-const $if_content2__input_a = /*@__PURE__*/ _closure_get("input_a/8", $if_content2__input_a__OR__b, ($scope) => $scope._._, "__tests__/tags/panel.marko_2_input_a#0:5/subscribe");
+const $if_content2__input_a = /*@__PURE__*/ _closure_get("input_a/8", $if_content2__input_a__OR__b, ($scope) => $scope._._, "__tests__/tags/panel.marko/subscribe/input_a#0");
 const $if_content2__setup = ($scope) => {
 	$if_content2__input_a($scope);
 	$if_content2__b._($scope);
@@ -56,7 +56,7 @@ const $count = /*@__PURE__*/ _let("count/7", ($scope) => {
 	$if($scope, $scope.count > 5 ? 0 : 1);
 	$if_content__count($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

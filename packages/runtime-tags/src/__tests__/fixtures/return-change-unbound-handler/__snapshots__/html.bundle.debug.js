@@ -5,7 +5,7 @@ var counter_box_default = _template("__tests__/tags/counter-box/index.marko", (i
 	let mode = "a";
 	_html(`<span>${_text_mark($scope0_id, "#text/0", mode)}</span><button class=mode>b</button>${_el_mark($scope0_id, "#button/1")}`);
 	const $return = mode;
-	_script($scope0_id, "__tests__/tags/counter-box/index.marko_0");
+	_script($scope0_id, "__tests__/tags/counter-box/index.marko/effect#0");
 	_scope($scope0_id, {
 		input_onA: input.onA,
 		input_onB: input.onB,
@@ -28,7 +28,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		onA: input.a,
 		onB: input.b
 	});
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_count#7/var");
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/count#0");
 	_html(`<p>${_text_mark($scope0_id, "#text/2", count)}</p>`);
 	_scope($scope0_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", 0);
 }, 1);

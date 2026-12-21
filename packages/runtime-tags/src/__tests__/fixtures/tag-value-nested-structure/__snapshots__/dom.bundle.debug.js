@@ -2,7 +2,7 @@
 const $template$1 = "<!><!><output> </output>";
 const $walks$1 = "b%bD l";
 const $if_content2__v = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => _text($scope["#text/1"], $scope._.v));
-const $if_content2__setup__script = _script("__tests__/tags/panel.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content2__setup__script = _script("__tests__/tags/panel.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$out($scope._._, $scope._.v);
 }));
 const $if_content2__setup = ($scope) => {
@@ -36,7 +36,7 @@ var panel_default = /*@__PURE__*/ _template("__tests__/tags/panel.marko", $templ
 const $template = /*@__PURE__*/ ((_w0) => `<button class=toggle>toggle</button>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&`)($walks$1);
 const $y = /*@__PURE__*/ _let("y/6", ($scope) => $input_y($scope["#childScope/1"], $scope.y));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$y($scope, !$scope.y);
 }));
 function $setup($scope) {

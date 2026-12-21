@@ -15,7 +15,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let selected = false;
 	const myThing = {
 		selected,
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#1", () => {
 			const $scope1_id = _scope_id();
 			_scope_reason();
 			_html("<span>The thing</span>");
@@ -25,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	child_default({ thing: myThing });
 	_html(`<button>Toggle</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		selected,
 		"#childScope/0": _existing_scope($childScope)

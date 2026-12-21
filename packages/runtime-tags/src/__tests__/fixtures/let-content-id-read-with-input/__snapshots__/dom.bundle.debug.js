@@ -5,7 +5,7 @@ const $card_content__input_label__OR__uid = /*@__PURE__*/ _or(4, ($scope) => _at
 const $card_content__input_label = /*@__PURE__*/ _closure_get("input_label/4", ($scope) => {
 	_text($scope["#text/2"], $scope._.input_label);
 	$card_content__input_label__OR__uid($scope);
-}, 0, "__tests__/template.marko_1_input_label#0:3/subscribe");
+}, 0, "__tests__/template.marko/subscribe/input_label#1");
 const $card_content__uid = /*@__PURE__*/ _const("uid", ($scope) => {
 	_attr($scope["#input/0"], "id", $scope.uid);
 	_attr($scope["#label/1"], "for", $scope.uid);
@@ -15,7 +15,7 @@ const $card_content__setup = ($scope) => {
 	$card_content__input_label($scope);
 	$card_content__uid($scope, _id($scope));
 };
-const $card_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<input><label> </label>", " b D ", $card_content__setup);
+const $card_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<input><label> </label>", " b D ", $card_content__setup);
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $card_content($scope));
@@ -35,7 +35,7 @@ const $c = /*@__PURE__*/ _let("c/6", ($scope) => {
 	$dynamicTag2($scope, $scope.c);
 });
 const $input_content = $c;
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$c($scope, undefined);
 }));
 const $setup = $setup__script;

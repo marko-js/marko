@@ -116,6 +116,11 @@ export function getWriteReason(binding: Binding) {
   return findSlot(binding)?.reason;
 }
 
+// A known tag wires its returned variable whenever its child scope resumes.
+export function isChildScopeResumed(scope: Binding) {
+  return isEverWritten(scope.section, getWriteReason(scope));
+}
+
 // The guard a node's resume marker writes under, from its slot's write reason:
 // none where it always writes.
 export function getMarkerGuard(nodeBinding: Binding) {

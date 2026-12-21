@@ -31,16 +31,16 @@ var template_default = _template("a", (input) => {
 			const $scope2_id = _scope_id();
 			let local = n;
 			_html(`<p>${_text_mark($scope2_id, "a", 3)}</p><span>${_escape(local)}</span><b>${_text_mark($scope2_id, "c", known)} ${_text_mark($scope2_id, "d", dynamic, 2)}</b>`);
-			_script($scope2_id, "a2");
-			_subscribe($dynamic__closures, _subscribe($known__closures, _subscribe($m__closures, _subscribe($n__closures, _scope($scope2_id, {}), "a3"), "a4"), "a5"), "a6");
+			_script($scope2_id, "a3");
+			_subscribe($dynamic__closures, _subscribe($known__closures, _subscribe($m__closures, _subscribe($n__closures, _scope($scope2_id, {}), "a4"), "a5"), "a6"), "a7");
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a7");
-	_script($scope0_id, "a8");
+	}, void 0, "a8");
+	_script($scope0_id, "a2");
 	_scope($scope0_id, {
 		j: n,
 		k: m,

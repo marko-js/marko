@@ -13,14 +13,14 @@ var sub_default = _template("c", (input) => {
 				const $scope2_id = _scope_id();
 				const uid = _id();
 				_html(`<label${_attr("for", uid)}>field</label><input${_attr("id", uid)}><span class=v>${_text_mark($scope2_id, "c", g - input.n)}</span>`);
-				_subscribe($g__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c0"), "c1");
+				_subscribe($g__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c1"), "c2");
 				return 0;
 			}
 		}, $scope1_id, "a", $wg__input_items, $wg__input_items);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, "k", $scope0_id, "a", $wg__input_items, $wg__input_items);
 	_html(`<button class=inc>+</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "c2");
+	_script($scope0_id, "c0");
 	_scope($scope0_id, {
 		f: ($wg__input_items || $input_n__closures) && input.n,
 		g,

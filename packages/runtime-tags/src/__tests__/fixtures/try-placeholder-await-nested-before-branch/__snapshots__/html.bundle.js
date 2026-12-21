@@ -33,13 +33,13 @@ var template_default = _template("a", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "b", 1, 1, 0, 0, 1);
-		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0");
+		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1");
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a1");
-	_script($scope0_id, "a2");
+	}, void 0, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: show,
 		d: $show__closures

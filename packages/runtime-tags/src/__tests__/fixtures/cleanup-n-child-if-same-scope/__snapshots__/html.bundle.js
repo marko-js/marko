@@ -8,11 +8,11 @@ var template_default = _template("a", (input) => {
 		{
 			const $scope1_id = _scope_id();
 			_html("<div>a</div><span>b</span><p>c</p>");
-			_script($scope1_id, "a0", 0);
+			_script($scope1_id, "a1", 0);
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "c");
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { d: show });
 }, 1);

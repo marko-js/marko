@@ -24,11 +24,11 @@ var template_default = _template("a", (input) => {
 		const $scope1_id = _scope_id();
 		const $Tag_scope2 = _peek_scope_id();
 		let row = _dynamic_tag($scope1_id, "a", Tag, {});
-		_var($scope1_id, "b", $Tag_scope2, "a1");
+		_var($scope1_id, "b", $Tag_scope2, "a2");
 		_html(`<button class=row>${_text_mark($scope1_id, "d", row.n)}</button>${_el_mark($scope1_id, "c")}`);
-		_script($scope1_id, "a2");
+		_script($scope1_id, "a3");
 		_scope($scope1_id, { e: row });
 	});
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a1");
 	_scope($scope0_id, { g: v });
 }, 1);

@@ -23,7 +23,7 @@ const $if = /*@__PURE__*/ _if(1, /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template)
 const $show = /*@__PURE__*/ _let(8, ($scope) => $if($scope, $scope.i ? 0 : 1));
 const $for = /*@__PURE__*/ _for_of_unkeyed(2, /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks), $for_content__setup);
 const $items = /*@__PURE__*/ _let(9, ($scope) => $for($scope, [$scope.j]));
-const $setup__script = _script("a2", ($scope) => _on($scope.d, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.d, "click", function() {
 	$show($scope, !$scope.i);
 	$items($scope, []);
 }));

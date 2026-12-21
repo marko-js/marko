@@ -19,20 +19,20 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let hidden = false;
-	_dynamic_tag($scope0_id, "#text/0", hidden ? +hidden - 1 : list_default, { item: attrTags(attrTag({ content: _content("__tests__/template.marko_2*content", () => {
+	_dynamic_tag($scope0_id, "#text/0", hidden ? +hidden - 1 : list_default, { item: attrTags(attrTag({ content: _content("__tests__/template.marko/content#2", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("one");
-	}, $scope0_id) }), { content: _content("__tests__/template.marko_3*content", () => {
+	}, $scope0_id) }), { content: _content("__tests__/template.marko/content#3", () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("two");
-	}, $scope0_id) }) }, _content("__tests__/template.marko_1*content", () => {
+	}, $scope0_id) }) }, _content("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("<em>after</em>");
 	}, $scope0_id));
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { hidden }, "__tests__/template.marko", 0, { hidden: "3:6" });
 }, 1);

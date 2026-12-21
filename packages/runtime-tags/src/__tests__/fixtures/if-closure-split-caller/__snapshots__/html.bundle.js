@@ -15,11 +15,11 @@ var panel_default = _template("b", (input) => {
 				{
 					const $scope2_id = _scope_id();
 					_html(`<span>${_text_mark($scope2_id, "a", input.label, $wg__input_label)}${_text_mark($scope2_id, "b", input.suffix, $wg__input_suffix * 2)}</span>`);
-					_subscribe($wi__input_suffix && $input_suffix__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {}), "b0", $wg__input_label || $wg__input_suffix), "b1", $wg__input_label || $wg__input_suffix);
+					_subscribe($wi__input_suffix && $input_suffix__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {}), "b1", $wg__input_label || $wg__input_suffix), "b2", $wg__input_label || $wg__input_suffix);
 					return 0;
 				}
 			}, $scope1_id, "b", 1, 1, 0, 0, 1);
-			_script($scope1_id, "b2");
+			_script($scope1_id, "b0");
 			_scope($scope1_id, {
 				c: open,
 				_: _scope_with_id($scope0_id)

@@ -39,25 +39,25 @@ var template_default = _template("a", (input) => {
 		onClick: _resume_scoped(function() {
 			count++;
 		}, "a0", $scope0_id),
-		content: _content("a4", () => {
+		content: _content("a3", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(_text_mark($scope1_id, "a", count));
-			_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a3");
+			_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a4");
 		}, $scope0_id)
 	}) });
 	spread_input_default({
 		onClick: _resume_scoped(function() {
 			count--;
 		}, "a1", $scope0_id),
-		content: _content("a6", () => {
+		content: _content("a5", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(_text_mark($scope2_id, "a", count));
 			_subscribe($count__closures, _scope($scope2_id, {
 				_: _scope_with_id($scope0_id),
 				Ce: 1
-			}), "a5");
+			}), "a6");
 		}, $scope0_id)
 	});
 	run_menu_default({ menu: attrTag({ item: attrTag({ run: _resume_scoped(function() {

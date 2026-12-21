@@ -7,7 +7,7 @@ const $mode = /*@__PURE__*/ _let("mode/6", ($scope) => {
 	_return($scope, $scope.mode);
 	$input_onA__OR__input_onB__OR__mode($scope);
 });
-const $setup__script = _script("__tests__/tags/counter-box/index.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/counter-box/index.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$mode($scope, "b");
 }));
 function $setup$1($scope) {
@@ -25,7 +25,7 @@ var counter_box_default = /*@__PURE__*/ _template("__tests__/tags/counter-box/in
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<p> </p>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `0${_w0}&D l`)($walks$1);
-const $count = _var_resume("__tests__/template.marko_0_count#7/var", ($scope, count) => _text($scope["#text/2"], count));
+const $count = _var_resume("__tests__/template.marko/var/count#0", ($scope, count) => _text($scope["#text/2"], count));
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $count);

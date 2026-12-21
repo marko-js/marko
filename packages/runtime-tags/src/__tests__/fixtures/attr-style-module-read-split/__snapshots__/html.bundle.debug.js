@@ -16,6 +16,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		"margin:0",
 		{ color: tint }
 	])}></div>${_el_mark($scope0_id, "#div/1")}<div${_attr_style(base)}></div><button></button>${_el_mark($scope0_id, "#button/2")}<div${_attr_style([fallback, { color: tint }])}></div>${_el_mark($scope0_id, "#div/3")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { tint }, "__tests__/template.marko", 0, { tint: "2:6" });
 }, 1);

@@ -36,7 +36,7 @@ const $label = /*@__PURE__*/ _let("label/2", ($scope) => $input($scope["#childSc
 	valueChange: function() {},
 	label: $scope.label
 }));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$label($scope, $scope.label + "!");
 }));
 function $setup($scope) {

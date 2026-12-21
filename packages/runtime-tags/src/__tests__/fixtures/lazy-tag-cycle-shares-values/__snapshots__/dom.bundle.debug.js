@@ -33,7 +33,7 @@ const $input_depth = /*@__PURE__*/ _const("input_depth", ($scope) => {
 });
 const $from = /*@__PURE__*/ _let("from/7");
 const $input_from = $from;
-const $setup__script = _script("__tests__/a.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/a.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$obj($scope, { ...$scope.obj });
 	console.log("a", $scope.obj.name, JSON.stringify($scope.from));
 }));
@@ -68,7 +68,7 @@ const $input_depth = /*@__PURE__*/ _const("input_depth", ($scope) => {
 });
 const $from = /*@__PURE__*/ _let("from/7");
 const $input_from = $from;
-const $setup__script = _script("__tests__/b.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/b.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$obj($scope, { ...$scope.obj });
 	console.log("b", $scope.obj.name, JSON.stringify($scope.from));
 }));

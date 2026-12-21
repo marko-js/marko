@@ -1,8 +1,8 @@
 // tags/panel.marko
 const $template$1 = "<!><!><output> </output>";
 const $walks$1 = "b%bD l";
-const $for_content__f = /*@__PURE__*/ _closure_get("f/8", ($scope) => _text($scope["#text/1"], $scope._._.f()), ($scope) => $scope._._, "__tests__/tags/panel.marko_2_f#0:6/subscribe");
-const $for_content__setup__script = _script("__tests__/tags/panel.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__f = /*@__PURE__*/ _closure_get("f/8", ($scope) => _text($scope["#text/1"], $scope._._.f()), ($scope) => $scope._._, "__tests__/tags/panel.marko/subscribe/f#2");
+const $for_content__setup__script = _script("__tests__/tags/panel.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$out($scope._._, $scope._._.f());
 }));
 const $for_content__setup = ($scope) => {
@@ -27,14 +27,14 @@ const $input$1 = ($scope, input) => {
 const $f = ($scope) => function() {
 	return $scope.input_a;
 };
-_resumed["__tests__/tags/panel.marko_0/f"] = $f;
+_resumed["__tests__/tags/panel.marko/fn/$f#0"] = $f;
 var panel_default = /*@__PURE__*/ _template("__tests__/tags/panel.marko", $template$1, $walks$1, $setup$1, $input$1);
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<button class=toggle>toggle</button>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&`)($walks$1);
 const $y = /*@__PURE__*/ _let("y/5", ($scope) => $input_y($scope["#childScope/1"], $scope.y));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$y($scope, !$scope.y);
 }));
 function $setup($scope) {

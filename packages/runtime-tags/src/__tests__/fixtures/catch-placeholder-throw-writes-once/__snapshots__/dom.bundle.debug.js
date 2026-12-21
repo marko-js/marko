@@ -3,12 +3,12 @@ const $template = "<!><!><!>";
 const $walks = "b%c";
 const $await_content__$params = ($scope, value) => _text($scope["#text/0"], value);
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_3*content", "caught <!>", "b%", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#1", "caught <!>", "b%", 0, $catch_content__$params);
 const $placeholder_content__x = ($scope, x) => _text($scope["#text/0"], x);
 const $placeholder_content__setup = ($scope) => $placeholder_content__x($scope, (() => {
 	throw new Error("bang");
 })());
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", " ", " ", $placeholder_content__setup);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#0", " ", " ", $placeholder_content__setup);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", " ", " ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $try_content__setup = ($scope) => {

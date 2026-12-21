@@ -7,7 +7,7 @@ const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $await_content__setup = ($scope) => $load_Child_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 const $await_content__$params = ($scope, v) => $load_Child_tag_input_value($scope["#childScope/1"], v);
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "caught <!>", "b%", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", "caught <!>", "b%", 0, $catch_content__$params);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<!><!><!>", "b%/&", $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $await_content2 = /*@__PURE__*/ _await_content("#text/1", " ", " ");

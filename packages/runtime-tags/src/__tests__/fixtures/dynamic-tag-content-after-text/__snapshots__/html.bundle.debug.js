@@ -16,15 +16,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let n = 0;
 	child_default({
 		label: "Count: ",
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(_text_mark($scope1_id, "#text/0", n, 2));
-			_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2"), "__tests__/template.marko_1_n#0:2/subscribe");
+			_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2"), "__tests__/template.marko/subscribe/n#2");
 		}, $scope0_id)
 	});
 	_html(`<button>inc</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"ClosureScopes:n/3": $n__closures

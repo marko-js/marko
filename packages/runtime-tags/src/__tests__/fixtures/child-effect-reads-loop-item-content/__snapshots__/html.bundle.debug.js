@@ -5,7 +5,7 @@ var shows_default = _template("__tests__/tags/shows.marko", (input) => {
 	_html("<div>");
 	_dynamic_tag($scope0_id, "#text/1", input.content, {}, 0, 0, _write_guard($scope0_reason, 0));
 	_html(`</div>${_el_mark($scope0_id, "#div/0")}<pre></pre>${_el_mark($scope0_id, "#pre/2")}`);
-	_script($scope0_id, "__tests__/tags/shows.marko_0_input_content#5");
+	_script($scope0_id, "__tests__/tags/shows.marko/effect/input_content#0");
 	_scope($scope0_id, { input_content: input.content }, "__tests__/tags/shows.marko", 0, { input_content: ["input.content"] });
 });
 
@@ -26,7 +26,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1);
 	let $item;
-	forOf(input.items, (x) => $item = attrTags($item, { content: _content_resume("__tests__/template.marko_1*content", () => {
+	forOf(input.items, (x) => $item = attrTags($item, { content: _content_resume("__tests__/template.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(_text_mark($scope1_id, "#text/0", x, _write_guard($scope1_reason, 0)));

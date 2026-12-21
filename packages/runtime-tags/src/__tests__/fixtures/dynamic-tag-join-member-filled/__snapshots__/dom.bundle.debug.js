@@ -17,11 +17,11 @@ var two_default = /*@__PURE__*/ _template("__tests__/tags/two.marko", $template$
 // template.marko
 const $template = "<!><!><!><!>";
 const $walks = "b%b%c";
-const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko_2_input_id#0:5/subscribe");
+const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko/subscribe/input_id#2");
 const $try_content__setup = $try_content__input_id;
-const $placeholder_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko_1_input_id#0:5/subscribe");
+const $placeholder_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko/subscribe/input_id#1");
 const $placeholder_content__setup = $placeholder_content__input_id;
-const $placeholder_content = _content_resume("__tests__/template.marko_1*content", "loading <!>", "b%", $placeholder_content__setup);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#0", "loading <!>", "b%", $placeholder_content__setup);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $input_which__OR__input_id = /*@__PURE__*/ _or(6, ($scope) => $dynamicTag($scope, $scope.input_which ? one_default : two_default, ($_) => ({ id: $scope.input_id })));
 const $input_which = /*@__PURE__*/ _const("input_which", $input_which__OR__input_id);

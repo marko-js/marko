@@ -18,27 +18,27 @@ const $_return2 = ($scope) => function(value) {
 const $_return = ($scope) => function() {
 	$count$1($scope, +$scope.count + 1);
 };
-_resumed["__tests__/tags/child.marko_0/_return2"] = $_return2;
-_resumed["__tests__/tags/child.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/child.marko/fn/$_return2#1"] = $_return2;
+_resumed["__tests__/tags/child.marko/fn/$_return#0"] = $_return;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, $walks$1, /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<button class=inc>inc</button><button class=assign>assign</button><div><!>:<!></div>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `0${_w0}& b bD%c%l`)($walks$1);
-const $pattern2 = _var_resume("__tests__/template.marko_0_$pattern#6/var", ($scope, $pattern) => {
+const $pattern2 = _var_resume("__tests__/template.marko/var/$pattern#0", ($scope, $pattern) => {
 	$count($scope, $pattern.count);
 	$countChange2($scope, $pattern.countChange);
 	$inc($scope, $pattern.inc);
 	$missing2($scope, $pattern.missing);
 });
 const $count = /*@__PURE__*/ _const("count", ($scope) => _text($scope["#text/4"], $scope.count));
-const $countChange2__script = _script("__tests__/template.marko_0_$countChange#8", ($scope) => _on($scope["#button/3"], "click", function() {
+const $countChange2__script = _script("__tests__/template.marko/effect/$countChange#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	$scope.$countChange($scope.count + 10);
 }));
 const $countChange2 = /*@__PURE__*/ _const("$countChange", $countChange2__script);
 const $inc = /*@__PURE__*/ _const("inc");
 const $missing2 = ($scope, $missing) => _text($scope["#text/5"], void 0 !== $missing ? $missing : "fallback");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/2"], "click", function() {
 	$scope.inc();
 }));
 function $setup($scope) {

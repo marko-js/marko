@@ -8,8 +8,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		value,
 		valueChange: _resume_scoped(function(v) {
 			value = v;
-		}, "__tests__/template.marko_0/valueChange", $scope0_id)
-	}, _content_resume("__tests__/template.marko_1*content", () => {
+		}, "__tests__/template.marko/fn/$valueChange#0", $scope0_id)
+	}, _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		forOf([
@@ -19,7 +19,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		], (option) => {
 			const $scope2_id = _scope_id();
 			_html(`<option${_attrs(option, "#option/0", $scope2_id, "option")}>${_escape(option.value.toUpperCase())}</option>${_el_mark($scope2_id, "#option/0")}`);
-			_script($scope2_id, "__tests__/template.marko_2_option#3");
+			_script($scope2_id, "__tests__/template.marko/effect/option#2");
 			_scope($scope2_id, {}, "__tests__/template.marko", "4:4", { "EventAttributes:#option/0": ["...option", "5:16"] });
 		});
 	}, $scope0_id));

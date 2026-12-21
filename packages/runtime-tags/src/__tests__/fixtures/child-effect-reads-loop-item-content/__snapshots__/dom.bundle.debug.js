@@ -3,7 +3,7 @@ const $template$2 = "<div><!></div><pre></pre>";
 const $walks$2 = " D%l b";
 const $setup$2 = ($_) => {};
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
-const $input_content__script = _script("__tests__/tags/shows.marko_0_input_content#5", ($scope) => {
+const $input_content__script = _script("__tests__/tags/shows.marko/effect/input_content#0", ($scope) => {
 	if ($scope.input_content) _debug_el_read($scope["#pre/2"]).textContent = _debug_el_read($scope["#div/0"]).textContent;
 });
 const $input_content = /*@__PURE__*/ _const("input_content", ($scope) => {
@@ -26,8 +26,8 @@ var first_default = /*@__PURE__*/ _template("__tests__/tags/first.marko", $templ
 const $template = $template$1;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1);
 const $setup = ($_) => {};
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", " ", " "), { x: ($scope) => _text($scope["#text/0"], $scope.x) });
-_resumed["__tests__/template.marko_1*content"] = $item_content;
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#0", " ", " "), { x: ($scope) => _text($scope["#text/0"], $scope.x) });
+_resumed["__tests__/template.marko/content#0"] = $item_content;
 const $input_items = /*@__PURE__*/ _const("input_items", ($scope) => {
 	let $item;
 	forOf($scope.input_items, (x) => $item = attrTags($item, { content: $item_content($scope, { x }) }));

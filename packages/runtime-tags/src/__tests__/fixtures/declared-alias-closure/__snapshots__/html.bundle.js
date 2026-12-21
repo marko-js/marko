@@ -2,15 +2,15 @@
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	({ content: _content("a0", (input) => {
+	({ content: _content("a1", (input) => {
 		const $scope3_id = _scope_id();
 		_scope_reason();
 		_html("<div");
 		_attrs_content(input, "a", $scope3_id, "div");
 		_html(`</div>${_el_mark($scope3_id, "a")}`);
-		_script($scope3_id, "a1");
+		_script($scope3_id, "a2");
 		_scope($scope3_id, {});
-	}, $scope0_id) }).content({ content: _content("a2", () => {
+	}, $scope0_id) }).content({ content: _content("a0", () => {
 		_scope_reason();
 		_scope_id();
 	}, $scope0_id) });

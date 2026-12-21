@@ -11,14 +11,14 @@ var label_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_v = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Row = { content: _content("a1", ({ text }) => {
+	const Row = { content: _content("a2", ({ text }) => {
 		_scope_id();
 		_scope_reason();
 		return text + "!";
 	}, $scope0_id) };
 	const $childScope = _peek_scope_id();
 	let row = Row.content({ text: input.v });
-	$wi__input_v && _var($scope0_id, "b", $childScope, "a2");
+	$wi__input_v && _var($scope0_id, "b", $childScope, "a1");
 	const $childScope2 = _peek_scope_id();
 	label_default({ get: _resume_scoped(function() {
 		return row;

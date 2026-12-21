@@ -4,7 +4,7 @@ const $walks = " D%c%l";
 const $shared = /*@__PURE__*/ _let("shared/7");
 const $input_shared = $shared;
 const $count = /*@__PURE__*/ _let("count/8", ($scope) => _text($scope["#text/2"], $scope.count));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, $scope.count + $scope.shared[$scope.input_label]);
 }));
 function $setup($scope) {
@@ -27,7 +27,7 @@ const $walks = "b%b%c";
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 let $load_Child_tag_input_label = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_label.mjs"));
 let $load_Child_tag_input_shared = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_shared.mjs"));
-const $placeholder_content = _content_resume("__tests__/template.marko_4*content", "loading");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#0", "loading");
 const $await_content2__shared = /*@__PURE__*/ _closure_get("shared/3", ($scope) => $load_Child_tag_input_shared($scope["#childScope/1"], $scope._.shared));
 const $await_content2__setup = ($scope) => {
 	$await_content2__shared($scope);

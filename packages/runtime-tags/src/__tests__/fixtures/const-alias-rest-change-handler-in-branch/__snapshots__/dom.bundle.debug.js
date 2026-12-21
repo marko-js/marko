@@ -7,11 +7,11 @@ const $if_content__setup = ($scope) => {
 	$if_content__input_valueChange._($scope);
 	$if_content__rest._($scope);
 };
-const $if_content__input_valueChange__script = _script("__tests__/tags/child.marko_1_$valueChange#0:4", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content__input_valueChange__script = _script("__tests__/tags/child.marko/effect/$valueChange#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope._.$valueChange($scope._.value + 1);
 }));
 const $if_content__input_valueChange = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__input_valueChange__script);
-const $if_content__rest__script = _script("__tests__/tags/child.marko_1_rest#0:5", ($scope) => _attrs_script($scope, "#button/0"));
+const $if_content__rest__script = _script("__tests__/tags/child.marko/effect/rest#0", ($scope) => _attrs_script($scope, "#button/0"));
 const $if_content__rest = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => {
 	_attrs_partial($scope, "#button/0", $scope._.rest, { "on-click": 1 });
 	$if_content__rest__script($scope);
@@ -44,5 +44,5 @@ function $setup($scope) {
 	$v($scope, 1);
 }
 const $valueChange = ($scope) => (_new_v) => $v($scope, _new_v);
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

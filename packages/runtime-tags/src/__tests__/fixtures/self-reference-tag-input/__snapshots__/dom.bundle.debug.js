@@ -53,12 +53,12 @@ const $input_x = $b;
 const $attr = /*@__PURE__*/ _const("attr");
 const $spread = /*@__PURE__*/ _const("spread");
 const $tag = /*@__PURE__*/ _const("tag");
-const $held = _var_resume("__tests__/template.marko_0_held#25/var", /*@__PURE__*/ _const("held"));
+const $held = _var_resume("__tests__/template.marko/var/held#7", /*@__PURE__*/ _const("held"));
 const $input_show = /*@__PURE__*/ _const("input_show", $input_show__OR__b);
 const $arg = /*@__PURE__*/ _const("arg");
 const $def = /*@__PURE__*/ _const("def");
-const $dyn = _var_resume("__tests__/template.marko_0_dyn#28/var", /*@__PURE__*/ _const("dyn"));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/15"], "click", function() {
+const $dyn = _var_resume("__tests__/template.marko/var/dyn#8", /*@__PURE__*/ _const("dyn"));
+const $setup__script = _script("__tests__/template.marko/effect#9", ($scope) => _on($scope["#button/15"], "click", function() {
 	console.log($scope.attr.self() === $scope.attr, $scope.spread.self() === $scope.spread, $scope.tag.item.self() === $scope.tag, $scope.held.item.self() === $scope.held, $scope.arg.self() === $scope.arg, $scope.def.self() === $scope.def, $scope.dyn.self() === $scope.dyn);
 }));
 function $setup($scope) {
@@ -81,11 +81,11 @@ const $anonymous2 = ($scope) => () => $scope.arg;
 const $self2 = ($scope) => () => $scope.tag;
 const $anonymous = ($scope) => () => $scope.spread;
 const $self = ($scope) => () => $scope.attr;
-_resumed["__tests__/template.marko_0/self5"] = $self5;
-_resumed["__tests__/template.marko_0/self3"] = $self3;
-_resumed["__tests__/template.marko_0/self4"] = $self4;
-_resumed["__tests__/template.marko_0/anonymous2"] = $anonymous2;
-_resumed["__tests__/template.marko_0/self2"] = $self2;
-_resumed["__tests__/template.marko_0/anonymous"] = $anonymous;
-_resumed["__tests__/template.marko_0/self"] = $self;
+_resumed["__tests__/template.marko/fn/$self5#6"] = $self5;
+_resumed["__tests__/template.marko/fn/$self3#3"] = $self3;
+_resumed["__tests__/template.marko/fn/$self4#5"] = $self4;
+_resumed["__tests__/template.marko/fn/$anonymous2#4"] = $anonymous2;
+_resumed["__tests__/template.marko/fn/$self2#2"] = $self2;
+_resumed["__tests__/template.marko/fn/$anonymous#1"] = $anonymous;
+_resumed["__tests__/template.marko/fn/$self#0"] = $self;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

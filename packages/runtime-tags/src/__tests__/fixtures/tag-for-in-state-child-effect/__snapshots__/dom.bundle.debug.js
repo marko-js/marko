@@ -32,13 +32,13 @@ const $if_content__input_b__OR__s__OR__v = /*@__PURE__*/ _or(1, ($scope) => $inp
 	a: $scope._.v + $scope._._.s,
 	b: $scope._._.input_b
 }), 2);
-const $if_content__input_b = /*@__PURE__*/ _closure_get("input_b/9", $if_content__input_b__OR__s__OR__v, ($scope) => $scope._._, "__tests__/tags/shape.marko_2_input_b#0:6/subscribe");
+const $if_content__input_b = /*@__PURE__*/ _closure_get("input_b/9", $if_content__input_b__OR__s__OR__v, ($scope) => $scope._._, "__tests__/tags/shape.marko/subscribe/input_b#2");
 const $if_content__setup = ($scope) => {
 	$if_content__input_b($scope);
 	$if_content__s($scope);
 	$if_content__v._($scope);
 };
-const $if_content__s = /*@__PURE__*/ _closure_get("s/10", $if_content__input_b__OR__s__OR__v, ($scope) => $scope._._, "__tests__/tags/shape.marko_2_s#0:7/subscribe");
+const $if_content__s = /*@__PURE__*/ _closure_get("s/10", $if_content__input_b__OR__s__OR__v, ($scope) => $scope._._, "__tests__/tags/shape.marko/subscribe/s#3");
 const $if_content__v = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__input_b__OR__s__OR__v);
 const $for_content__if = /*@__PURE__*/ _if("#text/0", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $if_content__setup);
 const $for_content__input_sel = /*@__PURE__*/ _for_selector("#text/0", "input_sel", ($scope) => $for_content__if($scope, $scope["#LoopKey"] === $scope._.input_sel ? 0 : 1));
@@ -47,7 +47,7 @@ const $for_content__$params = ($scope, $_, v) => $for_content__v($scope, v);
 const $for_content__v = /*@__PURE__*/ _const("v", $if_content__v);
 const $s__closure = /*@__PURE__*/ _closure($if_content__s);
 const $s = /*@__PURE__*/ _let("s/7", $s__closure);
-const $setup__script = _script("__tests__/tags/shape.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/shape.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$s($scope, +$scope.s + 1);
 }));
 function $setup($scope) {
@@ -57,7 +57,7 @@ function $setup($scope) {
 const $for = /*@__PURE__*/ _for_in("#text/0", "<!><!><!>", "b%", $for_content__setup, $for_content__$params);
 const $input_obj = ($scope, input_obj) => $for($scope, [input_obj]);
 const $input_b__closure = /*@__PURE__*/ _closure($if_content__input_b);
-const $input_b__script = _script("__tests__/tags/shape.marko_0_input_b#6", ($scope) => document.body.dataset.b = String($scope.input_b));
+const $input_b__script = _script("__tests__/tags/shape.marko/effect/input_b#0", ($scope) => document.body.dataset.b = String($scope.input_b));
 const $input_b = /*@__PURE__*/ _const("input_b", ($scope) => {
 	$input_b__closure($scope);
 	$input_b__script($scope);

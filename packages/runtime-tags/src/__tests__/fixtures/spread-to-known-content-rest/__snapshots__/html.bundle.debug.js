@@ -9,7 +9,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 		...rest
 	}, "#p/0", $scope0_id, "p");
 	_html(`</p>${_el_mark($scope0_id, "#p/0")}`);
-	_script($scope0_id, "__tests__/tags/child.marko_0_input_class#3_rest#4");
+	_script($scope0_id, "__tests__/tags/child.marko/effect/input_class+rest#0");
 	_scope($scope0_id, {
 		input_class: _write_if($scope0_reason, 1) && input.class,
 		rest: _write_if($scope0_reason, 0) && rest
@@ -49,14 +49,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("</div><div id=content-set>");
 	wrap_default({
 		class: "foo",
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html("Hello World");
 		}, $scope0_id)
 	});
 	_html("</div><div id=dynamic>");
-	_dynamic_tag($scope0_id, "#text/3", Wrap, { class: "bar" }, _content_resume("__tests__/template.marko_2*content", () => {
+	_dynamic_tag($scope0_id, "#text/3", Wrap, { class: "bar" }, _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		_html("Hello World");

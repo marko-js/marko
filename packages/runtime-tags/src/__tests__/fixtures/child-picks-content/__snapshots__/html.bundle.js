@@ -22,20 +22,20 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	pick_default({
 		on: input.on,
-		a: attrTag({ content: _content_resume("a2", () => {
+		a: attrTag({ content: _content_resume("a1", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`A${_text_mark($scope1_id, "a", input.x, $wg__input_x * 2)}`);
-			_write_if($scope0_reason, 0) && _subscribe($wi__input_x && $input_x__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0", $wg__input_x);
+			_write_if($scope0_reason, 0) && _subscribe($wi__input_x && $input_x__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_x);
 		}, $scope0_id) }),
 		b: attrTag({ content: _content_resume("a3", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`B${_text_mark($scope2_id, "a", s, 2)}`);
-			_subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a1");
+			_subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "a4");
 		}, $scope0_id) })
 	});
-	_script($scope0_id, "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: $wi__input_on && input.x,
 		g: s,

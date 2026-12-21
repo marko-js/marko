@@ -24,7 +24,7 @@ var plain_default = /*@__PURE__*/ _template("__tests__/tags/plain.marko", $templ
 const $template = "<!><!><!><!><!>";
 const $walks = "b%b%b%c";
 const $setup = ($_) => {};
-const $itemonPlainnull_content__item_key = /*@__PURE__*/ _closure_get("item_key/6", ($scope) => _text($scope["#text/1"], $scope._.item_key), 0, "__tests__/template.marko_5_item_key#4:4/subscribe");
+const $itemonPlainnull_content__item_key = /*@__PURE__*/ _closure_get("item_key/6", ($scope) => _text($scope["#text/1"], $scope._.item_key), 0, "__tests__/template.marko/subscribe/item_key#3");
 const $itemonPlainnull_content__nullId = ($scope, nullId) => {
 	_attr($scope["#label/0"], "for", nullId);
 	_attr($scope["#input/2"], "id", nullId);
@@ -33,7 +33,7 @@ const $itemonPlainnull_content__setup = ($scope) => {
 	$itemonPlainnull_content__item_key($scope);
 	$itemonPlainnull_content__nullId($scope, _id($scope));
 };
-const $itemonPlainnull_content = /*@__PURE__*/ _content("__tests__/template.marko_5*content", "<label> </label><input>", " D l ", $itemonPlainnull_content__setup);
+const $itemonPlainnull_content = /*@__PURE__*/ _content("__tests__/template.marko/content#2", "<label> </label><input>", " D l ", $itemonPlainnull_content__setup);
 const $for_content3__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $itemonPlainnull_content);
 const $for_content3__item_on__OR__item_key = /*@__PURE__*/ _or(5, ($scope) => $for_content3__dynamicTag($scope, $scope.item_on ? plain_default : null, ($_) => ({ name: $scope.item_key })));
 const $for_content3__item_on = /*@__PURE__*/ _const("item_on", $for_content3__item_on__OR__item_key);
@@ -46,7 +46,7 @@ const $for_content3__$params = ($scope, item) => {
 	$for_content3__item_on($scope, item?.on);
 	$for_content3__item_key($scope, item?.key);
 };
-const $itemonpdiv_content__item_key = /*@__PURE__*/ _closure_get("item_key/5", ($scope) => _text($scope["#text/1"], $scope._.item_key), 0, "__tests__/template.marko_3_item_key#2:4/subscribe");
+const $itemonpdiv_content__item_key = /*@__PURE__*/ _closure_get("item_key/5", ($scope) => _text($scope["#text/1"], $scope._.item_key), 0, "__tests__/template.marko/subscribe/item_key#1");
 const $itemonpdiv_content__bodyId = ($scope, bodyId) => {
 	_attr($scope["#label/0"], "for", bodyId);
 	_attr($scope["#input/2"], "id", bodyId);
@@ -55,7 +55,7 @@ const $itemonpdiv_content__setup = ($scope) => {
 	$itemonpdiv_content__item_key($scope);
 	$itemonpdiv_content__bodyId($scope, _id($scope));
 };
-const $itemonpdiv_content = /*@__PURE__*/ _content("__tests__/template.marko_3*content", "<label> </label><input>", " D l ", $itemonpdiv_content__setup);
+const $itemonpdiv_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<label> </label><input>", " D l ", $itemonpdiv_content__setup);
 const $for_content2__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $itemonpdiv_content);
 const $for_content2__$params = ($scope, item) => {
 	$for_content2__dynamicTag($scope, item?.on ? "p" : "div");

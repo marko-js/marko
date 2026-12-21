@@ -10,7 +10,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 // counter.marko
 const $template = "<button></button>";
 const $walks = " b";
-const $setup__script = _script("__tests__/counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/counter.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	console.log("click");
 }));
 const $setup = $setup__script;

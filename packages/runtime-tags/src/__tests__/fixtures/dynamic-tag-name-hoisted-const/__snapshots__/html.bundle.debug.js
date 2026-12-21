@@ -1,13 +1,13 @@
 // template.marko
 function getTag() {}
 function $Fn() {}
-_resume("__tests__/template.marko_0/Fn", $Fn);
+_resume("__tests__/template.marko/fn/$Fn#3", $Fn);
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const $Param_getter = _hoist($scope0_id, "__tests__/template.marko_0_Param#8/hoist");
-	const $Unknown_getter = _hoist($scope0_id, "__tests__/template.marko_0_Unknown#9/hoist");
-	const $Fn_getter = _hoist($scope0_id, "__tests__/template.marko_0_Fn#10/hoist");
+	const $Param_getter = _hoist($scope0_id, "__tests__/template.marko/getter/Param#0");
+	const $Unknown_getter = _hoist($scope0_id, "__tests__/template.marko/getter/Unknown#1");
+	const $Fn_getter = _hoist($scope0_id, "__tests__/template.marko/getter/Fn#2");
 	_dynamic_tag($scope0_id, "#text/0", $Param_getter, {}, 0, 0, 0);
 	_dynamic_tag($scope0_id, "#text/1", $Unknown_getter, {}, 0, 0, 0);
 	_dynamic_tag($scope0_id, "#text/2", $Fn_getter, {}, 0, 0, 0);

@@ -16,7 +16,7 @@ const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $count__OR__Tag = /*@__PURE__*/ _or(4, ($scope) => $dynamicTag($scope, $scope.Tag, ($_) => ({ value: $scope.count })));
 const $count = /*@__PURE__*/ _let("count/2", $count__OR__Tag);
 const $Tag = /*@__PURE__*/ _let("Tag/3", $count__OR__Tag);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

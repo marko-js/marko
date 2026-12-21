@@ -6,7 +6,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#section/1", 0, ($
 const $if_content__setup = $if_content__input_content;
 const $if = /*@__PURE__*/ _if("#section/1", "<!><!><!>", "b%", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/5", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {
@@ -26,11 +26,11 @@ const $load_Child_trigger = /*@__PURE__*/ _load_trigger("ready:__tests__/child.m
 let $load_Child_setup = /*@__PURE__*/ _load_setup(/*@__PURE__*/ $load_Child_trigger(($_) => import("./v:child.marko.setup.mjs")));
 let $load_Child_tag_input_content = /*@__PURE__*/ _load_signal(/*@__PURE__*/ $load_Child_trigger(($_) => import("./v:child.marko.input_content.mjs")));
 const $el_getter = /*@__PURE__*/ _hoist("#span/0", "ClosureScopes:1");
-const $Item_content = _content_resume("__tests__/template.marko_1*content", $Item_content__template, $Item_content__walks, 0, 0, "ClosureScopes:1");
+const $Item_content = _content_resume("__tests__/template.marko/content#1", $Item_content__template, $Item_content__walks, 0, 0, "ClosureScopes:1");
 const $Item = ($scope, Item) => $load_Child_tag_input_content($scope["#childScope/1"], Item);
 const $await_content = /*@__PURE__*/ _await_content("#text/2", $Item_content__template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Item_content__walks));
 const $await_promise = /*@__PURE__*/ _await_promise("#text/2");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	for (const e of $el_getter($scope)) e.textContent = "y";
 });
 function $setup($scope) {

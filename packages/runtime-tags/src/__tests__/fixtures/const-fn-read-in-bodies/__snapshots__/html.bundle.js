@@ -42,9 +42,9 @@ var template_default = _template("a", (input) => {
 	_await($scope0_id, "b", input.value, (v) => {
 		const $scope3_id = _scope_id();
 		_html(`<b>${_text_mark($scope3_id, "a", v, $wg__input_value)}${_text_mark($scope3_id, "b", f(), $wg__input_a * 2)}</b>`);
-		_write_if($scope0_reason, 1) && _subscribe($wi__input_a && $f2__closures, _scope($scope3_id, {}), "a3", $wg__input_a || $wg__input_value);
+		_write_if($scope0_reason, 1) && _subscribe($wi__input_a && $f2__closures, _scope($scope3_id, {}), "a5", $wg__input_a || $wg__input_value);
 	}, _write_guard($scope0_reason, 1));
-	const Show = { content: _content("a4", ({ v }) => {
+	const Show = { content: _content("a3", ({ v }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason(), $wi__v = _write_if($scope2_reason, 0), $wg__v = _write_guard($scope2_reason, 0);
 		const h = _resume_scoped(function() {
@@ -62,7 +62,7 @@ var template_default = _template("a", (input) => {
 			d: v,
 			e: h,
 			_: _scope_with_id($scope0_id)
-		}), "a5", $wg__input_x);
+		}), "a4", $wg__input_x);
 	}, $scope0_id) };
 	_set_scope_reason($wg__input_a << 1);
 	const $childScope = _peek_scope_id();

@@ -5,7 +5,7 @@ function $setup$1($scope) {
 	_return($scope, $_return($scope));
 }
 const $_return = ($scope) => () => (html) => _debug_el_read($scope["#div/0"]).innerHTML = html;
-_resumed["__tests__/tags/child.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/child.marko/fn/$_return#0"] = $_return;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, " b", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
@@ -35,7 +35,7 @@ const $for = /*@__PURE__*/ _for_to_unkeyed("#text/0", $template$1, /*@__PURE__*/
 const $for2 = /*@__PURE__*/ _for_to_unkeyed("#text/1", $template$1, /*@__PURE__*/ ((_w0) => `0${_w0}&`)(" b"), $for_content2__setup);
 const $to = /*@__PURE__*/ _let("to/3", ($scope) => $for2($scope, [$scope.to]));
 const $for3 = /*@__PURE__*/ _for_to_unkeyed("#text/2", "<ul></ul>", " ", $for_content3__setup);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	$setHtml_getter($scope)()("First Only");
 	$setHtml2_getter($scope)()("First Only");
 	{

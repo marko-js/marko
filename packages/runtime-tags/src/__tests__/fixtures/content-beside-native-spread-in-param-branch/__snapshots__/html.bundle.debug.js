@@ -13,7 +13,7 @@ var wrap_default = _template("__tests__/tags/wrap.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", _write_guard($scope0_reason, 0), _write_guard($scope0_reason, 1));
-	_script($scope0_id, "__tests__/tags/wrap.marko_0_input#3");
+	_script($scope0_id, "__tests__/tags/wrap.marko/effect/input#0");
 	_scope($scope0_id, { input_content: _write_if($scope0_reason, 1) && input.content }, "__tests__/tags/wrap.marko", 0, {
 		input_content: ["input.content"],
 		"EventAttributes:#div/0": ["...input", "1:9"]
@@ -29,11 +29,11 @@ var outer_default = _template("__tests__/tags/outer.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	wrap_default({
 		show: input.show,
-		content: _content_resume("__tests__/tags/outer.marko_1*content", () => {
+		content: _content_resume("__tests__/tags/outer.marko/content#0", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(_text_mark($scope1_id, "#text/0", input.value, $wg__input_value));
-			$wi__input_show__OR__input_value && _subscribe($wi__input_value && $input_value__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/outer.marko", "1:2"), "__tests__/tags/outer.marko_1_input_value#0:4/subscribe", $wg__input_value);
+			$wi__input_show__OR__input_value && _subscribe($wi__input_value && $input_value__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/outer.marko", "1:2"), "__tests__/tags/outer.marko/subscribe/input_value#1", $wg__input_value);
 		}, $scope0_id)
 	});
 	$wi__input_show__OR__input_value && _scope($scope0_id, {
@@ -55,7 +55,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		show: x > 1
 	});
 	_html(`<button>inc</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		x,
 		"#childScope/0": _existing_scope($childScope)

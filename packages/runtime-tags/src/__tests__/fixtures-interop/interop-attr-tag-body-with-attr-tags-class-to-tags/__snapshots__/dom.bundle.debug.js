@@ -8,7 +8,7 @@ const $pattern2 = ($scope, $pattern) => {
 	$stuff($scope, (({ inner, ...stuff }) => stuff)($pattern));
 	$dynamicTag2($scope, $pattern.inner?.content);
 };
-const $stuff__script = _script("__tests__/components/tags-layout.marko_0_stuff#10", ($scope) => _attrs_script($scope, "#div/0"));
+const $stuff__script = _script("__tests__/components/tags-layout.marko/effect/stuff#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $stuff = /*@__PURE__*/ _const("stuff", ($scope) => {
 	_attrs_content($scope, "#div/0", {
 		id: "spread",

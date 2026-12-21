@@ -17,14 +17,14 @@ const $input = ($scope, input) => {
 const $f = ($scope) => function() {
 	return $scope.input_a;
 };
-_resumed["__tests__/template.marko_0/f"] = $f;
+_resumed["__tests__/template.marko/fn/$f#0"] = $f;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);
 
 // tags/counter.marko
 const $template = "<button class=inc> </button>";
 const $walks = " D l";
 const $n = /*@__PURE__*/ _let("n/2", ($scope) => _text($scope["#text/1"], $scope.n));
-const $setup__script = _script("__tests__/tags/counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/counter.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

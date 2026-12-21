@@ -887,8 +887,7 @@ function newScopeReference(state: State, val: WeakKey, scopeId: number) {
   return ref;
 }
 
-// An optimized register id is a hashed template id and key in the
-// identifier alphabet; only a debug id (a file path) can need escaping.
+// Compiler-generated registry ids are safe to quote directly in optimized output.
 export function quoteRegistryId(id: string) {
   return MARKO_DEBUG ? quote(id, 0) : '"' + id + '"';
 }

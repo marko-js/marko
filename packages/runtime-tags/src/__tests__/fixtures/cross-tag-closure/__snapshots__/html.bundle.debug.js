@@ -4,7 +4,7 @@ var my_let_default = _template("__tests__/tags/my-let.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let value = input.value;
 	const $return = value;
-	_scope($scope0_id, { "#TagVariableChange": _resume_scoped((_new_value) => value = _new_value, "__tests__/tags/my-let.marko_0/valueChange", $scope0_id) || void 0 }, "__tests__/tags/my-let.marko", 0);
+	_scope($scope0_id, { "#TagVariableChange": _resume_scoped((_new_value) => value = _new_value, "__tests__/tags/my-let.marko/fn/$valueChange#0", $scope0_id) || void 0 }, "__tests__/tags/my-let.marko", 0);
 	_resume_branch($scope0_id);
 	return $return;
 });
@@ -24,13 +24,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $count__closures = new Set();
 	const $childScope = _peek_scope_id();
 	let count = my_let_default({ value: 0 });
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_count#3/var");
-	my_tag_default({ content: _content("__tests__/template.marko_1*content", () => {
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/count#0");
+	my_tag_default({ content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<button>${_text_mark($scope1_id, "#text/1", count)}</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
-		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:1"), "__tests__/template.marko_1_count#0:3/subscribe");
+		_script($scope1_id, "__tests__/template.marko/effect#2");
+		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:1"), "__tests__/template.marko/subscribe/count#3");
 	}, $scope0_id) });
 	_scope($scope0_id, {
 		count,

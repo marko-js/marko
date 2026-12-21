@@ -14,9 +14,9 @@ var template_default = _template("a", (input) => {
 		const $scope2_id = _scope_id();
 		const promise = resolveAfter("hello", 2);
 		_html("<div id=ref>0</div>");
-		_script($scope2_id, "a0", 0);
+		_script($scope2_id, "a1", 0);
 		_scope($scope2_id, { a: promise });
-	}, void 0, "a1");
+	}, void 0, "a0");
 	_try($scope0_id, "b", () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();

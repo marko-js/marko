@@ -2,7 +2,7 @@
 var child_default = _template("__tests__/tags/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	_script($scope0_id, "__tests__/tags/child.marko_0_fn#2_v#3", 0);
+	_script($scope0_id, "__tests__/tags/child.marko/effect/fn+v#0", 0);
 	_scope($scope0_id, {
 		fn: input.fn,
 		v: input.v
@@ -19,10 +19,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let last = "none";
 	const fa = _resume_scoped(function(v) {
 		last = "a" + v;
-	}, "__tests__/template.marko_0/fa", $scope0_id);
+	}, "__tests__/template.marko/fn/$fa#0", $scope0_id);
 	const fb = _resume_scoped(function(v) {
 		last = "b" + v;
-	}, "__tests__/template.marko_0/fb", $scope0_id);
+	}, "__tests__/template.marko/fn/$fb#1", $scope0_id);
 	const $childScope = _peek_scope_id();
 	child_default({
 		v: input.x,

@@ -10,18 +10,18 @@ const $walks$1 = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Outer_content__walks);
 const $Leaf_content__q = ($scope, q) => _text($scope["#text/0"], q);
 const $Leaf_content__$params = ($scope, $params2) => $Leaf_content__$temp($scope, $params2[0]);
 const $Leaf_content__$temp = ($scope, $temp) => $Leaf_content__q($scope, $temp.q);
-const $Inner_content__input_x = /*@__PURE__*/ _closure_get("input_x/5", ($scope) => _text($scope["#text/0"], $scope._._.input_x), ($scope) => $scope._._, "__tests__/tags/child.marko_2_input_x#0:3/subscribe");
+const $Inner_content__input_x = /*@__PURE__*/ _closure_get("input_x/5", ($scope) => _text($scope["#text/0"], $scope._._.input_x), ($scope) => $scope._._, "__tests__/tags/child.marko/subscribe/input_x#3");
 const $Inner_content__setup = ($scope) => {
 	$Inner_content__input_x($scope);
 	$Inner_content__k($scope);
 	$Inner_content__v($scope);
 };
-const $Inner_content__k = /*@__PURE__*/ _closure_get("k/6", ($scope) => _text($scope["#text/1"], $scope._.k), 0, "__tests__/tags/child.marko_2_k#1:3/subscribe");
-const $Inner_content__v = /*@__PURE__*/ _closure_get("v/7", ($scope) => $Leaf_content__q($scope["#childScope/2"], $scope._.v), 0, "__tests__/tags/child.marko_2_v#1:5/subscribe");
+const $Inner_content__k = /*@__PURE__*/ _closure_get("k/6", ($scope) => _text($scope["#text/1"], $scope._.k), 0, "__tests__/tags/child.marko/subscribe/k#4");
+const $Inner_content__v = /*@__PURE__*/ _closure_get("v/7", ($scope) => $Leaf_content__q($scope["#childScope/2"], $scope._.v), 0, "__tests__/tags/child.marko/subscribe/v#5");
 const $Outer_content__v__closure = /*@__PURE__*/ _closure($Inner_content__v);
 const $Outer_content__v = /*@__PURE__*/ _const("v", $Outer_content__v__closure);
 const $Outer_content__input_x__OR__k = /*@__PURE__*/ _or(4, ($scope) => $Outer_content__v($scope, $scope._.input_x + $scope.k));
-const $Outer_content__input_x = /*@__PURE__*/ _closure_get("input_x/5", $Outer_content__input_x__OR__k, 0, "__tests__/tags/child.marko_1_input_x#0:3/subscribe");
+const $Outer_content__input_x = /*@__PURE__*/ _closure_get("input_x/5", $Outer_content__input_x__OR__k, 0, "__tests__/tags/child.marko/subscribe/input_x#1");
 const $Outer_content__setup = ($scope) => {
 	$Outer_content__input_x($scope);
 	$scope["#childScope/0"]._ = $scope;
@@ -54,7 +54,7 @@ const $x = /*@__PURE__*/ _let("x/2", ($scope) => {
 	$input_x($scope["#childScope/0"], $scope.x);
 	$input_k($scope["#childScope/0"], $scope.x);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$x($scope, +$scope.x + 1);
 }));
 function $setup($scope) {

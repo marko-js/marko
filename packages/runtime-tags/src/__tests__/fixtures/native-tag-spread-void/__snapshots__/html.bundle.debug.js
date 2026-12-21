@@ -3,7 +3,7 @@ var my_img_default = _template("__tests__/tags/my-img.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<img${_attrs(input, "#img/0", $scope0_id, "img")}>${_el_mark($scope0_id, "#img/0")}`);
-	_script($scope0_id, "__tests__/tags/my-img.marko_0_input#2");
+	_script($scope0_id, "__tests__/tags/my-img.marko/effect/input#0");
 	_scope($scope0_id, {}, "__tests__/tags/my-img.marko", 0, { "EventAttributes:#img/0": ["...input", "1:9"] });
 });
 
@@ -19,7 +19,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		src: "x.png",
 		alt: "pic"
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		cls,
 		"#childScope/1": _existing_scope($childScope)

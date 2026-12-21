@@ -11,13 +11,13 @@ var outer_default = _template("c", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = /* @__PURE__ */ new Set();
-	inner_default({ content: _content("c2", () => {
+	inner_default({ content: _content("c0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<button>click</button>${_el_mark($scope1_id, "a")}`);
 		_dynamic_tag($scope1_id, "b", input.content, {}, 0, 0, _write_guard($scope0_reason, 0));
-		_script($scope1_id, "c0");
-		_subscribe($wi__input_content && $input_content__closures, _scope($scope1_id, { _: $wi__input_content && _scope_with_id($scope0_id) }), "c1");
+		_script($scope1_id, "c1");
+		_subscribe($wi__input_content && $input_content__closures, _scope($scope1_id, { _: $wi__input_content && _scope_with_id($scope0_id) }), "c2");
 	}, $scope0_id) });
 	$wi__input_content && _scope($scope0_id, { e: $input_content__closures });
 });

@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 	let picked = null;
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1);
 	let $item;
-	forOf(input.items, (item) => $item = attrTags($item, { content: _content_resume("a0", () => {
+	forOf(input.items, (item) => $item = attrTags($item, { content: _content_resume("a1", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`<span>${_text_mark($scope2_id, "a", JSON.stringify(item), _write_guard($scope2_reason, 0))}</span>`);
@@ -27,7 +27,7 @@ var template_default = _template("a", (input) => {
 	_await($scope0_id, "b", resolveAfter(input.items[1]), (v) => {
 		const $scope1_id = _scope_id();
 		_html(`<button id=pick>pick</button>${_el_mark($scope1_id, "a")}`);
-		_script($scope1_id, "a1");
+		_script($scope1_id, "a0");
 		_scope($scope1_id, { c: v });
 	});
 	_html(`<div>${_text_mark($scope0_id, "c", picked)}</div>`);

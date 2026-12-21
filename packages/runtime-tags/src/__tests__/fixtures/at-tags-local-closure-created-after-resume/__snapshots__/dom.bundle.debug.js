@@ -8,7 +8,7 @@ const $if_content__input_item = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope)
 const $if_content__setup$2 = $if_content__input_item;
 const $if$2 = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup$2);
 const $open$1 = /*@__PURE__*/ _let("open/5", ($scope) => $if$2($scope, $scope.open ? 0 : 1));
-const $setup__script$2 = _script("__tests__/tags/list.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$2 = _script("__tests__/tags/list.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open$1($scope, true);
 }));
 function $setup$4($scope) {
@@ -29,7 +29,7 @@ const $if_content__input_row_cell = /*@__PURE__*/ _if_closure("#text/1", 0, ($sc
 const $if_content__setup$1 = $if_content__input_row_cell;
 const $if$1 = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup$1);
 const $open = /*@__PURE__*/ _let("open/7", ($scope) => $if$1($scope, $scope.open ? 0 : 1));
-const $setup__script$1 = _script("__tests__/tags/grid-row.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/grid-row.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$3($scope) {
@@ -71,7 +71,7 @@ const $saved = /*@__PURE__*/ _let("saved/5", ($scope) => {
 	$if($scope, $scope.saved ? 0 : 1);
 });
 const $saved_content = /*@__PURE__*/ _const("saved_content", $if_content__saved_content);
-const $setup__script = _script("__tests__/tags/last.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/last.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$saved($scope, [...$scope.input_item].at(-1));
 }));
 function $setup$1($scope) {
@@ -85,21 +85,21 @@ var last_default = /*@__PURE__*/ _template("__tests__/tags/last.marko", $templat
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1, _w2) => `${_w0}${_w1}${_w2}<!>`)($template$4, $template$2, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1, _w2) => `/${_w0}&/${_w1}&/${_w2}&b`)($walks$4, "b%c", $walks$1);
-const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_3*content", " <b> </b>", " bD "), { i($scope) {
+const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#2", " <b> </b>", " bD "), { i($scope) {
 	_text($scope["#text/0"], $scope.i);
 	_text($scope["#text/1"], $scope.i);
 } });
-_resumed["__tests__/template.marko_3*content"] = $item_content2;
-const $cell_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_2*content", "<em> </em>", "D "), { n: ($scope) => _text($scope["#text/0"], $scope.n) });
-_resumed["__tests__/template.marko_2*content"] = $cell_content;
+_resumed["__tests__/template.marko/content#2"] = $item_content2;
+const $cell_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", "<em> </em>", "D "), { n: ($scope) => _text($scope["#text/0"], $scope.n) });
+_resumed["__tests__/template.marko/content#1"] = $cell_content;
 const $item_content__items_0__OR__item = /*@__PURE__*/ _or(4, ($scope) => _text($scope["#text/1"], $scope.item === $scope._.items_0));
 const $item_content__items_ = /*@__PURE__*/ _closure_get("items_0/5", $item_content__items_0__OR__item);
 const $item_content__setup = $item_content__items_;
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", "<span><!>:<!></span>", "D%c%", $item_content__setup), {
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#0", "<span><!>:<!></span>", "D%c%", $item_content__setup), {
 	item_text: ($scope) => _text($scope["#text/0"], $scope.item_text),
 	item: $item_content__items_0__OR__item
 });
-_resumed["__tests__/template.marko_1*content"] = $item_content;
+_resumed["__tests__/template.marko/content#0"] = $item_content;
 const $items = /*@__PURE__*/ _let("items/3", ($scope) => {
 	let $item;
 	forOf($scope.items, (item) => $item = attrTags($item, { content: $item_content($scope, {

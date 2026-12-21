@@ -20,7 +20,7 @@ const $if_content__setup = ($scope) => {
 const $if = /*@__PURE__*/ _if(2, $Level_content__template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Level_content__walks), $if_content__setup);
 const $input_depth__OR__open = /*@__PURE__*/ _or(8, ($scope) => $if($scope, $scope.h && $scope.g ? 0 : 1));
 const $open = /*@__PURE__*/ _let(7, $input_depth__OR__open);
-const $setup__script = _script("b3", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
 	$open($scope, !$scope.h);
 }));
 function $setup($scope) {

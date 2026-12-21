@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<button>Cleanup</button>";
 const $walks = " b";
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	onAbort($scope, 0, () => {
 		console.log("cleaned up");
 	});

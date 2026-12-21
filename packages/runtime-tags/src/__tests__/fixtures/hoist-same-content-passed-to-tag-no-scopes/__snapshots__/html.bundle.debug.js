@@ -17,18 +17,18 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (show) {
 			const $scope1_id = _scope_id();
 			$input_label__closures ||= new Set();
-			child_default({ content: _content("__tests__/template.marko_2*content", () => {
+			child_default({ content: _content("__tests__/template.marko/content#1", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<div></div>${_el_mark($scope2_id, "#div/0")}`);
-				_script($scope2_id, "__tests__/template.marko_2_input_label#0:4");
-				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "4:4"), "__tests__/template.marko_2_input_label#0:4/subscribe");
+				_script($scope2_id, "__tests__/template.marko/effect/input_label#2");
+				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "4:4"), "__tests__/template.marko/subscribe/input_label#3");
 			}, $scope1_id) });
 			_scope($scope1_id, {}, "__tests__/template.marko", "3:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: input.label,
 		"ClosureScopes:input_label/6": $wi__input_label && $input_label__closures

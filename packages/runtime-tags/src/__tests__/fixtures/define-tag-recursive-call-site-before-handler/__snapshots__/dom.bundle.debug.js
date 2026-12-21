@@ -8,7 +8,7 @@ const $if_content__setup = ($scope) => {
 	$if_content__depth._($scope);
 	$Item_content__setup($scope["#childScope/0"]);
 };
-const $Item_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function(e) {
+const $Item_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function(e) {
 	e.target.textContent = `clicked ${$scope.depth}`;
 }));
 const $Item_content__setup = $Item_content__setup__script;

@@ -23,11 +23,11 @@ var template_default = _template("a", (input) => {
 		const $childScope = _peek_scope_id();
 		card_default({
 			user: row.user,
-			content: _content("a2", () => {
+			content: _content("a0", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<em>${_text_mark($scope2_id, "a", row.id, $wg__input_rows)} ${_text_mark($scope2_id, "b", input.label, $wg__input_label * 2)}</em>`);
-				$wi__input_rows__OR__input_label && _subscribe($wi__input_rows && $for_content__row_id__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_rows || $wg__input_label), "a1", $wg__input_rows || $wg__input_label);
+				$wi__input_rows__OR__input_label && _subscribe($wi__input_rows && $for_content__row_id__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", $wg__input_rows || $wg__input_label), "a2", $wg__input_rows || $wg__input_label);
 			}, $scope1_id)
 		});
 		$wi__input_rows__OR__input_label && _scope($scope1_id, {

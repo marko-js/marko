@@ -27,7 +27,7 @@ const $Foo_content__input = ($scope, input) => {
 	$Foo_content__input_bar($scope, input?.bar);
 	$Foo_content__tag_input_message($scope, input?.message);
 };
-const $Foo_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", $Foo_content__template, $Foo_content__walks, 0, $Foo_content__$params);
+const $Foo_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", $Foo_content__template, $Foo_content__walks, 0, $Foo_content__$params);
 _content_closures_resume($Foo_content);
 const $Foo = /*@__PURE__*/ _const("Foo");
 function $setup($scope) {

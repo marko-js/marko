@@ -24,7 +24,7 @@ _resumed.b = nav_a_default;
 _resumed.c = nav_b_default;
 
 // template.marko
-const $Layout_content__setup = _script("d0", ($scope) => _on($scope.a, "click", function() {
+const $Layout_content__setup = _script("d1", ($scope) => _on($scope.a, "click", function() {
 	$alt($scope._, !$scope._.e);
 }));
 const $alt = /*@__PURE__*/ _let(4, ($scope) => $input_nav($scope.a, $scope.e ? nav_b_default : nav_a_default));

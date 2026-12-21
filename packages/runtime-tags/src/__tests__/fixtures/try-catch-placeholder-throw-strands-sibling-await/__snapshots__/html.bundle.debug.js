@@ -30,18 +30,18 @@ var template_default = _template("__tests__/template.marko", (input) => {
 						_html(_escape((() => {
 							throw new Error("ERROR!");
 						})()));
-					}, void 0, "__tests__/template.marko_9*content");
+					}, void 0, "__tests__/template.marko/content#2");
 				}, 0);
 			}, void 0, (err) => {
 				const $scope5_reason = _scope_reason();
 				const $scope5_id = _scope_id();
 				_html(`caught ${_text_mark($scope5_id, "#text/0", err.message, _write_guard($scope5_reason, 0) * 2)}`);
 				_write_if($scope5_reason, 0) && _scope($scope5_id, {}, "__tests__/template.marko", "16:8");
-			}, 0, "__tests__/template.marko_5*content");
+			}, 0, "__tests__/template.marko/content#1");
 		}, 0);
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#0");
 }, 1);

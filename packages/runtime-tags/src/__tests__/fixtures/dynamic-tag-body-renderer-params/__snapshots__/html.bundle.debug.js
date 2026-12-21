@@ -17,17 +17,17 @@ var host_default = _template("__tests__/tags/host.marko", (input) => {
 		if (input.show) {
 			const $scope2_id = _scope_id();
 			$input_label__closures ||= new Set();
-			_dynamic_tag($scope2_id, "#text/0", input.native ? "section" : input.wrap, {}, _content_resume("__tests__/tags/host.marko_3*content", () => {
+			_dynamic_tag($scope2_id, "#text/0", input.native ? "section" : input.wrap, {}, _content_resume("__tests__/tags/host.marko/content#1", () => {
 				const $scope3_id = _scope_id();
 				const $scope3_reason = _scope_reason();
 				_html(`<i>${_text_mark($scope3_id, "#text/0", input.label, $wg__input_label)}</i>`);
-				$wi__input_wrap__OR__input_show__OR__input_native__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/tags/host.marko", "5:6"), "__tests__/tags/host.marko_3_input_label#0:8/subscribe", $wg__input_label);
+				$wi__input_wrap__OR__input_show__OR__input_native__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/tags/host.marko", "5:6"), "__tests__/tags/host.marko/subscribe/input_label#2", $wg__input_label);
 			}, $scope2_id, ($scope) => [{ input_label: input.label }, { _: $scope($scope0_id) }]), 0, _write_guard($scope0_reason, 1));
 			$wi__input_wrap__OR__input_show__OR__input_native__OR__input_label && _scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/host.marko", "4:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/2", _write_guard($scope0_reason, 2), _write_guard($scope0_reason, 5));
-	_script($scope0_id, "__tests__/tags/host.marko_0");
+	_script($scope0_id, "__tests__/tags/host.marko/effect#0");
 	_scope($scope0_id, {
 		input_wrap: input.wrap,
 		input_native: _write_if($scope0_reason, 0) && input.native,
@@ -53,7 +53,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		show: input.show,
 		native: input.native,
 		label: input.label,
-		wrap: attrTag({ content: _content_resume("__tests__/template.marko_1*content", ({ content }) => {
+		wrap: attrTag({ content: _content_resume("__tests__/template.marko/content#0", ({ content }) => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			let open = true;
@@ -66,7 +66,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					return 0;
 				}
 			}, $scope1_id, "#text/1");
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#1");
 			_scope($scope1_id, {
 				content,
 				open

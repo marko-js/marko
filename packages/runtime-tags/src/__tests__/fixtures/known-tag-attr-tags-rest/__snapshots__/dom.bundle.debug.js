@@ -45,7 +45,7 @@ const $cond = /*@__PURE__*/ _let("cond/2", ($scope) => {
 		other: attrTag({ y: 1 })
 	});
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$cond($scope, !$scope.cond);
 }));
 function $setup($scope) {

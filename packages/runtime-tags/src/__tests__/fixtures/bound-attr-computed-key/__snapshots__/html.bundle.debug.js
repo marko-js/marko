@@ -9,13 +9,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		v,
 		vChange: _resume_scoped(function(x) {
 			v = x;
-		}, "__tests__/template.marko_0/state", $scope0_id),
+		}, "__tests__/template.marko/fn/$state#0", $scope0_id),
 		keyChange: _resume_scoped(function(x) {
 			wrong = x;
-		}, "__tests__/template.marko_0/state2", $scope0_id)
+		}, "__tests__/template.marko/fn/$state2#1", $scope0_id)
 	};
 	_html(`<div>v=${_text_mark($scope0_id, "#text/0", v, 2)}|wrong=${_text_mark($scope0_id, "#text/1", wrong, 2)}</div><input${_attr_input_value($scope0_id, "#input/2", state[key], state[key + "Change"])}>${_el_mark($scope0_id, "#input/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#2");
 	_scope($scope0_id, {
 		key,
 		state

@@ -25,7 +25,7 @@ var template_default = _template("b", (input) => {
 		_await($scope1_id, "a", value, (settled) => {
 			const $scope2_id = _scope_id();
 			_if(() => {}, $scope2_id, "a");
-			_subscribe($show__closures, _scope($scope2_id, { c: settled }), "b0");
+			_subscribe($show__closures, _scope($scope2_id, { c: settled }), "b2");
 		});
 		_subscribe($value__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1", 0);
 		_resume_branch($scope1_id);
@@ -33,8 +33,8 @@ var template_default = _template("b", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>loading</em>");
-	}, void 0, "b2");
-	_script($scope0_id, "b3");
+	}, void 0, "b3");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		g: resolve,
 		h: $show__closures,

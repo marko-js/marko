@@ -3,7 +3,7 @@ const $template$1 = "<button>log</button>";
 const $walks$1 = " b";
 const $count$1 = /*@__PURE__*/ _const("count");
 const $input_count = $count$1;
-const $setup__script = _script("__tests__/tags/log-count.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/log-count.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	console.log($scope.count());
 }));
 const $setup$1 = $setup__script;
@@ -26,5 +26,5 @@ function $setup($scope) {
 const $input_items_length = /*@__PURE__*/ _const("input_items_length");
 const $input = ($scope, input) => $input_items($scope, input.items);
 const $count = ($scope) => () => `${$scope.on} of ${$scope.input_items_length}`;
-_resumed["__tests__/template.marko_0/count"] = $count;
+_resumed["__tests__/template.marko/fn/$count#0"] = $count;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

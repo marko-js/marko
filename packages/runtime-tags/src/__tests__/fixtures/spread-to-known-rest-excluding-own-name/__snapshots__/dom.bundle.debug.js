@@ -2,7 +2,7 @@
 const $template$1 = "<span> </span>";
 const $walks$1 = " D l";
 const $setup$1 = ($_) => {};
-const $rest__script = _script("__tests__/tags/child.marko_0_rest#5", ($scope) => _attrs_script($scope, "#span/0"));
+const $rest__script = _script("__tests__/tags/child.marko/effect/rest#0", ($scope) => _attrs_script($scope, "#span/0"));
 const $rest = /*@__PURE__*/ _const("rest", ($scope) => {
 	_attrs($scope, "#span/0", $scope.rest);
 	$rest__script($scope);
@@ -21,7 +21,7 @@ const $o = /*@__PURE__*/ _let("o/2", ($scope) => {
 	$x($scope["#childScope/0"], $scope.o.rest);
 	$rest($scope["#childScope/0"], (({ rest: $rest, ...rest }) => rest)($scope.o));
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$o($scope, {
 		rest: 3,
 		a: 4

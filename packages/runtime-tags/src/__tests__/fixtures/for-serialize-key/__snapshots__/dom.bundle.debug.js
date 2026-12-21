@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<div id=el></div><div></div>";
 const $walks = "b b";
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	document.getElementById("el").innerHTML = $scope["#LoopKey"] === undefined ? "index missing" : $scope["#LoopKey"];
 }));
 const $for_content__setup = $for_content__setup__script;

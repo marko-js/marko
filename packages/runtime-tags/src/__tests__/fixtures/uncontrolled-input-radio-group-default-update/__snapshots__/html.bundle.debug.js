@@ -15,7 +15,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope($scope1_id, { value }, "__tests__/template.marko", "4:4", { value: "4:8" });
 	}, 0, $scope0_id, "#form/0", 1, 1, 1, "</form>");
 	_html(`<button id=move>Move</button>${_el_mark($scope0_id, "#button/1")}<button id=add>Add</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		role,
 		roles

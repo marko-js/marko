@@ -3,11 +3,11 @@ var child_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0), $wi__input_label = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_label__closures = /* @__PURE__ */ new Set();
-	({ content: _content("b1", ({ x }) => {
+	({ content: _content("b0", ({ x }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<i>${_text_mark($scope1_id, "a", input.label, $wg__input_label)}</i>`);
-		const Inner = { content: _content("b0", ({ p }) => {
+		const Inner = { content: _content("b2", ({ p }) => {
 			const $scope2_id = _scope_id();
 			const $scope2_reason = _scope_reason();
 			_html(`<b>${_text_mark($scope2_id, "a", x + p, _write_guard($scope2_reason, 0))}</b>`);
@@ -20,7 +20,7 @@ var child_default = _template("b", (input) => {
 			e: x,
 			_: _scope_with_id($scope0_id),
 			b: _existing_scope($childScope)
-		}), "b2", $wg__input_label);
+		}), "b1", $wg__input_label);
 	}, $scope0_id) }).content({ x: 1 });
 	$wi__input_label && _scope($scope0_id, { e: $input_label__closures });
 });

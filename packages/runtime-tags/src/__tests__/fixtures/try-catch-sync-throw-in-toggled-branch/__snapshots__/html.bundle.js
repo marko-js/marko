@@ -18,18 +18,18 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<p>${_text_mark($scope2_id, "a", input.label, $wg__input_label)}${_text_mark($scope2_id, "b", check(input.fail), $wg__input_fail * 2)}</p>`);
-				_subscribe($wi__input_fail && $input_fail__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_label || $wg__input_fail), "a1", $wg__input_label || $wg__input_fail);
+				_subscribe($wi__input_fail && $input_fail__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", $wg__input_label || $wg__input_fail), "a2", $wg__input_label || $wg__input_fail);
 			}, void 0, () => {
 				_scope_reason();
 				_scope_id();
 				_html("Unavailable");
-			}, 0, "a2");
+			}, 0, "a3");
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "a");
 	_html(`<button>Toggle</button>${_el_mark($scope0_id, "b")}</main>`);
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		e: input.label,
 		f: input.fail,

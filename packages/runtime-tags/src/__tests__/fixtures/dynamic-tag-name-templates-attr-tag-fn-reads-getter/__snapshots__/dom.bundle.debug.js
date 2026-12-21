@@ -1,7 +1,7 @@
 // tags/child.marko
 const $template$1 = "<button>press</button>";
 const $walks$1 = " b";
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input_item_onPress();
 }));
 const $setup$1 = $setup__script;
@@ -17,12 +17,12 @@ const $setup = ($_) => {};
 function show(getEl) {
 	getEl().textContent = "pressed";
 }
-const $el_getter = _el_resume("__tests__/template.marko_0_#div#0", "#div/0");
+const $el_getter = _el_resume("__tests__/template.marko/getter/el#0", "#div/0");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $input_show = ($scope, input_show) => $dynamicTag($scope, input_show && child_default, ($_) => ({ item: attrTag({ onPress: $onPress($scope) }) }));
 const $input = ($scope, input) => $input_show($scope, input.show);
 const $onPress = ($scope) => function() {
 	show($el_getter($scope));
 };
-_resumed["__tests__/template.marko_0/onPress"] = $onPress;
+_resumed["__tests__/template.marko/fn/$onPress#1"] = $onPress;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

@@ -6,7 +6,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($sco
 const $if_content__setup$1 = $if_content__input_content;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup$1);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/keeper.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/keeper.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -22,13 +22,13 @@ const $Level_content__walks = /*@__PURE__*/ ((_w0) => `b%b/${_w0}&b`)($walks$1);
 const $Level_content__template = /*@__PURE__*/ ((_w0) => `<!><!>${_w0}<!>`)($template$1);
 const $template = /*@__PURE__*/ ((_w0) => `<main>${_w0}</main>`)($Level_content__template);
 const $walks = /*@__PURE__*/ ((_w0) => `D/${_w0}&l`)($Level_content__walks);
-const $Level_content2__n = /*@__PURE__*/ _closure_get("n/7", ($scope) => _text($scope["#text/0"], $scope._._.n), ($scope) => $scope._._, "__tests__/template.marko_3_n#1:4/subscribe");
+const $Level_content2__n = /*@__PURE__*/ _closure_get("n/7", ($scope) => _text($scope["#text/0"], $scope._._.n), ($scope) => $scope._._, "__tests__/template.marko/subscribe/n#2");
 const $Level_content2__setup = ($scope) => {
 	$Level_content2__n($scope);
 	$Level_content2__label($scope);
 };
-const $Level_content2__label = /*@__PURE__*/ _closure_get("label/8", ($scope) => _text($scope["#text/1"], $scope._._.label), ($scope) => $scope._._, "__tests__/template.marko_3_label#1:5/subscribe");
-const $Level_content2 = _content_resume("__tests__/template.marko_3*content", "<em><!>:<!></em>", "D%c%", $Level_content2__setup);
+const $Level_content2__label = /*@__PURE__*/ _closure_get("label/8", ($scope) => _text($scope["#text/1"], $scope._._.label), ($scope) => $scope._._, "__tests__/template.marko/subscribe/label#3");
+const $Level_content2 = _content_resume("__tests__/template.marko/content#1", "<em><!>:<!></em>", "D%c%", $Level_content2__setup);
 const $if_content__n = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $Level_content__tag_input_n($scope["#childScope/0"], $scope._.n - 1));
 const $if_content__setup = ($scope) => {
 	$if_content__n._($scope);

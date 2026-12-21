@@ -39,9 +39,9 @@ const $if_content__setup = ($scope) => {
 	$if_content__input_depth._($scope);
 };
 const $if_content__input_depth = /*@__PURE__*/ _if_closure("#text/1", 0, $if_content__input_show__OR__input_depth);
-const $wrap_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/7", ($scope) => _text($scope["#text/0"], $scope._.input_depth), 0, "__tests__/tags/tree-b.marko_1_input_depth#0:5/subscribe");
+const $wrap_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/7", ($scope) => _text($scope["#text/0"], $scope._.input_depth), 0, "__tests__/tags/tree-b.marko/subscribe/input_depth#1");
 const $wrap_content__setup = $wrap_content__input_depth;
-const $wrap_content = _content_resume("__tests__/tags/tree-b.marko_1*content", "<span> </span>", "D ", $wrap_content__setup);
+const $wrap_content = _content_resume("__tests__/tags/tree-b.marko/content#0", "<span> </span>", "D ", $wrap_content__setup);
 function $setup$1($scope) {
 	$input_content($scope["#childScope/0"], $wrap_content($scope));
 }
@@ -66,7 +66,7 @@ var tree_b_default = /*@__PURE__*/ _template("__tests__/tags/tree-b.marko", $tem
 const $template = /*@__PURE__*/ ((_w0) => `<button> </button>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` D l/${_w0}&b`)($walks$1);
 const $count = /*@__PURE__*/ _let("count/7", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/tags/tree-a.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/tree-a.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

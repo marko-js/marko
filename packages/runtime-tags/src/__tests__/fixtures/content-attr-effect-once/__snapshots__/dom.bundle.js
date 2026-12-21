@@ -1,13 +1,13 @@
 // tags/host.marko
 const $template = "<div></div>";
-const $extra_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.d), 0, "b2");
-const $extra_content__setup__script = _script("b1", ($scope) => console.log("child mount"));
+const $extra_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.d), 0, "b3");
+const $extra_content__setup__script = _script("b2", ($scope) => console.log("child mount"));
 const $extra_content__setup = ($scope) => {
 	$extra_content__input_label($scope);
 	$extra_content__setup__script($scope);
 };
-const $extra_content = _content("b0", "<em> </em>", "D ", $extra_content__setup);
-const $extra__script = _script("b3", ($scope) => console.log("parent mount " + typeof $scope.e, document.querySelector("em")?.textContent));
+const $extra_content = _content("b1", "<em> </em>", "D ", $extra_content__setup);
+const $extra__script = _script("b0", ($scope) => console.log("parent mount " + typeof $scope.e, document.querySelector("em")?.textContent));
 const $extra = /*@__PURE__*/ _const(4, ($scope) => {
 	_attr_content($scope, "a", $scope.e);
 	$extra__script($scope);

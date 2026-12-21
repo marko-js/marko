@@ -3,7 +3,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_value = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	_html(`<span>${_text_mark($scope0_id, "#text/0", input.value, $wg__input_value)}</span>`);
-	_script($scope0_id, "__tests__/tags/child.marko_0", $wg__input_value);
+	_script($scope0_id, "__tests__/tags/child.marko/effect#0", $wg__input_value);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/tags/child.marko", 0);
 });
 
@@ -41,7 +41,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	const $childScope2 = _peek_scope_id();
 	parent_b_default({ value });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		value,
 		"#childScope/1": _existing_scope($childScope),

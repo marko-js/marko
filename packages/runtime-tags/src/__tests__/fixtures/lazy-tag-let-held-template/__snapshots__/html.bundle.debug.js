@@ -15,7 +15,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let Tag = $Child_withLoadAssets;
 	_html(`<button>Inc</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/1", Tag, { value: count });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		Tag

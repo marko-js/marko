@@ -29,9 +29,9 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 const $template = "<!><!><!>";
 const $walks = "b%c";
 _resumed["__tests__/components/my-button.marko"] = _marko_template;
-const $mybutton_content__count = /*@__PURE__*/ _closure_get("count/2", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko_1_count#0:1/subscribe");
+const $mybutton_content__count = /*@__PURE__*/ _closure_get("count/2", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#2");
 const $mybutton_content__setup = $mybutton_content__count;
-const $mybutton_content = _content_resume("__tests__/template.marko_1*content", " ", " ", $mybutton_content__setup);
+const $mybutton_content = _content_resume("__tests__/template.marko/content#1", " ", " ", $mybutton_content__setup);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $mybutton_content);
 const $count__closure = /*@__PURE__*/ _closure($mybutton_content__count);
 const $count = /*@__PURE__*/ _let("count/1", ($scope) => {
@@ -44,5 +44,5 @@ function $setup($scope) {
 const $onClick = ($scope) => function() {
 	$count($scope, +$scope.count + 1);
 };
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$onClick#0"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup);

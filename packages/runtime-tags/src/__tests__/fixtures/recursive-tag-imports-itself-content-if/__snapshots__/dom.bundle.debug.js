@@ -4,9 +4,9 @@ const $walks$1 = "Db%l%b%c";
 const $setup$1 = ($_) => {};
 const $input_content_direct = /*@__PURE__*/ _dynamic_tag_content("#text/1");
 const $Self_content__if = /*@__PURE__*/ _if("#text/0", "odd");
-const $Self_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/7", ($scope) => $Self_content__if($scope, $scope._._.input_depth % 2 ? 0 : 1), ($scope) => $scope._._, "__tests__/under.marko_2_input_depth#0:5/subscribe");
+const $Self_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/7", ($scope) => $Self_content__if($scope, $scope._._.input_depth % 2 ? 0 : 1), ($scope) => $scope._._, "__tests__/under.marko/subscribe/input_depth#1");
 const $Self_content__setup = $Self_content__input_depth;
-const $Self_content = /*@__PURE__*/ _content("__tests__/under.marko_2*content", "<!><!><!>", "b%", $Self_content__setup);
+const $Self_content = /*@__PURE__*/ _content("__tests__/under.marko/content#0", "<!><!><!>", "b%", $Self_content__setup);
 const $if_content__input_depth = /*@__PURE__*/ _if_closure("#text/2", 0, ($scope) => $input_depth($scope["#childScope/0"], $scope._.input_depth - 1));
 const $if_content__setup = ($scope) => {
 	$if_content__input_depth._($scope);

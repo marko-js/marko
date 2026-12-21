@@ -11,7 +11,7 @@ var card_default = _template("b", (input) => {
 			if (open) {
 				const $scope2_id = _scope_id();
 				_html(`<p>${_text_mark($scope2_id, "a", k)}</p>`);
-				_subscribe($k__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0");
+				_subscribe($k__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b2");
 				return 0;
 			}
 		}, $scope1_id, "a", 1, 1, 0, 0, 1);
@@ -21,7 +21,7 @@ var card_default = _template("b", (input) => {
 	const $childScope = _peek_scope_id();
 	Panel.content({ open: k });
 	_html(`<button>x</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: k,
 		g: $k__closures,

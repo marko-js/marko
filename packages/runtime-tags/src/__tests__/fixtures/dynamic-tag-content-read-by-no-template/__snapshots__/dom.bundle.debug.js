@@ -19,7 +19,7 @@ const $template = "<!><!><button></button>";
 const $walks = "b%b b";
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $useB = /*@__PURE__*/ _let("useB/2", ($scope) => $dynamicTag($scope, $scope.useB ? b_default : a_default, ($_) => ({ x: 1 })));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$useB($scope, !$scope.useB);
 }));
 function $setup($scope) {

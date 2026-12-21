@@ -11,7 +11,7 @@ var label_default = _template("__tests__/tags/label.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<output></output>${_el_mark($scope0_id, "#output/0")}`);
-	_script($scope0_id, "__tests__/tags/label.marko_0_get#3");
+	_script($scope0_id, "__tests__/tags/label.marko/effect/get#0");
 	_scope($scope0_id, { get: input.get }, "__tests__/tags/label.marko", 0, { get: "1:10" });
 });
 
@@ -21,11 +21,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $childScope = _peek_scope_id();
 	let picked = pick_default({ value: input.v });
-	$wi__input_v && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_picked#6/var");
+	$wi__input_v && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/picked#1");
 	const $childScope2 = _peek_scope_id();
 	label_default({ get: _resume_scoped(function() {
 		return picked;
-	}, "__tests__/template.marko_0/get", $scope0_id) });
+	}, "__tests__/template.marko/fn/$get#0", $scope0_id) });
 	_scope($scope0_id, {
 		picked,
 		"#childScope/0": $wi__input_v && _existing_scope($childScope),

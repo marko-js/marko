@@ -9,19 +9,19 @@ const $_return = ($scope) => function(next) {
 _resumed.b0 = $_return;
 
 // template.marko
-const $if_content2__valueChange__script = _script("a7", ($scope) => _on($scope.a, "click", function() {
+const $if_content2__valueChange__script = _script("a9", ($scope) => _on($scope.a, "click", function() {
 	$scope._.q($scope.c);
 }));
 const $if_content2__valueChange = /*@__PURE__*/ _if_closure(12, 0, $if_content2__valueChange__script);
-const $Inner_content__valueChange__script = _script("a5", ($scope) => _on($scope.a, "click", function() {
+const $Inner_content__valueChange__script = _script("a7", ($scope) => _on($scope.a, "click", function() {
 	$scope._.q($scope.e);
 }));
-const $Inner_content__valueChange = /*@__PURE__*/ _closure_get(20, $Inner_content__valueChange__script, 0, "a6");
-const $for_content__valueChange__script = _script("a3", ($scope) => _on($scope.a, "click", function() {
+const $Inner_content__valueChange = /*@__PURE__*/ _closure_get(20, $Inner_content__valueChange__script, 0, "a8");
+const $for_content__valueChange__script = _script("a5", ($scope) => _on($scope.a, "click", function() {
 	$scope._.q($scope.d);
 }));
 const $for_content__valueChange = /*@__PURE__*/ _for_closure(10, $for_content__valueChange__script, 20);
-const $if_content__valueChange__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $if_content__valueChange__script = _script("a4", ($scope) => _on($scope.a, "click", function() {
 	$scope._.q($scope.c);
 }));
 const $if_content__valueChange = /*@__PURE__*/ _if_closure(9, 0, $if_content__valueChange__script);
@@ -31,7 +31,7 @@ const $pattern3 = _var_resume("a0", ($scope, $pattern) => {
 });
 const $value = ($scope, value) => _text($scope.e, value);
 const $valueChange2__closure = /*@__PURE__*/ _closure($Inner_content__valueChange);
-const $valueChange2__script = _script("a9", ($scope) => _on($scope.i, "click", function() {
+const $valueChange2__script = _script("a3", ($scope) => _on($scope.i, "click", function() {
 	((valueChange) => {
 		$scope.q("param" + valueChange);
 	})(1);
@@ -48,7 +48,7 @@ const $pattern4 = _var_resume("a1", ($scope, $pattern2) => {
 	$onValue($scope, $pattern2.valueChange);
 	$renamed($scope, $pattern2.value);
 });
-const $onValue__script = _script("a8", ($scope) => _on($scope.n, "click", function() {
+const $onValue__script = _script("a2", ($scope) => _on($scope.n, "click", function() {
 	((onValue) => {
 		$scope.s("renamed" + onValue);
 	})(2);

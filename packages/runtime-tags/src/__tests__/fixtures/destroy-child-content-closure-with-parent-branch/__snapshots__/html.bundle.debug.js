@@ -27,21 +27,21 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_if(() => {
 		if (v) {
 			const $scope1_id = _scope_id();
-			c1_default({ content: _content("__tests__/template.marko_2*content", () => {
+			c1_default({ content: _content("__tests__/template.marko/content#1", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_set_scope_reason(2);
 				const $childScope = _peek_scope_id();
 				c2_default({ tab: attrTag({
 					x: v,
-					content: _content("__tests__/template.marko_3*content", () => {
+					content: _content("__tests__/template.marko/content#3", () => {
 						_scope_reason();
 					}, $scope2_id)
 				}) });
 				_subscribe($v__closures, _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
 					"#childScope/0": _existing_scope($childScope)
-				}, "__tests__/template.marko", "3:4"), "__tests__/template.marko_2_v#0:2/subscribe", 0);
+				}, "__tests__/template.marko", "3:4"), "__tests__/template.marko/subscribe/v#2", 0);
 				_resume_branch($scope2_id);
 			}, $scope1_id) });
 			_scope($scope1_id, {}, "__tests__/template.marko", "2:2");
@@ -49,6 +49,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0");
 	_html(`<button></button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { "ClosureScopes:v/3": $v__closures }, "__tests__/template.marko", 0);
 }, 1);

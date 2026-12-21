@@ -7,7 +7,7 @@ var counter_default = _template("__tests__/tags/counter.marko", (input) => {
 		n,
 		inc: _resume_scoped(function() {
 			n++;
-		}, "__tests__/tags/counter.marko_0/_return", $scope0_id)
+		}, "__tests__/tags/counter.marko/fn/$_return#0", $scope0_id)
 	};
 	_scope($scope0_id, { n }, "__tests__/tags/counter.marko", 0, { n: "1:6" });
 	_resume_branch($scope0_id);
@@ -20,14 +20,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $childScope = _peek_scope_id();
 	let v = counter_default({});
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_v#3/var");
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/v#0");
 	_for_of([1, 2], (item) => {
 		const $scope1_id = _scope_id();
 		let m = 0;
 		const label = "m" + m;
 		const c = v.n + item;
 		_html(`<button${_attr_class("row" + item)}>${_text_mark($scope1_id, "#text/1", c + ":" + label)}</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_scope($scope1_id, {
 			item,
 			m,

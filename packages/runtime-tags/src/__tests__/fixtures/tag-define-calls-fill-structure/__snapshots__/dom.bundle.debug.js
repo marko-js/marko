@@ -19,14 +19,14 @@ const $D_content__walks = "b%c";
 const $D_content__template = "<!><!><!>";
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<!>${_w0}${_w1}<button> </button>`)($D_content__template, $D_content__template);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => `b/${_w0}&/${_w1}& D l`)($D_content__walks, $D_content__walks);
-const $if_content__f = /*@__PURE__*/ _closure_get("f/11", ($scope) => _text($scope["#text/0"], $scope._._.f()), ($scope) => $scope._._, "__tests__/tags/shape.marko_2_f#0:10/subscribe");
+const $if_content__f = /*@__PURE__*/ _closure_get("f/11", ($scope) => _text($scope["#text/0"], $scope._._.f()), ($scope) => $scope._._, "__tests__/tags/shape.marko/subscribe/f#3");
 const $if_content__setup = $if_content__f;
 const $D_content__if = /*@__PURE__*/ _if("#text/0", "<span> </span>", "D ", $if_content__setup);
 const $D_content__on = ($scope, on) => $D_content__if($scope, on ? 0 : 1);
 const $D_content__$params = ($scope, $params2) => $D_content__$temp($scope, $params2[0]);
 const $D_content__$temp = ($scope, $temp) => $D_content__on($scope, $temp.on);
 const $n = /*@__PURE__*/ _let("n/9", ($scope) => _text($scope["#text/3"], $scope.n));
-const $setup__script = _script("__tests__/tags/shape.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/tags/shape.marko/effect#1", ($scope) => _on($scope["#button/2"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {
@@ -48,5 +48,5 @@ const $input = ($scope, input) => {
 const $f = ($scope) => function() {
 	return $scope.input_a;
 };
-_resumed["__tests__/tags/shape.marko_0/f"] = $f;
+_resumed["__tests__/tags/shape.marko/fn/$f#0"] = $f;
 var shape_default = /*@__PURE__*/ _template("__tests__/tags/shape.marko", $template, $walks, $setup, $input);

@@ -6,7 +6,7 @@ _resume("a0", $f);
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const D = { content: _content("a3", ({ show, inner, v, w }) => {
+	const D = { content: _content("a1", ({ show, inner, v, w }) => {
 		const $scope1_id = _scope_id();
 		let $D_content__v__closures;
 		let $D_content__w__closures;
@@ -25,7 +25,7 @@ var template_default = _template("a", (input) => {
 						$wi__show__OR__inner__OR__v__OR__w && _subscribe($wi__w && $D_content__w__closures, _subscribe($wi__v && $D_content__v__closures, _scope($scope3_id, {
 							c: $wi__w && y,
 							_: _scope_with_id($scope2_id)
-						}), "a1", $wg__w), "a2", $wg__w);
+						}), "a2", $wg__w), "a3", $wg__w);
 						$wg__w || $wi__show__OR__inner__OR__v__OR__w && _write_guard($scope1_reason, 5) && _resume_branch($scope3_id);
 						return 0;
 					}

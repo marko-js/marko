@@ -17,17 +17,17 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_subscribe($clickCount__closures, _scope($scope2_id, {
 				_: _scope_with_id($scope1_id),
 				"ClosureSignalIndex:clickCount/3": 1
-			}, "__tests__/template.marko", "11:4"), "__tests__/template.marko_2_clickCount#0:2/subscribe");
+			}, "__tests__/template.marko", "11:4"), "__tests__/template.marko/subscribe/clickCount#3");
 		});
-		_script($scope1_id, "__tests__/template.marko_1_clickCount#0:2");
-		_script($scope1_id, "__tests__/template.marko_1");
-		_subscribe($clickCount__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2"), "__tests__/template.marko_1_clickCount#0:2/subscribe");
+		_script($scope1_id, "__tests__/template.marko/effect/clickCount#0");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
+		_subscribe($clickCount__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2"), "__tests__/template.marko/subscribe/clickCount#2");
 	}, void 0, (err) => {
 		const $scope3_reason = _scope_reason();
 		const $scope3_id = _scope_id();
 		_html(_text_mark($scope3_id, "#text/0", err, _write_guard($scope3_reason, 0) * 2));
 		_write_if($scope3_reason, 0) && _scope($scope3_id, {}, "__tests__/template.marko", "14:4");
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko/content#4");
 	_scope($scope0_id, {
 		clickCount,
 		"ClosureScopes:clickCount/3": $clickCount__closures

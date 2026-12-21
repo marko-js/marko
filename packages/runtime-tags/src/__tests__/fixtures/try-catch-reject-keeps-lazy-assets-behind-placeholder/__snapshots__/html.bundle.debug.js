@@ -3,7 +3,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_value = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	_html(`<span>${_text_mark($scope0_id, "#text/0", input.value, $wg__input_value)}</span>`);
-	_script($scope0_id, "__tests__/child.marko_0_input_value#3", $wg__input_value);
+	_script($scope0_id, "__tests__/child.marko/effect/input_value#0", $wg__input_value);
 	_scope($scope0_id, { input_value: input.value }, "__tests__/child.marko", 0, { input_value: ["input.value"] });
 });
 
@@ -27,7 +27,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html("loading");
-		}, void 0, "__tests__/template.marko_4*content");
+		}, void 0, "__tests__/template.marko/content#1");
 		_await($scope1_id, "#text/1", rejectAfter(new Error("ERROR!"), 0), (v) => {
 			const $scope6_id = _scope_id();
 			_html(_escape(v));
@@ -38,5 +38,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		$Child_withLoadAssets({ value: "catch" });
 		_html(` caught ${_text_mark($scope2_id, "#text/2", err.message, _write_guard($scope2_reason, 0) * 2)}`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {}, "__tests__/template.marko", "11:4");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko/content#0");
 }, 1);

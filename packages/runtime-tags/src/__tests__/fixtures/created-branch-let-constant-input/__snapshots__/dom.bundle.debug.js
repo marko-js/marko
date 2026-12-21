@@ -14,7 +14,7 @@ const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
 const $if_content__o = /*@__PURE__*/ _let("o/2", ($scope) => $input_content$1($scope["#childScope/1"], $scope.o));
 const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__o($scope, $scope._.input_content));
-const $if_content__setup__script = _script("__tests__/tags/outer.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content__setup__script = _script("__tests__/tags/outer.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$if_content__o($scope, undefined);
 }));
 const $if_content__setup = ($scope) => {
@@ -33,9 +33,9 @@ var outer_default = /*@__PURE__*/ _template("__tests__/tags/outer.marko", $templ
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
-const $outer_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:4/subscribe");
+const $outer_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#1");
 const $outer_content__setup = $outer_content__input_label;
-const $outer_content = _content_resume("__tests__/template.marko_1*content", "<em>static <!></em>", "Db%", $outer_content__setup);
+const $outer_content = _content_resume("__tests__/template.marko/content#0", "<em>static <!></em>", "Db%", $outer_content__setup);
 function $setup($scope) {
 	$input_content($scope["#childScope/0"], $outer_content($scope));
 }

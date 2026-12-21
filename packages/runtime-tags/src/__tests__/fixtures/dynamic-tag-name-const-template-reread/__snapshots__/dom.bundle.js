@@ -21,9 +21,9 @@ var b_default = /*@__PURE__*/ _template("c", $template, $walks, 0, $input);
 _resumed.b = a_default;
 
 // template.marko
-const $dynamicTag = /*@__PURE__*/ _dynamic_tag(2, /* @__PURE__ */ _content("a0", "Hello"));
+const $dynamicTag = /*@__PURE__*/ _dynamic_tag(2, /* @__PURE__ */ _content("a1", "Hello"));
 const $Tag__OR__x = /*@__PURE__*/ _or(5, ($scope) => $dynamicTag($scope, $scope.e ? b_default : $scope.d, ($_) => ({ label: "second" })));
 const $x = /*@__PURE__*/ _let(4, $Tag__OR__x);
-const $setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$x($scope, !$scope.e);
 }));

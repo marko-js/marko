@@ -3,7 +3,7 @@ var reader_default = _template("__tests__/tags/reader.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<output></output>${_el_mark($scope0_id, "#output/0")}`);
-	_script($scope0_id, "__tests__/tags/reader.marko_0_get#3");
+	_script($scope0_id, "__tests__/tags/reader.marko/effect/get#0");
 	_scope($scope0_id, { get: input.get }, "__tests__/tags/reader.marko", 0, { get: "1:10" });
 });
 
@@ -29,13 +29,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope2 = _peek_scope_id();
 	wrap_default({
 		x: input.v,
-		then: attrTag({ content: _content_resume("__tests__/template.marko_1*content", ({ x }) => {
+		then: attrTag({ content: _content_resume("__tests__/template.marko/content#1", ({ x }) => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			const $childScope = _peek_scope_id();
 			reader_default({ get: _resume_scoped(function() {
 				return x;
-			}, "__tests__/template.marko_1/get", $scope1_id) });
+			}, "__tests__/template.marko/fn/$get#0", $scope1_id) });
 			_scope($scope1_id, {
 				x,
 				"#childScope/0": _write_if($scope1_reason, 0) && _existing_scope($childScope)

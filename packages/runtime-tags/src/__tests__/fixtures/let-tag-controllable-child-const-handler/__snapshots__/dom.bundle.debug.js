@@ -5,7 +5,7 @@ const $x = /*@__PURE__*/ _let_change("x/7", ($scope) => _text($scope["#text/1"],
 const $input_value__OR__input_valueChange = /*@__PURE__*/ _or(6, ($scope) => $x($scope, $scope.input_value, $scope.input_valueChange));
 const $input_value = /*@__PURE__*/ _const("input_value", $input_value__OR__input_valueChange);
 const $input_valueChange = /*@__PURE__*/ _const("input_valueChange", $input_value__OR__input_valueChange);
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$x($scope, 5);
 }));
 const $setup$1 = $setup__script;
@@ -28,5 +28,5 @@ function $setup($scope) {
 const $onChange = ($scope) => (next) => {
 	$out($scope, String(next));
 };
-_resumed["__tests__/template.marko_0/onChange"] = $onChange;
+_resumed["__tests__/template.marko/fn/$onChange#0"] = $onChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

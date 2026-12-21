@@ -18,16 +18,16 @@ var template_default = _template("a", (input) => {
 	_for_of(input.rows, (row) => {
 		const $scope1_id = _scope_id();
 		$input_label__closures ||= /* @__PURE__ */ new Set();
-		card_default({ content: _content("a2", () => {
+		card_default({ content: _content("a0", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			const uid = _id();
 			_html(`<input${_attr("id", uid)}>${_el_mark($scope2_id, "a")}<label${_attr("for", uid)}>${_text_mark($scope2_id, "c", input.label, _write_guard($scope0_reason, 2))}</label>`);
-			_script($scope2_id, "a0");
+			_script($scope2_id, "a1");
 			_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 				d: uid,
 				_: $wi__input_rows__OR__input_label && _scope_with_id($scope1_id)
-			}), "a1");
+			}), "a2");
 		}, $scope1_id) });
 		$wi__input_rows__OR__input_label && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, "id", $scope0_id, "a", $wg__input_rows, $wg__input_rows);

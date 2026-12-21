@@ -5,7 +5,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 	_await($scope0_id, "#text/0", input.promise, (x) => {
 		const $scope1_id = _scope_id();
 		_html(`<p>${_text_mark($scope1_id, "#text/0", x, $wg__input_promise)}</p><span class=s></span>`);
-		_script($scope1_id, "__tests__/tags/show-await.marko_1", $wg__input_promise);
+		_script($scope1_id, "__tests__/tags/show-await.marko/effect#0", $wg__input_promise);
 		_write_if($scope0_reason, 0) && _scope($scope1_id, {}, "__tests__/tags/show-await.marko", "1:2");
 	}, $wg__input_promise);
 });
@@ -29,6 +29,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { p: _write_if($scope0_reason, 0) && p }, "__tests__/template.marko", 0, { p: "1:6" });
 }, 1);

@@ -7,7 +7,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 		value,
 		valueChange: _resume_scoped(function(next) {
 			value = next;
-		}, "__tests__/tags/child.marko_0/_return", $scope0_id)
+		}, "__tests__/tags/child.marko/fn/$_return#0", $scope0_id)
 	};
 	return $return;
 });
@@ -17,7 +17,7 @@ var runner_default = _template("__tests__/tags/runner/index.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<button${_attr_class(input.class)}>run</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/runner/index.marko_0");
+	_script($scope0_id, "__tests__/tags/runner/index.marko/effect#0");
 	_scope($scope0_id, { input }, "__tests__/tags/runner/index.marko", 0, { input: 0 });
 });
 
@@ -32,7 +32,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope1_id = _scope_id();
 			const $childScope = _peek_scope_id();
 			let { value, valueChange } = child_default({});
-			_var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_1_$pattern#5/var");
+			_var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/$pattern#1");
 			const $childScope2 = _peek_scope_id();
 			runner_default({
 				class: "first",
@@ -53,7 +53,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope2_id = _scope_id();
 			const $childScope3 = _peek_scope_id();
 			let { valueChange, value } = child_default({});
-			_var($scope2_id, "#scopeOffset/1", $childScope3, "__tests__/template.marko_2_$pattern2#5/var");
+			_var($scope2_id, "#scopeOffset/1", $childScope3, "__tests__/template.marko/var/$pattern2#2");
 			const $childScope4 = _peek_scope_id();
 			runner_default({
 				class: "last",
@@ -69,6 +69,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/2");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

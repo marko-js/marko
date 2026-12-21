@@ -13,7 +13,7 @@ const $template$1 = $template$2;
 const $walks$1 = /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D%l");
 const $wrap_content__n = /*@__PURE__*/ _closure_get("n/5", ($scope) => _text($scope["#text/0"], $scope._.n));
 const $wrap_content__setup = $wrap_content__n;
-const $wrap_content = /*@__PURE__*/ _content("__tests__/tags/card.marko_1*content", "<b> </b>", "D ", $wrap_content__setup);
+const $wrap_content = /*@__PURE__*/ _content("__tests__/tags/card.marko/content#0", "<b> </b>", "D ", $wrap_content__setup);
 const $n = /*@__PURE__*/ _let("n/4");
 const $input_n$1 = $n;
 function $setup$1($scope) {

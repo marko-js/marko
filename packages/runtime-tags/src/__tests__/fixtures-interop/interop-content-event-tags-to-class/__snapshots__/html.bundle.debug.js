@@ -33,12 +33,12 @@ var tags_mid_default = _template("__tests__/components/tags-mid.marko", (input) 
 	_html(`<button id=tags>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/2", _marko_template$1, { onChange: _resume_scoped(function() {
 		count++;
-	}, "__tests__/components/tags-mid.marko_0/onChange", $scope0_id) }, _content_resume("__tests__/components/tags-mid.marko_1*content", () => {
+	}, "__tests__/components/tags-mid.marko/fn/$onChange#0", $scope0_id) }, _content_resume("__tests__/components/tags-mid.marko/content#2", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("<span>deep body</span>");
 	}, $scope0_id));
-	_script($scope0_id, "__tests__/components/tags-mid.marko_0");
+	_script($scope0_id, "__tests__/components/tags-mid.marko/effect#1");
 	_scope($scope0_id, { count }, "__tests__/components/tags-mid.marko", 0, { count: "2:6" });
 });
 

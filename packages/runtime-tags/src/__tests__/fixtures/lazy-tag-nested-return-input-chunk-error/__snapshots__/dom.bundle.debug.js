@@ -12,14 +12,14 @@ function $setup$1($scope) {
 const $focus$1 = ($scope) => () => {
 	$focused($scope, +$scope.focused + 1);
 };
-_resumed["__tests__/tags/inner.marko_0/focus"] = $focus$1;
+_resumed["__tests__/tags/inner.marko/fn/$focus#0"] = $focus$1;
 var inner_default = /*@__PURE__*/ _template("__tests__/tags/inner.marko", $template$1, $walks$1, /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // child.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<span> </span><button class=focus>focus</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `0${_w0}&D l b`)($walks$1);
-const $focus = _var_resume("__tests__/child.marko_0_focus#7/var", /*@__PURE__*/ _const("focus"));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $focus = _var_resume("__tests__/child.marko/var/focus#0", /*@__PURE__*/ _const("focus"));
+const $setup__script = _script("__tests__/child.marko/effect#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	$scope.focus();
 }));
 function $setup($scope) {
@@ -37,8 +37,8 @@ const $walks = " b%c";
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 let $load_Child_tag_input_label = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_label.mjs"));
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_4*content", "<span class=err> </span>", "D ", 0, $catch_content__$params);
-const $placeholder_content = _content_resume("__tests__/template.marko_3*content", "loading");
+const $catch_content = _content_resume("__tests__/template.marko/content#2", "<span class=err> </span>", "D ", 0, $catch_content__$params);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#1", "loading");
 const $try_content__setup = ($scope) => {
 	$load_Child_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 	$load_Child_tag_input_label($scope["#childScope/1"], "x");
@@ -47,7 +47,7 @@ const $if_content__try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%/&", $try
 const $if_content__setup = $if_content__try;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $mounted = /*@__PURE__*/ _let("mounted/2", ($scope) => $if($scope, $scope.mounted ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$mounted($scope, true);
 }));
 function $setup($scope) {

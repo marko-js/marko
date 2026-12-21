@@ -28,11 +28,11 @@ var template_default = _template("a", (input) => {
 		_subscribe($mult__closures, _scope($scope1_id, {
 			b: item,
 			_: _scope_with_id($scope0_id)
-		}), "a0");
+		}), "a2");
 	}, $scope0_id) }));
 	list_default({ item: $item });
 	_html(`<button>Multiplier: ${_text_mark($scope0_id, "c", mult, 2)}</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: mult,
 		e: $mult__closures

@@ -8,7 +8,7 @@ var grand_child_default = _template("__tests__/grand-child.marko", (input) => {
 		const $scope1_id = _scope_id();
 		_html(`<span id=grand-await>${_escape(v)}</span>`);
 	}, 0);
-	_script($scope0_id, "__tests__/grand-child.marko_0");
+	_script($scope0_id, "__tests__/grand-child.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/grand-child.marko", 0, { n: "3:6" });
 });
 
@@ -26,10 +26,10 @@ var child_default = _template("__tests__/child.marko", (input) => {
 		_set_scope_reason(2);
 		const $childScope = _peek_scope_id();
 		$GrandChild_withLoadAssets({ value: count });
-		_subscribe($count__closures, _scope($scope1_id, { "#childScope/2": _existing_scope($childScope) }, "__tests__/child.marko", "6:2"), "__tests__/child.marko_1_count#0:6/subscribe", 0);
+		_subscribe($count__closures, _scope($scope1_id, { "#childScope/2": _existing_scope($childScope) }, "__tests__/child.marko", "6:2"), "__tests__/child.marko/subscribe/count#1", 0);
 		_resume_branch($scope1_id);
 	});
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		"ClosureScopes:count/7": $count__closures

@@ -7,7 +7,7 @@ const $count = /*@__PURE__*/ _let("count/9", ($scope) => {
 	_text_content($scope["#title/2"], `count ${_to_text($scope.count)}`);
 	_text($scope["#text/4"], $scope.count);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/5"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/5"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

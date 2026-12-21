@@ -8,7 +8,7 @@ var custom_tag_default = _template("__tests__/tags/custom-tag.marko", (input) =>
 		count: x,
 		name: input.name
 	});
-	_script($scope0_id, "__tests__/tags/custom-tag.marko_0");
+	_script($scope0_id, "__tests__/tags/custom-tag.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		input_name: input.name,
@@ -26,7 +26,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	custom_tag_default({
 		name: "hello",
-		content: _content_resume("__tests__/template.marko_1*content", ({ count, name }) => {
+		content: _content_resume("__tests__/template.marko/content#0", ({ count, name }) => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<div>Count (${_text_mark($scope1_id, "#text/0", name, _write_guard($scope1_reason, 2) * 2)}): ${_text_mark($scope1_id, "#text/1", count, _write_guard($scope1_reason, 1) * 2)}</div>`);

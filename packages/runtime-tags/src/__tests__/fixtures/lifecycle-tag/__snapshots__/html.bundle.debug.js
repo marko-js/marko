@@ -4,7 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let x = 0;
 	_html(`<div id=ref></div><button id=increment>Increment</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
-	_script($scope0_id, "__tests__/template.marko_0_x#1");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
+	_script($scope0_id, "__tests__/template.marko/effect/x#1");
 	_scope($scope0_id, { x }, "__tests__/template.marko", 0, { x: "1:6" });
 }, 1);

@@ -6,7 +6,7 @@ const $input_isInner = $isInner;
 const $inner = /*@__PURE__*/ _let("inner/7");
 const $input_inner = $inner;
 const $verified = /*@__PURE__*/ _let("verified/8", ($scope) => _text($scope["#text/1"], $scope.verified));
-const $setup__script = _script("__tests__/child-b.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child-b.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$verified($scope, String($scope.isInner($scope.inner)));
 }));
 function $setup($scope) {
@@ -27,7 +27,7 @@ const $input_isShared = $isShared;
 const $holder = /*@__PURE__*/ _let("holder/7");
 const $input_holder = $holder;
 const $verified = /*@__PURE__*/ _let("verified/8", ($scope) => _text($scope["#text/1"], $scope.verified));
-const $setup__script = _script("__tests__/child-s.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child-s.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$verified($scope, String($scope.isShared($scope.holder)));
 }));
 function $setup($scope) {
@@ -57,7 +57,7 @@ const $shared = /*@__PURE__*/ _let("shared/6", ($scope) => {
 });
 const $shared_inner = /*@__PURE__*/ _const("shared_inner", ($scope) => $load_ChildB_tag_input_inner($scope["#childScope/5"], $scope.shared_inner));
 const $count = /*@__PURE__*/ _let("count/8", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, $scope.count + Object.keys($scope.shared).length);
 }));
 function $setup($scope) {
@@ -73,8 +73,8 @@ const $isInner = ($scope) => function(o) {
 const $isShared = ($scope) => function(o) {
 	return o === $scope.shared;
 };
-_resumed["__tests__/template.marko_0/isInner"] = $isInner;
-_resumed["__tests__/template.marko_0/isShared"] = $isShared;
+_resumed["__tests__/template.marko/fn/$isInner#1"] = $isInner;
+_resumed["__tests__/template.marko/fn/$isShared#0"] = $isShared;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);
 
 // v:child-b.marko.setup.js

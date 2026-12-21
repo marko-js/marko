@@ -7,9 +7,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_await($scope0_id, "#text/1", Promise.resolve(n), (x) => {
 		const $scope1_id = _scope_id();
 		_html(`<p>${_text_mark($scope1_id, "#text/0", x)}</p>`);
-		_script($scope1_id, "__tests__/template.marko_1_x#2");
+		_script($scope1_id, "__tests__/template.marko/effect/x#1");
 		_scope($scope1_id, { x }, "__tests__/template.marko", "3:2", { x: "3:8" });
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/template.marko", 0, { n: "1:6" });
 }, 1);

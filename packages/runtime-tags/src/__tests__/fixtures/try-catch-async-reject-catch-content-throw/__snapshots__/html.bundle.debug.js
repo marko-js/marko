@@ -22,7 +22,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					return 0;
 				}
 			}, $scope2_id, "#text/0");
-			_subscribe($show__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "8:4"), "__tests__/template.marko_2_show#0:3/subscribe");
+			_subscribe($show__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "8:4"), "__tests__/template.marko/subscribe/show#1");
 		}, void 0, (err) => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
@@ -30,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_html(`<button>${_text_mark($scope4_id, "#text/1", n ? (() => {
 				throw new Error("from catch");
 			})() : err.message)}</button>${_el_mark($scope4_id, "#button/0")}`);
-			_script($scope4_id, "__tests__/template.marko_4");
+			_script($scope4_id, "__tests__/template.marko/effect#4");
 			_scope($scope4_id, {
 				err_message: err?.message,
 				n
@@ -38,16 +38,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				err_message: ["err.message", "15:13"],
 				n: "16:12"
 			});
-		}, 0, "__tests__/template.marko_4*content");
+		}, 0, "__tests__/template.marko/content#3");
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2");
 	}, void 0, (outer) => {
 		const $scope3_reason = _scope_reason();
 		const $scope3_id = _scope_id();
 		_html(`<p>outer caught ${_text_mark($scope3_id, "#text/0", outer.message, _write_guard($scope3_reason, 0) * 2)}</p>`);
 		_write_if($scope3_reason, 0) && _scope($scope3_id, {}, "__tests__/template.marko", "5:4");
-	}, 0, "__tests__/template.marko_3*content");
+	}, 0, "__tests__/template.marko/content#2");
 	_html(`<button class=toggle>${_text_mark($scope0_id, "#text/2", show)}</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		show,
 		"ClosureScopes:show/4": $show__closures

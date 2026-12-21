@@ -16,28 +16,28 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let x = 1;
 	const z = x;
 	_html(`<button class=x>${_text_mark($scope0_id, "#text/1", x)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	wrap_default({ content: _content("__tests__/template.marko_1*content", () => {
+	wrap_default({ content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
-		const $wrap_content__x2__closures = new Set();
+		const $wrap_content__x__closures = new Set();
 		let x = 10;
 		_html(`<button class=y></button>${_el_mark($scope1_id, "#button/0")}<em>${_text_mark($scope1_id, "#text/1", x)}</em>`);
-		wrap_default({ content: _content("__tests__/template.marko_2*content", () => {
+		wrap_default({ content: _content("__tests__/template.marko/content#6", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`<s>${_text_mark($scope2_id, "#text/0", x)}</s>`);
-			_subscribe($wrap_content__x2__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "10:4"), "__tests__/template.marko_2_x#1:3/subscribe");
+			_subscribe($wrap_content__x__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "10:4"), "__tests__/template.marko/subscribe/x#7");
 		}, $scope1_id) });
-		_script($scope1_id, "__tests__/template.marko_1_x#3");
-		_script($scope1_id, "__tests__/template.marko_1_x#0:3");
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect/x#2");
+		_script($scope1_id, "__tests__/template.marko/effect/x#3");
+		_script($scope1_id, "__tests__/template.marko/effect#4");
 		_subscribe($x__closures, _scope($scope1_id, {
 			x,
 			_: _scope_with_id($scope0_id),
-			"ClosureScopes:x/5": $wrap_content__x2__closures
-		}, "__tests__/template.marko", "4:2", { x: "5:8" }), "__tests__/template.marko_1_x#0:3/subscribe");
+			"ClosureScopes:x/5": $wrap_content__x__closures
+		}, "__tests__/template.marko", "4:2", { x: "5:8" }), "__tests__/template.marko/subscribe/x#5");
 	}, $scope0_id) });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		x,
 		"ClosureScopes:x/4": $x__closures

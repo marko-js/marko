@@ -8,14 +8,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		a,
 		aChange: _resume_scoped(function(v) {
 			a = v;
-		}, "__tests__/template.marko_0/state", $scope0_id),
+		}, "__tests__/template.marko/fn/$state#0", $scope0_id),
 		b,
 		bChange: _resume_scoped(function(v) {
 			b = v;
-		}, "__tests__/template.marko_0/state2", $scope0_id)
+		}, "__tests__/template.marko/fn/$state2#1", $scope0_id)
 	};
 	_html(`<div>${_text_mark($scope0_id, "#text/0", a)}|${_text_mark($scope0_id, "#text/1", b, 2)}</div><input${_attr_input_value($scope0_id, "#input/2", state.a, state.aChange)}>${_el_mark($scope0_id, "#input/2")}<input${_attr_input_value($scope0_id, "#input/3", state?.b, state?.bChange)}>${_el_mark($scope0_id, "#input/3")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#2");
 	_scope($scope0_id, {
 		a,
 		b,

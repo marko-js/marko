@@ -60,7 +60,7 @@ const $n = /*@__PURE__*/ _let("n/2", ($scope) => $dynamicTag($scope, $scope.n >=
 	p14: `v14-${$scope.n}`,
 	p15: `v15-${$scope.n}`
 })));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

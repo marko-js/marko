@@ -16,13 +16,13 @@ var template_default = _template("a", (input) => {
 		const $scope1_id = _scope_id();
 		_await($scope1_id, "a", resolveAfter("r", 1), (v) => {
 			const $scope3_id = _scope_id();
-			_script($scope3_id, "a0", 0);
+			_script($scope3_id, "a1", 0);
 		}, 0);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a1");
+	}, void 0, "a0");
 	log_effect_default({ id: "a" });
 	_try($scope0_id, "c", () => {
 		_scope_reason();

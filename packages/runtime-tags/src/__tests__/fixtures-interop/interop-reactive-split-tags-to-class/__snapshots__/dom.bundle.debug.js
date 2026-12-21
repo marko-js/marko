@@ -38,7 +38,7 @@ const $walks = " b%c";
 _resumed["__tests__/components/split-display/index.marko"] = _marko_template;
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $count = /*@__PURE__*/ _let("count/2", ($scope) => $dynamicTag($scope, _marko_template, ($_) => ({ value: $scope.count })));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

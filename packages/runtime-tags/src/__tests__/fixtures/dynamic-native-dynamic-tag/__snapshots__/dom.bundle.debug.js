@@ -1,12 +1,12 @@
 // template.marko
 const $template = "<!><!><button></button>";
 const $walks = "b%b b";
-const $tagName_content = _content_resume("__tests__/template.marko_1*content", "body content");
+const $tagName_content = _content_resume("__tests__/template.marko/content#1", "body content");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $tagName_content);
 const $tagName__OR__className = /*@__PURE__*/ _or(4, ($scope) => $dynamicTag($scope, $scope.tagName, ($_) => ({ class: $scope.className })));
 const $tagName = /*@__PURE__*/ _let("tagName/2", $tagName__OR__className);
 const $className = /*@__PURE__*/ _let("className/3", $tagName__OR__className);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$tagName($scope, $scope.tagName === "span" ? "div" : "span");
 }));
 function $setup($scope) {

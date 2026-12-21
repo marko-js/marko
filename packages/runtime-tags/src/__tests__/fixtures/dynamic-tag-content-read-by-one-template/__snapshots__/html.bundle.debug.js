@@ -21,12 +21,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let useB = true;
-	_dynamic_tag($scope0_id, "#text/0", useB ? b_default : a_default, { x: 1 }, _content("__tests__/template.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/0", useB ? b_default : a_default, { x: 1 }, _content("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("Hello");
 	}, $scope0_id));
 	_html(`<button></button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { useB }, "__tests__/template.marko", 0, { useB: "4:6" });
 }, 1);

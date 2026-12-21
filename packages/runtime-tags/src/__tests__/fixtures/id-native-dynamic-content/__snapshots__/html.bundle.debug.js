@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_items = _write_guard($scope0_reason, 0), $wi__input_items = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Body = { content: _content_resume("__tests__/template.marko_1*content", () => {
+	const Body = { content: _content_resume("__tests__/template.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		const uid = _id();

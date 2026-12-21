@@ -29,7 +29,7 @@ var shape_default = _template("c", (input) => {
 				_subscribe($s__closures, _subscribe($wi__input_b && $input_b__closures, _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
 					a: _existing_scope($childScope)
-				}), "c0", 0), "c1", 0);
+				}), "c2", 0), "c3", 0);
 				_resume_branch($scope2_id);
 				return 0;
 			}
@@ -41,8 +41,8 @@ var shape_default = _template("c", (input) => {
 		});
 	}, 0, $scope0_id, "a", $wg__input_obj__OR__input_sel, _write_guard($scope0_reason, 1));
 	_html(`<button></button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "c2");
-	_script($scope0_id, "c3");
+	_script($scope0_id, "c0");
+	_script($scope0_id, "c1");
 	_scope($scope0_id, {
 		f: _write_if($scope0_reason, 1) && input.sel,
 		g: input.b,

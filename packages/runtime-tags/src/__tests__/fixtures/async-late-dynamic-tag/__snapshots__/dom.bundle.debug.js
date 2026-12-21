@@ -20,24 +20,24 @@ const $await_content2__$params = ($scope, w) => _text($scope["#text/0"], w);
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<b> </b>", "D ");
 const $frame_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
-const $frame_content__input_q = /*@__PURE__*/ _closure_get("input_q/9", ($scope) => $frame_content__await_promise($scope, $scope._.input_q), 0, "__tests__/template.marko_2_input_q#0:7/subscribe");
+const $frame_content__input_q = /*@__PURE__*/ _closure_get("input_q/9", ($scope) => $frame_content__await_promise($scope, $scope._.input_q), 0, "__tests__/template.marko/subscribe/input_q#4");
 const $frame_content__setup = ($scope) => {
 	$frame_content__input_q($scope);
 	$await_content2($scope);
 };
-const $frame_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<!><!><!>", "b%", $frame_content__setup);
+const $frame_content = /*@__PURE__*/ _content("__tests__/template.marko/content#3", "<!><!><!>", "b%", $frame_content__setup);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<em> </em>", "D ");
 const $inputas_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
-const $inputas_content__input_p = /*@__PURE__*/ _closure_get("input_p/8", ($scope) => $inputas_content__await_promise($scope, $scope._.input_p), 0, "__tests__/template.marko_1_input_p#0:6/subscribe");
+const $inputas_content__input_p = /*@__PURE__*/ _closure_get("input_p/8", ($scope) => $inputas_content__await_promise($scope, $scope._.input_p), 0, "__tests__/template.marko/subscribe/input_p#2");
 const $inputas_content__setup = ($scope) => {
 	$inputas_content__input_p($scope);
 	$await_content($scope);
 };
-const $inputas_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<!><!><!>", "b%", $inputas_content__setup);
+const $inputas_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<!><!><!>", "b%", $inputas_content__setup);
 _content_closures_resume($inputas_content);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputas_content);
 const $input_as = ($scope, input_as) => $dynamicTag($scope, input_as, ($_) => ({ class: "box" }));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {}));
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {}));
 function $setup($scope) {
 	$setup$1($scope["#childScope/1"]);
 	$input_content($scope["#childScope/1"], $frame_content($scope));

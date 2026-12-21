@@ -3,13 +3,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_x = _write_guard($scope0_reason, 0), $wi__input_x = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_x__closures = new Set();
-	const E = { content: _content("__tests__/template.marko_1*content", () => {
+	const E = { content: _content("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<span>${_text_mark($scope1_id, "#text/0", input.x, $wg__input_x)}</span>`);
-		_subscribe($wi__input_x && $input_x__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2"), "__tests__/template.marko_1_input_x#0:4/subscribe", $wg__input_x);
+		_subscribe($wi__input_x && $input_x__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2"), "__tests__/template.marko/subscribe/input_x#2", $wg__input_x);
 	}, $scope0_id) };
-	const D = { content: _content("__tests__/template.marko_2*content", ({ on }) => {
+	const D = { content: _content("__tests__/template.marko/content#3", ({ on }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_if(() => {
@@ -27,7 +27,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	const $childScope = _peek_scope_id();
 	D.content({ on });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_x: input.x,
 		on,

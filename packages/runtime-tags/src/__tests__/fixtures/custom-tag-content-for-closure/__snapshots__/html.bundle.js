@@ -13,7 +13,7 @@ var menu_default = _template("b", (input) => {
 				if (input.content) {
 					const $scope2_id = _scope_id();
 					_dynamic_tag($scope2_id, "a", input.content, {}, 0, 0, $wg__input_content);
-					_subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", $wg__input_content);
+					_subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", $wg__input_content);
 					return 0;
 				}
 			}, $scope1_id, "a", $wg__input_content, $wg__input_content);
@@ -21,7 +21,7 @@ var menu_default = _template("b", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "c");
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: input.content,
 		g: open,

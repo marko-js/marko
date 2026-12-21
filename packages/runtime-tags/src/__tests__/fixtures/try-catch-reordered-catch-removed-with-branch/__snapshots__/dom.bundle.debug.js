@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<pre id=log></pre><button class=inc> </button><button class=hide></button><!><!>";
 const $walks = "b D l b%c";
-const $placeholder_content = _content_resume("__tests__/template.marko_7*content", "loading");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#4", "loading");
 const $await_content2__v = /*@__PURE__*/ _closure_get("v/7", ($scope) => _text($scope["#text/0"], $scope._._.v), ($scope) => $scope._._);
 const $await_content2__setup = $await_content2__v;
 const $await_content2__$params = ($scope, x) => _text($scope["#text/1"], x);
@@ -21,13 +21,13 @@ const $try_content__setup = ($scope) => {
 	$await_content($scope);
 	$try_content__await_promise($scope, resolveAfter(1, 1));
 };
-const $catch_content__count__script = _script("__tests__/template.marko_2_count#0:4", ($scope) => document.getElementById("log").textContent += "[" + $scope._._.count + "]");
+const $catch_content__count__script = _script("__tests__/template.marko/effect/count#2", ($scope) => document.getElementById("log").textContent += "[" + $scope._._.count + "]");
 const $catch_content__count = /*@__PURE__*/ _closure_get("count/6", ($scope) => {
 	_text($scope["#text/0"], $scope._._.count);
 	$catch_content__count__script($scope);
-}, ($scope) => $scope._._, "__tests__/template.marko_2_count#0:4/subscribe");
+}, ($scope) => $scope._._, "__tests__/template.marko/subscribe/count#3");
 const $catch_content__setup = $catch_content__count;
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "<span> </span>", "D ", $catch_content__setup);
+const $catch_content = _content_resume("__tests__/template.marko/content#1", "<span> </span>", "D ", $catch_content__setup);
 const $if_content__try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_content__setup, 0, $catch_content);
 const $if_content__setup = $if_content__try;
 const $count__closure = /*@__PURE__*/ _closure($catch_content__count);
@@ -37,7 +37,7 @@ const $count = /*@__PURE__*/ _let("count/4", ($scope) => {
 });
 const $if = /*@__PURE__*/ _if("#text/3", "<!><!><!>", "b%", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/5", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$count($scope, +$scope.count + 1);
 	});

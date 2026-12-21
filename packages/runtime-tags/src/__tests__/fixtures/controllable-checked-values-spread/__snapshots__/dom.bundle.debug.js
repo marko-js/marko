@@ -2,7 +2,7 @@
 const $template$1 = "<input>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $input__script = _script("__tests__/tags/checkbox.marko_0_input#2", ($scope) => _attrs_script($scope, "#input/0"));
+const $input__script = _script("__tests__/tags/checkbox.marko/effect/input#0", ($scope) => _attrs_script($scope, "#input/0"));
 const $input = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs($scope, "#input/0", {
 		type: "checkbox",
@@ -42,5 +42,5 @@ function $setup($scope) {
 	$checkedValueChange3($scope, $checkedValueChange2($scope));
 }
 const $checkedValueChange2 = ($scope) => (_new_checkedValue) => $checkedValue($scope, _new_checkedValue);
-_resumed["__tests__/template.marko_0/checkedValueChange2"] = $checkedValueChange2;
+_resumed["__tests__/template.marko/fn/$checkedValueChange2#0"] = $checkedValueChange2;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

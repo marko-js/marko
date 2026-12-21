@@ -1,13 +1,13 @@
 // tags/show-await.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $catch_content = _content_resume("__tests__/tags/show-await.marko_3*content", "<em>caught</em>");
-const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/6", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/show-await.marko_2_input_label#0:4/subscribe");
+const $catch_content = _content_resume("__tests__/tags/show-await.marko/content#2", "<em>caught</em>");
+const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/6", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/show-await.marko/subscribe/input_label#1");
 const $await_content__setup = $await_content__input_label;
 const $await_content__$params$1 = ($scope, x) => _text($scope["#text/1"], x);
 const $await_content$1 = /*@__PURE__*/ _await_content("#text/0", "<p><!>:<!></p>", "D%c%", $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params$1);
-const $try_content__input_promise = /*@__PURE__*/ _closure_get("input_promise/5", ($scope) => $try_content__await_promise($scope, $scope._.input_promise), 0, "__tests__/tags/show-await.marko_1_input_promise#0:3/subscribe");
+const $try_content__input_promise = /*@__PURE__*/ _closure_get("input_promise/5", ($scope) => $try_content__await_promise($scope, $scope._.input_promise), 0, "__tests__/tags/show-await.marko/subscribe/input_promise#0");
 const $try_content__setup = ($scope) => {
 	$try_content__input_promise($scope);
 	$await_content$1($scope);
@@ -30,7 +30,7 @@ const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&%c`)("b%c");
 const $await_content__$params = ($scope, x) => _text($scope["#text/0"], x);
 const $p = /*@__PURE__*/ _let("p/8", ($scope) => $input_promise$1($scope["#childScope/1"], $scope.p));
 const $input_promise = $p;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, Promise.resolve("swapped"));
 }));
 function $setup($scope) {

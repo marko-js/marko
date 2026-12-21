@@ -16,7 +16,7 @@ const $selected = /*@__PURE__*/ _let("selected/6", ($scope) => {
 	$rows__OR__selected($scope);
 	$for_content__selected($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$rows($scope, [{ id: 1 }, { id: 0 }]);
 	});

@@ -3,7 +3,7 @@ var label_view_default = _template("__tests__/tags/label-view.marko", (input) =>
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<output></output>${_el_mark($scope0_id, "#output/0")}`);
-	_script($scope0_id, "__tests__/tags/label-view.marko_0_input#2");
+	_script($scope0_id, "__tests__/tags/label-view.marko/effect/input#0");
 	_scope($scope0_id, { input }, "__tests__/tags/label-view.marko", 0, { input: 0 });
 });
 
@@ -11,8 +11,8 @@ var label_view_default = _template("__tests__/tags/label-view.marko", (input) =>
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_items = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
-	const up = _resume_scoped(() => "U" + input.title, "__tests__/template.marko_0/up", $scope0_id);
-	const low = _resume_scoped(() => "l" + input.title, "__tests__/template.marko_0/low", $scope0_id);
+	const up = _resume_scoped(() => "U" + input.title, "__tests__/template.marko/fn/$up#0", $scope0_id);
+	const low = _resume_scoped(() => "l" + input.title, "__tests__/template.marko/fn/$low#1", $scope0_id);
 	_for_of(input.items, (item) => {
 		const $scope1_id = _scope_id();
 		const $childScope = _peek_scope_id();

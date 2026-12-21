@@ -12,8 +12,8 @@ var tags_child_default = _template("__tests__/components/tags-child.marko", (inp
 	_html(`<button id=tags>${_text_mark($scope0_id, "#text/1", m)}</button>${_el_mark($scope0_id, "#button/0")}<div`);
 	_attrs_content(attrs, "#div/2", $scope0_id, "div");
 	_html(`</div>${_el_mark($scope0_id, "#div/2")}`);
-	_script($scope0_id, "__tests__/components/tags-child.marko_0_attrs#7");
-	_script($scope0_id, "__tests__/components/tags-child.marko_0");
+	_script($scope0_id, "__tests__/components/tags-child.marko/effect/attrs#0");
+	_script($scope0_id, "__tests__/components/tags-child.marko/effect#1");
 	_scope($scope0_id, {
 		input,
 		m

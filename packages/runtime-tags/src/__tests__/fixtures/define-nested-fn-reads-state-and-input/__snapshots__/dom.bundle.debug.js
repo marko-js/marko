@@ -12,7 +12,7 @@ const $Outer_content__$temp = ($scope, $temp2) => {
 	$Outer_content__fn($scope, $temp2.fn);
 	$Outer_content__label($scope, $temp2.label);
 };
-const $Inner_content__fn__script = _script("__tests__/template.marko_1_fn#4", ($scope) => _on($scope["#button/0"], "click", $scope.fn));
+const $Inner_content__fn__script = _script("__tests__/template.marko/effect/fn#2", ($scope) => _on($scope["#button/0"], "click", $scope.fn));
 const $Inner_content__fn = /*@__PURE__*/ _const("fn", $Inner_content__fn__script);
 const $Inner_content__label = ($scope, label) => _text($scope["#text/1"], label);
 const $Inner_content__$params = ($scope, $params2) => $Inner_content__$temp($scope, $params2[0]);
@@ -37,5 +37,5 @@ const $input = ($scope, input) => {
 const $fn = ($scope) => function() {
 	$n($scope, $scope.n + $scope.input_step);
 };
-_resumed["__tests__/template.marko_0/fn"] = $fn;
+_resumed["__tests__/template.marko/fn/$fn#0"] = $fn;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

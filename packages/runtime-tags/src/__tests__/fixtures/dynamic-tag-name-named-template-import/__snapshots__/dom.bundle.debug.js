@@ -10,7 +10,7 @@ var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $templat
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<!><!><!><!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&%b%b%c`)("D l");
-const $wrapper_content = _content_resume("__tests__/template.marko_1*content", "body");
+const $wrapper_content = _content_resume("__tests__/template.marko/content#0", "body");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1", $wrapper_content);
 function $setup($scope) {
 	$input_title($scope["#childScope/0"], "default");

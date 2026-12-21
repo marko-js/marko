@@ -5,7 +5,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	let data = input.data;
 	let verified = "?";
 	_html(`<button class=child>child:${_text_mark($scope0_id, "#text/1", verified, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, {
 		input,
 		data
@@ -27,9 +27,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		data: shared,
 		report: _resume_scoped(function(o) {
 			return o === shared;
-		}, "__tests__/template.marko_0/report", $scope0_id)
+		}, "__tests__/template.marko/fn/$report#0", $scope0_id)
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		shared,
 		count

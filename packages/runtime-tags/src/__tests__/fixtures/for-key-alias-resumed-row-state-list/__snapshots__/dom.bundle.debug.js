@@ -8,7 +8,7 @@ const $for_content__setup = $for_content__show;
 const $show = /*@__PURE__*/ _let("show/3", $for_content__show);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<!><!><!>", "b%", $for_content__setup);
 const $items = /*@__PURE__*/ _let("items/4", ($scope) => $for($scope, [$scope.items]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$show($scope, !$scope.show);
 	});

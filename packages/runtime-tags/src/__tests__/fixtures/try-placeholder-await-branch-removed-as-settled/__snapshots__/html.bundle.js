@@ -17,19 +17,19 @@ var template_default = _template("a", (input) => {
 					_html(_text_mark($scope4_id, "a", value));
 					_scope($scope4_id, {});
 				});
-				_subscribe($promise__closures, _scope($scope2_id, {}), "a0", 0);
+				_subscribe($promise__closures, _scope($scope2_id, {}), "a3", 0);
 				return 0;
 			}
 		}, $scope1_id, "a");
 		_html("<div>settled</div>");
-		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1");
+		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("LOADING");
-	}, void 0, "a2");
-	_script($scope0_id, "a3");
-	_script($scope0_id, "a4");
+	}, void 0, "a4");
+	_script($scope0_id, "a0");
+	_script($scope0_id, "a1");
 	_scope($scope0_id, {
 		d: promise,
 		f: $promise__closures,

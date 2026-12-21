@@ -2,7 +2,7 @@
 const $template = "<!><html><head><!></head><body><!></body></html>";
 const $walks = "bE%lD%m";
 const $for_content__$params = ($scope, href) => _attr($scope["#link/0"], "href", href);
-const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope._, false);
 }));
 const $if_content__setup = $if_content__setup__script;

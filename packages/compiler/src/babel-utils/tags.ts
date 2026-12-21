@@ -352,72 +352,37 @@ function resolveMarkoFile(
   }
 }
 
-const idCache = new WeakMap<
-  string[],
-  Map<string, { id: string; children: Map<string, number> }>
->();
+const idCache = new WeakMap<string[], Map<string, string>>();
+
 // Percent-encode only what is unsafe in string, URL or filesystem contexts;
-// `%` always encodes so the encoding stays reversible (custom ids too).
+// `%` always encodes so the encoding stays reversible.
 const unsafeTemplateIdCharReg = /[\u0000-\u0020\u007f-\uffff"%\\`<>;,]/g;
 const normalizeTemplateId = (id: string) =>
   id.replace(
     unsafeTemplateIdCharReg,
     (ch) => "%" + ch.charCodeAt(0).toString(16),
   );
-export function getTemplateId(
-  opts: Config | boolean,
-  request: string,
-  child?: string,
-) {
-  // Callers that predate the config pass `optimize` alone, and a boolean has
-  // none of the config's fields.
-  const config = opts as Config;
-  if (!child && config.getTemplateId) {
-    return normalizeTemplateId(config.getTemplateId(request));
-  }
 
-  const id = normalizeTemplateId(relative(root, request));
-
-  if (config.optimize) {
-    const { optimizeKnownTemplates } = config;
-    const knownTemplatesSize = optimizeKnownTemplates?.length || 0;
-    if (knownTemplatesSize) {
-      let lookup = idCache.get(optimizeKnownTemplates!);
-      if (!lookup) {
-        lookup = new Map();
-        idCache.set(optimizeKnownTemplates!, lookup);
-        for (let i = 0; i < knownTemplatesSize; i++) {
-          lookup.set(optimizeKnownTemplates![i], {
-            id: encodeTemplateId(i, 54),
-            children: new Map(),
-          });
-        }
-      }
-      let registered = lookup.get(request);
-      if (registered) {
-        if (child) {
-          // Numbered in request order, so the html and dom compiles must share
-          // one `optimizeKnownTemplates` array (as `@marko/vite` does) to agree.
-          let childId = registered.children.get(child);
-          if (childId === undefined) {
-            childId = registered.children.size;
-            registered.children.set(child, childId);
-          }
-          return registered.id + childId;
-        }
-        return registered.id;
+export function getTemplateId(config: Config, request: string, index?: number) {
+  const { optimize, optimizeKnownTemplates: known } = config;
+  if (optimize && known) {
+    let ids = idCache.get(known);
+    if (!ids) {
+      idCache.set(known, (ids = new Map()));
+      for (let i = 0; i < known.length; i++) {
+        ids.set(known[i], encodeTemplateId(i, 54));
       }
     }
-
-    const hash = new Hash().update(id);
-    if (child) {
-      hash.update(child);
-    }
-
-    return encodeTemplateId(hash.digest());
+    const id = ids.get(request);
+    if (id !== undefined) return index === undefined ? id : id + index;
   }
 
-  return id + (child ? `_${child}` : "");
+  const path = normalizeTemplateId(relative(root, request));
+  if (!optimize) return index === undefined ? path : path + "_" + index;
+
+  // Normalized paths never contain a literal NUL.
+  const key = index === undefined ? path : path + "\0" + index;
+  return encodeTemplateId(new Hash().update(key).digest());
 }
 
 export function resolveTagImport(path: t.NodePath, request: string) {
@@ -471,14 +436,12 @@ function createNewFileOpts(opts: FileOpts, filename: string) {
   };
 }
 
-function encodeTemplateId(id: number, base = 64) {
+// Known ids reserve digits for indexes. All ids reserve a leading underscore.
+function encodeTemplateId(n: number, base = 64) {
   const c = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ$_0123456789";
-  let n = id;
-  let r = c[n % 53]; // Avoids chars that cannot start a property name and _ (reserved).
+  let r = c[n % 53];
   n = Math.floor(n / 53);
 
-  // At most 7 characters. Known template ids pass base 54 (no digits), so one
-  // plus a decimal child index never equals another id.
   for (let i = 6; n > 0 && i--; n = Math.floor(n / base)) {
     r += c[n % base];
   }

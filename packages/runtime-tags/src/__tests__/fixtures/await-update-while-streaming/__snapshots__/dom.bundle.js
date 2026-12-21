@@ -1,13 +1,13 @@
 // template.marko
 const $await_content__$params = ($scope, v) => _text($scope.a, v);
-const $placeholder_content = _content("a1", "loading");
+const $placeholder_content = _content("a2", "loading");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise(0, $await_content__$params);
-const $try_content__value = /*@__PURE__*/ _closure_get(4, ($scope) => $try_content__await_promise($scope, resolveAfter($scope._.d, 1)), 0, "a0");
+const $try_content__value = /*@__PURE__*/ _closure_get(4, ($scope) => $try_content__await_promise($scope, resolveAfter($scope._.d, 1)), 0, "a1");
 const $value__closure = /*@__PURE__*/ _closure($try_content__value);
 const $value = /*@__PURE__*/ _let(3, ($scope) => {
 	_text($scope.b, $scope.d);
 	$value__closure($scope);
 });
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$value($scope, +$scope.d + 1);
 }));

@@ -11,7 +11,7 @@ const $else_content__setup = ($scope) => $else_content__getLabel($scope, $getLab
 const $if = /*@__PURE__*/ _if("#text/1", "<span>a</span>", 0, 0, 0, 0, $else_content__setup);
 const $a = /*@__PURE__*/ _let("a/4", ($scope) => $if($scope, $scope.a ? 0 : 1));
 const $label = /*@__PURE__*/ _let("label/5", ($scope) => _text($scope["#text/3"], $scope.label));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$a($scope, !$scope.a);
 	});
@@ -27,5 +27,5 @@ function $setup($scope) {
 function $getLabel() {
 	return "b";
 }
-_resumed["__tests__/template.marko_2/getLabel"] = $getLabel;
+_resumed["__tests__/template.marko/fn/$getLabel#0"] = $getLabel;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

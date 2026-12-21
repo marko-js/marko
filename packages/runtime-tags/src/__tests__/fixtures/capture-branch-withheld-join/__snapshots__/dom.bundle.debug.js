@@ -2,7 +2,7 @@
 const $template$2 = "<output></output>";
 const $walks$2 = " b";
 const $setup$2 = ($_) => {};
-const $get__script = _script("__tests__/tags/reader.marko_0_get#3", ($scope) => _debug_el_read($scope["#output/0"]).textContent = $scope.get());
+const $get__script = _script("__tests__/tags/reader.marko/effect/get#0", ($scope) => _debug_el_read($scope["#output/0"]).textContent = $scope.get());
 const $get$1 = /*@__PURE__*/ _const("get", $get__script);
 const $input$2 = ($scope, input) => $get$1($scope, input.get);
 var reader_default = /*@__PURE__*/ _template("__tests__/tags/reader.marko", $template$2, " b", 0, $input$2);
@@ -12,7 +12,7 @@ const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
 const $frag_content__input_a__OR__c = /*@__PURE__*/ _or(2, ($scope) => _text($scope["#text/0"], $scope._._.input_a + $scope._.c));
-const $frag_content__input_a = /*@__PURE__*/ _closure_get("input_a/8", $frag_content__input_a__OR__c, ($scope) => $scope._._, "__tests__/tags/child.marko_2_input_a#0:5/subscribe");
+const $frag_content__input_a = /*@__PURE__*/ _closure_get("input_a/8", $frag_content__input_a__OR__c, ($scope) => $scope._._, "__tests__/tags/child.marko/subscribe/input_a#2");
 const $frag_content__setup = ($scope) => {
 	$frag_content__input_a($scope);
 	$frag_content__c($scope);
@@ -20,8 +20,8 @@ const $frag_content__setup = ($scope) => {
 const $frag_content__c = /*@__PURE__*/ _closure_get("c/10", ($scope) => {
 	_text($scope["#text/1"], $scope._.c);
 	$frag_content__input_a__OR__c($scope);
-}, 0, "__tests__/tags/child.marko_2_c#1:2/subscribe");
-const $frag_content = _content_resume("__tests__/tags/child.marko_2*content", "<em> </em><i> </i>", "D lD ", $frag_content__setup);
+}, 0, "__tests__/tags/child.marko/subscribe/c#3");
+const $frag_content = _content_resume("__tests__/tags/child.marko/content#1", "<em> </em><i> </i>", "D lD ", $frag_content__setup);
 const $if_content__c__closure = /*@__PURE__*/ _closure($frag_content__c);
 const $if_content__c = /*@__PURE__*/ _const("c", ($scope) => {
 	$get$1($scope["#childScope/1"], $get($scope));
@@ -52,7 +52,7 @@ const $input_mode = /*@__PURE__*/ _const("input_mode", $if_content__input_mode);
 const $get = ($scope) => function() {
 	return $scope.c;
 };
-_resumed["__tests__/tags/child.marko_1/get"] = $get;
+_resumed["__tests__/tags/child.marko/fn/$get#0"] = $get;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$1, "b%c", 0, $input$1);
 
 // template.marko
@@ -63,7 +63,7 @@ const $m = /*@__PURE__*/ _let("m/10", ($scope) => {
 	$input_mode($scope["#childScope/0"], $scope.m);
 	$input_mode($scope["#childScope/1"], $scope.m);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/2"], "click", function() {
 		$n($scope, +$scope.n + 1);
 	});

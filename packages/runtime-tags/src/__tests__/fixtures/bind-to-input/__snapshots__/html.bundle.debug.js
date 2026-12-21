@@ -6,7 +6,7 @@ var counter_default = _template("__tests__/tags/counter.marko", (input) => {
 	_html(`<button${_attr("id", input.id)}${_attr("data-internal", x)}>`);
 	_dynamic_tag($scope0_id, "#text/1", input.content, {}, 0, 0, _write_guard($scope0_reason, 0));
 	_html(`</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/counter.marko_0");
+	_script($scope0_id, "__tests__/tags/counter.marko/effect#0");
 	_scope($scope0_id, {
 		$countChange: _write_if($scope0_reason, 2) && input.countChange,
 		count: _write_if($scope0_reason, 1) && input.count,
@@ -30,13 +30,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	counter_default({
 		count: x,
-		countChange: _resume_scoped((_new_x) => x = _new_x, "__tests__/template.marko_0/countChange", $scope0_id),
+		countChange: _resume_scoped((_new_x) => x = _new_x, "__tests__/template.marko/fn/$countChange#0", $scope0_id),
 		id: "controlled",
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(_text_mark($scope1_id, "#text/0", x));
-			_subscribe($x__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2"), "__tests__/template.marko_1_x#0:2/subscribe");
+			_subscribe($x__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2"), "__tests__/template.marko/subscribe/x#2");
 		}, $scope0_id)
 	});
 	_set_scope_reason(32);
@@ -44,14 +44,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	counter_default({
 		count: x,
 		id: "uncontrolled",
-		content: _content("__tests__/template.marko_2*content", () => {
+		content: _content("__tests__/template.marko/content#3", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(_text_mark($scope2_id, "#text/0", x));
 			_subscribe($x__closures, _scope($scope2_id, {
 				_: _scope_with_id($scope0_id),
 				"ClosureSignalIndex:x/3": 1
-			}, "__tests__/template.marko", "4:2"), "__tests__/template.marko_2_x#0:2/subscribe");
+			}, "__tests__/template.marko", "4:2"), "__tests__/template.marko/subscribe/x#4");
 		}, $scope0_id)
 	});
 	_scope($scope0_id, {

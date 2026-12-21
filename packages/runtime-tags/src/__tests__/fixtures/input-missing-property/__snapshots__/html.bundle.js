@@ -4,7 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button>${_text_mark($scope0_id, "b", count)}</button>${_el_mark($scope0_id, "a")}`);
-	const Child = { content: _content("a0", (input) => {
+	const Child = { content: _content("a1", (input) => {
 		const $scope1_id = _scope_id();
 		let $Child_content__input_name__closures;
 		_scope_reason();
@@ -26,7 +26,7 @@ var template_default = _template("a", (input) => {
 	_set_scope_reason(10);
 	const $childScope = _peek_scope_id();
 	Child.content({ count });
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: count,
 		c: _existing_scope($childScope)

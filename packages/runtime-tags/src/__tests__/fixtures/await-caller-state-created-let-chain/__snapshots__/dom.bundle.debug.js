@@ -8,7 +8,7 @@ const $o = /*@__PURE__*/ _let("o/6", ($scope) => $o_label($scope, $scope.o?.labe
 const $a = /*@__PURE__*/ _let("a/5", ($scope) => $o($scope, { label: $scope.a }));
 const $input_label = $a;
 const $o_label = /*@__PURE__*/ _const("o_label", ($scope) => _text($scope["#text/0"], $scope.o_label));
-const $setup__script$1 = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	console.log($scope.o_label);
 }));
 const $setup$2 = $setup__script$1;
@@ -44,7 +44,7 @@ const $setup$1 = $await_content;
 const $input_promise$1 = $await_promise;
 const $input$1 = ($scope, input) => $input_promise$1($scope, input.promise);
 const $valueChange = ($scope) => (_new_c) => $await_content__c($scope, _new_c);
-_resumed["__tests__/tags/show-await.marko_1/valueChange"] = $valueChange;
+_resumed["__tests__/tags/show-await.marko/fn/$valueChange#0"] = $valueChange;
 var show_await_default = /*@__PURE__*/ _template("__tests__/tags/show-await.marko", $template$1, "b%c", $setup$1, $input$1);
 
 // template.marko
@@ -57,7 +57,7 @@ const $if_content__setup = ($scope) => {
 };
 const $p = /*@__PURE__*/ _let("p/6", $if_content__p);
 const $input_promise = $p;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, Promise.resolve("swapped"));
 }));
 const $setup = $setup__script;

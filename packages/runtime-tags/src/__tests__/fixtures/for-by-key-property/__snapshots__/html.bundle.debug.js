@@ -12,7 +12,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_html(`<span>${_escape(row.id.length)}</span>`);
 		}
 		_html(`</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#0");
 		_scope($scope1_id, {}, "__tests__/template.marko", "2:2");
 	}, "id", $scope0_id, "#text/0", 1, 1, 0, 0, 1);
 	_scope($scope0_id, { rows }, "__tests__/template.marko", 0, { rows: "1:6" });

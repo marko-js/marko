@@ -10,17 +10,17 @@ var host_default = _template("b", (input) => {
 		if (input.show) {
 			const $scope2_id = _scope_id();
 			$input_label__closures ||= /* @__PURE__ */ new Set();
-			_dynamic_tag($scope2_id, "a", input.native ? "section" : input.wrap, {}, _content_resume("b0", () => {
+			_dynamic_tag($scope2_id, "a", input.native ? "section" : input.wrap, {}, _content_resume("b1", () => {
 				const $scope3_id = _scope_id();
 				_scope_reason();
 				_html(`<i>${_text_mark($scope3_id, "a", input.label, $wg__input_label)}</i>`);
-				$wi__input_wrap__OR__input_show__OR__input_native__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), "b1", $wg__input_label);
+				$wi__input_wrap__OR__input_show__OR__input_native__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), "b2", $wg__input_label);
 			}, $scope2_id, ($scope) => [{ i: input.label }, { _: $scope($scope0_id) }]), 0, _write_guard($scope0_reason, 1));
 			$wi__input_wrap__OR__input_show__OR__input_native__OR__input_label && _scope($scope2_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
 	}, $scope0_id, "c", _write_guard($scope0_reason, 2), _write_guard($scope0_reason, 5));
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: input.wrap,
 		h: _write_if($scope0_reason, 0) && input.native,
@@ -41,7 +41,7 @@ var template_default = _template("a", (input) => {
 		show: input.show,
 		native: input.native,
 		label: input.label,
-		wrap: attrTag({ content: _content_resume("a1", ({ content }) => {
+		wrap: attrTag({ content: _content_resume("a0", ({ content }) => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			let open = true;
@@ -54,7 +54,7 @@ var template_default = _template("a", (input) => {
 					return 0;
 				}
 			}, $scope1_id, "b");
-			_script($scope1_id, "a0");
+			_script($scope1_id, "a1");
 			_scope($scope1_id, {
 				e: content,
 				f: open

@@ -28,7 +28,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", $wg__input_right, $wg__input_right);
-	const Repeat = { content: _content("__tests__/template.marko_1*content", () => {
+	const Repeat = { content: _content("__tests__/template.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_if(() => {
@@ -39,7 +39,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "#text/0", $wg__input_right, $wg__input_right);
-		$wi__input_right && _subscribe($input_right__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2"), "__tests__/template.marko_1_input_right#0:7/subscribe", $wg__input_right);
+		$wi__input_right && _subscribe($input_right__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2"), "__tests__/template.marko/subscribe/input_right#1", $wg__input_right);
 	}, $scope0_id) };
 	Repeat.content({});
 	Repeat.content({});

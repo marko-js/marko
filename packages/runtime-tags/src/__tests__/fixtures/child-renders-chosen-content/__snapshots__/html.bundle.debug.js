@@ -16,13 +16,13 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_a = _write_if($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const A = { content: _content_resume("__tests__/template.marko_1*content", ({ label }) => {
+	const A = { content: _content_resume("__tests__/template.marko/content#0", ({ label }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<em>${_text_mark($scope1_id, "#text/0", label, _write_guard($scope1_reason, 0))}</em>`);
 		_write_if($scope1_reason, 0) && _scope($scope1_id, {}, "__tests__/template.marko", "1:2");
 	}, $scope0_id) };
-	const B = { content: _content_resume("__tests__/template.marko_2*content", ({ label }) => {
+	const B = { content: _content_resume("__tests__/template.marko/content#1", ({ label }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_html(`<b>${_text_mark($scope2_id, "#text/0", label, _write_guard($scope2_reason, 0))}</b>`);

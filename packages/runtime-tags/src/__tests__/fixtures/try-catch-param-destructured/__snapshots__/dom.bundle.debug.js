@@ -3,7 +3,7 @@ const $template = "<!><!><!>";
 const $walks = "b%c";
 const $await_content__$params = ($scope, value) => _text($scope["#text/0"], value);
 const $catch_content__$params = ($scope, $temp) => _text($scope["#text/0"], $temp.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "<b> </b>", "D ", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", "<b> </b>", "D ", 0, $catch_content__$params);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", " ", " ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $try_content__setup = ($scope) => {

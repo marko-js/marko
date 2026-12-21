@@ -1,8 +1,4 @@
-import {
-  getFile,
-  getTemplateId,
-  resolveRelativePath,
-} from "@marko/compiler/babel-utils";
+import { getFile, resolveRelativePath } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
 import { getIdError } from "../../../common/errors";
@@ -217,7 +213,7 @@ export default {
 
         if (isServerEntry) {
           const relativeImport = resolveRelativePath(entryFile, filename);
-          const templateId = getTemplateId(markoOpts, filename);
+          const templateId = entryFile.metadata.marko.id;
           const pageAssetArgs = [
             t.identifier("template"),
             t.identifier("flush"),

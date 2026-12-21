@@ -4,6 +4,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let d = "y";
 	_html(`<button>b</button>${_el_mark($scope0_id, "#button/0")}<textarea>${_textarea_value(`a-${d}-b`)}</textarea>${_el_mark($scope0_id, "#textarea/1")}<div${_attr("id", `id-${d}`)}${_attr("data-x", `${d}`)}>t-${_text_mark($scope0_id, "#text/3", `${d}`, 2)}-z</div>${_el_mark($scope0_id, "#div/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { d }, "__tests__/template.marko", 0, { d: "1:6" });
 }, 1);

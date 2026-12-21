@@ -12,14 +12,14 @@ function $setup$1($scope) {
 const $focus$1 = ($scope) => () => {
 	$focused($scope, +$scope.focused + 1);
 };
-_resumed["__tests__/tags/inner.marko_0/focus"] = $focus$1;
+_resumed["__tests__/tags/inner.marko/fn/$focus#0"] = $focus$1;
 var inner_default = /*@__PURE__*/ _template("__tests__/tags/inner.marko", $template$1, $walks$1, /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // child.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<span> </span><button class=focus>focus</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `0${_w0}&D l b`)($walks$1);
-const $focus = _var_resume("__tests__/child.marko_0_focus#7/var", /*@__PURE__*/ _const("focus"));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $focus = _var_resume("__tests__/child.marko/var/focus#0", /*@__PURE__*/ _const("focus"));
+const $setup__script = _script("__tests__/child.marko/effect#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	$scope.focus();
 }));
 function $setup($scope) {
@@ -44,7 +44,7 @@ const $if_content__setup = ($scope) => {
 const $if = /*@__PURE__*/ _if("#text/2", "<!><!><!>", "b%/&", $if_content__setup);
 const $mounted = /*@__PURE__*/ _let("mounted/3", ($scope) => $if($scope, $scope.mounted ? 0 : 1));
 const $n = /*@__PURE__*/ _let("n/4", $if_content__n);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$mounted($scope, true);
 	});

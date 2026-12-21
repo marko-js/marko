@@ -5,6 +5,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let index = -1;
 	let user = index !== -1 && { id: index };
 	_html(`<div>${_escape(user?.id)}</div><button>Update</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { index }, "__tests__/template.marko", 0, { index: "1:5" });
 }, 1);

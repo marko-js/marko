@@ -7,10 +7,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		let b = x;
 		let a = {
 			v: b,
-			self: _resume_scoped(() => a, "__tests__/template.marko_1/a", $scope1_id)
+			self: _resume_scoped(() => a, "__tests__/template.marko/fn/$a#0", $scope1_id)
 		};
 		_html(`<p>${_escape(b)}</p><button>log</button>${_el_mark($scope1_id, "#button/1")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_scope($scope1_id, { a }, "__tests__/template.marko", "1:2", { a: "3:8" });
 	});
 }, 1);

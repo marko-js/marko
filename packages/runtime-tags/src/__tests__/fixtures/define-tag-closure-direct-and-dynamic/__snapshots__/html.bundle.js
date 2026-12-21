@@ -4,7 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let show = true;
 	const attrs = { class: "a" };
-	const Box = { content: _content_resume("a0", () => {
+	const Box = { content: _content_resume("a1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<div${_attr_class(attrs.class)}></div>`);
@@ -20,7 +20,7 @@ var template_default = _template("a", (input) => {
 		}
 	}, $scope0_id, "b", 1, 1, 0, 0, 1);
 	_dynamic_tag($scope0_id, "c", Box, {});
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: show,
 		f: attrs.class,

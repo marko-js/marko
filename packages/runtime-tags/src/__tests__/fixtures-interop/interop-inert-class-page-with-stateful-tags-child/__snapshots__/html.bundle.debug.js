@@ -5,7 +5,7 @@ var tags_counter_default = _template("__tests__/components/tags-counter.marko", 
 	const $scope0_id = _scope_id();
 	let n = 0;
 	_html(`<button id=counter>${_text_mark($scope0_id, "#text/1", n)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/components/tags-counter.marko_0");
+	_script($scope0_id, "__tests__/components/tags-counter.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/components/tags-counter.marko", 0, { n: "1:6" });
 });
 

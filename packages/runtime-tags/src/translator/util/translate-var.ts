@@ -153,13 +153,6 @@ export function addImplicitPatternKeys(pattern: t.NodePath<any>) {
   });
 }
 
-export function isTagVarAssigned(tag: t.NodePath<t.MarkoTag>) {
-  return !!(
-    tag.node.var!.type === "Identifier" &&
-    tag.scope.getBinding(tag.node.var.name)?.constantViolations.length
-  );
-}
-
 // An assignment to a tag variable, which the child's `<return>` receives.
 export function buildVarChange(
   target: t.Expression,

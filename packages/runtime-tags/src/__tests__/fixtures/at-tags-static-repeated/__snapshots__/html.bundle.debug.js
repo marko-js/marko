@@ -14,11 +14,11 @@ var list_default = _template("__tests__/tags/list/index.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	list_default({ item: attrTags(attrTag({ content: _content("__tests__/template.marko_1*content", () => {
+	list_default({ item: attrTags(attrTag({ content: _content("__tests__/template.marko/content#0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html("Hello");
-	}, $scope0_id) }), { content: _content("__tests__/template.marko_2*content", () => {
+	}, $scope0_id) }), { content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("Again");

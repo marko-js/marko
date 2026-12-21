@@ -22,20 +22,20 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_scope_reason();
 					const $scope7_id = _scope_id();
 					_html("inner loading");
-				}, void 0, "__tests__/template.marko_7*content");
-				_script($scope5_id, "__tests__/template.marko_5", 0);
+				}, void 0, "__tests__/template.marko/content#3");
+				_script($scope5_id, "__tests__/template.marko/effect#2", 0);
 			}, 0);
 		}, void 0, (err) => {
 			const $scope4_reason = _scope_reason();
 			const $scope4_id = _scope_id();
 			_html(`caught ${_text_mark($scope4_id, "#text/0", err.message, _write_guard($scope4_reason, 0) * 2)}`);
 			_write_if($scope4_reason, 0) && _scope($scope4_id, {}, "__tests__/template.marko", "14:6");
-		}, 0, "__tests__/template.marko_4*content");
+		}, 0, "__tests__/template.marko/content#1");
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#0");
 	_await($scope0_id, "#text/1", resolveAfter("done", 2), (done) => {
 		const $scope9_id = _scope_id();
 		_html(_escape(done));

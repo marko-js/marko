@@ -56,6 +56,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope($scope5_id, {}, "__tests__/template.marko", "33:6");
 	}, getMissingBy(), $scope0_id, "#div/4", 1, 1, 1, "</div>");
 	_html(`<button>Rotate</button>${_el_mark($scope0_id, "#button/5")}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { items }, "__tests__/template.marko", 0, { items: "14:8" });
 }, 1);

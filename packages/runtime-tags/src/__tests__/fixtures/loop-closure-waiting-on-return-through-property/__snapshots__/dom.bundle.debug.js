@@ -24,7 +24,7 @@ const $other = /*@__PURE__*/ _let("other/5", ($scope) => {
 	$input_y($scope["#childScope/0"], $scope.other);
 	$for_content__other($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	$count($scope, +$scope.count + 1);
 	$other($scope, +$scope.other + 1);
 }));
@@ -35,6 +35,6 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 const $o = ($scope, o) => $for($scope, [o.list]);
-const $r = _var_resume("__tests__/template.marko_0_r#6/var", ($scope, r) => $o($scope, { ...r }));
+const $r = _var_resume("__tests__/template.marko/var/r#0", ($scope, r) => $o($scope, { ...r }));
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/2", "<p> </p>", "D ", $for_content__setup, $for_content__$params);
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

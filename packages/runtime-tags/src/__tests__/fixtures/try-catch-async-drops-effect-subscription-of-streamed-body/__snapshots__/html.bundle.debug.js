@@ -24,16 +24,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_scope_reason();
 					const $scope7_id = _scope_id();
 					_html("inner loading");
-				}, void 0, "__tests__/template.marko_7*content");
-				_script($scope3_id, "__tests__/template.marko_3_show#0:3", 0);
-				_subscribe($show__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "7:6"), "__tests__/template.marko_3_show#0:3/subscribe", 0);
+				}, void 0, "__tests__/template.marko/content#5");
+				_script($scope3_id, "__tests__/template.marko/effect/show#1", 0);
+				_subscribe($show__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "7:6"), "__tests__/template.marko/subscribe/show#2", 0);
 				_resume_branch($scope3_id);
 			}, void 0, (err) => {
 				const $scope5_reason = _scope_reason();
 				const $scope5_id = _scope_id();
 				_html(`caught ${_text_mark($scope5_id, "#text/0", err.message, _write_guard($scope5_reason, 0) * 2)}`);
 				_write_if($scope5_reason, 0) && _scope($scope5_id, {}, "__tests__/template.marko", "15:8");
-			}, 0, "__tests__/template.marko_5*content");
+			}, 0, "__tests__/template.marko/content#4");
 			_scope($scope2_id, {}, "__tests__/template.marko", "6:4");
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2");
@@ -41,9 +41,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_4*content");
+	}, void 0, "__tests__/template.marko/content#3");
 	_html(`<button class=toggle>${_text_mark($scope0_id, "#text/2", show)}</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		show,
 		"ClosureScopes:show/4": $show__closures

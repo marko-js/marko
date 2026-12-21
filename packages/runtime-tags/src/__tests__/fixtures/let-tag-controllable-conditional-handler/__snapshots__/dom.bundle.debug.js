@@ -7,7 +7,7 @@ const $input_on = ($scope, input_on) => {
 	$a($scope, 1, input_on ? "log" : "");
 	$b($scope, 1, input_on ? "log" : $valueChange);
 };
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$a($scope, +$scope.a + 1);
 	$b($scope, +$scope.b + 1);
 }));
@@ -16,5 +16,5 @@ const $input = ($scope, input) => $input_on($scope, input.on);
 function $valueChange(next) {
 	return console.log(next);
 }
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

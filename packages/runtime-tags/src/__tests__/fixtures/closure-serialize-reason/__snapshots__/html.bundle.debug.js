@@ -3,7 +3,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	let x = 0;
-	const getMessage = _resume_scoped(() => input.message, "__tests__/template.marko_0/getMessage", $scope0_id);
+	const getMessage = _resume_scoped(() => input.message, "__tests__/template.marko/fn/$getMessage#0", $scope0_id);
 	_html("<div>");
 	_if(() => {
 		if (x) {
@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#div/0", 1, 1, 1, "</div>", 1);
 	_html(`<button>${_text_mark($scope0_id, "#text/2", x)}</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		input_message: input.message,
 		x,

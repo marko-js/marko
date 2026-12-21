@@ -21,7 +21,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let $item;
 	forOf(ids, (id) => $item = attrTags($item, {
 		id,
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#1", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<b>${_text_mark($scope1_id, "#text/0", id, _write_guard($scope1_reason, 0))}</b>`);
@@ -31,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	child_default({ item: $item });
 	_html(`<button>add</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		ids,
 		"#childScope/0": _existing_scope($childScope)

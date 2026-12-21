@@ -29,7 +29,7 @@ const $input = ($scope, input) => $input_onChange($scope, input.onChange);
 const $onchange = ($scope) => function() {
 	$scope.input_onChange?.();
 };
-_resumed["__tests__/components/tags-child.marko_0/onchange"] = $onchange;
+_resumed["__tests__/components/tags-child.marko/fn/$onchange#0"] = $onchange;
 var tags_child_default = /*@__PURE__*/ _template("__tests__/components/tags-child.marko", $template, "b%c", 0, $input);
 
 // template.marko

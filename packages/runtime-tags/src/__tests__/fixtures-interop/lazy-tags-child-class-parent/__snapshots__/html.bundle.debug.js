@@ -5,7 +5,7 @@ var tags_child_default = _template("__tests__/tags/tags-child.marko", (input) =>
 	const $scope0_id = _scope_id();
 	let count = input.value;
 	_html(`<button id=inc>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/tags-child.marko_0");
+	_script($scope0_id, "__tests__/tags/tags-child.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/tags/tags-child.marko", 0, { count: "1:6" });
 });
 

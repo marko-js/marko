@@ -18,7 +18,7 @@ var panel_default = _template("b", (input) => {
 					$wi__input_b__OR__input_show && _subscribe($wi__input_b && $b__closures, _scope($scope3_id, {
 						_: _scope_with_id($scope1_id),
 						Cj: $wi__input_b && 1
-					}), "b0", $wg__input_b);
+					}), "b2", $wg__input_b);
 					return 0;
 				}
 			}, $scope1_id, "a", $wg__input_show, $wg__input_show, $wg__input_show, "</div>", 1);
@@ -27,7 +27,7 @@ var panel_default = _template("b", (input) => {
 				if (input.show) {
 					const $scope2_id = _scope_id();
 					_html(`<i>${_text_mark($scope2_id, "a", input.a + ":" + JSON.stringify(b), $wg__input_b__OR__input_a)}</i>`);
-					$wi__input_b__OR__input_show__OR__input_a && _subscribe($wi__input_b && $b__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", $wg__input_b__OR__input_a), "b2", $wg__input_b__OR__input_a);
+					$wi__input_b__OR__input_show__OR__input_a && _subscribe($wi__input_b && $b__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", $wg__input_b__OR__input_a), "b1", $wg__input_b__OR__input_a);
 					return 0;
 				}
 			}, $scope1_id, "b", $wg__input_show, $wg__input_show, $wg__input_show, "</span>", 1);

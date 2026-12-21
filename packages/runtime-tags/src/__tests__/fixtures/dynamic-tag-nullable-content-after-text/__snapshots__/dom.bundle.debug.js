@@ -11,12 +11,12 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 // template.marko
 const $template = "<div>x<!></div><button>inc</button>";
 const $walks = "Db%l b";
-const $inputshowChildnull_content__n = /*@__PURE__*/ _closure_get("n/6", ($scope) => _text($scope["#text/0"], $scope._.n), 0, "__tests__/template.marko_1_n#0:5/subscribe");
+const $inputshowChildnull_content__n = /*@__PURE__*/ _closure_get("n/6", ($scope) => _text($scope["#text/0"], $scope._.n), 0, "__tests__/template.marko/subscribe/n#2");
 const $inputshowChildnull_content__setup = $inputshowChildnull_content__n;
-const $inputshowChildnull_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", " ", " ", $inputshowChildnull_content__setup);
+const $inputshowChildnull_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", " ", " ", $inputshowChildnull_content__setup);
 const $n__closure = /*@__PURE__*/ _closure($inputshowChildnull_content__n);
 const $n = /*@__PURE__*/ _let("n/5", $n__closure);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

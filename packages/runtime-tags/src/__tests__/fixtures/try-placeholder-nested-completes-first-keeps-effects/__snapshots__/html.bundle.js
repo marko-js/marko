@@ -19,31 +19,31 @@ var template_default = _template("a", (input) => {
 			_await($scope3_id, "a", resolveAfter(2, 2), (b) => {
 				const $scope4_id = _scope_id();
 				_html(`<button>${_text_mark($scope4_id, "b", value)}</button>${_el_mark($scope4_id, "a")}`);
-				_script($scope4_id, "a2");
-				_subscribe($value__closures, _scope($scope4_id, { Cd: 2 }), "a3");
+				_script($scope4_id, "a4");
+				_subscribe($value__closures, _scope($scope4_id, { Cd: 2 }), "a5");
 			});
 			_html(`<button>${_text_mark($scope3_id, "c", value)}</button>${_el_mark($scope3_id, "b")}`);
-			_script($scope3_id, "a4");
+			_script($scope3_id, "a2");
 			_subscribe($value__closures, _scope($scope3_id, {
 				_: _scope_with_id($scope1_id),
 				Cd: 1
-			}), "a5");
+			}), "a3");
 		}, () => {
 			_scope_reason();
 			_scope_id();
 			_html("inner");
-		}, void 0, "a6");
+		}, void 0, "a9");
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("outer");
-	}, void 0, "a7");
+	}, void 0, "a8");
 	_await($scope0_id, "b", resolveAfter(3, 1), (c) => {
 		const $scope5_id = _scope_id();
 		_html(`<button>${_text_mark($scope5_id, "b", value)}</button>${_el_mark($scope5_id, "a")}`);
-		_script($scope5_id, "a8");
-		_subscribe($value__closures, _scope($scope5_id, { Cd: 3 }), "a9");
+		_script($scope5_id, "a6");
+		_subscribe($value__closures, _scope($scope5_id, { Cd: 3 }), "a7");
 	});
 	_scope($scope0_id, {
 		c: value,

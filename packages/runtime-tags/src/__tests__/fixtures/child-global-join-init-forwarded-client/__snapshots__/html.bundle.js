@@ -8,13 +8,13 @@ var child_default = _template("b", (input) => {
 		{
 			const $scope1_id = _scope_id();
 			_html(`<div></div>${_el_mark($scope1_id, "a")}`);
-			_script($scope1_id, "b0");
+			_script($scope1_id, "b1");
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "b", 1, 1, 0, 0, 1);
 	_html(`<button class=t>t</button>${_el_mark($scope0_id, "c")}`);
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: input.a,
 		g: _write_if($scope0_reason, 1) && input.b,

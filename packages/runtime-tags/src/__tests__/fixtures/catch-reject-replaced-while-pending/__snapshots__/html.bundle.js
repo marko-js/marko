@@ -11,7 +11,7 @@ var template_default = _template("a", (input) => {
 		_await($scope1_id, "a", Promise.reject(/* @__PURE__ */ new Error("fail")), (x) => {
 			const $scope3_id = _scope_id();
 			_html(`<p>${_text_mark($scope3_id, "a", x)}</p>`);
-			_script($scope3_id, "a0");
+			_script($scope3_id, "a3");
 			_scope($scope3_id, { c: x });
 		});
 		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", 0);
@@ -22,7 +22,7 @@ var template_default = _template("a", (input) => {
 		_html(`caught ${_text_mark($scope2_id, "a", err.message, _write_guard($scope2_reason, 0) * 2)}`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {});
 	}, 0, "a2");
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: n,
 		d: $n__closures

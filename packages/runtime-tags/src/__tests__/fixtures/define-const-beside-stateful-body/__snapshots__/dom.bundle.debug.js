@@ -24,7 +24,7 @@ const $Panel_content__$temp = ($scope, $temp) => {
 	$Panel_content__isOpen($scope, $temp.isOpen);
 	$Panel_content__tag_input_label($scope, $temp.label);
 };
-const $Panel_content = _content_resume("__tests__/tags/child.marko_1*content", $Panel_content__template, $Panel_content__walks, 0, $Panel_content__$params);
+const $Panel_content = _content_resume("__tests__/tags/child.marko/content#1", $Panel_content__template, $Panel_content__walks, 0, $Panel_content__$params);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $input_label__OR__open__OR__Tag = /*@__PURE__*/ _or(11, ($scope) => $dynamicTag($scope, $scope.Tag, ($_) => ({
 	isOpen: !$scope.open,
@@ -34,7 +34,7 @@ const $open = /*@__PURE__*/ _let("open/7", $input_label__OR__open__OR__Tag);
 const $Tag = /*@__PURE__*/ _const("Tag", $input_label__OR__open__OR__Tag);
 const $input_other__OR__Panel = /*@__PURE__*/ _or(9, ($scope) => $Tag($scope, $scope.input_other ? "div" : $scope.Panel));
 const $Panel = /*@__PURE__*/ _const("Panel", $input_other__OR__Panel);
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/tags/child.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

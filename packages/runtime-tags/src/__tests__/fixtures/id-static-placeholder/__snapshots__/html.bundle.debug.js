@@ -20,7 +20,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_html(`<p>${_text_mark($scope13_id, "#text/0", value, $wg__input_promise)}</p>`);
 			$wi__input_promise && _scope($scope13_id, {}, "__tests__/template.marko", "1:7");
 		}, $wg__input_promise);
-		$wi__input_promise && _subscribe($input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2"), "__tests__/template.marko_1_input_promise#0:3/subscribe", 0);
+		$wi__input_promise && _subscribe($input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2"), "__tests__/template.marko/subscribe/input_promise#0", 0);
 		$wi__input_promise && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
@@ -63,6 +63,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				field_default({ name: "nested" });
 			});
 		});
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#1");
 	$wi__input_promise && _scope($scope0_id, { "ClosureScopes:input_promise/4": $input_promise__closures }, "__tests__/template.marko", 0);
 }, 1);

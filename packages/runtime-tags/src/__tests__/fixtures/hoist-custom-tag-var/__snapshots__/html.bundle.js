@@ -55,7 +55,7 @@ var template_default = _template("a", (input) => {
 	}, $scope0_id, "d", 1, 0, 0, 0, 1);
 	{
 		const $scope5_id = _scope_id();
-		_script($scope5_id, "a1", 0);
+		_script($scope5_id, "a2", 0);
 		_scope($scope5_id, { _: _scope_with_id($scope0_id) });
 	}
 	_if(() => {
@@ -66,6 +66,6 @@ var template_default = _template("a", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "f", 1, 0, 0, 0, 1);
-	_script($scope0_id, "a2", $wg__input_show);
+	_script($scope0_id, "a1", $wg__input_show);
 	$wi__input_show && _scope($scope0_id, {});
 }, 1);

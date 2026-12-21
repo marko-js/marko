@@ -3,7 +3,7 @@ const $content = (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 2), $wg__input_depth = _write_guard($scope0_reason, 1), $wi__input_depth__OR__input_content = _write_if($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 2), $wi__input_depth = _write_if($scope0_reason, 1);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = new Set();
-	const Wrap = { content: _content("__tests__/tags/tree.marko_4*content", ({ depth, content }) => {
+	const Wrap = { content: _content("__tests__/tags/tree.marko/content#2", ({ depth, content }) => {
 		const $scope4_id = _scope_id();
 		const $scope4_reason = _scope_reason();
 		_set_scope_reason(_write_guard($scope4_reason, 0) << 1 | _write_guard($scope4_reason, 1) << 3);
@@ -22,11 +22,11 @@ const $content = (input) => {
 			const $childScope2 = _peek_scope_id();
 			Wrap.content({
 				depth: input.depth - 1,
-				content: _content_resume("__tests__/tags/tree.marko_2*content", () => {
+				content: _content_resume("__tests__/tags/tree.marko/content#0", () => {
 					const $scope2_reason = _scope_reason();
 					const $scope2_id = _scope_id();
 					_dynamic_tag($scope2_id, "#text/0", input.content, {}, 0, 0, $wg__input_content);
-					$wi__input_depth__OR__input_content && _subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/tree.marko", "5:9"), "__tests__/tags/tree.marko_2_input_content#0:4/subscribe", $wg__input_content);
+					$wi__input_depth__OR__input_content && _subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/tree.marko", "5:9"), "__tests__/tags/tree.marko/subscribe/input_content#1", $wg__input_content);
 				}, $scope1_id)
 			});
 			_html("</div>");
@@ -60,15 +60,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("<div>");
 	tree_default({
 		depth: 2,
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`${_text_mark($scope1_id, "#text/0", n)}!`);
-			_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:7"), "__tests__/template.marko_1_n#0:2/subscribe");
+			_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:7"), "__tests__/template.marko/subscribe/n#2");
 		}, $scope0_id)
 	});
 	_html(`</div><button>inc</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"ClosureScopes:n/3": $n__closures

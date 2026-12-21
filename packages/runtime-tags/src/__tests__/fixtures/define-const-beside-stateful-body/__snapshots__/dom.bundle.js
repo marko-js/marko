@@ -10,13 +10,13 @@ const $Panel_content__$temp = ($scope, $temp) => {
 	$Panel_content__isOpen($scope, $temp.isOpen);
 	$Panel_content__tag_input_label($scope, $temp.label);
 };
-const $Panel_content = _content("b0", $Panel_content__template, $Panel_content__walks, 0, $Panel_content__$params);
+const $Panel_content = _content("b1", $Panel_content__template, $Panel_content__walks, 0, $Panel_content__$params);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag(1);
 const $input_label__OR__open__OR__Tag = /*@__PURE__*/ _or(11, ($scope) => $dynamicTag($scope, $scope.k, ($_) => ({
 	isOpen: !$scope.h,
 	label: $scope.f + "!"
 })), 2);
 const $open = /*@__PURE__*/ _let(7, $input_label__OR__open__OR__Tag);
-const $setup__script = _script("b1", ($scope) => _on($scope.c, "click", function() {
+const $setup__script = _script("b0", ($scope) => _on($scope.c, "click", function() {
 	$open($scope, !$scope.h);
 }));

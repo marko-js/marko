@@ -3,7 +3,7 @@ const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
 const $if_content2__input_w__OR__y = /*@__PURE__*/ _or(3, ($scope) => _text($scope["#text/0"], $scope.y + $scope._._.input_w));
-const $if_content2__input_w = /*@__PURE__*/ _closure_get("input_w/9", $if_content2__input_w__OR__y, ($scope) => $scope._._, "__tests__/template.marko_2_input_w#0:6/subscribe");
+const $if_content2__input_w = /*@__PURE__*/ _closure_get("input_w/9", $if_content2__input_w__OR__y, ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_w#1");
 const $if_content2__setup = ($scope) => {
 	$if_content2__input_w($scope);
 	$if_content2__x._($scope);
@@ -38,5 +38,5 @@ const $input_w = /*@__PURE__*/ _const("input_w", $input_w__closure);
 function $f(v) {
 	return v;
 }
-_resumed["__tests__/template.marko_1/f"] = $f;
+_resumed["__tests__/template.marko/fn/$f#0"] = $f;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

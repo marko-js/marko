@@ -2,7 +2,7 @@
 function $getLabel() {
 	return "b";
 }
-_resume("__tests__/template.marko_2/getLabel", $getLabel);
+_resume("__tests__/template.marko/fn/$getLabel#0", $getLabel);
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
@@ -24,6 +24,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id, "#text/1");
 	let label = "none";
 	_html(`<button class=read>${_text_mark($scope0_id, "#text/3", label)}</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, { a }, "__tests__/template.marko", 0, { a: "1:6" });
 }, 1);

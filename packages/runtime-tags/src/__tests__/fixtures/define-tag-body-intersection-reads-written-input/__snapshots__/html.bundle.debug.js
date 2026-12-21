@@ -4,7 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_p__closures = new Set();
 	let v = 0;
-	const D = { content: _content("__tests__/template.marko_1*content", ({ q }) => {
+	const D = { content: _content("__tests__/template.marko/content#1", ({ q }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_if(() => {
@@ -23,12 +23,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_subscribe($wi__input_p && $input_p__closures, _scope($scope1_id, {
 			q: $wi__input_p && q,
 			_: _scope_with_id($scope0_id)
-		}, "__tests__/template.marko", "2:2", { q: "2:13" }), "__tests__/template.marko_1_input_p1#0:3/subscribe");
+		}, "__tests__/template.marko", "2:2", { q: "2:13" }), "__tests__/template.marko/subscribe/input_p1#2");
 	}, $scope0_id) };
 	_set_scope_reason(2);
 	const $childScope = _peek_scope_id();
 	D.content({ q: v });
-	_script($scope0_id, "__tests__/template.marko_0_input_p1#3", 0);
+	_script($scope0_id, "__tests__/template.marko/effect/input_p1#0", 0);
 	_scope($scope0_id, {
 		input_p1: input.p1,
 		"ClosureScopes:input_p1/5": $wi__input_p && $input_p__closures,

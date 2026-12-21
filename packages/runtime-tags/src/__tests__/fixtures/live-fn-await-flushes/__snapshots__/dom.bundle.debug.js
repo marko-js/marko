@@ -1,8 +1,8 @@
 // template.marko
 const $template = "<pre id=log></pre><!><!>";
 const $walks = "/&b%c";
-const $placeholder_content = _content_resume("__tests__/template.marko_4*content", "loading");
-const $Use_content__fn__OR__where__script = _script("__tests__/template.marko_3_fn#2_where#3", ($scope) => {
+const $placeholder_content = _content_resume("__tests__/template.marko/content#5", "loading");
+const $Use_content__fn__OR__where__script = _script("__tests__/template.marko/effect/fn+where#4", ($scope) => {
 	{
 		const el = document.getElementById("log");
 		el.textContent += $scope.where + ":" + (el.last === $scope.fn ? "same;" : "new;");
@@ -17,14 +17,14 @@ const $Use_content__$temp = ($scope, $temp) => {
 	$Use_content__fn($scope, $temp.fn);
 	$Use_content__where($scope, $temp.where);
 };
-const $await_content__fn = /*@__PURE__*/ _closure_get("fn/8", ($scope) => $Use_content__fn($scope["#childScope/0"], $scope._._.fn), ($scope) => $scope._._, "__tests__/template.marko_2_fn#0:6/subscribe");
+const $await_content__fn = /*@__PURE__*/ _closure_get("fn/8", ($scope) => $Use_content__fn($scope["#childScope/0"], $scope._._.fn), ($scope) => $scope._._, "__tests__/template.marko/subscribe/fn#2");
 const $await_content__setup = ($scope) => {
 	$await_content__fn($scope);
 	$Use_content__where($scope["#childScope/0"], "late");
 };
 const $await_content = /*@__PURE__*/ _await_content("#text/0", 0, "/&", $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0");
-const $try_content__input_promise = /*@__PURE__*/ _closure_get("input_promise/7", ($scope) => $try_content__await_promise($scope, $scope._.input_promise), 0, "__tests__/template.marko_1_input_promise#0:5/subscribe");
+const $try_content__input_promise = /*@__PURE__*/ _closure_get("input_promise/7", ($scope) => $try_content__await_promise($scope, $scope._.input_promise), 0, "__tests__/template.marko/subscribe/input_promise#1");
 const $try_content__setup = ($scope) => {
 	$try_content__input_promise($scope);
 	$await_content($scope);
@@ -47,5 +47,5 @@ const $input = ($scope, input) => {
 const $input_promise__closure = /*@__PURE__*/ _closure($try_content__input_promise);
 const $input_promise = /*@__PURE__*/ _const("input_promise", $input_promise__closure);
 const $fn = ($scope) => () => $scope.input_x;
-_resumed["__tests__/template.marko_0/fn"] = $fn;
+_resumed["__tests__/template.marko/fn/$fn#0"] = $fn;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<!><!><span> </span>";
 const $walks = "b%bD l";
-const $for_content__option__script = _script("__tests__/template.marko_2_option#3", ($scope) => _attrs_script($scope, "#option/0"));
+const $for_content__option__script = _script("__tests__/template.marko/effect/option#2", ($scope) => _attrs_script($scope, "#option/0"));
 const $for_content__option = /*@__PURE__*/ _const("option", ($scope) => {
 	_attrs($scope, "#option/0", $scope.option);
 	_text($scope["#text/1"], ($scope.option?.value).toUpperCase());
@@ -14,7 +14,7 @@ const $tagselect_content__setup = ($scope) => $tagselect_content__for($scope, [[
 	{ value: "b" },
 	{ value: "c" }
 ]]);
-const $tagselect_content = _content_resume("__tests__/template.marko_1*content", "<!><!><!>", "b%", $tagselect_content__setup);
+const $tagselect_content = _content_resume("__tests__/template.marko/content#1", "<!><!><!>", "b%", $tagselect_content__setup);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $tagselect_content);
 const $value__OR__tag = /*@__PURE__*/ _or(4, ($scope) => $dynamicTag($scope, $scope.tag ? "select" : {}, ($_) => ({
 	value: $scope.value,
@@ -32,5 +32,5 @@ function $setup($scope) {
 const $valueChange = ($scope) => function(v) {
 	$value($scope, v);
 };
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

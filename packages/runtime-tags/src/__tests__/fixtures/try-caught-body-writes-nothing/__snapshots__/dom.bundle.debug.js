@@ -6,8 +6,8 @@ function check(x) {
 	return 1;
 }
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "<b> </b>", "D ", 0, $catch_content__$params);
-const $try_content__input_boom = /*@__PURE__*/ _closure_get("input_boom/4", ($scope) => check($scope._.input_boom), 0, "__tests__/template.marko_1_input_boom#0:3/subscribe");
+const $catch_content = _content_resume("__tests__/template.marko/content#1", "<b> </b>", "D ", 0, $catch_content__$params);
+const $try_content__input_boom = /*@__PURE__*/ _closure_get("input_boom/4", ($scope) => check($scope._.input_boom), 0, "__tests__/template.marko/subscribe/input_boom#0");
 const $try_content__setup = $try_content__input_boom;
 const $try = /*@__PURE__*/ _try("#text/0", "<em>ok</em>", 0, $try_content__setup, 0, $catch_content);
 const $setup = $try;

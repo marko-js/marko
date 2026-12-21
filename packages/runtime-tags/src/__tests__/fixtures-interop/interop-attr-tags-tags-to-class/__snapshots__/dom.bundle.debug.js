@@ -50,8 +50,8 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 const $template = "<button id=tags> </button><!><!>";
 const $walks = " D l%c";
 _resumed["__tests__/components/class-list.marko"] = _marko_template;
-const $item_content2 = _content_resume("__tests__/template.marko_2*content", "<em>second</em>");
-const $item_content = _content_resume("__tests__/template.marko_1*content", "<em>first</em>");
+const $item_content2 = _content_resume("__tests__/template.marko/content#3", "<em>second</em>");
+const $item_content = _content_resume("__tests__/template.marko/content#2", "<em>first</em>");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/2");
 const $count = /*@__PURE__*/ _let("count/3", ($scope) => {
 	_text($scope["#text/1"], $scope.count);
@@ -66,7 +66,7 @@ const $count = /*@__PURE__*/ _let("count/3", ($scope) => {
 		})
 	}));
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -76,5 +76,5 @@ function $setup($scope) {
 const $onSelect = ($scope) => function() {
 	$count($scope, +$scope.count + 1);
 };
-_resumed["__tests__/template.marko_0/onSelect"] = $onSelect;
+_resumed["__tests__/template.marko/fn/$onSelect#0"] = $onSelect;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

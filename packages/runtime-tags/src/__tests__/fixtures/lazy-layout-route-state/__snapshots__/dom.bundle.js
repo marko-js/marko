@@ -5,7 +5,7 @@ const $if = /*@__PURE__*/ _if(0, "<!><!><!>", "b%/&", $if_content__setup);
 const $input_open = ($scope, input_open) => $if($scope, input_open ? 0 : 1);
 
 // template.marko
-const $Layout_content__setup = _script("c0", ($scope) => _on($scope.a, "click", function() {
+const $Layout_content__setup = _script("c1", ($scope) => _on($scope.a, "click", function() {
 	$open($scope._, !$scope._.b);
 }));
 const $open = /*@__PURE__*/ _let(1, ($scope) => $input_open($scope.a, $scope.b));

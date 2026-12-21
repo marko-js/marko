@@ -32,7 +32,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		item: item_default,
 		label: input.label
 	}, 0, 0, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_framed: _write_if($scope0_reason, 2) && input.framed,
 		input_label: _write_if($scope0_reason, 1) && input.label,

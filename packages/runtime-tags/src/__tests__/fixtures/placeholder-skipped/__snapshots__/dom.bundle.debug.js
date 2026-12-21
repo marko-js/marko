@@ -2,7 +2,7 @@
 const $template = "a<!>c<!>e";
 const $walks = "b%c%c";
 const $await_content__$params = ($scope, data) => _text($scope["#text/0"], data);
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "_A_");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#0", "_A_");
 const $try = /*@__PURE__*/ _try("#text/0", "b", 0, 0, $placeholder_content);
 const $await_content = /*@__PURE__*/ _await_content("#text/1", " ", " ");
 const $await_promise = /*@__PURE__*/ _await_promise("#text/1", $await_content__$params);

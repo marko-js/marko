@@ -10,13 +10,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_await($scope1_id, "#text/0", Promise.resolve(n), (x) => {
 			const $scope2_id = _scope_id();
 			_html(`<p>${_text_mark($scope2_id, "#text/0", item, $wg__input_items)}:${_text_mark($scope2_id, "#text/1", x, 2)}</p>`);
-			_subscribe($wi__input_items && $for_content__item__closures, _scope($scope2_id, {}, "__tests__/template.marko", "4:4"), "__tests__/template.marko_2_item#1:2/subscribe");
+			_subscribe($wi__input_items && $for_content__item__closures, _scope($scope2_id, {}, "__tests__/template.marko", "4:4"), "__tests__/template.marko/subscribe/item#1");
 		});
 		_scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			"ClosureScopes:item/7": $wi__input_items && $for_content__item__closures
 		}, "__tests__/template.marko", "3:2");
 	}, 0, $scope0_id, "#text/1", 1, $wg__input_items);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/template.marko", 0, { n: "1:6" });
 }, 1);

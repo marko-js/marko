@@ -6,7 +6,7 @@ const $for_content__selected__OR__hovered = /*@__PURE__*/ _or(4, ($scope) => _at
 	hov: $scope._.hovered === $scope["#LoopKey"]
 }));
 const $for_content__selected = /*@__PURE__*/ _for_selector("#ul/0", "selected", $for_content__selected__OR__hovered, ($scope) => $scope._);
-const $for_content__setup__script = _script("__tests__/template.marko_2", ($scope) => {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$selected($scope._._, $scope["#LoopKey"]);
 	});

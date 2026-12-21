@@ -17,11 +17,11 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_depth = _write_guard($scope0_reason, 0), $wi__input_depth = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_depth__closures = /* @__PURE__ */ new Set();
-	card_default({ content: _content_resume("a1", () => {
+	card_default({ content: _content_resume("a0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`depth ${_text_mark($scope1_id, "a", input.depth, $wg__input_depth * 2)}`);
-		_subscribe($wi__input_depth && $input_depth__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0", $wg__input_depth);
+		_subscribe($wi__input_depth && $input_depth__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_depth);
 	}, $scope0_id) });
 	_scope($scope0_id, {
 		d: input.depth,

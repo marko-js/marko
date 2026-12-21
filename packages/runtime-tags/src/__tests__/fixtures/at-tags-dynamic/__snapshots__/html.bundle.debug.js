@@ -7,7 +7,7 @@ var hello_default = _template("__tests__/tags/hello/index.marko", (input) => {
 		_html(`<div class=item${_attrs_partial(attrs, { class: 1 }, "#div/0", $scope1_id, "div")}>`);
 		_dynamic_tag($scope1_id, "#text/1", content, {}, 0, 0, $wg__input_list_item);
 		_html(`</div>${_el_mark($scope1_id, "#div/0")}`);
-		_script($scope1_id, "__tests__/tags/hello/index.marko_1_attrs#5");
+		_script($scope1_id, "__tests__/tags/hello/index.marko/effect/attrs#0");
 		_scope($scope1_id, {}, "__tests__/tags/hello/index.marko", "1:1", { "EventAttributes:#div/0": ["...attrs", "2:15"] });
 	}, 0, $scope0_id, "#text/0", $wg__input_list_item, $wg__input_list_item, 0, 0, 1);
 	_for_of(input.col, ({ content, row, ...attrs }) => {
@@ -20,10 +20,10 @@ var hello_default = _template("__tests__/tags/hello/index.marko", (input) => {
 			_html(`<div class=row${_attrs_partial(attrs, { class: 1 }, "#div/0", $scope3_id, "div")}>`);
 			_dynamic_tag($scope3_id, "#text/1", content, {}, 0, 0, $wg__input_col);
 			_html(`</div>${_el_mark($scope3_id, "#div/0")}`);
-			_script($scope3_id, "__tests__/tags/hello/index.marko_3_attrs#5");
+			_script($scope3_id, "__tests__/tags/hello/index.marko/effect/attrs#2");
 			_scope($scope3_id, {}, "__tests__/tags/hello/index.marko", "7:3", { "EventAttributes:#div/0": ["...attrs", "8:16"] });
 		}, 0, $scope2_id, "#text/1", $wg__input_col, $wg__input_col, 0, 0, 1);
-		_script($scope2_id, "__tests__/tags/hello/index.marko_2_attrs#5");
+		_script($scope2_id, "__tests__/tags/hello/index.marko/effect/attrs#1");
 		_scope($scope2_id, {}, "__tests__/tags/hello/index.marko", "5:1", { "EventAttributes:#div/0": ["...attrs", "6:14"] });
 	}, 0, $scope0_id, "#text/1", $wg__input_col, $wg__input_col);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/tags/hello/index.marko", 0);
@@ -43,7 +43,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (color === "red") {
 			$item = attrTags($item, {
 				style: { color },
-				content: _content("__tests__/template.marko_1*content", () => {
+				content: _content("__tests__/template.marko/content#0", () => {
 					_scope_reason();
 					const $scope1_id = _scope_id();
 					_html("foo");
@@ -52,7 +52,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		} else {
 			$item = attrTags($item, {
 				style: { color },
-				content: _content("__tests__/template.marko_2*content", () => {
+				content: _content("__tests__/template.marko/content#1", () => {
 					_scope_reason();
 					const $scope2_id = _scope_id();
 					_html("bar");
@@ -64,7 +64,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		let $row;
 		forOf(col, (row) => $row = attrTags($row, {
 			row,
-			content: _content("__tests__/template.marko_3*content", () => {
+			content: _content("__tests__/template.marko/content#2", () => {
 				const $scope3_reason = _scope_reason();
 				const $scope3_id = _scope_id();
 				_html(_text_mark($scope3_id, "#text/0", row, _write_guard($scope3_reason, 0)));
@@ -80,7 +80,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		outside: true,
 		row: attrTag({
 			row: -1,
-			content: _content("__tests__/template.marko_4*content", () => {
+			content: _content("__tests__/template.marko/content#3", () => {
 				_scope_reason();
 				const $scope4_id = _scope_id();
 				_html("Outside");
