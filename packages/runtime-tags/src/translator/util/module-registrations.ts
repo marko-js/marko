@@ -273,7 +273,7 @@ function resolveReason(
   let reason: undefined | Reason;
   for (const exprExtra of exprExtras) {
     const extra = getCanonicalExpr(exprExtra);
-    if (!exprExtra.consumed || extra.retained) {
+    if (!extra.dropped && (!exprExtra.consumed || extra.retained)) {
       reason = mergeSources(reason, getReasonForFunction(extra, fnExtra));
     }
   }

@@ -30,10 +30,9 @@ import { isOptimize, isOutputHTML } from "../../util/marko-config";
 import { buildRegistration } from "../../util/module-registrations";
 import { analyzeAttributeTags } from "../../util/nested-attribute-tags";
 import { concat, type Opt } from "../../util/optional";
-import { addAlwaysReason, addReasonExprs } from "../../util/reasons";
+import { addReasonExprs } from "../../util/reasons";
 import {
   getAllTagReferenceNodes,
-  isTagVarUsed,
   mergeReferences,
   trackParamsReferences,
   trackReturnedVar,
@@ -164,8 +163,7 @@ export default {
       if (inputNodes.length) tagExtra.retained = true;
       const tagBody = tag.get("body");
       const hasVar = !!tag.node.var;
-      const usesVar = isTagVarUsed(tag);
-      let isInteractive = usesVar;
+      let isInteractive = false;
       for (const attr of node.attributes) {
         if (t.isMarkoSpreadAttribute(attr)) {
           isInteractive = true;
@@ -185,7 +183,7 @@ export default {
 
       if (hasVar) {
         const binding = trackVarReferences(tag, BindingType.derived)!;
-        trackReturnedVar(tag, binding, nodeBinding, { value: tagExtra });
+        trackReturnedVar(binding, nodeBinding, { value: tagExtra });
       }
 
       const bodySection = ensureBodySection(tagBody);
@@ -211,7 +209,6 @@ export default {
         }
       }
       trackParamsReferences(tagBody, BindingType.param);
-      if (usesVar) addAlwaysReason(nodeBinding);
       addReasonExprs(ensureSlot(nodeBinding), tagExtra);
 
       if (
@@ -420,8 +417,6 @@ export default {
         const markerGuard = getMarkerGuard(nodeBinding);
         // For a debug build's check that the tag it renders is not lazy.
         const debugTagVar = !isOptimize() && node.var && t.numericLiteral(1);
-        // The resumed variable's id, which `_var` wires.
-        const returned = varBinding?.returnedBy;
         const scopeIdArg = getScopeIdIdentifier(tagSection);
         const accessorArg = getScopeAccessorLiteral(nodeBinding);
         // Fallback content for a null or string renderer, as the DOM passes.
@@ -440,7 +435,7 @@ export default {
           debugTagVar,
         );
 
-        if (returned?.id) {
+        if (varBinding?.returnedBy?.id) {
           const dynamicScopeIdentifier = generateUidIdentifier(
             tag.get("name").toString() + "_scope",
           );
@@ -460,8 +455,8 @@ export default {
                 getScopeIdIdentifier(tagSection),
                 getScopeOffsetAccessorLiteral(nodeBinding),
                 dynamicScopeIdentifier,
-                t.stringLiteral(returned.id),
-                returned.assigned
+                t.stringLiteral(varBinding.returnedBy.id),
+                varBinding.assignments
                   ? getScopeAccessorLiteral(nodeBinding)
                   : undefined,
               ),

@@ -82,7 +82,6 @@ export interface Binding {
         scope: Binding;
         section: Section | undefined;
         exprs: KnownExprs | undefined;
-        assigned: boolean;
         id: string | undefined;
       }
     | undefined;
