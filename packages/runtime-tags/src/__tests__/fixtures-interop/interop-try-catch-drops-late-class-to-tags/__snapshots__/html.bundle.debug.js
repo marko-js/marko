@@ -17,8 +17,8 @@ const _marko_componentType = "__tests__/components/class-child.marko";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 const _marko_component = {};
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
-	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("then", { "renderBody": (out, value) => {
+	(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+		import_attr_tag.a("then", { "renderBody": (out, value) => {
 			out.w("<div id=class-await>");
 			out.w((0, import_escape_xml.x)(value));
 			out.w("</div>");
@@ -43,7 +43,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_dynamic_tag($scope1_id, "#text/0", _marko_template, { value: resolveAfter("class", 2) }, 0, 0, 0);
-		_await($scope1_id, "#text/1", rejectAfter(new Error("ERROR!"), 1), (v) => {
+		_await$1($scope1_id, "#text/1", rejectAfter(new Error("ERROR!"), 1), (v) => {
 			const $scope3_id = _scope_id();
 			_html(_escape(v));
 		}, 0);
@@ -53,7 +53,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`caught ${_text_mark($scope2_id, "#text/0", err.message, _write_guard($scope2_reason, 0) * 2)}`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {}, "__tests__/template.marko", "5:4");
 	}, 0, "__tests__/template.marko/content#0");
-	_await($scope0_id, "#text/1", resolveAfter("done", 3), (done) => {
+	_await$1($scope0_id, "#text/1", resolveAfter("done", 3), (done) => {
 		const $scope4_id = _scope_id();
 		_html(_escape(done));
 	}, 0);

@@ -28,8 +28,8 @@ const _marko_component = {
 	}
 };
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
-	(0, import_dynamic_tag.default)(out, tags_layout_default, () => (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("stuff", { "content": (out) => {
+	(0, import_dynamic_tag.default)(out, tags_layout_default, () => import_attr_tag.i(() => {
+		import_attr_tag.a("stuff", { "content": (out) => {
 			out.w("<button id=class>");
 			out.w((0, import_escape_xml.x)(state.count));
 			out.w("</button>");

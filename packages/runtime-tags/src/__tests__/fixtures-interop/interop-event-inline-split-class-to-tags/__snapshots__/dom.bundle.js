@@ -28,7 +28,7 @@ var component_browser_default = class {
 // components/class-host/index.marko
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "c";
-const _marko_template = (0, import_vdom.t)(_marko_componentType);
+const _marko_template = import_vdom.t(_marko_componentType);
 const _marko_node = (0, import_const_element.default)("div", { "id": "class" }, 1).t("none");
 const _marko_class_fn = (_component) => function(count) {
 	_component.handlePing(count);
@@ -50,5 +50,5 @@ var v_template_marko_hydrate_6_default = ($_) => init$1();
 
 // v:template.marko.hydrate-5.js
 var import_components = require_components();
-(0, import_components.register)("c", component_browser_default);
+import_components.register("c", component_browser_default);
 var v_template_marko_hydrate_5_default = () => (0, import_components.init)();

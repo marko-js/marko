@@ -20,8 +20,8 @@ const _marko_template = (0, import_html.t)(_marko_componentType);
 const _marko_component = {};
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	(0, import_dynamic_tag.default)(out, tags_spread_default, () => ({ "id": "spread" }), (out) => {
-		(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-			(0, import_attr_tag.a)("then", { "renderBody": (out, value) => {
+		(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+			import_attr_tag.a("then", { "renderBody": (out, value) => {
 				out.w("Got ");
 				out.w((0, import_escape_xml.x)(value));
 			} });

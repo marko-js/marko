@@ -205,9 +205,10 @@ export function _attrs(
   const el = scope[nodeAccessor] as Element;
   for (let i = el.attributes.length; i--;) {
     const { name } = el.attributes.item(i)!;
-    if (
-      !(nextAttrs && (name in nextAttrs || hasAttrAlias(el, name, nextAttrs)))
-    ) {
+    if (!(
+      nextAttrs &&
+      (name in nextAttrs || hasAttrAlias(el, name, nextAttrs))
+    )) {
       el.removeAttribute(name);
     }
   }
@@ -332,9 +333,10 @@ function attrsInternal(
         if (isEventHandler(name)) {
           (events ||= scope[AccessorPrefix.EventAttributes + nodeAccessor] =
             {})[getEventType(name)] = value;
-        } else if (
-          !(skip?.test(name) || (name === "content" && el.tagName !== "META"))
-        ) {
+        } else if (!(
+          skip?.test(name) ||
+          (name === "content" && el.tagName !== "META")
+        )) {
           _attr(el, name, value);
         }
         break;

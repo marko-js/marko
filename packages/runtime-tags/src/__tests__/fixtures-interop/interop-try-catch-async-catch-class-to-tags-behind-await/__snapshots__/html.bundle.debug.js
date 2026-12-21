@@ -9,14 +9,14 @@ var tags_child_default = _template("__tests__/components/tags-child.marko", (inp
 	_try($scope0_id, "#text/0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
-		_await($scope1_id, "#text/0", rejectAfter(new Error("x"), 1), (value) => {
+		_await$1($scope1_id, "#text/0", rejectAfter(new Error("x"), 1), (value) => {
 			const $scope4_id = _scope_id();
 			_html(`<div id=tags>${_escape(value)}</div>`);
 		}, 0);
 	}, void 0, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
-		_await($scope2_id, "#text/0", resolveAfter("caught", 2), (v) => {
+		_await$1($scope2_id, "#text/0", resolveAfter("caught", 2), (v) => {
 			const $scope3_id = _scope_id();
 			_html("<div id=caught>CAUGHT</div>");
 		}, 0);
@@ -29,8 +29,8 @@ const _marko_componentType = "__tests__/template.marko";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 const _marko_component = {};
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
-	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("then", { "renderBody": (out, value) => {
+	(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+		import_attr_tag.a("then", { "renderBody": (out, value) => {
 			out.w("<div id=first>");
 			out.w((0, import_escape_xml.x)(value));
 			out.w("</div>");
@@ -39,8 +39,8 @@ _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _comp
 		"_provider": resolveAfter("first", 3),
 		"_name": "resolveAfter(\"first\", 3)"
 	}), out, _componentDef, "0");
-	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("then", { "renderBody": (out, value) => {
+	(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+		import_attr_tag.a("then", { "renderBody": (out, value) => {
 			out.w("<div id=slow>");
 			out.w((0, import_escape_xml.x)(value));
 			out.w("</div>");
@@ -49,8 +49,8 @@ _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _comp
 		"_provider": resolveAfter("slow", 5),
 		"_name": "resolveAfter(\"slow\", 5)"
 	}), out, _componentDef, "2");
-	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("then", { "renderBody": (out) => {
+	(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+		import_attr_tag.a("then", { "renderBody": (out) => {
 			(0, import_dynamic_tag.default)(out, tags_child_default, null, null, null, null, _componentDef, "5");
 		} });
 	}, {

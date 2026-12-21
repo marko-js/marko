@@ -11,10 +11,10 @@ index b652d7d..4f80eb3 100644
  traverse.verify = visitors.verify;
  traverse.explode = visitors.explode;
 diff --git a/lib/scope/index.js b/lib/scope/index.js
-index a607471..50580ac 100644
+index 8891c94..7447f56 100644
 --- a/lib/scope/index.js
 +++ b/lib/scope/index.js
-@@ -299,7 +299,37 @@ const collectorVisitor = {
+@@ -300,7 +300,37 @@ const collectorVisitor = {
    },
    TSTypeAnnotation(path) {
      path.skip();
@@ -53,7 +53,7 @@ index a607471..50580ac 100644
  };
  let scopeVisitor;
  let uid = 0;
-@@ -676,7 +706,8 @@ class Scope {
+@@ -677,7 +707,8 @@ class Scope {
      const state = {
        references: [],
        constantViolations: [],
@@ -63,7 +63,7 @@ index a607471..50580ac 100644
      };
      this.crawling = true;
      scopeVisitor || (scopeVisitor = _index.default.visitors.merge([{
-@@ -684,6 +715,11 @@ class Scope {
+@@ -685,6 +716,11 @@ class Scope {
          resetScope(path.scope);
        }
      }, collectorVisitor]));
@@ -75,7 +75,7 @@ index a607471..50580ac 100644
      if (path.type !== "Program") {
        const typeVisitors = scopeVisitor[path.type];
        if (typeVisitors) {
-@@ -692,8 +728,44 @@ class Scope {
+@@ -693,8 +729,44 @@ class Scope {
          }
        }
      }
@@ -120,7 +120,7 @@ index a607471..50580ac 100644
      for (const path of state.assignments) {
        const ids = path.getAssignmentIdentifiers();
        for (const name of Object.keys(ids)) {
-@@ -1015,4 +1087,11 @@ Object.defineProperties(Scope.prototype, {
+@@ -1016,4 +1088,11 @@ Object.defineProperties(Scope.prototype, {
    }
  });
  

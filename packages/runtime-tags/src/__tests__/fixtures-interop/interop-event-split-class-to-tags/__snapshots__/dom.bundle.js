@@ -17,5 +17,5 @@ var component_browser_default = class {
 };
 
 // v:template.marko.hydrate-5.js
-(0, import_components.register)("c", component_browser_default);
+import_components.register("c", component_browser_default);
 var v_template_marko_hydrate_5_default = () => (0, import_components.init)();

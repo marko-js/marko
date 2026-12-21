@@ -33,16 +33,16 @@ const _marko_componentType = "a";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<button id=class>increment</button>");
-	(0, import_dynamic_tag.default)(out, tags_child_default, () => (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("foo", { "content": (out) => {
+	(0, import_dynamic_tag.default)(out, tags_child_default, () => import_attr_tag.i(() => {
+		import_attr_tag.a("foo", { "content": (out) => {
 			out.w(`body text ${(0, import_escape_xml.x)(state.count)}`);
 		} });
 		return (out) => {
 			out.w(`outer text ${(0, import_escape_xml.x)(state.count)}`);
 		};
 	}), null, null, null, _componentDef, "1");
-	(0, import_dynamic_tag.default)(out, tags_dynamic_child_default, () => (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("foo", { "content": (out) => {
+	(0, import_dynamic_tag.default)(out, tags_dynamic_child_default, () => import_attr_tag.i(() => {
+		import_attr_tag.a("foo", { "content": (out) => {
 			out.w(`dynamic text ${(0, import_escape_xml.x)(state.count)}`);
 		} });
 	}, { "tag": "section" }), null, null, null, _componentDef, "2");

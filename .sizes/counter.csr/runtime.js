@@ -1,4 +1,4 @@
-// size: 3646 (min) 1668 (brotli)
+// size: 3543 (min) 1616 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let decodeAccessor = (num) => (num + (num < 26 ? 10 : num < 962 ? 334 : 11998)).toString(36);
 let rendering;
@@ -129,9 +129,6 @@ function removeAndDestroyBranch(branch) {
 function insertBranchBefore(branch, parentNode, nextSibling) {
   parentNode.insertBefore(branch.S.parentNode || branch.S, nextSibling);
 }
-function schedule() {
-  isScheduled || ((isScheduled = 2), queueMicrotask(flush));
-}
 function flush() {
   (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
 }
@@ -146,7 +143,7 @@ function _let(id, fn) {
       ? scope.H === runId && ((scope[valueAccessor] = value), fn?.(scope))
       : (scope[valueAccessor] !== value || !(valueAccessor in scope)) &&
         ((scope[valueAccessor] = value), fn) &&
-        (schedule(), queueRender(scope, fn, id)),
+        (isScheduled || ((isScheduled = 2), queueMicrotask(flush)), queueRender(scope, fn, id)),
     value
   );
 }

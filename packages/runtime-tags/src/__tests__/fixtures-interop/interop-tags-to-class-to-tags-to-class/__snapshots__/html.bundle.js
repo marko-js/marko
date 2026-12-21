@@ -40,8 +40,8 @@ const _marko_componentType = "b";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<button id=class>class</button>");
-	(0, import_dynamic_tag.default)(out, tags_child_default, () => (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("foo", { "content": (out) => {
+	(0, import_dynamic_tag.default)(out, tags_child_default, () => import_attr_tag.i(() => {
+		import_attr_tag.a("foo", { "content": (out) => {
 			out.w(`content ${(0, import_escape_xml.x)(input.count)} ${(0, import_escape_xml.x)(state.n)}`);
 		} });
 	}, {

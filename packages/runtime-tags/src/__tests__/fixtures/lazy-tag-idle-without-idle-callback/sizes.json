@@ -5,8 +5,8 @@
       "brotli": 102
     },
     "template.marko.page.mjs": {
-      "min": 2962,
-      "brotli": 1455
+      "min": 2923,
+      "brotli": 1431
     },
     "v:child.marko.setup.mjs": {
       "total": {
@@ -19,8 +19,8 @@
       }
     },
     "shared": {
-      "min": 5357,
-      "brotli": 2470
+      "min": 5353,
+      "brotli": 2471
     }
   },
   "html": {

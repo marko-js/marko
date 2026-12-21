@@ -18,10 +18,10 @@ var import_init_components_tag = /* @__PURE__ */ __toESM(require_init_components
 const _marko_componentType = "a";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
-	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("then", { "renderBody": (out) => {
-			(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-				(0, import_attr_tag.a)("then", { "renderBody": (out) => {
+	(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+		import_attr_tag.a("then", { "renderBody": (out) => {
+			(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+				import_attr_tag.a("then", { "renderBody": (out) => {
 					(0, import_dynamic_tag.default)(out, counter_default, null, null, null, null, _componentDef, "2");
 				} });
 			}, {
@@ -35,8 +35,8 @@ _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _comp
 		"_provider": Promise.resolve(1),
 		"_name": "Promise.resolve(1)"
 	}), out, _componentDef, "0");
-	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("then", { "renderBody": (out, value) => {
+	(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+		import_attr_tag.a("then", { "renderBody": (out, value) => {
 			out.w((0, import_escape_xml.x)(value));
 		} });
 	}, {

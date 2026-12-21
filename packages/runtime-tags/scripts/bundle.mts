@@ -76,7 +76,6 @@ await Promise.all([
         cwd,
         input,
         platform: name === "dom" ? "browser" : "node",
-        experimental: { nativeMagicString: true },
         transform: {
           define: { MARKO_DEBUG: String(!isProd) },
         },

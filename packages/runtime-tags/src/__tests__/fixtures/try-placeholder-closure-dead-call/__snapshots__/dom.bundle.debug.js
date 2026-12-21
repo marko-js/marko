@@ -14,7 +14,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 // template.marko
 const $template = "<!><!><!>";
 const $walks = "b%c";
-function run$1(fn) {
+function run(fn) {
 	return typeof fn;
 }
 const $placeholder_content = _content_resume("__tests__/template.marko/content#0", "loading...");
@@ -32,7 +32,7 @@ const $try_content__setup = ($scope) => {
 };
 const $on__closure = /*@__PURE__*/ _closure($await_content__on);
 const $on = /*@__PURE__*/ _let("on/1", ($scope) => {
-	run$1(() => {
+	run(() => {
 		$on($scope, +$scope.on + 1);
 	});
 	$on__closure($scope);

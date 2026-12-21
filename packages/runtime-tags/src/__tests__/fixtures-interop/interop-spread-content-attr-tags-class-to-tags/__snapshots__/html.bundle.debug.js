@@ -35,15 +35,15 @@ _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _comp
 	out.w("<button id=class>");
 	out.w((0, import_escape_xml.x)(state.n));
 	out.w("</button>");
-	(0, import_dynamic_tag.default)(out, tags_list_default, () => (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("item", {
+	(0, import_dynamic_tag.default)(out, tags_list_default, () => import_attr_tag.i(() => {
+		import_attr_tag.a("item", {
 			"class": "first",
 			"content": (out) => {
 				out.w("One ");
 				out.w((0, import_escape_xml.x)(state.n));
 			}
 		});
-		(0, import_attr_tag.a)("item", { "content": (out) => {
+		import_attr_tag.a("item", { "content": (out) => {
 			out.w("Two");
 		} });
 	}, { "id": "items" }), null, null, null, _componentDef, "1");

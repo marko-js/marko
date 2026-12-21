@@ -10,8 +10,8 @@
     },
     "b.mjs": {
       "total": {
-        "min": 2763,
-        "brotli": 1336
+        "min": 2774,
+        "brotli": 1343
       },
       "files": {
         "a.marko": 997,
@@ -19,8 +19,8 @@
       }
     },
     "shared": {
-      "min": 10041,
-      "brotli": 4306
+      "min": 9934,
+      "brotli": 4281
     }
   },
   "html": {

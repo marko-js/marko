@@ -6,8 +6,8 @@ const _marko_componentType$1 = "__tests__/components/class-child.marko";
 const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
 const _marko_component$1 = {};
 _marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
-	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("then", { "renderBody": (out, value) => {
+	(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+		import_attr_tag.a("then", { "renderBody": (out, value) => {
 			out.w("<div id=class-await>");
 			out.w((0, import_escape_xml.x)(value));
 			out.w("</div>");
@@ -26,7 +26,7 @@ _marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _co
 var tags_child_default = _template("__tests__/components/tags-child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	_await($scope0_id, "#text/0", resolveAfter("hi", 1), (value) => {
+	_await$1($scope0_id, "#text/0", resolveAfter("hi", 1), (value) => {
 		const $scope1_id = _scope_id();
 		_html(`<div id=tags>${_escape(value)}</div>`);
 		_dynamic_tag($scope1_id, "#text/1", _marko_template$1, { value }, 0, 0, 0);

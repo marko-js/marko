@@ -1,5 +1,5 @@
 // v:template.marko.hydrate-6.js
-var v_template_marko_hydrate_6_default = ($_) => init();
+var v_template_marko_hydrate_6_default = ($_) => init$1();
 
 // v:template.marko.hydrate-5.js
 var import_components = require_components();
@@ -10,7 +10,7 @@ var import_vdom = require_vdom();
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "__tests__/components/class-widget.marko";
-const _marko_template = (0, import_vdom.t)(_marko_componentType);
+const _marko_template = import_vdom.t(_marko_componentType);
 (0, import_registry.r)(_marko_componentType, () => _marko_template);
 const _marko_component = { handleClick() {
 	this.emit("value-changed", "changed");
