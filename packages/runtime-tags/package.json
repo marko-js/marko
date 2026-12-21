@@ -1,6 +1,6 @@
 {
   "name": "@marko/runtime-tags",
-  "version": "6.5.8",
+  "version": "6.6.0",
   "description": "Optimized runtime for Marko templates.",
   "keywords": [
     "api",
@@ -49,7 +49,7 @@
     "build": "node -r ~ts ./scripts/bundle.mts"
   },
   "dependencies": {
-    "@marko/compiler": "^5.45.0",
+    "@marko/compiler": "^5.46.0",
     "csstype": "^3.2.4",
     "fastest-levenshtein": "^1.0.16",
     "magic-string": "^1.5.1"

@@ -1,5 +1,33 @@
 # @marko/runtime-tags
 
+## 6.6.0
+
+### Minor Changes
+
+- [#4848](https://github.com/marko-js/marko/pull/4848) [`b5f4fa7`](https://github.com/marko-js/marko/commit/b5f4fa71f45c333b6626e407d4e079a990812d98) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Load translator visitors on demand so editors can discover tags without loading the compilation pipeline. Upgrade the compiler and runtime together. The compiler now loads visitors through the translator's `load` function.
+  
+  Templates record dependencies on adjacent styles and component files. Class client entries include assets from server-only descendants and register split components inline. Explicit tag imports select the same template as a tag with both a template and a renderer. Each compile returns the lazy modules and function registrations its output imports, with paths relative to their declaring templates.
+  
+  Each output that imports an inline style passes its CSS and source map to that compile’s `resolveVirtualDependency` hook, even when an earlier output analyzed the template.
+
+### Patch Changes
+
+- [#4862](https://github.com/marko-js/marko/pull/4862) [`9cf97fe`](https://github.com/marko-js/marko/commit/9cf97fefd5345db138255fbcbf5d9e3077dafb56) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Hydrate a Class component rendered in the content of a static Tags child when nothing else on the page resumes. Its inline script threw `M is not defined` before registering the component.
+
+- [#4856](https://github.com/marko-js/marko/pull/4856) [`e2cae26`](https://github.com/marko-js/marko/commit/e2cae2608016ba81f2f88db1411d0d2def5480ee) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Name the Marko 6 replacement in the error for a Marko 5 tag that no longer exists, such as `<include>`, `<macro>` or `<while>`.
+
+- [#4859](https://github.com/marko-js/marko/pull/4859) [`5cd05b0`](https://github.com/marko-js/marko/commit/5cd05b0dfa389b6230adec40db34adb729830b71) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Name the Marko 6 replacement in the error for a Marko 5 scriptlet (`$ const x = …`): a `<const>` tag, or a `static` statement for module level code.
+
+- [#4858](https://github.com/marko-js/marko/pull/4858) [`4ab7593`](https://github.com/marko-js/marko/commit/4ab75939f6f0e6af8cb9eae22b53df3b8a6247f0) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Name the Marko 6 replacement in the error for Marko 5 event handler arguments, such as `on-click("save")`.
+
+- [#4857](https://github.com/marko-js/marko/pull/4857) [`dd833b5`](https://github.com/marko-js/marko/commit/dd833b50c13309097e16ed45a3a078a284c51f56) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Name the Marko 6 replacement in the error for Marko 5 `<for>` arguments, such as `<for(key in object)>`.
+
+- [#4862](https://github.com/marko-js/marko/pull/4862) [`9cf97fe`](https://github.com/marko-js/marko/commit/9cf97fefd5345db138255fbcbf5d9e3077dafb56) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Load the compat runtime and handler modules in a page's browser entry only when something on the page hydrates. A static Class page that passes content or attributes to a static Tags child no longer loads either runtime. Skip the inline resume script for a handler the child provably ignores.
+  
+  Keep interactive Tags descendants reachable through static Class wrappers, including cycles and intermediate Tags templates.
+- Updated dependencies [[`b5f4fa7`](https://github.com/marko-js/marko/commit/b5f4fa71f45c333b6626e407d4e079a990812d98), [`b5f4fa7`](https://github.com/marko-js/marko/commit/b5f4fa71f45c333b6626e407d4e079a990812d98), [`9cf97fe`](https://github.com/marko-js/marko/commit/9cf97fefd5345db138255fbcbf5d9e3077dafb56)]:
+  - @marko/compiler@5.46.0
+
 ## 6.5.8
 
 ### Patch Changes
