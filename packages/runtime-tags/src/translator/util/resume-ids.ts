@@ -92,7 +92,7 @@ function allocateVarId(binding: Binding) {
   if (
     returned.section
       ? isChildScopeResumed(returned.scope)
-      : !binding.pruned || returned.assigned
+      : !binding.pruned || binding.assignments
   ) {
     returned.id = allocateRegistrationId("var", binding);
   }

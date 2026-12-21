@@ -181,14 +181,7 @@ export function knownTagAnalyze(
     // Tag variables emit a `_var` statement in the parent's setup.
     addSetupWork(section);
     const { childScopeBinding } = tagExtra;
-    const { assigned } = trackReturnedVar(
-      tag,
-      varBinding,
-      childScopeBinding,
-      exprs,
-      childSection,
-    );
-    if (assigned) addAlwaysReason(childScopeBinding);
+    trackReturnedVar(varBinding, childScopeBinding, exprs, childSection);
     // A recursive call's var derives once its content's `<return>` settles.
     if (!recursive) {
       assertReturns(tag, childSection);

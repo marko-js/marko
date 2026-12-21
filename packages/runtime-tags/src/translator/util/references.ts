@@ -191,26 +191,15 @@ function ensureLocalClosure(local: Binding, section: Section) {
 }
 
 export function trackReturnedVar(
-  tag: t.NodePath<t.MarkoTag>,
   binding: Binding,
   scope: Binding,
   exprs: KnownExprs | undefined,
   section?: Section,
 ) {
-  const assigned = !!(
-    tag.node.var!.type === "Identifier" &&
-    tag.scope.getBinding(tag.node.var.name)?.constantViolations.length
-  );
   const owner = binding.section;
   owner.returnedVars = push(owner.returnedVars, binding);
   reserveId(scope, ReservedId.ScopeOffset);
-  return (binding.returnedBy = {
-    scope,
-    section,
-    exprs,
-    assigned,
-    id: undefined,
-  });
+  binding.returnedBy = { scope, section, exprs, id: undefined };
 }
 
 // Whether anything reads or assigns a tag's variable.

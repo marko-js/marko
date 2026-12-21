@@ -752,11 +752,21 @@ function pruneBinding(binding: Binding): boolean {
 
   // Judged after its aliases, which can hand it their reads; an emitted
   // assignment calls the change handler in the id it reserves.
-  shouldPrune &&=
-    !binding.reads && !(binding.reserveSize && hasEmittedAssignment(binding));
+  const assigned = some(binding.assignments, inEmittedExpr);
+  shouldPrune &&= !binding.reads && !(binding.reserveSize && assigned);
+
+  const { returnedBy } = binding;
+  if (returnedBy) {
+    if (returnedBy.section) {
+      if (assigned) addAlwaysReason(returnedBy.scope);
+    } else if (assigned || !shouldPrune) {
+      getProgram().node.extra.isInteractive = true;
+      addAlwaysReason(returnedBy.scope);
+    }
+  }
 
   binding.pruned = shouldPrune;
-  if (shouldPrune && !hasEmittedAssignment(binding)) {
+  if (shouldPrune && !assigned) {
     // Its value is never emitted unless something else observes it, and the
     // reads and assignments inside the value go with it.
     if (binding.derivedFrom) {
@@ -767,13 +777,8 @@ function pruneBinding(binding: Binding): boolean {
   return shouldPrune;
 }
 
-// An emitted assignment writes it, so its value stays though nothing reads it.
-function hasEmittedAssignment(binding: Binding) {
-  return some(binding.assignments, inEmittedExpr);
-}
-
 function pruneAssignmentDerived({ exprRoot }: AssignedBindingExtra) {
-  pruneDerived(exprRoot);
+  pruneDerived(getCanonicalExpr(exprRoot));
 }
 
 function pruneDerived(expr: t.NodeExtra) {
