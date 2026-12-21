@@ -1,4 +1,4 @@
-// size: 25719 (min) 9641 (brotli)
+// size: 25678 (min) 9619 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let unsafeStyleAttrReg = /[\\;]/g;
 let replaceUnsafeStyleAttr = (c) => (c === ";" ? "\\3B " : "\\\\");
@@ -44,14 +44,16 @@ let _resumed = {};
 let curRenders;
 let embedRenders;
 let readyIds = {};
-let initEmbedded = /* @__PURE__ */ ((_) => (
-  (embedRenders = /* @__PURE__ */ new Map()),
+let initEmbedded = /* @__PURE__ */ ((renders) => (
+  (embedRenders = renders),
   (readyId, runtimeId) => {
     (ready(readyId), init(runtimeId, 1));
   }
-))();
+))(/* @__PURE__ */ new Map());
 let isResuming;
-let _html = /*@__PURE__*/ withDynamicHtml(function (scope, value, accessor) {
+let _html = /*@__PURE__*/ (function (runtime) {
+  return ((dynamicHtmlEnabled = 1), runtime);
+})(function (scope, value, accessor) {
   let prevValue = scope["R" + accessor];
   if (prevValue !== (scope["R" + accessor] = _to_text(value))) {
     let firstChild = scope[accessor],
@@ -293,10 +295,9 @@ let loop = /*@__PURE__*/ withBranches(
   },
 );
 let _for_of = /*@__PURE__*/ loop(([all, by], cb) => {
-  ((by ||= bySecondArg),
-    typeof by == "string"
-      ? forOf(all, (item, i) => cb(item[by], item, i))
-      : forOf(all, (item, i) => cb(by(item, i), item, i)));
+  typeof (by ||= bySecondArg) == "string"
+    ? forOf(all, (item, i) => cb(item[by], item, i))
+    : forOf(all, (item, i) => cb(by(item, i), item, i));
 }, reorderKeyed);
 let _for_in = /*@__PURE__*/ loop(([obj, by], cb) => {
   ((by ||= byFirstArg), forIn(obj, (key, value) => cb(by(key, value), key, value)));
@@ -349,11 +350,11 @@ function toDelimitedString(val, delimiter, stringify) {
     if (typeof val != "object") str += val;
     else if (Array.isArray(val))
       for (let v of val)
-        ((part = toDelimitedString(v, delimiter, stringify)),
-          part && ((str += sep + part), (sep = delimiter)));
+        (part = toDelimitedString(v, delimiter, stringify)) &&
+          ((str += sep + part), (sep = delimiter));
     else
       for (let name in val)
-        ((part = stringify(name, val[name])), part && ((str += sep + part), (sep = delimiter)));
+        (part = stringify(name, val[name])) && ((str += sep + part), (sep = delimiter));
   }
   return str;
 }
@@ -378,9 +379,6 @@ function normalizeDynamicRenderer(value) {
 }
 function withBranches(runtime) {
   return ((branchesEnabled = 1), runtime);
-}
-function withDynamicHtml(runtime) {
-  return ((dynamicHtmlEnabled = 1), runtime);
 }
 function forIn(obj, cb) {
   for (let key in obj) cb(key, obj[key]);
@@ -568,9 +566,6 @@ function detachBranch(branch) {
   ((fragment.namespaceURI = branch.S.parentNode.namespaceURI),
     insertChildNodes(fragment, null, branch.S, branch.K));
 }
-function schedule() {
-  isScheduled || ((isScheduled = 2), queueMicrotask(flush));
-}
 function flush() {
   (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
 }
@@ -585,7 +580,7 @@ function _let(id, fn) {
       ? scope.H === runId && ((scope[valueAccessor] = value), fn?.(scope))
       : (scope[valueAccessor] !== value || !(valueAccessor in scope)) &&
         ((scope[valueAccessor] = value), fn) &&
-        (schedule(), queueRender(scope, fn, id)),
+        (isScheduled || ((isScheduled = 2), queueMicrotask(flush)), queueRender(scope, fn, id)),
     value
   );
 }
@@ -960,7 +955,7 @@ function init(runtimeId = "M", embed) {
         let i = 0,
           serialized;
         for (; i < resumes.length; i++)
-          if (((serialized = resumes[i]), typeof serialized == "string"))
+          if (typeof (serialized = resumes[i]) == "string")
             for (lastTokenIndex = 0, visitText = serialized; nextToken();)
               /\D/.test(lastToken)
                 ? (lastEffect = _resumed[lastToken])
@@ -1422,7 +1417,14 @@ function _attr_input_checkedValue_script(scope, nodeAccessor) {
         let controlledValueKey = "G" + nodeAccessor,
           oldValue = scope[controlledValueKey],
           newValue = Array.isArray(oldValue)
-            ? updateList(oldValue, el.value, el.checked)
+            ? (function (arr, val, push) {
+                let index = arr.indexOf(val);
+                return (
+                  (push
+                    ? !~index && [...arr, val]
+                    : ~index && arr.slice(0, index).concat(arr.slice(index + 1))) || arr
+                );
+              })(oldValue, el.value, el.checked)
             : el.checked
               ? el.value
               : void 0;
@@ -1634,14 +1636,6 @@ function hasSelectChanged(el) {
 function normalizeStrProp(value) {
   return normalizeAttrValue(value) || "";
 }
-function updateList(arr, val, push) {
-  let index = arr.indexOf(val);
-  return (
-    (push
-      ? !~index && [...arr, val]
-      : ~index && arr.slice(0, index).concat(arr.slice(index + 1))) || arr
-  );
-}
 function _controllable_input(scope, nodeAccessor, nextAttrs) {
   return "checked" in nextAttrs || "checkedChange" in nextAttrs
     ? (_attr_input_checked(scope, nodeAccessor, nextAttrs.checked, nextAttrs.checkedChange),
@@ -1810,7 +1804,15 @@ function startAwait(scope, tryBranch = findTryWithPlaceholder(scope)) {
   let awaitCounter = tryBranch.O;
   return (
     awaitCounter?.i ||
-      (awaitCounter = createAwaitCounter(tryBranch, (_) => dismissPlaceholder(tryBranch))),
+      (awaitCounter = createAwaitCounter(tryBranch, (_) =>
+        (function (tryBranch) {
+          let placeholderBranch = tryBranch.P;
+          placeholderBranch &&
+            ((tryBranch.P = 0),
+            insertBranchBefore(tryBranch, placeholderBranch.S.parentNode, placeholderBranch.S),
+            removeAndDestroyBranch(placeholderBranch));
+        })(tryBranch),
+      )),
     countAwait(awaitCounter, tryBranch, (_) => {
       (((tryBranch.P = createAndSetupBranch(
         tryBranch.$,
@@ -1863,13 +1865,6 @@ function queuePendingEffects(tryBranch) {
     (scope) => scope.J.forEach((fn) => queueEffect(scope, fn), (scope.J = null)),
     (tryBranch.JS = null),
   );
-}
-function dismissPlaceholder(tryBranch) {
-  let placeholderBranch = tryBranch.P;
-  placeholderBranch &&
-    ((tryBranch.P = 0),
-    insertBranchBefore(tryBranch, placeholderBranch.S.parentNode, placeholderBranch.S),
-    removeAndDestroyBranch(placeholderBranch));
 }
 function _try(nodeAccessor, template, walks, setup, placeholderContent, catchContent) {
   nodeAccessor = decodeAccessor(nodeAccessor);

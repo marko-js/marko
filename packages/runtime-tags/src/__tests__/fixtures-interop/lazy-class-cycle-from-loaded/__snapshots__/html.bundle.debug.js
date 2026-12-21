@@ -4,7 +4,7 @@ var import_escape_xml = require_escape_xml();
 var import_load_tag = require_load_tag();
 var import_render_tag = /* @__PURE__ */ __toESM(require_render_tag());
 const _marko_componentType$2 = "__tests__/a.marko";
-const _marko_template$2 = (0, import_html.t)(_marko_componentType$2);
+const _marko_template$2 = import_html.t(_marko_componentType$2);
 const _marko_load_B = (0, import_load_tag.withLoadAssets)("__tests__/b.marko", () => _marko_template$1, flush);
 const _marko_component$2 = {};
 _marko_template$2._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
@@ -22,7 +22,7 @@ _marko_template$2._ = (0, import_html.f)(function(input, out, _componentDef, _co
 
 // b.marko
 const _marko_componentType$1 = "__tests__/b.marko";
-const _marko_template$1 = (0, import_html.t)(_marko_componentType$1);
+const _marko_template$1 = import_html.t(_marko_componentType$1);
 const _marko_component$1 = {};
 _marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<span>");
@@ -40,7 +40,7 @@ _marko_template$1._ = (0, import_html.f)(function(input, out, _componentDef, _co
 // template.marko
 var import_init_components_tag = /* @__PURE__ */ __toESM(require_init_components_tag());
 const _marko_componentType = "__tests__/template.marko";
-const _marko_template = (0, import_html.t)(_marko_componentType);
+const _marko_template = import_html.t(_marko_componentType);
 const _marko_component = {};
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<div>");

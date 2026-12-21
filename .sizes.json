@@ -7,23 +7,23 @@
     {
       "name": "*",
       "total": {
-        "min": 25719,
-        "brotli": 9641
+        "min": 25678,
+        "brotli": 9619
       }
     },
     {
       "name": "counter",
       "user": {
-        "min": 162,
+        "min": 159,
         "brotli": 129
       },
       "runtime": {
-        "min": 3646,
-        "brotli": 1668
+        "min": 3543,
+        "brotli": 1616
       },
       "total": {
-        "min": 3808,
-        "brotli": 1797
+        "min": 3702,
+        "brotli": 1745
       }
     },
     {
@@ -33,27 +33,27 @@
         "brotli": 82
       },
       "runtime": {
-        "min": 2085,
-        "brotli": 1093
+        "min": 2038,
+        "brotli": 1084
       },
       "total": {
-        "min": 2166,
-        "brotli": 1175
+        "min": 2119,
+        "brotli": 1166
       }
     },
     {
       "name": "comments",
       "user": {
-        "min": 616,
-        "brotli": 355
+        "min": 586,
+        "brotli": 341
       },
       "runtime": {
-        "min": 5678,
-        "brotli": 2539
+        "min": 5582,
+        "brotli": 2515
       },
       "total": {
-        "min": 6294,
-        "brotli": 2894
+        "min": 6168,
+        "brotli": 2856
       }
     },
     {
@@ -63,12 +63,12 @@
         "brotli": 101
       },
       "runtime": {
-        "min": 2287,
-        "brotli": 1162
+        "min": 2210,
+        "brotli": 1152
       },
       "total": {
-        "min": 2402,
-        "brotli": 1263
+        "min": 2325,
+        "brotli": 1253
       }
     }
   ]

@@ -168,7 +168,7 @@ function createBuilds(
     ...(csrEntryId ? { input: { csr: csrEntryId } } : {}),
     platform: "browser",
     treeshake: optimize,
-    experimental: { nativeMagicString: true, attachDebugInfo: "none" },
+    experimental: { attachDebugInfo: "none" },
     transform: { define: { MARKO_DEBUG: String(!optimize) } },
     moduleTypes: { ".css": "text" },
     plugins: [
@@ -250,7 +250,7 @@ export function run() { _run(); Object.values(___componentLookup).forEach((c) =>
     treeshake: optimize,
     transform: { define: { MARKO_DEBUG: String(!optimize) } },
     moduleTypes: { ".css": "text" },
-    experimental: { nativeMagicString: true, attachDebugInfo: "none" },
+    experimental: { attachDebugInfo: "none" },
     plugins: [
       virtual.plugin,
       externalRuntimePlugin(optimize),
@@ -539,7 +539,6 @@ async function buildRuntime(kind: "dom" | "html", optimize: boolean) {
     platform: kind === "dom" ? "browser" : "node",
     treeshake: false,
     plugins: [optimize && remapDebugPlugin()],
-    experimental: { nativeMagicString: true },
     transform: { define: { MARKO_DEBUG: String(!optimize) } },
     output: {
       dir: tmp,

@@ -123,10 +123,10 @@ index ce6a687..08a8d66 100644
 +
  //# sourceMappingURL=index.js.map
 diff --git a/lib/builders/generated/lowercase.js b/lib/builders/generated/lowercase.js
-index 0a13bcd..b2afd60 100644
+index f9c355f..7b28d64 100644
 --- a/lib/builders/generated/lowercase.js
 +++ b/lib/builders/generated/lowercase.js
-@@ -633,7 +633,8 @@ function program(body, directives = [], sourceType = "script", interpreter = nul
+@@ -634,7 +634,8 @@ function program(body, directives = [], sourceType = "script", interpreter = nul
      body,
      directives,
      sourceType,
@@ -138,7 +138,7 @@ index 0a13bcd..b2afd60 100644
    validate(defs.body, node, "body", body, 1);
 diff --git a/lib/builders/generated/marko.js b/lib/builders/generated/marko.js
 new file mode 100644
-index 0000000..de98f69
+index 0000000..88598d3
 --- /dev/null
 +++ b/lib/builders/generated/marko.js
 @@ -0,0 +1,139 @@
@@ -293,10 +293,10 @@ index 92cd58b..afdc273 100644
  
  //# sourceMappingURL=index.js.map
 diff --git a/lib/definitions/core.js b/lib/definitions/core.js
-index a642fbe..03b01c8 100644
+index cd985b8..aa15c37 100644
 --- a/lib/definitions/core.js
 +++ b/lib/definitions/core.js
-@@ -592,7 +592,11 @@ defineType("Program", {
+@@ -602,7 +602,11 @@ defineType("Program", {
        validate: (0, _utils.arrayOfType)("Directive"),
        default: []
      },
@@ -693,7 +693,7 @@ index 3d1c187..fc32ff0 100644
  var _deprecationWarning = require("./utils/deprecationWarning.js");
  var _toSequenceExpression = require("./converters/toSequenceExpression.js");
 diff --git a/lib/index.d.ts b/lib/index.d.ts
-index efa49cb..134bf78 100644
+index 327e5a0..2fedecb 100644
 --- a/lib/index.d.ts
 +++ b/lib/index.d.ts
 @@ -364,6 +364,8 @@ interface SourceLocation {
@@ -719,7 +719,7 @@ index efa49cb..134bf78 100644
  interface ArrayExpression extends BaseNode {
      type: "ArrayExpression";
      elements: (null | Expression | SpreadElement)[];
-@@ -570,6 +573,7 @@ interface NewExpression extends BaseNode {
+@@ -569,6 +572,7 @@ interface NewExpression extends BaseNode {
  interface Program extends BaseNode {
      type: "Program";
      body: Statement[];
@@ -777,7 +777,7 @@ index efa49cb..134bf78 100644
  }
  type DeprecatedAliases = NumberLiteral$1 | RegexLiteral$1 | RestProperty$1 | SpreadProperty$1;
  interface ParentMaps {
-@@ -3614,4 +3626,139 @@ declare const react: {
+@@ -3613,4 +3625,139 @@ declare const react: {
      buildChildren: typeof buildChildren;
  };
  

@@ -1,5 +1,5 @@
 // v:template.marko.hydrate-6.js
-var v_template_marko_hydrate_6_default = ($_) => init();
+var v_template_marko_hydrate_6_default = ($_) => init$1();
 
 // v:template.marko.hydrate-5.js
 var import_components = require_components();
@@ -11,7 +11,7 @@ var import_vdom = require_vdom();
 var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType$1 = "__tests__/components/class-leaf.marko";
-const _marko_template$1 = (0, import_vdom.t)(_marko_componentType$1);
+const _marko_template$1 = import_vdom.t(_marko_componentType$1);
 (0, import_registry.r)(_marko_componentType$1, () => _marko_template$1);
 const _marko_component$1 = {
 	onCreate() {
@@ -67,7 +67,7 @@ var tags_child_default = /*@__PURE__*/ _template("__tests__/components/tags-chil
 // components/class-child.marko
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 const _marko_componentType = "__tests__/components/class-child.marko";
-const _marko_template = (0, import_vdom.t)(_marko_componentType);
+const _marko_template = import_vdom.t(_marko_componentType);
 (0, import_registry.r)(_marko_componentType, () => _marko_template);
 const _marko_component = {
 	onCreate() {
@@ -81,8 +81,8 @@ _marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _comp
 	out.be("button", { "id": "class" }, "0", _component, null, 1, { "onclick": _componentDef.d("click", "increment", false) });
 	out.t("class", _component);
 	out.ee();
-	(0, import_dynamic_tag.default)(out, tags_child_default, () => (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("foo", { "content": (out) => {
+	(0, import_dynamic_tag.default)(out, tags_child_default, () => import_attr_tag.i(() => {
+		import_attr_tag.a("foo", { "content": (out) => {
 			out.t("content ", _component);
 			out.t(input.count, _component);
 			out.t(" ", _component);

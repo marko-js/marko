@@ -2,8 +2,8 @@
   "dom": {
     "template.marko.page.mjs": {
       "total": {
-        "min": 1444,
-        "brotli": 797
+        "min": 1380,
+        "brotli": 764
       },
       "files": {
         "tags/hello-setter.marko": 81,

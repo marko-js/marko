@@ -11,8 +11,7 @@ var child_default = _template("b", (input) => {
 var keeper_default = _template("c", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	let held = input.getRef;
-	const ref = held();
+	const ref = (0, input.getRef)();
 	_html(`<button>keep</button>${_el_mark($scope0_id, "a")}`);
 	_script($scope0_id, "c0");
 	_scope($scope0_id, { f: ref });

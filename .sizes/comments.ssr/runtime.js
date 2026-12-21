@@ -1,4 +1,4 @@
-// size: 2287 (min) 1162 (brotli)
+// size: 2210 (min) 1152 (brotli)
 // packages/runtime-tags/dist/dom.mjs
 let decodeAccessor = (num) => (num + (num < 26 ? 10 : num < 962 ? 334 : 11998)).toString(36);
 let rendering;
@@ -88,9 +88,6 @@ function handleDelegated(ev) {
     (target[1 + ev.type]?.(ev, target),
       (target = ev.bubbles && !ev.cancelBubble && target.parentNode));
 }
-function schedule() {
-  isScheduled || ((isScheduled = 2), queueMicrotask(flush));
-}
 function flush() {
   (--isScheduled && requestAnimationFrame(triggerMacroTask), run());
 }
@@ -105,7 +102,7 @@ function _let(id, fn) {
       ? scope.H === runId && ((scope[valueAccessor] = value), fn?.(scope))
       : (scope[valueAccessor] !== value || !(valueAccessor in scope)) &&
         ((scope[valueAccessor] = value), fn) &&
-        (schedule(), queueRender(scope, fn, id)),
+        (isScheduled || ((isScheduled = 2), queueMicrotask(flush)), queueRender(scope, fn, id)),
     value
   );
 }
@@ -154,7 +151,7 @@ function init(runtimeId = "M", embed) {
         let i = 0,
           serialized;
         for (; i < resumes.length; i++)
-          if (((serialized = resumes[i]), typeof serialized == "string"))
+          if (typeof (serialized = resumes[i]) == "string")
             for (lastTokenIndex = 0, visitText = serialized; nextToken();)
               /\D/.test(lastToken)
                 ? (lastEffect = _resumed[lastToken])

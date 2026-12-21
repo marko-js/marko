@@ -2,7 +2,7 @@
 var import_html = require_html();
 var import_escape_xml = require_escape_xml();
 const _marko_componentType = "__tests__/template.marko";
-const _marko_template = (0, import_html.t)(_marko_componentType);
+const _marko_template = import_html.t(_marko_componentType);
 const _marko_component = {
 	onCreate() {
 		this.state = { count: 0 };

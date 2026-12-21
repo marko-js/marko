@@ -15,12 +15,12 @@
       }
     },
     "card.mjs": {
-      "min": 1003,
-      "brotli": 521
+      "min": 994,
+      "brotli": 515
     },
     "shared": {
-      "min": 9913,
-      "brotli": 4318
+      "min": 9821,
+      "brotli": 4254
     }
   },
   "html": {

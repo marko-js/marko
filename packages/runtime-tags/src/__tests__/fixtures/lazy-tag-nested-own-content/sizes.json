@@ -14,8 +14,8 @@
     },
     "grand-child.mjs": {
       "total": {
-        "min": 720,
-        "brotli": 429
+        "min": 690,
+        "brotli": 441
       },
       "files": {
         "tags/press-button.marko": 316,
@@ -24,8 +24,8 @@
       }
     },
     "shared": {
-      "min": 10802,
-      "brotli": 4821
+      "min": 10691,
+      "brotli": 4786
     }
   },
   "html": {

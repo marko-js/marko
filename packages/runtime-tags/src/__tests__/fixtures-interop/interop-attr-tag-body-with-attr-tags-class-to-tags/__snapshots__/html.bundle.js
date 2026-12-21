@@ -28,9 +28,9 @@ const _marko_componentType = "a";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w(`<button id=class>${(0, import_escape_xml.x)(state.n)}</button>`);
-	(0, import_dynamic_tag.default)(out, tags_layout_default, () => (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("stuff", (0, import_attr_tag.i)(() => {
-			(0, import_attr_tag.a)("inner", { "content": (out) => {
+	(0, import_dynamic_tag.default)(out, tags_layout_default, () => import_attr_tag.i(() => {
+		import_attr_tag.a("stuff", import_attr_tag.i(() => {
+			import_attr_tag.a("inner", { "content": (out) => {
 				out.w(`Inner ${(0, import_escape_xml.x)(state.n)}`);
 			} });
 		}, {

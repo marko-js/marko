@@ -9,7 +9,7 @@ var tags_child_default = _template("b", (input) => {
 	_try($scope0_id, "a", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
-		_await($scope1_id, "a", rejectAfter(/* @__PURE__ */ new Error("x"), 2), (value) => {
+		_await$1($scope1_id, "a", rejectAfter(/* @__PURE__ */ new Error("x"), 2), (value) => {
 			_scope_id();
 			_html(`<div id=tags>${_escape(value)}</div>`);
 		}, 0);
@@ -25,16 +25,16 @@ var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 const _marko_componentType = "a";
 const _marko_template = (0, import_html.t)(_marko_componentType);
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
-	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("then", { "renderBody": (out, value) => {
+	(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+		import_attr_tag.a("then", { "renderBody": (out, value) => {
 			out.w(`<div id=slow>${(0, import_escape_xml.x)(value)}</div>`);
 		} });
 	}, {
 		"_provider": resolveAfter("slow", 3),
 		"_name": "resolveAfter(\"slow\", 3)"
 	}), out, _componentDef, "0");
-	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("then", { "renderBody": (out) => {
+	(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+		import_attr_tag.a("then", { "renderBody": (out) => {
 			(0, import_dynamic_tag.default)(out, tags_child_default, null, null, null, null, _componentDef, "3");
 		} });
 	}, {

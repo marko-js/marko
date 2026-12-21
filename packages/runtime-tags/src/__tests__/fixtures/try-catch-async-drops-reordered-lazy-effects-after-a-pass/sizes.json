@@ -9,16 +9,16 @@
       "brotli": 79
     },
     "child.mjs": {
-      "min": 1148,
-      "brotli": 648
+      "min": 1131,
+      "brotli": 642
     },
     "log-effect.mjs": {
-      "min": 144,
+      "min": 143,
       "brotli": 100
     },
     "shared": {
-      "min": 5093,
-      "brotli": 2395
+      "min": 5032,
+      "brotli": 2385
     }
   },
   "html": {

@@ -46,8 +46,8 @@ _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _comp
 	out.w("<button id=class>");
 	out.w("increment");
 	out.w("</button>");
-	(0, import_dynamic_tag.default)(out, tags_child_default, () => (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("foo", { "content": (out) => {
+	(0, import_dynamic_tag.default)(out, tags_child_default, () => import_attr_tag.i(() => {
+		import_attr_tag.a("foo", { "content": (out) => {
 			out.w("body text ");
 			out.w((0, import_escape_xml.x)(state.count));
 		} });
@@ -56,8 +56,8 @@ _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _comp
 			out.w((0, import_escape_xml.x)(state.count));
 		};
 	}), null, null, null, _componentDef, "1");
-	(0, import_dynamic_tag.default)(out, tags_dynamic_child_default, () => (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("foo", { "content": (out) => {
+	(0, import_dynamic_tag.default)(out, tags_dynamic_child_default, () => import_attr_tag.i(() => {
+		import_attr_tag.a("foo", { "content": (out) => {
 			out.w("dynamic text ");
 			out.w((0, import_escape_xml.x)(state.count));
 		} });

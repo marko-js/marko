@@ -26,11 +26,11 @@ const _marko_template = (0, import_vdom.t)(_marko_componentType);
 (0, import_registry.r)(_marko_componentType, () => _marko_template);
 const _marko_component = {};
 _marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _component, state, $global) {
-	(0, import_render_tag.default)(import_renderer.default, (0, import_attr_tag.i)(() => {
-		(0, import_attr_tag.a)("placeholder", { "renderBody": (out) => {
+	(0, import_render_tag.default)(import_renderer.default, import_attr_tag.i(() => {
+		import_attr_tag.a("placeholder", { "renderBody": (out) => {
 			(0, import_render_tag.default)(_marko_template$1, { "value": "placeholder" }, out, _componentDef, "1");
 		} });
-		(0, import_attr_tag.a)("then", { "renderBody": (out, value) => {
+		import_attr_tag.a("then", { "renderBody": (out, value) => {
 			(0, import_render_tag.default)(_marko_template$1, { "value": value }, out, _componentDef, "2");
 		} });
 	}, {

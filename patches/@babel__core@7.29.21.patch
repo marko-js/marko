@@ -1,5 +1,5 @@
 diff --git a/lib/transformation/file/babel-7-helpers.cjs b/lib/transformation/file/babel-7-helpers.cjs
-index a532ff129ccb1b7ddae008fb4fc680da80dc118a..ec88e54baa56e3a04da4d12c024177d393d62ad0 100644
+index a532ff129ccb1b7ddae008fb4fc680da80dc118a..9fa18e7aae4a698c8571527693bc5e7ed34d86a9 100644
 --- a/lib/transformation/file/babel-7-helpers.cjs
 +++ b/lib/transformation/file/babel-7-helpers.cjs
 @@ -1,4 +1,4 @@

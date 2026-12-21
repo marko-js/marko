@@ -104,15 +104,15 @@ export function withLazy() {
   lazyEnabled = 1;
 }
 
-// The page may need the map before the embed entry runs. The unused parameter
-// prevents inlining so pages without embeds can drop the map entirely.
-export const initEmbedded = /* @__PURE__ */ ((_?: never) => {
-  embedRenders = new Map();
+// The page can resume before the embed entry runs. Keep the map with
+// initEmbedded so a page without embeds drops both.
+export const initEmbedded = /* @__PURE__ */ ((renders: Map<Text, Embed>) => {
+  embedRenders = renders;
   return (readyId: string, runtimeId?: string) => {
     ready(readyId);
     init(runtimeId, 1);
   };
-})();
+})(new Map());
 
 // Server-rendered content stays inert until this consumes its resume data; the
 // page entry a bundler integration builds calls it, and a custom one must too.

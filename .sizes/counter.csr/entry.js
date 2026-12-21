@@ -1,4 +1,4 @@
-// size: 162 (min) 129 (brotli)
+// size: 159 (min) 129 (brotli)
 // packages/runtime-tags/src/__tests__/fixtures/basic-counter/template.marko
 const $template = "<div><button> </button></div>";
 const $walks = "D D m";
