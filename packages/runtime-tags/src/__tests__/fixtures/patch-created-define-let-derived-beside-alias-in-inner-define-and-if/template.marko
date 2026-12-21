@@ -1,0 +1,16 @@
+<define/Box|{ o, a, b, f }|>
+  <let/obj=o/>
+  <const/n=obj/>
+  <const/m=obj + "!"/>
+  <const/w=m + a/>
+  <const/Y=m + n/>
+  <define/Inner|{ z }|>
+    <b>${Y + z}</b>
+  </define>
+  <Inner z=b/>
+  <if=f><i>${w}</i></if>
+  <button onClick() { obj = "K" }>flip</button>
+</define>
+<if=input.show>
+  <Box o=input.o a="A" b=input.b f=input.f/>
+</if>

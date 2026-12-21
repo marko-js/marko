@@ -1,0 +1,17 @@
+import { rejectAfter, resolveAfter } from "../../utils/resolve";
+static let renders = 0
+static function load() {
+  renders++;
+  return renders === 2 || renders === 3
+    ? rejectAfter(new Error("boom"))
+    : resolveAfter("done");
+}
+<if=input.show>
+  <try>
+    <await|value|=load()>
+      <span>${value}</span>
+    </await>
+    <@placeholder><em>loading</em></@placeholder>
+    <@catch|err|><b>${err.message}</b></@catch>
+  </try>
+</if>

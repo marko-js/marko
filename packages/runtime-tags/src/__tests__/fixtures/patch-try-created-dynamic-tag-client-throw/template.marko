@@ -1,0 +1,5 @@
+import Thrower from "<thrower>";
+<try>
+  <${input.show && Thrower}/>
+  <@catch|err|><b>${(err as Error).message}</b></@catch>
+</try>

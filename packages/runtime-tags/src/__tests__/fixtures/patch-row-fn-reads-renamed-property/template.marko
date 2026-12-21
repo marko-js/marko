@@ -1,0 +1,9 @@
+import Card from "./tags/card.marko";
+<let/selected=""/>
+<for|user| of=input.users by="id">
+  <const/{ name }=user/>
+  <const/greet=() => `Hi ${name}`/>
+  <Card><i>${greet()}</i></Card>
+  <button.select onClick() { selected = user.name }>select</button>
+</for>
+<p>${selected}</p>

@@ -1,0 +1,12 @@
+<let/mode="a"/>
+<let/lastA=0/>
+<let/lastB=0/>
+<const/handler=mode === "a" ? (n: number) => { lastA = n } : (n: number) => { lastB = n }/>
+<button.mode onClick() { mode = "b" }>mode</button>
+<p>A ${lastA} B ${lastB}</p>
+
+<if=input.show>
+  <let/count=0 valueChange=handler/>
+  <button.inc onClick() { count++ }>${count}</button>
+</if>
+

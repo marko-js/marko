@@ -1,0 +1,6 @@
+import A from "./one.marko";
+import B from "./two.marko";
+<${input.first ? A : B}/item content=input.content/>
+<let/on=true/>
+<button onClick() { on = !on }>toggle</button>
+<if=on><${item}/></if>

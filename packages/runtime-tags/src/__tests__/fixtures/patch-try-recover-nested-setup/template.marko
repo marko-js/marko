@@ -1,0 +1,8 @@
+static function fail(): never { throw new Error("local"); }
+<let/n=0/>
+<button.page onClick() { n++ }>${n}</button>
+<try>
+  <span>${n === 1 ? fail() : input.label}</span>
+  <kid show=input.show label=input.label/>
+  <@catch>broken</@catch>
+</try>

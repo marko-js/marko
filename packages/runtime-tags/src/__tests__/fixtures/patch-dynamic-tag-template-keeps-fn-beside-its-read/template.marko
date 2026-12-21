@@ -1,0 +1,5 @@
+import Card from "./tags/card.marko";
+import Note from "./tags/note.marko";
+<const/greet=() => `Hi ${input.name}`/>
+<define/Hello><b>${greet()}</b> <i>${input.name}</i></define>
+<${input.card ? Card : Note} content=Hello.content/>

@@ -1,0 +1,6 @@
+<define/Make|{ title }|>
+  <return=() => { document.getElementById("out").textContent = "v:" + title }/>
+</define>
+<Make/fn title=input.title/>
+<let/held=fn/>
+<button class="call" onClick() { held() }>call</button>

@@ -1,0 +1,7 @@
+static function boom(): never {
+  throw new Error("boom");
+}
+<try>
+  <p>${$global.data.filters.fail ? boom() : "ok"}</p>
+  <@catch><show-label/></@catch>
+</try>

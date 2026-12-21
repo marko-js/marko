@@ -1,0 +1,12 @@
+import { resolveAfter } from "../../utils/resolve";
+import Keep from "./tags/keep.marko";
+import Plain from "./tags/plain.marko";
+static async function* yields(content) {
+  yield content;
+}
+<define/Yielded><b>${input.yielded}</b></define>
+<define/Later><b>${input.later}</b></define>
+<${input.keep ? Keep : Plain}
+  items=yields(Yielded)
+  later=(input.keep && resolveAfter(Later, 1))
+/>

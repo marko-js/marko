@@ -1,0 +1,6 @@
+<let/open=false/>
+<button onClick() { open = !open }>toggle</button>
+<if=open>
+  <await|next|=input.items.next()><${next.value}/></await>
+  <await|body|=input.later><${body}/></await>
+</if>

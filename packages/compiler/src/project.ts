@@ -96,7 +96,11 @@ export interface Translator {
   /** Required unless `load` gives it. */
   translate?: unknown;
   /** The runtime's entry files for `output`, optimized or not. */
-  getRuntimeEntryFiles(output: "html" | "dom", optimize: boolean): string[];
+  getRuntimeEntryFiles(
+    output: "html" | "dom",
+    optimize: boolean,
+    patches?: boolean,
+  ): string[];
 }
 
 /**

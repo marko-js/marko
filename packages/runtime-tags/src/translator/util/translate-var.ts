@@ -19,8 +19,9 @@ import {
   isRestReadByKey,
   isRestTakenFrom,
 } from "./get-declared-binding-expression";
-import { isOptimize } from "./marko-config";
+import { isOptimize, isPatch } from "./marko-config";
 import { some, type SortedOpt, toArray } from "./optional";
+import { pushDeclarationWrites } from "./patch/writers";
 import { insertStatementBefore } from "./replace-with-statements";
 import { importRuntime } from "./runtime";
 import { getSection, type Section } from "./sections";
@@ -41,6 +42,7 @@ export default function translateVar(
     return;
   }
 
+  const section = getSection(tag);
   const varBinding = tagVar.extra?.binding;
   if (!varBinding || varBinding.aliasOf) {
     // A var of another binding declares only the patterns holding a rest; one
@@ -68,13 +70,13 @@ export default function translateVar(
 
   addImplicitPatternKeys(tag.get("var"));
 
-  const declaration = t.variableDeclaration(kind, [
-    t.variableDeclarator(tagVar, initialValue),
-  ]);
   if (statements) {
-    statements.push(declaration);
+    statements.push(
+      t.variableDeclaration(kind, [t.variableDeclarator(tagVar, initialValue)]),
+    );
+    if (isPatch()) pushPatchWrites(statements, tagVar, section);
   } else {
-    insertStatementBefore(tag, declaration);
+    insertDeclaration(tag, kind, tagVar, initialValue, section);
   }
 }
 
@@ -149,6 +151,36 @@ export function addImplicitPatternKeys(pattern: t.NodePath<any>) {
   });
 }
 
+function insertDeclaration(
+  target: t.NodePath,
+  kind: "let" | "const",
+  id: t.LVal,
+  init: t.Expression,
+  section: Section,
+) {
+  insertStatementBefore(
+    target,
+    t.variableDeclaration(kind, [t.variableDeclarator(id, init)]),
+  );
+  if (isPatch()) {
+    const writes: t.Statement[] = [];
+    pushPatchWrites(writes, id, section);
+    for (const write of writes) insertStatementBefore(target, write);
+  }
+}
+
+// The patch writes a declaration's values make once they exist.
+function pushPatchWrites(
+  statements: t.Statement[],
+  id: t.LVal,
+  section: Section,
+) {
+  forEachIdentifier(id, (declared) => {
+    const { name } = declared.extra?.binding || declared;
+    pushDeclarationWrites(statements, name, section);
+  });
+}
+
 // An assignment to a tag variable, which the child's `<return>` receives.
 export function buildVarChange(
   target: t.Expression,
@@ -217,14 +249,12 @@ function translateRest(
     inPlace = false;
   }
   const value = getDeclaredBindingExpression(from, inPlace);
-  insertStatementBefore(
+  insertDeclaration(
     target,
-    t.variableDeclaration(kind, [
-      t.variableDeclarator(
-        getRestPattern(rest, id, from, false),
-        inPlace ? value : withRestFallback(rest, from, value),
-      ),
-    ]),
+    kind,
+    getRestPattern(rest, id, from, false),
+    inPlace ? value : withRestFallback(rest, from, value),
+    rest.section,
   );
 }
 

@@ -1,0 +1,7 @@
+<const/fn=() => input.x/>
+<pre/log/>
+<script>
+  const el = log();
+  el.textContent += (el.fn === fn ? "same:" : "new:") + fn() + ";";
+  el.fn = fn;
+</script>

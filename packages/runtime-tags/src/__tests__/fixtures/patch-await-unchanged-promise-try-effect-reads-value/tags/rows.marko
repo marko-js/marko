@@ -1,0 +1,19 @@
+<p>${input.label}</p>
+<for|i| of=[1, 2]>
+  <await|value|=input.promise>
+    <try>
+      <script>
+        console.log("value", value);
+      </script>
+      <@catch>failed</@catch>
+    </try>
+  </await>
+  <await|value|=input.promise>
+    <try>
+      <script>
+        console.log("label", value, input.label);
+      </script>
+      <@catch>failed</@catch>
+    </try>
+  </await>
+</for>

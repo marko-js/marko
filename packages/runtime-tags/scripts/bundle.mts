@@ -12,6 +12,7 @@ const manifest = path.join(cwd, "package.json");
 const features = { dom: [] as string[], html: [] as string[] };
 const runtimes = (["dom", "html"] as const).map((name) => {
   const input: Record<string, string> = { [name]: `src/${name}.ts` };
+  input[`${name}/patch`] = `src/${name}/patch.ts`;
   const files = fs.globSync("**/*.feat.ts", {
     cwd: path.join(cwd, "src", name),
   });

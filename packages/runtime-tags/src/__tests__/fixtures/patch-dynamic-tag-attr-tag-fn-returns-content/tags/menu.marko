@@ -1,0 +1,7 @@
+import Keep from "./keep.marko";
+import Plain from "./plain.marko";
+<${input.wide ? Keep : Plain}>
+  <for|item| of=input.item>
+    <@row onShow() { return item.content }>row</@row>
+  </for>
+</>

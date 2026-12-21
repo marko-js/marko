@@ -1,0 +1,7 @@
+<const/unit=$global.unit/>
+<const/fmt=(b: string) => b + unit/>
+<fmt-view fn=fmt/>
+<i>${$global.brand + ":" + unit}</i>
+<if=$global.show>
+  <span>${unit}</span>
+</if>

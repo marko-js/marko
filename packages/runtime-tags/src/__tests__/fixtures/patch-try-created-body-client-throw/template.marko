@@ -1,0 +1,11 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<if=input.show>
+  <try>
+    <let/open=true/>
+    <button onClick() { open = !open }>toggle</button>
+    <if=open><p>${boom("body")}</p></if>
+    <@catch|err|><b>${(err as Error).message}</b></@catch>
+  </try>
+</if>

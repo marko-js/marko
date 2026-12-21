@@ -1,0 +1,9 @@
+<const/format=(input.k > 0 ? (v: number) => "p" + v + input.w : (v: number) => "q" + v)/>
+<const/fn=(input.on ? () => "a:" + format(input.x) : () => "b")/>
+<pre/log/>
+<script>
+  const el = log();
+  el.textContent = fn();
+  console.log((el.fn === fn ? "same:" : "new:") + fn());
+  el.fn = fn;
+</script>

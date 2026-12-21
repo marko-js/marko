@@ -1,0 +1,6 @@
+<let/open=true/>
+<define/Panel|{ unit }|>
+  <wrap><em>${$global.brand + unit}</em></wrap>
+</define>
+<if=open><Panel unit="km"/></if>
+<button.toggle onClick() { open = !open }>toggle</button>

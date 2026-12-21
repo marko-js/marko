@@ -1,0 +1,10 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<try>
+  <p>${input.fail ? boom(input.label) : input.label}</p>
+  <@catch|err|>
+    <i>${(err as Error).message}</i>
+    <await|x|=input.promise><card v=x label=input.label/></await>
+  </@catch>
+</try>

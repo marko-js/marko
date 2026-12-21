@@ -1,0 +1,9 @@
+<const/highlight(text: string) {
+  return text.replace(input.match, (m) => `<b class=${$global.user.theme}>${m}</b>`);
+}/>
+<const/theme() { return $global.user.theme; }/>
+<const/locale() { return $global.locale; }/>
+<div>$!{highlight(input.text)}</div>
+<script>console.log(highlight("x"))</script>
+<script>console.log(theme())</script>
+<script>console.log(locale())</script>

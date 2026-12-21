@@ -1,0 +1,18 @@
+<let/q="label"/>
+<button.rename onClick() { q += "!" }>rename</button>
+<define/Leaf|{ v }: { v: string }|>
+  <let/n=0/>
+  <button.inc onClick() { n++ }>${v + n}</button>
+</define>
+<define/Box|{ v }: { v: string }|>
+  <let/n=0/>
+  <button.inc onClick() { n++ }>${v + n}</button>
+  <if=v>
+    <Leaf v=("r" + q)/>
+  </if>
+</define>
+<if=input.promise>
+  <await|value|=input.promise>
+    <Box v=q/>
+  </await>
+</if>

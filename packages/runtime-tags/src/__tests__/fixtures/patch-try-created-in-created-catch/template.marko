@@ -1,0 +1,16 @@
+import { resolveAfter } from "../../utils/resolve";
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<try>
+  <p>${input.fail ? boom(input.msg) : input.msg}</p>
+  <@catch|err|>
+    <try>
+      <await|value|=resolveAfter((err as Error).message)>
+        <em>${value}</em>
+      </await>
+      <@placeholder>loading</@placeholder>
+      <@catch>inner caught</@catch>
+    </try>
+  </@catch>
+</try>

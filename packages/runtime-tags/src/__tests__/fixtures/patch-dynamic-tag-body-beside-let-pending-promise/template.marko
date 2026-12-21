@@ -1,0 +1,4 @@
+import Wide from "./tags/wide.marko";
+<${input.wide ? Wide : "main"}><badge user=input.user/></>
+<let/items=input.items/>
+<button onClick() { items.then(console.log) }>log</button>

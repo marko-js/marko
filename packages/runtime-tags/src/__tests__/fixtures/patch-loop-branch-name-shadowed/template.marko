@@ -1,0 +1,10 @@
+<for|user| of=input.users by="id">
+  <let/open=true/>
+  <button onClick() { open = !open }>toggle</button>
+  <if=open>
+    <const/{ name }=user/>
+    <for|user| of=input.labels>
+      <p>${name + user}</p>
+    </for>
+  </if>
+</for>

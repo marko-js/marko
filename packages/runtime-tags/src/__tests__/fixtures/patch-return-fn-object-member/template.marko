@@ -1,0 +1,9 @@
+<output id="out"></output>
+<make/api title=input.title/>
+<button/btn class="call">call</button>
+<pre/log/>
+<script>
+  const el = log();
+  el.textContent += el.fn === api.go ? "same;" : "new;";
+  el.fn = btn().onclick = api.go;
+</script>

@@ -1,0 +1,8 @@
+import { lib } from "./lib";
+<let/open=true/>
+<define/Panel|{ unit, a, b }|>
+  <em>${a + unit}</em>
+  <em>${b + unit}</em>
+</define>
+<if=open><Panel unit=lib.unit a=input.label b=input.other/></if>
+<button.toggle onClick() { open = !open }>toggle</button>

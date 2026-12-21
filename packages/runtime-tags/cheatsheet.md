@@ -106,6 +106,7 @@ export interface Input { title: string; content: Marko.Body }
 - `<id/x>` mints an id for `<label for=x>`/`<input id=x>`; `<id/x=input.id>` reuses a caller's.
 - Head tags render where written, so page meta belongs in the layout that owns `<head>` (under @marko/run, the route's `+meta.*`, read as `$global.meta`).
 - Only `$global` keys listed in `serializedGlobals` reach the browser ([Template API](https://markojs.com/docs/reference/template.md)).
+- With experimental `patches`, navigations update the existing page: what the server renders follows automatically, while `$global` read where the browser decides what shows (an already shown `@catch` or client-state branch, including `<const>` or child templates inside) needs `serializedGlobals`. Read per-request data from `input` or `$global` (server globals, module variables and template calls like `getFlags()` are taken as unchanged). Form navigations reset their form once its response part arrives (the first, or its enclosing `<await>`'s): uncontrolled fields show the new page's values and bound ones keep theirs.
 
 ## Client-side effects
 

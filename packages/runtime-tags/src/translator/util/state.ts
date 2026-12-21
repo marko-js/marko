@@ -68,6 +68,10 @@ export function createAnalysisKeyedCounter() {
   return new KeyedCounter(analysisStateKind, getAnalysisStates);
 }
 
+export function createOutputKeyedCounter() {
+  return new KeyedCounter(outputStateKind, getOutputStates);
+}
+
 export function createAnalysisCounter() {
   return new StateCounter(analysisStateKind, getAnalysisStates);
 }

@@ -1,0 +1,13 @@
+import Member from "./tags/member.marko";
+import Guest from "./tags/guest.marko";
+
+<define/Label|{ name }|>
+  <${name ? Member : Guest}/text name=name/>
+  <return=text/>
+</define>
+<let/visible=true/>
+<button onClick() { visible = !visible }>Toggle</button>
+<if=visible>
+  <Label/label name=$global.name/>
+  <p>${label}</p>
+</if>

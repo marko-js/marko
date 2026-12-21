@@ -1,0 +1,16 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<if=input.fail>
+  <let/x=true/>
+  <if=x>
+    <p>${boom("client")}</p>
+  </if>
+</if>
+<let/open=true/>
+<button onClick() { open = !open }>t</button>
+<if=open>
+  <await|a|=input.outer>
+    <span>${input.label}</span>
+  </await>
+</if>

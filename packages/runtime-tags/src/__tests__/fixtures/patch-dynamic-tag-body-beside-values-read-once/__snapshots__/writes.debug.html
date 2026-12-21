@@ -1,0 +1,32 @@
+<main><i>a<!--M_$4 #text/0--></i></main>
+<!--M_(1 #text/0 2--><button><!--M_%1 #text/2--></button><!--M_$1 #button/1-->
+<script>
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.patchBuild = "b";
+  M._.r = [_ => [1, {
+      input_once: (function*(a) {
+        yield* a
+      })(["once a"]),
+      input_same: {
+        *[(_.a = ["same a"], Symbol.iterator)]() {
+          yield* _.a
+        }
+      },
+      input_own: {
+        name: "a"
+      },
+      map: new Map([
+        ["0", "a wrapped"]
+      ]),
+      "ClosureScopes:input_user/13": new Set
+    }, {
+      "BranchScopes:#main/0": _(3),
+      "ConditionalRenderer:#main/0": "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-beside-values-read-once/template.marko/content#1 1"
+    }, {
+      _: _(1),
+      "#childScope/0": _(4)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-dynamic-tag-body-beside-values-read-once/template.marko/effect#0 1"
+  ];
+  M.$?.("_")()
+</script>

@@ -1,0 +1,17 @@
+static function boom(error: unknown): never {
+  throw error;
+}
+<const/on=true/>
+<try>
+  <p>${input.error ? boom(input.error) : "ok"}</p>
+  <@catch>
+    <let/flip=input.start/>
+    <const/one="one"/>
+    <const/two="two"/>
+    <const/pick=flip ? two : one/>
+    <if=on>
+      <b>${pick}</b>
+    </if>
+    <button onClick() { flip = false }>flip</button>
+  </@catch>
+</try>

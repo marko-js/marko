@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { inspect } from "node:util";
 import { runInThisContext } from "node:vm";
 
+import { PatchSerializerState } from "../html/patches/serializer";
 import type { ScopeFlush } from "../html/serializer";
 import {
   dropQueuedCall,
@@ -3086,6 +3087,49 @@ describe("serializer", () => {
     const value = scopes.get(1)!.value as object[];
     assert.equal(value.at(-1), value.at(-2));
   });
+
+  describe("patch flushes", () => {
+    it("keeps markup in fetched strings and escapes inline strings", () => {
+      const value = '</script>\n<"\\\r\u2028\u2029\ud800';
+      assert.equal(
+        stringifyScopes(
+          new PatchSerializerState(),
+          [[1, {}, { value }]],
+          patchBoundary(),
+        ),
+        '{value:"</script>\\n<\\"\\\\\\r\\u2028\\u2029\\ud800"}',
+      );
+      assertStringify(
+        value,
+        '"\\x3C/script>\\n\\x3C\\"\\\\\\r\\u2028\\u2029\\ud800"',
+      );
+    });
+
+    it("serializes a scope run bare", () => {
+      assert.equal(
+        stringifyScopes(
+          new PatchSerializerState(),
+          [[1, {}, { value: 1 }]],
+          patchBoundary(),
+        ),
+        `{value:1}`,
+      );
+    });
+
+    it("assigns on the built tree and yields it", () => {
+      const err = new Error("boom") as Error & { cause: unknown };
+      const wrapper = { err };
+      err.cause = wrapper;
+      assert.equal(
+        stringifyScopes(
+          new PatchSerializerState(),
+          [[1, {}, { value: { wrapper } }]],
+          patchBoundary(),
+        ),
+        `[{value:{wrapper:_.a={err:_.b=new Error("boom")}}},_.b.cause=_.a][0]`,
+      );
+    });
+  });
 });
 
 // The round-trip gate every `assertStringify` leans on: a built-in that lost
@@ -3539,4 +3583,11 @@ function abortedStringifying(scopes: ScopeFlush[]) {
   } as any as Boundary;
   stringifyScopes(serializer, scopes, boundary);
   return (aborted as Error)?.message;
+}
+
+function patchBoundary() {
+  return {
+    signal: { aborted: false },
+    state: { patchTreeNodes: new Set() },
+  } as any as Boundary;
 }

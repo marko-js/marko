@@ -4,6 +4,7 @@ import {
   assertNoParams,
   assertNoVar,
   type Tag,
+  getProgram,
 } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
@@ -11,10 +12,18 @@ import type { Falsy } from "../../common/types";
 import { assertHasBody, coreTagLink } from "../util/assert";
 import { initBranchSection } from "../util/branch-tag";
 import { getTagName } from "../util/get-tag-name";
+import { isPatch } from "../util/marko-config";
 import { analyzeAttributeTags } from "../util/nested-attribute-tags";
+import { onReasonsSettled } from "../util/patch/decisions";
+import { patchMayFillSection } from "../util/patch/structure";
 import { mergeTagReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import { absentArg, callRuntime, importRuntimeFeature } from "../util/runtime";
+import {
+  absentArg,
+  callRuntime,
+  importRuntimeFeature,
+  linkRuntimeFeature,
+} from "../util/runtime";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import {
   branchRendererArgs,
@@ -25,7 +34,9 @@ import {
   getSectionForBody,
   mayMergeWithText,
   type ControlFlowTagExtra,
+  type TryBranch,
 } from "../util/sections";
+import { registersShellMarkup } from "../util/shell";
 import {
   addValue,
   getSignal,
@@ -123,12 +134,29 @@ export const { analyze, translate } = {
       initBranchSection(ensureBodySection(tag.get("body"))!, tagExtra, {
         kind: "try",
         tag: tagExtra,
+        catch: undefined,
+        placeholder: undefined,
       });
+      if (isPatch()) {
+        // A patch build loads the module registering every `@catch` and `@placeholder`.
+        getProgram().node.extra.isInteractive = true;
+        // A `<try>` a patch may reach applies its body through `patches/try`, and
+        // creates its `@catch` from its shell through `patches/catch`.
+        onReasonsSettled(() => {
+          if (patchMayFillSection(section)) {
+            linkRuntimeFeature("patches/try");
+            if (attrTags["@catch"]) linkRuntimeFeature("patches/catch");
+          }
+        });
+      }
     },
     // Its `@catch` section exists once its attribute tags are analyzed.
     exit(tag) {
-      const { catchSection } = getTryParts(tag);
+      const { catchTag, catchSection, placeholderSection } = getTryParts(tag);
+      const branch = getSectionForBody(tag.get("body"))!.branch as TryBranch;
+      if (catchTag) branch.catch = catchSection || null;
       if (catchSection) catchSection.suppliedParams = 1;
+      branch.placeholder = placeholderSection;
     },
   },
   translate: translateByTarget({
@@ -139,6 +167,7 @@ export const { analyze, translate } = {
       exit(tag) {
         const section = getSection(tag);
         const tagBody = tag.get("body");
+        const bodySection = getSectionForBody(tagBody)!;
         const nodeBinding = tag.node.extra!.nodeBinding!;
         const { catchTag, catchSection, placeholderTag, placeholderSection } =
           getTryParts(tag);
@@ -157,6 +186,8 @@ export const { analyze, translate } = {
             t.stringLiteral(placeholderSection.contentId!)) ||
             absentArg(0),
           catchSection && t.stringLiteral(catchSection.contentId!),
+          isPatch() && catchTag && t.stringLiteral(bodySection.contentId!),
+          catchTag && registersShellMarkup(bodySection) && t.numericLiteral(1),
         ];
 
         replaceWithStatements(tag, [
@@ -177,8 +208,10 @@ export const { analyze, translate } = {
           if (catchTag) importRuntimeFeature("catch-content");
           if (placeholderSection) importRuntimeFeature("placeholder");
           const [template, walks, setup] = branchRendererArgs.get(bodySection);
+          const register = registersShellMarkup(bodySection);
           return callRuntime(
-            "_try",
+            register ? "_try_resume" : "_try",
+            ...(register ? [t.stringLiteral(bodySection.contentId!)] : []),
             getScopeAccessorLiteral(nodeBinding, true),
             ...trimEmptyArgs([
               template,

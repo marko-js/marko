@@ -1,0 +1,25 @@
+static function boom(message: string): never {
+  throw new Error(message);
+}
+<let/count=0/>
+<button onClick() { count++ }>${count}</button>
+<try>
+  <section>
+    <boundary>
+      <await=input.promise>
+        <div id="first">${input.msg}</div>
+        <if=input.show>
+          <let/open=true/>
+          <if=open><p>${boom("first")}</p></if>
+        </if>
+      </await>
+      <await=input.promise2>
+        <div id="second">${input.msg}</div>
+        <if=input.show><later/></if>
+      </await>
+    </boundary>
+  </section>
+  <@placeholder>
+    <em>loading</em>
+  </@placeholder>
+</try>

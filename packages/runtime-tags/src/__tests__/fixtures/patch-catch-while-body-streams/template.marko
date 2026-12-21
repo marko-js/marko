@@ -1,0 +1,15 @@
+static function check(fail: boolean) {
+  if (fail) throw new Error("boom");
+  return "ok";
+}
+<main>
+  <try>
+    <p>${check($global.fail)}</p>
+    <await|v|=$global.promise><em>${v}</em></await>
+    <@placeholder>
+      <let/waited=0/>
+      <button onClick() { waited++ }>loading ${waited}</button>
+    </@placeholder>
+    <@catch><s>caught</s></@catch>
+  </try>
+</main>

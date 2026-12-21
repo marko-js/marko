@@ -1,0 +1,11 @@
+<const/on=true/>
+<if=input.show>
+  <let/flip=input.start/>
+  <const/label=flip ? "two" : "one"/>
+  <const/mark="!"/>
+  <const/shown=label + mark/>
+  <if=on>
+    <b>${shown}</b>
+  </if>
+  <button onClick() { flip = false }>flip</button>
+</if>

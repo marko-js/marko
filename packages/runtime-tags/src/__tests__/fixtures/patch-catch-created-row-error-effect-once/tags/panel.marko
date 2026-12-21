@@ -1,0 +1,15 @@
+static function boom(error: unknown): never {
+  throw error;
+}
+<try>
+  <p>${input.error ? boom(input.error) : input.label}</p>
+  <@catch|err|>
+    <for|item| of=[1, 2]>
+      <em>${item}</em>
+      <script>
+        globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+        console.log("effect", item, (err as Error).message);
+      </script>
+    </for>
+  </@catch>
+</try>

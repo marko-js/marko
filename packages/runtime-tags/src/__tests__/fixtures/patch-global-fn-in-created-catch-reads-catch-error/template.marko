@@ -1,0 +1,10 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<try>
+  <p>${input.early ? boom("early") : "ok"}</p>
+  <@catch|err|>
+    <const/fmt=(b: string) => b + (err as Error).message/>
+    <em>${fmt($global.brand)}</em>
+  </@catch>
+</try>

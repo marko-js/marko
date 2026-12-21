@@ -6,6 +6,7 @@ import {
   importDefault,
   importNamed,
   loadFileForTag,
+  type TemplateFile,
 } from "@marko/compiler/babel-utils";
 import {
   getOutputOptions,
@@ -26,7 +27,7 @@ import {
   knownTagTranslateDOM,
   knownTagTranslateHTML,
 } from "../../util/known-tag";
-import { isOutputHTML } from "../../util/marko-config";
+import { getReadyId, isOutputHTML, isPatch } from "../../util/marko-config";
 import { dropNodes } from "../../util/references";
 import { sibling } from "../../util/relative-path";
 import { replaceWithStatements } from "../../util/replace-with-statements";
@@ -112,18 +113,19 @@ export default {
       knownTagAnalyze(tag, childSection, childExtra.paramsTree);
 
       const tagName = getTagNameHint(tag.node);
-      if (tagExtra.tagNameLoad) {
-        structure.marker(tag, tagExtra.nodeBinding!);
-        structure.child(tag, tagName);
-        structure.enterShallow(tag);
-      } else {
-        structure.child(tag, tagName, {
+      const load = tagExtra.tagNameLoad;
+      if (load) structure.marker(tag, tagExtra.nodeBinding!);
+      structure.child(
+        tag,
+        tagName,
+        {
           kind: StructureKind.ExportRef,
           program: childExtra,
           path: getTagRelativePath(tag),
           hint: tagName,
-        });
-      }
+        },
+        load,
+      );
     },
   },
   translate: {
@@ -199,9 +201,11 @@ function translateDOM(tag: t.NodePath<t.MarkoTag>) {
             signals,
             signalKey,
             `load_${tagName}_tag_${binding.name}`,
-            "_load_signal",
-            buildLoadSignalVirtualModule(file, childFileName, childExport)!,
-            triggerIdent,
+            buildLoadSignal(
+              buildLoadSignalVirtualModule(file, childFileName, childExport)!,
+              triggerIdent,
+              childFile,
+            ),
           )
         );
       },
@@ -214,9 +218,19 @@ function translateDOM(tag: t.NodePath<t.MarkoTag>) {
             setups,
             setupKey,
             `load_${tagName}_setup`,
-            "_load_setup",
-            buildLoadSetupVirtualModule(file, childFileName, childExports),
-            triggerIdent,
+            callRuntime(
+              "_load_setup",
+              applyLoadTrigger(
+                triggerIdent,
+                buildLoad(
+                  buildLoadSetupVirtualModule(
+                    file,
+                    childFileName,
+                    childExports,
+                  ),
+                ),
+              ),
+            ),
           );
         }
         return setupIdent;
@@ -264,25 +278,35 @@ function createLoadIdentifier(
   cache: Map<string, t.Identifier>,
   key: string,
   name: string,
-  runtime: "_load_signal" | "_load_setup",
-  request: string,
-  trigger: t.Identifier | undefined,
+  init: t.Expression,
 ) {
   const id = generateUidIdentifier(name);
   cache.set(key, id);
-  const load = t.arrowFunctionExpression(
+  getProgram().node.body.push(
+    t.variableDeclaration("let", [t.variableDeclarator(id, init)]),
+  );
+  return id;
+}
+
+function buildLoadSignal(
+  request: string,
+  trigger: t.Identifier | undefined,
+  childFile: TemplateFile,
+) {
+  // A patch loads the input itself, ahead of the trigger.
+  return callRuntime(
+    "_load_signal",
+    ...(isPatch()
+      ? [buildLoad(request), t.stringLiteral(getReadyId(childFile)!), trigger]
+      : [applyLoadTrigger(trigger, buildLoad(request))]),
+  );
+}
+
+function buildLoad(request: string) {
+  return t.arrowFunctionExpression(
     [getUnusedParamIdentifier()],
     dynamicImport(request),
   );
-  getProgram().node.body.push(
-    t.variableDeclaration("let", [
-      t.variableDeclarator(
-        id,
-        callRuntime(runtime, applyLoadTrigger(trigger, load)),
-      ),
-    ]),
-  );
-  return id;
 }
 
 function buildLoadSetupVirtualModule(

@@ -1,0 +1,7 @@
+import Keep from "./keep.marko";
+import Plain from "./plain.marko";
+static function* yields(content) {
+  yield content;
+}
+<define/Body><b>${input.count}</b></define>
+<${input.keep ? Keep : Plain} items=yields(Body)/>

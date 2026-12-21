@@ -1,0 +1,11 @@
+<define/Outer>
+  <define/Inner>
+    <html-script>window.fromInner = (window.fromInner || 0) + 1</html-script>
+    <p>${input.label}</p>
+  </define>
+  <Inner/>
+</define>
+<let/open=false/>
+<button onClick() { open = !open }>toggle</button>
+<if=open><Outer/></if>
+<span>${input.label}</span>

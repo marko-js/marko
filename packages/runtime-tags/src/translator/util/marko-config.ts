@@ -16,6 +16,10 @@ export function isOutputHTML() {
   return getOutputOptions().output === "html";
 }
 
+export function isPatch() {
+  return !!getMarkoOpts().patches;
+}
+
 export function isOutputDOM() {
   return getOutputOptions().output === "dom";
 }
@@ -28,6 +32,7 @@ export function isOptimize() {
   return getMarkoOpts().optimize;
 }
 
+// A flush waiting for a module leads with its template id, without the ready prefix.
 export function getReadyId(file: t.BabelFile | TemplateFile) {
   const markoOpts = getMarkoOpts();
   if (!markoOpts.linkAssets) return undefined;

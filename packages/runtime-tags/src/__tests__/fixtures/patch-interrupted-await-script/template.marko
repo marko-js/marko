@@ -1,0 +1,9 @@
+<script>console.log("outside", input.label)</script>
+<output/status/>
+<try>
+  <await=input.pending>
+    <p>${input.label}</p>
+    <script>status().textContent = input.label</script>
+  </await>
+  <@placeholder>waiting</@placeholder>
+</try>

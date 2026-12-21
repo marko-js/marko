@@ -1,0 +1,7 @@
+<try>
+  <${input.broken}/>
+  <@catch>failed</@catch>
+</try>
+<let/open=false/>
+<button onClick() { open = !open }>open</button>
+<if=open><${input.kept}/></if>

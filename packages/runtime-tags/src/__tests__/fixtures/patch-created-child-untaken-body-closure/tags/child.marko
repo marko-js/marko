@@ -1,0 +1,10 @@
+<const/k=5/>
+<const/label=input.label + "!"/>
+<let/open=input.start % 2 === 0/>
+<button class="x" onClick() { open = !open }>toggle</button>
+<if=open>
+  <p class="o">${k} ${label}</p>
+</if>
+<if=input.doc>
+  <body><p>document</p></body>
+</if>

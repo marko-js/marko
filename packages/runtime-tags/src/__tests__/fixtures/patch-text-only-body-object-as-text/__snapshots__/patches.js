@@ -1,0 +1,4 @@
+// PATCH
+{
+  ma: "label-b"
+}

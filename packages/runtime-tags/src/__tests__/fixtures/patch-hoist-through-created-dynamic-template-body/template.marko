@@ -1,0 +1,12 @@
+import Big from "./tags/big.marko";
+import Small from "./tags/small.marko";
+<let/read="none"/>
+<for|row| of=input.rows by="id">
+  <${row.big ? Big : Small}>
+    <for|item| of=row.items by="id">
+      <const/label=() => row.id + ":" + item.label/>
+      <span>${item.label}</span>
+    </for>
+  </>
+</for>
+<button onClick() { read = [...label].join(",") }>${read}</button>

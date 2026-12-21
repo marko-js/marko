@@ -1,0 +1,15 @@
+static function boom(error: unknown): never {
+  throw error;
+}
+<try>
+  <p>${input.error ? boom(input.error) : "ok"}</p>
+  <@catch|err|>
+    <await|message|=Promise.resolve((err as Error).message)>
+      <em>${message}</em>
+      <script>
+        globalThis.effectRuns = (globalThis.effectRuns || 0) + 1;
+        console.log("effect", message, input.label);
+      </script>
+    </await>
+  </@catch>
+</try>

@@ -1,0 +1,4 @@
+<output id="out"></output>
+<let/count=0/>
+<const/inc=() => { count++; document.getElementById("out").textContent = "v:" + count }/>
+<${input.tag} onClick=inc>${input.title}</>

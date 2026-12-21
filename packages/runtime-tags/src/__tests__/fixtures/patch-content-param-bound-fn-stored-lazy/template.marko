@@ -1,0 +1,11 @@
+import Lazy from "./lazy.marko" with { load: "render" }
+<output id="out"></output>
+<Lazy|{ fn }| title=input.title>
+  <button/btn class="call">call</button>
+  <pre/log/>
+  <script>
+    const el = log();
+    el.textContent += el.fn === fn ? "same;" : "new;";
+    el.fn = btn().onclick = fn;
+  </script>
+</Lazy>

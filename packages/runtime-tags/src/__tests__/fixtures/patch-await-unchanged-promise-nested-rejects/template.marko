@@ -1,0 +1,11 @@
+import { rejectAfter, resolveAfter } from "../../utils/resolve";
+<await=resolveAfter(1, 1)>
+  <try>
+    <await=(input.fail ? rejectAfter(new Error("nope"), 1) : resolveAfter(1, 1))>
+      <span>ok</span>
+    </await>
+    <@catch>
+      <b>oops</b>
+    </@catch>
+  </try>
+</await>

@@ -1,0 +1,9 @@
+<p>${input.y}</p>
+<let/held=null as null | (() => string)/>
+<let/shown="-"/>
+<button.hold onClick() { held = input.fn }>hold</button>
+<button.cmp onClick() {
+  const f = input.fn;
+  console.log((held === f ? "same:" : "new:") + f());
+  shown = f();
+}>${shown}</button>

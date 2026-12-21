@@ -1,0 +1,13 @@
+import Obj from "./object.marko";
+import X from "./x.marko";
+import Y from "./y.marko";
+<${input.a ? X : Y}/v p=input.a q="!"/>
+<p>${v + input.a}</p>
+<const/w=(v + "?")/>
+<em>${w + input.a}</em>
+<${input.a ? Obj : Obj}/{ total, first, second } p=input.a q="!"/>
+<b>${total + input.a}</b>
+<i>${first + second}</i>
+<define/Row|{ text }|><return=(text + "?")/></define>
+<Row/r text=v/>
+<strong>${r + input.a}</strong>

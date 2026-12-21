@@ -1,0 +1,9 @@
+<let/body=input.values?.body || "">
+<form>
+  <input name="title" value=input.values?.title>
+  <textarea name="body" value:=body/>
+  <if=input.error>
+    <p>${input.error}</p>
+  </if>
+</form>
+<span>${body}</span>

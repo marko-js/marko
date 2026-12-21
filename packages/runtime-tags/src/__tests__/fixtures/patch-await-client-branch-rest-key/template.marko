@@ -1,0 +1,8 @@
+<let/open=true/>
+<button onClick() { open = !open }>toggle</button>
+<await|user|=input.user>
+  <if=open>
+    <const/{ name, ...rest }=user/>
+    <p title=rest.title>${name + ":" + Object.keys(rest).join("+")}</p>
+  </if>
+</await>

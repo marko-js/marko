@@ -1,0 +1,12 @@
+<output id="out"></output>
+<define/Make|{ title }|>
+  <return=() => { document.getElementById("out").textContent = "v:" + title }/>
+</define>
+<Make/fn title=input.title/>
+<button/btn class="call">call</button>
+<pre/log/>
+<script>
+  const el = log();
+  el.textContent += el.fn === fn ? "same;" : "new;";
+  el.fn = btn().onclick = fn;
+</script>

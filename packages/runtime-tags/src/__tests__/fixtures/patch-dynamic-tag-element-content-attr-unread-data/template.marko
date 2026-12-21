@@ -1,0 +1,7 @@
+<define/Posts>
+  <for|post| of=input.posts by="id"><p>${post.title}</p></for>
+</define>
+<${input.as || "div"} content=(input.posts.length > 1 && Posts)/>
+<box as=input.as class=input.title>
+  <for|post| of=input.posts by="id"><b>${post.title}</b></for>
+</box>

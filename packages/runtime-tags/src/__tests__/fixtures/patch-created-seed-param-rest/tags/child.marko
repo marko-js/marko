@@ -1,0 +1,11 @@
+<for|{ a, ...rest }| of=[{ a: 1, b: 2 }]>
+  <let/n=0/>
+  <const/sum=() => a + rest.b + n/>
+  <button.row onClick() { n++; console.log(sum()) }>${n}</button>
+</for>
+<define/Pick|{ ...all }|>
+  <return=all.calc/>
+</define>
+<let/s=0/>
+<Pick/v calc() { return s + typeof v }/>
+<button.pick onClick() { s++; console.log(v()) }>${input.label}</button>

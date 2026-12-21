@@ -1,0 +1,5 @@
+<let/n=0/>
+<button.toggle onClick() { n++ }>${n}</button>
+<const/unit="km"/>
+<const/fmt=(b: string) => b + unit/>
+<for|i| of=[1, 2]><em>${fmt($global.brand)}</em></for>

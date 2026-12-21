@@ -1,0 +1,6 @@
+<if=input.show>
+  <let/quantity=1/>
+  <let/field value=quantity valueChange(next) { quantity = Math.min(next, 2) }/>
+  <button onClick() { field++ }>${field}</button>
+  <output>${quantity}</output>
+</if>

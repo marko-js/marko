@@ -1981,6 +1981,12 @@ describe("compiler/core", () => {
         /"sourceMaps" is a boolean/,
       ));
 
+    it("takes patches as a boolean", () =>
+      assert.throws(
+        () => new Compiler({ translator, patches: "false" }),
+        /"patches" is a boolean/,
+      ));
+
     it("takes browserManifests as a boolean", () =>
       assert.throws(
         () => new Compiler({ translator, browserManifests: "true" }),
@@ -4126,19 +4132,33 @@ describe("compiler/core", () => {
       );
     });
 
-    it("lists the runtime files for its own optimize", () => {
-      assert.deepEqual(
-        new Compiler({ translator, optimize: true }).getRuntimeEntryFiles(
-          "dom",
-        ),
-        translator.getRuntimeEntryFiles("dom", true),
+    it("lists the runtime files for its own optimize and patches options", () => {
+      for (const optimize of [true, false]) {
+        for (const patches of [true, false]) {
+          const compiler = new Compiler({ translator, optimize, patches });
+          for (const output of ["html", "dom"]) {
+            assert.deepEqual(
+              compiler.getRuntimeEntryFiles(output),
+              translator.getRuntimeEntryFiles(output, optimize, patches),
+            );
+          }
+        }
+      }
+    });
+
+    it("isolates patch analysis on a shared project", () => {
+      const project = new Project({ root: tmp, translator });
+      const page = "page.marko";
+      write({ [page]: "<p>${input.title}</p>" });
+      const plain = new Compiler(project);
+      const patches = new Compiler(project, { patches: true });
+      assert.equal(plain.compileSync(page, { entry: "client" }).code, "");
+      assert.match(patches.compileSync(page).code, /\/html\/patch"/);
+      assert.match(
+        patches.compileSync(page, { entry: "client" }).code,
+        /\/dom\/patch"/,
       );
-      assert.deepEqual(
-        new Compiler({ translator, optimize: false }).getRuntimeEntryFiles(
-          "dom",
-        ),
-        translator.getRuntimeEntryFiles("dom", false),
-      );
+      assert.equal(plain.compileSync(page, { entry: "client" }).code, "");
     });
 
     it("makes template ids relative to root", async () => {

@@ -1,0 +1,7 @@
+import { Card } from "./card.js";
+import Other from "./other.marko" with { load: "render" }
+
+<if=input.show>
+  <Other label=input.label/>
+</if>
+<${Card} show=input.show label=input.label/>

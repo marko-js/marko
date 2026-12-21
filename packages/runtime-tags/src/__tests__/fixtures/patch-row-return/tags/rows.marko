@@ -1,0 +1,4 @@
+<let/pick=0/>
+<button onClick() { pick++ }>Next</button>
+<for|row| of=input.rows by="id"><${input.content} row=row/></for>
+<${input.content} row=input.rows[pick % input.rows.length]/>

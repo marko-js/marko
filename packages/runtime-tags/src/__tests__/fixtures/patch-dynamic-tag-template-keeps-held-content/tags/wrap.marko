@@ -1,0 +1,20 @@
+<define/Listed><b>${input.listed}</b></define>
+<define/Mapped><b>${input.mapped}</b></define>
+<define/Key><b>${input.key}</b></define>
+<define/Unique><b>${input.unique}</b></define>
+<define/Bare><b>${input.bare}</b></define>
+<define/Got><b>${input.got}</b></define>
+<${input.as}
+  list=[Listed]
+  map=new Map([[Key, Mapped]])
+  set=new Set([Unique])
+  bare=Object.assign(Object.create(null), { body: Bare })
+  got={
+    get body() {
+      return Got;
+    },
+  }
+>
+  <@item><b>${input.first}</b></@item>
+  <@item><b>${input.second}</b></@item>
+</>

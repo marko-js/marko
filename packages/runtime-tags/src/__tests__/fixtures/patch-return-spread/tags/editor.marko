@@ -1,0 +1,6 @@
+import X from "./x.marko";
+import Y from "./y.marko";
+<let/a=1/>
+<${a ? X : Y}/v p=a q="!"/>
+<return=a valueChange=(v === a + "!" && ((n) => { a = n }))/>
+<output>${a}</output>

@@ -1,0 +1,10 @@
+<let/open=true/>
+<if=open>
+  <const/unit="km"/>
+  <if=$global.outer>
+    <for|i| of=[1, 2]>
+      <if=$global.inner><em>${unit}</em></if>
+    </for>
+  </if>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

@@ -1,0 +1,5 @@
+<await|Content|=Promise.resolve(input.content)>
+  <let/open=false/>
+  <button onClick() { open = !open }>open</button>
+  <if=open><${Content}/></if>
+</await>

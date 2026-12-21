@@ -1,0 +1,10 @@
+<const/filters=$global.data.filters>
+<define/A><i onClick() { document.body.dataset.out = JSON.stringify({ keys: Object.keys(filters), a: 1 }) }>A ${filters.on}</i></define>
+<define/B><i onClick() { document.body.dataset.out = JSON.stringify({ keys: Object.keys(filters), b: 1 }) }>B ${filters.on}</i></define>
+<define/Body>
+  <button onClick() { document.body.dataset.out = JSON.stringify({ ...filters, on: !filters.on }) }>${filters.on}</button>
+  <wrap content=(filters.b ? B : A)/>
+</define>
+<for|x| of=[1]>
+  <Body/>
+</for>

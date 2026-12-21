@@ -1,0 +1,5 @@
+<ul>
+  <for|row| of=input.rows by="id">
+    <li class=["flex items-center justify-between gap-2 rounded-md px-4 py-2 text-sm", { selected: row.selected }]>${row.label}</li>
+  </for>
+</ul>

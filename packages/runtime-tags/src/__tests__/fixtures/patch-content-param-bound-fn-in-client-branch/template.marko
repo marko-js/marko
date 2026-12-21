@@ -1,0 +1,7 @@
+<wrap|{ fmt }| title=input.title>
+  <let/open=false/>
+  <button class="call" onClick() { open = !open }>toggle</button>
+  <if=open>
+    <p>${fmt("x")}</p>
+  </if>
+</wrap>

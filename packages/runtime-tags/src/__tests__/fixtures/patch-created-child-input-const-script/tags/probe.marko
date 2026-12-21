@@ -1,0 +1,8 @@
+<const/opts={ label: input.label, items: [] as string[] }>
+<pre/log/>
+<script>
+  opts.items.push("x");
+  document.body.dataset.seen = opts.label + ":" + input.label;
+  log().textContent += "run:" + opts.items.length + ";";
+</script>
+<p>probe</p>

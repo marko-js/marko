@@ -1,0 +1,4 @@
+import StockBadge from "<stock-badge>";
+import SaleBadge from "<sale-badge>";
+<${input.sale ? SaleBadge : StockBadge}/level stock=input.stock/>
+<a href=`/${$global.store.locale}/similar?level=${level}`>${level} at ${$global.store.name}</a>

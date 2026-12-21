@@ -1,0 +1,9 @@
+import { resolveAfter } from "../../utils/resolve";
+<let/open=true/>
+<if=open>
+  <const/unit="km"/>
+  <await|v|=resolveAfter("x", 1)>
+    <em>${$global.brand + unit + v}</em>
+  </await>
+</if>
+<button.toggle onClick() { open = !open }>toggle</button>

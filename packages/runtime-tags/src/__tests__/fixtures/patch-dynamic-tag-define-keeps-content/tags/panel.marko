@@ -1,0 +1,6 @@
+<define/Fold|{ content }|>
+  <let/open=false/>
+  <button onClick() { open = !open }>toggle</button>
+  <if=open><${content}/></if>
+</define>
+<${input.on ? Fold : "div"}><b>${input.note}</b></>

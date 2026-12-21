@@ -378,9 +378,9 @@ function resolveMarkoFile(
 
 const idCache = new WeakMap<readonly string[], Map<string, string>>();
 
-// Percent-encode only what is unsafe in string, URL or filesystem contexts;
+// Percent-encode only what is unsafe in string, URL, filesystem or patch id lists;
 // `%` always encodes so the encoding stays reversible.
-const unsafeTemplateIdCharReg = /[\u0000-\u0020\u007f-\uffff"%\\`<>;,]/g;
+const unsafeTemplateIdCharReg = /[\u0000-\u0020\u007f-\uffff"%\\`<>;,=!]/g;
 const normalizeTemplateId = (id: string) =>
   id.replace(
     unsafeTemplateIdCharReg,

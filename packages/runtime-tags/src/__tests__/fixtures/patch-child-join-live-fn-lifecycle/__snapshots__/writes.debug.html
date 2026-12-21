@@ -1,0 +1,26 @@
+<p>x!0<!--M_$2 #text/0--></p>
+<p>x!p<!--M_$3 #text/0--></p><button>+</button><!--M_$1 #button/2-->
+<script>
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.patchBuild = "b";
+  M._.r = [_ => [1, {
+      n: 0,
+      "#childScope/0": _(2),
+      "#childScope/1": _(3)
+    }, {
+      input_a: "x",
+      input_b: 0,
+      fmt: _(2,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-child-join-live-fn-lifecycle/tags/child.marko/fn/$fmt#0"
+        )
+    }, {
+      input_a: "x",
+      input_b: "p",
+      fmt: _(3,
+        "packages/runtime-tags/src/__tests__/fixtures/patch-child-join-live-fn-lifecycle/tags/child.marko/fn/$fmt#0"
+        )
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/patch-child-join-live-fn-lifecycle/tags/child.marko/effect/input_b+fmt#1 2 3 packages/runtime-tags/src/__tests__/fixtures/patch-child-join-live-fn-lifecycle/template.marko/effect#0 1"
+  ];
+  M.$?.("_")()
+</script>

@@ -1,0 +1,4 @@
+import A from "./a.marko";
+import B from "./b.marko";
+<${input.first ? A : B}/item content=input.content/>
+<if=item !== true && input.visible><${item}/></if>

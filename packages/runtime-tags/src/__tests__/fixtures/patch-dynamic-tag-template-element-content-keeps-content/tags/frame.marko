@@ -1,0 +1,5 @@
+<${input.as || "section"}>
+  <let/shown=input.kept/>
+  <button onClick() { shown = undefined }>close</button>
+  <${shown}/>
+</>

@@ -25,6 +25,7 @@ import type { Section } from "./sections";
 import { getBindingGetterIdentifier, getSignals, type Signal } from "./signals";
 import {
   getMemberExpressionPropString,
+  getMemberRoot,
   toMemberExpression,
 } from "./to-property-name";
 import { withPreviousLocation } from "./with-previous-location";
@@ -191,13 +192,7 @@ function getHTMLReadBase(
 
   if (binding.type === BindingType.dom) return;
 
-  let root: t.Node = node;
-  while (
-    root.type === "MemberExpression" ||
-    root.type === "OptionalMemberExpression"
-  ) {
-    root = root.object;
-  }
+  const root = getMemberRoot(node);
   const rootBinding = root.extra?.binding;
   if (rootBinding?.declared && !rootBinding.pruned) {
     (root as t.Identifier).name = rootBinding.name;

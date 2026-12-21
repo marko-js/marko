@@ -3,12 +3,15 @@ import * as t from "@marko/compiler/types";
 
 import { toAccess } from "../../html/serializer";
 import {
+  bindingUtil,
   type Binding,
   BindingType,
   getDebugNames,
   getDebugNamesAsIdentifier,
   getDebugAccess,
   hasNonConstantPropertyAlias,
+  getPropertyPath,
+  type Intersection,
   isDirectAlias,
   isRest,
   type ReferencedBindings,
@@ -24,12 +27,42 @@ import {
 } from "./generate-uid";
 import { getAccessorPrefix, getAccessorProp } from "./get-accessor-enums";
 import { getDeclaredBindingExpression } from "./get-declared-binding-expression";
-import { isOptimize, isOutputHTML } from "./marko-config";
+import { isOptimize, isOutputDOM, isOutputHTML, isPatch } from "./marko-config";
 import { buildRegistration } from "./module-registrations";
 import { every, first, forEach, type Opt, push, some } from "./optional";
+import { hasCallerGroupsAt, isFilledHole } from "./patch/decisions";
+import {
+  type CreatedSetup,
+  hasGuardedSources,
+  getFilledReferences,
+  getMixedSetupIntersection,
+  getFnReads,
+  getUnfillableSources,
+  getPatchFill,
+  getClosureReadSources,
+  isResumedRead,
+  runsSubscribersByWrite,
+  runsEffectOnPatch,
+} from "./patch/refresh";
+import { patchFillsSection } from "./patch/structure";
+import {
+  buildPatchClosureValues,
+  comparesBoundFn,
+  getCallerGroupBit,
+  getCallerGroupGuard,
+  getClosureScopesIfWritten,
+  getPatchClosureCondition,
+  getIntersectionSetupId,
+  writeEffectEntry,
+  getEffectReads,
+  getExprIfUnfilled,
+  getPatchScopeCalls,
+  writePatchResumeStatements,
+} from "./patch/writers";
 import { getReadReplacement } from "./read-replacement";
 import {
   getNodeReasons,
+  getSourcesForReferencedBindings,
   isGuardedReason,
   mapBodyParams,
   type Reason,
@@ -40,6 +73,10 @@ import {
   getBindingsDerivedFrom,
   getReferencedBindings,
   getReferencedBindingsInFunction,
+  getCanonicalExpr,
+  getGlobalReads,
+  getGlobalReadsInFunction,
+  type GlobalSignal,
   hasResumableAssignment,
   isAssignedBindingExtra,
   isPureExpr,
@@ -52,11 +89,15 @@ import {
   insertStatementBefore,
   replaceWithStatements,
 } from "./replace-with-statements";
+import { allocateRegistrationId } from "./resume-ids";
 import {
+  absentArg,
   callDebugRuntime,
   callRuntime,
   importRuntime,
+  importRuntimeFeature,
   trimFalsyArgs,
+  type RuntimeHelpers,
 } from "./runtime";
 import {
   getClosureAccessorLiteral,
@@ -82,9 +123,9 @@ import {
   getScopeIdIdentifier,
   getSection,
   getSectionForBody,
-  isDirectClosure,
   isDynamicClosure,
   isInParentSection,
+  isLoopBody,
   isOptionalBranch,
   isSameOrAncestorSection,
   type Section,
@@ -92,7 +133,7 @@ import {
 } from "./sections";
 import { replaceMethodNode, simplifyFunction } from "./simplify-fn";
 import { findSectionSlot, findSlot, type PlaceSlot, SlotKind } from "./slots";
-import { sourcesUtil } from "./sources";
+import { mergeSources, type Sources, sourcesUtil } from "./sources";
 import {
   createOutputArray,
   createOutputMap,
@@ -100,7 +141,10 @@ import {
   createOutputSectionRecord,
   createOutputSectionValue,
 } from "./state";
-import { toOnlyExpressionOrBlock } from "./to-only-or-block";
+import {
+  toOnlyExpressionOrBlock,
+  toSequenceExpression,
+} from "./to-only-or-block";
 import { toMemberExpression, toObjectProperty } from "./to-property-name";
 import {
   addImplicitPatternKeys,
@@ -115,9 +159,16 @@ import {
   getMarkerGuard,
   getWriteBit,
   getWriteGuardForAny,
+  getBranchWriteReason,
   getWriteReason,
   isBranchAlwaysMarked,
+  isGlobalOnlyRead,
   isWrittenWithoutAny,
+  ifEver,
+  getSlotWriteReason,
+  getSectionWriteReason,
+  getEmittedReasonStatement,
+  getScopeIdStatement,
 } from "./write-guard";
 import { flushInto } from "./writer";
 
@@ -126,12 +177,18 @@ export interface Signal {
   referencedBindings: ReferencedBindings;
   section: Section;
   build: undefined | (() => t.Expression | undefined);
+  register?: "fill" | "global";
   values: Array<{
     signal: Signal;
     /** None for a signal that runs on the scope alone. */
     value: t.Expression | undefined;
   }>;
   intersections: Opt<Signal>;
+  /** Its `$global` signals: work reading `$global` keys, which it calls. */
+  globalSignals: Opt<Signal>;
+  globalSignal: GlobalSignal | undefined;
+  /** As a `$global` signal, the reads its work makes: a changed value re-runs it. */
+  globalReads: ReferencedBindings;
   /** Signals this one forwards into: they must declare first when the
    * forward simplifies to a bare, eagerly evaluated reference. */
   forwards: Opt<Signal>;
@@ -167,6 +224,7 @@ export function getContentClosureValues(bodySection: Section) {
   const levels: t.Expression[] = [];
   for (let i = closures.length, section = bodySection.parent!; i;) {
     const props: t.ObjectProperty[] = [];
+    const end = i;
     while (i && closures[i - 1].section === section) {
       const closure = closures[--i];
       props.push(
@@ -186,20 +244,30 @@ export function getContentClosureValues(bodySection: Section) {
         ),
       );
     }
-    levels.push(t.objectExpression(props));
+    const values = t.objectExpression(props);
+    levels.push(
+      isPatch()
+        ? buildPatchClosureValues(
+            bodySection,
+            scope,
+            closures.slice(i, end),
+            values,
+          )
+        : values,
+    );
     section = section.parent!;
   }
   return { scope, levels: levels.reverse() };
 }
 
-const getScopeProperties = createOutputSectionRecord<
+export const getScopeProperties = createOutputSectionRecord<
   Map<string, { expression: t.Expression; reason: Reason }>
 >(() => new Map());
 export function writeSlot(
   slot: PlaceSlot | undefined,
   expression: t.Expression,
 ) {
-  const reason = slot?.reason;
+  const reason = getSlotWriteReason(slot);
   if (reason) {
     const accessor = getSlotAccessor(slot!);
     getScopeProperties(slot!.section).set(accessor, {
@@ -288,24 +356,31 @@ export function getSignal(
   section: Section,
   referencedBindings: ReferencedBindings,
   name?: string,
+  globalSignal?: GlobalSignal,
 ) {
-  referencedBindings = getSignalBindings(section, referencedBindings);
+  if (!globalSignal)
+    referencedBindings = getSignalBindings(section, referencedBindings);
   const signals = getSignals(section);
-  let signal = signals.get(referencedBindings)!;
+  const key = globalSignal || referencedBindings;
+  let signal = signals.get(key)!;
   if (!signal) {
-    const signalName =
+    let signalName =
       name ??
       (referencedBindings
         ? getDebugNamesAsIdentifier(referencedBindings)
         : "setup");
-    const exportName = referencedBindings
+    let exportName = referencedBindings
       ? !Array.isArray(referencedBindings) &&
         referencedBindings.section === section &&
         getProgram().node.extra.exportNames!.params.get(referencedBindings)
       : !section.parent && getProgram().node.extra.exportNames!.setup;
+    if (globalSignal) {
+      signalName += "__" + getDebugNamesAsIdentifier(globalSignal.keys);
+      exportName = false;
+    }
 
     signals.set(
-      referencedBindings,
+      key,
       (signal = {
         identifier: exportName
           ? t.identifier(exportName)
@@ -316,6 +391,9 @@ export function getSignal(
         section,
         values: [],
         intersections: undefined,
+        globalSignals: undefined,
+        globalSignal,
+        globalReads: undefined,
         forwards: undefined,
         render: [],
         abortResets: undefined,
@@ -331,7 +409,10 @@ export function getSignal(
             referencedBindings.closureSections ||
             referencedBindings.hoistTo ||
             referencedBindings.localOf ||
-            getWriteReason(referencedBindings))
+            getWriteReason(referencedBindings) ||
+            // A registered function reads what it references from the scope,
+            // though a seeded one gives it no reason.
+            (isPatch() && getPatchFill(referencedBindings).fnReference))
         ),
         forceStore: false,
         inline: undefined,
@@ -344,6 +425,12 @@ export function getSignal(
 
     if (isOutputHTML()) {
       return signal;
+    } else if (globalSignal) {
+      const parent = getSignal(section, referencedBindings);
+      parent.globalSignals = push(parent.globalSignals, signal);
+      // The runtime runs an intersection on the scope alone, so it reads values there.
+      parent.storesValue = signal.storesValue = true;
+      signal.build = () => buildSignalFn(signal);
     } else if (!referencedBindings) {
       signal.build = () => buildSignalFn(signal);
     } else if (Array.isArray(referencedBindings)) {
@@ -380,13 +467,17 @@ export function getSignal(
             : undefined;
         const scopeIdAccessor =
           returnedBy && getScopeOffsetAccessorLiteral(returnedBy, true);
-        return callRuntime(
-          "_or",
+        const setupId =
+          isPatch() && getIntersectionSetupId(section, referencedBindings);
+        const args = [
           t.numericLiteral(meta.id),
           fn,
           defaultPending,
           scopeIdAccessor,
-        );
+        ];
+        return setupId
+          ? callRuntime("_or_setup", setupId, ...args)
+          : callRuntime("_or", ...args);
       };
     } else if (
       referencedBindings.section !== section &&
@@ -397,36 +488,59 @@ export function getSignal(
         const render = buildSignalFn(signal);
         // A branch in a section the output never renders is never translated,
         // so it has no hop out of it.
-        if (!section.structure || !isDirectClosure(section, closure)) {
+        const dynamic = isDynamicClosure(section, closure);
+        if (dynamic || !section.structure) {
           const getOwnerScope = isInParentSection(closure, section)
             ? undefined
             : t.arrowFunctionExpression(
                 [scopeIdentifier],
                 getScopeExpression(section, closure.section),
               );
-          // Keyed on this subscriber section, as the HTML registration is: a
-          // sibling closure section's id is one nothing looks up.
-          const resumeId = section.subscribeIds?.get(closure);
-          return callRuntime(
-            "_closure_get",
-            getClosureAccessorLiteral(closure),
-            render,
-            getOwnerScope,
-            resumeId && t.stringLiteral(resumeId),
-          );
+          const walked = isPatch() && runsSubscribersByWrite(closure, section);
+          if (walked) importRuntimeFeature("patches/render");
+          const resumeId =
+            dynamic &&
+            (section.subscribeIds?.get(closure) ??
+              section.createdSetup?.get(closure)?.id);
+          const id = resumeId && t.stringLiteral(resumeId);
+          const accessor = getClosureAccessorLiteral(closure);
+          return isPatch() && id
+            ? callRuntime(
+                "_closure_get_setup",
+                id,
+                accessor,
+                render,
+                getOwnerScope || (walked && absentArg(0)),
+                walked && t.stringLiteral(closure.subscribersId!),
+                walked &&
+                  t.numericLiteral(getDynamicClosureIndex(closure, section)),
+              )
+            : callRuntime("_closure_get", accessor, render, getOwnerScope, id);
         }
 
+        // A created scope sets the closure up by its id, registered with the
+        // signal it runs (a `$global` signal's wrapper registers its own).
+        const setup =
+          isPatch() &&
+          !signal.globalReads &&
+          section.createdSetup!.get(closure);
+        // A patch may render a mixed one on any scope, whoever renders this body.
+        if (setup && setup.setup === "mixed")
+          importRuntimeFeature("patches/render");
         // The hop from a branch of an `<if>` or `<for>` to the scope its closure
         // is in, or to the loop's selector reading it there.
         const branch = section.branch!;
         const owner = section.parent!;
         const accessor = getScopeAccessorLiteral(branch.tag.nodeBinding, true);
         if (branch.kind === "if") {
-          return callRuntime(
-            "_if_closure",
-            accessor,
-            t.numericLiteral(branch.index),
-            render,
+          return registerSetup(
+            setup,
+            callRuntime(
+              "_if_closure",
+              accessor,
+              t.numericLiteral(branch.index),
+              render,
+            ),
           );
         }
 
@@ -437,14 +551,17 @@ export function getSignal(
               [scopeIdentifier],
               getScopeExpression(owner, closure.section),
             );
-          return callRuntime(
-            canSkipUnselected(closure, owner, signal.render)
-              ? "_for_selected"
-              : "_for_selector",
-            accessor,
-            getScopeAccessorLiteral(closure, true),
-            render,
-            getValueScope,
+          return registerSetup(
+            setup,
+            callRuntime(
+              canSkipUnselected(closure, owner, signal.render)
+                ? "_for_selected"
+                : "_for_selector",
+              accessor,
+              getScopeAccessorLiteral(closure, true),
+              render,
+              getValueScope,
+            ),
           );
         }
 
@@ -459,17 +576,152 @@ export function getSignal(
         );
         const scopeIdAccessor =
           returnedBy && getScopeOffsetAccessorLiteral(returnedBy, true);
-        return callRuntime(
-          "_for_closure",
-          accessor,
-          render,
-          id,
-          scopeIdAccessor,
+        return registerSetup(
+          setup,
+          callRuntime("_for_closure", accessor, render, id, scopeIdAccessor),
         );
       };
     }
   }
   return signal;
+}
+
+// A signal a created scope sets up by id, registered as long as shipped code runs it.
+function registerSetup(
+  setup: CreatedSetup | false | undefined,
+  signal: t.CallExpression,
+) {
+  return setup && setup.setup
+    ? callRuntime("_register", t.stringLiteral(setup.id), signal)
+    : signal;
+}
+
+// A resumed subscriber enters its owner's set, which a patch page ships only
+// where analysis gave it a reason (never for a value read for `$global` alone).
+export function shipsClosureScopes(closure: Binding) {
+  return !!findSlot(closure, SlotKind.ClosureScopes)?.reason;
+}
+
+// The `$global` signals whose scopes a document subscribes, which a changed member
+// re-runs: `true` if resumed code renders the read, else the sources the client may own.
+export function allocateGlobalSubscriptions(section: Section) {
+  const signals = (section.globalSubscriptions = new Map<
+    GlobalSignal,
+    true | Sources | undefined
+  >());
+  for (const expr of section.globalReadExprs!) {
+    const referencedBindings = getReferencedBindings(expr);
+    const global = expr.globalSignal!;
+    if (getCanonicalExpr(expr).isEffect && section.effectIds?.has(global))
+      continue;
+    const sources = getSourcesForReferencedBindings(referencedBindings);
+    // A caller can pass state even for an input a patch normally writes. Subscribe
+    // its holes before the first edit so a global alone can change their value.
+    const unfilled =
+      !!sources?.state ||
+      getUnfillableSources(referencedBindings) ||
+      (some(expr.derives, hasGuardedSources) ? sources : isResumedRead(expr)) ||
+      (isFilledHole(expr) && sources);
+    const prev = signals.get(global);
+    signals.set(
+      global,
+      prev === true || unfilled === true
+        ? true
+        : mergeSources(prev, unfilled || undefined),
+    );
+  }
+  // A script subscribes every instance. It can subscribe the render too
+  // only when every instance renders on the client.
+  for (const [global, unfilled] of signals) {
+    if (unfilled !== true || !section.effectIds?.has(global)) {
+      global.subscriptionId = allocateRegistrationId("global", global.keys);
+    }
+  }
+}
+
+// Registers a `$global` signal under the members it reads: pure, so the
+// consumer's retention decides if a member has a reader.
+function wrapGlobalSignals(signal: Signal, value: t.Expression): t.Expression {
+  const global = signal.globalSignal!;
+  const id = t.stringLiteral(
+    global.subscriptionId ?? signal.section.effectIds!.get(global)!,
+  );
+  value = keyGlobalSignal(signal, value);
+  return global.subscriptionId && subscribesLoopOwner(signal.section)
+    ? callGlobalRuntime(
+        "_fill_global_for",
+        signal.globalReads,
+        id,
+        getScopeAccessorLiteral(signal.section.branch!.tag.nodeBinding, true),
+        value,
+      )
+    : callGlobalRuntime("_fill_global", signal.globalReads, id, value);
+}
+
+// A `$global` signal that also reads other values renders by its intersection's id, behind the
+// child's scope offset (as `_or` takes it) where a child returns one of those values.
+function keyGlobalSignal(
+  { section, globalSignal }: Signal,
+  value: t.Expression,
+) {
+  const intersection =
+    globalSignal?.intersection &&
+    section.intersections!.get(globalSignal.intersection)!;
+  return intersection
+    ? callRuntime(
+        "_global_or",
+        t.numericLiteral(intersection.id!),
+        value,
+        intersection.returnedBy &&
+          getScopeOffsetAccessorLiteral(intersection.returnedBy, true),
+      )
+    : value;
+}
+
+// Rows a loop's markers always resume into its owner: the owner subscribes once
+// to each `$global` signal of theirs (no effects), and a change walks its rows.
+function subscribesLoopOwner(section: Section) {
+  if (!isLoopBody(section)) return false;
+  const branchReason = getBranchWriteReason(section);
+  const nodeReason = getWriteReason(section.branch!.tag.nodeBinding);
+  return (
+    !!branchReason &&
+    !isGuardedReason(branchReason) &&
+    !!nodeReason &&
+    !isGuardedReason(nodeReason)
+  );
+}
+
+// Registers what reads `$global` under its members' keys (`""`: the whole object), each member
+// ending in a `0` where one is nested; a read below another is covered by it.
+function callGlobalRuntime(
+  helper: RuntimeHelpers,
+  globalReads: ReferencedBindings,
+  id: t.Expression,
+  ...args: t.Expression[]
+) {
+  const members: string[][] = [];
+  forEach(globalReads, (read) => {
+    for (let above = read.aliasOf; above; above = above.aliasOf) {
+      if (bindingUtil.has(globalReads, above)) return;
+    }
+    const keys = getPropertyPath(read, getProgram().node.extra.globalBinding!);
+    members.push(Array.isArray(keys) ? keys : [keys ?? ""]);
+  });
+  const nested = members.some(isNestedMember);
+  for (const keys of members) {
+    for (const key of keys) args.push(t.stringLiteral(key));
+    if (nested) args.push(t.numericLiteral(0));
+  }
+  return callRuntime(
+    helper,
+    nested ? callRuntime("_global_path", id) : id,
+    ...args,
+  );
+}
+
+function isNestedMember(keys: string[]) {
+  return keys.length > 1;
 }
 
 export function initValue(binding: Binding, isLet = false) {
@@ -482,8 +734,32 @@ export function initValue(binding: Binding, isLet = false) {
       return undefined;
     }
 
-    signal.storesValue ||= aliasStoresValue(binding);
+    // A fill runs from its scope slot, never as a signal passing its value on.
+    const fillId = binding.fillId;
+    signal.storesValue ||= !!fillId || aliasStoresValue(binding);
     const fn = buildSignalFn(signal);
+    // A filled `<let>`'s own declaration doubles as its fill registration
+    // (even one only passing its value on).
+    if (fillId) {
+      const key = t.stringLiteral(fillId);
+      const accessor = getScopeAccessorLiteral(binding, true, true);
+      // Where only the key reaches it, the fill's registration ships it and
+      // its value signal stays pure; elsewhere what reaches the signal does.
+      const { ownRegistration } = getPatchFill(binding);
+      if (signal.extraArgs) {
+        return callRuntime(
+          ownRegistration ? "_fill_let_change_resume" : "_fill_let_change",
+          key,
+          accessor,
+          fn,
+        );
+      }
+      return callRuntime(
+        ownRegistration ? "_fill_resume" : "_fill",
+        key,
+        callRuntime("_fill_let", accessor, ...trimEmptyArgs([fn])),
+      );
+    }
     if (!buildsStore(binding, signal)) {
       return fn;
     }
@@ -533,7 +809,8 @@ export function signalHasWork(signal: Signal): boolean {
     signal.render.length ||
     signal.effect.length ||
     signal.values.length ||
-    signal.intersections
+    signal.intersections ||
+    signal.globalSignals
   ) {
     return true;
   }
@@ -705,9 +982,9 @@ function isInlinedValue(signal: Signal) {
   if (Array.isArray(read) || read!.fnRoot) return false;
 
   // A local closure's signal is built after its reads resolve, too late to
-  // take in what it computes.
+  // take in what it computes; a fill runs from its own signal's scope slot.
   const from = getBindingsDerivedFrom(binding);
-  return Array.isArray(from) || !from?.localOf;
+  return (Array.isArray(from) || !from?.localOf) && !binding.fillId;
 }
 
 export function buildSignalFn(signal: Signal): t.Expression {
@@ -719,7 +996,8 @@ export function buildSignalFn(signal: Signal): t.Expression {
   const binding = signal.referencedBindings;
   const isIntersection = Array.isArray(binding);
   const isBinding = binding && !isIntersection;
-  const isValue = isBinding && binding.section === section;
+  const isValue =
+    isBinding && binding.section === section && !signal.globalReads;
   const paramArgs =
     isValue &&
     binding.propertyAliases &&
@@ -786,8 +1064,10 @@ export function buildSignalFn(signal: Signal): t.Expression {
   }
 
   forEach(signal.intersections, pushIntersectionCall, signal);
+  forEach(signal.globalSignals, pushIntersectionCall, signal);
 
-  if (isBinding && binding.sources) {
+  // A `$global` read's signal is not the binding's, so it notifies no closure.
+  if (isBinding && !signal.globalReads && binding.sources) {
     let dynamicClosureArgs: t.Expression[] | undefined;
     let dynamicClosureSignalIdentifier: t.Identifier | undefined;
     forEach(binding.closureSections, (closureSection) => {
@@ -1001,7 +1281,7 @@ export function addStatement(
   statement: t.Statement | t.Statement[] | t.Expression,
   isPure?: boolean,
 ): void {
-  const signal = getSignal(targetSection, getReferencedBindings(expr));
+  const signal = getExprSignal(targetSection, expr);
   const statements = signal[type];
 
   if (Array.isArray(statement)) {
@@ -1036,22 +1316,34 @@ export function addTagStatement(
   }
 }
 
-// A `$signal` read's controller is reset whenever its expression's signal runs.
+// A `$signal` read's controller is reset whenever its expression's signal runs, and
+// by an effect a patch may queue again as it runs.
 export function addAbortReset(
   targetSection: Section,
   expr: t.NodeExtra,
   abortId: number,
 ) {
-  const signal = getSignal(targetSection, getReferencedBindings(expr));
-  (signal.abortResets ||= []).push(
-    t.expressionStatement(
-      t.callExpression(importRuntime("$signalReset"), [
-        scopeIdentifier,
-        t.numericLiteral(abortId),
-      ]),
-    ),
+  const referencedBindings = getReferencedBindings(expr);
+  const reset = t.expressionStatement(
+    t.callExpression(importRuntime("$signalReset"), [
+      scopeIdentifier,
+      t.numericLiteral(abortId),
+    ]),
   );
-  signal.storesValue = true;
+  if (
+    isPatch() &&
+    expr.isEffect &&
+    targetSection.effectIds?.has(
+      expr.globalSignal || getSignalBindings(targetSection, referencedBindings),
+    ) &&
+    some(referencedBindings, runsEffectOnPatch)
+  ) {
+    addStatement("effect", targetSection, expr, reset);
+  } else {
+    const signal = getSignal(targetSection, referencedBindings);
+    (signal.abortResets ||= []).push(reset);
+    signal.storesValue = true;
+  }
 }
 
 export function addValue(
@@ -1060,7 +1352,7 @@ export function addValue(
   signal: Signal,
   value?: t.Expression,
 ) {
-  const parentSignal = getSignal(targetSection, getReferencedBindings(expr));
+  const parentSignal = getExprSignal(targetSection, expr);
   parentSignal.values.push({
     signal,
     value,
@@ -1071,6 +1363,22 @@ export function addValue(
     value.extra &&
     getReferencedBindingsInFunction(value.extra)
   );
+}
+
+// An expression reading `$global` keys (a patch build's) adds its work to its
+// `$global` signal for those keys, along with what it reads.
+function getExprSignal(section: Section, expr: t.NodeExtra | undefined) {
+  const reads = getGlobalReads(expr);
+  const signal = getSignal(
+    section,
+    getReferencedBindings(expr),
+    undefined,
+    reads && getCanonicalExpr(expr!).globalSignal,
+  );
+  if (reads) {
+    signal.globalReads = bindingUtil.union(signal.globalReads, reads);
+  }
+  return signal;
 }
 
 // Writes the section's signals, returning its setup's identifier once written.
@@ -1093,26 +1401,45 @@ export function writeSignals(section: Section) {
     }
 
     forEach(signal.intersections, writeSignal);
+    forEach(signal.globalSignals, writeSignal);
 
     // Its caller writes its reads in place.
     if (isInlinedValue(signal)) return;
 
+    // An intersection with no work but its effect is that effect, which its script
+    // registration puts under each member already.
+    const onlyEffect = !signal.render.length && !signal.values.length;
     let effectDeclarator: t.VariableDeclarator | undefined;
     if (signal.effect.length) {
+      // An effect's registration names the writes a flush's entry re-runs it on, as a
+      // function's names its filled references.
+      const reads =
+        isPatch() && getEffectReads(signal.section, signal.referencedBindings);
+      if (reads) importRuntimeFeature("patches/effect");
       traverseReplace(signal, "effect", replaceEffectNode);
       const effectIdentifier = getSignalEffectIdentifier(signal);
-      const effectFn = t.arrowFunctionExpression(
-        [scopeIdentifier],
-        toOnlyExpressionOrBlock(signal.effect),
-      );
-      effectDeclarator = t.variableDeclarator(
-        effectIdentifier,
-        callRuntime(
-          "_script",
-          t.stringLiteral(section.effectIds!.get(signal.referencedBindings)!),
-          effectFn,
+      const id = section.effectIds!.get(
+        signal.globalSignal || signal.referencedBindings,
+      )!;
+      // One a patch or a `$global` member re-runs does once per run, however many reach it.
+      let effect: t.Expression = callRuntime(
+        reads || signal.globalReads ? "_script_patch" : "_script",
+        buildFilledId(id, reads),
+        t.arrowFunctionExpression(
+          [scopeIdentifier],
+          toOnlyExpressionOrBlock(signal.effect),
         ),
       );
+      if (signal.globalReads) {
+        effect = callGlobalRuntime(
+          "_fill_global_resume",
+          signal.globalReads,
+          t.stringLiteral(id),
+          // A script that is its signal's only work, and reads other values too, renders keyed.
+          onlyEffect ? keyGlobalSignal(signal, effect) : effect,
+        );
+      }
+      effectDeclarator = t.variableDeclarator(effectIdentifier, effect);
     }
 
     let signalDeclaration: t.Statement | undefined;
@@ -1120,7 +1447,10 @@ export function writeSignals(section: Section) {
       // A tag references even an empty return signal in its setup.
       const binding = signal.referencedBindings;
       const returned =
-        binding && !Array.isArray(binding) && binding.section === section
+        binding &&
+        !Array.isArray(binding) &&
+        binding.section === section &&
+        !signal.globalSignal
           ? binding.returnedBy
           : undefined;
       let value = signal.build();
@@ -1144,8 +1474,37 @@ export function writeSignals(section: Section) {
         trimEmptyArgs(value.arguments as t.Expression[]);
       }
 
+      if (isPatch()) {
+        const unwrapped = value;
+        if (signal.globalReads && !onlyEffect) {
+          value = wrapGlobalSignals(signal, value);
+        }
+        // A wrapper takes the signal as a callback whose result goes unused.
+        if (
+          value !== unwrapped &&
+          unwrapped.type === "ArrowFunctionExpression" &&
+          unwrapped.body.type === "BlockStatement"
+        ) {
+          unwrapped.body = toOnlyExpressionOrBlock(unwrapped.body.body);
+        }
+      }
+
       if (returned?.id) {
-        value = callRuntime("_var_resume", t.stringLiteral(returned.id), value);
+        // A variable's fill applies by the fill patcher, imported beside it, through its own
+        // resume registration, under the same id.
+        if (signal.register === "fill") {
+          importRuntimeFeature("patches/fill");
+          value = callRuntime("_fill", t.stringLiteral(returned.id), value);
+        }
+        // A patch may carry the registered value (as an entry or in data),
+        // so registering it links its resolution.
+        if (isPatch() && signal.register !== "global")
+          importRuntimeFeature("patches/bind");
+        value = callRuntime(
+          signal.register === "global" ? "_var_from_global" : "_var_resume",
+          t.stringLiteral(returned.id),
+          value,
+        );
       }
 
       if (buildsEagerForward) forEach(signal.forwards, writeSignal);
@@ -1186,9 +1545,20 @@ export function writeSignals(section: Section) {
   return setup;
 }
 
+// A registration's id, recording its filled references where it has some.
+function buildFilledId(id: string, reads: string | false | undefined) {
+  return reads
+    ? callRuntime("_filled_id", t.stringLiteral(id + " " + reads))
+    : t.stringLiteral(id);
+}
+
 function writeBindingGetters(binding: Binding) {
   if (!binding.getters) return;
   for (const [section, getter] of binding.getters) {
+    // A registered getter (`_el_resume`, `_hoist_resume`) is a scope-bound value too.
+    if (isPatch() && getter.id) {
+      importRuntimeFeature("patches/bind");
+    }
     const getterIdentifier = getBindingGetterIdentifier(binding, section);
     const accessors: t.Expression[] = [getScopeAccessorLiteral(binding, true)];
     forEachAncestorSection(
@@ -1237,10 +1607,27 @@ function pushInstancesAccessor(section: Section, accessors: t.Expression[]) {
 
 export function writeRegisteredFns() {
   const statements: t.Statement[] = [];
+  const registrations: t.Statement[] = [];
+  const dom = isOutputDOM();
   for (const { node, extra } of registeredFns) {
     const { name, referencesScope } = extra;
+    // Read only on a changed `$global` key: its declaration registers it, kept by the code that reads
+    // it, and a patch binds it only into a scope it creates. The server registers every function.
+    const byReference = dom && isGlobalOnlyRead(extra.section, extra.reason);
+    const reads = dom && !byReference && isPatch() && getFnReads(extra);
     let fn: t.Statement;
+    let registered = byReference;
     if (isScopeBoundFn(extra)) {
+      // A scope-bound registration reaches any patched value derived from it: its module
+      // links the bind patchers.
+      const compared = isPatch() && !byReference && comparesBoundFn(extra);
+      if (isPatch() && !byReference) {
+        importRuntimeFeature("patches/bind");
+        // One a holder compares keeps its owner's record.
+        if (compared) {
+          importRuntimeFeature("patches/marked-bind");
+        }
+      }
       let params: (t.Identifier | t.Pattern)[];
       let prologue: t.Statement[] | undefined;
       if (extra.referencedLocalBindingsInFunction) {
@@ -1266,14 +1653,42 @@ export function writeRegisteredFns() {
       // A const arrow (unlike a function declaration) lets the minifier fold
       // the factory into its lone `_resume` call site.
       const body = toReturnedFunction(node, prologue);
+      const factory = t.arrowFunctionExpression(
+        params,
+        body.length === 1 && body[0].type === "ReturnStatement"
+          ? body[0].argument!
+          : t.blockStatement(body),
+      );
+      let value: t.Expression = factory;
+      if (byReference) {
+        value = callRuntime(
+          "_register",
+          t.stringLiteral(extra.registryId),
+          factory,
+        );
+      } else if (dom && compared && !extra.referencedLocalBindingsInFunction) {
+        const globals = getGlobalReadsInFunction(extra);
+        if (globals) {
+          value = callGlobalRuntime(
+            "_bind_global",
+            globals,
+            buildFilledId(extra.registryId, reads),
+            factory,
+          );
+          registered = true;
+        }
+      }
+      fn = t.variableDeclaration("const", [
+        t.variableDeclarator(t.identifier(name), value),
+      ]);
+    } else if (byReference) {
       fn = t.variableDeclaration("const", [
         t.variableDeclarator(
           t.identifier(name),
-          t.arrowFunctionExpression(
-            params,
-            body.length === 1 && body[0].type === "ReturnStatement"
-              ? body[0].argument!
-              : t.blockStatement(body),
+          callRuntime(
+            "_register",
+            t.stringLiteral(extra.registryId),
+            t.toExpression(simplifyFunction(node)),
           ),
         ),
       ]);
@@ -1292,13 +1707,25 @@ export function writeRegisteredFns() {
     }
 
     statements.push(fn);
+    if (registered) continue;
+    registrations.push(
+      reads
+        ? t.expressionStatement(
+            t.assignmentExpression(
+              "=",
+              t.memberExpression(
+                importRuntime("_resumed"),
+                buildFilledId(extra.registryId, reads),
+                true,
+              ),
+              t.identifier(extra.name),
+            ),
+          )
+        : buildRegistration(extra.name, extra.registryId),
+    );
   }
 
-  for (const { extra } of registeredFns) {
-    statements.push(buildRegistration(extra.name, extra.registryId));
-  }
-
-  getProgram().node.body.push(...statements);
+  getProgram().node.body.push(...statements, ...registrations);
 }
 
 function toReturnedFunction(rawFn: t.Function, prologue?: t.Statement[]) {
@@ -1319,7 +1746,7 @@ export function writeHTMLResumeStatements(
 ) {
   const bodyPath = flushInto(path);
   const section = getSectionForBody(bodyPath);
-  if (!section) return;
+  if (!section || section.dropped) return;
 
   // The scope written below names each assigned param's change handler; only
   // a tag body's section has params.
@@ -1332,6 +1759,8 @@ export function writeHTMLResumeStatements(
   }
 
   const body = bodyPath.node.body as t.Statement[];
+  const patches = isPatch();
+
   const scopeIdIdentifier = getScopeIdIdentifier(section);
   const nodeReasons = getNodeReasons(section);
   const markerAlwaysWritten = some(nodeReasons, isAlwaysWritten, section);
@@ -1343,7 +1772,7 @@ export function writeHTMLResumeStatements(
     markerAlwaysWritten
       ? undefined
       : (markerGuard ||= getWriteGuardForAny(section, nodeReasons, true));
-  const sectionReason = section.reason;
+  const sectionReason = getSectionWriteReason(section);
   // The scope write's reason as the section guards it: what it writes with the scope takes no
   // guard its guard implies.
   const ownSectionReason = mapBodyParams(section, sectionReason);
@@ -1355,8 +1784,8 @@ export function writeHTMLResumeStatements(
   forEach(section.referencedClosures, (closure) => {
     if (closure.sources) {
       const branch = closureBranches.ensure(closure, getClosureBranch);
-      if (isDynamicClosure(section, closure)) {
-        const closureScopes = findSlot(closure, SlotKind.ClosureScopes);
+      if (isDynamicClosure(section, closure) && shipsClosureScopes(closure)) {
+        const scopesSlot = findSlot(closure, SlotKind.ClosureScopes)!;
         const closureSignal = getSignal(closure.section, closure);
         let identifier =
           htmlDynamicClosureInstancesIdentifier.get(closureSignal);
@@ -1378,7 +1807,16 @@ export function writeHTMLResumeStatements(
           );
           if (branch) {
             // The set also tells value writes that the branch ran.
-            branchSubscribers.set(branch, identifier);
+            if (patches) {
+              const condition = getPatchClosureCondition(
+                closure,
+                branch,
+                identifier,
+              );
+              if (condition) closureWriteConditions.set(closure, condition);
+            } else {
+              branchSubscribers.set(branch, identifier);
+            }
             htmlSectionStatements.push(
               branch,
               t.expressionStatement(
@@ -1386,7 +1824,16 @@ export function writeHTMLResumeStatements(
               ),
             );
           }
-          writeSlot(closureScopes, identifier);
+          writeSlot(
+            scopesSlot,
+            (isPatch() &&
+              getClosureScopesIfWritten(
+                closure,
+                scopesSlot.reason,
+                identifier,
+              )) ||
+              identifier,
+          );
         }
 
         const closureIndex = getDynamicClosureIndex(closure, section);
@@ -1397,15 +1844,37 @@ export function writeHTMLResumeStatements(
           );
         }
 
-        const closureScopesReason = closureScopes?.reason;
-        const subscribeArg = isGuardedReason(closureScopesReason)
-          ? getExprIfWritten(
-              closure.section,
-              closureScopesReason,
-              identifier,
-              ownSectionReason,
-            )
-          : identifier;
+        const closureScopesReason = scopesSlot.reason;
+        const readSources =
+          isPatch() && !closure.sources.state
+            ? getClosureReadSources(closure, section)
+            : undefined;
+        const callerGroups = hasCallerGroupsAt(readSources, section);
+        // A scope a patch pairs takes its reads by fills and entries, so it subscribes only where
+        // the client can change the owner value (`_unfilled_if`); one no patch pairs, for the walk too.
+        const unfilled = !!readSources && patchFillsSection(section);
+        // A scope no call leaves the read unfilled for enters no set.
+        if (
+          unfilled &&
+          getCallerGroupBit(section, "_unfilled_if", readSources) === 0
+        ) {
+          return;
+        }
+        const subscribeArg =
+          isGuardedReason(closureScopesReason) &&
+          // `_unfilled_if` on the same root group already tests the mask.
+          !(
+            unfilled &&
+            callerGroups &&
+            sourcesUtil.has<Sources>(readSources, closureScopesReason)
+          )
+            ? getExprIfWritten(
+                closure.section,
+                closureScopesReason,
+                identifier,
+                ownSectionReason,
+              )
+            : identifier;
         // No call writes the subscriber set: the scope joins none.
         if (subscribeArg) {
           if (subscribeArg === identifier) {
@@ -1413,58 +1882,124 @@ export function writeHTMLResumeStatements(
           } else {
             linkReasons = sourcesUtil.add(linkReasons, closureScopesReason!);
           }
+          const subscribed = unfilled
+            ? andGuard(
+                getCallerGroupGuard(section, "_unfilled_if", readSources) ||
+                  callRuntime("_unfilled_if"),
+                subscribeArg,
+              )
+            : subscribeArg;
           addWriteScopeBuilder(section, (expr) => {
-            const resumeId = section.subscribeIds?.get(closure);
+            const id = section.subscribeIds?.get(closure);
+            const resumeId = id ? t.stringLiteral(id) : undefined;
+            // Where caller groups decide a read a patch fills, it resumes only where the client renders
+            // it; one no patch fills is owed only the walk, so it resumes to render what the walk marked.
+            const resumes = ifEver(
+              resumeId && callerGroups && unfilled
+                ? andGuard(
+                    getCallerGroupGuard(section, "_client_guard", readSources),
+                    resumeId,
+                  )
+                : resumeId,
+            );
             return callRuntime(
               "_subscribe",
-              subscribeArg,
+              subscribed,
               expr,
-              resumeId && t.stringLiteral(resumeId),
-              resumeId && getSectionMarkerGuard(),
+              resumes,
+              resumes && getSectionMarkerGuard(),
             );
           });
         }
       }
-      if (branch && getWriteBit(closure.section, getWriteReason(closure)) === 1)
+      if (
+        !patches &&
+        branch &&
+        getWriteBit(closure.section, getWriteReason(closure)) === 1
+      )
         closureWriteConditions.set(closure, getBranchRenderCondition(branch));
     }
   });
 
-  if (section.effectIds) {
-    for (const id of section.effectIds.values()) {
+  // A scope with client work reading `$global` keys enters their readers.
+  if (section.globalSubscriptions) {
+    for (const [{ subscriptionId }, unfilled] of section.globalSubscriptions) {
+      if (!subscriptionId) continue;
+      const clientGuard =
+        unfilled === true
+          ? t.numericLiteral(1)
+          : unfilled && getCallerGroupGuard(section, "_client_guard", unfilled);
       body.push(
         t.expressionStatement(
           callRuntime(
-            "_script",
-            scopeIdIdentifier,
-            t.stringLiteral(id),
-            getSectionMarkerGuard(),
+            "_fill_global_subscribe",
+            t.stringLiteral(subscriptionId),
+            subscribesLoopOwner(section)
+              ? getScopeIdIdentifier(section.parent!)
+              : scopeIdIdentifier,
+            ifEver(clientGuard),
           ),
         ),
       );
     }
   }
 
+  const renderScripts = new Map<Intersection, (t.Expression | undefined)[][]>();
+  if (section.effectIds) {
+    for (const [key, id] of section.effectIds) {
+      const ref = key && "refs" in key ? key.refs : key;
+      const rendered =
+        patches && Array.isArray(ref)
+          ? getMixedSetupIntersection(ref, section.createdSetup!.get(ref))
+          : undefined;
+      const entry = patches && writeEffectEntry(section, ref, rendered, id);
+      const registryId = t.stringLiteral(id);
+      const args = entry
+        ? [
+            scopeIdIdentifier,
+            registryId,
+            getSectionMarkerGuard() || t.numericLiteral(1),
+            ...entry,
+          ]
+        : [scopeIdIdentifier, registryId, getSectionMarkerGuard()];
+      if (rendered && entry) {
+        let scripts = renderScripts.get(rendered);
+        if (!scripts) renderScripts.set(rendered, (scripts = []));
+        scripts.push(args);
+      } else {
+        body.push(t.expressionStatement(callRuntime("_script", ...args)));
+      }
+    }
+  }
+
   const debug = !isOptimize();
   const pendingProperties = getScopeProperties(section);
   const scopeProperties: t.ObjectProperty[] = [];
+  // A patch root writes on every page render, so each property keeps its
+  // own guard.
+  const scopeGuardsReason = !patches || !!section.parent;
+  const within = scopeGuardsReason ? ownSectionReason : undefined;
   const ifWritten = (reason: Reason, expr: t.Expression) =>
-    getExprIfWritten(section, reason, expr, ownSectionReason);
+    getExprIfWritten(section, reason, expr, within);
 
   let debugVars: t.ObjectProperty[] | undefined;
   const writeBinding = (binding: Binding) => {
-    const reason = getWriteReason(binding);
+    const slot = findSlot(binding);
+    if (!slot) return;
+    const reason = getSlotWriteReason(slot);
     if (!reason) return;
     const accessor = getScopeAccessor(binding);
-    pendingProperties.delete(accessor);
-    const value = ifWritten(
-      reason,
-      andGuard(
-        binding.closureSections && closureWriteConditions.get(binding),
-        getDeclaredBindingExpression(binding),
-      ),
+    const value = andGuard(
+      binding.closureSections && closureWriteConditions.get(binding),
+      getDeclaredBindingExpression(binding),
     );
-    if (value) scopeProperties.push(toObjectProperty(accessor, value));
+    pendingProperties.delete(accessor);
+    // Where a patch build's unfilled guard applies it decides, also where it folds to never.
+    const written = ifEver(
+      (patches && getExprIfUnfilled(section, slot, value, within)) ||
+        getExprIfWritten(section, reason, value, within, slot),
+    );
+    if (written) scopeProperties.push(toObjectProperty(accessor, written));
 
     if (debug) {
       const { root, access } = getDebugAccess(binding, false, toAccess);
@@ -1490,16 +2025,25 @@ export function writeHTMLResumeStatements(
     }
   });
 
+  const paramWrites: t.Statement[] = [];
+  const scopeCalls = patches ? getPatchScopeCalls(section, paramWrites) : [];
+  if (patches) {
+    writePatchResumeStatements(section, body, paramWrites, renderScripts);
+  }
+
   if (section.parent) {
     const ownerAccessor = getAccessorProp().Owner;
-    const ownerReason = findSectionSlot(section, SlotKind.Owner)?.reason;
-    if (ownerReason) {
+    const ownerSlot = findSectionSlot(section, SlotKind.Owner);
+    if (ownerSlot?.reason) {
       pendingProperties.delete(ownerAccessor);
       const owner =
         !isOwnerResumedByMarker(section) &&
-        ifWritten(
-          ownerReason,
+        getExprIfWritten(
+          section,
+          ownerSlot.reason,
           callRuntime("_scope_with_id", getScopeIdIdentifier(section.parent)),
+          within,
+          ownerSlot,
         );
       if (owner) scopeProperties.push(toObjectProperty(ownerAccessor, owner));
     }
@@ -1545,17 +2089,29 @@ export function writeHTMLResumeStatements(
       }
     }
 
-    const write = getExprIfWritten(
-      section,
-      sectionReason,
-      writeScopeBuilders
-        .get(section)
-        .reduce<t.Expression>(
-          buildScopeWrite,
-          callRuntime("_scope", ...writeScopeArgs),
-        ),
-    );
-    if (write) body.push(t.expressionStatement(write));
+    const writeCall = writeScopeBuilders
+      .get(section)
+      .reduce<t.Expression>(
+        buildScopeWrite,
+        callRuntime("_scope", ...writeScopeArgs),
+      );
+    // Child sections gate through their cross-section guards, but for a global
+    // reason: it holds on every page, and a patch render's `_scope` writes nothing.
+    const write =
+      scopeGuardsReason &&
+      !(isGuardedReason(sectionReason) && sectionReason.global)
+        ? getExprIfWritten(section, sectionReason, writeCall)
+        : writeCall;
+    // A section's patch calls take its write's place in a patch render, where
+    // `_scope` writes nothing.
+    const calls = scopeCalls.length
+      ? toSequenceExpression(scopeCalls)
+      : undefined;
+    const statement =
+      write && calls ? t.logicalExpression("||", write, calls) : write || calls;
+    if (statement) body.push(t.expressionStatement(statement));
+  } else if (scopeCalls.length) {
+    body.push(t.expressionStatement(toSequenceExpression(scopeCalls)));
   }
 
   // The walker places a scope whose marker it visits, so a section that always
@@ -1599,14 +2155,16 @@ export function writeHTMLResumeStatements(
     }
   }
 
+  if (paramWrites.length) {
+    // The params' writes lead the body, after its reason where it has one.
+    const reason = getEmittedReasonStatement(section);
+    body.splice(reason ? body.indexOf(reason) + 1 : 0, 0, ...paramWrites);
+  }
   const additionalStatements = htmlSectionStatements.get(section);
-  if (body.length || additionalStatements.length) {
-    body.unshift(
-      t.variableDeclaration("const", [
-        t.variableDeclarator(scopeIdIdentifier, callRuntime("_scope_id")),
-      ]),
-      ...additionalStatements,
-    );
+  // A patch page names each scope by the id its caller peeks (a marker, a patch
+  // link, a child scope ref) whatever it writes, so every section claims its id.
+  if (body.length || additionalStatements.length || isPatch()) {
+    body.unshift(getScopeIdStatement(section), ...additionalStatements);
   }
 
   forEach(section.bindings, pushAssertHoist, body);
@@ -1616,7 +2174,10 @@ export function writeHTMLResumeStatements(
   }
 }
 
-const closureWriteConditions = createOutputMap<Binding, t.Expression | false>();
+export const closureWriteConditions = createOutputMap<
+  Binding,
+  t.Expression | false
+>();
 
 const branchSubscribers = createOutputSectionValue<t.Identifier | undefined>();
 const closureBranches = createOutputMap<
@@ -1942,7 +2503,14 @@ function registerFnExpression(node: t.Function) {
       const registryId = t.stringLiteral(extra.registryId);
       const scopeId = referencesScope && getScopeIdIdentifier(extra.section);
       if (!referencedLocals) {
-        return callRuntime("_resume_scoped", fn, registryId, scopeId);
+        return callRuntime(
+          isPatch() && getFilledReferences(extra)
+            ? "_bind_resume"
+            : "_resume_scoped",
+          fn,
+          registryId,
+          scopeId,
+        );
       }
       // Locals only exist while this render runs, so they're written into a
       // dedicated scope the client reads them back out of on resume.

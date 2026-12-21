@@ -1,0 +1,15 @@
+<output id="out"></output>
+<define/Tree|{ depth, label }|>
+  <return=() => { document.getElementById("out").textContent = "v:" + label + depth }/>
+  <if=depth>
+    <Tree/fn depth=depth - 1 label=input.childLabel/>
+    <button/btn class="call">call</button>
+    <pre/log/>
+    <script>
+      const el = log();
+      el.textContent += el.fn === fn ? "same;" : "new;";
+      el.fn = btn().onclick = fn;
+    </script>
+  </if>
+</define>
+<Tree depth=1 label=input.label/>

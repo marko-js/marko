@@ -1,0 +1,9 @@
+<define/Row|{ id }|><i>${id}</i></define>
+<try>
+  <card item=input.item/>
+  <@catch><b>rest</b></@catch>
+</try>
+<try>
+  <Row(input.item)/>
+  <@catch><b>param</b></@catch>
+</try>

@@ -1,0 +1,4 @@
+// PATCH
+{
+  Ya$color: "blue"
+}

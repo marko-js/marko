@@ -1,0 +1,9 @@
+import Shop from "./shop.marko" with { load: "render" }
+import Blog from "./blog.marko" with { load: "render" }
+
+<if=input.shop>
+  <Shop label=input.label/>
+</if>
+<else>
+  <Blog label=input.label/>
+</else>

@@ -1,0 +1,7 @@
+<await|x|=input.promise>
+  <await|y|=Promise.resolve(x + "!")>
+    <let/m=y/>
+    <let/n=x/>
+    <button.m onClick() { m += "!"; n += "?"; }>${m}:${n}</button>
+  </await>
+</await>

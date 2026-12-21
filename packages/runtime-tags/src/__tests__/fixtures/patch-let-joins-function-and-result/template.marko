@@ -1,0 +1,4 @@
+<const/get=() => input.name.toUpperCase()/>
+<let/first=get()/>
+<let/format=(value) => input.prefix + value/>
+<p>${first + input.label} ${format(input.label)}</p>

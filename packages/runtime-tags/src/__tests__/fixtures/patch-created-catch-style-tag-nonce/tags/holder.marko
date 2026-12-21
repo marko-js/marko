@@ -1,0 +1,12 @@
+static function boom(): never {
+  throw new Error("boom");
+}
+<try>
+  <p>${input.fail ? boom() : "ok"}</p>
+  <@catch>
+    <style>
+      .zCatch { color: ${input.tint}; }
+    </style>
+    <div class="zCatch"/>
+  </@catch>
+</try>

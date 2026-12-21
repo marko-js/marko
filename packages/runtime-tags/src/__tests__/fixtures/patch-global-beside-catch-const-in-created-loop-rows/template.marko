@@ -1,0 +1,13 @@
+static function boom(msg: string): never {
+  throw new Error(msg);
+}
+<try>
+  <p>${input.late ? boom("late") : "ok"}</p>
+  <@catch|err|>
+    <const/unit="km"/>
+    <for|i| of=[1, 2]>
+      <em>${$global.brand + unit}</em>
+    </for>
+  </@catch>
+</try>
+<script>document.body.dataset.ready = "1"</script>

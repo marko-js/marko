@@ -1,0 +1,8 @@
+<if=input.show>
+  <await|value|=input.promise>
+    <style>
+      .zAwait { color: ${input.tint}; }
+    </style>
+    <p class="zAwait">${value}</p>
+  </await>
+</if>

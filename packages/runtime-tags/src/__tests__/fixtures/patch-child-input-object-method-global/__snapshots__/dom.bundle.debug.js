@@ -1,0 +1,55 @@
+// tags/code-block.marko
+const $template$1 = "<!><!><!>";
+const $walks$1 = "b%c";
+const $setup$1 = ($_) => {};
+const $else_content__input_text__OR__highlight = /*@__PURE__*/ _or_setup("__tests__/tags/code-block.marko/setup/input_text+highlight#9", 1, ($scope) => _html($scope, $scope._.highlight($scope._.input_text), "#text/0"));
+const $else_content__input_text = /*@__PURE__*/ _register("__tests__/tags/code-block.marko/setup/input_text#7", /*@__PURE__*/ _if_closure("#text/0", 1, $else_content__input_text__OR__highlight));
+const $else_content__setup = ($scope) => {
+	$else_content__input_text._($scope);
+	$else_content__highlight._($scope);
+};
+const $else_content__highlight = /*@__PURE__*/ _register("__tests__/tags/code-block.marko/setup/highlight#8", /*@__PURE__*/ _if_closure("#text/0", 1, $else_content__input_text__OR__highlight));
+const $if_content__input_text__OR__highlight = /*@__PURE__*/ _or_setup("__tests__/tags/code-block.marko/setup/input_text+highlight#5", 1, ($scope) => _html($scope, $scope._.highlight($scope._.input_text), "#text/0"));
+const $if_content__input_text = /*@__PURE__*/ _register("__tests__/tags/code-block.marko/setup/input_text#3", /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__input_text__OR__highlight));
+const $if_content__setup = ($scope) => {
+	$if_content__input_text._($scope);
+	$if_content__highlight._($scope);
+};
+const $if_content__highlight = /*@__PURE__*/ _register("__tests__/tags/code-block.marko/setup/highlight#4", /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__input_text__OR__highlight));
+const $highlight2 = /*@__PURE__*/ _const("highlight", ($scope) => {
+	$if_content__highlight($scope);
+	$else_content__highlight($scope);
+});
+const $input_cursor__$global_theme = /*@__PURE__*/ _fill_global("__tests__/tags/code-block.marko/global/$global_theme#1", /*@__PURE__*/ _global_or(4, ($scope) => $highlight2($scope, $highlight($scope))), "theme");
+const $input_cursor = /*@__PURE__*/ _const("input_cursor", $input_cursor__$global_theme);
+const $if = /*@__PURE__*/ _if("#text/0", "<div> </div>", "D ", $if_content__setup, "<span> </span>", "D ", $else_content__setup);
+const $input$1 = ($scope, input) => {
+	$input_cursor($scope, input.cursor);
+	$input_text$1($scope, input.text);
+};
+const $input_text$1 = /*@__PURE__*/ _const("input_text", ($scope) => {
+	$if($scope, $scope.input_text?.length > 2 ? 0 : 1);
+	$if_content__input_text($scope);
+	$else_content__input_text($scope);
+});
+const $highlight = _bind_global(_filled_id("__tests__/tags/code-block.marko/fn/$highlight#0 input_cursor"), ($scope) => function(text) {
+	return text.replace($scope.input_cursor.test, (m) => `<b class=${_debug_global_read($scope.$global, "theme")}>${$scope.input_cursor.content((s) => s)}</b>`);
+}, "theme");
+var code_block_default = /*@__PURE__*/ _template("__tests__/tags/code-block.marko", $template$1, "b%c", 0, $input$1);
+
+// template.marko
+const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
+const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
+const $input_text = ($scope, input_text) => $input_text$1($scope["#childScope/0"], input_text);
+function $setup($scope) {
+	$input_cursor($scope["#childScope/0"], {
+		test: /x/g,
+		content: $cursor
+	});
+}
+const $input = ($scope, input) => $input_text($scope, input.text);
+function $cursor(h) {
+	return h("cursor");
+}
+_resumed["__tests__/template.marko/fn/$cursor#0"] = $cursor;
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);
