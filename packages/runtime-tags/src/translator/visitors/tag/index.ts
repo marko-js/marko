@@ -1,6 +1,7 @@
 import { getFile, getTagDef } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
+import { isEventHandler } from "../../../common/helpers";
 import { reportAnalyzeError } from "../../util/analyze-errors";
 import { writeBodyStatements } from "../../util/replace-with-statements";
 import { settleContent } from "../../util/sections";
@@ -35,6 +36,7 @@ export default {
         const type = analyzeTagNameType(tag);
         const hook = tagDef?.analyzer?.hook;
 
+        if (!tagDef?.translator) assertNoAttributeArgs(tag);
         if (hook) {
           enterHook(hook, tag);
         } else {
@@ -79,16 +81,6 @@ export default {
         return;
       }
 
-      for (const attr of tag.get("attributes")) {
-        if (attr.isMarkoAttribute()) {
-          if (attr.node.arguments) {
-            throw attr.buildCodeFrameError(
-              `Unsupported arguments on the \`${attr.node.name}\` attribute.`,
-            );
-          }
-        }
-      }
-
       tagVisitors[analyzeTagNameType(tag)].translate.enter(tag);
     },
 
@@ -106,3 +98,14 @@ export default {
     },
   },
 } satisfies TemplateVisitor<t.MarkoTag>;
+
+function assertNoAttributeArgs(tag: t.NodePath<t.MarkoTag>) {
+  for (const attr of tag.get("attributes")) {
+    if (attr.isMarkoAttribute() && attr.node.arguments) {
+      const { name } = attr.node;
+      throw attr.buildCodeFrameError(
+        `Unsupported arguments on the \`${name}\` attribute.${isEventHandler(name) ? ` To handle the event, pass a function instead (e.g. \`${name}=myHandler\` or \`${name}() { ... }\`).` : ""}`,
+      );
+    }
+  }
+}
