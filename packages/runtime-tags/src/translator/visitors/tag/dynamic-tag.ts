@@ -486,7 +486,7 @@ export default {
           tagVarSignal.buildAssignment = (valueSection, value) =>
             buildVarChange(
               t.memberExpression(
-                getScopeExpression(tagVarSignal!.section, valueSection),
+                getScopeExpression(valueSection, tagSection),
                 t.stringLiteral(
                   getPrefixedScopeAccessor(
                     nodeBinding,

@@ -95,7 +95,7 @@ export function finalizeReferences() {
   const intersectionsBySection = new Map<Section, Intersection[]>();
   settleAssignments();
   pruneBindings();
-  removeDroppedAssignments();
+  resolveAssignments();
   resolveReads(intersectionsBySection);
   forEachSection(finalizeContentDerives);
   resolveBindings();
@@ -139,11 +139,14 @@ function pruneBindings() {
   }
 }
 
-// An assignment inside a value pruning dropped leaves its binding.
-function removeDroppedAssignments() {
+// Even a write-only variable needs the path back to its owning scope.
+function resolveAssignments() {
   for (const idExtra of assignments) {
-    if (!inEmittedExpr(idExtra)) {
-      const binding = idExtra.assignment;
+    const binding = idExtra.assignment;
+    if (inEmittedExpr(idExtra)) {
+      setReadsOwner(idExtra.section, binding.section);
+      addOwnerReason(idExtra.section, binding.section, ALWAYS);
+    } else {
       binding.assignments = filter(binding.assignments, inEmittedExpr);
     }
   }
@@ -257,16 +260,6 @@ function addRetainedReadReason(read: Read, expr: ReferencedExtra) {
   }
 }
 
-// Deliberately `ALWAYS`, not `binding.sources`: narrowing is a 0-byte no-op until
-// a state-dropping pass exists.
-function addAssignmentOwnerReason(
-  { section: assignedSection }: AssignedBindingExtra,
-  section: Section,
-) {
-  setReadsOwner(assignedSection, section);
-  addOwnerReason(assignedSection, section, ALWAYS);
-}
-
 function addBindingName({ name }: Binding, names: Set<string>) {
   names.add(name);
 }
@@ -298,8 +291,6 @@ function resolveBindings() {
     }
     if (binding.type !== BindingType.dom) {
       resolveBindingSources(binding);
-
-      forEach(binding.assignments, addAssignmentOwnerReason, section);
 
       let bindingNames = bindingNamesBySection.get(section);
       if (!bindingNames) {
