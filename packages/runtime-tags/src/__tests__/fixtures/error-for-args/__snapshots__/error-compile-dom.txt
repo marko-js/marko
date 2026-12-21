@@ -1,0 +1,5 @@
+
+    at packages/runtime-tags/src/__tests__/fixtures/error-for-args/template.marko:1:6
+    > 1 | <for(key in { a: 1 })>${key}</for>
+        |      ^^^^^^^^^^^^^^^ Tag does not support arguments. Write the loop as attributes and receive each item as a tag parameter instead: `<for|item| of=list>`, `<for|key, value| in=object>` or `<for|i| from=0 until=n>`.
+      2 |

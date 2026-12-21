@@ -67,7 +67,10 @@ export default {
     );
 
     assertNoVar(tag);
-    assertNoArgs(tag);
+    assertNoArgs(
+      tag,
+      "Write the loop as attributes and receive each item as a tag parameter instead: `<for|item| of=list>`, `<for|key, value| in=object>` or `<for|i| from=0 until=n>`.",
+    );
     assertNoSpreadAttrs(tag);
 
     const forType = assertForType(tag);
