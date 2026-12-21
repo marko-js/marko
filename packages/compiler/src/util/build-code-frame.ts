@@ -2,11 +2,11 @@ import path from "path";
 
 import type { TemplateFile } from "@marko/compiler/babel-utils";
 import { codeFrameColumns, types as t } from "@marko/compiler/internal/babel";
-import { cwd } from "@marko/compiler/modules";
 // Imported by name: a default import compiles to a `__toESM(mod, 1)` wrapper
 // that double-wraps once a bundler resolves kleur through its ESM entry.
 import { cyan, yellow } from "kleur/colors";
 
+import { cwd } from "./environment";
 import { stripAnsi } from "./strip-ansi";
 const indent = "    ";
 // Wider framed lines (inlined data, generated markup) are windowed around the
@@ -152,7 +152,7 @@ function buildMessage(
   loc: LocRange | undefined | false | null,
   message: string,
 ) {
-  if (!loc) return message;
+  if (!loc || !code) return message;
 
   const { line } = loc.start;
   const lines = code.split(newline);

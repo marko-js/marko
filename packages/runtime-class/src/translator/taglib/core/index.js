@@ -1,71 +1,52 @@
-import * as translateElse from "./conditional/translate-else";
-import * as translateElseIf from "./conditional/translate-else-if";
-import * as translateIf from "./conditional/translate-if";
-import * as parseMacro from "./macro/parse";
-import * as translateMacro from "./macro/translate";
-import migrate from "./migrate";
-import * as parseClass from "./parse-class";
-import * as parseClient from "./parse-client";
-import * as parseExport from "./parse-export";
-import * as parseImport from "./parse-import";
-import * as parseModuleCode from "./parse-module-code";
-import * as parseServer from "./parse-server";
-import * as parseStatic from "./parse-static";
-import * as transformStyle from "./transform-style";
-import * as translateAwait from "./translate-await";
-import * as translateFor from "./translate-for";
-import * as translateHTMLComment from "./translate-html-comment";
-import * as translateIncludeContent from "./translate-include-content";
-import * as translateServerOnly from "./translate-server-only";
-import * as translateWhile from "./translate-while";
-
+// Data alone: each hook is named by its module under `core/`, which the translator's `load`
+// gives on first use.
 export default {
   taglibId: "marko-core",
-  migrate,
+  migrate: "migrate",
   "<import>": {
-    "node-factory": parseImport,
+    "node-factory": "parse-import",
     "parse-options": {
       statement: true,
       rawOpenTag: true,
     },
   },
   "<export>": {
-    "node-factory": parseExport,
+    "node-factory": "parse-export",
     "parse-options": {
       statement: true,
       rawOpenTag: true,
     },
   },
   "<client>": {
-    "node-factory": parseClient,
+    "node-factory": "parse-client",
     "parse-options": {
       statement: true,
       rawOpenTag: true,
     },
   },
   "<server>": {
-    "node-factory": parseServer,
+    "node-factory": "parse-server",
     "parse-options": {
       statement: true,
       rawOpenTag: true,
     },
   },
   "<class>": {
-    "node-factory": parseClass,
+    "node-factory": "parse-class",
     "parse-options": {
       statement: true,
       rawOpenTag: true,
     },
   },
   "<static>": {
-    "node-factory": parseStatic,
+    "node-factory": "parse-static",
     "parse-options": {
       statement: true,
       rawOpenTag: true,
     },
   },
   "<style>": {
-    transformer: transformStyle,
+    transformer: "transform-style",
     "parse-options": {
       text: true,
       rawOpenTag: true,
@@ -73,37 +54,37 @@ export default {
     },
   },
   "<macro>": {
-    "node-factory": parseMacro,
-    "code-generator": translateMacro,
+    "node-factory": "macro/parse",
+    "code-generator": "macro/translate",
   },
   "<include-text>": {
-    "code-generator": translateIncludeContent,
+    "code-generator": "translate-include-content",
   },
   "<include-html>": {
-    "code-generator": translateIncludeContent,
+    "code-generator": "translate-include-content",
   },
   "<if>": {
     "parse-options": { controlFlow: true },
-    "code-generator": translateIf,
+    "code-generator": "conditional/translate-if",
   },
   "<else-if>": {
     "parse-options": { controlFlow: true },
-    "code-generator": translateElseIf,
+    "code-generator": "conditional/translate-else-if",
   },
   "<else>": {
     "parse-options": { controlFlow: true },
-    "code-generator": translateElse,
+    "code-generator": "conditional/translate-else",
   },
   "<for>": {
     "parse-options": { controlFlow: true },
-    "code-generator": translateFor,
+    "code-generator": "translate-for",
   },
   "<while>": {
     "parse-options": { controlFlow: true },
-    "code-generator": translateWhile,
+    "code-generator": "translate-while",
   },
   "<html-comment>": {
-    "code-generator": translateHTMLComment,
+    "code-generator": "translate-html-comment",
     "parse-options": {
       text: true,
     },
@@ -112,28 +93,28 @@ export default {
     renderer: "marko/src/core-tags/components/preserve-tag.js",
   },
   "<init-components>": {
-    "code-generator": translateServerOnly,
+    "code-generator": "translate-server-only",
     renderer: "marko/src/core-tags/components/init-components-tag.js",
   },
   "<_preferred-script-location>": {
-    "code-generator": translateServerOnly,
+    "code-generator": "translate-server-only",
     renderer: "marko/src/core-tags/components/preferred-script-location-tag.js",
   },
   "<await>": {
     renderer: "marko/src/core-tags/core/await/renderer.js",
     types: "marko/src/core-tags/core/await/index.d.marko",
-    "code-generator": translateAwait,
+    "code-generator": "translate-await",
   },
   "<await-reorderer>": {
-    "code-generator": translateServerOnly,
+    "code-generator": "translate-server-only",
     renderer: "marko/src/core-tags/core/await/reorderer-renderer.js",
   },
   "<__flush_here_and_after__>": {
-    "code-generator": translateServerOnly,
+    "code-generator": "translate-server-only",
     renderer: "marko/src/core-tags/core/__flush_here_and_after__.js",
   },
   "<module-code>": {
-    "node-factory": parseModuleCode,
+    "node-factory": "parse-module-code",
     "parse-options": {
       rawOpenTag: true,
     },

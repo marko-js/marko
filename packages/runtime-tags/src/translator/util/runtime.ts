@@ -1,8 +1,8 @@
 import { getFile, getProgram, importNamed } from "@marko/compiler/babel-utils";
+import { getOutputOptions } from "@marko/compiler/internal/translator";
 import * as t from "@marko/compiler/types";
 
 import type { Falsy } from "../../common/types";
-import { isTranslate } from "./get-compile-stage";
 import {
   getMarkoOpts,
   isOptimize,
@@ -104,7 +104,6 @@ export function dynamicImport(
 export type DOMRuntimeFeature = (typeof features.dom)[number];
 const importedFeatures = createOutputSet<DOMRuntimeFeature>();
 export function importRuntimeFeature(feature: DOMRuntimeFeature) {
-  assertTranslate("importRuntimeFeature", feature);
   if (importedFeatures.add(feature)) {
     const program = getProgram();
     const decl = getRuntimeFeatureImport(feature);
@@ -121,7 +120,9 @@ export function importRuntimeFeature(feature: DOMRuntimeFeature) {
 export function getRuntimeFeatureImport(feature: DOMRuntimeFeature) {
   return t.importDeclaration(
     [],
-    t.stringLiteral(`${getRuntimePath("dom")}/${feature}.feat`),
+    t.stringLiteral(
+      `${getRuntimePath("dom", getOutputOptions().optimize)}/${feature}.feat`,
+    ),
   );
 }
 
@@ -135,8 +136,11 @@ const debugRuntimePaths = {
   html: `${runtimeInfo.name}/debug/html`,
 };
 
-export function getRuntimePath(output: string) {
-  return (getMarkoOpts().optimize ? runtimePaths : debugRuntimePaths)[
+export function getRuntimePath(
+  output: string,
+  optimize = getMarkoOpts().optimize,
+) {
+  return (optimize ? runtimePaths : debugRuntimePaths)[
     output === "html" ? "html" : "dom"
   ];
 }
@@ -144,8 +148,11 @@ export function getRuntimePath(output: string) {
 function importHelper(name: RuntimeHelpers | DebugRuntimeHelpers) {
   // The `dom`/`html` import path is only known at translate; emitting it into
   // the cached, output-shared earlier AST leaks one runtime into the other.
-  assertTranslate("importRuntime", name);
-  return importNamed(getFile(), getRuntimePath(getMarkoOpts().output), name);
+  return importNamed(
+    getFile(),
+    getRuntimePath(getOutputOptions().output),
+    name,
+  );
 }
 
 function callHelper(
@@ -160,14 +167,6 @@ function callHelper(
     return t.addComment(callExpression, "leading", "@__PURE__");
   }
   return callExpression;
-}
-
-function assertTranslate(helper: string, name: string) {
-  if (!isTranslate()) {
-    throw new Error(
-      `\`${helper}(${JSON.stringify(name)})\` may only be called during the translate stage.`,
-    );
-  }
 }
 
 // An argument the helper reads as left off: its literal (`1` for a guard tested
@@ -194,7 +193,7 @@ export function trimFalsyArgs<A extends t.Node>(args: (A | Falsy)[]) {
 }
 
 export function getCompatRuntimeFile() {
-  const markoOpts = getMarkoOpts();
+  const markoOpts = getOutputOptions();
   return `marko/${markoOpts.optimize ? "dist" : "src"}/runtime/helpers/tags-compat/${
     isOutputHTML() ? "html" : "dom"
   }${markoOpts.optimize ? "" : "-debug"}.${markoOpts.modules === "esm" ? "mjs" : "js"}`;

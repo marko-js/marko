@@ -7,6 +7,7 @@ import {
 import * as t from "@marko/compiler/types";
 import SELF_CLOSING from "self-closing-tags";
 
+import { getClassState } from "../../util/get-component-files";
 import write from "../../util/html-out-write";
 import { hasUserKey } from "../../util/key-manager";
 import withPreviousLocation from "../../util/with-previous-location";
@@ -28,7 +29,7 @@ export default function (path, isNullable) {
   } = node;
   const tagProperties = (path.node.extra && path.node.extra.properties) || [];
   const tagDef = getTagDef(path);
-  const meta = file.metadata.marko;
+  const state = getClassState(file);
 
   if (handlers) {
     Object.entries(handlers).forEach(
@@ -82,9 +83,9 @@ export default function (path, isNullable) {
 
   if (isHTML) {
     if (
-      (!meta.hasStatefulTagParams &&
-        !meta.hasFunctionEventHandlers &&
-        (meta.hasComponentBrowser || !meta.hasComponent)) ||
+      (!state.hasStatefulTagParams &&
+        !state.hasFunctionEventHandlers &&
+        (state.hasComponentBrowser || !state.hasComponent)) ||
       isPreserved(path)
     ) {
       const dataMarkoArgs = [t.identifier("out"), file._componentDefIdentifier];

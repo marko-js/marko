@@ -1,41 +1,48 @@
-import type { MarkoMeta } from "@marko/compiler";
-import type { TagDefinition, TemplateFile } from "@marko/compiler/babel-utils";
-import type * as t from "@marko/compiler/types";
+import { readSupportingFiles } from "../taglib";
+import { CompileDependencies } from "../taglib/dependencies";
+import {
+  compile,
+  type CachedFile,
+  type FileAnalysis,
+  writableLoadedFiles,
+} from "../util/compile-file";
+import { getFile } from "./get-file";
 
-import type { CachedFile } from "../util/compile-file";
-
-const SEEN_TAGS_KEY = Symbol();
-
-type SeenMeta = MarkoMeta & {
-  [SEEN_TAGS_KEY]?: Set<TagDefinition>;
-};
-
-export function getTaglibLookup(file: t.BabelFile | TemplateFile) {
-  return (file as CachedFile).___taglibLookup;
+export function getTaglibLookup(file: FileAnalysis) {
+  return file[compile].analysis.lookup;
 }
 
-export function getTagDefForTagName(
-  file: t.BabelFile | TemplateFile,
-  tagName: string,
-) {
+export function getTagDefForTagName(file: FileAnalysis, tagName: string) {
   const tagDef = getTaglibLookup(file).getTag(tagName);
-
-  if (tagDef) {
-    const meta = file.metadata.marko as SeenMeta;
-    let seen = meta[SEEN_TAGS_KEY];
-    if (!seen) {
-      seen = meta[SEEN_TAGS_KEY] = new Set();
-    }
-
-    if (!seen.has(tagDef)) {
-      seen.add(tagDef);
-      const { filePath } = tagDef;
-      const len = filePath.length;
-
-      if (filePath[len - 14] === "m" && filePath.endsWith("marko-tag.json")) {
-        file.metadata.marko.watchFiles.push(filePath);
-      }
-    }
-  }
+  if (tagDef) CompileDependencies.addTag(file[compile].dependencies, tagDef);
   return tagDef;
+}
+
+/** Records a file the current compile read, so a change to it marks the compile stale. */
+export function addFileDependency(file: string | CachedFile) {
+  const state = getFile()[compile];
+  const filename = typeof file === "string" ? file : file.filename;
+  if (state.loadedFiles?.get(filename)) return;
+  CompileDependencies.addFile(state.dependencies, filename);
+  // A legacy entry also watches Class templates reached through another template's analysis.
+  if (
+    state.context.legacy &&
+    typeof file !== "string" &&
+    file.metadata.marko.api === "class"
+  ) {
+    writableLoadedFiles(state).set(filename, file);
+  }
+}
+
+export function getSupportingFiles<Kind extends string>(
+  filename: string,
+  kinds: readonly Kind[],
+  api: "tags" | "class",
+) {
+  return readSupportingFiles(
+    getFile()[compile].dependencies,
+    filename,
+    kinds,
+    api,
+  );
 }

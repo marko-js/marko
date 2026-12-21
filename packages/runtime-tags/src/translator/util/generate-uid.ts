@@ -1,7 +1,7 @@
 import { getProgram } from "@marko/compiler/babel-utils";
+import { isTranslating } from "@marko/compiler/internal/translator";
 import * as t from "@marko/compiler/types";
 
-import { isTranslate } from "./get-compile-stage";
 import { insertStatementBefore } from "./replace-with-statements";
 import type { Section } from "./sections";
 import { createOutputMap, createOutputRecord } from "./state";
@@ -19,7 +19,7 @@ const getUidCounts = createOutputRecord(() => {
   const program = getProgram();
   const counts = ((program.node.extra ??= {})[kUidCounts] ??=
     getInitialCounts(program));
-  return isTranslate() ? new Map(counts) : counts;
+  return isTranslating() ? new Map(counts) : counts;
 });
 
 export function generateUid(name = "") {

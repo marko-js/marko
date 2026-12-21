@@ -33,6 +33,8 @@ export interface MarkoMeta {
   analyzedTags?: [string, ...string[]];
   diagnostics: Diagnostic[];
   api: undefined | string;
+  /** Browser entries this compile needs built, as `linkAssets` reports them. */
+  entries?: { kind: "client" | "load"; file: string; id: string }[];
 }
 
 // Each field follows the flag that produces it; an omitted flag may be set by

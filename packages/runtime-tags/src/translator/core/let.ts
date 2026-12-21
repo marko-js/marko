@@ -33,7 +33,6 @@ import {
   trackVarReferences,
 } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
-import runtimeInfo from "../util/runtime-info";
 import { getScopeExpression } from "../util/scope-read";
 import { ensureSection, getSection } from "../util/sections";
 import {
@@ -47,7 +46,7 @@ import { findSlot, ensureSlot, SlotKind } from "../util/slots";
 import { ALWAYS } from "../util/sources";
 import translateVar from "../util/translate-var";
 
-export default {
+export const { analyze, translate } = {
   analyze(tag: t.NodePath<t.MarkoTag>) {
     const { node } = tag;
     const tagVar = node.var;
@@ -184,10 +183,6 @@ export default {
       replaceWithStatements(tag);
     },
   },
-  parseOptions: {
-    openTagOnly: true,
-  },
-  types: runtimeInfo.name + "/tags/let.d.marko",
 } as Tag;
 
 function getEventHandlerHint(attr: t.MarkoAttribute, tagVar: t.LVal) {

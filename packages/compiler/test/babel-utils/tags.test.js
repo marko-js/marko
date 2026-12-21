@@ -9,7 +9,6 @@ import {
   getMacroIdentifierForName,
   getTemplateId,
 } from "@marko/compiler/babel-utils";
-import markoModules from "@marko/compiler/modules";
 import * as marko from "marko/translator";
 
 const filename = path.join(import.meta.dirname, "tags.marko");
@@ -128,8 +127,8 @@ describe("compiler/babel-utils tags", () => {
     it("gives a property-name id to a path whose hash digest is otherwise negative", () =>
       assert.match(
         getTemplateId(
-          { optimize: true },
-          path.join(markoModules.root, "t3764440.marko"),
+          { optimize: true, root: import.meta.dirname },
+          path.join(import.meta.dirname, "t3764440.marko"),
         ),
         /^[a-z$][\w$]*$/i,
       ));
@@ -155,27 +154,34 @@ describe("compiler/babel-utils tags", () => {
     });
 
     it("appends a translator's index to the normalized path in debug builds", () => {
-      const request = path.join(markoModules.root, "a b.marko");
-      const opts = { optimizeKnownTemplates: [request] };
+      const request = path.join(import.meta.dirname, "a b.marko");
+      const opts = {
+        root: import.meta.dirname,
+        optimizeKnownTemplates: [request],
+      };
       assert.equal(getTemplateId(opts, request, 0), "a%20b.marko_0");
     });
 
     it("separates a path from its index when hashing an unlisted template", () => {
-      const opts = { optimize: true, optimizeKnownTemplates: [filename] };
+      const opts = {
+        root: import.meta.dirname,
+        optimize: true,
+        optimizeKnownTemplates: [filename],
+      };
       const id = getTemplateId(
         opts,
-        path.join(markoModules.root, "foo.marko"),
+        path.join(import.meta.dirname, "foo.marko"),
         12,
       );
       // Separate hash updates read each string backwards. An index can
       // otherwise run into the leading digits of the path.
       assert.notEqual(
         id,
-        getTemplateId(opts, path.join(markoModules.root, "2foo.marko"), 1),
+        getTemplateId(opts, path.join(import.meta.dirname, "2foo.marko"), 1),
       );
       assert.notEqual(
         id,
-        getTemplateId(opts, path.join(markoModules.root, "foo.marko12")),
+        getTemplateId(opts, path.join(import.meta.dirname, "foo.marko12")),
       );
     });
   });

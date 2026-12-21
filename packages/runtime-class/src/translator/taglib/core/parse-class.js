@@ -5,7 +5,9 @@ import {
 } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
-import getComponentFiles from "../../util/get-component-files";
+import getComponentFiles, {
+  getClassState,
+} from "../../util/get-component-files";
 
 export default function (path) {
   const {
@@ -13,9 +15,9 @@ export default function (path) {
     hub: { file },
   } = path;
   const { rawValue: code, start, end } = node;
-  const meta = file.metadata.marko;
+  const state = getClassState(file);
 
-  if (meta.hasComponent) {
+  if (state.hasComponent) {
     diagnosticError(path.get("name"), {
       label: "A Marko component can only have one top level class.",
     });
@@ -23,7 +25,7 @@ export default function (path) {
     return;
   }
 
-  meta.hasComponent = true;
+  state.hasComponent = true;
 
   if (getComponentFiles(path).componentFile) {
     diagnosticError(path.get("name"), {

@@ -33,7 +33,7 @@ import { getTagFacts } from "../util/tag-facts";
 import { translateByTarget } from "../util/visitors";
 import * as writer from "../util/writer";
 
-export default {
+export const { analyze, translate } = {
   analyze(tag) {
     assertNoArgs(tag);
     assertNoVar(tag);
@@ -132,7 +132,4 @@ export default {
       },
     },
   }),
-  parseOptions: {
-    openTagOnly: true,
-  },
 } as Tag;

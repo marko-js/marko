@@ -1,9 +1,8 @@
 import nodeFS from "fs";
 
-import type { Config } from "@marko/compiler";
+import type { FileSystem } from "../core";
 
-/** The file system a compile reads through, its `fileSystem` config. */
-export type FileSystem = NonNullable<Config["fileSystem"]>;
+export type { FileSystem };
 
 const noThrowIfMissing = { throwIfNoEntry: false } as const;
 
@@ -13,7 +12,7 @@ const noThrowIfMissing = { throwIfNoEntry: false } as const;
 export function stat(fs: FileSystem, path: string) {
   try {
     return fs.statSync === nodeFS.statSync
-      ? fs.statSync(path, noThrowIfMissing)
+      ? nodeFS.statSync(path, noThrowIfMissing)
       : fs.statSync(path);
   } catch {
     return undefined;

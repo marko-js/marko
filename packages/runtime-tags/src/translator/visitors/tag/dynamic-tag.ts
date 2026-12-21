@@ -105,14 +105,11 @@ function pushStatementOnce(key: string, statement: t.Statement) {
 
 type ClassHydration = ClassHydration.Value;
 
-declare module "@marko/compiler" {
-  export interface MarkoMeta {
+declare module "@marko/compiler/dist/types" {
+  export interface ProgramExtra {
     classHydration?: ClassHydration;
     hasComponentBrowser?: boolean;
   }
-}
-
-declare module "@marko/compiler/dist/types" {
   export interface MarkoTagExtra {
     defineBodySection?: Section;
   }
@@ -291,7 +288,7 @@ export default {
       if (isClassAPI) {
         const classTagTemplate = getTagTemplate(tag);
         const classFile = classTagTemplate ? loadFileForTag(tag)! : undefined;
-        const classHydration = classFile?.metadata.marko.classHydration;
+        const classHydration = classFile?.ast.program.extra?.classHydration;
 
         // An optimized DOM page entry does not need inert Class API children that
         // have no Tags-side update path; SSR already produced their DOM.
@@ -326,7 +323,7 @@ export default {
             !markerReason &&
             (classHydration === ClassHydration.Descendant ||
               (classHydration === ClassHydration.Self &&
-                !!classFile?.metadata.marko.hasComponentBrowser));
+                !!classFile?.ast.program.extra?.hasComponentBrowser));
           const classId = classFile!.metadata.marko.id;
           const registration = isOutputHTML()
             ? t.callExpression(

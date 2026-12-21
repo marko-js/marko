@@ -4,7 +4,8 @@ import type {
 } from "@marko/compiler/babel-utils";
 import type * as t from "@marko/compiler/types";
 
-import type { CompileFile } from "../util/compile-file";
+import { compile } from "../util/compile-file";
+import { getPathFile } from "./get-file";
 
 export const DiagnosticType = {
   Error: "error",
@@ -44,13 +45,13 @@ function add(
   path: t.NodePath,
   options: DiagnosticOptions,
 ) {
-  const file = path.hub.file as CompileFile;
+  const file = getPathFile(path);
   const { diagnostics } = file.metadata.marko;
   const { label, fix: rawFix, loc = getNearestLoc(path) } = options;
   let fix: Diagnostic["fix"] = false;
 
   if (rawFix) {
-    switch (file.___compileStage) {
+    switch (file[compile].stage) {
       case "parse":
       case "migrate":
         break;

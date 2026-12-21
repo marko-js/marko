@@ -5,52 +5,89 @@ import {
   parseStatements,
   resolveRelativePath,
 } from "@marko/compiler/babel-utils";
-import markoModules from "@marko/compiler/modules";
+import {
+  addFileDependency,
+  createFileState,
+  resolveEntryImport,
+  resolveModule,
+} from "@marko/compiler/internal/translator";
 import * as t from "@marko/compiler/types";
 import { MagicString } from "magic-string";
-const kEntryState = Symbol();
+
+import { getClassState } from "./get-component-files";
+import { isEagerLoad } from "./load-import";
+
+const getEntryState = createFileState((entryFile) => ({
+  shouldIncludeImport: toTestFn(entryFile.markoOpts.hydrateIncludeImports),
+  imports: new Set(),
+  lassoDeps: entryFile.markoOpts.browserManifests ? new Set() : undefined,
+  hasComponents: false,
+  splitComponentIndex: 0,
+  body: [],
+}));
 const lassoDepPrefix = "package: ";
 
-export default (entryFile, isHydrate) => {
-  const program = entryFile.path;
-  const programNode = program.node;
-
-  if (!isHydrate) {
-    const body = [];
-    addBrowserImports(new Set(), undefined, body, entryFile, entryFile);
-    if (body.length) {
-      programNode.body = body.concat(programNode.body);
-    }
-    return;
+export default function addDependencies(entryFile) {
+  const programNode = entryFile.ast.program;
+  const body = [];
+  addBrowserImports(new Set(), undefined, body, entryFile, entryFile);
+  if (body.length) {
+    programNode.body = body.concat(programNode.body);
   }
-
-  const visitedFiles = new Set([entryFile.filename]);
-  entryBuilder.visit(entryFile, entryFile, function visitChild(file) {
-    const { filename } = file;
-    if (!visitedFiles.has(filename)) {
-      visitedFiles.add(filename);
-      entryBuilder.visit(file, entryFile, visitChild);
-    }
-  });
-
-  programNode.body = entryBuilder.build(entryFile);
-  program.skip();
-};
+}
 
 export const entryBuilder = {
-  build(entryFile, exportInit) {
-    const state = entryFile[kEntryState];
-    if (!state) {
-      throw entryFile.path.buildCodeFrameError(
-        "Unable to build hydrate code, no files were visited before finalizing the build",
-      );
+  // The interop builds client and load entries itself, from `visit` and `finish`.
+  build(file) {
+    const { linkAssets, runtimeId } = file.markoOpts;
+    const templateId = file.metadata.marko.id;
+    const relPath = resolveRelativePath(file, file.opts.filename);
+    const pageAssetArgs = [
+      t.stringLiteral(templateId),
+      t.identifier("template"),
+      t.identifier("flush"),
+    ];
+    if (runtimeId) {
+      pageAssetArgs.push(t.stringLiteral(runtimeId));
     }
+    (file.metadata.marko.entries ||= []).push({
+      kind: "client",
+      file: file.opts.filename,
+      id: templateId,
+    });
+    return [
+      t.importDeclaration(
+        [t.importSpecifier(t.identifier("flush"), t.identifier("flush"))],
+        t.stringLiteral(linkAssets),
+      ),
+      t.importDeclaration(
+        [t.importDefaultSpecifier(t.identifier("template"))],
+        t.stringLiteral(relPath),
+      ),
+      t.importDeclaration(
+        [
+          t.importSpecifier(
+            t.identifier("withPageAssets"),
+            t.identifier("withPageAssets"),
+          ),
+        ],
+        t.stringLiteral(
+          resolveRelativePath(file, "marko/src/runtime/helpers/load-tag.js"),
+        ),
+      ),
+      t.exportAllDeclaration(t.stringLiteral(relPath)),
+      t.exportDefaultDeclaration(
+        t.callExpression(t.identifier("withPageAssets"), pageAssetArgs),
+      ),
+    ];
+  },
+  finish(entryFile, exportInit) {
+    const state = getEntryState();
     const { markoOpts } = entryFile;
     const entryMarkoMeta = entryFile.metadata.marko;
     const { body } = state;
     let didExportInit = false;
-    entryMarkoMeta.watchFiles = [...state.watchFiles];
-    entryMarkoMeta.deps = [...state.lassoDeps];
+    if (state.lassoDeps) entryMarkoMeta.deps = [...state.lassoDeps];
 
     if (state.hasComponents) {
       const initId = t.identifier("init");
@@ -94,20 +131,12 @@ export const entryBuilder = {
   },
   visit(file, entryFile, visitChild) {
     const fileMeta = file.metadata.marko;
+    const { implicitSplitComponent } = getClassState(file);
     const fileName = file.filename;
-    const state = (entryFile[kEntryState] ||= {
-      shouldIncludeImport: toTestFn(entryFile.markoOpts.hydrateIncludeImports),
-      watchFiles: new Set(),
-      imports: new Set(),
-      lassoDeps: new Set(),
-      hasComponents: false,
-      splitComponentIndex: 0,
-      body: [],
-    });
+    const state = getEntryState();
+    const { imports, lassoDeps, body } = state;
 
-    const { watchFiles, imports, lassoDeps, body } = state;
-
-    if (fileMeta.implicitSplitComponent) {
+    if (implicitSplitComponent) {
       state.hasComponents = true;
     }
 
@@ -116,15 +145,9 @@ export const entryBuilder = {
 
       if (path.basename(fileMeta.component) === path.basename(fileName)) {
         // Stateful component.
-        addImport(imports, body, resolveRelativePath(entryFile, fileName));
+        addImport(imports, body, resolveEntryImport(file, fileName));
         return;
       }
-    }
-
-    watchFiles.add(fileName);
-
-    for (const watchFile of fileMeta.watchFiles) {
-      watchFiles.add(watchFile);
     }
 
     addBrowserImports(imports, lassoDeps, body, file, entryFile);
@@ -133,11 +156,7 @@ export const entryBuilder = {
       if (t.isImportDeclaration(child)) {
         const { value } = child.source;
         if (state.shouldIncludeImport(value)) {
-          addImport(
-            imports,
-            body,
-            resolveRelativeToEntry(entryFile, file, value),
-          );
+          addImport(imports, body, resolveEntryImport(file, value));
         }
       } else if (
         t.isMarkoScriptlet(child) &&
@@ -148,19 +167,19 @@ export const entryBuilder = {
           if (t.isImportDeclaration(stmt)) {
             const { value } = stmt.source;
             if (child.target === "client" || state.shouldIncludeImport(value)) {
-              addImport(
-                imports,
-                body,
-                resolveRelativeToEntry(entryFile, file, value),
-              );
+              addImport(imports, body, resolveEntryImport(file, value));
             }
           }
         }
       }
     }
 
-    if (fileMeta.classHydration) {
-      const loadImports = file.ast.program.extra?.loadImports;
+    // Server-only descendants can contribute styles and other browser imports.
+    if (fileMeta.tags.length) {
+      // Loaded lazily through their own load entries, unless loaded eagerly.
+      const loadImports = isEagerLoad(entryFile)
+        ? undefined
+        : file.ast.program.extra?.loadImports;
       for (const tag of fileMeta.tags) {
         if (loadImports?.has(tag)) continue;
         if (tag.endsWith(".marko")) {
@@ -178,13 +197,13 @@ export const entryBuilder = {
       }
     }
 
-    if (fileMeta.component && !fileMeta.implicitSplitComponent) {
+    if (fileMeta.component && !implicitSplitComponent) {
       // Split component
       const splitComponentId = t.identifier(
         `component_${state.splitComponentIndex++}`,
       );
       const splitComponentImport = importPath(
-        resolveRelativeToEntry(entryFile, file, fileMeta.component),
+        resolveEntryImport(file, fileMeta.component),
       );
       splitComponentImport.specifiers.push(
         t.importDefaultSpecifier(splitComponentId),
@@ -204,47 +223,44 @@ export const entryBuilder = {
 
 // A template `file` names, loaded through the entry as its analysis may not have.
 function visitTemplate(entryFile, file, request, visitChild) {
-  const childFile = loadFileForImport(
-    entryFile,
-    resolveRelativeToEntry(entryFile, file, request),
-  );
+  const childFile = loadFileForImport(entryFile, request, file);
   if (childFile) visitChild(childFile);
+}
+
+// A dependency `file` holds inline (a `style {}` block's css) as the file it extracts.
+function toVirtualFile(file, dep, sourceMaps) {
+  const { virtualPath } = dep;
+  let { code } = dep;
+  let map;
+
+  if (sourceMaps && dep.startPos !== undefined) {
+    map = new MagicString(file.code, { filename: file.filename })
+      .snip(dep.startPos, dep.endPos)
+      .generateMap({ source: file.filename, includeContent: true });
+
+    if (sourceMaps === "inline" || sourceMaps === "both") {
+      code += dep.style
+        ? `\n/*# sourceMappingURL=${map.toUrl()}*/`
+        : `\n//# sourceMappingURL=${map.toUrl()}`;
+
+      if (sourceMaps === "inline") {
+        map = undefined;
+      }
+    }
+  }
+
+  return { map, code, virtualPath };
 }
 
 function addBrowserImports(seenImports, lassoDeps, body, file, entryFile) {
   const { filename } = file;
-  const { sourceMaps } = entryFile.opts;
-  let s;
 
   for (let dep of file.metadata.marko.deps) {
     if (typeof dep !== "string") {
-      const { virtualPath } = dep;
-      let { code } = dep;
-      let map;
-
-      if (sourceMaps && dep.startPos !== undefined) {
-        s = s || new MagicString(file.code, { filename });
-        map = s.snip(dep.startPos, dep.endPos).generateMap({
-          source: filename,
-          includeContent: true,
-        });
-
-        if (sourceMaps === "inline" || sourceMaps === "both") {
-          code += dep.style
-            ? `\n/*# sourceMappingURL=${map.toUrl()}*/`
-            : `\n//# sourceMappingURL=${map.toUrl()}`;
-
-          if (sourceMaps === "inline") {
-            map = undefined;
-          }
-        }
-      }
-
-      dep = entryFile.markoOpts.resolveVirtualDependency(filename, {
-        map,
-        code,
-        virtualPath,
-      });
+      dep = entryFile.markoOpts.resolveVirtualDependency(
+        filename,
+        toVirtualFile(file, dep, entryFile.opts.sourceMaps),
+      );
 
       if (!dep) {
         continue;
@@ -258,7 +274,7 @@ function addBrowserImports(seenImports, lassoDeps, body, file, entryFile) {
       continue;
     }
 
-    addImport(seenImports, body, resolveRelativeToEntry(entryFile, file, dep));
+    addImport(seenImports, body, resolveEntryImport(file, dep));
   }
 }
 
@@ -266,15 +282,6 @@ function addImport(seenImports, body, resolved) {
   if (seenImports.has(resolved)) return;
   seenImports.add(resolved);
   body.push(importPath(resolved));
-}
-
-function resolveRelativeToEntry(entryFile, file, req) {
-  return resolveRelativePath(
-    entryFile,
-    file === entryFile || req[0] !== "."
-      ? req
-      : path.join(file.filename, "..", req),
-  );
 }
 
 function importPath(path) {
@@ -292,6 +299,7 @@ function tryGetTemplateImports(entryFile, file, rendererRelativePath) {
     if (resolvedRendererPath.endsWith(".marko")) {
       addTemplateImport(resolvedRendererPath);
     } else if (resolvedRendererPath.endsWith(".js")) {
+      addFileDependency(resolvedRendererPath);
       try {
         for (const statement of parseStatements(
           entryFile,
@@ -350,7 +358,7 @@ function tryResolveFrom(request, from) {
     ? path.resolve(from, "..", request)
     : /^(?:[/\\]|[a-zA-Z]:)/.test(request)
       ? request
-      : markoModules.tryResolve(request, path.dirname(from));
+      : resolveModule(request, path.dirname(from));
 }
 
 function toTestFn(val) {

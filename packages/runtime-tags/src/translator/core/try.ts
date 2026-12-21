@@ -15,7 +15,6 @@ import { analyzeAttributeTags } from "../util/nested-attribute-tags";
 import { mergeTagReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
 import { absentArg, callRuntime, importRuntimeFeature } from "../util/runtime";
-import runtimeInfo from "../util/runtime-info";
 import { getScopeAccessorLiteral } from "../util/scope-accessor";
 import {
   branchRendererArgs,
@@ -38,7 +37,7 @@ import { translateByTarget } from "../util/visitors";
 import { getScopeReasonStatement } from "../util/write-guard";
 import * as writer from "../util/writer";
 
-export default {
+export const { analyze, translate } = {
   analyze: {
     enter(tag) {
       assertNoVar(tag);
@@ -200,7 +199,6 @@ export default {
       },
     },
   }),
-  types: runtimeInfo.name + "/tags/try.d.marko",
 } as Tag;
 
 function getTryParts(tag: t.NodePath<t.MarkoTag>) {

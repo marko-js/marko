@@ -3,10 +3,10 @@ import {
   getProgram,
   getTemplateId,
 } from "@marko/compiler/babel-utils";
+import { isTranslating } from "@marko/compiler/internal/translator";
 import type * as t from "@marko/compiler/types";
 
 import type { Binding, ReferencedBindings } from "./bindings";
-import { isTranslate } from "./get-compile-stage";
 import { forEach, mapToString, some } from "./optional";
 import { getReferencedBindings, hasResumableWriter } from "./references";
 import { isDynamicClosure, type Section } from "./sections";
@@ -20,7 +20,7 @@ export function allocateRegistrationId(
   kind: string,
   detail?: ReferencedBindings | string,
 ) {
-  if (isTranslate()) {
+  if (isTranslating()) {
     throw new Error("Registration ids must be allocated during analysis.");
   }
   const index = registrations.next();

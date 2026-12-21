@@ -1,33 +1,23 @@
-import { getFile, resolveRelativePath } from "@marko/compiler/babel-utils";
+import { getFile } from "@marko/compiler/babel-utils";
+import { getSupportingFiles } from "@marko/compiler/internal/translator";
 import * as t from "@marko/compiler/types";
 
-import { getIdError } from "../../../common/errors";
 import { analyzeErrors } from "../../util/analyze-errors";
 import { addAssetImport } from "../../util/asset-imports";
 import { type Binding, BindingType } from "../../util/bindings";
-import entryBuilder from "../../util/entry-builder";
 import {
   allocateIds,
   finalizeReferences,
 } from "../../util/finalize-references";
-import { generateUid, getUnusedParamIdentifier } from "../../util/generate-uid";
-import getStyleFile from "../../util/get-style-file";
+import { generateUid } from "../../util/generate-uid";
 import { analyzeRecursiveTags } from "../../util/known-tag";
-import {
-  getMarkoOpts,
-  getReadyId,
-  isOutputHTML,
-} from "../../util/marko-config";
+import { validateRuntimeId, isOutputHTML } from "../../util/marko-config";
 import { finalizeRegistrations } from "../../util/module-registrations";
 import { type ParamsTree, exposeParamsTree } from "../../util/params-tree";
 import { isGuardedReason, mapBodyParams } from "../../util/reasons";
 import { trackParamsReferences } from "../../util/references";
 import { writeBodyStatements } from "../../util/replace-with-statements";
-import {
-  dynamicImport,
-  getCompatRuntimeFile,
-  getRuntimePath,
-} from "../../util/runtime";
+import { getCompatRuntimeFile } from "../../util/runtime";
 import { createScopeIdentifiers } from "../../util/scope-read";
 import { isSectionRendererElided } from "../../util/section-renderer";
 import { ensureBodySection, settleContent } from "../../util/sections";
@@ -89,8 +79,13 @@ export default {
 
       // Resolve any colocated style file (eg `template.style.css`) once so the
       // dom output and the page entry builder can both link it in.
-      const styleFile = getStyleFile(getFile());
-      if (styleFile) {
+      const { style } = getSupportingFiles(
+        getFile().opts.filename,
+        ["style"],
+        "tags",
+      );
+      if (style) {
+        const styleFile = `./${style}`;
         programExtra.styleFile = styleFile;
         addAssetImport(styleFile);
       }
@@ -137,120 +132,7 @@ export default {
   translate: {
     enter(program) {
       createScopeIdentifiers();
-      {
-        const markoOpts = getMarkoOpts();
-        const { output, entry, runtimeId } = markoOpts;
-        const entryFile = getFile();
-        const { filename } = entryFile.opts;
-        const isLoadEntry = entry === "load";
-        const isDOMPageEntry =
-          (output === "dom" && entry === "page") || output === "hydrate";
-        const isServerEntry = output === "html" && entry === "page";
-
-        if (entry && !markoOpts.linkAssets) {
-          throw program.buildCodeFrameError(
-            'The "entry" option requires the `linkAssets` compiler option to be configured.',
-          );
-        }
-
-        // Entry wrappers bake the configured id into the generated code.
-        if (runtimeId) {
-          const error = getIdError("runtimeId", runtimeId);
-          if (error) throw program.buildCodeFrameError(error);
-        }
-
-        if (isLoadEntry) {
-          const readyId = getReadyId(entryFile)!;
-          // A rejected chunk blocks this ready id forever: debug reports it;
-          // production saves the bytes (devtools shows the network error).
-          const report = !markoOpts.optimize;
-          program.node.body = [
-            t.importDeclaration(
-              [
-                t.importSpecifier(t.identifier("ready"), t.identifier("ready")),
-                ...(report
-                  ? [
-                      t.importSpecifier(
-                        t.identifier("readyFailed"),
-                        t.identifier("readyFailed"),
-                      ),
-                    ]
-                  : []),
-              ],
-              t.stringLiteral(getRuntimePath("dom")),
-            ),
-            // Dynamic so the template stays mergeable with its virtual signal
-            // chunks; a static import splits it out, adding a chunk and bytes.
-            t.expressionStatement(
-              dynamicImport(
-                resolveRelativePath(entryFile, filename),
-                t.arrowFunctionExpression(
-                  [getUnusedParamIdentifier()],
-                  t.callExpression(t.identifier("ready"), [
-                    t.stringLiteral(readyId),
-                  ]),
-                ),
-                report &&
-                  t.arrowFunctionExpression(
-                    [getUnusedParamIdentifier()],
-                    t.callExpression(t.identifier("readyFailed"), [
-                      t.stringLiteral(readyId),
-                    ]),
-                  ),
-              ),
-            ),
-          ];
-          program.skip();
-          return;
-        }
-
-        if (isDOMPageEntry) {
-          entryBuilder.visit(entryFile, entryFile);
-          program.node.body = entryBuilder.build(entryFile);
-          program.skip();
-          return;
-        }
-
-        if (isServerEntry) {
-          const relativeImport = resolveRelativePath(entryFile, filename);
-          const templateId = entryFile.metadata.marko.id;
-          const pageAssetArgs = [
-            t.identifier("template"),
-            t.identifier("flush"),
-            t.stringLiteral(templateId),
-          ];
-          if (runtimeId) {
-            pageAssetArgs.push(t.stringLiteral(runtimeId));
-          }
-          markoOpts.linkAssets.onAsset("page", filename, templateId);
-          program.node.body = [
-            t.importDeclaration(
-              [t.importSpecifier(t.identifier("flush"), t.identifier("flush"))],
-              t.stringLiteral(markoOpts.linkAssets.runtime),
-            ),
-            t.importDeclaration(
-              [t.importDefaultSpecifier(t.identifier("template"))],
-              t.stringLiteral(relativeImport),
-            ),
-            t.importDeclaration(
-              [
-                t.importSpecifier(
-                  t.identifier("withPageAssets"),
-                  t.identifier("withPageAssets"),
-                ),
-              ],
-              t.stringLiteral(getRuntimePath("html")),
-            ),
-            t.exportAllDeclaration(t.stringLiteral(relativeImport)),
-            t.exportDefaultDeclaration(
-              t.callExpression(t.identifier("withPageAssets"), pageAssetArgs),
-            ),
-          ];
-          program.skip();
-          return;
-        }
-      }
-
+      validateRuntimeId();
       if (isOutputHTML()) {
         programHTML.translate.enter();
       } else {

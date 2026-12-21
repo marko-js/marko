@@ -4,7 +4,7 @@ import type * as t from "@marko/compiler/types";
 import { parseSingleStatement } from "../util/statement-tag";
 import { getLiteralName } from "../util/to-property-name";
 
-export default {
+export const { parse } = {
   parse(tag) {
     const statement = parseSingleStatement(
       tag,
@@ -22,10 +22,6 @@ export default {
     }
 
     tag.replaceWith(statement);
-  },
-  parseOptions: {
-    statement: true,
-    rawOpenTag: true,
   },
 } as Tag;
 

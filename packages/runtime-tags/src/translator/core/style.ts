@@ -1,5 +1,3 @@
-import path from "path";
-
 import {
   assertNoArgs,
   assertNoAttributeTags,
@@ -17,7 +15,11 @@ import * as t from "@marko/compiler/types";
 import { MagicString, type SourceMap } from "magic-string";
 
 import { coreTagLink } from "../util/assert";
-import { addAssetImport } from "../util/asset-imports";
+import {
+  addAssetImport,
+  type Asset,
+  emitAssetImport,
+} from "../util/asset-imports";
 import { BindingType, createBinding } from "../util/bindings";
 import buildStringExpression from "../util/build-string-expression";
 import { isCoreTagName } from "../util/is-core-tag";
@@ -49,11 +51,11 @@ import {
 import { translateByTarget } from "../util/visitors";
 import * as writer from "../util/writer";
 
-const kStyleImportPath = Symbol("style import path");
+const kStyleAsset = Symbol("style asset");
 const kCustomPropertyNames = Symbol("custom property names");
 declare module "@marko/compiler/dist/types" {
   export interface MarkoTagExtra {
-    [kStyleImportPath]?: string | null;
+    [kStyleAsset]?: Asset;
     /** The custom property names of a `<style>`'s interpolated values. */
     [kCustomPropertyNames]?: string[];
   }
@@ -65,7 +67,7 @@ const styleCounter = createAnalysisKeyedCounter();
 // Program-wide index of the next `<style>` custom property name.
 const customPropertyCounter = createAnalysisCounter();
 
-export default {
+export const { analyze, translate } = {
   analyze(tag) {
     assertNoArgs(tag);
     assertNoParams(tag);
@@ -83,11 +85,9 @@ export default {
 
     // Created up front so the page entry builder can link it for server-only
     // templates (which never reach translate); cached on the node for reuse.
-    const importPath = createStyleDependency(getFile(), node, names);
-    (node.extra ??= {})[kStyleImportPath] = importPath;
-    if (importPath) {
-      addAssetImport(importPath);
-    }
+    const asset = createStyleDependency(getFile(), node, names);
+    (node.extra ??= {})[kStyleAsset] = asset;
+    addAssetImport(asset);
 
     if (names) {
       analyzeDynamicStyle(tag, names);
@@ -102,12 +102,6 @@ export default {
     html: { exit: translateHTML },
     dom: { exit: translateDOM },
   }),
-  parseOptions: {
-    html: false,
-    text: true,
-    rawOpenTag: true,
-    preserveWhitespace: true,
-  },
 } as Tag;
 
 function analyzeDynamicStyle(tag: t.NodePath<t.MarkoTag>, names: string[]) {
@@ -279,7 +273,7 @@ function dynamicStyleValues(node: t.MarkoTag) {
 
 function emitStyleImport(tag: t.NodePath<t.MarkoTag>) {
   const { node } = tag;
-  const importPath = node.extra![kStyleImportPath];
+  const importPath = emitAssetImport(node.extra![kStyleAsset]!);
   if (!importPath) return;
 
   if (!node.var) {
@@ -322,22 +316,12 @@ function buildStyleDecls(node: t.MarkoTag) {
   return buildStringExpression(parts)!;
 }
 
-/**
- * Hands a `<style>` block's css to the configured `resolveVirtualDependency`
- * hook as a new virtual dependency, returning its client-side import path.
- */
 function createStyleDependency(
   file: t.BabelFile,
   node: t.MarkoTag,
   names: string[] | undefined,
-): string | null | undefined {
-  const { resolveVirtualDependency, sourceMaps } = file.markoOpts;
-  if (!resolveVirtualDependency) {
-    // No hook means no bundler to receive the css, so the block is deliberately
-    // discarded without a diagnostic (unlike `output: "hydrate"`, which errors).
-    return undefined;
-  }
-
+): Asset {
+  const { sourceMaps } = file.markoOpts;
   const { filename } = file.opts;
   let ext = STYLE_EXT_REG.exec(node.rawValue || "")?.[1] || ".css";
 
@@ -345,7 +329,11 @@ function createStyleDependency(
     ext = ".module" + ext;
   }
 
-  const index = styleCounter.next(ext);
+  // An explicit extension like .1.css can also be a generated suffix.
+  let suffix = ext;
+  for (let index; (index = styleCounter.next(suffix));) {
+    suffix = `.${index}${suffix}`;
+  }
 
   const magicString = sourceMaps
     ? new MagicString(file.code, { filename })
@@ -400,9 +388,5 @@ function createStyleDependency(
     }
   }
 
-  return resolveVirtualDependency(filename, {
-    virtualPath: `./${path.basename(filename)}${index ? `.${index}` : ""}${ext}`,
-    code,
-    map,
-  });
+  return { filename, suffix, code, map };
 }

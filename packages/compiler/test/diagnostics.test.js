@@ -7,6 +7,8 @@ import {
   diagnosticWarn,
 } from "@marko/compiler/babel-utils";
 
+import { compile } from "../src/util/compile-file";
+
 // These take a path only to reach the file behind it, so a stand-in with the
 // fields they read is enough to exercise the bookkeeping.
 const stubPath = ({ stage = "parse", applyFixes } = {}) => {
@@ -18,7 +20,7 @@ const stubPath = ({ stage = "parse", applyFixes } = {}) => {
       file: {
         metadata: { marko: { diagnostics } },
         markoOpts: { applyFixes },
-        ___compileStage: stage,
+        [compile]: { stage },
       },
     },
   };
