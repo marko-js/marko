@@ -8,7 +8,7 @@ var v_template_marko_hydrate_5_default = () => {};
 var import_vdom = require_vdom();
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $await_content__setup__script = _script("__tests__/components/tags-grandchild.marko_1", ($scope) => {
+const $await_content__setup__script = _script("__tests__/components/tags-grandchild.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$await_content__value($scope, $scope.value + "!");
 	});
@@ -53,7 +53,7 @@ const $walks = "b%b%c";
 const $await_content2__$params = ($scope, done) => _text($scope["#text/0"], done);
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "caught <!>", "b%", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", "caught <!>", "b%", 0, $catch_content__$params);
 const $try_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $await_content = /*@__PURE__*/ _await_content("#text/1", " ", " ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/1", $await_content__$params);

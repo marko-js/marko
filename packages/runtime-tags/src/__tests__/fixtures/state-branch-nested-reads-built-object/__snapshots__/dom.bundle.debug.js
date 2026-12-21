@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<!><!><button>toggle</button>";
 const $walks = "b%b b";
-const $if_content2__b = /*@__PURE__*/ _closure_get("b/8", ($scope) => _text($scope["#text/0"], JSON.stringify($scope._._.b)), ($scope) => $scope._._, "__tests__/template.marko_2_b#0:6/subscribe");
+const $if_content2__b = /*@__PURE__*/ _closure_get("b/8", ($scope) => _text($scope["#text/0"], JSON.stringify($scope._._.b)), ($scope) => $scope._._, "__tests__/template.marko/subscribe/b#1");
 const $if_content2__setup = $if_content2__b;
 const $if_content__if = /*@__PURE__*/ _if("#div/0", "<i> </i>", "D ", $if_content2__setup);
 const $if_content__open = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__if($scope, $scope._.open ? 0 : 1));
@@ -11,7 +11,7 @@ const $open = /*@__PURE__*/ _let("open/5", ($scope) => {
 	$if($scope, $scope.open ? 0 : 1);
 	$if_content__open($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

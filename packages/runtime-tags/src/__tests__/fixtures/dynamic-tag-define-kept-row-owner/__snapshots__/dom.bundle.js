@@ -11,7 +11,7 @@ const $Card_content__$params = ($scope, $params2) => {
 	$Card_content__content($scope, $params2[0].content);
 };
 const $Card_content__content = /*@__PURE__*/ _const(5, $if_content__content);
-const $Card_content = _content("a0", "<p><!><!></p>", "D%b%", 0, $Card_content__$params);
+const $Card_content = _content("a4", "<p><!><!></p>", "D%b%", 0, $Card_content__$params);
 const $Label_content__input_label = /*@__PURE__*/ _closure_get(11, ($scope) => _text($scope.a, $scope._.f), 0, "a2");
 const $Label_content__setup = ($scope) => {
 	$Label_content__input_label($scope);
@@ -25,6 +25,6 @@ const $n = /*@__PURE__*/ _let(9, ($scope) => {
 	_text($scope.b, $scope.j);
 	$n__closure($scope);
 });
-const $setup__script = _script("a4", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$n($scope, +$scope.j + 1);
 }));

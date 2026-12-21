@@ -33,11 +33,11 @@ var grand_child_default = _template("b", (input) => {
 		onPress: _resume_scoped(function() {
 			count++;
 		}, "b0", $scope0_id),
-		content: _content("b3", () => {
+		content: _content("b2", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`count:${_text_mark($scope1_id, "a", count, 2)}`);
-			_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b2");
+			_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b3");
 		}, $scope0_id)
 	});
 	_set_scope_reason(2);

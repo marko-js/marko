@@ -33,22 +33,22 @@ var wrap_default = /*@__PURE__*/ _template("__tests__/tags/wrap.marko", $templat
 // tags/child.marko
 const $template$2 = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$3);
 const $walks$2 = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
-const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._._.input_id), ($scope) => $scope._._, "__tests__/tags/child.marko_3_input_id#0:5/subscribe");
+const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._._.input_id), ($scope) => $scope._._, "__tests__/tags/child.marko/subscribe/input_id#5");
 const $try_content__setup = $try_content__input_id;
-const $placeholder_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._._.input_id), ($scope) => $scope._._, "__tests__/tags/child.marko_2_input_id#0:5/subscribe");
+const $placeholder_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._._.input_id), ($scope) => $scope._._, "__tests__/tags/child.marko/subscribe/input_id#4");
 const $placeholder_content__setup = $placeholder_content__input_id;
-const $placeholder_content = _content_resume("__tests__/tags/child.marko_2*content", "loading <!>", "b%", $placeholder_content__setup);
+const $placeholder_content = _content_resume("__tests__/tags/child.marko/content#3", "loading <!>", "b%", $placeholder_content__setup);
 const $wrap_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $wrap_content__input_which__OR__input_id = /*@__PURE__*/ _or(2, ($scope) => $wrap_content__dynamicTag($scope, $scope._.input_which ? one_default : two_default, ($_) => ({ id: $scope._.input_id })));
-const $wrap_content__input_which = /*@__PURE__*/ _closure_get("input_which/6", $wrap_content__input_which__OR__input_id, 0, "__tests__/tags/child.marko_1_input_which#0:4/subscribe");
+const $wrap_content__input_which = /*@__PURE__*/ _closure_get("input_which/6", $wrap_content__input_which__OR__input_id, 0, "__tests__/tags/child.marko/subscribe/input_which#1");
 const $wrap_content__try = /*@__PURE__*/ _try("#text/1", "<p> </p>", "D ", $try_content__setup, $placeholder_content);
 const $wrap_content__setup = ($scope) => {
 	$wrap_content__input_which($scope);
 	$wrap_content__input_id($scope);
 	$wrap_content__try($scope);
 };
-const $wrap_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", $wrap_content__input_which__OR__input_id, 0, "__tests__/tags/child.marko_1_input_id#0:5/subscribe");
-const $wrap_content = _content_resume("__tests__/tags/child.marko_1*content", "<!><!><!><!>", "b%b%", $wrap_content__setup);
+const $wrap_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", $wrap_content__input_which__OR__input_id, 0, "__tests__/tags/child.marko/subscribe/input_id#2");
+const $wrap_content = _content_resume("__tests__/tags/child.marko/content#0", "<!><!><!><!>", "b%b%", $wrap_content__setup);
 function $setup$2($scope) {
 	$input_content($scope["#childScope/0"], $wrap_content($scope));
 }
@@ -100,7 +100,7 @@ const $n = /*@__PURE__*/ _let("n/7", ($scope) => {
 	$input_which($scope["#childScope/5"], $scope.n % 2 === 0);
 	$input_id($scope["#childScope/6"], "i" + $scope.n);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

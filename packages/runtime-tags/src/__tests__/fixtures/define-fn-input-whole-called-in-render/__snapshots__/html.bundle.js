@@ -5,7 +5,7 @@ function refOf(input) {
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const el = _el($scope0_id, "a1");
+	const el = _el($scope0_id, "a0");
 	const Keeper = { content: _content("a2", (input) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
@@ -17,6 +17,6 @@ var template_default = _template("a", (input) => {
 	_html(`<div></div>${_el_mark($scope0_id, "a")}`);
 	Keeper.content({ getRef: _resume_scoped(function() {
 		return el;
-	}, "a0", $scope0_id) });
+	}, "a1", $scope0_id) });
 	_scope($scope0_id, {});
 }, 1);

@@ -15,7 +15,7 @@ var template_default = _template("a", (input) => {
 					if (open) {
 						const $scope3_id = _scope_id();
 						_html(`<p>${_text_mark($scope3_id, "a", input.w, $wg__input_w)}</p>`);
-						_subscribe($wi__input_w && $input_w__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), "a0", $wg__input_w);
+						_subscribe($wi__input_w && $input_w__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), "a2", $wg__input_w);
 						return 0;
 					}
 				}, $scope2_id, "a", 1, 1, 0, 0, 1);
@@ -25,7 +25,7 @@ var template_default = _template("a", (input) => {
 			const $childScope = _peek_scope_id();
 			Panel.content({ open: k });
 			_html(`<button>x</button>${_el_mark($scope1_id, "b")}`);
-			_script($scope1_id, "a2");
+			_script($scope1_id, "a0");
 			_scope($scope1_id, {
 				_: _scope_with_id($scope0_id),
 				a: _existing_scope($childScope)

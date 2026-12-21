@@ -18,7 +18,7 @@ var my_for_default = /*@__PURE__*/ _template("__tests__/tags/my-for.marko", $tem
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
 const $myfor_content__$params = ($scope, $params2) => _text($scope["#text/0"], $params2[0]);
-const $myfor_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", " ", " ", 0, $myfor_content__$params);
+const $myfor_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", " ", " ", 0, $myfor_content__$params);
 function $setup($scope) {
 	$input_content($scope["#childScope/0"], $myfor_content($scope));
 	$input_to($scope["#childScope/0"], 5);

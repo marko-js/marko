@@ -4,7 +4,7 @@ var import_attr_tag = require_attr_tag();
 const $template$1 = "<div></div><span></span>";
 const $walks$1 = " b b";
 const $setup$1 = ($_) => {};
-const $input_foo__script = _script("__tests__/components/tags-child.marko_0_input_foo#4", ($scope) => _attrs_script($scope, "#div/0"));
+const $input_foo__script = _script("__tests__/components/tags-child.marko/effect/input_foo#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $input_foo$1 = /*@__PURE__*/ _const("input_foo", ($scope) => {
 	_attrs_content($scope, "#div/0", $scope.input_foo);
 	$input_foo__script($scope);

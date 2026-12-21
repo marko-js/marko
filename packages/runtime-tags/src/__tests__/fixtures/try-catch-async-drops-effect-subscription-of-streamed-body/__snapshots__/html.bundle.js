@@ -24,7 +24,7 @@ var template_default = _template("a", (input) => {
 					_scope_reason();
 					_scope_id();
 					_html("inner loading");
-				}, void 0, "a0");
+				}, void 0, "a5");
 				_script($scope3_id, "a1", 0);
 				_subscribe($show__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), "a2", 0);
 				_resume_branch($scope3_id);
@@ -33,7 +33,7 @@ var template_default = _template("a", (input) => {
 				const $scope5_id = _scope_id();
 				_html(`caught ${_text_mark($scope5_id, "a", err.message, _write_guard($scope5_reason, 0) * 2)}`);
 				_write_if($scope5_reason, 0) && _scope($scope5_id, {});
-			}, 0, "a3");
+			}, 0, "a4");
 			_scope($scope2_id, {});
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
@@ -41,9 +41,9 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a4");
+	}, void 0, "a3");
 	_html(`<button class=toggle>${_text_mark($scope0_id, "c", show)}</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a5");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: show,
 		e: $show__closures

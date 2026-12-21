@@ -7,7 +7,7 @@ const $if_content__setup = ($scope) => {
 	$if_content__await_promise($scope, rejectAfter(/* @__PURE__ */ new Error("nope"), 1));
 };
 const $catch_content__n = /*@__PURE__*/ _let(6, ($scope) => _text($scope.c, $scope.g));
-const $catch_content__setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
+const $catch_content__setup__script = _script("a3", ($scope) => _on($scope.a, "click", function() {
 	$catch_content__n($scope, +$scope.g + 1);
 }));
 const $catch_content__setup = ($scope) => {
@@ -23,6 +23,6 @@ const $show = /*@__PURE__*/ _let(3, ($scope) => {
 	_text($scope.c, $scope.d);
 	$show__closure($scope);
 });
-const $setup__script = _script("a3", ($scope) => _on($scope.b, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.b, "click", function() {
 	$show($scope, !$scope.d);
 }));

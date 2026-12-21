@@ -3,7 +3,7 @@ var reader_default = _template("__tests__/tags/reader.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<output></output>${_el_mark($scope0_id, "#output/0")}`);
-	_script($scope0_id, "__tests__/tags/reader.marko_0_get#3");
+	_script($scope0_id, "__tests__/tags/reader.marko/effect/get#0");
 	_scope($scope0_id, { get: input.get }, "__tests__/tags/reader.marko", 0, { get: "1:10" });
 });
 
@@ -18,11 +18,11 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 			$input_a__closures ||= new Set();
 			const $if_content__c__closures = new Set();
 			const c = input.b + "!";
-			const frag = { content: _content_resume("__tests__/tags/child.marko_2*content", () => {
+			const frag = { content: _content_resume("__tests__/tags/child.marko/content#1", () => {
 				const $scope2_id = _scope_id();
 				const $scope2_reason = _scope_reason();
 				_html(`<em>${_text_mark($scope2_id, "#text/0", input.a + c, $wg__input_b__OR__input_a)}</em><i>${_text_mark($scope2_id, "#text/1", c, $wg__input_b)}</i>`);
-				$wi__input_show__OR__input_b__OR__input_a__OR__input_mode && _subscribe($wi__input_b && $if_content__c__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/child.marko", "3:4"), "__tests__/tags/child.marko_2_input_a#0:5/subscribe", $wg__input_b__OR__input_a || $wg__input_b), "__tests__/tags/child.marko_2_c#1:2/subscribe", $wg__input_b__OR__input_a || $wg__input_b);
+				$wi__input_show__OR__input_b__OR__input_a__OR__input_mode && _subscribe($wi__input_b && $if_content__c__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/child.marko", "3:4"), "__tests__/tags/child.marko/subscribe/input_a#2", $wg__input_b__OR__input_a || $wg__input_b), "__tests__/tags/child.marko/subscribe/c#3", $wg__input_b__OR__input_a || $wg__input_b);
 			}, $scope1_id) };
 			_html("<section>");
 			_attr_content("#section/0", $scope1_id, input.mode ? frag.content : null, $wg__input_mode);
@@ -30,7 +30,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 			const $childScope = _peek_scope_id();
 			reader_default({ get: _resume_scoped(function() {
 				return c;
-			}, "__tests__/tags/child.marko_1/get", $scope1_id) });
+			}, "__tests__/tags/child.marko/fn/$get#0", $scope1_id) });
 			_scope($scope1_id, {
 				c,
 				frag_content: _write_if($scope0_reason, 6) && frag.content,
@@ -79,7 +79,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		mode: m
 	});
 	_html(`<button class=n>+</button>${_el_mark($scope0_id, "#button/2")}<button class=m>m</button>${_el_mark($scope0_id, "#button/3")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		m,

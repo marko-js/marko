@@ -11,13 +11,13 @@ var child_tag_default = /*@__PURE__*/ _template("__tests__/tags/child-tag/index.
 // template.marko
 const $template = $template$1;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D%l");
-const $footer_content__input_submitLabel = /*@__PURE__*/ _closure_get("input_submitLabel/5", ($scope) => _text($scope["#text/0"], $scope._.input_submitLabel || "OK"), 0, "__tests__/template.marko_1_input_submitLabel#0:3/subscribe");
+const $footer_content__input_submitLabel = /*@__PURE__*/ _closure_get("input_submitLabel/5", ($scope) => _text($scope["#text/0"], $scope._.input_submitLabel || "OK"), 0, "__tests__/template.marko/subscribe/input_submitLabel#1");
 const $footer_content__setup = ($scope) => {
 	$footer_content__input_submitLabel($scope);
 	$footer_content__input_label($scope);
 };
-const $footer_content__input_label = /*@__PURE__*/ _closure_get("input_label/6", ($scope) => _text($scope["#text/1"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:4/subscribe");
-const $footer_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<button> </button><span> </span>", "D lD ", $footer_content__setup);
+const $footer_content__input_label = /*@__PURE__*/ _closure_get("input_label/6", ($scope) => _text($scope["#text/1"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#2");
+const $footer_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<button> </button><span> </span>", "D lD ", $footer_content__setup);
 function $setup($scope) {
 	$input_footer($scope["#childScope/0"], attrTag({ content: $footer_content($scope) }));
 }

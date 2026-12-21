@@ -33,7 +33,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if_content__q3_a = /*@__PURE__*/ _if_closure("#text/5", 0, ($scope) => _text($scope["#text/1"], String($scope._.q3_a)));
 const $Show_content__if = /*@__PURE__*/ _if("#text/2", "<p><!> <!></p>", "D%c%", $if_content2__setup);
-const $Show_content__show = /*@__PURE__*/ _closure_get("show/19", ($scope) => $Show_content__if($scope, $scope._.show ? 0 : 1), 0, "__tests__/template.marko_1_show#0:11/subscribe");
+const $Show_content__show = /*@__PURE__*/ _closure_get("show/19", ($scope) => $Show_content__if($scope, $scope._.show ? 0 : 1), 0, "__tests__/template.marko/subscribe/show#2");
 const $Show_content__setup = $Show_content__show;
 const $Show_content__q = ($scope, q1) => _text($scope["#text/1"], JSON.stringify(q1));
 const $Show_content__tag_input = ($scope, $temp) => {
@@ -73,7 +73,7 @@ const $obj_b = /*@__PURE__*/ _const("obj_b", $if_content__obj_b);
 const $show__closure = /*@__PURE__*/ _closure($Show_content__show);
 const $show = /*@__PURE__*/ _let("show/11", $show__closure);
 const $if = /*@__PURE__*/ _if("#text/5", "<p><!> <!></p>", "D%c%", $if_content__setup);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/6"], "click", function() {
 		$obj($scope, {
 			a: $scope.obj_a + 2,

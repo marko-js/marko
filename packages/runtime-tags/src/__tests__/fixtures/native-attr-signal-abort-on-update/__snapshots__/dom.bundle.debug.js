@@ -6,7 +6,7 @@ function watch(signal, name, value) {
 	signal.onabort = () => console.log("abort", name, value);
 	return value;
 }
-const $if_content__input_attrs__OR__count__script = _script("__tests__/template.marko_1_input_attrs#0:6_count#0:7", ($scope) => _attrs_script($scope, "#div/0"));
+const $if_content__input_attrs__OR__count__script = _script("__tests__/template.marko/effect/input_attrs+count#1", ($scope) => _attrs_script($scope, "#div/0"));
 const $if_content__input_attrs__OR__count = /*@__PURE__*/ _or(3, ($scope) => {
 	$signalReset($scope, 0);
 	_attrs_content($scope, "#div/0", {
@@ -38,7 +38,7 @@ const $count = /*@__PURE__*/ _let("count/7", ($scope) => {
 	$if($scope, $scope.count ? 0 : 1);
 	$if_content__count($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$count($scope, +$scope.count + 1);
 	});

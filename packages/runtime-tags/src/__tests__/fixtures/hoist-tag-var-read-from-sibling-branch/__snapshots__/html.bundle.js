@@ -2,11 +2,11 @@
 function $getLabel() {
 	return "a";
 }
-_resume("a0", $getLabel);
+_resume("a1", $getLabel);
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_a = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const $getLabel_getter = _hoist($scope0_id, "a1");
+	const $getLabel_getter = _hoist($scope0_id, "a0");
 	let $rendered;
 	_if(() => {
 		if (input.a) {
@@ -18,7 +18,7 @@ var template_default = _template("a", (input) => {
 			$rendered = 1;
 			let count = 0;
 			_html(`<button>${_text_mark($scope1_id, "b", count)}</button>${_el_mark($scope1_id, "a")}`);
-			_dynamic_tag($scope1_id, "c", input.dyn, { count }, _content_resume("a2", () => {
+			_dynamic_tag($scope1_id, "c", input.dyn, { count }, _content_resume("a3", () => {
 				const $scope3_id = _scope_id();
 				_scope_reason();
 				if ($getLabel_getter) {
@@ -27,7 +27,7 @@ var template_default = _template("a", (input) => {
 				}
 				_scope($scope3_id, { _: _scope_with_id($scope1_id) });
 			}, $scope1_id));
-			_script($scope1_id, "a3");
+			_script($scope1_id, "a2");
 			_scope($scope1_id, {
 				d: count,
 				_: _scope_with_id($scope0_id)

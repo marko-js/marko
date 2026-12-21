@@ -6,12 +6,12 @@ const $if_content__setup = ($scope) => {
 	$load_Child_tag_input_value($scope.b, 1);
 };
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
-const $catch_content = _content("b2", "<div id=error> </div>", "D ", 0, $catch_content__$params);
-const $placeholder_content = _content("b1", "<div id=loading>loading</div>");
+const $catch_content = _content("b3", "<div id=error> </div>", "D ", 0, $catch_content__$params);
+const $placeholder_content = _content("b2", "<div id=loading>loading</div>");
 const $try_content__if = /*@__PURE__*/ _if(0, "<!><!><!>", "b%/&", $if_content__setup);
-const $try_content__show = /*@__PURE__*/ _closure_get(3, ($scope) => $try_content__if($scope, $scope._.c ? 0 : 1), 0, "b0");
+const $try_content__show = /*@__PURE__*/ _closure_get(3, ($scope) => $try_content__if($scope, $scope._.c ? 0 : 1), 0, "b1");
 const $show = /*@__PURE__*/ _let(2, /* @__PURE__ */ _closure($try_content__show));
-const $setup__script = _script("b3", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
 	$show($scope, true);
 }));
 

@@ -16,7 +16,7 @@ var list_default = _template("__tests__/tags/list.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/list.marko_0");
+	_script($scope0_id, "__tests__/tags/list.marko/effect#0");
 	_scope($scope0_id, { input_item: input.item }, "__tests__/tags/list.marko", 0, { input_item: ["input.item"] });
 });
 
@@ -38,7 +38,7 @@ var grid_row_default = _template("__tests__/tags/grid-row.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/grid-row.marko_0");
+	_script($scope0_id, "__tests__/tags/grid-row.marko/effect#0");
 	_scope($scope0_id, {
 		input_row_cell: input.row?.cell,
 		open
@@ -80,7 +80,7 @@ var last_default = _template("__tests__/tags/last.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/last.marko_0");
+	_script($scope0_id, "__tests__/tags/last.marko/effect#0");
 	_scope($scope0_id, { input_item: input.item }, "__tests__/tags/last.marko", 0, { input_item: ["input.item"] });
 });
 
@@ -90,7 +90,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let items = [{ text: "a" }, { text: "b" }];
 	let $item;
-	forOf(items, (item) => $item = attrTags($item, { content: _content_resume("__tests__/template.marko_1*content", () => {
+	forOf(items, (item) => $item = attrTags($item, { content: _content_resume("__tests__/template.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<span>${_text_mark($scope1_id, "#text/0", item.text, _write_guard($scope1_reason, 0))}:${_text_mark($scope1_id, "#text/1", item === items[0], _write_guard($scope1_reason, 1) * 2)}</span>`);
@@ -103,7 +103,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let $row;
 	forOf(["a", "b"], (row) => {
 		let $cell;
-		forOf([1], (n) => $cell = attrTags($cell, { content: _content_resume("__tests__/template.marko_2*content", () => {
+		forOf([1], (n) => $cell = attrTags($cell, { content: _content_resume("__tests__/template.marko/content#1", () => {
 			const $scope2_reason = _scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`<em>${_text_mark($scope2_id, "#text/0", n, _write_guard($scope2_reason, 0))}</em>`);
@@ -113,7 +113,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	});
 	grid_default({ row: $row });
 	let $item2;
-	forOf([1], (i) => $item2 = attrTags($item2, { content: _content_resume("__tests__/template.marko_3*content", () => {
+	forOf([1], (i) => $item2 = attrTags($item2, { content: _content_resume("__tests__/template.marko/content#2", () => {
 		const $scope3_reason = _scope_reason(), $wg__i = _write_guard($scope3_reason, 0);
 		const $scope3_id = _scope_id();
 		_html(`${_text_mark($scope3_id, "#text/0", i, $wg__i)}<b>${_text_mark($scope3_id, "#text/1", i, $wg__i)}</b>`);

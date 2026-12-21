@@ -17,12 +17,12 @@ var wrap_default = /*@__PURE__*/ _template("__tests__/tags/wrap.marko", $templat
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
-const $catch_content = _content_resume("__tests__/template.marko_3*content", "failed");
-const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/5", ($scope) => _text($scope["#text/0"], $scope._._.input_id), ($scope) => $scope._._, "__tests__/template.marko_2_input_id#0:4/subscribe");
+const $catch_content = _content_resume("__tests__/template.marko/content#2", "failed");
+const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/5", ($scope) => _text($scope["#text/0"], $scope._._.input_id), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_id#1");
 const $try_content__setup = $try_content__input_id;
 const $wrap_content__try = /*@__PURE__*/ _try("#text/0", "<p> </p>", "D ", $try_content__setup, 0, $catch_content);
 const $wrap_content__setup = $wrap_content__try;
-const $wrap_content = _content_resume("__tests__/template.marko_1*content", "<!><!><!>", "b%", $wrap_content__setup);
+const $wrap_content = _content_resume("__tests__/template.marko/content#0", "<!><!><!>", "b%", $wrap_content__setup);
 function $setup($scope) {
 	$input_content($scope["#childScope/0"], $wrap_content($scope));
 }

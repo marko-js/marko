@@ -11,10 +11,10 @@ var panel_default = _template("b", (input) => {
 			{
 				const $scope2_id = _scope_id();
 				_html(`<span>${_text_mark($scope2_id, "a", input.a, $wg__input_a)}</span>`);
-				_write_if($scope0_reason, 0) && _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", $wg__input_a);
+				_write_if($scope0_reason, 0) && _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", $wg__input_a);
 			}
 			_html(`<button>${_text_mark($scope1_id, "c", x + input.b)}</button>${_el_mark($scope1_id, "b")}`);
-			_script($scope1_id, "b1");
+			_script($scope1_id, "b0");
 			_scope($scope1_id, {
 				d: _write_if($scope0_reason, 4) && x,
 				_: _scope_with_id($scope0_id)

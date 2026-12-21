@@ -4,7 +4,7 @@ const $walks$1 = " b";
 const $input_value__OR__input_valueChange = /*@__PURE__*/ _or(5, ($scope) => _attr_textarea_value($scope, "#textarea/0", $scope.input_value, $scope.input_valueChange));
 const $input_value = /*@__PURE__*/ _const("input_value", $input_value__OR__input_valueChange);
 const $input_valueChange = /*@__PURE__*/ _const("input_valueChange", $input_value__OR__input_valueChange);
-const $setup__script = _script("__tests__/tags/text-area.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/tags/text-area.marko/effect#0", ($scope) => {
 	_attr_textarea_value_script($scope, "#textarea/0");
 	_debug_el_read($scope["#textarea/0"]);
 });
@@ -35,5 +35,5 @@ const $if = /*@__PURE__*/ _if("#text/0", $template$1, /*@__PURE__*/ ((_w0) => `/
 const $input_show = ($scope, input_show) => $if($scope, input_show ? 0 : 1);
 const $input = ($scope, input) => $input_show($scope, input.show);
 const $valueChange = ($scope) => (_new_text) => $text($scope._, _new_text);
-_resumed["__tests__/template.marko_1/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

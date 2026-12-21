@@ -2,7 +2,7 @@
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Rec = { content: _content("a1", (input) => {
+	const Rec = { content: _content("a0", (input) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		let s = 0;
@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 					depth: input.depth - 1,
 					label: s
 				});
-				_var($scope2_id, "b", $childScope, "a0");
+				_var($scope2_id, "b", $childScope, "a2");
 				_html(`<span>${_text_mark($scope2_id, "c", child)}</span>`);
 				_scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
@@ -26,7 +26,7 @@ var template_default = _template("a", (input) => {
 			}
 		}, $scope1_id, "a", 1, 0);
 		_html(`<button>${_text_mark($scope1_id, "c", s)}</button>${_el_mark($scope1_id, "b")}`);
-		_script($scope1_id, "a2");
+		_script($scope1_id, "a1");
 		_scope($scope1_id, { h: s });
 		return $return;
 	}, $scope0_id) };

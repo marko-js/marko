@@ -166,11 +166,7 @@ const config: Defaults = {
    */
   optimize: undefined,
 
-  /**
-   * If `optimize` is enabled you can provide an array of template paths which the compiler will
-   * use to generate shorter registry/template ids using incrementing ids. This can only be used
-   * if the same `optimizeKnownTemplates` are used for both server and client compilations.
-   */
+  /** Keep paths in the same order in server and client builds so template ids match. */
   optimizeKnownTemplates: undefined,
 
   /**

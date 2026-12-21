@@ -11,7 +11,7 @@ var tags_list_default = _template("__tests__/components/tags-list.marko", (input
 		_html("<div");
 		_attrs_content(item, "#div/0", $scope1_id, "div");
 		_html(`</div>${_el_mark($scope1_id, "#div/0")}`);
-		_script($scope1_id, "__tests__/components/tags-list.marko_1_item#2");
+		_script($scope1_id, "__tests__/components/tags-list.marko/effect/item#0");
 		_scope($scope1_id, {}, "__tests__/components/tags-list.marko", "3:4", { "EventAttributes:#div/0": ["...item", "3:36"] });
 	}, 0, $scope0_id, "#section/0", $wg__input_item, _write_guard($scope0_reason, 0), $wg__input_item, "</section>", 1);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/components/tags-list.marko", 0);

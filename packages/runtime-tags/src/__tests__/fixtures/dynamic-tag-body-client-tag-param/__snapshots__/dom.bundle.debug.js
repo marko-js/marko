@@ -2,9 +2,9 @@
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
-const $inputtag_content__input_note = /*@__PURE__*/ _closure_get("input_note/5", ($scope) => _text($scope["#text/0"], $scope._.input_note), 0, "__tests__/tags/child.marko_1_input_note#0:4/subscribe");
+const $inputtag_content__input_note = /*@__PURE__*/ _closure_get("input_note/5", ($scope) => _text($scope["#text/0"], $scope._.input_note), 0, "__tests__/tags/child.marko/subscribe/input_note#1");
 const $inputtag_content__setup = $inputtag_content__input_note;
-const $inputtag_content = /*@__PURE__*/ _content("__tests__/tags/child.marko_1*content", " ", " ", $inputtag_content__setup);
+const $inputtag_content = /*@__PURE__*/ _content("__tests__/tags/child.marko/content#0", " ", " ", $inputtag_content__setup);
 _content_closures_resume($inputtag_content);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputtag_content);
 const $input_tag = $dynamicTag;
@@ -20,7 +20,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 const $template = /*@__PURE__*/ ((_w0) => `<button>swap</button>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
 const $tag = /*@__PURE__*/ _let("tag/5", ($scope) => $input_tag($scope["#childScope/1"], $scope.tag));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$tag($scope, $scope.tag === "b" ? "i" : "b");
 }));
 function $setup($scope) {

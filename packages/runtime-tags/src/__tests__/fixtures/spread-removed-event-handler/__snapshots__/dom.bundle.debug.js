@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<div><!>:<!></div>";
 const $walks = " D%c%l";
-const $attrs4__script = _script("__tests__/template.marko_0_attrs#6", ($scope) => _attrs_script($scope, "#div/0"));
+const $attrs4__script = _script("__tests__/template.marko/effect/attrs#3", ($scope) => _attrs_script($scope, "#div/0"));
 const $attrs4 = /*@__PURE__*/ _const("attrs", ($scope) => {
 	_attrs($scope, "#div/0", $scope.attrs);
 	$attrs4__script($scope);
@@ -31,7 +31,7 @@ const $attrs2 = ($scope) => function() {
 const $attrs = ($scope) => function() {
 	$phase($scope, 1);
 };
-_resumed["__tests__/template.marko_0/attrs3"] = $attrs3;
-_resumed["__tests__/template.marko_0/attrs2"] = $attrs2;
-_resumed["__tests__/template.marko_0/attrs"] = $attrs;
+_resumed["__tests__/template.marko/fn/$attrs3#2"] = $attrs3;
+_resumed["__tests__/template.marko/fn/$attrs2#1"] = $attrs2;
+_resumed["__tests__/template.marko/fn/$attrs#0"] = $attrs;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

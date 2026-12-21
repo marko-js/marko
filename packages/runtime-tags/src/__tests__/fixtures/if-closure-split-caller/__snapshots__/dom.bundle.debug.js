@@ -2,15 +2,15 @@
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
-const $if_content2__input_label = /*@__PURE__*/ _closure_get("input_label/6", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/panel.marko_2_input_label#0:4/subscribe");
+const $if_content2__input_label = /*@__PURE__*/ _closure_get("input_label/6", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/panel.marko/subscribe/input_label#1");
 const $if_content2__setup = ($scope) => {
 	$if_content2__input_label($scope);
 	$if_content2__input_suffix($scope);
 };
-const $if_content2__input_suffix = /*@__PURE__*/ _closure_get("input_suffix/7", ($scope) => _text($scope["#text/1"], $scope._._.input_suffix), ($scope) => $scope._._, "__tests__/tags/panel.marko_2_input_suffix#0:5/subscribe");
+const $if_content2__input_suffix = /*@__PURE__*/ _closure_get("input_suffix/7", ($scope) => _text($scope["#text/1"], $scope._._.input_suffix), ($scope) => $scope._._, "__tests__/tags/panel.marko/subscribe/input_suffix#2");
 const $if_content__if = /*@__PURE__*/ _if("#text/1", "<span><!><!></span>", "D%b%", $if_content2__setup);
 const $if_content__open = /*@__PURE__*/ _let("open/2", ($scope) => $if_content__if($scope, $scope.open ? 0 : 1));
-const $if_content__setup__script = _script("__tests__/tags/panel.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content__setup__script = _script("__tests__/tags/panel.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$if_content__open($scope, !$scope.open);
 }));
 const $if_content__setup = ($scope) => {
@@ -34,7 +34,7 @@ var panel_default = /*@__PURE__*/ _template("__tests__/tags/panel.marko", $templ
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<button class=show>show</button>${_w0}${_w1}<!>`)($template$1, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => ` b/${_w0}&/${_w1}&b`)("b%c", "b%c");
 const $visible = /*@__PURE__*/ _let("visible/3", ($scope) => $input_show($scope["#childScope/2"], $scope.visible));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$visible($scope, !$scope.visible);
 }));
 function $setup($scope) {

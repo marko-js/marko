@@ -25,15 +25,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			$count__closures ||= new Set();
 			my_for_default({
 				to: 2,
-				content: _content("__tests__/template.marko_2*content", (i) => {
+				content: _content("__tests__/template.marko/content#0", (i) => {
 					_scope_reason();
 					const $scope2_id = _scope_id();
 					_html(`<button class=r>${_text_mark($scope2_id, "#text/1", count)}</button>${_el_mark($scope2_id, "#button/0")}`);
-					_script($scope2_id, "__tests__/template.marko_2");
+					_script($scope2_id, "__tests__/template.marko/effect#1");
 					_subscribe($count__closures, _scope($scope2_id, {
 						i,
 						_: _scope_with_id($scope1_id)
-					}, "__tests__/template.marko", "3:4", { i: "3:11" }), "__tests__/template.marko_2_count#0:4/subscribe");
+					}, "__tests__/template.marko", "3:4", { i: "3:11" }), "__tests__/template.marko/subscribe/count#2");
 				}, $scope1_id)
 			});
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2");

@@ -21,7 +21,7 @@ const $b = /*@__PURE__*/ _let("b/5", ($scope) => {
 	_text($scope["#text/1"], $scope.b);
 	$a__OR__b($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => {
 	_attr_input_value_script($scope, "#input/2");
 	_attr_input_value_script($scope, "#input/3");
 });
@@ -42,6 +42,6 @@ const $state2 = ($scope) => function(v) {
 const $state = ($scope) => function(v) {
 	$a($scope, v);
 };
-_resumed["__tests__/template.marko_0/state2"] = $state2;
-_resumed["__tests__/template.marko_0/state"] = $state;
+_resumed["__tests__/template.marko/fn/$state2#1"] = $state2;
+_resumed["__tests__/template.marko/fn/$state#0"] = $state;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

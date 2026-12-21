@@ -2,7 +2,7 @@
 const $template$1 = "";
 const $walks$1 = "";
 const $setup$1 = ($_) => {};
-const $input_fn__OR__input_v__script = _script("__tests__/tags/child.marko_0_fn#2_v#3", ($scope) => $scope.fn($scope.v));
+const $input_fn__OR__input_v__script = _script("__tests__/tags/child.marko/effect/fn+v#0", ($scope) => $scope.fn($scope.v));
 const $input_fn__OR__input_v = /*@__PURE__*/ _or(4, $input_fn__OR__input_v__script);
 const $fn = /*@__PURE__*/ _const("fn", $input_fn__OR__input_v);
 const $v = /*@__PURE__*/ _const("v", $input_fn__OR__input_v);
@@ -36,6 +36,6 @@ const $fa = ($scope) => function(v) {
 const $fb = ($scope) => function(v) {
 	$last($scope, "b" + v);
 };
-_resumed["__tests__/template.marko_0/fa"] = $fa;
-_resumed["__tests__/template.marko_0/fb"] = $fb;
+_resumed["__tests__/template.marko/fn/$fa#0"] = $fa;
+_resumed["__tests__/template.marko/fn/$fb#1"] = $fb;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

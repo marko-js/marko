@@ -37,14 +37,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("</div><div id=content-set>");
 	wrap_default({
 		class: "foo",
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html("Hello World");
 		}, $scope0_id)
 	});
 	_html("</div><div id=dynamic>");
-	_dynamic_tag($scope0_id, "#text/3", Wrap, { class: "bar" }, _content_resume("__tests__/template.marko_2*content", () => {
+	_dynamic_tag($scope0_id, "#text/3", Wrap, { class: "bar" }, _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		_html("Hello World");

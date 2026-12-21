@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let $item;
-	forOf(["a", "b"], (item) => $item = attrTags($item, { content: _content("__tests__/template.marko_1*content", () => {
+	forOf(["a", "b"], (item) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		const $childScope = _peek_scope_id();

@@ -2,7 +2,7 @@
 var one_default = _template("__tests__/tags/one.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const Wrap = { content: _content("__tests__/tags/one.marko_1*content", ({ content, t }) => {
+	const Wrap = { content: _content("__tests__/tags/one.marko/content#0", ({ content, t }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_dynamic_tag($scope1_id, "#text/0", content, { title: t }, 0, 0, _write_guard($scope1_reason, 0));
@@ -33,13 +33,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	one_default({
 		t: input.y,
-		content: _content_resume("__tests__/template.marko_1*content", () => {
+		content: _content_resume("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html("A");
 		}, $scope0_id)
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		z,
 		"#childScope/1": _write_if($scope0_reason, 0) && _existing_scope($childScope)

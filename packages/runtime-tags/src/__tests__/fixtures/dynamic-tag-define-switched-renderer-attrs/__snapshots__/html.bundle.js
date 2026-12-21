@@ -3,17 +3,17 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_t = _write_if($scope0_reason, 2), $wg__input_t = _write_guard($scope0_reason, 2), $wi__input_x = _write_if($scope0_reason, 4);
 	const $scope0_id = _scope_id();
 	const $input_t__closures = /* @__PURE__ */ new Set();
-	const A = { content: _content_resume("a0", () => {
+	const A = { content: _content_resume("a2", () => {
 		_scope_id();
 		_scope_reason();
 		_html("a");
 	}, $scope0_id) };
-	const B = { content: _content_resume("a1", () => {
+	const B = { content: _content_resume("a3", () => {
 		_scope_id();
 		_scope_reason();
 		_html("b");
 	}, $scope0_id) };
-	const Wrap = { content: _content("a2", ({ n, content }) => {
+	const Wrap = { content: _content("a0", ({ n, content }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason(), $wg__content = _write_guard($scope1_reason, 2), $wg__n = _write_guard($scope1_reason, 1);
 		_html(`<span>${_text_mark($scope1_id, "a", n, $wg__n)}</span>`);
@@ -21,7 +21,7 @@ var template_default = _template("a", (input) => {
 		($wi__input_t || _write_if($scope1_reason, 0)) && _subscribe($wi__input_t && $input_t__closures, _scope($scope1_id, {
 			f: $wi__input_t && content,
 			_: ($wi__input_t || _write_if($scope1_reason, 2)) && _scope_with_id($scope0_id)
-		}), "a3", $wg__input_t || $wg__content || $wg__n);
+		}), "a1", $wg__input_t || $wg__content || $wg__n);
 	}, $scope0_id) };
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1 | _write_guard($scope0_reason, 3) << 3 | _write_guard($scope0_reason, 4) << 5);
 	const $childScope = _peek_scope_id();

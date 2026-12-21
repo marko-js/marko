@@ -29,12 +29,12 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 const $template = "<!><!><!>";
 const $walks = "b%c";
 _resumed["__tests__/components/my-button.marko"] = _marko_template;
-const $if_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/0"], $scope._._.count), ($scope) => $scope._._, "__tests__/template.marko_2_count#0:1/subscribe");
+const $if_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/0"], $scope._._.count), ($scope) => $scope._._, "__tests__/template.marko/subscribe/count#3");
 const $if_content__setup = $if_content__count;
 const $mybutton_content__if = /*@__PURE__*/ _if("#text/0", " <i></i>", " ", $if_content__setup);
-const $mybutton_content__show = /*@__PURE__*/ _closure_get("show/5", ($scope) => $mybutton_content__if($scope, $scope._.show ? 0 : 1), 0, "__tests__/template.marko_1_show#0:2/subscribe");
+const $mybutton_content__show = /*@__PURE__*/ _closure_get("show/5", ($scope) => $mybutton_content__if($scope, $scope._.show ? 0 : 1), 0, "__tests__/template.marko/subscribe/show#2");
 const $mybutton_content__setup = $mybutton_content__show;
-const $mybutton_content = _content_resume("__tests__/template.marko_1*content", "<!><!><!>", "b%", $mybutton_content__setup);
+const $mybutton_content = _content_resume("__tests__/template.marko/content#1", "<!><!><!>", "b%", $mybutton_content__setup);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $mybutton_content);
 const $count__OR__show = /*@__PURE__*/ _or(3, ($scope) => $dynamicTag($scope, _marko_template, ($_) => ({ onClick: $onClick($scope) })));
 const $count__closure = /*@__PURE__*/ _closure($if_content__count);
@@ -55,5 +55,5 @@ const $onClick = ($scope) => function() {
 	$count($scope, +$scope.count + 1);
 	$show($scope, !$scope.show);
 };
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$onClick#0"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup);

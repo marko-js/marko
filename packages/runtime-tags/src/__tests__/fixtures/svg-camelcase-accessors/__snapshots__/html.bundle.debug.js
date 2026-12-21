@@ -14,6 +14,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#clippath/1", 1, 1, 1, "</clipPath>", 1);
 	_html(`</svg><button>toggle</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { show }, "__tests__/template.marko", 0, { show: "2:6" });
 }, 1);

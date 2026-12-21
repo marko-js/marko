@@ -3,7 +3,7 @@ const $template = "<!><!><!><!>";
 const $walks = "b%b%c";
 const $if_content2___ = /*@__PURE__*/ _let("_/2/2", ($scope) => _text($scope["#text/1"], $scope["_/2"]));
 const $if_content2__count = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $if_content2___($scope, $scope._.count));
-const $if_content2__setup__script = _script("__tests__/template.marko_3", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content2__setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/0"], "click", function() {
 	$if_content2___($scope, $scope["_/2"] * 10);
 }));
 const $if_content2__setup = ($scope) => {
@@ -11,13 +11,13 @@ const $if_content2__setup = ($scope) => {
 	$if_content2__setup__script($scope);
 };
 const $if_content__count__OR___ = /*@__PURE__*/ _or(1, ($scope) => _text($scope["#text/0"], $scope._["_/4"] + $scope._._.count));
-const $if_content__count = /*@__PURE__*/ _closure_get("count/3", $if_content__count__OR___, ($scope) => $scope._._, "__tests__/template.marko_2_count#0:2/subscribe");
+const $if_content__count = /*@__PURE__*/ _closure_get("count/3", $if_content__count__OR___, ($scope) => $scope._._, "__tests__/template.marko/subscribe/count#1");
 const $if_content__setup = ($scope) => {
 	$if_content__count($scope);
 	$if_content___._($scope);
 };
 const $if_content___ = /*@__PURE__*/ _if_closure("#text/2", 0, $if_content__count__OR___);
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope._, +$scope._.count + 1);
 }));
 const $for_content__setup = $for_content__setup__script;

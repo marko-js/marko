@@ -5,13 +5,13 @@ function boom() {
 	throw new Error("boom");
 }
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "<b> </b>", "D ", 0, $catch_content__$params);
-const $try_content__input_message = /*@__PURE__*/ _closure_get("input_message/5", ($scope) => _text($scope["#text/0"], $scope._.input_message), 0, "__tests__/template.marko_1_input_message#0:3/subscribe");
+const $catch_content = _content_resume("__tests__/template.marko/content#2", "<b> </b>", "D ", 0, $catch_content__$params);
+const $try_content__input_message = /*@__PURE__*/ _closure_get("input_message/5", ($scope) => _text($scope["#text/0"], $scope._.input_message), 0, "__tests__/template.marko/subscribe/input_message#0");
 const $try_content__setup = ($scope) => {
 	$try_content__input_message($scope);
 	$try_content__input_boom($scope);
 };
-const $try_content__input_boom = /*@__PURE__*/ _closure_get("input_boom/6", ($scope) => _text($scope["#text/1"], $scope._.input_boom ? boom() : ""), 0, "__tests__/template.marko_1_input_boom#0:4/subscribe");
+const $try_content__input_boom = /*@__PURE__*/ _closure_get("input_boom/6", ($scope) => _text($scope["#text/1"], $scope._.input_boom ? boom() : ""), 0, "__tests__/template.marko/subscribe/input_boom#1");
 const $try = /*@__PURE__*/ _try("#text/0", "<em><!><!></em>", "D%b%", $try_content__setup, 0, $catch_content);
 const $setup = $try;
 const $input = ($scope, input) => {

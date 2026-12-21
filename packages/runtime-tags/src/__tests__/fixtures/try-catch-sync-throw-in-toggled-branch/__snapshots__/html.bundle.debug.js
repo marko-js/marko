@@ -18,18 +18,18 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $scope2_reason = _scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<p>${_text_mark($scope2_id, "#text/0", input.label, $wg__input_label)}${_text_mark($scope2_id, "#text/1", check(input.fail), $wg__input_fail * 2)}</p>`);
-				_subscribe($wi__input_fail && $input_fail__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "7:6"), "__tests__/template.marko_2_input_label#0:4/subscribe", $wg__input_label || $wg__input_fail), "__tests__/template.marko_2_input_fail#0:5/subscribe", $wg__input_label || $wg__input_fail);
+				_subscribe($wi__input_fail && $input_fail__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "7:6"), "__tests__/template.marko/subscribe/input_label#1", $wg__input_label || $wg__input_fail), "__tests__/template.marko/subscribe/input_fail#2", $wg__input_label || $wg__input_fail);
 			}, void 0, () => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html("Unavailable");
-			}, 0, "__tests__/template.marko_3*content");
+			}, 0, "__tests__/template.marko/content#3");
 			_scope($scope1_id, {}, "__tests__/template.marko", "6:4");
 			return 0;
 		}
 	}, $scope0_id, "#text/0");
 	_html(`<button>Toggle</button>${_el_mark($scope0_id, "#button/1")}</main>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: input.label,
 		input_fail: input.fail,

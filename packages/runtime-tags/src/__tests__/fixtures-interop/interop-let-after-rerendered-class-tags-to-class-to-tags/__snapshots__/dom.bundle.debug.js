@@ -42,7 +42,7 @@ const $y = /*@__PURE__*/ _let("y/3", ($scope) => {
 	$dynamicTag($scope, _marko_template, ($_) => ({ value: $scope.y }));
 	$x($scope, $scope.y);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$y($scope, +$scope.y + 1);
 }));
 function $setup($scope) {

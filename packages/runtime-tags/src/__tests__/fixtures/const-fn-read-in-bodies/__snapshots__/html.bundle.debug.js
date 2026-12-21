@@ -4,7 +4,7 @@ var counter_default = _template("__tests__/tags/counter.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let n = 0;
 	_html(`<button class=inc>${_text_mark($scope0_id, "#text/1", n)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/counter.marko_0");
+	_script($scope0_id, "__tests__/tags/counter.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/tags/counter.marko", 0, { n: "1:6" });
 });
 
@@ -16,13 +16,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $input_x__closures = new Set();
 	const f = _resume_scoped(function() {
 		return input.a;
-	}, "__tests__/template.marko_0/f", $scope0_id);
+	}, "__tests__/template.marko/fn/$f#0", $scope0_id);
 	_for_of(input.items, (item) => {
 		const $scope1_id = _scope_id();
 		const v = input.a + item;
 		const g = _resume_scoped(function() {
 			return v;
-		}, "__tests__/template.marko_1/g", $scope1_id);
+		}, "__tests__/template.marko/fn/$g#1", $scope1_id);
 		_html(`<span>${_text_mark($scope1_id, "#text/0", f(), $wg__input_a)}</span>`);
 		_if(() => {
 			if (input.x) {
@@ -46,14 +46,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_await($scope0_id, "#text/1", input.value, (v) => {
 		const $scope3_id = _scope_id();
 		_html(`<b>${_text_mark($scope3_id, "#text/0", v, $wg__input_value)}${_text_mark($scope3_id, "#text/1", f(), $wg__input_a * 2)}</b>`);
-		_write_if($scope0_reason, 1) && _subscribe($wi__input_a && $f2__closures, _scope($scope3_id, {}, "__tests__/template.marko", "8:2"), "__tests__/template.marko_3_f#0:10/subscribe", $wg__input_a || $wg__input_value);
+		_write_if($scope0_reason, 1) && _subscribe($wi__input_a && $f2__closures, _scope($scope3_id, {}, "__tests__/template.marko", "8:2"), "__tests__/template.marko/subscribe/f#5", $wg__input_a || $wg__input_value);
 	}, _write_guard($scope0_reason, 1));
-	const Show = { content: _content("__tests__/template.marko_2*content", ({ v }) => {
+	const Show = { content: _content("__tests__/template.marko/content#3", ({ v }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason(), $wi__v = _write_if($scope2_reason, 0), $wg__v = _write_guard($scope2_reason, 0);
 		const h = _resume_scoped(function() {
 			return v;
-		}, "__tests__/template.marko_2/h", $scope2_id);
+		}, "__tests__/template.marko/fn/$h#2", $scope2_id);
 		_if(() => {
 			if (input.x) {
 				const $scope5_id = _scope_id();
@@ -69,7 +69,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}, "__tests__/template.marko", "9:2", {
 			v: "9:16",
 			h: "10:10"
-		}), "__tests__/template.marko_2_input_x#0:8/subscribe", $wg__input_x);
+		}), "__tests__/template.marko/subscribe/input_x#4", $wg__input_x);
 	}, $scope0_id) };
 	_set_scope_reason($wg__input_a << 1);
 	const $childScope = _peek_scope_id();

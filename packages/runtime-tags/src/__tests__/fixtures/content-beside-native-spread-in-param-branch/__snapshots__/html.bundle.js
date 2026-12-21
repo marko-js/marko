@@ -26,11 +26,11 @@ var outer_default = _template("b", (input) => {
 	const $childScope = _peek_scope_id();
 	wrap_default({
 		show: input.show,
-		content: _content_resume("b1", () => {
+		content: _content_resume("b0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(_text_mark($scope1_id, "a", input.value, $wg__input_value));
-			$wi__input_show__OR__input_value && _subscribe($wi__input_value && $input_value__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b0", $wg__input_value);
+			$wi__input_show__OR__input_value && _subscribe($wi__input_value && $input_value__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1", $wg__input_value);
 		}, $scope0_id)
 	});
 	$wi__input_show__OR__input_value && _scope($scope0_id, {

@@ -5,12 +5,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let n = 0;
 	const attrs = { onClick: _resume_scoped(function() {
 		n = 1;
-	}, "__tests__/template.marko_0/attrs", $scope0_id) };
+	}, "__tests__/template.marko/fn/$attrs#0", $scope0_id) };
 	_html("<svg width=20 height=20>");
 	_dynamic_tag($scope0_id, "#text/0", input.tag, {
 		...attrs,
 		id: "g"
-	}, _content_resume("__tests__/template.marko_1*content", () => {
+	}, _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("<stop offset=0%></stop>");

@@ -7,7 +7,7 @@ const $obj = /*@__PURE__*/ _let("obj/6", ($scope) => {
 });
 const $p = ($scope) => _text($scope["#text/1"], JSON.stringify($scope.obj));
 const $obj_a = /*@__PURE__*/ _const("obj_a", ($scope) => _text($scope["#text/0"], $scope.obj_a));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/3"], "click", function() {
 	$obj($scope, { a: $scope.obj_a + 1 });
 }));
 function $setup($scope) {

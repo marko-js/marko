@@ -6,7 +6,7 @@ var custom_tag_default = _template("__tests__/tags/custom-tag.marko", (input) =>
 	let y = 10;
 	_html(`<button class=inc>${_text_mark($scope0_id, "#text/1", x)},${_text_mark($scope0_id, "#text/2", y, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/3", input.content, [x, y], 0, 1);
-	_script($scope0_id, "__tests__/tags/custom-tag.marko_0");
+	_script($scope0_id, "__tests__/tags/custom-tag.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		x,
@@ -22,7 +22,7 @@ var custom_tag_default = _template("__tests__/tags/custom-tag.marko", (input) =>
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	custom_tag_default({ content: _content_resume("__tests__/template.marko_1*content", (count, count2) => {
+	custom_tag_default({ content: _content_resume("__tests__/template.marko/content#0", (count, count2) => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<div>Counts: ${_text_mark($scope1_id, "#text/0", count, _write_guard($scope1_reason, 1) * 2)},${_text_mark($scope1_id, "#text/1", count2, _write_guard($scope1_reason, 2) * 2)}</div>`);

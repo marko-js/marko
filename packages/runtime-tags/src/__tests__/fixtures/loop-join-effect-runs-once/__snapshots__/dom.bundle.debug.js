@@ -2,7 +2,7 @@
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
-const $for_content__input_a__OR__item__script = _script("__tests__/tags/child.marko_1_input_a#0:4_item#2", ($scope) => console.log("run", $scope.item + $scope._.input_a));
+const $for_content__input_a__OR__item__script = _script("__tests__/tags/child.marko/effect/input_a+item#0", ($scope) => console.log("run", $scope.item + $scope._.input_a));
 const $for_content__input_a__OR__item = /*@__PURE__*/ _or(3, ($scope) => {
 	_text($scope["#text/0"], $scope._.input_a + $scope.item);
 	$for_content__input_a__OR__item__script($scope);
@@ -24,7 +24,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button>+</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)("b%c");
 const $n = /*@__PURE__*/ _let("n/5", ($scope) => $input_a($scope["#childScope/0"], "m" + $scope.n));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

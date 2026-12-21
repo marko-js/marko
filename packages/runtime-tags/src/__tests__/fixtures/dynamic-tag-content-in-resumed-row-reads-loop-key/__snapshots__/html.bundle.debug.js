@@ -12,7 +12,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -30,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<button id=add>add</button>${_el_mark($scope0_id, "#button/0")}`);
 	_for_until(count, 0, 1, (i) => {
 		const $scope1_id = _scope_id();
-		card_default({ content: _content_resume("__tests__/template.marko_2*content", () => {
+		card_default({ content: _content_resume("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`item ${_escape(i)}`);
@@ -38,6 +38,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}, $scope1_id) });
 		_scope($scope1_id, { "#LoopKey": i }, "__tests__/template.marko", "6:2", { "#LoopKey": "6:6" });
 	}, 0, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/template.marko", 0, { count: "4:6" });
 }, 1);

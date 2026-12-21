@@ -1,7 +1,7 @@
 // tags/show-await.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $await_content__x__script = _script("__tests__/tags/show-await.marko_1_x#2", ($scope) => document.title = $scope.x);
+const $await_content__x__script = _script("__tests__/tags/show-await.marko/effect/x#0", ($scope) => document.title = $scope.x);
 const $await_content__x = /*@__PURE__*/ _const("x", ($scope) => {
 	_text($scope["#text/0"], $scope.x);
 	$await_content__x__script($scope);
@@ -19,7 +19,7 @@ const $template = /*@__PURE__*/ ((_w0) => `<button class=swap>swap</button>${_w0
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
 const $p = /*@__PURE__*/ _let("p/5", ($scope) => $input_promise$1($scope["#childScope/1"], $scope.p));
 const $input_promise = $p;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, Promise.resolve("swapped"));
 }));
 function $setup($scope) {

@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<button></button>";
 const $walks = " b";
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	document.getElementById("count").textContent++;
 }));
 const $setup = $setup__script;

@@ -6,7 +6,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($sco
 const $if_content__setup = $if_content__input_content;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$2($scope) {
@@ -31,7 +31,7 @@ var plain_default = /*@__PURE__*/ _template("__tests__/tags/plain.marko", $templ
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $inputcardCardPlain_content = _content_resume("__tests__/template.marko_1*content", "component host: registered");
+const $inputcardCardPlain_content = _content_resume("__tests__/template.marko/content#0", "component host: registered");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputcardCardPlain_content);
 const $input_card = ($scope, input_card) => $dynamicTag($scope, input_card ? card_default : plain_default);
 const $input = ($scope, input) => $input_card($scope, input.card);

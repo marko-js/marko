@@ -43,11 +43,11 @@ _marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _comp
 _marko_template.Component = (0, import_defineComponent.default)(_marko_component, _marko_template._);
 
 // template.marko
-const $el_getter = _el_resume("a1", 1);
+const $el_getter = _el_resume("a0", 1);
 const $getRef = ($scope) => function() {
 	return $el_getter($scope);
 };
-_resumed.a0 = $getRef;
+_resumed.a1 = $getRef;
 
 // v:template.marko.hydrate-6.js
 var v_template_marko_hydrate_6_default = ($_) => init$1();

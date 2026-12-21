@@ -10,8 +10,8 @@ _resumed.b0 = $_return;
 
 // template.marko
 const $if_content__count = /*@__PURE__*/ _let_change(2, ($scope) => _text($scope.a, $scope.c));
-const $if_content__store_set = /*@__PURE__*/ _closure_get(15, ($scope) => $if_content__count($scope, 0, $scope._._.m), ($scope) => $scope._._, "a2");
-const $if_content__setup__script = _script("a1", ($scope) => _on($scope.b, "click", function() {
+const $if_content__store_set = /*@__PURE__*/ _closure_get(15, ($scope) => $if_content__count($scope, 0, $scope._._.m), ($scope) => $scope._._, "a3");
+const $if_content__setup__script = _script("a2", ($scope) => _on($scope.b, "click", function() {
 	$if_content__count($scope, +$scope.c + 1);
 }));
 const $for_content__store = _var_resume("a0", ($scope, store) => {

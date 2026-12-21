@@ -14,12 +14,12 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let native = true;
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "#button/0")}`);
-	_dynamic_tag($scope0_id, "#text/1", native ? "a" : card_default, {}, _content_resume("__tests__/child.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/1", native ? "a" : card_default, {}, _content_resume("__tests__/child.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("body");
 	}, $scope0_id));
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, { native }, "__tests__/child.marko", 0, { native: "2:6" });
 });
 
@@ -37,7 +37,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (show) {
 			const $scope1_id = _scope_id();
 			_html(`<span>eager</span>${_el_mark($scope1_id, "#span/0")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#0");
 			_scope($scope1_id, {}, "__tests__/template.marko", "4:2");
 			return 0;
 		}

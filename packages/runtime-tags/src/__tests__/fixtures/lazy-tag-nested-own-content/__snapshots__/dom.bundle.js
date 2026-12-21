@@ -16,7 +16,7 @@ const $input_button = ($scope, input_button) => $for($scope, [input_button]);
 
 // grand-child.marko
 const $button_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("b4", "add <!>", "b%"), { 1: ($scope) => _text($scope.a, $scope.b) });
-const $pressbutton_content__count = /*@__PURE__*/ _closure_get(3, ($scope) => _text($scope.a, $scope._.c), 0, "b2");
+const $pressbutton_content__count = /*@__PURE__*/ _closure_get(3, ($scope) => _text($scope.a, $scope._.c), 0, "b3");
 const $count__closure = /*@__PURE__*/ _closure($pressbutton_content__count);
 const $count = /*@__PURE__*/ _let(2, ($scope) => {
 	let $button;

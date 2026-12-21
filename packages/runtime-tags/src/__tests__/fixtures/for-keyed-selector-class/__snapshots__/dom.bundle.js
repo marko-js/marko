@@ -1,6 +1,6 @@
 // template.marko
 const $for_content__selected = /*@__PURE__*/ _for_selected(0, 4, ($scope) => _attr_class_item($scope.a, "danger", $scope._.e === $scope.M));
-const $for_content__setup__script = _script("a0", ($scope) => _on($scope.b, "click", function() {
+const $for_content__setup__script = _script("a1", ($scope) => _on($scope.b, "click", function() {
 	$selected($scope._, $scope.M);
 }));
 const $for_content__setup = ($scope) => {
@@ -11,7 +11,7 @@ const $for_content__$params = ($scope, row) => _text($scope.c, row?.label);
 const $selected = /*@__PURE__*/ _let(4, $for_content__selected);
 const $for = /*@__PURE__*/ _for_of(0, "<tr><td><button class=select> </button></td></tr>", " E D ", $for_content__setup, $for_content__$params);
 const $rows = /*@__PURE__*/ _let(5, ($scope) => $for($scope, [$scope.f, "id"]));
-const $setup__script = _script("a1", ($scope) => {
+const $setup__script = _script("a0", ($scope) => {
 	_on($scope.b, "click", function() {
 		$rows($scope, $scope.f.filter((row) => row.id !== $scope.e));
 	});

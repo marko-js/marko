@@ -13,14 +13,14 @@ var sub_default = _template("__tests__/tags/sub.marko", (input) => {
 				const $scope2_id = _scope_id();
 				const uid = _id();
 				_html(`<label${_attr("for", uid)}>field</label><input${_attr("id", uid)}><span class=v>${_text_mark($scope2_id, "#text/2", g - input.n)}</span>`);
-				_subscribe($g__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/sub.marko", "4:4"), "__tests__/tags/sub.marko_2_input_n#0:5/subscribe"), "__tests__/tags/sub.marko_2_g#0:6/subscribe");
+				_subscribe($g__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/sub.marko", "4:4"), "__tests__/tags/sub.marko/subscribe/input_n#1"), "__tests__/tags/sub.marko/subscribe/g#2");
 				return 0;
 			}
 		}, $scope1_id, "#text/0", $wg__input_items, $wg__input_items);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/sub.marko", "3:2");
 	}, "k", $scope0_id, "#text/0", $wg__input_items, $wg__input_items);
 	_html(`<button class=inc>+</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/sub.marko_0");
+	_script($scope0_id, "__tests__/tags/sub.marko/effect#0");
 	_scope($scope0_id, {
 		input_n: ($wg__input_items || $input_n__closures) && input.n,
 		g,

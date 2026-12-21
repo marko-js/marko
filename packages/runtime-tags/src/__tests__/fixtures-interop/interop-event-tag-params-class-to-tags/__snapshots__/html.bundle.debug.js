@@ -29,11 +29,11 @@ s("__tests__/components/class-layout.marko", _marko_template);
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	_dynamic_tag($scope0_id, "#text/0", _marko_template, {}, _content_resume("__tests__/template.marko_1*content", (count, onBump) => {
+	_dynamic_tag($scope0_id, "#text/0", _marko_template, {}, _content_resume("__tests__/template.marko/content#0", (count, onBump) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<button id=tags>${_text_mark($scope1_id, "#text/1", count, _write_guard($scope1_reason, 0))}</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_scope($scope1_id, { onBump }, "__tests__/template.marko", "2:2", { onBump: "2:22" });
 	}, $scope0_id), 0, 0);
 }, 1);

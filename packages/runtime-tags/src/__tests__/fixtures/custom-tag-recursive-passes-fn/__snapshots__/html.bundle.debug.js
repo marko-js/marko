@@ -27,14 +27,14 @@ var tree_default = _template("__tests__/tags/tree.marko", $content);
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const getTitle = _resume_scoped(() => input.title, "__tests__/template.marko_0/getTitle", $scope0_id);
+	const getTitle = _resume_scoped(() => input.title, "__tests__/template.marko/fn/$getTitle#0", $scope0_id);
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1);
 	const $childScope = _peek_scope_id();
 	tree_default({
 		depth: 2,
 		get: getTitle
 	});
-	_script($scope0_id, "__tests__/template.marko_0_getTitle#4", 0);
+	_script($scope0_id, "__tests__/template.marko/effect/getTitle#1", 0);
 	_scope($scope0_id, {
 		input_title: input.title,
 		getTitle,

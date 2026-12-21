@@ -15,7 +15,7 @@ const $count = /*@__PURE__*/ _let("count/6", ($scope) => {
 	_attr_input_value($scope, "#input/1", void 0, $valueChange($scope));
 	_text($scope["#text/2"], $scope.count);
 });
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => _attr_input_value_script($scope, "#input/1"));
+const $setup__script = _script("__tests__/tags/child.marko/effect#1", ($scope) => _attr_input_value_script($scope, "#input/1"));
 function $setup($scope) {
 	$count($scope, 0);
 	$setup__script($scope);
@@ -25,5 +25,5 @@ const $input = ($scope, input) => $input_label($scope, input.label);
 const $valueChange = ($scope) => function(v) {
 	$count($scope, $scope.count + v.length);
 };
-_resumed["__tests__/tags/child.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/tags/child.marko/fn/$valueChange#0"] = $valueChange;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template, $walks, $setup, $input);

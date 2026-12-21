@@ -3,7 +3,7 @@ const $template$1 = "<button> </button>";
 const $walks$1 = " D l";
 const $input_fn__OR__open = /*@__PURE__*/ _or(6, ($scope) => _text($scope["#text/1"], ($scope.open ? $scope.input_fn : () => "-")()));
 const $open = /*@__PURE__*/ _let("open/5", $input_fn__OR__open);
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -33,5 +33,5 @@ const $input_label = /*@__PURE__*/ _const("input_label", $if_content__input_labe
 const $fn = ($scope) => function() {
 	return "f:" + $scope._.input_label;
 };
-_resumed["__tests__/template.marko_1/fn"] = $fn;
+_resumed["__tests__/template.marko/fn/$fn#0"] = $fn;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

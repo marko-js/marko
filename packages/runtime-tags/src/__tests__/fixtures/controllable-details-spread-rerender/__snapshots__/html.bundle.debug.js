@@ -8,12 +8,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		open,
 		openChange: _resume_scoped(function(next) {
 			open = next;
-		}, "__tests__/template.marko_0/attrs", $scope0_id),
+		}, "__tests__/template.marko/fn/$attrs#0", $scope0_id),
 		"data-n": n
 	};
 	_html(`<button>bump</button>${_el_mark($scope0_id, "#button/0")}<details${_attrs(attrs, "#details/1", $scope0_id, "details")}><summary>s</summary>body</details>${_el_mark($scope0_id, "#details/1")}<output>${_text_mark($scope0_id, "#text/2", open ? "open" : "closed")}/${_text_mark($scope0_id, "#text/3", n, 2)}</output>`);
-	_script($scope0_id, "__tests__/template.marko_0_attrs#7");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect/attrs#1");
+	_script($scope0_id, "__tests__/template.marko/effect#2");
 	_scope($scope0_id, {
 		open,
 		n

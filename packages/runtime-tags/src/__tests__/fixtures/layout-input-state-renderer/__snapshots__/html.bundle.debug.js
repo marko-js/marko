@@ -41,11 +41,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	layout_default({
 		nav: alt ? nav_b_default : nav_a_default,
 		label: input.label,
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<button>swap</button>${_el_mark($scope1_id, "#button/0")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#1");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2");
 		}, $scope0_id)
 	});

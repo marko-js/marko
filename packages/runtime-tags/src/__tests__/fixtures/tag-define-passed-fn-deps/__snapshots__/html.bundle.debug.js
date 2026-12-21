@@ -2,11 +2,11 @@
 function $valueChange(next) {
 	document.title = next;
 }
-_resume("__tests__/tags/field.marko_0/valueChange", $valueChange);
+_resume("__tests__/tags/field.marko/fn/$valueChange#0", $valueChange);
 var field_default = _template("__tests__/tags/field.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_hint__OR__input_v = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const TextField = { content: _content("__tests__/tags/field.marko_1*content", (input) => {
+	const TextField = { content: _content("__tests__/tags/field.marko/content#2", (input) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		const { value, valueChange, ...attrs } = input;
@@ -14,8 +14,8 @@ var field_default = _template("__tests__/tags/field.marko", (input) => {
 			value: 1,
 			valueChange: 1
 		}, "#input/0", $scope1_id, "input")}>${_el_mark($scope1_id, "#input/0")}`);
-		_script($scope1_id, "__tests__/tags/field.marko_1_attrs#6");
-		_script($scope1_id, "__tests__/tags/field.marko_1");
+		_script($scope1_id, "__tests__/tags/field.marko/effect/attrs#3");
+		_script($scope1_id, "__tests__/tags/field.marko/effect#4");
 		_scope($scope1_id, { valueChange: _write_if($scope1_reason, 0) && valueChange }, "__tests__/tags/field.marko", "1:2", {
 			value: "2:12",
 			valueChange: "2:19",
@@ -29,10 +29,10 @@ var field_default = _template("__tests__/tags/field.marko", (input) => {
 		value: input.v,
 		valueChange: $valueChange
 	});
-	const Log = { content: _content("__tests__/tags/field.marko_2*content", ({ log, value }) => {
+	const Log = { content: _content("__tests__/tags/field.marko/content#5", ({ log, value }) => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
-		_script($scope2_id, "__tests__/tags/field.marko_2_log#2_value#3", 0);
+		_script($scope2_id, "__tests__/tags/field.marko/effect/log+value#6", 0);
 		_scope($scope2_id, {
 			log,
 			value
@@ -45,7 +45,7 @@ var field_default = _template("__tests__/tags/field.marko", (input) => {
 	Log.content({
 		log: _resume_scoped(function(value) {
 			console.log(value, input.hint);
-		}, "__tests__/tags/field.marko_0/log", $scope0_id),
+		}, "__tests__/tags/field.marko/fn/$log#1", $scope0_id),
 		value: input.v
 	});
 	_scope($scope0_id, {
@@ -67,7 +67,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		hint: input.hint,
 		v
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		v,
 		"#childScope/1": _existing_scope($childScope)

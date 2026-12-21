@@ -15,12 +15,12 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	my_box_default({
 		class: "x",
-		content: _content("a1", () => {
+		content: _content("a0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			let count = 0;
 			_html(`<button type=button class=inc>increment</button>${_el_mark($scope1_id, "a")}<span class=count>${_text_mark($scope1_id, "b", count)}</span>`);
-			_script($scope1_id, "a0");
+			_script($scope1_id, "a1");
 			_scope($scope1_id, { c: count });
 		}, $scope0_id)
 	});

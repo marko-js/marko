@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		a: input.a,
 		b: input.b
 	});
-	const Child = { content: _content("__tests__/template.marko_1*content", (input) => {
+	const Child = { content: _content("__tests__/template.marko/content#0", (input) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<div>${_text_mark($scope1_id, "#text/0", input.a, _write_guard($scope1_reason, 1))}</div><div>${_text_mark($scope1_id, "#text/1", input.b, _write_guard($scope1_reason, 2))}</div>`);

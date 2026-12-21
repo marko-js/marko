@@ -11,10 +11,10 @@ var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let open = false;
-	const Nothing = { content: _content("a0", ({ v }) => {
+	const Nothing = { content: _content("a1", ({ v }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
-		_script($scope1_id, "a1", 0);
+		_script($scope1_id, "a2", 0);
 		_scope($scope1_id, { c: v });
 	}, $scope0_id) };
 	_html("<div>");
@@ -32,7 +32,7 @@ var template_default = _template("a", (input) => {
 		_scope($scope3_id, {});
 	}, 0, $scope0_id, "d", 1, 1, 1, "</ul>", 1);
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "f")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		g: open,
 		b: _existing_scope($childScope),

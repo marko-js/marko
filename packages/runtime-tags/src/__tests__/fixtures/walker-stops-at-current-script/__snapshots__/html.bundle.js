@@ -15,12 +15,12 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a0");
+	}, void 0, "a1");
 	_await($scope0_id, "d", resolveAfter("b", 2), (v) => {
 		_scope_id();
 		_html(_escape(v));
 	}, 0);
 	_html("</main>"), _trailers("</body></html>");
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { e: count });
 }, 1);

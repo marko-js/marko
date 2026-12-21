@@ -3,7 +3,7 @@ const $template$1 = "<span> </span>";
 const $walks$1 = "D l";
 const $setup$1 = ($_) => {};
 const $label = ($scope, label) => _text($scope["#text/0"], label);
-const $fn__script = _script("__tests__/tags/child.marko_0_fn#3", ($scope) => {
+const $fn__script = _script("__tests__/tags/child.marko/effect/fn#0", ($scope) => {
 	{
 		const m = document.querySelector("main");
 		const seen = m.seen ||= new Set();
@@ -47,6 +47,6 @@ const $fb = ($scope) => function() {
 	const m = document.querySelector("main");
 	m.dataset.b = String(+(m.dataset.b || 0) + 1);
 };
-_resumed["__tests__/template.marko_0/fa"] = $fa;
-_resumed["__tests__/template.marko_0/fb"] = $fb;
+_resumed["__tests__/template.marko/fn/$fa#0"] = $fa;
+_resumed["__tests__/template.marko/fn/$fb#1"] = $fb;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

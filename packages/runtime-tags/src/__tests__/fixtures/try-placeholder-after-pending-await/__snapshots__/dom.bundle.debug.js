@@ -2,11 +2,11 @@
 const $template = "<main><!><!></main>";
 const $walks = "D%b%l";
 const $await_content2__$params = ($scope, b) => _text($scope["#text/0"], b);
-const $placeholder_content = _content_resume("__tests__/template.marko_3*content", "<i>loading</i>");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#1", "<i>loading</i>");
 const $await_content__$params = ($scope, a) => _text($scope["#text/0"], a);
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<span> </span>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
-const $try_content__input_b = /*@__PURE__*/ _closure_get("input_b/6", ($scope) => $try_content__await_promise($scope, $scope._.input_b), 0, "__tests__/template.marko_1_input_b#0:5/subscribe");
+const $try_content__input_b = /*@__PURE__*/ _closure_get("input_b/6", ($scope) => $try_content__await_promise($scope, $scope._.input_b), 0, "__tests__/template.marko/subscribe/input_b#0");
 const $try_content__setup = ($scope) => {
 	$try_content__input_b($scope);
 	$await_content2($scope);

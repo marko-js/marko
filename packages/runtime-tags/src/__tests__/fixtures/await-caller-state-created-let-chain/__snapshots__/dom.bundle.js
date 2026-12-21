@@ -10,7 +10,7 @@ const $setup__script$1 = _script("b0", ($scope) => _on($scope.b, "click", functi
 // tags/show-await.marko
 const $await_content__d = /*@__PURE__*/ _let_change(10, ($scope) => _text($scope.d, $scope.k));
 const $await_content__c = /*@__PURE__*/ _let(9, ($scope) => {
-	_style_rule_item($scope.a, "--M_c0", $scope.j);
+	_style_rule_item($scope.a, "--M_c", $scope.j);
 	_text($scope.c, $scope.j);
 	$await_content__d($scope, $scope.j, $valueChange($scope));
 });
@@ -27,7 +27,7 @@ const $await_content__$params = $await_content__x;
 const $await_promise = /*@__PURE__*/ _await_promise(0, $await_content__$params);
 const $input_promise = $await_promise;
 const $valueChange = ($scope) => (_new_c) => $await_content__c($scope, _new_c);
-_resumed.c1 = $valueChange;
+_resumed.c0 = $valueChange;
 
 // template.marko
 const $if_content__p = /*@__PURE__*/ _if_closure(1, 0, ($scope) => $input_promise($scope.a, $scope._.g));

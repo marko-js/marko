@@ -1,7 +1,7 @@
 // tags/child.marko
 const $template$2 = "<button>press</button>";
 const $walks$2 = " b";
-const $setup__script$1 = _script("__tests__/tags/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.getRef();
 }));
 const $setup$2 = $setup__script$1;
@@ -15,7 +15,7 @@ const $walks$1 = " b";
 const $ref = /*@__PURE__*/ _const("ref");
 const $held = /*@__PURE__*/ _let("held/4", ($scope) => $ref($scope, $scope.held()));
 const $input_getRef = $held;
-const $setup__script = _script("__tests__/tags/keeper.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/keeper.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.ref().textContent = "kept";
 }));
 const $setup$1 = $setup__script;
@@ -26,12 +26,12 @@ var keeper_default = /*@__PURE__*/ _template("__tests__/tags/keeper.marko", $tem
 const $template = "<div></div><!><!>";
 const $walks = " b%c";
 const $setup = ($_) => {};
-const $el_getter = _el_resume("__tests__/template.marko_0_#div#0", "#div/0");
+const $el_getter = _el_resume("__tests__/template.marko/getter/el#0", "#div/0");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $input_keep = ($scope, input_keep) => $dynamicTag($scope, input_keep ? keeper_default : child_default, ($_) => ({ getRef: $getRef($scope) }));
 const $input = ($scope, input) => $input_keep($scope, input.keep);
 const $getRef = ($scope) => function() {
 	return $el_getter($scope);
 };
-_resumed["__tests__/template.marko_0/getRef"] = $getRef;
+_resumed["__tests__/template.marko/fn/$getRef#1"] = $getRef;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, 0, $input);

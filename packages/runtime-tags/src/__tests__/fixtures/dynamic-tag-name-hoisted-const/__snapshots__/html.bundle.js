@@ -1,12 +1,12 @@
 // template.marko
 function $Fn() {}
-_resume("a0", $Fn);
+_resume("a3", $Fn);
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const $Param_getter = _hoist($scope0_id, "a1");
-	const $Unknown_getter = _hoist($scope0_id, "a2");
-	const $Fn_getter = _hoist($scope0_id, "a3");
+	const $Param_getter = _hoist($scope0_id, "a0");
+	const $Unknown_getter = _hoist($scope0_id, "a1");
+	const $Fn_getter = _hoist($scope0_id, "a2");
 	_dynamic_tag($scope0_id, "a", $Param_getter, {}, 0, 0, 0);
 	_dynamic_tag($scope0_id, "b", $Unknown_getter, {}, 0, 0, 0);
 	_dynamic_tag($scope0_id, "c", $Fn_getter, {}, 0, 0, 0);

@@ -1,7 +1,7 @@
 // tags/show-await.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/show-await.marko_1_input_label#0:4/subscribe");
+const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/show-await.marko/subscribe/input_label#0");
 const $await_content__setup = $await_content__input_label;
 const $await_content__$params = ($scope, x) => _text($scope["#text/1"], x);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<p><!>:<!></p>", "D%c%", $await_content__setup);
@@ -20,7 +20,7 @@ var show_await_default = /*@__PURE__*/ _template("__tests__/tags/show-await.mark
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<button class=open>inc</button>${_w0}${_w1}<!>`)($template$1, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => ` b/${_w0}&/${_w1}&b`)("b%c", "b%c");
 const $n = /*@__PURE__*/ _let("n/7", ($scope) => $input_promise($scope["#childScope/1"], Promise.resolve($scope.n)));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

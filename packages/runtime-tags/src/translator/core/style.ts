@@ -150,18 +150,22 @@ const styleNameUnsafeReg = /[^a-zA-Z0-9_]/g;
 const encodeStyleNameChar = (c: string) => "-" + c.charCodeAt(0).toString(36);
 
 function customPropertyName(index: number) {
-  const file = getFile();
-  const id = getTemplateId(
-    file.markoOpts,
-    file.opts.filename as string,
-    index.toString(36),
-  );
+  const { filename, markoOpts, metadata } = getFile();
+  const runtime = markoOpts.runtimeId || "M_";
+  const { id } = metadata.marko;
+  if (markoOpts.optimize) {
+    const name = index ? getTemplateId(markoOpts, filename, index) : id;
+    return (
+      "--" +
+      runtime.replace(styleNameUnsafeReg, encodeStyleNameChar) +
+      name.replaceAll("$", "-")
+    );
+  }
   return (
     "--" +
-    ((file.markoOpts.runtimeId || "M_") + id).replace(
-      styleNameUnsafeReg,
-      encodeStyleNameChar,
-    )
+    (runtime + id).replace(styleNameUnsafeReg, encodeStyleNameChar) +
+    "_" +
+    index.toString(36)
   );
 }
 

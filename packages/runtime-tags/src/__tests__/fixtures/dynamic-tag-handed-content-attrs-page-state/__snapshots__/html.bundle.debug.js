@@ -23,14 +23,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	one_default({
 		t: input.y,
-		content: _content_resume("__tests__/template.marko_1*content", () => {
+		content: _content_resume("__tests__/template.marko/content#1", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`A${_text_mark($scope1_id, "#text/0", input.y, $wg__input_y * 2)}`);
-			$wi__input_y && _subscribe($input_y__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2"), "__tests__/template.marko_1_input_y#0:4/subscribe", $wg__input_y);
+			$wi__input_y && _subscribe($input_y__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:2"), "__tests__/template.marko/subscribe/input_y#2", $wg__input_y);
 		}, $scope0_id)
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		s,
 		"ClosureScopes:input_y/6": $wi__input_y && $input_y__closures,

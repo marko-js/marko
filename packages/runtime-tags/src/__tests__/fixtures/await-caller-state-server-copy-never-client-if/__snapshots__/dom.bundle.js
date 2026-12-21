@@ -1,11 +1,11 @@
 // tags/show-await.marko
-const $if_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.d, $scope._._.e), ($scope) => $scope._._, "b1");
+const $if_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.d, $scope._._.e), ($scope) => $scope._._, "b0");
 const $if_content__n = /*@__PURE__*/ _let(4, ($scope) => _text($scope.c, $scope.e));
 const $if_content__setup = ($scope) => {
 	$if_content__input_label($scope);
 	$if_content__x._($scope);
 	_style_shell($scope, "a");
-	_style_rule_item($scope.a, "--M_b0", "red");
+	_style_rule_item($scope.a, "--M_b", "red");
 	$if_content__n($scope, 1);
 };
 const $if_content__x = /*@__PURE__*/ _if_closure(1, 0, ($scope) => _text($scope.b, $scope._.d));

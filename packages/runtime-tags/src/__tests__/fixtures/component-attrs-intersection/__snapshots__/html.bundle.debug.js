@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	display_intersection_default({ value: count });
 	_html(`<button></button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		"#childScope/0": _existing_scope($childScope)

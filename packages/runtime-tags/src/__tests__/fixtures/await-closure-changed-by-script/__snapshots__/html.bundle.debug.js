@@ -4,7 +4,7 @@ var counter_default = _template("__tests__/tags/counter.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	const $return = count;
-	_script($scope0_id, "__tests__/tags/counter.marko_0", 0);
+	_script($scope0_id, "__tests__/tags/counter.marko/effect#0", 0);
 	return $return;
 });
 
@@ -20,10 +20,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let m = 2;
 	const $childScope = _peek_scope_id();
 	let known = counter_default({});
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_known#11/var");
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/known#0");
 	const $inputshowCounter_scope = _peek_scope_id();
 	let dynamic = _dynamic_tag($scope0_id, "#text/2", input.show && counter_default, {}, 0, 0, 1, 1);
-	_var($scope0_id, "#scopeOffset/3", $inputshowCounter_scope, "__tests__/template.marko_0_dynamic#12/var");
+	_var($scope0_id, "#scopeOffset/3", $inputshowCounter_scope, "__tests__/template.marko/var/dynamic#1");
 	_html(`<button></button>${_el_mark($scope0_id, "#button/4")}`);
 	_try($scope0_id, "#text/5", () => {
 		_scope_reason();
@@ -32,16 +32,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope2_id = _scope_id();
 			let local = n;
 			_html(`<p>${_text_mark($scope2_id, "#text/0", n + m)}</p><span>${_escape(local)}</span><b>${_text_mark($scope2_id, "#text/2", known)} ${_text_mark($scope2_id, "#text/3", dynamic, 2)}</b>`);
-			_script($scope2_id, "__tests__/template.marko_2_n#0:9");
-			_subscribe($dynamic__closures, _subscribe($known__closures, _subscribe($m__closures, _subscribe($n__closures, _scope($scope2_id, {}, "__tests__/template.marko", "10:4"), "__tests__/template.marko_2_n#0:9/subscribe"), "__tests__/template.marko_2_m#0:10/subscribe"), "__tests__/template.marko_2_known#0:11/subscribe"), "__tests__/template.marko_2_dynamic#0:12/subscribe");
+			_script($scope2_id, "__tests__/template.marko/effect/n#3");
+			_subscribe($dynamic__closures, _subscribe($known__closures, _subscribe($m__closures, _subscribe($n__closures, _scope($scope2_id, {}, "__tests__/template.marko", "10:4"), "__tests__/template.marko/subscribe/n#4"), "__tests__/template.marko/subscribe/m#5"), "__tests__/template.marko/subscribe/known#6"), "__tests__/template.marko/subscribe/dynamic#7");
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "9:2");
 	}, () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_3*content");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, void 0, "__tests__/template.marko/content#8");
+	_script($scope0_id, "__tests__/template.marko/effect#2");
 	_scope($scope0_id, {
 		n,
 		m,

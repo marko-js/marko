@@ -13,7 +13,7 @@ var a_default = _template("__tests__/a.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/3", $wg__input_depth, $wg__input_depth);
-	_script($scope0_id, "__tests__/a.marko_0");
+	_script($scope0_id, "__tests__/a.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/a.marko", 0, { n: "2:6" });
 });
 
@@ -36,7 +36,7 @@ var c_default = _template("__tests__/c.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/3", $wg__input_depth, $wg__input_depth);
-	_script($scope0_id, "__tests__/c.marko_0");
+	_script($scope0_id, "__tests__/c.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/c.marko", 0, { n: "2:6" });
 });
 
@@ -59,7 +59,7 @@ var b_default = _template("__tests__/b.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/3", $wg__input_depth, $wg__input_depth);
-	_script($scope0_id, "__tests__/b.marko_0");
+	_script($scope0_id, "__tests__/b.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/b.marko", 0, { n: "2:6" });
 });
 

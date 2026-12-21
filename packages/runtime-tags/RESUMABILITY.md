@@ -79,6 +79,18 @@ requirements, and `allocateIds()` collapses eligible intersections. Safe
 invoke-only reads avoid subscriptions but set `hasLazyReads`: the current scope
 slot must still survive for later invocation.
 
+During analysis the Tags translator numbers registrations from zero in each
+template. In optimized builds, `getTemplateId(config, filename, index)` appends
+the index to a known template's short id. For a template outside the ordered
+list, it hashes the normalized path, a NUL and the index together. Debug ids
+show the operation and any names before the same index, as in
+`tags-child.marko/effect/input_name#1`. Two sections can act on the same
+binding, so the index identifies the registration within the template.
+
+The translator stores the id on the section, binding, function or tag that
+owns it. Both outputs read those ids. Importers read an exported function's
+registration from its declaring template.
+
 ### Reasons and write reasons
 
 Analysis records **reasons**: the `Sources` whose changes lead client code

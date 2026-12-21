@@ -13,7 +13,7 @@ var list_default = /*@__PURE__*/ _template("__tests__/tags/list/index.marko", $t
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<!>${_w0}${_w1}<!>`)($template$1, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => `b/${_w0}&/${_w1}&b`)("b%c", "b%c");
 const $item_content__double = ($scope, double) => _text($scope["#text/1"], double);
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", "<!> <!>", "%c%"), { zzz($scope) {
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#0", "<!> <!>", "%c%"), { zzz($scope) {
 	_text($scope["#text/0"], $scope.zzz);
 	$item_content__double($scope, $scope.zzz * 2);
 } });

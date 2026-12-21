@@ -10,7 +10,7 @@ var wrapper_default = _template("__tests__/tags/wrapper.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	wrapper_default({ content: _content("__tests__/template.marko_1*content", () => {
+	wrapper_default({ content: _content("__tests__/template.marko/content#0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html("Hello");

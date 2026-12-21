@@ -2,7 +2,7 @@
 const $template$1 = "";
 const $walks$1 = "";
 const $setup$1 = ($_) => {};
-const $input_valueChange__script = _script("__tests__/tags/child.marko_0_input_valueChange#2", ($scope) => $scope.input_valueChange(1));
+const $input_valueChange__script = _script("__tests__/tags/child.marko/effect/input_valueChange#0", ($scope) => $scope.input_valueChange(1));
 const $input_valueChange = /*@__PURE__*/ _const("input_valueChange", $input_valueChange__script);
 const $input = ($scope, input) => $input_valueChange($scope, input.valueChange);
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", 0, $input);
@@ -25,6 +25,6 @@ const $valueChange = ($scope) => function() {
 const $setter = ($scope) => function() {
 	1;
 };
-_resumed["__tests__/template.marko_1/valueChange"] = $valueChange;
-_resumed["__tests__/template.marko_0/setter"] = $setter;
+_resumed["__tests__/template.marko/fn/$valueChange#1"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$setter#0"] = $setter;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup);

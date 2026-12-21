@@ -7,8 +7,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		class: "A",
 		onClick: _resume_scoped(function() {
 			tagName = tagName === "span" ? "div" : "span";
-		}, "__tests__/template.marko_0/onClick", $scope0_id)
-	}, _content_resume("__tests__/template.marko_1*content", () => {
+		}, "__tests__/template.marko/fn/$onClick#0", $scope0_id)
+	}, _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("body content");

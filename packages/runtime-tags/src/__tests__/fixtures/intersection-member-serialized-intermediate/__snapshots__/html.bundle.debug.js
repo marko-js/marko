@@ -6,7 +6,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let flag = false;
 	const show = list.length > 1 || flag;
 	_html(`<p>${_text_mark($scope0_id, "#text/0", show ? list.join() : "none")}</p><button class=same-length></button>${_el_mark($scope0_id, "#button/1")}<button class=toggle></button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		list,
 		list_length: list?.length,

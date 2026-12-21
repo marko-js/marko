@@ -9,7 +9,7 @@ var view_default = _template("__tests__/tags/view.marko", (input) => {
 			let b = input.y;
 			const c = b * 2;
 			_html(`<span>${_text_mark($scope1_id, "#text/0", a + c)}</span><button>+</button>${_el_mark($scope1_id, "#button/1")}`);
-			_script($scope1_id, "__tests__/tags/view.marko_1");
+			_script($scope1_id, "__tests__/tags/view.marko/effect#0");
 			_scope($scope1_id, {
 				a,
 				c,

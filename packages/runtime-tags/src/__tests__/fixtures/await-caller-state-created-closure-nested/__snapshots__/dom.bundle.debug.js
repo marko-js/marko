@@ -1,13 +1,13 @@
 // tags/show-await.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $catch_content = _content_resume("__tests__/tags/show-await.marko_3*content", "error");
-const $try_content__input_promise = /*@__PURE__*/ _closure_get("input_promise/4", ($scope) => _text($scope["#text/1"], $scope._._.input_promise ? "p" : "-"), ($scope) => $scope._._, "__tests__/tags/show-await.marko_2_input_promise#0:3/subscribe");
+const $catch_content = _content_resume("__tests__/tags/show-await.marko/content#2", "error");
+const $try_content__input_promise = /*@__PURE__*/ _closure_get("input_promise/4", ($scope) => _text($scope["#text/1"], $scope._._.input_promise ? "p" : "-"), ($scope) => $scope._._, "__tests__/tags/show-await.marko/subscribe/input_promise#0");
 const $try_content__setup = ($scope) => {
 	$try_content__input_promise($scope);
 	$try_content__x($scope);
 };
-const $try_content__x = /*@__PURE__*/ _closure_get("x/5", ($scope) => _text($scope["#text/0"], $scope._.x), 0, "__tests__/tags/show-await.marko_2_x#1:2/subscribe");
+const $try_content__x = /*@__PURE__*/ _closure_get("x/5", ($scope) => _text($scope["#text/0"], $scope._.x), 0, "__tests__/tags/show-await.marko/subscribe/x#1");
 const $await_content__try = /*@__PURE__*/ _try("#text/0", "<p><!>:<!></p>", "D%c%", $try_content__setup, 0, $catch_content);
 const $await_content__setup = $await_content__try;
 const $await_content__x__closure = /*@__PURE__*/ _closure($try_content__x);
@@ -34,7 +34,7 @@ const $if_content__setup = ($scope) => {
 };
 const $p = /*@__PURE__*/ _let("p/6", $if_content__p);
 const $input_promise = $p;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, Promise.resolve("swapped"));
 }));
 const $setup = $setup__script;

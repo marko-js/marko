@@ -6,8 +6,8 @@ var my_box_default = _template("__tests__/tags/my-box.marko", (input) => {
 	_html("<div");
 	_attrs_content(input, "#div/0", $scope0_id, "div");
 	_html(`</div>${_el_mark($scope0_id, "#div/0")}<button type=button class=cap>check</button>${_el_mark($scope0_id, "#button/1")}<div class=out>${_text_mark($scope0_id, "#text/2", captured)}</div>`);
-	_script($scope0_id, "__tests__/tags/my-box.marko_0");
-	_script($scope0_id, "__tests__/tags/my-box.marko_0_input#4");
+	_script($scope0_id, "__tests__/tags/my-box.marko/effect#0");
+	_script($scope0_id, "__tests__/tags/my-box.marko/effect/input#1");
 	_scope($scope0_id, { input_content: input.content }, "__tests__/tags/my-box.marko", 0, {
 		input_content: ["input.content"],
 		"EventAttributes:#div/0": ["...input", "3:9"]
@@ -20,7 +20,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	my_box_default({
 		class: "x",
-		content: _content_resume("__tests__/template.marko_1*content", () => {
+		content: _content_resume("__tests__/template.marko/content#0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html("Hello");

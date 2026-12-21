@@ -19,13 +19,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_scope_reason();
 				const $scope5_id = _scope_id();
 				_html("loading inner");
-			}, void 0, "__tests__/template.marko_5*content");
+			}, void 0, "__tests__/template.marko/content#1");
 		}, 0);
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("loading outer");
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#0");
 	_try($scope0_id, "#text/1", () => {
 		_scope_reason();
 		const $scope7_id = _scope_id();
@@ -38,5 +38,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope8_id = _scope_id();
 		_html(`caught ${_text_mark($scope8_id, "#text/0", err.message, _write_guard($scope8_reason, 0) * 2)}`);
 		_write_if($scope8_reason, 0) && _scope($scope8_id, {}, "__tests__/template.marko", "15:4");
-	}, 0, "__tests__/template.marko_8*content");
+	}, 0, "__tests__/template.marko/content#2");
 }, 1);

@@ -6,10 +6,10 @@ function boom() {
 	throw new Error("boom");
 }
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_3*content", "<b> </b>", "D ", 0, $catch_content__$params);
-const $try_content__item_fail = /*@__PURE__*/ _closure_get("item_fail/5", ($scope) => _text($scope["#text/1"], $scope._.item_fail ? boom() : $scope._["#LoopKey"]), 0, "__tests__/template.marko_2_item_fail#1:3/subscribe");
+const $catch_content = _content_resume("__tests__/template.marko/content#2", "<b> </b>", "D ", 0, $catch_content__$params);
+const $try_content__item_fail = /*@__PURE__*/ _closure_get("item_fail/5", ($scope) => _text($scope["#text/1"], $scope._.item_fail ? boom() : $scope._["#LoopKey"]), 0, "__tests__/template.marko/subscribe/item_fail#1");
 const $try_content__n = /*@__PURE__*/ _let("n/4", ($scope) => _text($scope["#text/2"], $scope.n ? boom() : ""));
-const $try_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $try_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$try_content__n($scope, +$scope.n + 1);
 }));
 const $try_content__setup = ($scope) => {

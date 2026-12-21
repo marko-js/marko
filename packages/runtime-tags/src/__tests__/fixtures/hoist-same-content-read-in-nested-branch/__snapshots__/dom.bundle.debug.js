@@ -3,7 +3,7 @@ const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
 const $if_content__item = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => _text($scope["#text/1"], $scope._.item));
-const $if_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	for (const div of $for_content__el_getter($scope._)) div.textContent = $for_content__format_getter($scope._)();
 }));
 const $if_content__setup = ($scope) => {
@@ -29,5 +29,5 @@ const $input = ($scope, input) => {
 };
 const $input_show = /*@__PURE__*/ _const("input_show", $for_content__input_show);
 const $format = ($scope) => () => $scope.item.toUpperCase();
-_resumed["__tests__/template.marko_1/format"] = $format;
+_resumed["__tests__/template.marko/fn/$format#0"] = $format;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

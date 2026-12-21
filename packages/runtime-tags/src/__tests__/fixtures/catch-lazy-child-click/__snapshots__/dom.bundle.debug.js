@@ -2,7 +2,7 @@
 const $template = "<button><!>:<!></button>";
 const $walks = " D%c%l";
 const $count = /*@__PURE__*/ _let("count/6", ($scope) => _text($scope["#text/2"], $scope.count));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -21,15 +21,15 @@ function boom(error) {
 }
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 let $load_Child_tag_input_label = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_label.mjs"));
-const $try_content__input_error = /*@__PURE__*/ _closure_get("input_error/6", ($scope) => _text($scope["#text/0"], $scope._.input_error ? boom($scope._.input_error) : "ok"), 0, "__tests__/template.marko_2_input_error#0:4/subscribe");
+const $try_content__input_error = /*@__PURE__*/ _closure_get("input_error/6", ($scope) => _text($scope["#text/0"], $scope._.input_error ? boom($scope._.input_error) : "ok"), 0, "__tests__/template.marko/subscribe/input_error#2");
 const $try_content__setup = $try_content__input_error;
-const $catch_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $load_Child_tag_input_label($scope["#childScope/2"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:3/subscribe");
+const $catch_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $load_Child_tag_input_label($scope["#childScope/2"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#1");
 const $catch_content__setup = ($scope) => {
 	$catch_content__input_label($scope);
 	$load_Child_setup($scope, $scope["#childScope/2"], $scope["#text/1"]);
 };
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_1*content", "<b> </b><!><!>", "D l%/&", $catch_content__setup, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", "<b> </b><!><!>", "D l%/&", $catch_content__setup, $catch_content__$params);
 const $try = /*@__PURE__*/ _try("#text/0", "<p> </p>", "D ", $try_content__setup, 0, $catch_content);
 const $setup = $try;
 const $input = ($scope, input) => {

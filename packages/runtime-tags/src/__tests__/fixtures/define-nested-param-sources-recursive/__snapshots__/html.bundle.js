@@ -4,18 +4,18 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_label__closures = /* @__PURE__ */ new Set();
 	let n = 0;
-	const Outer = { content: _content("a3", ({ x, y }) => {
+	const Outer = { content: _content("a1", ({ x, y }) => {
 		const $scope1_id = _scope_id();
 		const $Outer_content__x__closures = /* @__PURE__ */ new Set();
 		const $scope1_reason = _scope_reason(), $wi__x = _write_if($scope1_reason, 1), $wg__x = _write_guard($scope1_reason, 1), $wi__y = _write_if($scope1_reason, 2);
-		const Inner = { content: _content("a0", ({ z }) => {
+		const Inner = { content: _content("a2", ({ z }) => {
 			const $scope2_id = _scope_id();
 			const $scope2_reason = _scope_reason(), $wg__z = _write_guard($scope2_reason, 0);
 			_html(`<p>${_text_mark($scope2_id, "a", input.label + x + z, $wg__input_label || $wg__x || $wg__z)}</p>`);
 			($wi__input_label || $wi__x || _write_if($scope2_reason, 0)) && _subscribe($wi__x && $Outer_content__x__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 				d: ($wi__input_label || $wi__x) && z,
 				_: _scope_with_id($scope1_id)
-			}), "a1", $wg__input_label || $wg__x || $wg__z), "a2", $wg__input_label || $wg__x || $wg__z);
+			}), "a3", $wg__input_label || $wg__x || $wg__z), "a4", $wg__input_label || $wg__x || $wg__z);
 		}, $scope1_id) };
 		_set_scope_reason(_write_guard($scope1_reason, 2) << 1);
 		const $childScope = _peek_scope_id();
@@ -27,7 +27,7 @@ var template_default = _template("a", (input) => {
 			a: $wi__y && _existing_scope($childScope)
 		});
 	}, $scope0_id) };
-	const Wrapper = { content: _content("a4", ({ a, b, depth }) => {
+	const Wrapper = { content: _content("a5", ({ a, b, depth }) => {
 		const $scope3_id = _scope_id();
 		const $scope3_reason = _scope_reason(), $wg__b = _write_guard($scope3_reason, 3), $wg__a = _write_guard($scope3_reason, 2);
 		_set_scope_reason(2 | ($wg__a << 3 | $wg__b << 5));
@@ -63,7 +63,7 @@ var template_default = _template("a", (input) => {
 		depth: 2
 	});
 	_html(`<button>+</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a5");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		e: input.label,
 		g: n,

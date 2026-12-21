@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		row: attrTag({ x: 1 }),
 		other: attrTag({ y: 2 })
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input,
 		n,

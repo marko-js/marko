@@ -17,9 +17,9 @@ var wrap_default = /*@__PURE__*/ _template("__tests__/tags/wrap.marko", $templat
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
-const $wrap_content__input_id = /*@__PURE__*/ _closure_get("input_id/5", ($scope) => _text($scope["#text/2"], $scope._.input_id), 0, "__tests__/template.marko_1_input_id#0:4/subscribe");
+const $wrap_content__input_id = /*@__PURE__*/ _closure_get("input_id/5", ($scope) => _text($scope["#text/2"], $scope._.input_id), 0, "__tests__/template.marko/subscribe/input_id#2");
 const $wrap_content__c = /*@__PURE__*/ _let("c/3", ($scope) => _text($scope["#text/1"], $scope.c));
-const $wrap_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $wrap_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$wrap_content__c($scope, +$scope.c + 1);
 }));
 const $wrap_content__setup = ($scope) => {
@@ -27,7 +27,7 @@ const $wrap_content__setup = ($scope) => {
 	$wrap_content__c($scope, 0);
 	$wrap_content__setup__script($scope);
 };
-const $wrap_content = _content_resume("__tests__/template.marko_1*content", "<button><!> <!></button>", " D%c%", $wrap_content__setup);
+const $wrap_content = _content_resume("__tests__/template.marko/content#0", "<button><!> <!></button>", " D%c%", $wrap_content__setup);
 function $setup($scope) {
 	$input_content($scope["#childScope/0"], $wrap_content($scope));
 }

@@ -15,7 +15,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $on__closures = new Set();
 	let on = false;
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "#button/0")}`);
-	wrapper_default({ content: _content("__tests__/template.marko_1*content", () => {
+	wrapper_default({ content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_if(() => {
@@ -31,9 +31,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 1;
 			}
 		}, $scope1_id, "#text/0", 1, 1, 0, 0, 1);
-		_subscribe($on__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2"), "__tests__/template.marko_1_on#0:2/subscribe");
+		_subscribe($on__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2"), "__tests__/template.marko/subscribe/on#2");
 	}, $scope0_id) });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		on,
 		"ClosureScopes:on/3": $on__closures

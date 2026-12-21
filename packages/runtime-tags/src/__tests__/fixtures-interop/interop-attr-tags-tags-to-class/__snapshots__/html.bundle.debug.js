@@ -46,23 +46,23 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_dynamic_tag($scope0_id, "#text/2", _marko_template, {
 		onSelect: _resume_scoped(function() {
 			count++;
-		}, "__tests__/template.marko_0/onSelect", $scope0_id),
+		}, "__tests__/template.marko/fn/$onSelect#0", $scope0_id),
 		item: attrTags(attrTag({
 			title: "one",
-			renderBody: _content_resume("__tests__/template.marko_1*content", () => {
+			renderBody: _content_resume("__tests__/template.marko/content#2", () => {
 				_scope_reason();
 				const $scope1_id = _scope_id();
 				_html("<em>first</em>");
 			}, $scope0_id)
 		}), {
 			title: "two",
-			renderBody: _content_resume("__tests__/template.marko_2*content", () => {
+			renderBody: _content_resume("__tests__/template.marko/content#3", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_html("<em>second</em>");
 			}, $scope0_id)
 		})
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, { count }, "__tests__/template.marko", 0, { count: "1:6" });
 }, 1);

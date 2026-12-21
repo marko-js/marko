@@ -1,5 +1,5 @@
 // template.marko
-const $placeholder_content = _content("a1", "loading");
+const $placeholder_content = _content("a4", "loading");
 const $await_content3__setup = /* @__PURE__ */ _closure_get(8, ($scope) => _text($scope.a, $scope._._.c), ($scope) => $scope._._);
 const $await_content3__$params = ($scope, x) => _text($scope.b, x);
 const $await_content3 = /*@__PURE__*/ _await_content(0, "<!><!>", "%b%", $await_content3__setup);
@@ -17,8 +17,8 @@ const $try_content__setup = ($scope) => {
 	$try_content__await_promise($scope, resolveAfter(1, 1));
 };
 const $await_content__count = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._.f), 0, "a3");
-const $catch_content__count = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._._.f), ($scope) => $scope._._, "a0");
-const $catch_content = _content("a2", "<span class=caught> </span>", "D ", $catch_content__count);
+const $catch_content__count = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._._.f), ($scope) => $scope._._, "a2");
+const $catch_content = _content("a1", "<span class=caught> </span>", "D ", $catch_content__count);
 const $if_content__setup = /* @__PURE__ */ _try(0, "<!><!><!>", "b%", $try_content__setup, 0, $catch_content);
 const $count__closure = /*@__PURE__*/ _closure($catch_content__count, $await_content__count);
 const $count = /*@__PURE__*/ _let(5, ($scope) => {
@@ -27,7 +27,7 @@ const $count = /*@__PURE__*/ _let(5, ($scope) => {
 });
 const $if = /*@__PURE__*/ _if(3, "<!><!><!>", "b%", $if_content__setup);
 const $show = /*@__PURE__*/ _let(6, ($scope) => $if($scope, $scope.g ? 0 : 1));
-const $setup__script = _script("a4", ($scope) => {
+const $setup__script = _script("a0", ($scope) => {
 	_on($scope.a, "click", function() {
 		$count($scope, +$scope.f + 1);
 	});

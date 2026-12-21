@@ -30,6 +30,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		p14: `v14-${n}`,
 		p15: `v15-${n}`
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/template.marko", 0, { n: "3:6" });
 }, 1);

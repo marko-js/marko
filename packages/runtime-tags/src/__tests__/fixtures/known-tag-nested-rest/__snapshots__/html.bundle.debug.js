@@ -33,7 +33,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			val: n
 		}
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/2": _existing_scope($childScope)

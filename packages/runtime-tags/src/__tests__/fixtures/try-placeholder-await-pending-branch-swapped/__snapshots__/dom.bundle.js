@@ -7,10 +7,10 @@ const $else_content__setup = ($scope) => {
 	$await_content2($scope);
 	$else_content__await_promise($scope, resolveAfter("tab 2", 2));
 };
-const $placeholder_content = _content("a2", "LOADING");
+const $placeholder_content = _content("a3", "LOADING");
 const $await_content = /*@__PURE__*/ _await_content(0, " ", " ");
 const $if_content__await_promise = /*@__PURE__*/ _await_promise(0, $await_content__$params);
-const $if_content__tab = /*@__PURE__*/ _closure_get(3, ($scope) => $if_content__await_promise($scope, $scope._._.c === 1 ? new Promise(() => {}) : "ready"), ($scope) => $scope._._, "a0");
+const $if_content__tab = /*@__PURE__*/ _closure_get(3, ($scope) => $if_content__await_promise($scope, $scope._._.c === 1 ? new Promise(() => {}) : "ready"), ($scope) => $scope._._, "a2");
 const $if_content__setup = ($scope) => {
 	$if_content__tab($scope);
 	$await_content($scope);
@@ -18,6 +18,6 @@ const $if_content__setup = ($scope) => {
 const $try_content__if = /*@__PURE__*/ _if(0, "<!><!><!>", "b%", $if_content__setup, "<!><!><!>", "b%", $else_content__setup);
 const $try_content__tab = /*@__PURE__*/ _closure_get(3, ($scope) => $try_content__if($scope, $scope._.c < 2 ? 0 : 1), 0, "a1");
 const $tab = /*@__PURE__*/ _let(2, /* @__PURE__ */ _closure($try_content__tab, $if_content__tab));
-const $setup__script = _script("a3", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$tab($scope, +$scope.c + 1);
 }));

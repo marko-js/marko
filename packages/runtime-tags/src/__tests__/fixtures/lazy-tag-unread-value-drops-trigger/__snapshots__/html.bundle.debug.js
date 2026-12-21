@@ -17,6 +17,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const unread = $Child_withLoadAssets;
 	let count = 0;
 	_html(`<button id=go>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/template.marko", 0, { count: "4:6" });
 }, 1);

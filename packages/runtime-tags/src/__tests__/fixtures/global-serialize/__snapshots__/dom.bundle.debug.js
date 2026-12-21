@@ -2,7 +2,7 @@
 const $template = "<button> </button><pre></pre>";
 const $walks = " D l b";
 const $count = /*@__PURE__*/ _let("count/3", ($scope) => _text($scope["#text/1"], $scope.count + _debug_global_read($scope.$global, "brand")));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$count($scope, +$scope.count + 1);
 	});

@@ -4,7 +4,7 @@ const $walks$2 = " b%c";
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $c = /*@__PURE__*/ _let("c/5", ($scope) => $dynamicTag($scope, $scope.c));
 const $input_content = $c;
-const $setup__script$1 = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$c($scope, undefined);
 }));
 const $setup$2 = $setup__script$1;
@@ -30,14 +30,14 @@ const $for_content__input_tag = /*@__PURE__*/ _for_closure("#text/2", ($scope) =
 const $for_content__setup = $for_content__input_tag;
 const $if_content__input_tag = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $input_tag$1($scope["#childScope/0"], $scope._.input_tag));
 const $if_content__setup = $if_content__input_tag;
-const $card_content__input_label = /*@__PURE__*/ _closure_get("input_label/10", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:6/subscribe");
+const $card_content__input_label = /*@__PURE__*/ _closure_get("input_label/10", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#2");
 const $card_content__setup = $card_content__input_label;
-const $card_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<em> </em>", "D ", $card_content__setup);
+const $card_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<em> </em>", "D ", $card_content__setup);
 const $if = /*@__PURE__*/ _if("#text/1", /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template$1), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks$1), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/8", ($scope) => $if($scope, $scope.show ? 0 : 1));
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/2", /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template$1), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks$1), $for_content__setup);
 const $items = /*@__PURE__*/ _let("items/9", ($scope) => $for($scope, [$scope.items]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/3"], "click", function() {
 	$show($scope, !$scope.show);
 	$items($scope, []);
 }));

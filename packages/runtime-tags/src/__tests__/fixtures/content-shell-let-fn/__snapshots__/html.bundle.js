@@ -32,7 +32,7 @@ var template_default = _template("a", (input) => {
 	const $childScope2 = _peek_scope_id();
 	wrapper_default({
 		show: input.show,
-		content: _content_resume("a1", () => {
+		content: _content_resume("a0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			const $childScope = _peek_scope_id();
@@ -42,7 +42,7 @@ var template_default = _template("a", (input) => {
 			$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {
 				_: _scope_with_id($scope0_id),
 				a: $wi__input_label && _existing_scope($childScope)
-			}), "a0", 0);
+			}), "a1", 0);
 			$wi__input_show__OR__input_label && _write_guard($scope0_reason, 2) && _resume_branch($scope1_id);
 		}, $scope0_id)
 	});

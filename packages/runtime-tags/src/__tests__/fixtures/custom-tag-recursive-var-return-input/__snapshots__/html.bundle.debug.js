@@ -11,7 +11,7 @@ const $content = (input) => {
 				depth: input.depth - 1,
 				label: input.label
 			});
-			$wi__input_depth__OR__input_label && _var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/tags/countdown.marko_1_child#3/var");
+			$wi__input_depth__OR__input_label && _var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/tags/countdown.marko/var/child#0");
 			_html(`<span>${_text_mark($scope1_id, "#text/2", child, $wg__input_label)}</span>`);
 			$wi__input_depth__OR__input_label && _scope($scope1_id, {
 				_: _scope_with_id($scope0_id),
@@ -42,7 +42,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		label
 	});
 	_html(`<button>${_text_mark($scope0_id, "#text/3", label)}</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		label,
 		"#childScope/1": _existing_scope($childScope)

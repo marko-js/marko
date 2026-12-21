@@ -11,6 +11,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope($scope1_id, {}, "__tests__/template.marko", "3:9");
 	}, 0, $scope0_id, "#table/0", 1, 1, 1, "</table>", 1);
 	_html(`<button class=count>${_text_mark($scope0_id, "#text/2", count)}</button>${_el_mark($scope0_id, "#button/1")}<button class=clear>clear</button>${_el_mark($scope0_id, "#button/3")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/template.marko", 0, { count: "2:6" });
 }, 1);

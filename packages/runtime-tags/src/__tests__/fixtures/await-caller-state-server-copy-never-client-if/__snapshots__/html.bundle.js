@@ -9,8 +9,8 @@ var show_await_default = _template("b", (input) => {
 		_if(() => {
 			if (x) {
 				const $scope2_id = _scope_id();
-				_html(`${_style_html(`--M_b0:${_escape_style_value("red")};`)}<b class=b>${_text_mark($scope2_id, "b", x, $wg__input_promise)}:${_escape(1)}:${_text_mark($scope2_id, "d", input.label, $wg__input_label * 2)}</b>`);
-				$wi__input_promise__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", $wg__input_promise || $wg__input_label);
+				_html(`${_style_html(`--M_b:${_escape_style_value("red")};`)}<b class=b>${_text_mark($scope2_id, "b", x, $wg__input_promise)}:${_escape(1)}:${_text_mark($scope2_id, "d", input.label, $wg__input_label * 2)}</b>`);
+				$wi__input_promise__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", $wg__input_promise || $wg__input_label);
 				return 0;
 			}
 		}, $scope1_id, "b", $wg__input_promise, $wg__input_promise);

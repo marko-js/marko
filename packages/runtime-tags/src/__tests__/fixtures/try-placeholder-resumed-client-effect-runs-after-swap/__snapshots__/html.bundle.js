@@ -18,6 +18,6 @@ var template_default = _template("a", (input) => {
 		_scope_id();
 		_html("loading");
 	}, void 0, "a2");
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { d: $show__closures });
 }, 1);

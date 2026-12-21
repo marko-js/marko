@@ -4,7 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_p__closures = /* @__PURE__ */ new Set();
 	let v = 0;
-	const D = { content: _content("a0", ({ q }) => {
+	const D = { content: _content("a1", ({ q }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_if(() => {
@@ -23,12 +23,12 @@ var template_default = _template("a", (input) => {
 		_subscribe($wi__input_p && $input_p__closures, _scope($scope1_id, {
 			d: $wi__input_p && q,
 			_: _scope_with_id($scope0_id)
-		}), "a1");
+		}), "a2");
 	}, $scope0_id) };
 	_set_scope_reason(2);
 	const $childScope = _peek_scope_id();
 	D.content({ q: v });
-	_script($scope0_id, "a2", 0);
+	_script($scope0_id, "a0", 0);
 	_scope($scope0_id, {
 		d: input.p1,
 		f: $wi__input_p && $input_p__closures,

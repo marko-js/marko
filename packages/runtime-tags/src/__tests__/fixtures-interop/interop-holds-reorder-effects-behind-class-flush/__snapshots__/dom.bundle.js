@@ -20,9 +20,9 @@ _marko_template._ = (0, import_vdom.f)(function(input, out, _componentDef, _comp
 _marko_template.Component = (0, import_defineComponent.default)(_marko_component, _marko_template._);
 
 // template.marko
-const $placeholder_content = _content("a1", "loading");
-const $catch_content__setup = _script("a0", ($scope) => console.log("catch effect"));
-const $catch_content = _content("a2", 0, 0, $catch_content__setup);
+const $placeholder_content = _content("a2", "loading");
+const $catch_content__setup = _script("a1", ($scope) => console.log("catch effect"));
+const $catch_content = _content("a0", 0, 0, $catch_content__setup);
 
 // v:template.marko.hydrate-6.js
 var v_template_marko_hydrate_6_default = ($_) => init$1();

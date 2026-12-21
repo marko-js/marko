@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_p = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
-	const Card = { content: _content("__tests__/template.marko_2*content", ({ promise }) => {
+	const Card = { content: _content("__tests__/template.marko/content#0", ({ promise }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason(), $wg__promise = _write_guard($scope2_reason, 0);
 		_await($scope2_id, "#text/0", promise, (x) => {

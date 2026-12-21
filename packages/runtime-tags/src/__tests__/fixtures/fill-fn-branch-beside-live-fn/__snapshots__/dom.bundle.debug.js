@@ -34,7 +34,7 @@ const $input_title = /*@__PURE__*/ _const("input_title", ($scope) => {
 const $input_alt = /*@__PURE__*/ _const("input_alt", $input_title__OR__input_alt);
 const $if = /*@__PURE__*/ _if("#text/0", /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `${_w0}${_w1}${_w2}${_w3}`)($template$1, $template$1, $template$1, $template$1), /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `/${_w0}&/${_w1}&/${_w2}&/${_w3}&`)("D l", "D l", "D l", "D l"), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/13", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#5", ($scope) => _on($scope["#button/1"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {
@@ -53,9 +53,9 @@ const $fmt = ($scope) => (s) => s + ":" + $scope.input_title;
 const $last = ($scope) => (s) => s + ";" + $scope.input_title;
 const $tag = ($scope) => (s) => s + "#" + $scope.input_title;
 const $alt = ($scope) => (s) => s + "=" + $scope.input_title;
-_resumed["__tests__/template.marko_0/fmt2"] = $fmt2;
-_resumed["__tests__/template.marko_0/fmt"] = $fmt;
-_resumed["__tests__/template.marko_0/last"] = $last;
-_resumed["__tests__/template.marko_0/tag"] = $tag;
-_resumed["__tests__/template.marko_0/alt"] = $alt;
+_resumed["__tests__/template.marko/fn/$fmt2#1"] = $fmt2;
+_resumed["__tests__/template.marko/fn/$fmt#0"] = $fmt;
+_resumed["__tests__/template.marko/fn/$last#3"] = $last;
+_resumed["__tests__/template.marko/fn/$tag#4"] = $tag;
+_resumed["__tests__/template.marko/fn/$alt#2"] = $alt;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

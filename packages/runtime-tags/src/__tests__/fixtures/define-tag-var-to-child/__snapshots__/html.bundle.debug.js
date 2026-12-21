@@ -3,7 +3,7 @@ var show_value_default = _template("__tests__/tags/show-value.marko", (input) =>
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<span>${_text_mark($scope0_id, "#text/1", input.value, _write_guard($scope0_reason, 0))}</span>${_el_mark($scope0_id, "#span/0")}`);
-	_script($scope0_id, "__tests__/tags/show-value.marko_0_input_value#4");
+	_script($scope0_id, "__tests__/tags/show-value.marko/effect/input_value#0");
 	_scope($scope0_id, { input_value: input.value }, "__tests__/tags/show-value.marko", 0, { input_value: ["input.value"] });
 });
 
@@ -11,7 +11,7 @@ var show_value_default = _template("__tests__/tags/show-value.marko", (input) =>
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_a = _write_guard($scope0_reason, 0), $wi__input_a = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Inc = { content: _content("__tests__/template.marko_1*content", ({ a }) => {
+	const Inc = { content: _content("__tests__/template.marko/content#1", ({ a }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		const $return = a + 1;
@@ -19,7 +19,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) };
 	const $childScope = _peek_scope_id();
 	let x = Inc.content({ a: input.a });
-	$wi__input_a && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_x#8/var");
+	$wi__input_a && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/x#0");
 	_set_scope_reason($wg__input_a << 1);
 	const $childScope2 = _peek_scope_id();
 	show_value_default({ value: x });

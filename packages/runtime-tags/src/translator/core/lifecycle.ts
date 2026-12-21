@@ -2,7 +2,6 @@ import {
   assertNoArgs,
   assertNoParams,
   assertNoVar,
-  getProgram,
   type Tag,
 } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
@@ -15,11 +14,12 @@ import {
 import { isOutputDOM } from "../util/marko-config";
 import { mergeTagReferences } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
+import { trackEffect } from "../util/resume-ids";
 import { callRuntime } from "../util/runtime";
 import runtimeInfo from "../util/runtime-info";
 import { scopeIdentifier } from "../util/scope-read";
 import { ensureSection, getSection } from "../util/sections";
-import { addHTMLEffectCall, addStatement } from "../util/signals";
+import { addStatement } from "../util/signals";
 import { createOutputSectionCounter } from "../util/state";
 import { propsToExpression, translateAttrs } from "../util/translate-attrs";
 
@@ -50,13 +50,10 @@ export default {
     }
     // The tag, and so `onUpdate`, re-runs for what any attribute reads,
     // inside the hooks and the functions they create included.
-    const tagExtra = mergeTagReferences(section, tag.node);
-    tagExtra.isEffect = true;
+    trackEffect(section, mergeTagReferences(section, node));
     // `_lifecycle` registers cleanup via `$signal` at runtime, so the scope
     // must resume with its closest branch linked.
     section.hasAbortSignal = true;
-
-    getProgram().node.extra.isInteractive = true;
   },
   translate: {
     exit(tag) {
@@ -78,8 +75,6 @@ export default {
           ),
         );
         addStatement("effect", section, tagExtra, translatedAttrs.statements);
-      } else {
-        addHTMLEffectCall(section, tagExtra);
       }
 
       replaceWithStatements(tag);

@@ -10,7 +10,7 @@ const $raw = /*@__PURE__*/ _let("raw/5", ($scope) => {
 	_text($scope["#comment/1"], $scope.raw);
 	$text__OR__raw($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/3"], "click", function() {
 	$text($scope, "shown");
 	$raw($scope, "raw");
 }));

@@ -2,14 +2,14 @@
 const $template$1 = "<button class=toggle>toggle</button><!><!>";
 const $walks$1 = " b%c";
 const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
-const $if_content__input_content = /*@__PURE__*/ _closure_get("input_content/6", ($scope) => $if_content__dynamicTag($scope, $scope._._.input_content), ($scope) => $scope._._, "__tests__/tags/card.marko_2_input_content#0:4/subscribe");
+const $if_content__input_content = /*@__PURE__*/ _closure_get("input_content/6", ($scope) => $if_content__dynamicTag($scope, $scope._._.input_content), ($scope) => $scope._._, "__tests__/tags/card.marko/subscribe/input_content#1");
 const $if_content__setup = $if_content__input_content;
 const $await_content__if = /*@__PURE__*/ _if("#text/0", "<!><!><!>", "b%", $if_content__setup);
 const $await_content__$params = ($scope, x) => $await_content__if($scope, x ? 0 : 1);
 const $await_content = /*@__PURE__*/ _await_content("#text/1", "<!><!><!>", "b%");
 const $await_promise = /*@__PURE__*/ _await_promise("#text/1", $await_content__$params);
 const $n = /*@__PURE__*/ _let("n/5", ($scope) => $await_promise($scope, Promise.resolve($scope.n)));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, $scope.n ? 0 : 1);
 }));
 function $setup$1($scope) {
@@ -26,9 +26,9 @@ var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $templat
 const $template = "<main><!></main>";
 const $walks = "D%l";
 const $setup = ($_) => {};
-const $inputonCarddiv_content__input_note = /*@__PURE__*/ _closure_get("input_note/5", ($scope) => _text($scope["#text/0"], $scope._.input_note), 0, "__tests__/template.marko_1_input_note#0:4/subscribe");
+const $inputonCarddiv_content__input_note = /*@__PURE__*/ _closure_get("input_note/5", ($scope) => _text($scope["#text/0"], $scope._.input_note), 0, "__tests__/template.marko/subscribe/input_note#1");
 const $inputonCarddiv_content__setup = $inputonCarddiv_content__input_note;
-const $inputonCarddiv_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<em> </em>", "D ", $inputonCarddiv_content__setup);
+const $inputonCarddiv_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<em> </em>", "D ", $inputonCarddiv_content__setup);
 _content_closures_resume($inputonCarddiv_content);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputonCarddiv_content);
 const $input_on = ($scope, input_on) => $dynamicTag($scope, input_on ? card_default : "div");

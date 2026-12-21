@@ -11,7 +11,7 @@ var hello_default = /*@__PURE__*/ _template("__tests__/tags/hello/index.marko", 
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button>Toggle</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)("b%c");
 const $item_content__$params = ($scope, $params2) => _text($scope["#text/0"], $params2[0]);
-const $item_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "y: <!>", "b%", 0, $item_content__$params);
+const $item_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "y: <!>", "b%", 0, $item_content__$params);
 const $x = /*@__PURE__*/ _let("x/2", ($scope) => {
 	let $item;
 	if ($scope.x) {
@@ -19,7 +19,7 @@ const $x = /*@__PURE__*/ _let("x/2", ($scope) => {
 	}
 	$input_item($scope["#childScope/0"], $item);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$x($scope, !$scope.x);
 }));
 function $setup($scope) {

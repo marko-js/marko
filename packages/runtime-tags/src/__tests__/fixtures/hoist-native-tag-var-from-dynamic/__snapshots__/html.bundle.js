@@ -14,7 +14,7 @@ var template_default = _template("a", (input) => {
 	const $child_content__subscribers = /* @__PURE__ */ new Set();
 	const $inputshowChildnull_content__subscribers = /* @__PURE__ */ new Set();
 	const $inputshowsectionnull_content__subscribers = /* @__PURE__ */ new Set();
-	child_default({ content: _content("a0", () => {
+	child_default({ content: _content("a1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<span></span>${_el_mark($scope1_id, "a")}`);
@@ -24,7 +24,7 @@ var template_default = _template("a", (input) => {
 		const $scope2_id = _scope_id();
 		const $child_content2__subscribers = /* @__PURE__ */ new Set();
 		_scope_reason();
-		child_default({ content: _content("a1", () => {
+		child_default({ content: _content("a4", () => {
 			_scope_reason();
 			const $scope3_id = _scope_id();
 			_html(`<div></div>${_el_mark($scope3_id, "a")}`);
@@ -33,13 +33,13 @@ var template_default = _template("a", (input) => {
 		_script($scope2_id, "a3", 0);
 		_subscribe($inputshowChildnull_content__subscribers, _scope($scope2_id, { B3: $child_content2__subscribers }));
 	}, $scope0_id), 0, $wg__input_show);
-	_dynamic_tag($scope0_id, "c", input.show ? "section" : null, {}, _content("a4", () => {
+	_dynamic_tag($scope0_id, "c", input.show ? "section" : null, {}, _content("a5", () => {
 		const $scope4_id = _scope_id();
 		_scope_reason();
 		_html(`<p></p>${_el_mark($scope4_id, "a")}`);
 		_subscribe($inputshowsectionnull_content__subscribers, _scope($scope4_id, {}));
 	}, $scope0_id), 0, $wg__input_show);
-	_script($scope0_id, "a5", $wg__input_show);
+	_script($scope0_id, "a0", $wg__input_show);
 	_scope($scope0_id, {
 		B1: $child_content__subscribers,
 		B2: $inputshowChildnull_content__subscribers,

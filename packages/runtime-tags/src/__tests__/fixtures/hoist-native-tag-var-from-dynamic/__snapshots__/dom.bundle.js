@@ -6,7 +6,7 @@ const $inputshowChildnull_content__setup__script = _script("a3", ($scope) => {
 	for (const el of $inputshowChildnull_content__$el2_getter($scope)) el.classList.add("inner");
 });
 const $el_getter = /*@__PURE__*/ _hoist(0, "B1");
-const $setup__script = _script("a5", ($scope) => {
+const $setup__script = _script("a0", ($scope) => {
 	for (const el of $el_getter($scope)) el.innerHTML = "Hoist from custom tag";
 	for (const el of $el2_getter($scope)) el.classList.add("outer");
 	{

@@ -19,7 +19,7 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("3 loading");
-			}, void 0, "a0");
+			}, void 0, "a2");
 			_await($scope3_id, "b", resolveAfter("2", 3), (x) => {
 				_scope_id();
 				_html(`<b>${_escape(x)}</b>`);
@@ -37,5 +37,5 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("1 loading");
-	}, void 0, "a2");
+	}, void 0, "a0");
 }, 1);

@@ -4,7 +4,7 @@ var grand_child_default = _template("__tests__/grand-child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let copy = input.obj;
 	_html(`<button class=grand>${_text_mark($scope0_id, "#text/1", copy.name)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/grand-child.marko_0");
+	_script($scope0_id, "__tests__/grand-child.marko/effect#0");
 	_scope($scope0_id, { copy }, "__tests__/grand-child.marko", 0, { copy: "1:6" });
 });
 
@@ -24,7 +24,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 			"#childScope/1": _existing_scope($childScope)
 		}, "__tests__/child.marko", "5:2");
 	}, 0, $scope0_id, "#text/2", 1, 0);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, { obj }, "__tests__/child.marko", 0, { obj: "3:6" });
 });
 

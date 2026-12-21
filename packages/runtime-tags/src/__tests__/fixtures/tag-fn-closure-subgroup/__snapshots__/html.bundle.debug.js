@@ -4,7 +4,7 @@ var code_block_default = _template("__tests__/tags/code-block.marko", (input) =>
 	const $scope0_id = _scope_id();
 	const f = _resume_scoped(function(t) {
 		return t + input.a + input.b + input.c;
-	}, "__tests__/tags/code-block.marko_0/f", $scope0_id);
+	}, "__tests__/tags/code-block.marko/fn/$f#0", $scope0_id);
 	_html(`<div>${_text_mark($scope0_id, "#text/0", f(input.d), _write_guard($scope0_reason, 4))}</div>`);
 	_write_if($scope0_reason, 4) && _scope($scope0_id, {
 		input_a: _write_if($scope0_reason, 3) && input.a,
@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		c: input.c,
 		d: input.d
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		b,
 		"#childScope/1": _existing_scope($childScope)

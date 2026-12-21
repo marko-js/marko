@@ -24,7 +24,7 @@ const $Tree_content__input = ($scope, input) => {
 	$Tree_content__tag_input_label($scope, input.label);
 };
 const $depth = /*@__PURE__*/ _let("depth/2", ($scope) => $Tree_content__tag_input_depth($scope["#childScope/0"], $scope.depth));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$depth($scope, +$scope.depth + 1);
 }));
 function $setup($scope) {

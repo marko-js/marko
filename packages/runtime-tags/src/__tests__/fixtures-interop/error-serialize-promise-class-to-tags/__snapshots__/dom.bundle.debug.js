@@ -3,7 +3,7 @@ var import_vdom = require_vdom();
 const $template = "<button id=tags>go</button>";
 const $walks = " b";
 const $pending = /*@__PURE__*/ _let("pending/1");
-const $setup__script = _script("__tests__/components/tags-child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/components/tags-child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.pending.then((v) => console.log(v));
 }));
 function $setup($scope) {

@@ -1,7 +1,6 @@
 import path from "path";
 
 import {
-  getTemplateId,
   resolveRelativePath,
   type TemplateFile,
 } from "@marko/compiler/babel-utils";
@@ -116,8 +115,7 @@ const builder = {
     }
 
     const { runtimeId } = entryFile.markoOpts;
-    const readyId =
-      !isPage && getTemplateId(entryFile.markoOpts, entryFile.opts.filename);
+    const readyId = !isPage && entryFile.metadata.marko.id;
     const initExpression = t.callExpression(
       t.identifier(initHelper),
       readyId

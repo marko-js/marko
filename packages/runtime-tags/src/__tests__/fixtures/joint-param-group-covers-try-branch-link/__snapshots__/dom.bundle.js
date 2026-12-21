@@ -8,15 +8,15 @@ function check(title, fail) {
 	return title;
 }
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
-const $catch_content = _content("b2", "<p> </p>", "D ", 0, $catch_content__$params);
+const $catch_content = _content("b4", "<p> </p>", "D ", 0, $catch_content__$params);
 const $try_content__input_title__OR__input_fail = /*@__PURE__*/ _or(1, ($scope) => _text($scope.a, check($scope._._.d, $scope._._.e)));
-const $try_content__input_title = /*@__PURE__*/ _closure_get(6, $try_content__input_title__OR__input_fail, ($scope) => $scope._._, "b0");
+const $try_content__input_title = /*@__PURE__*/ _closure_get(6, $try_content__input_title__OR__input_fail, ($scope) => $scope._._, "b1");
 const $try_content__setup = ($scope) => {
 	$try_content__input_title($scope);
 	$try_content__input_fail($scope);
 };
-const $try_content__input_fail = /*@__PURE__*/ _closure_get(7, $try_content__input_title__OR__input_fail, ($scope) => $scope._._, "b1");
-const $placeholder_content = _content("b4", "<!><!><!>", "b%", /* @__PURE__ */ _try(0, "<p> </p>", "D ", $try_content__setup, 0, $catch_content));
+const $try_content__input_fail = /*@__PURE__*/ _closure_get(7, $try_content__input_title__OR__input_fail, ($scope) => $scope._._, "b2");
+const $placeholder_content = _content("b0", "<!><!><!>", "b%", /* @__PURE__ */ _try(0, "<p> </p>", "D ", $try_content__setup, 0, $catch_content));
 const $input_title__closure = /*@__PURE__*/ _closure($try_content__input_title);
 const $input_title$1 = /*@__PURE__*/ _const(3, $input_title__closure);
 const $input_fail__closure = /*@__PURE__*/ _closure($try_content__input_fail);

@@ -15,5 +15,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope2_id = _scope_id();
 		_html(`<div>caught: ${_text_mark($scope2_id, "#text/0", err.message, _write_guard($scope2_reason, 0) * 2)}</div>`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {}, "__tests__/template.marko", "5:4");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko/content#0");
 }, 1);

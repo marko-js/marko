@@ -21,28 +21,28 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	let x = true;
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "a")}`);
-	_dynamic_tag($scope0_id, "b", "div", { id: "d1" }, _content("a0", () => {
+	_dynamic_tag($scope0_id, "b", "div", { id: "d1" }, _content("a1", () => {
 		_scope_id();
 		_scope_reason();
 		_html("u");
 	}, $scope0_id));
-	_dynamic_tag($scope0_id, "c", "div", {}, _content("a1", () => {
+	_dynamic_tag($scope0_id, "c", "div", {}, _content("a2", () => {
 		_scope_id();
 		_scope_reason();
 		_html("n");
 	}, $scope0_id));
-	_dynamic_tag($scope0_id, "d", navigator, {}, _content_resume("a2", () => {
+	_dynamic_tag($scope0_id, "d", navigator, {}, _content_resume("a3", () => {
 		_scope_id();
 		_scope_reason();
 		_html("g");
 	}, $scope0_id), 0, 0);
 	_dynamic_tag($scope0_id, "e", a_default, { label: "ab" });
-	_dynamic_tag($scope0_id, "f", "div", { label: "ad" }, _content_resume("a3", () => {
+	_dynamic_tag($scope0_id, "f", "div", { label: "ad" }, _content_resume("a4", () => {
 		_scope_id();
 		_scope_reason();
 		_html("m");
 	}, $scope0_id));
 	_dynamic_tag($scope0_id, "g", localTag, { label: "la" });
-	_script($scope0_id, "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { h: x });
 }, 1);

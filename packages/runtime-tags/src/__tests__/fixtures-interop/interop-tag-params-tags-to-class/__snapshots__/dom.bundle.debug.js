@@ -41,8 +41,8 @@ const $classlayout_content__multiplier__OR__baseCount = /*@__PURE__*/ _or(7, ($s
 const $classlayout_content__multiplier = /*@__PURE__*/ _closure_get("multiplier/2", ($scope) => {
 	_text($scope["#text/2"], $scope._.multiplier);
 	$classlayout_content__multiplier__OR__baseCount($scope);
-}, 0, "__tests__/template.marko_1_multiplier#0:1/subscribe");
-const $classlayout_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+}, 0, "__tests__/template.marko/subscribe/multiplier#2");
+const $classlayout_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$multiplier($scope._, +$scope._.multiplier + 1);
 }));
 const $classlayout_content__setup = ($scope) => {
@@ -57,7 +57,7 @@ const $classlayout_content__$params = ($scope, $params2) => {
 	$classlayout_content__baseCount($scope, $params2[0]);
 	_text($scope["#text/0"], $params2[1]);
 };
-const $classlayout_content = _content_resume("__tests__/template.marko_1*content", "<h1> </h1><button id=tags><!> * <!> = <!></button>", "D l D%c%c%", $classlayout_content__setup, $classlayout_content__$params);
+const $classlayout_content = _content_resume("__tests__/template.marko/content#0", "<h1> </h1><button id=tags><!> * <!> = <!></button>", "D l D%c%c%", $classlayout_content__setup, $classlayout_content__$params);
 const $multiplier__closure = /*@__PURE__*/ _closure($classlayout_content__multiplier);
 const $multiplier = /*@__PURE__*/ _let("multiplier/1", $multiplier__closure);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $classlayout_content);

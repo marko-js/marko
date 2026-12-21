@@ -11,8 +11,8 @@ const $template = "<!><!><button>click</button>";
 const $walks = "b%b b";
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 let $load_Child_tag_input_value = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_value.mjs"));
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "loading...");
-const $try_content__count = /*@__PURE__*/ _closure_get("count/6", ($scope) => $load_Child_tag_input_value($scope["#childScope/1"], $scope._.count), 0, "__tests__/template.marko_1_count#0:5/subscribe");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#2", "loading...");
+const $try_content__count = /*@__PURE__*/ _closure_get("count/6", ($scope) => $load_Child_tag_input_value($scope["#childScope/1"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#1");
 const $try_content__setup = ($scope) => {
 	$try_content__count($scope);
 	$load_Child_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
@@ -21,7 +21,7 @@ const $count__closure = /*@__PURE__*/ _closure($try_content__count);
 const $count = /*@__PURE__*/ _let("count/5", $count__closure);
 const $input_value = $count;
 const $try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%/&", $try_content__setup, $placeholder_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

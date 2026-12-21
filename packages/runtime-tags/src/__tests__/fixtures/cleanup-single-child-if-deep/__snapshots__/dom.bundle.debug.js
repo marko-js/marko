@@ -2,7 +2,7 @@
 const $template$1 = "<p> </p>";
 const $walks$1 = "D l";
 const $setup$1 = ($_) => {};
-const $input_name__OR__input_write__script = _script("__tests__/tags/child.marko_0_name#3_write#4", ($scope) => {
+const $input_name__OR__input_write__script = _script("__tests__/tags/child.marko/effect/name+write#0", ($scope) => {
 	$scope.write(`${$scope.name} mounted`);
 	onAbort($scope, 0, () => {
 		$scope.write(`${$scope.name} destroyed`);
@@ -32,7 +32,7 @@ const $if_content3__setup = ($scope) => {
 	$name($scope["#childScope/0"], "Inner");
 };
 const $if_content2__if = /*@__PURE__*/ _if("#text/1", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D l"), $if_content3__setup);
-const $if_content2__showInner = /*@__PURE__*/ _closure_get("showInner/10", ($scope) => $if_content2__if($scope, $scope._._.showInner ? 0 : 1), ($scope) => $scope._._, "__tests__/template.marko_2_showInner#0:7/subscribe");
+const $if_content2__showInner = /*@__PURE__*/ _closure_get("showInner/10", ($scope) => $if_content2__if($scope, $scope._._.showInner ? 0 : 1), ($scope) => $scope._._, "__tests__/template.marko/subscribe/showInner#2");
 const $if_content2__setup = ($scope) => {
 	$if_content2__showInner($scope);
 	$if_content2__write($scope);
@@ -53,7 +53,7 @@ const $showMiddle = /*@__PURE__*/ _let("showMiddle/6", $if_content__showMiddle);
 const $showInner__closure = /*@__PURE__*/ _closure($if_content2__showInner);
 const $showInner = /*@__PURE__*/ _let("showInner/7", $showInner__closure);
 const $write2 = /*@__PURE__*/ _const("write");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$showOuter($scope, !$scope.showOuter);
 	});
@@ -74,5 +74,5 @@ function $setup($scope) {
 const $write = ($scope) => function(msg) {
 	_debug_el_read($scope["#pre/3"]).innerHTML += "\n" + msg;
 };
-_resumed["__tests__/template.marko_0/write"] = $write;
+_resumed["__tests__/template.marko/fn/$write#0"] = $write;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

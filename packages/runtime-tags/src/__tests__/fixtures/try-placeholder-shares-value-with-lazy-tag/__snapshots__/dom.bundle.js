@@ -3,7 +3,7 @@ let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.mark
 let $load_Child_tag_input_shared = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_shared.mjs"));
 const $placeholder_content__shared = /*@__PURE__*/ _const(4, ($scope) => $load_Child_tag_input_shared($scope.b, $scope.e));
 const $placeholder_content__count = /*@__PURE__*/ _let(5, ($scope) => _text($scope.d, $scope.f));
-const $placeholder_content__setup__script = _script("b0", ($scope) => _on($scope.c, "click", function() {
+const $placeholder_content__setup__script = _script("b1", ($scope) => _on($scope.c, "click", function() {
 	$placeholder_content__count($scope, $scope.f + Object.keys($scope.e).length);
 }));
 const $placeholder_content__setup = ($scope) => {
@@ -12,7 +12,7 @@ const $placeholder_content__setup = ($scope) => {
 	$placeholder_content__count($scope, 0);
 	$placeholder_content__setup__script($scope);
 };
-const $placeholder_content = _content("b1", "<!><!><button class=placeholder> </button>", "b%/&b D ", $placeholder_content__setup);
+const $placeholder_content = _content("b0", "<!><!><button class=placeholder> </button>", "b%/&b D ", $placeholder_content__setup);
 
 // child.marko
 const $template = "<button class=child> </button>";

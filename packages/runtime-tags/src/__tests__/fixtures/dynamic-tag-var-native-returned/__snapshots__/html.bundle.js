@@ -3,12 +3,12 @@ var child_default = _template("b", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	const $inputas_scope = _peek_scope_id();
-	let el = _dynamic_tag($scope0_id, "a", input.as, {}, _content_resume("b0", () => {
+	let el = _dynamic_tag($scope0_id, "a", input.as, {}, _content_resume("b1", () => {
 		_scope_id();
 		_scope_reason();
 		_html("child body");
 	}, $scope0_id));
-	_var($scope0_id, "b", $inputas_scope, "b1");
+	_var($scope0_id, "b", $inputas_scope, "b0");
 	const $return = el;
 	_scope($scope0_id, {});
 	return $return;

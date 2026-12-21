@@ -8,8 +8,8 @@ const $input_item = $dynamicTag;
 // components/tags-outer.marko
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<!>${_w0}${_w1}<!>`)($template$1, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => `b/${_w0}&/${_w1}&b`)("b%c", "b%c");
-const $item_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "c0");
-const $item_content = /*@__PURE__*/ _content("c1", "<b id=item> </b>", "D ", $item_content__input_label);
+const $item_content__input_label = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "c1");
+const $item_content = /*@__PURE__*/ _content("c0", "<b id=item> </b>", "D ", $item_content__input_label);
 function $setup($scope) {
 	$input_item($scope.a, attrTag({ content: $item_content($scope) }));
 	$input_item($scope.b, attrTag({}));

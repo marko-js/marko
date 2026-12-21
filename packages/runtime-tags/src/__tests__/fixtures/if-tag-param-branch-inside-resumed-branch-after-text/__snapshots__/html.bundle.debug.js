@@ -13,7 +13,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				if (input.b) {
 					const $scope2_id = _scope_id();
 					_html(_text_mark($scope2_id, "#text/0", count));
-					_subscribe($count__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "3:18"), "__tests__/template.marko_2_count#0:7/subscribe");
+					_subscribe($count__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "3:18"), "__tests__/template.marko/subscribe/count#1");
 					return 0;
 				}
 			}, $scope1_id, "#text/0", $wg__input_b, $wg__input_b);
@@ -22,7 +22,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0");
 	_html(`</p><button id=inc>inc</button>${_el_mark($scope0_id, "#button/1")}<button id=toggle>toggle</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_b: input.b,
 		a,

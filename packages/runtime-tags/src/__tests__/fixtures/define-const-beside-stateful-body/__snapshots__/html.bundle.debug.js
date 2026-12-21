@@ -3,7 +3,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	let open = false;
-	const Panel = { content: _content_resume("__tests__/tags/child.marko_1*content", ({ isOpen, label }) => {
+	const Panel = { content: _content_resume("__tests__/tags/child.marko/content#1", ({ isOpen, label }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_if(() => {
@@ -28,7 +28,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 		label: input.label + "!"
 	});
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/tags/child.marko_0");
+	_script($scope0_id, "__tests__/tags/child.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: input.label,
 		open,

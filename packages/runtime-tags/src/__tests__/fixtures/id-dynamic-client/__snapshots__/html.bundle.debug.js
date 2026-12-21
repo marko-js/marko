@@ -17,6 +17,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_dynamic_tag($scope0_id, "#text/2", on ? labeled_default : null, { name: "b" });
 	const own = _id();
 	_html(`<input${_attr("id", own)}><label${_attr("for", own)}>own</label>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { on }, "__tests__/template.marko", 0, { on: "2:6" });
 }, 1);

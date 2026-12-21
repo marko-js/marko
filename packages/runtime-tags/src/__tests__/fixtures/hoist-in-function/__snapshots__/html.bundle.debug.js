@@ -12,7 +12,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	child_default({ fn: () => ((x) => x())(_hoist_read_error) });
 	const x = 1;
-	_script($scope0_id, "__tests__/template.marko_0", 0);
+	_script($scope0_id, "__tests__/template.marko/effect#0", 0);
 	_scope($scope0_id, { x }, "__tests__/template.marko", 0, { x: "5:8" });
 	_debug_assert_hoist(x);
 }, 1);

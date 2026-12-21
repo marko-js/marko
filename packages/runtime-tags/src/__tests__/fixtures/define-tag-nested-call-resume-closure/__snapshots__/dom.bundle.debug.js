@@ -13,10 +13,10 @@ const $D_content__if = /*@__PURE__*/ _if("#text/0", $E_content__template, /*@__P
 const $D_content__on = ($scope, on) => $D_content__if($scope, on ? 0 : 1);
 const $D_content__$params = ($scope, $params2) => $D_content__$temp($scope, $params2[0]);
 const $D_content__$temp = ($scope, $temp) => $D_content__on($scope, $temp.on);
-const $E_content__input_x = /*@__PURE__*/ _closure_get("input_x/6", ($scope) => _text($scope["#text/0"], $scope._.input_x), 0, "__tests__/template.marko_1_input_x#0:4/subscribe");
+const $E_content__input_x = /*@__PURE__*/ _closure_get("input_x/6", ($scope) => _text($scope["#text/0"], $scope._.input_x), 0, "__tests__/template.marko/subscribe/input_x#2");
 const $E_content__setup = $E_content__input_x;
 const $on = /*@__PURE__*/ _let("on/5", ($scope) => $D_content__on($scope["#childScope/1"], $scope.on));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$on($scope, !$scope.on);
 }));
 function $setup($scope) {

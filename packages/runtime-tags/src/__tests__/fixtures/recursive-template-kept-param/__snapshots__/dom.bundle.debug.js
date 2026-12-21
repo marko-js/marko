@@ -18,7 +18,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($sco
 const $if_content__setup$1 = $if_content__input_content;
 const $if$1 = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup$1);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if$1($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/keeper.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/keeper.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -32,13 +32,13 @@ var keeper_default = /*@__PURE__*/ _template("__tests__/tags/keeper.marko", $tem
 // tags/level.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!><!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b%b/${_w0}&b`)($walks$1);
-const $level_content__input_n = /*@__PURE__*/ _closure_get("input_n/7", ($scope) => _text($scope["#text/0"], $scope._._.input_n), ($scope) => $scope._._, "__tests__/tags/level.marko_2_input_n#0:4/subscribe");
+const $level_content__input_n = /*@__PURE__*/ _closure_get("input_n/7", ($scope) => _text($scope["#text/0"], $scope._._.input_n), ($scope) => $scope._._, "__tests__/tags/level.marko/subscribe/input_n#1");
 const $level_content__setup = ($scope) => {
 	$level_content__input_n($scope);
 	$level_content__input_label($scope);
 };
-const $level_content__input_label = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/1"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/level.marko_2_input_label#0:5/subscribe");
-const $level_content = _content_resume("__tests__/tags/level.marko_2*content", "<em><!>:<!></em>", "D%c%", $level_content__setup);
+const $level_content__input_label = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/1"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/level.marko/subscribe/input_label#2");
+const $level_content = _content_resume("__tests__/tags/level.marko/content#0", "<em><!>:<!></em>", "D%c%", $level_content__setup);
 const $if_content__input_n = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_n($scope["#childScope/0"], $scope._.input_n - 1));
 const $if_content__setup = ($scope) => {
 	$if_content__input_n._($scope);

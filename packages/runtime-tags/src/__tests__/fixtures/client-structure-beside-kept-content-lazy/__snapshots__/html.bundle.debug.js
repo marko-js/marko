@@ -4,7 +4,7 @@ var note_default = _template("__tests__/note.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let n = 0;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", n)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/note.marko_0");
+	_script($scope0_id, "__tests__/note.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/note.marko", 0, { n: "1:6" });
 });
 
@@ -15,7 +15,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	let c = input.content;
 	_html(`<button>clear</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/1", c, {});
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/tags/card.marko", 0);
 });
 
@@ -27,11 +27,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $input_label__closures = new Set();
 	let show = true;
 	let T = $Note_withLoadAssets;
-	card_default({ content: _content("__tests__/template.marko_1*content", () => {
+	card_default({ content: _content("__tests__/template.marko/content#1", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<em>${_text_mark($scope1_id, "#text/0", input.label, $wg__input_label)}</em>`);
-		$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2"), "__tests__/template.marko_1_input_label#0:5/subscribe", $wg__input_label);
+		$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2"), "__tests__/template.marko/subscribe/input_label#2", $wg__input_label);
 	}, $scope0_id) });
 	_if(() => {
 		if (show) {
@@ -42,7 +42,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/1");
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		show,
 		T,

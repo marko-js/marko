@@ -17,7 +17,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "9:4");
 	}, 0, $scope0_id, "#ol/1", 1, $wg__input_second, $wg__input_second, "</ol>", 1);
 	_html(`<button>go</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		label: _write_if($scope0_reason, 0) && label,
 		suffix: _write_if($scope0_reason, 2) && suffix

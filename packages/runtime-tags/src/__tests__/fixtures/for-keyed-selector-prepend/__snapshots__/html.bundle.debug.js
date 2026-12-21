@@ -17,7 +17,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`<li${selected === row.id ? " class=danger" : ""}>${_text_mark($scope1_id, "#text/1", row.label)}</li>${_el_mark($scope1_id, "#li/0")}`);
 		_scope($scope1_id, { "#LoopKey": row?.id }, "__tests__/template.marko", "10:4", { "#LoopKey": ["row.id", "10:8"] });
 	}, "id", $scope0_id, "#ul/1", 1, 1, 1, "</ul>", 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		rows,
 		selected,

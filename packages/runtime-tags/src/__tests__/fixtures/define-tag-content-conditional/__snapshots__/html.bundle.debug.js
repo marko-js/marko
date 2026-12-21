@@ -3,7 +3,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let show = false;
-	const Layout = { content: _content("__tests__/template.marko_1*content", ({ content }) => {
+	const Layout = { content: _content("__tests__/template.marko/content#1", ({ content }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html("<section>");
@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_if(() => {
 		if (show) {
 			const $scope2_id = _scope_id();
-			Layout.content({ content: _content("__tests__/template.marko_3*content", () => {
+			Layout.content({ content: _content("__tests__/template.marko/content#2", () => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html("shown content");
@@ -23,6 +23,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, 1, 0, 0, 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { show }, "__tests__/template.marko", 0, { show: "1:6" });
 }, 1);

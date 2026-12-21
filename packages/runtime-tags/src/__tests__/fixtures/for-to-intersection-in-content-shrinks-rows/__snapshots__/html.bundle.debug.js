@@ -12,7 +12,7 @@ var wrapper_default = _template("__tests__/tags/wrapper.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	wrapper_default({ content: _content("__tests__/template.marko_1*content", () => {
+	wrapper_default({ content: _content("__tests__/template.marko/content#0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		let l = [
@@ -27,7 +27,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope($scope2_id, { "#LoopKey": i }, "__tests__/template.marko", "4:4", { "#LoopKey": "4:8" });
 		}, 0, $scope1_id, "#text/0", 1, 1, 0, 0, 1);
 		_html(`<button>go</button>${_el_mark($scope1_id, "#button/1")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_scope($scope1_id, {
 			l,
 			l_length: l?.length,

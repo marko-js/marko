@@ -14,13 +14,13 @@ function $setup$2($scope) {
 const $_return = ($scope) => function(value) {
 	$n($scope, value);
 };
-_resumed["__tests__/tags/grandchild.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/grandchild.marko/fn/$_return#0"] = $_return;
 var grandchild_default = /*@__PURE__*/ _template("__tests__/tags/grandchild.marko", $template$2, "D l", /*@__PURE__*/ _debug_return_setup($setup$2));
 
 // tags/child.marko
 const $template$1 = $template$2;
 const $walks$1 = /*@__PURE__*/ ((_w0) => `0${_w0}&`)("D l");
-const $g = _var_resume("__tests__/tags/child.marko_0_g#2/var", /*@__PURE__*/ _const("g", ($scope) => _return($scope, $scope.g)));
+const $g = _var_resume("__tests__/tags/child.marko/var/g#0", /*@__PURE__*/ _const("g", ($scope) => _return($scope, $scope.g)));
 function $setup$1($scope) {
 	$setup$2($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $g);
@@ -35,7 +35,7 @@ const $a__OR__v_n = /*@__PURE__*/ _or(8, ($scope) => _text($scope["#text/3"], $s
 const $a = /*@__PURE__*/ _let("a/4", $a__OR__v_n);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", 0, ($_) => $v);
 const $Tag = /*@__PURE__*/ _let("Tag/5", ($scope) => $dynamicTag($scope, $scope.Tag));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/2"], "click", function() {
 	$a($scope, +$scope.a + 1);
 	$scope.v.set($scope.a);
 }));
@@ -44,6 +44,6 @@ function $setup($scope) {
 	$Tag($scope, child_default);
 	$setup__script($scope);
 }
-const $v = _var_resume("__tests__/template.marko_0_v#6/var", /*@__PURE__*/ _const("v", ($scope) => $v_n($scope, $scope.v?.n)));
+const $v = _var_resume("__tests__/template.marko/var/v#0", /*@__PURE__*/ _const("v", ($scope) => $v_n($scope, $scope.v?.n)));
 const $v_n = /*@__PURE__*/ _const("v_n", $a__OR__v_n);
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

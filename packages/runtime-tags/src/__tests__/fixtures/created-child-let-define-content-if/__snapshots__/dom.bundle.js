@@ -7,7 +7,7 @@ const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function
 }));
 
 // template.marko
-const $if_content__input_label = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._._.d), ($scope) => $scope._._, "a0");
+const $if_content__input_label = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._._.d), ($scope) => $scope._._, "a2");
 const $Body_content__if = /*@__PURE__*/ _if(0, "<em> </em>", "D ", $if_content__input_label);
-const $Body_content__input_label = /*@__PURE__*/ _closure_get(7, ($scope) => $Body_content__if($scope, $scope._.d !== "x" ? 0 : 1), 0, "a2");
-const $Body_content = _content("a1", "<!><!><!>", "b%", $Body_content__input_label);
+const $Body_content__input_label = /*@__PURE__*/ _closure_get(7, ($scope) => $Body_content__if($scope, $scope._.d !== "x" ? 0 : 1), 0, "a1");
+const $Body_content = _content("a0", "<!><!><!>", "b%", $Body_content__input_label);

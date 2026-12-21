@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 	let x = 1;
 	const z = x;
 	_html(`<button class=x>${_text_mark($scope0_id, "b", x)}</button>${_el_mark($scope0_id, "a")}`);
-	wrap_default({ content: _content("a6", () => {
+	wrap_default({ content: _content("a1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		const $wrap_content__x__closures = /* @__PURE__ */ new Set();
@@ -28,31 +28,31 @@ var template_default = _template("a", (input) => {
 			_await($scope2_id, "a", resolveAfter(1, 1), (v) => {
 				const $scope3_id = _scope_id();
 				_html(`<i>${_text_mark($scope3_id, "a", z)}</i><b>${_text_mark($scope3_id, "b", x)}</b>`);
-				_subscribe($wrap_content__x__closures, _subscribe($x__closures, _scope($scope3_id, {}), "a0"), "a1");
+				_subscribe($wrap_content__x__closures, _subscribe($x__closures, _scope($scope3_id, {}), "a3"), "a4");
 			});
 			_scope($scope2_id, { _: _scope_with_id($scope1_id) });
 		}, () => {
 			_scope_reason();
 			_scope_id();
 			_html("loading");
-		}, void 0, "a2");
-		wrap_default({ content: _content("a4", () => {
+		}, void 0, "a7");
+		wrap_default({ content: _content("a5", () => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html(`<s>${_text_mark($scope4_id, "a", x)}</s>`);
 			_subscribe($wrap_content__x__closures, _scope($scope4_id, {
 				_: _scope_with_id($scope1_id),
 				Cf: 1
-			}), "a3");
+			}), "a6");
 		}, $scope1_id) });
-		_script($scope1_id, "a5");
+		_script($scope1_id, "a2");
 		_scope($scope1_id, {
 			d: x,
 			_: _scope_with_id($scope0_id),
 			f: $wrap_content__x__closures
 		});
 	}, $scope0_id) });
-	_script($scope0_id, "a7");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: x,
 		e: $x__closures

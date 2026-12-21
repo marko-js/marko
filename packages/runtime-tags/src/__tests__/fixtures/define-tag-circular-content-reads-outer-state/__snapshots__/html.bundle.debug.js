@@ -2,11 +2,11 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Outer = { content: _content("__tests__/template.marko_1*content", (input) => {
+	const Outer = { content: _content("__tests__/template.marko/content#0", (input) => {
 		const $scope1_id = _scope_id();
 		let $Outer_content__label__closures;
 		const $scope1_reason = _scope_reason(), $wg__input_depth = _write_guard($scope1_reason, 0);
-		const Inner = { content: _content("__tests__/template.marko_2*content", (inner) => {
+		const Inner = { content: _content("__tests__/template.marko/content#2", (inner) => {
 			const $scope2_id = _scope_id();
 			const $scope2_reason = _scope_reason();
 			_set_scope_reason(_write_guard($scope2_reason, 1) << 1);
@@ -36,11 +36,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $childScope2 = _peek_scope_id();
 				Inner.content({
 					depth: input.depth + 1,
-					content: _content_resume("__tests__/template.marko_5*content", () => {
+					content: _content_resume("__tests__/template.marko/content#3", () => {
 						_scope_reason();
 						const $scope5_id = _scope_id();
 						_html(`<em>held ${_text_mark($scope5_id, "#text/0", label, 2)}</em>`);
-						_subscribe($Outer_content__label__closures, _scope($scope5_id, { _: _scope_with_id($scope4_id) }, "__tests__/template.marko", "10:6"), "__tests__/template.marko_5_label#1:9/subscribe");
+						_subscribe($Outer_content__label__closures, _scope($scope5_id, { _: _scope_with_id($scope4_id) }, "__tests__/template.marko", "10:6"), "__tests__/template.marko/subscribe/label#4");
 					}, $scope4_id)
 				});
 				_scope($scope4_id, {
@@ -50,7 +50,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "#text/3", $wg__input_depth, $wg__input_depth);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_scope($scope1_id, {
 			input_content: input.content,
 			shown,

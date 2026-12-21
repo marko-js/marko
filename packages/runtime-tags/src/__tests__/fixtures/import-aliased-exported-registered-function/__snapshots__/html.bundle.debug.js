@@ -11,8 +11,8 @@ var greeting_default = _template("__tests__/tags/greeting.marko", (input) => {
 });
 
 // template.marko
-_resume("__tests__/tags/greeting.marko_0/export/shout", shout);
-_resume("__tests__/tags/greeting.marko_0/export/whisper", whisper);
+_resume("__tests__/tags/greeting.marko/export/shout#1", shout);
+_resume("__tests__/tags/greeting.marko/export/whisper#0", whisper);
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	const $childScope = _peek_scope_id();
 	greeting_default({ message });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		loud,
 		quiet,

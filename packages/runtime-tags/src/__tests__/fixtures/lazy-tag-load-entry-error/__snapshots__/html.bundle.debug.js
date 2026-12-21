@@ -4,7 +4,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "#text/2", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/child.marko", 0, { count: "1:6" });
 });
 
@@ -27,13 +27,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			"#childScope/1": _existing_scope($childScope)
-		}, "__tests__/template.marko", "4:4"), "__tests__/template.marko_1_input_label#0:3/subscribe", 0);
+		}, "__tests__/template.marko", "4:4"), "__tests__/template.marko/subscribe/input_label#0", 0);
 		$wi__input_label && _resume_branch($scope1_id);
 	}, void 0, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("<div id=error>failed</div>");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko/content#1");
 	_html("</main>");
 	$wi__input_label && _scope($scope0_id, { "ClosureScopes:input_label/4": $input_label__closures }, "__tests__/template.marko", 0);
 }, 1);

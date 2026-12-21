@@ -3,7 +3,7 @@ let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.mark
 let $load_Child_tag_input_label = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_label.mjs"));
 let $load_Child_tag_input_shared = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_shared.mjs"));
 const $await_content2__$params = ($scope, value) => _text($scope.a, value);
-const $placeholder_content = _content("b1", "loading");
+const $placeholder_content = _content("b2", "loading");
 const $try_content__shared = /*@__PURE__*/ _closure_get(9, ($scope) => $load_Child_tag_input_shared($scope.b, $scope._._.g), ($scope) => $scope._._);
 const $try_content__setup = ($scope) => {
 	$try_content__shared($scope);
@@ -14,12 +14,12 @@ const $try_content__setup = ($scope) => {
 };
 const $await_content2 = /*@__PURE__*/ _await_content(2, " ", " ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise(2, $await_content2__$params);
-const $try_content__tick = /*@__PURE__*/ _closure_get(10, ($scope) => $try_content__await_promise($scope, $scope._._.h ? new Promise(() => {}) : resolveAfter("done", 2)), ($scope) => $scope._._, "b0");
+const $try_content__tick = /*@__PURE__*/ _closure_get(10, ($scope) => $try_content__await_promise($scope, $scope._._.h ? new Promise(() => {}) : resolveAfter("done", 2)), ($scope) => $scope._._, "b1");
 const $if_content__setup = /* @__PURE__ */ _try(0, "<!><!><!><!>", "b%/&b%", $try_content__setup, $placeholder_content);
 const $tick = /*@__PURE__*/ _let(7, /* @__PURE__ */ _closure($try_content__tick));
 const $if = /*@__PURE__*/ _if(4, "<!><!><!>", "b%", $if_content__setup);
 const $show = /*@__PURE__*/ _let(8, ($scope) => $if($scope, $scope.i ? 0 : 1));
-const $setup__script = _script("b2", ($scope) => {
+const $setup__script = _script("b0", ($scope) => {
 	_on($scope.c, "click", function() {
 		$tick($scope, +$scope.h + 1);
 	});

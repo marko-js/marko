@@ -9,7 +9,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 		...rest
 	}, "#span/0", $scope0_id, "span");
 	_html(`</span>${_el_mark($scope0_id, "#span/0")}`);
-	_script($scope0_id, "__tests__/tags/child.marko_0__class#3_rest#4");
+	_script($scope0_id, "__tests__/tags/child.marko/effect/_class+rest#0");
 	_scope($scope0_id, {
 		_class: _write_if($scope0_reason, 1) && _class,
 		rest: _write_if($scope0_reason, 0) && rest

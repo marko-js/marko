@@ -15,7 +15,7 @@ var card_default = _template("b", (input) => {
 				const $scope2_id = _scope_id();
 				$rendered = 1;
 				_html(`<span>${_text_mark($scope2_id, "a", fmt(v + s))}</span>`);
-				_subscribe($wi__input_prefix && $fmt2__closures, _subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1"), "b2");
+				_subscribe($wi__input_prefix && $fmt2__closures, _subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b2"), "b3");
 				return 0;
 			}
 		}, $scope1_id, "a", $wg__input_obj__OR__input_sel, $wg__input_sel, 0, 0, 1);
@@ -26,7 +26,7 @@ var card_default = _template("b", (input) => {
 		});
 	}, 0, $scope0_id, "a", $wg__input_obj__OR__input_sel, $wg__input_obj);
 	_html(`<button class=s>+</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "b3");
+	_script($scope0_id, "b1");
 	_scope($scope0_id, {
 		e: input.prefix,
 		g: _write_if($scope0_reason, 2) && input.sel,

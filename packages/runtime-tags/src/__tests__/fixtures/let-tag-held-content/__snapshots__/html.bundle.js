@@ -3,7 +3,7 @@ var my_tag_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	const { as: inputAs, class: inputClass, content: inputContent, ...htmlInput } = input;
-	let content = { content: _content_resume("b0", () => {
+	let content = { content: _content_resume("b1", () => {
 		_scope_id();
 		_scope_reason();
 		_html("default");
@@ -13,7 +13,7 @@ var my_tag_default = _template("b", (input) => {
 		class: ["foo", inputClass],
 		content
 	});
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		d: inputAs,
 		e: inputClass,
@@ -32,13 +32,13 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	my_tag_default({
 		as,
-		content: _content_resume("a0", () => {
+		content: _content_resume("a1", () => {
 			_scope_reason();
 			_scope_id();
 			_html("Div");
 		}, $scope0_id)
 	});
 	_html(`<button></button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { a: _existing_scope($childScope) });
 }, 1);

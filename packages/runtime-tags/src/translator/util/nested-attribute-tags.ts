@@ -29,9 +29,11 @@ declare module "@marko/compiler/dist/types" {
 // clone, and each translate mints its own uids from its own counters.
 const attrTagIdentifiers = createOutputMap<AttrTagMeta, string>();
 export function getAttrTagIdentifier(meta: AttrTagMeta): t.Identifier {
-  return t.identifier(
-    attrTagIdentifiers.ensure(meta, (tagMeta) => generateUid(tagMeta.name)),
-  );
+  return t.identifier(attrTagIdentifiers.ensure(meta, generateAttrTagUid));
+}
+
+function generateAttrTagUid(meta: AttrTagMeta) {
+  return generateUid(meta.name);
 }
 
 export function getAttrTagPaths(tag: t.NodePath<t.MarkoTag>) {

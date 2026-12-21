@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_for_of(rows, (row) => {
 		const $scope1_id = _scope_id();
 		_html(`<li${selected === row.id ? " class=danger" : ""}><span>${_text_mark($scope1_id, "#text/1", selected === row.id && row.label)}</span><button class=select>x</button>${_el_mark($scope1_id, "#button/2")}</li>${_el_mark($scope1_id, "#li/0")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_scope($scope1_id, {
 			"#LoopKey": row?.id,
 			row_label: row?.label
@@ -24,7 +24,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		});
 	}, "id", $scope0_id, "#ul/0", 1, 1, 1, "</ul>", 1);
 	_html(`<button class=relabel>relabel</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		selected,
 		rows

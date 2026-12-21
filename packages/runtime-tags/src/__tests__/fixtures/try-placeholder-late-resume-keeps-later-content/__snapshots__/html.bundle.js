@@ -14,14 +14,14 @@ var template_default = _template("a", (input) => {
 				_await($scope2_id, "a", resolveAfter(1, 1), (v) => {
 					const $scope3_id = _scope_id();
 					_html(`<span class=body>${_escape(v)}${_text_mark($scope3_id, "b", count, 2)}</span>`);
-					_subscribe($count__closures, _scope($scope3_id, {}), "a0");
+					_subscribe($count__closures, _scope($scope3_id, {}), "a1");
 				});
 				_scope($scope2_id, { _: _scope_with_id($scope1_id) });
 			}, () => {
 				_scope_reason();
 				_scope_id();
 				_html("loading");
-			}, void 0, "a1");
+			}, void 0, "a3");
 			_scope($scope1_id, {});
 			return 0;
 		}
@@ -31,7 +31,7 @@ var template_default = _template("a", (input) => {
 		_html(`<span class=after>${_text_mark($scope4_id, "a", count)}</span>`);
 		_subscribe($count__closures, _scope($scope4_id, { Ch: 1 }), "a2");
 	});
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: count,
 		h: $count__closures

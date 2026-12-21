@@ -13,7 +13,7 @@ const $v = /*@__PURE__*/ _let("v/3", ($scope) => {
 });
 const $wrong = /*@__PURE__*/ _let("wrong/4", ($scope) => _text($scope["#text/1"], $scope.wrong));
 const $key = /*@__PURE__*/ _const("key", $key__OR__state);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _attr_input_value_script($scope, "#input/2"));
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _attr_input_value_script($scope, "#input/2"));
 function $setup($scope) {
 	$v($scope, "v1");
 	$wrong($scope, "");
@@ -26,6 +26,6 @@ const $state2 = ($scope) => function(x) {
 const $state = ($scope) => function(x) {
 	$v($scope, x);
 };
-_resumed["__tests__/template.marko_0/state2"] = $state2;
-_resumed["__tests__/template.marko_0/state"] = $state;
+_resumed["__tests__/template.marko/fn/$state2#1"] = $state2;
+_resumed["__tests__/template.marko/fn/$state#0"] = $state;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

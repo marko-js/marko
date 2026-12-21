@@ -1,9 +1,9 @@
 // tags/show-await.marko
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
-const $xbi_content__x = /*@__PURE__*/ _closure_get("x/3", ($scope) => _text($scope["#text/0"], $scope._.x), 0, "__tests__/tags/show-await.marko_2_x#1:2/subscribe");
+const $xbi_content__x = /*@__PURE__*/ _closure_get("x/3", ($scope) => _text($scope["#text/0"], $scope._.x), 0, "__tests__/tags/show-await.marko/subscribe/x#1");
 const $xbi_content__setup = $xbi_content__x;
-const $xbi_content = /*@__PURE__*/ _content("__tests__/tags/show-await.marko_2*content", " ", " ", $xbi_content__setup);
+const $xbi_content = /*@__PURE__*/ _content("__tests__/tags/show-await.marko/content#0", " ", " ", $xbi_content__setup);
 const $await_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $xbi_content);
 const $await_content__x__closure = /*@__PURE__*/ _closure($xbi_content__x);
 const $await_content__x = /*@__PURE__*/ _const("x", ($scope) => {
@@ -28,7 +28,7 @@ const $if_content__setup = ($scope) => {
 };
 const $p = /*@__PURE__*/ _let("p/6", $if_content__p);
 const $input_promise = $p;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, Promise.resolve("swapped"));
 }));
 const $setup = $setup__script;

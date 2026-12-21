@@ -35,9 +35,9 @@ const $template$4 = "<!><!><!>";
 const $walks$4 = "b%c";
 const $setup$4 = ($_) => {};
 const $inputopendivsection_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
-const $inputopendivsection_content__input_content = /*@__PURE__*/ _closure_get("input_content/5", ($scope) => $inputopendivsection_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/toggle-tag.marko_1_input_content#0:4/subscribe");
+const $inputopendivsection_content__input_content = /*@__PURE__*/ _closure_get("input_content/5", ($scope) => $inputopendivsection_content__dynamicTag($scope, $scope._.input_content), 0, "__tests__/tags/toggle-tag.marko/subscribe/input_content#1");
 const $inputopendivsection_content__setup$1 = $inputopendivsection_content__input_content;
-const $inputopendivsection_content$1 = /*@__PURE__*/ _content("__tests__/tags/toggle-tag.marko_1*content", "<!><!><!>", "b%", $inputopendivsection_content__setup$1);
+const $inputopendivsection_content$1 = /*@__PURE__*/ _content("__tests__/tags/toggle-tag.marko/content#0", "<!><!><!>", "b%", $inputopendivsection_content__setup$1);
 const $dynamicTag$1 = /*@__PURE__*/ _dynamic_tag("#text/0", $inputopendivsection_content$1);
 const $input_open$3 = ($scope, input_open) => $dynamicTag$1($scope, input_open ? "div" : "section");
 const $input$4 = ($scope, input) => {
@@ -51,18 +51,18 @@ var toggle_tag_default = /*@__PURE__*/ _template("__tests__/tags/toggle-tag.mark
 // tags/param-host.marko
 const $template$3 = /*@__PURE__*/ ((_w0, _w1, _w2) => `<!>${_w0}${_w1}${_w2}<!><!>`)($template$6, $template$5, $template$4);
 const $walks$3 = /*@__PURE__*/ ((_w0, _w1, _w2) => `b/${_w0}&/${_w1}&/${_w2}&%c`)("b%c", "b%c", "b%c");
-const $inputopendivsection_content__input_label = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/param-host.marko_4_input_label#0:7/subscribe");
+const $inputopendivsection_content__input_label = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/param-host.marko/subscribe/input_label#7");
 const $inputopendivsection_content__setup = $inputopendivsection_content__input_label;
-const $inputopendivsection_content = /*@__PURE__*/ _content("__tests__/tags/param-host.marko_4*content", "<p>own <!></p>", "Db%", $inputopendivsection_content__setup);
-const $toggletag_content__input_label$1 = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/param-host.marko_3_input_label#0:7/subscribe");
+const $inputopendivsection_content = /*@__PURE__*/ _content("__tests__/tags/param-host.marko/content#6", "<p>own <!></p>", "Db%", $inputopendivsection_content__setup);
+const $toggletag_content__input_label$1 = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/param-host.marko/subscribe/input_label#5");
 const $toggletag_content__setup$1 = $toggletag_content__input_label$1;
-const $toggletag_content$1 = _content_resume("__tests__/tags/param-host.marko_3*content", "<p>tag <!></p>", "Db%", $toggletag_content__setup$1);
-const $togglefor_content__input_label$1 = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/param-host.marko_2_input_label#0:7/subscribe");
+const $toggletag_content$1 = _content_resume("__tests__/tags/param-host.marko/content#4", "<p>tag <!></p>", "Db%", $toggletag_content__setup$1);
+const $togglefor_content__input_label$1 = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/param-host.marko/subscribe/input_label#3");
 const $togglefor_content__setup$1 = $togglefor_content__input_label$1;
-const $togglefor_content$1 = _content_resume("__tests__/tags/param-host.marko_2*content", "<p>for <!></p>", "Db%", $togglefor_content__setup$1);
-const $toggleif_content__input_label$1 = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/param-host.marko_1_input_label#0:7/subscribe");
+const $togglefor_content$1 = _content_resume("__tests__/tags/param-host.marko/content#2", "<p>for <!></p>", "Db%", $togglefor_content__setup$1);
+const $toggleif_content__input_label$1 = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/param-host.marko/subscribe/input_label#1");
 const $toggleif_content__setup$1 = $toggleif_content__input_label$1;
-const $toggleif_content$1 = _content_resume("__tests__/tags/param-host.marko_1*content", "<p>if <!></p>", "Db%", $toggleif_content__setup$1);
+const $toggleif_content$1 = _content_resume("__tests__/tags/param-host.marko/content#0", "<p>if <!></p>", "Db%", $toggleif_content__setup$1);
 function $setup$3($scope) {
 	$input_content$2($scope["#childScope/0"], $toggleif_content$1($scope));
 	$input_content$1($scope["#childScope/1"], $togglefor_content$1($scope));
@@ -102,18 +102,18 @@ const $Sel_content__walks = /*@__PURE__*/ ((_w0, _w1, _w2) => `b/${_w0}&/${_w1}&
 const $Sel_content__template = /*@__PURE__*/ ((_w0, _w1, _w2) => `<!>${_w0}${_w1}${_w2}<!><!>`)($template$6, $template$5, $template$4);
 const $template$1 = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Sel_content__template);
 const $walks$1 = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Sel_content__walks);
-const $opendivsection_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/define-host.marko_5_input_label#0:3/subscribe");
+const $opendivsection_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/define-host.marko/subscribe/input_label#8");
 const $opendivsection_content__setup = $opendivsection_content__input_label;
-const $opendivsection_content = /*@__PURE__*/ _content("__tests__/tags/define-host.marko_5*content", "<p>own <!></p>", "Db%", $opendivsection_content__setup);
-const $toggletag_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/define-host.marko_4_input_label#0:3/subscribe");
+const $opendivsection_content = /*@__PURE__*/ _content("__tests__/tags/define-host.marko/content#7", "<p>own <!></p>", "Db%", $opendivsection_content__setup);
+const $toggletag_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/define-host.marko/subscribe/input_label#6");
 const $toggletag_content__setup = $toggletag_content__input_label;
-const $toggletag_content = _content_resume("__tests__/tags/define-host.marko_4*content", "<p>tag <!></p>", "Db%", $toggletag_content__setup);
-const $togglefor_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/define-host.marko_3_input_label#0:3/subscribe");
+const $toggletag_content = _content_resume("__tests__/tags/define-host.marko/content#5", "<p>tag <!></p>", "Db%", $toggletag_content__setup);
+const $togglefor_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/define-host.marko/subscribe/input_label#4");
 const $togglefor_content__setup = $togglefor_content__input_label;
-const $togglefor_content = _content_resume("__tests__/tags/define-host.marko_3*content", "<p>for <!></p>", "Db%", $togglefor_content__setup);
-const $toggleif_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/define-host.marko_2_input_label#0:3/subscribe");
+const $togglefor_content = _content_resume("__tests__/tags/define-host.marko/content#3", "<p>for <!></p>", "Db%", $togglefor_content__setup);
+const $toggleif_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/tags/define-host.marko/subscribe/input_label#2");
 const $toggleif_content__setup = $toggleif_content__input_label;
-const $toggleif_content = _content_resume("__tests__/tags/define-host.marko_2*content", "<p>if <!></p>", "Db%", $toggleif_content__setup);
+const $toggleif_content = _content_resume("__tests__/tags/define-host.marko/content#1", "<p>if <!></p>", "Db%", $toggleif_content__setup);
 const $Sel_content__setup = ($scope) => {
 	$input_content$2($scope["#childScope/0"], $toggleif_content($scope));
 	$input_content$1($scope["#childScope/1"], $togglefor_content($scope));
@@ -148,7 +148,7 @@ const $open = /*@__PURE__*/ _let("open/6", ($scope) => {
 	$input_open$1($scope["#childScope/0"], $scope.open);
 	$input_open($scope["#childScope/1"], $scope.open);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

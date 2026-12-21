@@ -6,7 +6,7 @@ const $x = /*@__PURE__*/ _let("x/3", ($scope) => {
 	_text($scope["#text/1"], $scope.x);
 	$y($scope, $scope.x, $valueChange($scope));
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$y($scope, +$scope.y + 1);
 }));
 function $setup($scope) {
@@ -16,5 +16,5 @@ function $setup($scope) {
 const $valueChange = ($scope) => function(newValue) {
 	$x($scope, newValue + 1);
 };
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

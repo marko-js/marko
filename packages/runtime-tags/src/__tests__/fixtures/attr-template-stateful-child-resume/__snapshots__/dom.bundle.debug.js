@@ -12,7 +12,7 @@ const $walks$1 = "b%b b";
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $input_type__OR__count = /*@__PURE__*/ _or(6, ($scope) => $dynamicTag($scope, $scope.input_type, ($_) => ({ value: $scope.count })));
 const $count = /*@__PURE__*/ _let("count/5", $input_type__OR__count);
-const $setup__script = _script("__tests__/tags/wrapper.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/wrapper.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup$1($scope) {

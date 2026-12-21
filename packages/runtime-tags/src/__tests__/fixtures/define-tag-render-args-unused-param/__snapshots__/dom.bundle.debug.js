@@ -21,16 +21,16 @@ const $MyTag_content__$params = ($scope, $params2) => {
 	$MyTag_content__b($scope, $params2[1]);
 	$MyTag_content__c($scope, $params2[2]);
 };
-const $Wrap_content__x = /*@__PURE__*/ _closure_get("x/6", ($scope) => _text($scope["#text/0"], $scope._.x), 0, "__tests__/template.marko_1_x#0:5/subscribe");
+const $Wrap_content__x = /*@__PURE__*/ _closure_get("x/6", ($scope) => _text($scope["#text/0"], $scope._.x), 0, "__tests__/template.marko/subscribe/x#2");
 const $Wrap_content__setup = $Wrap_content__x;
-const $Wrap_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", " ", " ", $Wrap_content__setup);
+const $Wrap_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", " ", " ", $Wrap_content__setup);
 const $x__closure = /*@__PURE__*/ _closure($Wrap_content__x);
 const $x = /*@__PURE__*/ _let("x/5", ($scope) => {
 	$MyTag_content__c($scope["#childScope/0"], $scope.x);
 	_text($scope["#text/4"], $scope.x);
 	$x__closure($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/3"], "click", function() {
 	$x($scope, +$scope.x + 1);
 }));
 function $setup($scope) {

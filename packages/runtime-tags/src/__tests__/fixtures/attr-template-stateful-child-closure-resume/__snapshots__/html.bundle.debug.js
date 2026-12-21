@@ -13,7 +13,7 @@ var wrapper_default = _template("__tests__/tags/wrapper.marko", (input) => {
 	let count = 1;
 	_dynamic_tag($scope0_id, "#text/0", input.type, { value: count });
 	_html(`<button>inc</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/wrapper.marko_0");
+	_script($scope0_id, "__tests__/tags/wrapper.marko/effect#0");
 	_scope($scope0_id, {
 		input_type: input.type,
 		count
@@ -27,7 +27,7 @@ var wrapper_default = _template("__tests__/tags/wrapper.marko", (input) => {
 function $getChild() {
 	return child_default;
 }
-_resume("__tests__/template.marko_0/getChild", $getChild);
+_resume("__tests__/template.marko/fn/$getChild#0", $getChild);
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 0), $wi__input_show = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();

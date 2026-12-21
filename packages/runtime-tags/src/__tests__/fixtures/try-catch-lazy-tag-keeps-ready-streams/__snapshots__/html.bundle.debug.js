@@ -4,7 +4,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button id=child>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/child.marko", 0, { count: "1:6" });
 });
 
@@ -14,7 +14,7 @@ var other_default = _template("__tests__/other.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button id=other>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/other.marko_0");
+	_script($scope0_id, "__tests__/other.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/other.marko", 0, { count: "1:6" });
 });
 
@@ -42,7 +42,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope3_id = _scope_id();
 		_html(_text_mark($scope3_id, "#text/0", err.message, _write_guard($scope3_reason, 0) * 2));
 		_write_if($scope3_reason, 0) && _scope($scope3_id, {}, "__tests__/template.marko", "12:4");
-	}, "__tests__/template.marko_2*content", "__tests__/template.marko_3*content");
+	}, "__tests__/template.marko/content#0", "__tests__/template.marko/content#1");
 	_await($scope0_id, "#text/3", resolveAfter("done", 2), (v) => {
 		const $scope5_id = _scope_id();
 		_html(`<p>${_escape(v)}</p>`);

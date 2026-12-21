@@ -3,12 +3,12 @@ var import_html = require_html();
 var tags_define_default = _template("__tests__/components/tags-define.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const A = { content: _content_resume("__tests__/components/tags-define.marko_1*content", () => {
+	const A = { content: _content_resume("__tests__/components/tags-define.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("<b id=a>a</b>");
 	}, $scope0_id) };
-	const B = { content: _content_resume("__tests__/components/tags-define.marko_2*content", () => {
+	const B = { content: _content_resume("__tests__/components/tags-define.marko/content#1", () => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		_html("<i id=b>b</i>");

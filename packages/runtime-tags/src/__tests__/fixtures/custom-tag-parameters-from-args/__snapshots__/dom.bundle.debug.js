@@ -11,7 +11,7 @@ const $y = /*@__PURE__*/ _let("y/8", ($scope) => {
 	_text($scope["#text/2"], $scope.y);
 	$input_content__OR__x__OR__y($scope);
 });
-const $setup__script = _script("__tests__/tags/custom-tag.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/custom-tag.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$x($scope, +$scope.x + 1);
 	$y($scope, +$scope.y + 1);
 }));
@@ -31,7 +31,7 @@ const $customtag_content__$params = ($scope, $params2) => {
 	_text($scope["#text/0"], $params2[0]);
 	_text($scope["#text/1"], $params2[1]);
 };
-const $customtag_content = _content_resume("__tests__/template.marko_1*content", "<div>Counts: <!>,<!></div>", "Db%c%", 0, $customtag_content__$params);
+const $customtag_content = _content_resume("__tests__/template.marko/content#0", "<div>Counts: <!>,<!></div>", "Db%c%", 0, $customtag_content__$params);
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $customtag_content($scope));

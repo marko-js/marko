@@ -13,6 +13,6 @@
   },
   "html": {
     "min": 420,
-    "brotli": 288
+    "brotli": 280
   }
 }

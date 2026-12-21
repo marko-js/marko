@@ -39,9 +39,9 @@ _resumed["__tests__/tags/card.marko"] = card_default;
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
-const $one_content__input_y = /*@__PURE__*/ _closure_get("input_y/5", ($scope) => _text($scope["#text/0"], $scope._.input_y), 0, "__tests__/template.marko_1_input_y#0:4/subscribe");
+const $one_content__input_y = /*@__PURE__*/ _closure_get("input_y/5", ($scope) => _text($scope["#text/0"], $scope._.input_y), 0, "__tests__/template.marko/subscribe/input_y#1");
 const $one_content__setup = $one_content__input_y;
-const $one_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "A<!>", "b%", $one_content__setup);
+const $one_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "A<!>", "b%", $one_content__setup);
 _content_closures_resume($one_content);
 function $setup($scope) {
 	$input_content($scope["#childScope/0"], $one_content($scope));

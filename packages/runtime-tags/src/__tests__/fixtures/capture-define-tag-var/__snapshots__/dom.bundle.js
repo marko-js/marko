@@ -6,7 +6,7 @@ const $get__script = _script("b0", ($scope) => {
 const $get$1 = /*@__PURE__*/ _const(3, $get__script);
 
 // template.marko
-const $row = _var_resume("a2", /*@__PURE__*/ _const(6, ($scope) => $get$1($scope.c, $get($scope))));
+const $row = _var_resume("a1", /*@__PURE__*/ _const(6, ($scope) => $get$1($scope.c, $get($scope))));
 const $get = ($scope) => function() {
 	return $scope.g;
 };

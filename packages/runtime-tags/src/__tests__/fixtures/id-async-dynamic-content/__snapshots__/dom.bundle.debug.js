@@ -42,23 +42,23 @@ const $placeholder_content__setup = ($scope) => {
 	$input_uid($scope["#childScope/0"]);
 	$input_heading($scope["#childScope/0"]);
 };
-const $placeholder_content = _content_resume("__tests__/template.marko_5*content", $template$2, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$2), $placeholder_content__setup);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#3", $template$2, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$2), $placeholder_content__setup);
 const $inputloadedLoadedsection_content__setup = ($scope) => {
 	$input_name$1($scope["#childScope/0"], $scope._._._["#LoopKey"]);
 	$input_uid($scope["#childScope/0"]);
 	$input_heading($scope["#childScope/0"]);
 };
-const $inputloadedLoadedsection_content = /*@__PURE__*/ _content("__tests__/template.marko_4*content", $template$2, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$2), $inputloadedLoadedsection_content__setup);
+const $inputloadedLoadedsection_content = /*@__PURE__*/ _content("__tests__/template.marko/content#2", $template$2, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$2), $inputloadedLoadedsection_content__setup);
 _content_closures_resume($inputloadedLoadedsection_content);
 const $await_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputloadedLoadedsection_content);
 const $await_content__input_loaded__OR__ready = /*@__PURE__*/ _or(3, ($scope) => $await_content__dynamicTag($scope, $scope._._._.input_loaded ? loaded_default : "section", ($_) => ({ name: $scope.ready })));
-const $await_content__input_loaded = /*@__PURE__*/ _closure_get("input_loaded/5", $await_content__input_loaded__OR__ready, ($scope) => $scope._._._, "__tests__/template.marko_3_input_loaded#0:4/subscribe");
+const $await_content__input_loaded = /*@__PURE__*/ _closure_get("input_loaded/5", $await_content__input_loaded__OR__ready, ($scope) => $scope._._._, "__tests__/template.marko/subscribe/input_loaded#1");
 const $await_content__setup = $await_content__input_loaded;
 const $await_content__ready = /*@__PURE__*/ _const("ready", $await_content__input_loaded__OR__ready);
 const $await_content__$params = $await_content__ready;
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<!><!><!>", "b%", $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
-const $try_content__item_promise = /*@__PURE__*/ _closure_get("item_promise/6", ($scope) => $try_content__await_promise($scope, $scope._.item_promise), 0, "__tests__/template.marko_2_item_promise#1:3/subscribe");
+const $try_content__item_promise = /*@__PURE__*/ _closure_get("item_promise/6", ($scope) => $try_content__await_promise($scope, $scope._.item_promise), 0, "__tests__/template.marko/subscribe/item_promise#0");
 const $try_content__setup = ($scope) => {
 	$try_content__item_promise($scope);
 	$await_content($scope);

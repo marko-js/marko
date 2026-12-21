@@ -6,7 +6,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($sco
 const $if_content__setup = $if_content__input_content;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -21,9 +21,9 @@ var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $templat
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $rowcardCarddiv_content__row_label = /*@__PURE__*/ _closure_get("row_label/5", ($scope) => _text($scope["#text/0"], $scope._.row_label), 0, "__tests__/template.marko_2_row_label#1:4/subscribe");
+const $rowcardCarddiv_content__row_label = /*@__PURE__*/ _closure_get("row_label/5", ($scope) => _text($scope["#text/0"], $scope._.row_label), 0, "__tests__/template.marko/subscribe/row_label#1");
 const $rowcardCarddiv_content__setup = $rowcardCarddiv_content__row_label;
-const $rowcardCarddiv_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<b> </b>", "D ", $rowcardCarddiv_content__setup);
+const $rowcardCarddiv_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<b> </b>", "D ", $rowcardCarddiv_content__setup);
 _content_closures_resume($rowcardCarddiv_content);
 const $for_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $rowcardCarddiv_content);
 const $for_content__$params = ($scope, row) => {

@@ -11,6 +11,6 @@ const $field = /*@__PURE__*/ _let(6, ($scope) => {
 	$if($scope, $scope.g ? 0 : 1);
 	$if_content__field($scope);
 });
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$field($scope, void 0);
 }));

@@ -8,7 +8,7 @@ const add1 = (v) => (0, sum)(1, v);
 function updateText(ev) {
 	ev.target.textContent = "after";
 }
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", updateText));
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", updateText));
 function $setup($scope) {
 	_text($scope["#text/0"], sum(1, 2));
 	_text($scope["#text/1"], add1(3));

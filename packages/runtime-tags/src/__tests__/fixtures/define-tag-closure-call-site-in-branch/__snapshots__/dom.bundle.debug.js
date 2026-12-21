@@ -12,7 +12,7 @@ const $Box_content__setup = $Box_content__attrs_class;
 const $if = /*@__PURE__*/ _if("#text/1", $Box_content__template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Box_content__walks), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/2", ($scope) => $if($scope, $scope.show ? 0 : 1));
 const $attrs = ($scope, attrs) => $attrs_class($scope, attrs.class);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

@@ -17,7 +17,7 @@ var rowsx_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_items__OR__input_open__OR__input_label = _write_guard($scope0_reason, 1), $wg__input_open = _write_guard($scope0_reason, 3);
 	const $scope0_id = _scope_id();
 	let open = true;
-	const Panel = { content: _content("b1", ({ isOpen, fmt, label }) => {
+	const Panel = { content: _content("b2", ({ isOpen, fmt, label }) => {
 		const $scope3_id = _scope_id();
 		const $scope3_reason = _scope_reason(), $wi__isOpen__OR__fmt__OR__label = _write_if($scope3_reason, 3);
 		_if(() => {
@@ -57,7 +57,7 @@ var rowsx_default = _template("b", (input) => {
 		}
 	}, $scope0_id, "b", 1, 1, 0, 0, 1);
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "c")}`);
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b1");
 	_scope($scope0_id, {
 		g: _write_if($scope0_reason, 2) && input.open,
 		h: input.label,

@@ -21,9 +21,9 @@ const $template$1 = "<div>a <!></div><!><!>";
 const $walks$1 = "Db%l%c";
 const $setup$1 = ($_) => {};
 const $cycb_content__if = /*@__PURE__*/ _if("#text/0", "odd");
-const $cycb_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/5", ($scope) => $cycb_content__if($scope, $scope._._.input_depth % 2 ? 0 : 1), ($scope) => $scope._._, "__tests__/tags/cyc-a/index.marko_2_input_depth#0:4/subscribe");
+const $cycb_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/5", ($scope) => $cycb_content__if($scope, $scope._._.input_depth % 2 ? 0 : 1), ($scope) => $scope._._, "__tests__/tags/cyc-a/index.marko/subscribe/input_depth#1");
 const $cycb_content__setup = $cycb_content__input_depth;
-const $cycb_content = /*@__PURE__*/ _content("__tests__/tags/cyc-a/index.marko_2*content", "<!><!><!>", "b%", $cycb_content__setup);
+const $cycb_content = /*@__PURE__*/ _content("__tests__/tags/cyc-a/index.marko/content#0", "<!><!><!>", "b%", $cycb_content__setup);
 const $if_content__input_depth = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $input_depth$1($scope["#childScope/0"], $scope._.input_depth + 1));
 const $if_content__setup = ($scope) => {
 	$if_content__input_depth._($scope);

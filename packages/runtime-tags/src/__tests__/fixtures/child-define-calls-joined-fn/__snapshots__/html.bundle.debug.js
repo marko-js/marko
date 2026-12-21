@@ -2,12 +2,12 @@
 var label_view_default = _template("__tests__/tags/label-view.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const Show = { content: _content("__tests__/tags/label-view.marko_1*content", ({ a, b, flag }) => {
+	const Show = { content: _content("__tests__/tags/label-view.marko/content#0", ({ a, b, flag }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		const get = flag ? a : b;
 		_html(`<output></output>${_el_mark($scope1_id, "#output/0")}`);
-		_script($scope1_id, "__tests__/tags/label-view.marko_1_get#7");
+		_script($scope1_id, "__tests__/tags/label-view.marko/effect/get#1");
 		_scope($scope1_id, {
 			a: _write_if($scope1_reason, 2) && a,
 			b: _write_if($scope1_reason, 1) && b,
@@ -35,8 +35,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	let upper = false;
-	const up = _resume_scoped(() => "U" + input.title, "__tests__/template.marko_0/up", $scope0_id);
-	const low = _resume_scoped(() => "l" + input.title, "__tests__/template.marko_0/low", $scope0_id);
+	const up = _resume_scoped(() => "U" + input.title, "__tests__/template.marko/fn/$up#0", $scope0_id);
+	const low = _resume_scoped(() => "l" + input.title, "__tests__/template.marko/fn/$low#1", $scope0_id);
 	_set_scope_reason(138 | _write_guard($scope0_reason, 0) << 5);
 	const $childScope = _peek_scope_id();
 	label_view_default({
@@ -45,7 +45,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		flag: true
 	});
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#2");
 	_scope($scope0_id, {
 		input_title: input.title,
 		upper,

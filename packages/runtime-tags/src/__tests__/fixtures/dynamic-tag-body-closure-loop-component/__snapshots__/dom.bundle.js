@@ -8,6 +8,6 @@ const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function
 }));
 
 // tags/heading.marko
-const $inputtype_content__i = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.b), 0, "c1");
-const $inputtype_content = /*@__PURE__*/ _content("c0", "item <!>", "b%", $inputtype_content__i);
+const $inputtype_content__i = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.b), 0, "c3");
+const $inputtype_content = /*@__PURE__*/ _content("c2", "item <!>", "b%", $inputtype_content__i);
 _content_closures_resume($inputtype_content);

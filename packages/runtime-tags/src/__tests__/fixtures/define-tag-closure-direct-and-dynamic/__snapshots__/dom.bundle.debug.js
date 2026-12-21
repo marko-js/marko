@@ -9,7 +9,7 @@ const $if_content__setup = ($scope) => {
 };
 const $Box_content__attrs_class = /*@__PURE__*/ _closure_get("attrs_class/8", ($scope) => _attr_class($scope["#div/0"], $scope._.attrs_class));
 const $Box_content__setup = $Box_content__attrs_class;
-const $Box_content = _content_resume("__tests__/template.marko_1*content", $Box_content__template, $Box_content__walks, $Box_content__setup);
+const $Box_content = _content_resume("__tests__/template.marko/content#1", $Box_content__template, $Box_content__walks, $Box_content__setup);
 const $if = /*@__PURE__*/ _if("#text/1", $Box_content__template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Box_content__walks), $if_content__setup);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/2");
 const $show__OR__Box = /*@__PURE__*/ _or(7, ($scope) => $dynamicTag($scope, $scope.show ? $scope.Box : null));
@@ -19,7 +19,7 @@ const $show = /*@__PURE__*/ _let("show/3", ($scope) => {
 });
 const $attrs = ($scope, attrs) => $attrs_class($scope, attrs.class);
 const $Box = /*@__PURE__*/ _const("Box", $show__OR__Box);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

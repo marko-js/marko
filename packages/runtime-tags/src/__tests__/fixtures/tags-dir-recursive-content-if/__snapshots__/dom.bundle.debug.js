@@ -4,9 +4,9 @@ const $walks$1 = "Db%b%b%l";
 const $setup$1 = ($_) => {};
 const $input_content_direct = /*@__PURE__*/ _dynamic_tag_content("#text/1");
 const $tree_content__if = /*@__PURE__*/ _if("#text/0", "odd");
-const $tree_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/7", ($scope) => $tree_content__if($scope, $scope._._.input_depth % 2 ? 0 : 1), ($scope) => $scope._._, "__tests__/tags/tree/index.marko_2_input_depth#0:5/subscribe");
+const $tree_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/7", ($scope) => $tree_content__if($scope, $scope._._.input_depth % 2 ? 0 : 1), ($scope) => $scope._._, "__tests__/tags/tree/index.marko/subscribe/input_depth#1");
 const $tree_content__setup = $tree_content__input_depth;
-const $tree_content = /*@__PURE__*/ _content("__tests__/tags/tree/index.marko_2*content", "<!><!><!>", "b%", $tree_content__setup);
+const $tree_content = /*@__PURE__*/ _content("__tests__/tags/tree/index.marko/content#0", "<!><!><!>", "b%", $tree_content__setup);
 const $if_content__input_depth = /*@__PURE__*/ _if_closure("#text/2", 0, ($scope) => $input_depth($scope["#childScope/0"], $scope._.input_depth - 1));
 const $if_content__setup = ($scope) => {
 	$if_content__input_depth._($scope);

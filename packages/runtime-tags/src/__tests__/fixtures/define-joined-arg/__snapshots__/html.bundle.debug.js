@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const Card = { content: _content("__tests__/template.marko_1*content", ({ href }) => {
+	const Card = { content: _content("__tests__/template.marko/content#0", ({ href }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<a${_attr("href", href)}>x</a>${_el_mark($scope1_id, "#a/0", _write_guard($scope1_reason, 0))}`);

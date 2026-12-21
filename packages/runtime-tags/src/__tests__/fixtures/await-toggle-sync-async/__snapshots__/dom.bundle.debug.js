@@ -5,7 +5,7 @@ const $await_content__$params = ($scope, value) => _text($scope["#text/0"], valu
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "Got: <!>", "b%");
 const $await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $showAsync = /*@__PURE__*/ _let("showAsync/2", ($scope) => $await_promise($scope, $scope.showAsync ? resolveAfter("ASYNC") : "SYNC"));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$showAsync($scope, !$scope.showAsync);
 }));
 function $setup($scope) {

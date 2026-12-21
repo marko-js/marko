@@ -2,7 +2,7 @@
 const $template = "<h1>A value the client holds</h1><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $outer_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", ($scope) => _text($scope["#text/2"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko_2_input_label#0:5/subscribe");
+const $outer_content__input_label = /*@__PURE__*/ _closure_get("input_label/7", ($scope) => _text($scope["#text/2"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_label#1");
 const $outer_content__uid = ($scope, uid) => {
 	_attr($scope["#input/0"], "id", uid);
 	_attr($scope["#label/1"], "for", uid);
@@ -11,7 +11,7 @@ const $outer_content__setup = ($scope) => {
 	$outer_content__input_label($scope);
 	$outer_content__uid($scope, _id($scope));
 };
-const $outer_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<input><label> </label>", " b D ", $outer_content__setup);
+const $outer_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<input><label> </label>", " b D ", $outer_content__setup);
 const $if_content__input_promise = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_promise$1($scope["#childScope/0"], $scope._.input_promise));
 const $if_content__setup = ($scope) => {
 	$if_content__input_promise._($scope);
@@ -51,7 +51,7 @@ const $await_content = /*@__PURE__*/ _await_content("#text/1", $template$1, /*@_
 const $await_promise = /*@__PURE__*/ _await_promise("#text/1");
 const $p = /*@__PURE__*/ _let("p/7", ($scope) => $await_promise($scope, $scope.p));
 const $input_promise = $p;
-const $setup__script = _script("__tests__/tags/outer.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/outer.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, 0);
 }));
 function $setup($scope) {

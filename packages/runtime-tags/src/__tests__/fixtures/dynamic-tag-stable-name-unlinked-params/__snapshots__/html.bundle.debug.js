@@ -2,12 +2,12 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const Row = { content: _content_resume("__tests__/template.marko_1*content", () => {
+	const Row = { content: _content_resume("__tests__/template.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("<b>R</b>");
 	}, $scope0_id) };
-	const Box = { content: _content_resume("__tests__/template.marko_2*content", ({ show, content }) => {
+	const Box = { content: _content_resume("__tests__/template.marko/content#1", ({ show, content }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_if(() => {

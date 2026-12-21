@@ -44,6 +44,10 @@ const BINDING_CHANGE_HANDLER = createAnalysisMap<
   Map<string, t.MarkoAttribute | t.Identifier>
 >();
 
+function createChangeHandlers() {
+  return new Map();
+}
+
 export function preAnalyze(program: t.NodePath<t.Program>) {
   normalizeBody(program.get("body"));
 }
@@ -298,7 +302,7 @@ function buildChangeHandlerAttr(
     const refiningFnKey = refiningFn?.name ?? "";
     const handlerByRefiningFn = BINDING_CHANGE_HANDLER.ensure(
       binding.identifier,
-      () => new Map(),
+      createChangeHandlers,
     );
     const existingChangedAttr = handlerByRefiningFn.get(refiningFnKey);
     if (!existingChangedAttr) {

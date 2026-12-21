@@ -7,7 +7,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	_html(`<section><button>x</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/1", c, {});
 	_html("</section>");
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -27,7 +27,7 @@ var relay_default = _template("__tests__/tags/relay.marko", (input) => {
 	_html(`<section><button>y</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/1", c, {}, 0, 0, 0);
 	_html("</section>");
-	_script($scope0_id, "__tests__/tags/relay.marko_0");
+	_script($scope0_id, "__tests__/tags/relay.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -46,20 +46,20 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			$input_label__closures ||= new Set();
-			card_default({ content: _content_resume("__tests__/template.marko_2*content", () => {
+			card_default({ content: _content_resume("__tests__/template.marko/content#0", () => {
 				const $scope2_reason = _scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<em>static ${_text_mark($scope2_id, "#text/0", input.label, $wg__input_label * 2)}</em>`);
-				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "2:4"), "__tests__/template.marko_2_input_label#0:4/subscribe", $wg__input_label);
+				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "2:4"), "__tests__/template.marko/subscribe/input_label#1", $wg__input_label);
 			}, $scope1_id) });
-			relay_default({ content: _content_resume("__tests__/template.marko_3*content", () => {
+			relay_default({ content: _content_resume("__tests__/template.marko/content#2", () => {
 				const $scope3_reason = _scope_reason();
 				const $scope3_id = _scope_id();
 				_html(`<em>relayed ${_text_mark($scope3_id, "#text/0", input.label, $wg__input_label * 2)}</em>`);
 				_subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, {
 					_: _scope_with_id($scope1_id),
 					"ClosureSignalIndex:input_label/5": $wi__input_label && 1
-				}, "__tests__/template.marko", "3:4"), "__tests__/template.marko_3_input_label#0:4/subscribe", $wg__input_label);
+				}, "__tests__/template.marko", "3:4"), "__tests__/template.marko/subscribe/input_label#3", $wg__input_label);
 			}, $scope1_id) });
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2");
 			return 0;

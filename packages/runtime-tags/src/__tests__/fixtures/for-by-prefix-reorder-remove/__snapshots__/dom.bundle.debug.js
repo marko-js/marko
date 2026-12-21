@@ -14,7 +14,7 @@ const $rows_ = /*@__PURE__*/ _const("rows_0");
 const $rows_2 = /*@__PURE__*/ _const("rows_1");
 const $rows_3 = /*@__PURE__*/ _const("rows_3");
 const $rows_4 = /*@__PURE__*/ _const("rows_2");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$rows($scope, [
 			$scope.rows_0,

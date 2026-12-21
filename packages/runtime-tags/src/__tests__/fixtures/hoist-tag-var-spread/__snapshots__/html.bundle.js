@@ -13,13 +13,13 @@ function $y() {
 function $x() {
 	return 1;
 }
-_resume("a1", $y);
-_resume("a0", $x);
+_resume("a3", $y);
+_resume("a2", $x);
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_b = _write_guard($scope0_reason, 2), $wg__input_a = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const $y_getter = _hoist($scope0_id, "a2");
-	const $x_getter = _hoist($scope0_id, "a3");
+	const $y_getter = _hoist($scope0_id, "a1");
+	const $x_getter = _hoist($scope0_id, "a0");
 	_if(() => {
 		if (input.a) {
 			const $scope2_id = _scope_id();

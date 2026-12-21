@@ -21,7 +21,7 @@ var template_default = _template("a", (input) => {
 	_html(`<button id=add>add</button>${_el_mark($scope0_id, "a")}<button id=toggle>toggle</button>${_el_mark($scope0_id, "b")}<button id=rename>rename</button>${_el_mark($scope0_id, "c")}`);
 	_set_scope_reason(2);
 	let $item;
-	forUntil(count, 0, 1, (i) => $item = attrTags($item, { content: _content("a3", () => {
+	forUntil(count, 0, 1, (i) => $item = attrTags($item, { content: _content("a1", () => {
 		const $scope1_reason = _scope_reason(), $wg__i = _write_guard($scope1_reason, 0), $wi__i = _write_if($scope1_reason, 0);
 		const $scope1_id = _scope_id();
 		const $item_content__i__closures = /* @__PURE__ */ new Set();
@@ -33,11 +33,11 @@ var template_default = _template("a", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "a", 1, 1, 0, 0, 1);
-		_dynamic_tag($scope1_id, "b", "b", {}, _content("a0", () => {
+		_dynamic_tag($scope1_id, "b", "b", {}, _content("a5", () => {
 			const $scope4_id = _scope_id();
 			_scope_reason();
 			_html(`tag ${_text_mark($scope4_id, "a", i, $wg__i * 2)}`);
-			_subscribe($wi__i && $item_content__i__closures, _scope($scope4_id, { _: _scope_with_id($scope1_id) }), "a1", $wg__i);
+			_subscribe($wi__i && $item_content__i__closures, _scope($scope4_id, { _: _scope_with_id($scope1_id) }), "a6", $wg__i);
 		}, $scope1_id));
 		_for_until(2, 0, 1, (j) => {
 			const $scope5_id = _scope_id();
@@ -54,7 +54,7 @@ var template_default = _template("a", (input) => {
 	list_default({ item: $item });
 	_set_scope_reason(2);
 	let $item2;
-	forOf(items, (item) => $item2 = attrTags($item2, { content: _content("a5", () => {
+	forOf(items, (item) => $item2 = attrTags($item2, { content: _content("a3", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
 		_if(() => {
@@ -73,7 +73,7 @@ var template_default = _template("a", (input) => {
 	}, $scope0_id) }));
 	const $childScope2 = _peek_scope_id();
 	list_default({ item: $item2 });
-	_script($scope0_id, "a6");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: count,
 		g: show,

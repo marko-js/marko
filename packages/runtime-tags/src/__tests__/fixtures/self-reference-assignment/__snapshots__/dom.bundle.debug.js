@@ -5,7 +5,7 @@ const $count$1 = /*@__PURE__*/ _let("count/5", ($scope) => {
 	_return($scope, $scope.count);
 	_text($scope["#text/1"], $scope.count);
 });
-const $setup__script$1 = _script("__tests__/tags/counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/counter.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input.step();
 }));
 function $setup$2($scope) {
@@ -16,7 +16,7 @@ const $input$1 = /*@__PURE__*/ _const("input", ($scope) => $count$1($scope, $sco
 const $valueChange = ($scope) => function(next) {
 	$count$1($scope, next);
 };
-_resumed["__tests__/tags/counter.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/tags/counter.marko/fn/$valueChange#0"] = $valueChange;
 var counter_default = /*@__PURE__*/ _template("__tests__/tags/counter.marko", $template$2, $walks$2, /*@__PURE__*/ _debug_return_setup($setup$2), $input$1);
 
 // tags/pair.marko
@@ -29,7 +29,7 @@ const $value$1 = /*@__PURE__*/ _let("value/5", ($scope) => {
 	});
 	_text($scope["#text/1"], $scope.value);
 });
-const $setup__script = _script("__tests__/tags/pair.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/pair.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input.step();
 }));
 const $setup$1 = $setup__script;
@@ -37,13 +37,13 @@ const $input = /*@__PURE__*/ _const("input", ($scope) => $value$1($scope, $scope
 const $_return = ($scope) => function(next) {
 	$value$1($scope, next);
 };
-_resumed["__tests__/tags/pair.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/pair.marko/fn/$_return#0"] = $_return;
 var pair_default = /*@__PURE__*/ _template("__tests__/tags/pair.marko", $template$1, $walks$1, /*@__PURE__*/ _debug_return_setup($setup$1), $input);
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1, _w2) => `${_w0}${_w1}${_w2}<p><!> <!> <!></p>`)($template$2, $template$1, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1, _w2) => `0${_w0}&0${_w1}&0${_w2}&D%c%c%l`)($walks$2, $walks$1, $walks$1);
-const $count = _var_resume("__tests__/template.marko_0_count#9/var", /*@__PURE__*/ _const("count", ($scope) => _text($scope["#text/6"], $scope.count)));
+const $count = _var_resume("__tests__/template.marko/var/count#3", /*@__PURE__*/ _const("count", ($scope) => _text($scope["#text/6"], $scope.count)));
 function $setup($scope) {
 	$setup$2($scope["#childScope/0"]);
 	$input$1($scope["#childScope/0"], {
@@ -64,13 +64,13 @@ function $setup($scope) {
 	_var($scope, "#childScope/2", $pattern3);
 	_var($scope, "#childScope/4", $pattern4);
 }
-const $pattern3 = _var_resume("__tests__/template.marko_0_$pattern#10/var", ($scope, $pattern) => {
+const $pattern3 = _var_resume("__tests__/template.marko/var/$pattern#4", ($scope, $pattern) => {
 	$value($scope, $pattern.value);
 	$valueChange3($scope, $pattern.valueChange);
 });
 const $value = /*@__PURE__*/ _const("value", ($scope) => _text($scope["#text/7"], $scope.value));
 const $valueChange3 = /*@__PURE__*/ _const("$valueChange");
-const $pattern4 = _var_resume("__tests__/template.marko_0_$pattern2#13/var", ($scope, $pattern2) => {
+const $pattern4 = _var_resume("__tests__/template.marko/var/$pattern2#5", ($scope, $pattern2) => {
 	$other($scope, $pattern2.value);
 	$valueChange4($scope, $pattern2.valueChange);
 });
@@ -85,7 +85,7 @@ const $step2 = ($scope) => function() {
 const $step = ($scope) => function() {
 	_var_change($scope["#childScope/0"], $scope.count + 1, "count");
 };
-_resumed["__tests__/template.marko_0/step3"] = $step3;
-_resumed["__tests__/template.marko_0/step2"] = $step2;
-_resumed["__tests__/template.marko_0/step"] = $step;
+_resumed["__tests__/template.marko/fn/$step3#2"] = $step3;
+_resumed["__tests__/template.marko/fn/$step2#1"] = $step2;
+_resumed["__tests__/template.marko/fn/$step#0"] = $step;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

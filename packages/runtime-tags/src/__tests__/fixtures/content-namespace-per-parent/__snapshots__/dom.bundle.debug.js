@@ -14,10 +14,10 @@ var svg_and_html_default = /*@__PURE__*/ _template("__tests__/tags/svg-and-html.
 // template.marko
 const $template = "<button>Toggle</button><div></div>";
 const $walks = " b b";
-const $svgandhtml_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<a href=#>Link</a>");
+const $svgandhtml_content = /*@__PURE__*/ _content("__tests__/template.marko/content#2", "<a href=#>Link</a>");
 const $if_content__setup = ($scope) => $input_content($scope["#childScope/0"], $svgandhtml_content($scope));
 const $if = /*@__PURE__*/ _if("#div/1", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $if_content__setup);
-const $show__script = _script("__tests__/template.marko_0_show#2", ($scope) => {
+const $show__script = _script("__tests__/template.marko/effect/show#0", ($scope) => {
 	$scope.show;
 	for (const node of _debug_el_read($scope["#div/1"]).querySelectorAll("a")) {
 		node.setAttribute("ns", node.namespaceURI);
@@ -27,7 +27,7 @@ const $show = /*@__PURE__*/ _let("show/2", ($scope) => {
 	$if($scope, $scope.show ? 0 : 1);
 	$show__script($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

@@ -2,7 +2,7 @@
 const $template$1 = "<span> </span>";
 const $walks$1 = "D l";
 const $setup$1 = ($_) => {};
-const $input_label__script = _script("__tests__/tags/note.marko_0_input_label#3", ($scope) => _lifecycle($scope, {
+const $input_label__script = _script("__tests__/tags/note.marko/effect/input_label#0", ($scope) => _lifecycle($scope, {
 	onMount: function() {
 		console.log("mounted", $scope.input_label);
 	},
@@ -21,11 +21,11 @@ var note_default = /*@__PURE__*/ _template("__tests__/tags/note.marko", $templat
 const $template = "<button>clicks <!></button><!><!>";
 const $walks = " Db%l%c";
 const $placeholder_content2__setup = ($scope) => $input_label($scope["#childScope/0"], "inner placeholder");
-const $placeholder_content2 = _content_resume("__tests__/template.marko_6*content", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D l"), $placeholder_content2__setup);
+const $placeholder_content2 = _content_resume("__tests__/template.marko/content#4", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D l"), $placeholder_content2__setup);
 const $placeholder_content__setup = ($scope) => $input_label($scope["#childScope/0"], "outer placeholder");
-const $placeholder_content = _content_resume("__tests__/template.marko_5*content", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D l"), $placeholder_content__setup);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#3", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D l"), $placeholder_content__setup);
 const $await_content2__clicks__OR__inner = /*@__PURE__*/ _or(3, ($scope) => $input_label($scope["#childScope/0"], `${$scope.inner} ${$scope._._._._.clicks}`));
-const $await_content2__clicks = /*@__PURE__*/ _closure_get("clicks/4", $await_content2__clicks__OR__inner, ($scope) => $scope._._._._, "__tests__/template.marko_4_clicks#0:3/subscribe");
+const $await_content2__clicks = /*@__PURE__*/ _closure_get("clicks/4", $await_content2__clicks__OR__inner, ($scope) => $scope._._._._, "__tests__/template.marko/subscribe/clicks#2");
 const $await_content2__setup = $await_content2__clicks;
 const $await_content2__inner = /*@__PURE__*/ _const("inner", $await_content2__clicks__OR__inner);
 const $await_content2__$params = $await_content2__inner;
@@ -35,7 +35,7 @@ const $try_content2__setup = ($scope) => {
 	$await_content2($scope);
 	$try_content2__await_promise($scope, resolveAfter("inner", 4));
 };
-const $await_content__clicks = /*@__PURE__*/ _closure_get("clicks/4", ($scope) => _text($scope["#text/1"], $scope._._.clicks), ($scope) => $scope._._, "__tests__/template.marko_2_clicks#0:3/subscribe");
+const $await_content__clicks = /*@__PURE__*/ _closure_get("clicks/4", ($scope) => _text($scope["#text/1"], $scope._._.clicks), ($scope) => $scope._._, "__tests__/template.marko/subscribe/clicks#1");
 const $await_content__try = /*@__PURE__*/ _try("#text/2", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content2);
 const $await_content__setup = ($scope) => {
 	$await_content__clicks($scope);
@@ -54,7 +54,7 @@ const $clicks = /*@__PURE__*/ _let("clicks/3", ($scope) => {
 	$clicks__closure($scope);
 });
 const $try = /*@__PURE__*/ _try("#text/2", "<!><!><!>", "b%", $try_content__setup, $placeholder_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$clicks($scope, +$scope.clicks + 1);
 }));
 function $setup($scope) {

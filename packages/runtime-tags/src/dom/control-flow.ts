@@ -390,7 +390,7 @@ export function _try(
   walks?: string | 0,
   setup?: SetupFn | 0,
   placeholderContent?: ReturnType<typeof _content> | 0,
-  catchContent?: ReturnType<typeof _content>,
+  catchContent?: ReturnType<typeof _content> | 1,
 ) {
   if (!MARKO_DEBUG) nodeAccessor = decodeAccessor(nodeAccessor as number);
   const renderer = _content("", template, walks, (branch) => {
@@ -421,52 +421,58 @@ export function enableCatchContent() {
 // Catching destroys the content branch (and its subscriptions) for good: a new
 // promise can't recover the boundary, only re-rendering the `<try>` itself.
 export function renderCatch(scope: Scope, error?: unknown) {
-  const tryWithCatch = catchContentEnabled && findTryWithCatch(scope);
-  if (!tryWithCatch) {
-    throw error;
-  } else {
-    const owner = tryWithCatch[AccessorProp.Owner]!;
-    const placeholderBranch = tryWithCatch[AccessorProp.PlaceholderBranch];
-    const counter = tryWithCatch[AccessorProp.AwaitCounter];
-    if (placeholderBranch) {
-      if (counter) {
-        // Later chunks can add counts after cancellation. Keep reporting pending
-        // so they neither swap in the discarded body nor queue its effects.
-        counter.c = (_?: never) => 1;
-        counter.m = counter.i = 0;
-      }
-      owner[
-        AccessorPrefix.BranchScopes + tryWithCatch[AccessorProp.BranchAccessor]
-      ] = placeholderBranch;
-      destroyBranch(tryWithCatch);
+  if (catchContentEnabled) {
+    let branch = scope[AccessorProp.ClosestBranch];
+    while (branch && !branch[AccessorProp.CatchContent]) {
+      // Errors in a `@placeholder` reach its own `<try>` first.
+      branch =
+        branch[AccessorProp.TryBranch] || branch[AccessorProp.ParentBranch];
     }
-    // Set up with its error before it connects, as any branch is: the creator is
-    // `createAndSetupBranch` with the error as its params value.
-    try {
-      setBranch(
-        owner,
-        tryWithCatch[AccessorProp.BranchAccessor],
-        tryWithCatch[AccessorProp.CatchContent](),
-        ($global, renderer: Renderer, parentScope, parentNode) => {
-          const branch = setupBranch(
-            renderer,
-            createBranch($global, renderer, parentScope, parentNode),
-          );
-          renderer[RendererProp.Params]?.(branch, error);
-          return branch;
-        },
-      );
-    } catch (catchError) {
-      // A throw removes what the `@catch` was replacing, then reaches an outer `<try>`.
-      removeAndDestroyBranch(
-        owner[
-          AccessorPrefix.BranchScopes +
-            tryWithCatch[AccessorProp.BranchAccessor]
-        ],
-      );
-      renderCatch(owner, catchError);
+    if (branch) {
+      if (branch[AccessorProp.PlaceholderBranch]) {
+        if (branch[AccessorProp.AwaitCounter]) {
+          // Later chunks can add counts after cancellation. Keep reporting pending
+          // so they neither swap in the discarded body nor queue its effects.
+          branch[AccessorProp.AwaitCounter].c = (_?: never) => 1;
+          branch[AccessorProp.AwaitCounter].m = branch[
+            AccessorProp.AwaitCounter
+          ].i = 0;
+        }
+        branch[AccessorProp.Owner]![
+          AccessorPrefix.BranchScopes + branch[AccessorProp.BranchAccessor]
+        ] = branch[AccessorProp.PlaceholderBranch];
+        destroyBranch(branch);
+      }
+      // Set up with its error before it connects, as any branch is: the creator is
+      // `createAndSetupBranch` with the error as its params value.
+      try {
+        setBranch(
+          branch[AccessorProp.Owner]!,
+          branch[AccessorProp.BranchAccessor],
+          branch[AccessorProp.CatchContent] !== 1 &&
+            branch[AccessorProp.CatchContent](),
+          ($global, renderer: Renderer, parentScope, parentNode) => {
+            const catchBranch = setupBranch(
+              renderer,
+              createBranch($global, renderer, parentScope, parentNode),
+            );
+            renderer[RendererProp.Params]?.(catchBranch, error);
+            return catchBranch;
+          },
+        );
+      } catch (catchError) {
+        // A throw removes what the `@catch` was replacing, then reaches an outer `<try>`.
+        removeAndDestroyBranch(
+          branch[AccessorProp.Owner]![
+            AccessorPrefix.BranchScopes + branch[AccessorProp.BranchAccessor]
+          ],
+        );
+        renderCatch(branch[AccessorProp.Owner]!, catchError);
+      }
+      return;
     }
   }
+  throw error;
 }
 
 // `ParentBranch` links a branch to its enclosing one (on resume through the serialized
@@ -475,16 +481,6 @@ export function findTryWithPlaceholder(scope: Scope) {
   let branch = scope[AccessorProp.ClosestBranch];
   while (branch && !branch[AccessorProp.PlaceholderContent]) {
     branch = branch[AccessorProp.ParentBranch];
-  }
-  return branch;
-}
-
-// A `@placeholder`'s errors belong to its own `<try>`, which it reaches through `TryBranch`.
-function findTryWithCatch(scope: Scope) {
-  let branch = scope[AccessorProp.ClosestBranch];
-  while (branch && !branch[AccessorProp.CatchContent]) {
-    branch =
-      branch[AccessorProp.TryBranch] || branch[AccessorProp.ParentBranch];
   }
   return branch;
 }

@@ -25,7 +25,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		onLabel: "the-label",
 		onValueChanged: _resume_scoped(function(value) {
 			received = value;
-		}, "__tests__/template.marko_0/onValueChanged", $scope0_id)
+		}, "__tests__/template.marko/fn/$onValueChanged#0", $scope0_id)
 	}, 0, 0, 0);
 	_html(`<div id=tags-api>${_text_mark($scope0_id, "#text/1", received)}</div>`);
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);

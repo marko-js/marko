@@ -3,12 +3,12 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0), $wi__input_label = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_label__closures = new Set();
-	const Outer = { content: _content("__tests__/tags/child.marko_1*content", ({ x }) => {
+	const Outer = { content: _content("__tests__/tags/child.marko/content#0", ({ x }) => {
 		const $scope1_id = _scope_id();
 		const $Outer_content__x__closures = new Set();
 		const $scope1_reason = _scope_reason();
 		_html(`<i>${_text_mark($scope1_id, "#text/0", input.label, $wg__input_label)}</i>`);
-		const Inner = { content: _content("__tests__/tags/child.marko_2*content", ({ p }) => {
+		const Inner = { content: _content("__tests__/tags/child.marko/content#2", ({ p }) => {
 			const $scope2_id = _scope_id();
 			const $scope2_reason = _scope_reason();
 			_html(`<b>${_text_mark($scope2_id, "#text/0", x + p, _write_guard($scope2_reason, 0))}</b>`);
@@ -21,7 +21,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 			x,
 			_: _scope_with_id($scope0_id),
 			"#childScope/1": _existing_scope($childScope)
-		}, "__tests__/tags/child.marko", "1:2", { x: "1:17" }), "__tests__/tags/child.marko_1_input_label#0:3/subscribe", $wg__input_label);
+		}, "__tests__/tags/child.marko", "1:2", { x: "1:17" }), "__tests__/tags/child.marko/subscribe/input_label#1", $wg__input_label);
 	}, $scope0_id) };
 	Outer.content({ x: 1 });
 	$wi__input_label && _scope($scope0_id, { "ClosureScopes:input_label/4": $input_label__closures }, "__tests__/tags/child.marko", 0);
@@ -36,7 +36,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	child_default({ label: n });
 	_html(`<button>inc</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/0": _existing_scope($childScope)

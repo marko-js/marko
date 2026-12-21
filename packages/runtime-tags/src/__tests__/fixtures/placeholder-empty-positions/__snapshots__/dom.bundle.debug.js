@@ -14,7 +14,7 @@ const $a = /*@__PURE__*/ _let("a/6", ($scope) => {
 });
 const $if = /*@__PURE__*/ _if("#text/1", " ", " ", $if_content__setup);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/2", "<!> tail", "%", $for_content__setup);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_attr_input_value_script($scope, "#input/3");
 	_on($scope["#button/5"], "click", function() {
 		$a($scope, "filled");
@@ -27,5 +27,5 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 const $valueChange = ($scope) => (_new_a) => $a($scope, _new_a);
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

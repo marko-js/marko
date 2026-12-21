@@ -15,7 +15,7 @@ const $E_content__setup = ($scope) => {
 	$scope["#childScope/0"]._ = $scope._;
 	$F_content__setup($scope["#childScope/0"]);
 };
-const $F_content__input_x = /*@__PURE__*/ _closure_get("input_x/4", ($scope) => _text($scope["#text/0"], $scope._.input_x), 0, "__tests__/template.marko_1_input_x#0:3/subscribe");
+const $F_content__input_x = /*@__PURE__*/ _closure_get("input_x/4", ($scope) => _text($scope["#text/0"], $scope._.input_x), 0, "__tests__/template.marko/subscribe/input_x#1");
 const $F_content__setup = $F_content__input_x;
 function $setup($scope) {
 	$scope["#childScope/0"]._ = $scope;

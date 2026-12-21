@@ -3,7 +3,7 @@ const $template = "<button id=toggle>Toggle</button><button id=cleanup>Cleanup</
 const $walks = " b b%c";
 const $if = /*@__PURE__*/ _if("#text/2", "<div>Hello</div>");
 const $hide = /*@__PURE__*/ _let("hide/3", ($scope) => $if($scope, !$scope.hide ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	onAbort($scope, 0, () => {
 		console.log("cleaned up");
 	});

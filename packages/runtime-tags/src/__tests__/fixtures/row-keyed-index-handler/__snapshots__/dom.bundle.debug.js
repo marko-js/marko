@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<!><!><p> </p>";
 const $walks = "b%bD l";
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope._, $scope._.count + (($scope.i + 1) * 100 + $scope.item_v));
 }));
 const $for_content__setup = ($scope) => {

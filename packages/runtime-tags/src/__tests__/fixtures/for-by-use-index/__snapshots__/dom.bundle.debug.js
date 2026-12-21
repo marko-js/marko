@@ -3,7 +3,7 @@ const $template = "<div></div><!><!>";
 const $walks = " b%c";
 const $if_content__last = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => _text($scope["#text/0"], $scope._.last));
 const $if_content__setup = $if_content__last;
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$messages($scope._, $scope._.messages.toSpliced($scope.index, 1));
 	$last($scope._, $scope.index);
 }));

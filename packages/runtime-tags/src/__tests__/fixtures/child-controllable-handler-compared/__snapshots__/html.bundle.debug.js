@@ -8,8 +8,8 @@ var counter_default = _template("__tests__/tags/counter/index.marko", (input) =>
 			const $scope1_id = _scope_id();
 			let count = 0;
 			_html(`<span>Seen ${_text_mark($scope1_id, "#text/0", count, 2)}</span><button class=add>+</button>${_el_mark($scope1_id, "#button/1")}`);
-			_script($scope1_id, "__tests__/tags/counter/index.marko_1_input_onCount#0:4");
-			_script($scope1_id, "__tests__/tags/counter/index.marko_1");
+			_script($scope1_id, "__tests__/tags/counter/index.marko/effect/input_onCount#1");
+			_script($scope1_id, "__tests__/tags/counter/index.marko/effect#2");
 			_scope($scope1_id, {
 				count,
 				"TagVariableChange:count": input.onCount || void 0
@@ -21,7 +21,7 @@ var counter_default = _template("__tests__/tags/counter/index.marko", (input) =>
 		}
 	}, $scope0_id, "#text/0");
 	_html(`<button class=toggle>t</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/counter/index.marko_0");
+	_script($scope0_id, "__tests__/tags/counter/index.marko/effect#0");
 	_scope($scope0_id, {
 		input_onCount: input.onCount,
 		open
@@ -38,7 +38,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let last = 0;
 	const onCount = _resume_scoped((next) => {
 		last = next;
-	}, "__tests__/template.marko_0/onCount", $scope0_id);
+	}, "__tests__/template.marko/fn/$onCount#0", $scope0_id);
 	_html(`<main><h1>${_text_mark($scope0_id, "#text/0", input.title, _write_guard($scope0_reason, 0))}</h1><p>Last ${_text_mark($scope0_id, "#text/1", last, 2)}</p><pre id=log></pre>`);
 	_if(() => {
 		if (input.show) {

@@ -3,7 +3,7 @@ var grand_child_default = _template("__tests__/grand-child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<button>press</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/grand-child.marko_0_input_onPress#3");
+	_script($scope0_id, "__tests__/grand-child.marko/effect/input_onPress#0");
 	_scope($scope0_id, { input_onPress: input.onPress }, "__tests__/grand-child.marko", 0, { input_onPress: ["input.onPress"] });
 });
 
@@ -12,7 +12,7 @@ const $GrandChild_withLoadAssets = withLoadAssets(() => grand_child_default, "__
 function $onPress() {
 	console.log("pressed");
 }
-_resume("__tests__/child.marko_0/onPress", $onPress);
+_resume("__tests__/child.marko/fn/$onPress#0", $onPress);
 var child_default = _template("__tests__/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();

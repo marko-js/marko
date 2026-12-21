@@ -9,8 +9,8 @@
       "brotli": 79
     },
     "child.mjs": {
-      "min": 1170,
-      "brotli": 653
+      "min": 1148,
+      "brotli": 648
     },
     "log-effect.mjs": {
       "min": 144,

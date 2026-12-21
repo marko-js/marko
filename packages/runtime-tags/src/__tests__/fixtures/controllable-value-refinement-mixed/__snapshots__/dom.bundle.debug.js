@@ -17,7 +17,7 @@ const $value = /*@__PURE__*/ _let("value/6", ($scope) => {
 });
 const $valueChange5 = /*@__PURE__*/ _const("$valueChange2", $value__OR__$valueChange2);
 const $valueChange6 = /*@__PURE__*/ _const("$valueChange", $value__OR__$valueChange);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => {
 	_attr_input_value_script($scope, "#input/0");
 	_attr_input_value_script($scope, "#input/1");
 	_attr_input_value_script($scope, "#input/2");
@@ -31,6 +31,6 @@ function $setup($scope) {
 }
 const $valueChange3 = ($scope) => (_new_value) => $value($scope, _new_value);
 const $valueChange4 = ($scope) => (_new_value) => $value($scope, parseInt(_new_value));
-_resumed["__tests__/template.marko_0/valueChange3"] = $valueChange3;
-_resumed["__tests__/template.marko_0/valueChange4"] = $valueChange4;
+_resumed["__tests__/template.marko/fn/$valueChange3#0"] = $valueChange3;
+_resumed["__tests__/template.marko/fn/$valueChange4#1"] = $valueChange4;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

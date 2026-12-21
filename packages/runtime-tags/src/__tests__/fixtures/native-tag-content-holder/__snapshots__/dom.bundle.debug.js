@@ -18,8 +18,8 @@ var row_default = /*@__PURE__*/ _template("__tests__/tags/row.marko", $template$
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<div></div>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)($walks$1);
-const $header_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "Header");
-const $Label_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "Label");
+const $header_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "Header");
+const $Label_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "Label");
 const $Label = ($scope, Label) => _attr_content($scope, "#div/0", Label);
 function $setup($scope) {
 	$input_header($scope["#childScope/1"], attrTag({ content: $header_content($scope) }));

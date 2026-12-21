@@ -13,7 +13,7 @@ const $for_content__setup = ($scope) => {
 const $for_content__i = /*@__PURE__*/ _const("i", $for_content__v__OR__i);
 const $for_content__$params = $for_content__i;
 const $D_content__input_p1__OR__q = /*@__PURE__*/ _or(4, ($scope) => _text($scope["#text/0"], $scope._.input_p1 + $scope.q));
-const $D_content__input_p = /*@__PURE__*/ _closure_get("input_p1/5", $D_content__input_p1__OR__q, 0, "__tests__/template.marko_1_input_p1#0:3/subscribe");
+const $D_content__input_p = /*@__PURE__*/ _closure_get("input_p1/5", $D_content__input_p1__OR__q, 0, "__tests__/template.marko/subscribe/input_p1#2");
 const $D_content__setup = $D_content__input_p;
 const $D_content__q = /*@__PURE__*/ _const("q", $D_content__input_p1__OR__q);
 const $D_content__$params = ($scope, $params2) => $D_content__$temp($scope, $params2[0]);
@@ -25,7 +25,7 @@ function $setup($scope) {
 	$for($scope, [[1, 2]]);
 }
 const $input_p__closure = /*@__PURE__*/ _closure($D_content__input_p);
-const $input_p__script = _script("__tests__/template.marko_0_input_p1#3", ($scope) => {
+const $input_p__script = _script("__tests__/template.marko/effect/input_p1#0", ($scope) => {
 	console.log($scope.input_p1);
 	$v($scope, 9);
 });

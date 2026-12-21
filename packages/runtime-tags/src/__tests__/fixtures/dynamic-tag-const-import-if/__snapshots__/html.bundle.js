@@ -19,6 +19,6 @@ var template_default = _template("a", (input) => {
 	let show = false;
 	_html(`<button id=show>show</button>${_el_mark($scope0_id, "a")}`);
 	_if(() => {}, $scope0_id, "b");
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { c: show });
 }, 1);

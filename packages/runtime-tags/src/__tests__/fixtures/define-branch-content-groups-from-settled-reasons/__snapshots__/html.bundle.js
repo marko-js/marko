@@ -4,7 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_a__closures = /* @__PURE__ */ new Set();
 	const $input_b__closures = /* @__PURE__ */ new Set();
-	const Box = { content: _content("a0", ({ open, content }) => {
+	const Box = { content: _content("a3", ({ open, content }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_if(() => {
@@ -21,7 +21,7 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	Box.content({
 		open: input.open,
-		content: _content_resume("a3", () => {
+		content: _content_resume("a0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`${_text_mark($scope1_id, "a", input.a, $wg__input_a * 2)} ${_text_mark($scope1_id, "b", input.b, $wg__input_b * 2)}`);

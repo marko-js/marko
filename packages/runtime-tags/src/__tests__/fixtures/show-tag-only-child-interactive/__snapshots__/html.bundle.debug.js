@@ -8,7 +8,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_show_start(open, 0);
 	_html(`<button id=inc>count ${_text_mark($scope0_id, "#text/3", n, 2)}</button>${_el_mark($scope0_id, "#button/2")}`);
 	_show_end($scope0_id, "#div/1", open, 1, 1, "</div>", 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		open,
 		n

@@ -19,7 +19,7 @@ const $b = /*@__PURE__*/ _let("b/5", ($scope) => {
 });
 const $input_x = $b;
 const $c2 = /*@__PURE__*/ _const("c");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#3", ($scope) => _on($scope["#button/1"], "click", function() {
 	console.log($scope.a.v, $scope.a.self() === $scope.a, $scope.c.self() === $scope.c, $scope.v, $scope.self() === $scope.self);
 }));
 function $setup($scope) {
@@ -35,7 +35,7 @@ const $input = ($scope, input) => $input_x($scope, input.x);
 const $a = ($scope) => () => $scope.a;
 const $vSelf = ($scope) => () => $scope.self;
 const $c = ($scope) => () => $scope.c;
-_resumed["__tests__/template.marko_0/a"] = $a;
-_resumed["__tests__/template.marko_0/vSelf"] = $vSelf;
-_resumed["__tests__/template.marko_0/c"] = $c;
+_resumed["__tests__/template.marko/fn/$a#0"] = $a;
+_resumed["__tests__/template.marko/fn/$vSelf#2"] = $vSelf;
+_resumed["__tests__/template.marko/fn/$c#1"] = $c;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

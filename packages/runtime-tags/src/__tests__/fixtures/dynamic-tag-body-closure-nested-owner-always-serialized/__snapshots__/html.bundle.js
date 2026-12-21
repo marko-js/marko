@@ -23,13 +23,13 @@ var heading_default = _template("c", (input) => {
 			const $scope1_id = _scope_id();
 			$input_depth__closures ||= /* @__PURE__ */ new Set();
 			_html(`<button id=inc>${_text_mark($scope1_id, "b", count)}</button>${_el_mark($scope1_id, "a")}`);
-			_dynamic_tag($scope1_id, "c", input.type, {}, _content_resume("c0", () => {
+			_dynamic_tag($scope1_id, "c", input.type, {}, _content_resume("c1", () => {
 				const $scope2_id = _scope_id();
 				_scope_reason();
 				_html(`depth ${_text_mark($scope2_id, "a", input.depth, $wg__input_depth * 2)}`);
-				_write_if($scope0_reason, 1) && _subscribe($wi__input_depth && $input_depth__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c1", $wg__input_depth);
+				_write_if($scope0_reason, 1) && _subscribe($wi__input_depth && $input_depth__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "c2", $wg__input_depth);
 			}, $scope1_id, ($scope) => [{ f: input.depth }, { _: $scope($scope0_id) }]), 0, _write_guard($scope0_reason, 3));
-			_script($scope1_id, "c2");
+			_script($scope1_id, "c0");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}

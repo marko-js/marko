@@ -26,7 +26,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, 
 const $template = "<span> </span>";
 const $walks = "D l";
 const $input_value = ($scope, input_value) => _text($scope["#text/0"], input_value);
-const $setup__script = _script("__tests__/grand-child.marko_0", ($scope) => console.log("loaded"));
+const $setup__script = _script("__tests__/grand-child.marko/effect#0", ($scope) => console.log("loaded"));
 const $setup = $setup__script;
 const $input = ($scope, input) => $input_value($scope, input.value);
 var grand_child_default = /*@__PURE__*/ _template("__tests__/grand-child.marko", $template, "D l", $setup, $input);

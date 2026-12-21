@@ -21,20 +21,20 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_html(`<span>${_text_mark($scope6_id, "#text/0", b, $wg__input_b)}</span>`);
 				$wi__input_b && _scope($scope6_id, {}, "__tests__/template.marko", "7:8");
 			}, $wg__input_b);
-			$wi__input_b && _subscribe($input_b__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:6"), "__tests__/template.marko_2_input_b#0:4/subscribe", 0);
+			$wi__input_b && _subscribe($input_b__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:6"), "__tests__/template.marko/subscribe/input_b#1", 0);
 			$wi__input_b && _resume_branch($scope2_id);
 		}, () => {
 			_scope_reason();
 			const $scope5_id = _scope_id();
 			_html("<i>inner</i>");
-		}, void 0, "__tests__/template.marko_5*content");
-		$wi__input_a__OR__input_b && _subscribe($wi__input_a && $input_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:4"), "__tests__/template.marko_1_input_a#0:3/subscribe", 0);
+		}, void 0, "__tests__/template.marko/content#3");
+		$wi__input_a__OR__input_b && _subscribe($wi__input_a && $input_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:4"), "__tests__/template.marko/subscribe/input_a#0", 0);
 		$wi__input_a__OR__input_b && $wg__input_a && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("<i>outer</i>");
-	}, void 0, "__tests__/template.marko_3*content");
+	}, void 0, "__tests__/template.marko/content#2");
 	_html("</main>");
 	$wi__input_a__OR__input_b && _scope($scope0_id, {
 		"ClosureScopes:input_b/6": $wi__input_b && $input_b__closures,

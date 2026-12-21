@@ -1,6 +1,6 @@
 // tags/show-await.marko
 const $await_content__$params = /* @__PURE__ */ _const(3, ($scope) => {
-	_style_rule_item($scope.a, "--M_b0", $scope.d);
+	_style_rule_item($scope.a, "--M_b", $scope.d);
 	_text($scope.b, $scope.d);
 });
 const $await_promise = /*@__PURE__*/ _await_promise(0, $await_content__$params);

@@ -38,6 +38,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_show_start(open, 0);
 	_html("<span>show state</span>");
 	_show_end($scope0_id, "#text/6", open, 1, 0, 0, 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { open }, "__tests__/template.marko", 0, { open: "1:6" });
 }, 1);

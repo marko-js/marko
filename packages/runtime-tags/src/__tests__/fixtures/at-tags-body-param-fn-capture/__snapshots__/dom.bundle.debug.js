@@ -2,7 +2,7 @@
 const $template$2 = "<output></output>";
 const $walks$2 = " b";
 const $setup$2 = ($_) => {};
-const $get__script = _script("__tests__/tags/reader.marko_0_get#3", ($scope) => _debug_el_read($scope["#output/0"]).textContent = $scope.get());
+const $get__script = _script("__tests__/tags/reader.marko/effect/get#0", ($scope) => _debug_el_read($scope["#output/0"]).textContent = $scope.get());
 const $get$1 = /*@__PURE__*/ _const("get", $get__script);
 const $input$2 = ($scope, input) => $get$1($scope, input.get);
 var reader_default = /*@__PURE__*/ _template("__tests__/tags/reader.marko", $template$2, " b", 0, $input$2);
@@ -26,7 +26,7 @@ const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
 const $then_content__x = /*@__PURE__*/ _const("x", ($scope) => $get$1($scope["#childScope/0"], $get($scope)));
 const $then_content__$params = ($scope, $params2) => $then_content__x($scope, $params2[0].x);
-const $then_content = _content_resume("__tests__/template.marko_1*content", $template$2, /*@__PURE__*/ ((_w0) => `/${_w0}&`)(" b"), 0, $then_content__$params);
+const $then_content = _content_resume("__tests__/template.marko/content#1", $template$2, /*@__PURE__*/ ((_w0) => `/${_w0}&`)(" b"), 0, $then_content__$params);
 function $setup($scope) {
 	$input_then($scope["#childScope/0"], attrTag({ content: $then_content($scope) }));
 }
@@ -35,5 +35,5 @@ const $input = ($scope, input) => $input_v($scope, input.v);
 const $get = ($scope) => function() {
 	return $scope.x;
 };
-_resumed["__tests__/template.marko_1/get"] = $get;
+_resumed["__tests__/template.marko/fn/$get#0"] = $get;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

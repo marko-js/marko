@@ -9,7 +9,7 @@ var echo_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_show = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Foo = { content: _content("a7", (input) => {
+	const Foo = { content: _content("a10", (input) => {
 		_scope_id();
 		_scope_reason();
 		return input;
@@ -34,7 +34,7 @@ var template_default = _template("a", (input) => {
 		v: b,
 		item: $item
 	});
-	$wi__input_show && _var($scope0_id, "h", $childScope, "a8");
+	$wi__input_show && _var($scope0_id, "h", $childScope, "a7");
 	let arg = echo_default({
 		v: b,
 		self: _resume_scoped(() => arg, "a4", $scope0_id)
@@ -48,9 +48,9 @@ var template_default = _template("a", (input) => {
 		v: b,
 		self: _resume_scoped(() => dyn, "a6", $scope0_id)
 	});
-	_var($scope0_id, "n", $inputshowEchonull_scope, "a9");
+	_var($scope0_id, "n", $inputshowEchonull_scope, "a8");
 	_html(`<p>${_escape(b)}</p><button>log</button>${_el_mark($scope0_id, "p")}`);
-	_script($scope0_id, "a10");
+	_script($scope0_id, "a9");
 	_scope($scope0_id, {
 		u: $wi__input_show && b,
 		w: attr,

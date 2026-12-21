@@ -4,7 +4,7 @@ var counter_default = _template("__tests__/counter.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let n = 0;
 	_html(`<button class=counter>count:${_text_mark($scope0_id, "#text/1", n, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/counter.marko_0");
+	_script($scope0_id, "__tests__/counter.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/counter.marko", 0, { n: "1:6" });
 });
 

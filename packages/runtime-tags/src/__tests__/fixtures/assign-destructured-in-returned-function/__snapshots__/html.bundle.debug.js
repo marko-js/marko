@@ -17,12 +17,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				({x: [d]} = { x: [4] });
 			})();
 			_html(`<button class=set>set</button>${_el_mark($scope1_id, "#button/0")}`);
-			_script($scope1_id, "__tests__/template.marko_1_set#1");
+			_script($scope1_id, "__tests__/template.marko/effect/set#1");
 			_scope($scope1_id, { set }, "__tests__/template.marko", "7:2", { set: "8:10" });
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, 1, 0, 0, 1);
 	_html(`<div>${_text_mark($scope0_id, "#text/2", a)} ${_text_mark($scope0_id, "#text/3", b, 2)} ${_text_mark($scope0_id, "#text/4", c, 2)} ${_text_mark($scope0_id, "#text/5", d, 2)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

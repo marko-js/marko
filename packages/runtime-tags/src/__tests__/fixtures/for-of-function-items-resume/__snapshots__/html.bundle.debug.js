@@ -5,8 +5,8 @@ function $of2() {
 function $of() {
 	return "a";
 }
-_resume("__tests__/template.marko_0/of2", $of2);
-_resume("__tests__/template.marko_0/of", $of);
+_resume("__tests__/template.marko/fn/$of2#1", $of2);
+_resume("__tests__/template.marko/fn/$of#0", $of);
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	forOf([$of, $of2], (fn) => {
 		const $scope1_id = _scope_id();
 		_html(`<button>x</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#2");
 		_scope($scope1_id, {
 			fn,
 			_: _scope_with_id($scope0_id)

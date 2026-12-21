@@ -23,7 +23,7 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("loading inner...");
-			}, void 0, "a2");
+			}, void 0, "a3");
 			_scope($scope2_id, {});
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
@@ -31,7 +31,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("loading outer...");
-	}, void 0, "a3");
+	}, void 0, "a2");
 	_scope($scope0_id, {
 		b: changes,
 		c: $changes__closures

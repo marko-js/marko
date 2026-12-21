@@ -35,12 +35,12 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("loading");
-		}, void 0, "a1");
+		}, void 0, "a2");
 	}, void 0, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
-		_script($scope2_id, "a0", 0);
-	}, 0, "a2");
+		_script($scope2_id, "a1", 0);
+	}, 0, "a0");
 	_await($scope0_id, "b", resolveAfter("v", 1), (v) => {
 		const $scope6_id = _scope_id();
 		_dynamic_tag($scope6_id, "a", _marko_template, {}, 0, 0, 0);

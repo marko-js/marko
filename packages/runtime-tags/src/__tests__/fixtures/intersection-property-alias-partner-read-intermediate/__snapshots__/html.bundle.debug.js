@@ -12,7 +12,7 @@ var row_default = _template("__tests__/tags/row.marko", (input) => {
 	const item = feed(input.inc, sfx);
 	const upper = item.status.toUpperCase();
 	_html(`<span${_attr_class([upper, input.inc.pending && "pending"])}></span>${_el_mark($scope0_id, "#span/0", $wg__input_inc)}`);
-	_script($scope0_id, "__tests__/tags/row.marko_0_item_status#8", $wg__input_inc);
+	_script($scope0_id, "__tests__/tags/row.marko/effect/item_status#0", $wg__input_inc);
 	_scope($scope0_id, {
 		input_inc_pending: $wi__input_inc && input.inc?.pending,
 		sfx: $wi__input_inc && sfx,
@@ -35,6 +35,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(10);
 	const $childScope = _peek_scope_id();
 	row_default({ inc });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", 0);
 }, 1);

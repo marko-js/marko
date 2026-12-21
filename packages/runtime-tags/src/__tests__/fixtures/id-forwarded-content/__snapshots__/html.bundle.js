@@ -22,11 +22,11 @@ var forward_body_default = _template("d", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = /* @__PURE__ */ new Set();
-	forward_default({ content: _content("d1", () => {
+	forward_default({ content: _content("d0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_dynamic_tag($scope1_id, "a", input.content, {}, 0, 0, $wg__input_content);
-		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "d0", $wg__input_content);
+		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "d1", $wg__input_content);
 	}, $scope0_id) });
 	$wi__input_content && _scope($scope0_id, { e: $input_content__closures });
 });
@@ -46,11 +46,11 @@ var forward_define_default = _template("e", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = /* @__PURE__ */ new Set();
-	({ content: _content("e0", ({ content }) => {
+	({ content: _content("e2", ({ content }) => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		_dynamic_tag($scope2_id, "a", content, {}, 0, 0, 0);
-	}, $scope0_id) }).content({ content: _content("e2", () => {
+	}, $scope0_id) }).content({ content: _content("e0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_dynamic_tag($scope1_id, "a", input.content, {}, 0, 0, $wg__input_content);

@@ -5,12 +5,12 @@ var template_default = _template("a", (input) => {
 	_if(() => {
 		{
 			const $scope1_id = _scope_id();
-			_script($scope1_id, "a0", 0);
+			_script($scope1_id, "a1", 0);
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "a");
 	_html(`<button id=toggle>Toggle</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {});
 }, 1);

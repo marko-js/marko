@@ -16,7 +16,7 @@ function $setup($scope) {
 const $input_count = ($scope, input_count) => _text($scope["#text/0"], input_count);
 const $input = ($scope, input) => $input_count($scope, input.count);
 const $valueChange = ($scope) => (_new_value) => $value($scope, _new_value);
-_resumed["__tests__/child.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/child.marko/fn/$valueChange#0"] = $valueChange;
 var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, $walks, $setup, $input);
 
 // grand-child.marko
@@ -26,7 +26,7 @@ const $value = /*@__PURE__*/ _let_change("value/7", ($scope) => _text($scope["#t
 const $input_value__OR__input_valueChange = /*@__PURE__*/ _or(6, ($scope) => $value($scope, $scope.input_value, $scope.input_valueChange));
 const $input_value = /*@__PURE__*/ _const("input_value", $input_value__OR__input_valueChange);
 const $input_valueChange = /*@__PURE__*/ _const("input_valueChange", $input_value__OR__input_valueChange);
-const $setup__script = _script("__tests__/grand-child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/grand-child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$value($scope, +$scope.value + 1);
 }));
 const $setup = $setup__script;
@@ -45,7 +45,7 @@ const $count = /*@__PURE__*/ _let("count/4", ($scope) => {
 	_text($scope["#text/1"], $scope.count);
 	$load_Child_tag_input_count($scope["#childScope/3"], $scope.count);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

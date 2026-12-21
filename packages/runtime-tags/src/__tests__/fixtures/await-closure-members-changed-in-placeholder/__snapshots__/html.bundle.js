@@ -15,15 +15,15 @@ var template_default = _template("a", (input) => {
 		_await($scope1_id, "a", resolveAfter(0, 1), () => {
 			const $scope2_id = _scope_id();
 			_html(`<span>${_text_mark($scope2_id, "a", value.a + value.b)}</span>`);
-			_subscribe($value_b__closures, _subscribe($value_a__closures, _scope($scope2_id, {}), "a0"), "a1");
+			_subscribe($value_b__closures, _subscribe($value_a__closures, _scope($scope2_id, {}), "a1"), "a2");
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading...");
-	}, void 0, "a2");
-	_script($scope0_id, "a3");
+	}, void 0, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: value?.a,
 		f: $value_a__closures,

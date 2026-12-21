@@ -12,15 +12,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_await($scope1_id, "#text/0", data, (d) => {
 			const $scope2_id = _scope_id();
 			_html(`<p>${_text_mark($scope2_id, "#text/0", input.foo, _write_guard($scope0_reason, 0))}</p><button>${_text_mark($scope2_id, "#text/2", count)}</button>${_el_mark($scope2_id, "#button/1")}`);
-			_script($scope2_id, "__tests__/template.marko_2");
-			_subscribe($count__closures, _subscribe($wi__input_foo && $input_foo__closures, _scope($scope2_id, {}, "__tests__/template.marko", "7:4"), "__tests__/template.marko_2_input_foo#0:3/subscribe"), "__tests__/template.marko_2_count#0:4/subscribe");
+			_script($scope2_id, "__tests__/template.marko/effect#0");
+			_subscribe($count__closures, _subscribe($wi__input_foo && $input_foo__closures, _scope($scope2_id, {}, "__tests__/template.marko", "7:4"), "__tests__/template.marko/subscribe/input_foo#1"), "__tests__/template.marko/subscribe/count#2");
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2");
 	}, () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("Loading");
-	}, void 0, "__tests__/template.marko_3*content");
+	}, void 0, "__tests__/template.marko/content#3");
 	_scope($scope0_id, {
 		count,
 		"ClosureScopes:input_foo/5": $wi__input_foo && $input_foo__closures,

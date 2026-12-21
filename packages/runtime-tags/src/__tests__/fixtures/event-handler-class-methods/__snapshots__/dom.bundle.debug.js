@@ -7,10 +7,10 @@ var Helper = class Helper {
 	}
 };
 const $obj2 = ($scope, obj) => $obj_go($scope, obj.go);
-const $obj_go__script = _script("__tests__/template.marko_0_obj_go#5", ($scope) => _on($scope["#button/2"], "click", $scope.obj_go));
+const $obj_go__script = _script("__tests__/template.marko/effect/obj_go#2", ($scope) => _on($scope["#button/2"], "click", $scope.obj_go));
 const $obj_go = /*@__PURE__*/ _const("obj_go", $obj_go__script);
 const $n = /*@__PURE__*/ _let("n/6", ($scope) => _text($scope["#text/1"], $scope.n));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/0"], "click", Helper.go);
 	_on($scope["#button/3"], "click", function() {
 		$n($scope, +$scope.n + 1);
@@ -22,5 +22,5 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 function $obj() {}
-_resumed["__tests__/template.marko_0/obj"] = $obj;
+_resumed["__tests__/template.marko/fn/$obj#0"] = $obj;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

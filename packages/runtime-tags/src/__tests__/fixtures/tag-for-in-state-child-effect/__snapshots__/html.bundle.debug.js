@@ -29,7 +29,7 @@ var shape_default = _template("__tests__/tags/shape.marko", (input) => {
 				_subscribe($s__closures, _subscribe($wi__input_b && $input_b__closures, _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
 					"#childScope/0": _existing_scope($childScope)
-				}, "__tests__/tags/shape.marko", "1:36"), "__tests__/tags/shape.marko_2_input_b#0:6/subscribe", 0), "__tests__/tags/shape.marko_2_s#0:7/subscribe", 0);
+				}, "__tests__/tags/shape.marko", "1:36"), "__tests__/tags/shape.marko/subscribe/input_b#2", 0), "__tests__/tags/shape.marko/subscribe/s#3", 0);
 				_resume_branch($scope2_id);
 				return 0;
 			}
@@ -44,8 +44,8 @@ var shape_default = _template("__tests__/tags/shape.marko", (input) => {
 		});
 	}, 0, $scope0_id, "#text/0", $wg__input_obj__OR__input_sel, _write_guard($scope0_reason, 1));
 	_html(`<button></button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/shape.marko_0");
-	_script($scope0_id, "__tests__/tags/shape.marko_0_input_b#6");
+	_script($scope0_id, "__tests__/tags/shape.marko/effect/input_b#0");
+	_script($scope0_id, "__tests__/tags/shape.marko/effect#1");
 	_scope($scope0_id, {
 		input_sel: _write_if($scope0_reason, 1) && input.sel,
 		input_b: input.b,

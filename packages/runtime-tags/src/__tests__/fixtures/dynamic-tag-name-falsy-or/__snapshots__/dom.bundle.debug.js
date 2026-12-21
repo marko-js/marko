@@ -11,19 +11,19 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!><!><!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b%b%b/${_w0}&b`)("b%c");
-const $Wrap_content = /*@__PURE__*/ _content("__tests__/template.marko_3*content", "<em>wrapped</em>");
-const $section_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko_2_count#0:3/subscribe");
+const $Wrap_content = /*@__PURE__*/ _content("__tests__/template.marko/content#5", "<em>wrapped</em>");
+const $section_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/0"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#4");
 const $section_content__setup = $section_content__count;
-const $section_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<span> </span>", "D ", $section_content__setup);
-const $falseChild_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/1"], $scope._.count), 0, "__tests__/template.marko_1_count#0:3/subscribe");
-const $falseChild_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $section_content = /*@__PURE__*/ _content("__tests__/template.marko/content#3", "<span> </span>", "D ", $section_content__setup);
+const $falseChild_content__count = /*@__PURE__*/ _closure_get("count/4", ($scope) => _text($scope["#text/1"], $scope._.count), 0, "__tests__/template.marko/subscribe/count#2");
+const $falseChild_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope._, +$scope._.count + 1);
 }));
 const $falseChild_content__setup = ($scope) => {
 	$falseChild_content__count($scope);
 	$falseChild_content__setup__script($scope);
 };
-const $falseChild_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<button> </button>", " D ", $falseChild_content__setup);
+const $falseChild_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<button> </button>", " D ", $falseChild_content__setup);
 const $count__closure = /*@__PURE__*/ _closure($falseChild_content__count, $section_content__count);
 const $count = /*@__PURE__*/ _let("count/3", $count__closure);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $falseChild_content);

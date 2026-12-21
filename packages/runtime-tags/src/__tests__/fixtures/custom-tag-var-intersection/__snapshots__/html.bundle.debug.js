@@ -5,7 +5,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	let x = 0;
 	_html(`<button class=inc>${_text_mark($scope0_id, "#text/1", x)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	const $return = x + input.extra;
-	_script($scope0_id, "__tests__/tags/child.marko_0");
+	_script($scope0_id, "__tests__/tags/child.marko/effect#0");
 	_scope($scope0_id, {
 		input_extra: input.extra,
 		x
@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let name = "Marko";
 	const $childScope = _peek_scope_id();
 	let data = child_default({ extra: 1 });
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_data#4/var");
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/data#0");
 	const message = `${name} ${data}`;
 	_html(`<div>${_text_mark($scope0_id, "#text/2", message)}</div>`);
 	_scope($scope0_id, {

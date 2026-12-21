@@ -13,7 +13,7 @@ var press_default = _template("__tests__/tags/press.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let label = "quiet";
 	_html(`<button>press</button>${_el_mark($scope0_id, "#button/0")}<div>${_text_mark($scope0_id, "#text/1", label)}</div>`);
-	_script($scope0_id, "__tests__/tags/press.marko_0");
+	_script($scope0_id, "__tests__/tags/press.marko/effect#0");
 	_scope($scope0_id, {
 		input,
 		label
@@ -24,7 +24,7 @@ var press_default = _template("__tests__/tags/press.marko", (input) => {
 });
 
 // template.marko
-_resume("__tests__/tags/handlers.marko_0/export/shout", shout);
+_resume("__tests__/tags/handlers.marko/export/shout#0", shout);
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();

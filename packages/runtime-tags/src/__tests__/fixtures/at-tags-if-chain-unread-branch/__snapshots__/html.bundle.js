@@ -18,14 +18,14 @@ var template_default = _template("a", (input) => {
 	_html(`<button id=toggle>toggle</button>${_el_mark($scope0_id, "a")}`);
 	_set_scope_reason(2);
 	let $item;
-	$item = attrTag({ content: _content("a0", () => {
+	$item = attrTag({ content: _content("a1", () => {
 		_scope_reason();
 		_scope_id();
 		_html("A");
 	}, $scope0_id) });
 	const $childScope = _peek_scope_id();
 	child_default({ item: $item });
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: mode,
 		b: _existing_scope($childScope)

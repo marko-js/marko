@@ -10,11 +10,11 @@ const $content = (input) => {
 			const $childScope = _peek_scope_id();
 			$content({
 				depth: input.depth - 1,
-				content: _content_resume("b1", () => {
+				content: _content_resume("b0", () => {
 					_scope_reason();
 					const $scope2_id = _scope_id();
 					_dynamic_tag($scope2_id, "a", input.content, {}, 0, 0, $wg__input_content);
-					$wi__input_depth__OR__input_content && _subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", $wg__input_content);
+					$wi__input_depth__OR__input_content && _subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", $wg__input_content);
 				}, $scope1_id)
 			});
 			$wi__input_depth__OR__input_content && _scope($scope1_id, {
@@ -49,11 +49,11 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`${_text_mark($scope1_id, "a", n, 2)}!`);
-			_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0");
+			_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
 		}, $scope0_id)
 	});
 	_html(`</div><button>inc</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: n,
 		d: $n__closures

@@ -18,7 +18,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	child_default({
 		value: "Hi",
-		content: _content("__tests__/template.marko_1*content", (x) => {
+		content: _content("__tests__/template.marko/content#0", (x) => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(_text_mark($scope1_id, "#text/0", x, _write_guard($scope1_reason, 0) * 2));

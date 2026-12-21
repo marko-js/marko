@@ -4,7 +4,7 @@ var tags_inner_default = _template("__tests__/components/tags-inner.marko", (inp
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<button>keep</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/components/tags-inner.marko_0");
+	_script($scope0_id, "__tests__/components/tags-inner.marko/effect#0");
 	_scope($scope0_id, { input }, "__tests__/components/tags-inner.marko", 0, { input: 0 });
 });
 
@@ -26,7 +26,7 @@ var tags_child_default = _template("__tests__/components/tags-child.marko", (inp
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<button>press</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/components/tags-child.marko_0");
+	_script($scope0_id, "__tests__/components/tags-child.marko/effect#0");
 	_scope($scope0_id, { getRef: input.getRef }, "__tests__/components/tags-child.marko", 0, { getRef: "2:10" });
 });
 
@@ -48,11 +48,11 @@ s("__tests__/components/class-static.marko", _marko_template);
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const el = _el($scope0_id, "__tests__/template.marko_0_#div#1");
+	const el = _el($scope0_id, "__tests__/template.marko/getter/el#0");
 	_dynamic_tag($scope0_id, "#text/0", _marko_template, {}, 0, 0, 0);
 	_html(`<div></div>${_el_mark($scope0_id, "#div/1")}`);
 	_dynamic_tag($scope0_id, "#text/2", input.useClass ? _marko_template$1 : tags_child_default, { getRef: _resume_scoped(function() {
 		return el;
-	}, "__tests__/template.marko_0/getRef", $scope0_id) }, 0, 0, _write_guard($scope0_reason, 0));
+	}, "__tests__/template.marko/fn/$getRef#1", $scope0_id) }, 0, 0, _write_guard($scope0_reason, 0));
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

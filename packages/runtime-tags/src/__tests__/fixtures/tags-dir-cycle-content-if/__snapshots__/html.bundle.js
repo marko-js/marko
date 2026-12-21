@@ -21,7 +21,7 @@ var cyc_a_default = _template("b", (input) => {
 			const $childScope = _peek_scope_id();
 			cyc_b_default({
 				depth: input.depth + 1,
-				content: _content("b1", () => {
+				content: _content("b0", () => {
 					_scope_reason();
 					const $scope2_id = _scope_id();
 					_if(() => {
@@ -32,7 +32,7 @@ var cyc_a_default = _template("b", (input) => {
 							return 0;
 						}
 					}, $scope2_id, "a", $wg__input_depth, $wg__input_depth);
-					$wi__input_depth && _subscribe($input_depth__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", $wg__input_depth);
+					$wi__input_depth && _subscribe($input_depth__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", $wg__input_depth);
 				}, $scope1_id)
 			});
 			$wi__input_depth && _scope($scope1_id, {

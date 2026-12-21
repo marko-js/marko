@@ -9,7 +9,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (count) {
 			const $scope1_id = _scope_id();
 			_html(`<button id=own>${_text_mark($scope1_id, "#text/1", count)}</button>${_el_mark($scope1_id, "#button/0")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#0");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:4");
 			return 0;
 		}
@@ -19,7 +19,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (input.show) {
 			const $scope2_id = _scope_id();
 			_html(`<button id=param>${_text_mark($scope2_id, "#text/1", count)}</button>${_el_mark($scope2_id, "#button/0")}`);
-			_script($scope2_id, "__tests__/template.marko_2");
+			_script($scope2_id, "__tests__/template.marko/effect#1");
 			_scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "9:4");
 			return 0;
 		}

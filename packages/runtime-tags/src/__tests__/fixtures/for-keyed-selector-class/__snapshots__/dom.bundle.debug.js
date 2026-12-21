@@ -2,7 +2,7 @@
 const $template = "<table><tbody></tbody></table><button class=remove>remove selected</button><button class=rotate>rotate</button><button class=clear>clear</button>";
 const $walks = "D l b b b";
 const $for_content__selected = /*@__PURE__*/ _for_selected("#tbody/0", "selected", ($scope) => _attr_class_item($scope["#tr/0"], "danger", $scope._.selected === $scope["#LoopKey"]));
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$selected($scope._, $scope["#LoopKey"]);
 }));
 const $for_content__setup = ($scope) => {
@@ -13,7 +13,7 @@ const $for_content__$params = ($scope, row) => _text($scope["#text/2"], row?.lab
 const $selected = /*@__PURE__*/ _let("selected/4", $for_content__selected);
 const $for = /*@__PURE__*/ _for_of("#tbody/0", "<tr><td><button class=select> </button></td></tr>", " E D ", $for_content__setup, $for_content__$params);
 const $rows = /*@__PURE__*/ _let("rows/5", ($scope) => $for($scope, [$scope.rows, "id"]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$rows($scope, $scope.rows.filter((row) => row.id !== $scope.selected));
 	});

@@ -51,7 +51,7 @@ var tags_try_default = _template("__tests__/components/tags-try.marko", (input) 
 		const $scope2_id = _scope_id();
 		_html(`caught ${_text_mark($scope2_id, "#text/0", err.message, _write_guard($scope2_reason, 0) * 2)}`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {}, "__tests__/components/tags-try.marko", "7:4");
-	}, 0, "__tests__/components/tags-try.marko_2*content");
+	}, 0, "__tests__/components/tags-try.marko/content#0");
 });
 
 // template.marko

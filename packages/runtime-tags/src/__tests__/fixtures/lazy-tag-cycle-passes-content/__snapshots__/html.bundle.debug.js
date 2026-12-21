@@ -6,11 +6,11 @@ var b_default = _template("__tests__/b.marko", (input) => {
 	_if(() => {
 		if (input.depth > 0) {
 			const $scope1_id = _scope_id();
-			_dynamic_tag($scope1_id, "#text/0", $A_withLoadAssets$1, { depth: input.depth - 1 }, _content_resume("__tests__/b.marko_2*content", () => {
+			_dynamic_tag($scope1_id, "#text/0", $A_withLoadAssets$1, { depth: input.depth - 1 }, _content_resume("__tests__/b.marko/content#0", () => {
 				const $scope2_id = _scope_id();
 				_scope_reason();
 				_html(`<button>b</button>${_el_mark($scope2_id, "#button/0")}`);
-				_script($scope2_id, "__tests__/b.marko_2");
+				_script($scope2_id, "__tests__/b.marko/effect#1");
 				_scope($scope2_id, {}, "__tests__/b.marko", "4:4");
 			}, $scope1_id), 0, $wg__input_depth);
 			_write_if($scope0_reason, 1) && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/b.marko", "3:2");
@@ -33,11 +33,11 @@ var a_default = _template("__tests__/a.marko", (input) => {
 			const $childScope = _peek_scope_id();
 			$B_withLoadAssets({
 				depth: input.depth - 1,
-				content: _content("__tests__/a.marko_2*content", () => {
+				content: _content("__tests__/a.marko/content#0", () => {
 					_scope_reason();
 					const $scope2_id = _scope_id();
 					_html(`<button>a</button>${_el_mark($scope2_id, "#button/0")}`);
-					_script($scope2_id, "__tests__/a.marko_2");
+					_script($scope2_id, "__tests__/a.marko/effect#1");
 					_scope($scope2_id, {}, "__tests__/a.marko", "4:4");
 				}, $scope1_id)
 			});

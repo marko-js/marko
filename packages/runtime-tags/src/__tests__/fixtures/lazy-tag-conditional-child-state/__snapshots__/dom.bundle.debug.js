@@ -3,7 +3,7 @@ const $template = "<button class=child><!>: <!></button>";
 const $walks = " D%c%l";
 const $count = /*@__PURE__*/ _let("count/7", ($scope) => _text($scope["#text/2"], $scope.count));
 const $input_value = $count;
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 const $setup = $setup__script;
@@ -31,7 +31,7 @@ const $value = /*@__PURE__*/ _let("value/2", ($scope) => {
 	$if($scope, $scope.value % 2 === 0 ? 0 : 1);
 	$if_content__value($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$value($scope, +$scope.value + 1);
 }));
 function $setup($scope) {

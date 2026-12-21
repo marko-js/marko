@@ -3,9 +3,9 @@ const $Rec_content__walks = " D l%b%c";
 const $Rec_content__template = "<button> </button><!><!><!>";
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($Rec_content__template);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($Rec_content__walks);
-const $Rec_content2__label = /*@__PURE__*/ _closure_get("label/12", ($scope) => _text($scope["#text/0"], $scope._._.label), ($scope) => $scope._._, "__tests__/template.marko_4_label#1:9/subscribe");
+const $Rec_content2__label = /*@__PURE__*/ _closure_get("label/12", ($scope) => _text($scope["#text/0"], $scope._._.label), ($scope) => $scope._._, "__tests__/template.marko/subscribe/label#3");
 const $Rec_content2__setup = $Rec_content2__label;
-const $Rec_content2 = _content_resume("__tests__/template.marko_4*content", "<em>held <!></em>", "Db%", $Rec_content2__setup);
+const $Rec_content2 = _content_resume("__tests__/template.marko/content#2", "<em>held <!></em>", "Db%", $Rec_content2__setup);
 const $if_content2__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $if_content2__content = /*@__PURE__*/ _if_closure("#text/2", 0, ($scope) => $if_content2__dynamicTag($scope, $scope._.content));
 const $if_content2__setup = $if_content2__content;
@@ -22,7 +22,7 @@ const $Rec_content__shown = /*@__PURE__*/ _let("shown/8", ($scope) => {
 	$Rec_content__label($scope, $scope.shown ? "on" : "off");
 	$Rec_content__if($scope, $scope.shown ? 0 : 1);
 });
-const $Rec_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Rec_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$Rec_content__shown($scope, !$scope.shown);
 }));
 const $Rec_content__setup = ($scope) => {

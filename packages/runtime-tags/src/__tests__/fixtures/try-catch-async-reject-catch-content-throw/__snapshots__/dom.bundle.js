@@ -10,7 +10,7 @@ const $catch_content2__err_message__OR__n = /*@__PURE__*/ _or(6, ($scope) => _te
 	throw new Error("from catch");
 })() : $scope.e));
 const $catch_content2__n = /*@__PURE__*/ _let(5, $catch_content2__err_message__OR__n);
-const $catch_content2__setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
+const $catch_content2__setup__script = _script("a4", ($scope) => _on($scope.a, "click", function() {
 	$catch_content2__n($scope, +$scope.f + 1);
 }));
 const $catch_content2__setup = ($scope) => {
@@ -19,9 +19,9 @@ const $catch_content2__setup = ($scope) => {
 };
 const $catch_content2__err_message = /*@__PURE__*/ _const(4, $catch_content2__err_message__OR__n);
 const $catch_content2__$params = ($scope, err) => $catch_content2__err_message($scope, err?.message);
-const $catch_content2 = _content("a2", "<button> </button>", " D ", $catch_content2__setup, $catch_content2__$params);
+const $catch_content2 = _content("a3", "<button> </button>", " D ", $catch_content2__setup, $catch_content2__$params);
 const $catch_content__$params = ($scope, outer) => _text($scope.a, outer?.message);
-const $catch_content = _content("a3", "<p>outer caught <!></p>", "Db%", 0, $catch_content__$params);
+const $catch_content = _content("a2", "<p>outer caught <!></p>", "Db%", 0, $catch_content__$params);
 const $try_content2__if = /*@__PURE__*/ _if(0, "<span>before</span><!><!>", "b%", $if_content__setup);
 const $try_content2__show = /*@__PURE__*/ _closure_get(4, ($scope) => $try_content2__if($scope, $scope._._.d ? 0 : 1), ($scope) => $scope._._, "a1");
 const $show__closure = /*@__PURE__*/ _closure($try_content2__show);
@@ -29,6 +29,6 @@ const $show = /*@__PURE__*/ _let(3, ($scope) => {
 	_text($scope.c, $scope.d);
 	$show__closure($scope);
 });
-const $setup__script = _script("a4", ($scope) => _on($scope.b, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.b, "click", function() {
 	$show($scope, !$scope.d);
 }));

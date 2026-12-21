@@ -22,11 +22,11 @@ var forward_body_default = _template("__tests__/tags/forward-body.marko", (input
 	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = new Set();
-	forward_default({ content: _content("__tests__/tags/forward-body.marko_1*content", () => {
+	forward_default({ content: _content("__tests__/tags/forward-body.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_dynamic_tag($scope1_id, "#text/0", input.content, {}, 0, 0, $wg__input_content);
-		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/forward-body.marko", "1:2"), "__tests__/tags/forward-body.marko_1_input_content#0:3/subscribe", $wg__input_content);
+		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/forward-body.marko", "1:2"), "__tests__/tags/forward-body.marko/subscribe/input_content#1", $wg__input_content);
 	}, $scope0_id) });
 	$wi__input_content && _scope($scope0_id, { "ClosureScopes:input_content/4": $input_content__closures }, "__tests__/tags/forward-body.marko", 0);
 });
@@ -46,16 +46,16 @@ var forward_define_default = _template("__tests__/tags/forward-define.marko", (i
 	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = new Set();
-	const Wrap = { content: _content("__tests__/tags/forward-define.marko_2*content", ({ content }) => {
+	const Wrap = { content: _content("__tests__/tags/forward-define.marko/content#2", ({ content }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_dynamic_tag($scope2_id, "#text/0", content, {}, 0, 0, 0);
 	}, $scope0_id) };
-	Wrap.content({ content: _content("__tests__/tags/forward-define.marko_1*content", () => {
+	Wrap.content({ content: _content("__tests__/tags/forward-define.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_dynamic_tag($scope1_id, "#text/0", input.content, {}, 0, 0, $wg__input_content);
-		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/forward-define.marko", "2:2"), "__tests__/tags/forward-define.marko_1_input_content#0:3/subscribe", $wg__input_content);
+		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/forward-define.marko", "2:2"), "__tests__/tags/forward-define.marko/subscribe/input_content#1", $wg__input_content);
 	}, $scope0_id) });
 	$wi__input_content && _scope($scope0_id, { "ClosureScopes:input_content/4": $input_content__closures }, "__tests__/tags/forward-define.marko", 0);
 });
@@ -65,11 +65,11 @@ var forward_inner_default = _template("__tests__/tags/forward-inner.marko", (inp
 	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = new Set();
-	const Inner = { content: _content("__tests__/tags/forward-inner.marko_1*content", () => {
+	const Inner = { content: _content("__tests__/tags/forward-inner.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_dynamic_tag($scope1_id, "#text/0", input.content, {}, 0, 0, $wg__input_content);
-		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/forward-inner.marko", "1:2"), "__tests__/tags/forward-inner.marko_1_input_content#0:3/subscribe", $wg__input_content);
+		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/forward-inner.marko", "1:2"), "__tests__/tags/forward-inner.marko/subscribe/input_content#1", $wg__input_content);
 	}, $scope0_id) };
 	Inner.content({});
 	$wi__input_content && _scope($scope0_id, { "ClosureScopes:input_content/4": $input_content__closures }, "__tests__/tags/forward-inner.marko", 0);
@@ -91,58 +91,58 @@ var named_default = _template("__tests__/tags/named.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 0), $wi__input_show = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Labeled = { content: _content("__tests__/template.marko_1*content", () => {
+	const Labeled = { content: _content("__tests__/template.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		field_default({ label: "defined" });
 	}, $scope0_id) };
-	forward_default({ content: _content("__tests__/template.marko_2*content", () => {
+	forward_default({ content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		field_default({ label: "direct" });
 	}, $scope0_id) });
-	forward_default({ content: _content("__tests__/template.marko_3*content", () => {
+	forward_default({ content: _content("__tests__/template.marko/content#2", () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("<em>none</em>");
 	}, $scope0_id) });
-	forward_body_default({ content: _content("__tests__/template.marko_4*content", () => {
+	forward_body_default({ content: _content("__tests__/template.marko/content#3", () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		field_default({ label: "body" });
 	}, $scope0_id) });
-	forward_body_default({ content: _content("__tests__/template.marko_5*content", () => {
+	forward_body_default({ content: _content("__tests__/template.marko/content#4", () => {
 		_scope_reason();
 		const $scope5_id = _scope_id();
 		_html("<em>none</em>");
 	}, $scope0_id) });
-	forward_attr_default({ content: _content("__tests__/template.marko_6*content", () => {
+	forward_attr_default({ content: _content("__tests__/template.marko/content#5", () => {
 		_scope_reason();
 		const $scope6_id = _scope_id();
 		field_default({ label: "attr" });
 	}, $scope0_id) });
 	forward_default({ content: Labeled });
-	forward_define_default({ content: _content("__tests__/template.marko_7*content", () => {
+	forward_define_default({ content: _content("__tests__/template.marko/content#6", () => {
 		_scope_reason();
 		const $scope7_id = _scope_id();
 		field_default({ label: "define" });
 	}, $scope0_id) });
-	forward_define_default({ content: _content("__tests__/template.marko_8*content", () => {
+	forward_define_default({ content: _content("__tests__/template.marko/content#7", () => {
 		_scope_reason();
 		const $scope8_id = _scope_id();
 		_html("<em>none</em>");
 	}, $scope0_id) });
-	forward_inner_default({ content: _content("__tests__/template.marko_9*content", () => {
+	forward_inner_default({ content: _content("__tests__/template.marko/content#8", () => {
 		_scope_reason();
 		const $scope9_id = _scope_id();
 		field_default({ label: "inner" });
 	}, $scope0_id) });
-	forward_inner_default({ content: _content("__tests__/template.marko_10*content", () => {
+	forward_inner_default({ content: _content("__tests__/template.marko/content#9", () => {
 		_scope_reason();
 		const $scope10_id = _scope_id();
 		_html("<em>none</em>");
 	}, $scope0_id) });
-	named_default({ content: _content("__tests__/template.marko_11*content", () => {
+	named_default({ content: _content("__tests__/template.marko/content#10", () => {
 		_scope_reason();
 		const $scope11_id = _scope_id();
 		_html("<em>none</em>");
@@ -150,7 +150,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_if(() => {
 		if (input.show) {
 			const $scope12_id = _scope_id();
-			forward_body_default({ content: _content("__tests__/template.marko_13*content", () => {
+			forward_body_default({ content: _content("__tests__/template.marko/content#11", () => {
 				_scope_reason();
 				const $scope13_id = _scope_id();
 				field_default({ label: "created" });

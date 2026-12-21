@@ -13,12 +13,12 @@ var template_default = _template("a", (input) => {
 				self: _resume_scoped(() => a, "a0", $scope1_id)
 			};
 			_html(`<p>${_escape(b)}</p><button class=log>log</button>${_el_mark($scope1_id, "b")}`);
-			_script($scope1_id, "a1");
+			_script($scope1_id, "a2");
 			_scope($scope1_id, { c: a });
 			return 0;
 		}
 	}, $scope0_id, "b");
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a1");
 	_scope($scope0_id, {
 		f: b,
 		g: show

@@ -39,7 +39,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1 | _write_guard($scope0_reason, 1) << 3 | _write_guard($scope0_reason, 2) << 5);
 	const $childScope3 = _peek_scope_id();
 	child_c_default(input.settings);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		extras,
 		n,

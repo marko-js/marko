@@ -40,7 +40,7 @@ var a_tag_default = _template("__tests__/tags/a-tag.marko", (input) => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("caught");
-	}, 0, "__tests__/tags/a-tag.marko_2*content");
+	}, 0, "__tests__/tags/a-tag.marko/content#0");
 	_write_if($scope0_reason, 0) && _scope($scope0_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/tags/a-tag.marko", 0);
 });
 

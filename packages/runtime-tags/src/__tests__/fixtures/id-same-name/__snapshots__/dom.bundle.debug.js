@@ -11,7 +11,7 @@ const $x2 = ($scope, x) => {
 	_attr($scope["#label/3"], "for", x);
 };
 const $for = /*@__PURE__*/ _for_of("#text/6", "<input>", " ", $for_content__setup);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

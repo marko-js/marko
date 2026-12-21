@@ -1,8 +1,8 @@
 // template.marko
 const $template = "<html><head><title>t</title></head><body><!></body></html>";
 const $walks = " DbD%m";
-const $await_content__theme = /*@__PURE__*/ _closure_get("theme/3", ($scope) => _text($scope["#text/1"], $scope._.theme), 0, "__tests__/template.marko_1_theme#0:2/subscribe");
-const $await_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $await_content__theme = /*@__PURE__*/ _closure_get("theme/3", ($scope) => _text($scope["#text/1"], $scope._.theme), 0, "__tests__/template.marko/subscribe/theme#1");
+const $await_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$theme($scope._, $scope.label);
 }));
 const $await_content__setup = ($scope) => {

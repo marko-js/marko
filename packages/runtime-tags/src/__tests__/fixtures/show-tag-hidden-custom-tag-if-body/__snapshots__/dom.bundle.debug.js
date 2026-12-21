@@ -13,7 +13,7 @@ const $walks = /*@__PURE__*/ ((_w0) => ` b bDb%b/${_w0}&%l`)("b%c");
 const $show = /*@__PURE__*/ _show("#text/4", "#text/2");
 const $visible = /*@__PURE__*/ _let("visible/5", ($scope) => $show($scope, $scope.visible));
 const $inner = /*@__PURE__*/ _let("inner/6", ($scope) => $input_on($scope["#childScope/3"], $scope.inner));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$visible($scope, !$scope.visible);
 	});

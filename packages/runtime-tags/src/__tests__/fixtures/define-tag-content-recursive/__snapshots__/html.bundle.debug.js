@@ -3,7 +3,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0), $wi__input_label = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_label__closures = new Set();
-	const Tree = { content: _content("__tests__/template.marko_2*content", (input) => {
+	const Tree = { content: _content("__tests__/template.marko/content#2", (input) => {
 		const $scope2_id = _scope_id();
 		const $Tree_content2__input_depth__closures = new Set();
 		let $Tree_content2__input_content__closures;
@@ -21,7 +21,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 						_set_scope_reason(0);
 						Tree.content({
 							depth: input.depth - 1,
-							content: _content_resume("__tests__/template.marko_5*content", () => {
+							content: _content_resume("__tests__/template.marko/content#5", () => {
 								const $scope5_reason = _scope_reason();
 								const $scope5_id = _scope_id();
 								_html(`${_escape(input.depth)}: `);
@@ -37,7 +37,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope2_id, "#text/2");
-		_script($scope2_id, "__tests__/template.marko_2");
+		_script($scope2_id, "__tests__/template.marko/effect#3");
 		_scope($scope2_id, {
 			input_depth: input.depth,
 			input_content: input.content,
@@ -50,11 +50,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) };
 	Tree.content({
 		depth: 2,
-		content: _content_resume("__tests__/template.marko_1*content", () => {
+		content: _content_resume("__tests__/template.marko/content#0", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`leaf ${_text_mark($scope1_id, "#text/0", input.label, $wg__input_label * 2)}`);
-			_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "12:2"), "__tests__/template.marko_1_input_label#0:3/subscribe", $wg__input_label);
+			_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "12:2"), "__tests__/template.marko/subscribe/input_label#1", $wg__input_label);
 		}, $scope0_id)
 	});
 	_scope($scope0_id, {

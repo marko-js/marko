@@ -12,7 +12,7 @@ var list_default = _template("b", (input) => {
 				_html("<div");
 				_attrs_content(item, "a", $scope2_id, "div");
 				_html(`</div>${_el_mark($scope2_id, "a")}`);
-				_script($scope2_id, "b0");
+				_script($scope2_id, "b1");
 				_scope($scope2_id, {});
 				return 0;
 			}
@@ -22,7 +22,7 @@ var list_default = _template("b", (input) => {
 			_: _scope_with_id($scope0_id)
 		});
 	}, 0, $scope0_id, "b", 1, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, { f: show });
 });
 
@@ -38,11 +38,11 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`One ${_text_mark($scope1_id, "a", count, 2)}`);
-			_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0");
+			_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
 		}, $scope0_id)
 	}) });
 	_html(`<button class=inc>+</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: count,
 		d: $count__closures

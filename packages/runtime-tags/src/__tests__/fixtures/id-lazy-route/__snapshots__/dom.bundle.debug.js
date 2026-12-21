@@ -13,7 +13,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 const $template$1 = "<!><!><button class=inc>+</button>";
 const $walks$1 = "b%b b";
 const $if_content__input_n__OR__g = /*@__PURE__*/ _or(3, ($scope) => _text($scope["#text/2"], $scope._._.g - $scope._._.input_n));
-const $if_content__input_n = /*@__PURE__*/ _closure_get("input_n/7", $if_content__input_n__OR__g, ($scope) => $scope._._, "__tests__/tags/sub.marko_2_input_n#0:5/subscribe");
+const $if_content__input_n = /*@__PURE__*/ _closure_get("input_n/7", $if_content__input_n__OR__g, ($scope) => $scope._._, "__tests__/tags/sub.marko/subscribe/input_n#1");
 const $if_content__uid = ($scope, uid) => {
 	_attr($scope["#label/0"], "for", uid);
 	_attr($scope["#input/1"], "id", uid);
@@ -23,12 +23,12 @@ const $if_content__setup = ($scope) => {
 	$if_content__g($scope);
 	$if_content__uid($scope, _id($scope));
 };
-const $if_content__g = /*@__PURE__*/ _closure_get("g/8", $if_content__input_n__OR__g, ($scope) => $scope._._, "__tests__/tags/sub.marko_2_g#0:6/subscribe");
+const $if_content__g = /*@__PURE__*/ _closure_get("g/8", $if_content__input_n__OR__g, ($scope) => $scope._._, "__tests__/tags/sub.marko/subscribe/g#2");
 const $for_content__if = /*@__PURE__*/ _if("#text/0", "<label>field</label><input><span class=v> </span>", " b bD ", $if_content__setup);
 const $for_content__$params = ($scope, t) => $for_content__if($scope, t?.on ? 0 : 1);
 const $g__closure = /*@__PURE__*/ _closure($if_content__g);
 const $g = /*@__PURE__*/ _let("g/6", $g__closure);
-const $setup__script = _script("__tests__/tags/sub.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/tags/sub.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$g($scope, +$scope.g + 1);
 	});

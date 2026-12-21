@@ -13,20 +13,20 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			if (x === "a") {
 				const $scope2_id = _scope_id();
 				_html(`<p>A ${_text_mark($scope2_id, "#text/0", input.w, $wg__input_w * 2)}</p>`);
-				_subscribe($wi__input_w && $input_w__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "5:4"), "__tests__/template.marko_2_input_w#0:5/subscribe", $wg__input_w);
+				_subscribe($wi__input_w && $input_w__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "5:4"), "__tests__/template.marko/subscribe/input_w#1", $wg__input_w);
 			} else {
 				const $scope3_id = _scope_id();
 				_html(`<p>B ${_text_mark($scope3_id, "#text/0", input.w, $wg__input_w * 2)}</p>`);
 				_subscribe($wi__input_w && $input_w__closures, _scope($scope3_id, {
 					_: _scope_with_id($scope1_id),
 					"ClosureSignalIndex:input_w/8": $wi__input_w && 1
-				}, "__tests__/template.marko", "8:4"), "__tests__/template.marko_3_input_w#0:5/subscribe", $wg__input_w);
+				}, "__tests__/template.marko", "8:4"), "__tests__/template.marko/subscribe/input_w#2", $wg__input_w);
 			}
 			_scope($scope1_id, {}, "__tests__/template.marko", "3:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_v: input.v,
 		input_w: input.w,

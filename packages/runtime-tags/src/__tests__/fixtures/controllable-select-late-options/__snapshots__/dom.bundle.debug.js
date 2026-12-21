@@ -19,7 +19,7 @@ const $calls = /*@__PURE__*/ _let("calls/5", ($scope) => {
 });
 const $await_content = /*@__PURE__*/ _await_content("#text/1", "<!><!><!>", "b%");
 const $await_promise = /*@__PURE__*/ _await_promise("#text/1", $await_content__$params);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _attr_select_value_script($scope, "#select/0"));
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _attr_select_value_script($scope, "#select/0"));
 function $setup($scope) {
 	$await_content($scope);
 	$v($scope, "b");
@@ -35,5 +35,5 @@ const $valueChange = ($scope) => function(nv) {
 	$calls($scope, +$scope.calls + 1);
 	$v($scope, nv);
 };
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

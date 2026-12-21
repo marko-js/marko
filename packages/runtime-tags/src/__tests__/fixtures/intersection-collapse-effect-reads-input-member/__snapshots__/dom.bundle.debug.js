@@ -3,7 +3,7 @@ const $template = "";
 const $walks = "";
 const $setup = ($_) => {};
 const $on = /*@__PURE__*/ _const("on");
-const $input_items_length__OR__on__script = _script("__tests__/template.marko_0_input_items_length#3_on#4", ($scope) => console.log($scope.input_items_length, $scope.on));
+const $input_items_length__OR__on__script = _script("__tests__/template.marko/effect/input_items_length+on#0", ($scope) => console.log($scope.input_items_length, $scope.on));
 const $input_items_length__OR__on = $input_items_length__OR__on__script;
 const $input_items = /*@__PURE__*/ _const("input_items", ($scope) => {
 	$input_items_length($scope, $scope.input_items?.length);

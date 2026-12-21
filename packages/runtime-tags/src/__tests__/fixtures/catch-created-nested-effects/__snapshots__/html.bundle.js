@@ -24,7 +24,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		const $scope5_id = _scope_id();
 		_html(`<p>${_text_mark($scope5_id, "a", input.fail ? boom(input.msg) : input.msg, $wg__input_fail__OR__input_msg)}</p>`);
-		_write_if($scope0_reason, 1) && _subscribe($wi__input_msg && $input_msg__closures, _subscribe($wi__input_fail && $input_fail__closures, _scope($scope5_id, { _: _scope_with_id($scope0_id) }), "a12", $wg__input_fail__OR__input_msg), "a13", $wg__input_fail__OR__input_msg);
+		_write_if($scope0_reason, 1) && _subscribe($wi__input_msg && $input_msg__closures, _subscribe($wi__input_fail && $input_fail__closures, _scope($scope5_id, { _: _scope_with_id($scope0_id) }), "a13", $wg__input_fail__OR__input_msg), "a14", $wg__input_fail__OR__input_msg);
 	}, void 0, (err) => {
 		const $scope1_reason = _scope_reason(), $wg__err_message = _write_guard($scope1_reason, 0);
 		const $scope1_id = _scope_id();
@@ -35,43 +35,43 @@ var template_default = _template("a", (input) => {
 			if (input.show) {
 				const $scope2_id = _scope_id();
 				_html(`<i>${_text_mark($scope2_id, "a", w, $wg__input_v)}</i>`);
-				_script($scope2_id, "a0", $wg__input_v);
+				_script($scope2_id, "a5", $wg__input_v);
 				_subscribe($wi__input_v && $input_v__closures, _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
 					Ci: $wi__input_v && 1
-				}), "a1", $wg__input_v);
+				}), "a6", $wg__input_v);
 				return 0;
 			}
 		}, $scope1_id, "b", _write_guard($scope0_reason, 0), $wg__input_show, 0, 0, 1);
 		_for_of(input.items, (x) => {
 			const $scope3_id = _scope_id();
 			_html(`<u>${_text_mark($scope3_id, "a", x, $wg__input_items)}</u>`);
-			_script($scope3_id, "a2", $wg__input_items);
+			_script($scope3_id, "a7", $wg__input_items);
 			_subscribe($wi__input_v && $input_v__closures, _scope($scope3_id, {
 				c: x,
 				_: _scope_with_id($scope1_id),
 				Ci: $wi__input_v && 2
-			}), "a3", $wg__input_items);
+			}), "a8", $wg__input_items);
 			$wg__input_items || $wg__input_v && _resume_branch($scope3_id);
 		}, 0, $scope1_id, "c", $wg__input_items, $wg__input_items, 0, 0, 1);
-		wrap_default({ content: _content("a7", () => {
+		wrap_default({ content: _content("a9", () => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html(`<s>${_text_mark($scope4_id, "a", w, $wg__input_v)}</s>`);
-			_script($scope4_id, "a4", $wg__input_v);
+			_script($scope4_id, "a10", $wg__input_v);
 			_subscribe($wi__input_v && $catch_content__w__closures, _subscribe($wi__input_v && $input_v__closures, _scope($scope4_id, {
 				_: _scope_with_id($scope1_id),
 				Ci: $wi__input_v && 3
-			}), "a5", $wg__input_v), "a6", $wg__input_v);
+			}), "a11", $wg__input_v), "a12", $wg__input_v);
 		}, $scope1_id) });
-		_script($scope1_id, "a8", $wg__input_show || $wg__input_items || $wg__err_message);
+		_script($scope1_id, "a1", $wg__input_show || $wg__input_items || $wg__err_message);
 		_subscribe($wi__input_items && $input_items__closures, _subscribe($wi__input_show && $input_show__closures, _subscribe($wi__input_v && $input_v__closures, _scope($scope1_id, {
 			h: $wi__input_show && w,
 			_: _scope_with_id($scope0_id),
 			n: $wi__input_v && $catch_content__w__closures
-		}), "a9", $wg__input_show || $wg__input_items || $wg__err_message), "a10", $wg__input_show || $wg__input_items || $wg__err_message), "a11", $wg__input_show || $wg__input_items || $wg__err_message);
+		}), "a2", $wg__input_show || $wg__input_items || $wg__err_message), "a3", $wg__input_show || $wg__input_items || $wg__err_message), "a4", $wg__input_show || $wg__input_items || $wg__err_message);
 		$wg__input_show || $wg__input_items || $wg__err_message || $wg__input_v && _resume_branch($scope1_id);
-	}, 0, "a14");
+	}, 0, "a0");
 	_scope($scope0_id, {
 		d: input.v,
 		e: input.show,

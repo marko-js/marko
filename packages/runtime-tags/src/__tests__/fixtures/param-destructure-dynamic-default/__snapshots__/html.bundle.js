@@ -4,7 +4,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const $count__closures = /* @__PURE__ */ new Set();
 	let count = 0;
-	const ChildA = { content: _content("a0", ({ id, foo, foo: $foo }) => {
+	const ChildA = { content: _content("a1", ({ id, foo, foo: $foo }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		const { bar: $bar } = void 0 !== $foo ? $foo : { bar: 2 };
@@ -13,7 +13,7 @@ var template_default = _template("a", (input) => {
 		_subscribe($count__closures, _scope($scope1_id, {
 			g: foo,
 			_: _scope_with_id($scope0_id)
-		}), "a1");
+		}), "a2");
 	}, $scope0_id) };
 	ChildA.content({
 		foo: { bar: 0 },
@@ -24,7 +24,7 @@ var template_default = _template("a", (input) => {
 		id: "b"
 	});
 	ChildA.content({ id: "c" });
-	const ChildB = { content: _content("a2", (input) => {
+	const ChildB = { content: _content("a3", (input) => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		const { bar: $bar2 } = void 0 !== input.foo ? input.foo : { bar: 2 };
@@ -34,7 +34,7 @@ var template_default = _template("a", (input) => {
 			g: input.foo,
 			_: _scope_with_id($scope0_id),
 			Ci: 1
-		}), "a3");
+		}), "a4");
 	}, $scope0_id) };
 	ChildB.content({
 		foo: { bar: 0 },
@@ -46,7 +46,7 @@ var template_default = _template("a", (input) => {
 	});
 	ChildB.content({ id: "f" });
 	_html(`<button>Increment default</button>${_el_mark($scope0_id, "g")}`);
-	_script($scope0_id, "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		h: count,
 		i: $count__closures

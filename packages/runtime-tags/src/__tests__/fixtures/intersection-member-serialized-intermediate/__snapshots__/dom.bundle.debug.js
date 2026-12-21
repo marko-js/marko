@@ -10,7 +10,7 @@ const $show = /*@__PURE__*/ _const("show", $list__OR__show);
 const $list_length__OR__flag = /*@__PURE__*/ _or(6, ($scope) => $show($scope, $scope.list_length > 1 || $scope.flag));
 const $list_length = /*@__PURE__*/ _const("list_length", $list_length__OR__flag);
 const $flag = /*@__PURE__*/ _let("flag/5", $list_length__OR__flag);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$list($scope, [...$scope.list]);
 	});

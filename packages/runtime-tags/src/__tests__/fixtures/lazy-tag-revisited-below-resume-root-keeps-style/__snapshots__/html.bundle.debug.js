@@ -21,7 +21,7 @@ var lazy_wrap_default = _template("__tests__/tags/lazy-wrap.marko", (input) => {
 var resume_root_default = _template("__tests__/tags/resume-root.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	_dynamic_tag($scope0_id, "#text/0", input.as, {}, _content_resume("__tests__/tags/resume-root.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/0", input.as, {}, _content_resume("__tests__/tags/resume-root.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		shared_default({});

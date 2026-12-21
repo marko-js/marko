@@ -10,7 +10,7 @@ const $await_content__n = /*@__PURE__*/ _let("n/6", ($scope) => {
 	_text($scope["#text/3"], $scope.n);
 	$await_content__if($scope, $scope.n ? 0 : 1);
 });
-const $await_content__setup__script = _script("__tests__/template.marko_3", ($scope) => _on($scope["#button/1"], "click", function() {
+const $await_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$await_content__n($scope, +$scope.n + 1);
 }));
 const $await_content__setup = ($scope) => {
@@ -19,7 +19,7 @@ const $await_content__setup = ($scope) => {
 };
 const $await_content__$params = ($scope, value) => _text($scope["#text/2"], value);
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "caught <!>", "b%", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", "caught <!>", "b%", 0, $catch_content__$params);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<!><!><button><!> <!></button>", "b%b D%c%", $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $try_content__setup = ($scope) => {

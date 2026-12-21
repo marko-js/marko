@@ -10,13 +10,13 @@ const $if_content__setup = ($scope) => {
 	$Show_content__setup($scope.a);
 };
 const $Show_content__if = /*@__PURE__*/ _if(0, "<span> </span>", "D ", $if_content2__setup);
-const $Show_content__input_x = /*@__PURE__*/ _closure_get(7, ($scope) => $Show_content__if($scope, $scope._.e ? 0 : 1), 0, "a2");
+const $Show_content__input_x = /*@__PURE__*/ _closure_get(7, ($scope) => $Show_content__if($scope, $scope._.e ? 0 : 1), 0, "a3");
 const $Show_content__setup = $Show_content__input_x;
 const $Show_content__f = /*@__PURE__*/ _const(4, $if_content2__f);
 const $Show_content__v = /*@__PURE__*/ _const(3, ($scope) => $Show_content__f($scope, $f($scope)));
 const $if = /*@__PURE__*/ _if(1, /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Show_content__template), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Show_content__walks), $if_content__setup);
 const $show = /*@__PURE__*/ _let(6, ($scope) => $if($scope, $scope.g ? 0 : 1));
-const $setup__script = _script("a3", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
 	$show($scope, !$scope.g);
 }));
 const $f = ($scope) => function() {

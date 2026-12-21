@@ -7,8 +7,8 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	_await($scope0_id, "#text/0", resolveAfter(10, 1), (value) => {
 		const $scope1_id = _scope_id();
 		_html(`<button>${_text_mark($scope1_id, "#text/1", count)}:${_escape(value)}</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/child.marko_1");
-		_subscribe($count__closures, _scope($scope1_id, {}, "__tests__/child.marko", "4:2"), "__tests__/child.marko_1_count#0:4/subscribe");
+		_script($scope1_id, "__tests__/child.marko/effect#0");
+		_subscribe($count__closures, _scope($scope1_id, {}, "__tests__/child.marko", "4:2"), "__tests__/child.marko/subscribe/count#1");
 	});
 	_scope($scope0_id, {
 		count,

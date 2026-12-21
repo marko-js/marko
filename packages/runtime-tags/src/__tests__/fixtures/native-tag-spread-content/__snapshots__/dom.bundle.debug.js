@@ -1,7 +1,7 @@
 // template.marko
 const $template = $template$1;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1);
-const $mydiv_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "Hello");
+const $mydiv_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "Hello");
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);
 	$input($scope["#childScope/0"], { content: $mydiv_content($scope) });
@@ -11,8 +11,8 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 // tags/my-div.marko
 const $template = "<div></div><button></button><span>Overridden</span><output></output><strong></strong><p></p><em></em>";
 const $walks = " b b b b b b b";
-const $CustomContent_content = _content_resume("__tests__/tags/my-div.marko_1*content", "Custom content");
-const $input__OR__CustomContent_content__script = _script("__tests__/tags/my-div.marko_0_input#8_CustomContent_content#10", ($scope) => _attrs_script($scope, "#p/5"));
+const $CustomContent_content = _content_resume("__tests__/tags/my-div.marko/content#2", "Custom content");
+const $input__OR__CustomContent_content__script = _script("__tests__/tags/my-div.marko/effect/input+CustomContent_content#0", ($scope) => _attrs_script($scope, "#p/5"));
 const $input__OR__CustomContent_content = /*@__PURE__*/ _or(11, ($scope) => {
 	_attrs_content($scope, "#p/5", {
 		content: $scope.CustomContent_content,
@@ -20,7 +20,7 @@ const $input__OR__CustomContent_content = /*@__PURE__*/ _or(11, ($scope) => {
 	});
 	$input__OR__CustomContent_content__script($scope);
 });
-const $input__script = _script("__tests__/tags/my-div.marko_0_input#8", ($scope) => {
+const $input__script = _script("__tests__/tags/my-div.marko/effect/input#1", ($scope) => {
 	_attrs_script($scope, "#div/0");
 	_attrs_script($scope, "#button/1");
 	_attrs_script($scope, "#span/2");

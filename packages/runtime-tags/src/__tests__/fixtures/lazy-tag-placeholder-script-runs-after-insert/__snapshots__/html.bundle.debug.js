@@ -3,7 +3,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<span class=child>${_text_mark($scope0_id, "#text/1", input.value, _write_guard($scope0_reason, 0))}</span>${_el_mark($scope0_id, "#span/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/child.marko", 0);
 });
 
@@ -20,5 +20,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("loading...");
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#0");
 }, 1);

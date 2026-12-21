@@ -12,7 +12,7 @@ var wrapper_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	wrapper_default({ content: _content("a1", () => {
+	wrapper_default({ content: _content("a0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		let l = [
@@ -27,7 +27,7 @@ var template_default = _template("a", (input) => {
 			_scope($scope2_id, { M: i });
 		}, 0, $scope1_id, "a", 1, 1, 0, 0, 1);
 		_html(`<button>go</button>${_el_mark($scope1_id, "b")}`);
-		_script($scope1_id, "a0");
+		_script($scope1_id, "a1");
 		_scope($scope1_id, {
 			c: l,
 			d: l?.length,

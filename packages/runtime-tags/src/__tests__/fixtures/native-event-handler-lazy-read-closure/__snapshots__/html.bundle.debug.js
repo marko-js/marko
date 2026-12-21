@@ -11,14 +11,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	], (i) => {
 		const $scope1_id = _scope_id();
 		_html(`<button>pick ${_escape(i)}</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_scope($scope1_id, {
 			i,
 			_: _scope_with_id($scope0_id)
 		}, "__tests__/template.marko", "4:2", { i: "4:6" });
 	});
 	_html(`<button>inc</button>${_el_mark($scope0_id, "#button/1")}<div class=total>${_text_mark($scope0_id, "#text/2", total)}</div><div class=seen>${_text_mark($scope0_id, "#text/3", seen)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		total,
 		seen

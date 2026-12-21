@@ -11,7 +11,7 @@
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko": [
       _ => [2, {
         "ControlledHandler:#input/3": _(2,
-          "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko_0/valueChange"
+          "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko/fn/$valueChange#0"
           ),
         input_label: "first",
         shared: {
@@ -24,14 +24,14 @@
   REORDER_RUNTIME(M._);
   M._.r = [_ => [4, {
     "#PlaceholderContent": _._[
-      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/template.marko_3*content"
+      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/template.marko/content#0"
       ]
   }]];
   M._.b[
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko"
     ].push(_ => [5, {
     "ControlledHandler:#input/3": _(5,
-      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko_0/valueChange"
+      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko/fn/$valueChange#0"
       ),
     input_label: "held",
     shared: {
@@ -52,19 +52,19 @@
   M._.b[
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko"
     ].push(
-    "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko_0 2"
+    "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko/effect#1 2"
     );
   M._.b[
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko"
     ].push(_ => [8, {
       "ControlledHandler:#input/3": _(8,
-        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko_0/valueChange"
+        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko/fn/$valueChange#0"
         ),
       input_label: "streamed",
       shared: _(5).shared,
       count: 0
     }],
-    "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko_0 8"
+    "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko/effect#1 8"
     );
   M._.w()
 </script>
@@ -80,7 +80,7 @@
     M._.b[
       "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko"
       ].push(
-      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko_0 5"
+      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-reorder-gate-holds-later-batch/child.marko/effect#1 5"
       )
   };
   M._.w(1)

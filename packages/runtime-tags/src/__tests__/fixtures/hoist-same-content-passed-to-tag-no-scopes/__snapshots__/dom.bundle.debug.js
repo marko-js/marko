@@ -12,16 +12,16 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 const $template = "<button></button><!><!>";
 const $walks = " b%c";
 const $child_content__el_getter = /*@__PURE__*/ _hoist("#div/0");
-const $child_content__input_label__script = _script("__tests__/template.marko_2_input_label#0:4", ($scope) => {
+const $child_content__input_label__script = _script("__tests__/template.marko/effect/input_label#2", ($scope) => {
 	for (const div of $child_content__el_getter($scope)) div.textContent = $scope._._.input_label;
 });
-const $child_content__input_label = /*@__PURE__*/ _closure_get("input_label/6", $child_content__input_label__script, ($scope) => $scope._._, "__tests__/template.marko_2_input_label#0:4/subscribe");
+const $child_content__input_label = /*@__PURE__*/ _closure_get("input_label/6", $child_content__input_label__script, ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_label#3");
 const $child_content__setup = $child_content__input_label;
-const $child_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<div></div>", " ", $child_content__setup);
+const $child_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<div></div>", " ", $child_content__setup);
 const $if_content__setup = ($scope) => $input_content_direct($scope["#childScope/0"], $child_content($scope));
 const $if = /*@__PURE__*/ _if("#text/1", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c"), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/5", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, true);
 }));
 function $setup($scope) {

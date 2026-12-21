@@ -1,5 +1,5 @@
 // tags/panel.marko
-const $if_content2__input_a = /*@__PURE__*/ _closure_get(6, ($scope) => _text($scope.a, $scope._._.e), ($scope) => $scope._._, "b0");
+const $if_content2__input_a = /*@__PURE__*/ _closure_get(6, ($scope) => _text($scope.a, $scope._._.e), ($scope) => $scope._._, "b1");
 const $if_content2__setup = $if_content2__input_a;
 const $if_content__input_b__OR__x = /*@__PURE__*/ _or(4, ($scope) => _text($scope.c, $scope.d + $scope._.f));
 const $if_content__input_b = /*@__PURE__*/ _if_closure(0, 0, $if_content__input_b__OR__x);
@@ -9,7 +9,7 @@ const $if_content__x = /*@__PURE__*/ _let(3, ($scope) => {
 	$if_content__y($scope, $scope.d);
 	$if_content__input_b__OR__x($scope);
 });
-const $if_content__setup__script = _script("b1", ($scope) => _on($scope.b, "click", function() {
+const $if_content__setup__script = _script("b0", ($scope) => _on($scope.b, "click", function() {
 	$if_content__x($scope, 2);
 }));
 const $if_content__setup = ($scope) => {

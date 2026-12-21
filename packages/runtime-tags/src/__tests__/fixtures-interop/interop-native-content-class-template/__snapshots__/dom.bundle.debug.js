@@ -40,7 +40,7 @@ const $walks = " b D l%b b%c";
 const $if_content__setup = ($scope) => _attr_content($scope, "#section/0", _marko_template);
 const $if = /*@__PURE__*/ _if("#text/5", "<section></section>", " ", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/6", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $attrs__script = _script("__tests__/template.marko_0_attrs#8", ($scope) => _attrs_script($scope, "#div/4"));
+const $attrs__script = _script("__tests__/template.marko/effect/attrs#0", ($scope) => _attrs_script($scope, "#div/4"));
 const $attrs = /*@__PURE__*/ _const("attrs", ($scope) => {
 	_attrs_content($scope, "#div/4", $scope.attrs);
 	$attrs__script($scope);
@@ -53,7 +53,7 @@ const $n = /*@__PURE__*/ _let("n/7", ($scope) => {
 	});
 });
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/3");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$show($scope, !$scope.show);
 	});

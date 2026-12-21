@@ -13,15 +13,15 @@ var template_default = _template("a", (input) => {
 			_html(`value ${_text_mark($scope3_id, "a", v, 2)}`);
 			_scope($scope3_id, {});
 		});
-		_script($scope1_id, "a0", 0);
-		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", 0);
+		_script($scope1_id, "a1", 0);
+		_subscribe($n__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", 0);
 		_resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("LOADING");
-	}, void 0, "a2");
-	_script($scope0_id, "a3");
+	}, void 0, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: n,
 		d: $n__closures

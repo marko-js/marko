@@ -41,7 +41,7 @@ var child_default = _template("b", (input) => {
 	const $childScope = _peek_scope_id();
 	wrap_default({
 		show: input.show,
-		content: _content_resume("b5", () => {
+		content: _content_resume("b0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_dynamic_tag($scope1_id, "a", input.which ? one_default : two_default, { id: input.id }, 0, 0, $wg__input_which__OR__input_id);
@@ -52,7 +52,7 @@ var child_default = _template("b", (input) => {
 				$wi__input_show__OR__input_id && _subscribe($wi__input_id && $input_id__closures, _scope($scope3_id, {
 					_: _scope_with_id($scope1_id),
 					Ch: $wi__input_id && 2
-				}), "b1", $wg__input_id);
+				}), "b5", $wg__input_id);
 			}, () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
@@ -60,9 +60,9 @@ var child_default = _template("b", (input) => {
 				_subscribe($wi__input_id && $input_id__closures, _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
 					Ch: $wi__input_id && 1
-				}), "b0", $wg__input_id);
-			}, void 0, "b2");
-			_subscribe($wi__input_id && $input_id__closures, _subscribe($wi__input_which && $input_which__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b3", $wg__input_which__OR__input_id), "b4", $wg__input_which__OR__input_id);
+				}), "b4", $wg__input_id);
+			}, void 0, "b3");
+			_subscribe($wi__input_id && $input_id__closures, _subscribe($wi__input_which && $input_which__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1", $wg__input_which__OR__input_id), "b2", $wg__input_which__OR__input_id);
 		}, $scope0_id)
 	});
 	_scope($scope0_id, {

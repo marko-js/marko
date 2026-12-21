@@ -14,7 +14,7 @@ const $tint = /*@__PURE__*/ _let("tint/4", ($scope) => {
 	_attr_style_item($scope["#div/1"], "color", $scope.tint);
 	_attr_style_item($scope["#div/3"], "color", $scope.tint);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$tint($scope, $scope.tint ? null : "green");
 }));
 function $setup($scope) {

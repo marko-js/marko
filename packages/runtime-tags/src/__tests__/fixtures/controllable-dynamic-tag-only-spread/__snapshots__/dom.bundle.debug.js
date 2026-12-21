@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<!><!><output> </output>";
 const $walks = "b%bD l";
-const $tag_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<option value=a>A</option><option value=b>B</option><option value=c>C</option>");
+const $tag_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<option value=a>A</option><option value=b>B</option><option value=c>C</option>");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $tag_content);
 const $value__OR__tag = /*@__PURE__*/ _or(4, ($scope) => $dynamicTag($scope, $scope.tag, ($_) => ({
 	value: $scope.value,
@@ -19,5 +19,5 @@ function $setup($scope) {
 const $valueChange = ($scope) => function(v) {
 	$value($scope, v);
 };
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

@@ -5,9 +5,9 @@ const $Inner_content__walks = /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($Outer_conten
 const $Inner_content__template = /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($Outer_content__template);
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($Outer_content__template);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($Outer_content__walks);
-const $Inner_content2__label = /*@__PURE__*/ _closure_get("label/12", ($scope) => _text($scope["#text/0"], $scope._._.label), ($scope) => $scope._._, "__tests__/template.marko_5_label#1:9/subscribe");
+const $Inner_content2__label = /*@__PURE__*/ _closure_get("label/12", ($scope) => _text($scope["#text/0"], $scope._._.label), ($scope) => $scope._._, "__tests__/template.marko/subscribe/label#4");
 const $Inner_content2__setup = $Inner_content2__label;
-const $Inner_content2 = _content_resume("__tests__/template.marko_5*content", "<em>held <!></em>", "Db%", $Inner_content2__setup);
+const $Inner_content2 = _content_resume("__tests__/template.marko/content#3", "<em>held <!></em>", "Db%", $Inner_content2__setup);
 const $if_content2__input_depth = /*@__PURE__*/ _if_closure("#text/3", 0, ($scope) => $Inner_content__inner_depth($scope["#childScope/0"], $scope._.input_depth + 1));
 const $if_content2__setup = ($scope) => {
 	$if_content2__input_depth._($scope);
@@ -32,7 +32,7 @@ const $Outer_content__shown = /*@__PURE__*/ _let("shown/8", ($scope) => {
 	$Outer_content__label($scope, $scope.shown ? "on" : "off");
 	$Outer_content__if($scope, $scope.shown ? 0 : 1);
 });
-const $Outer_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Outer_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$Outer_content__shown($scope, !$scope.shown);
 }));
 const $Outer_content__setup = ($scope) => {

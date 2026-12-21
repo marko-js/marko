@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $fallback__closures = new Set();
 	let fallback = "default";
 	_html(`<button id=change>change</button>${_el_mark($scope0_id, "#button/0")}`);
-	child_default({ content: _content("__tests__/template.marko_1*content", ($y) => {
+	child_default({ content: _content("__tests__/template.marko/content#1", ($y) => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		const y = void 0 !== $y ? $y : fallback;
@@ -22,10 +22,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_subscribe($fallback__closures, _scope($scope1_id, {
 			$y,
 			_: _scope_with_id($scope0_id)
-		}, "__tests__/template.marko", "3:2", { $y: "3:8" }), "__tests__/template.marko_1_fallback#0:3/subscribe");
+		}, "__tests__/template.marko", "3:2", { $y: "3:8" }), "__tests__/template.marko/subscribe/fallback#2");
 	}, $scope0_id) });
 	child_default({});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		fallback,
 		"ClosureScopes:fallback/4": $fallback__closures

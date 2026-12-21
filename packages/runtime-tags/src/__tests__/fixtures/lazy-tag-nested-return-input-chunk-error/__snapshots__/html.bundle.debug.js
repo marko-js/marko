@@ -5,7 +5,7 @@ var inner_default = _template("__tests__/tags/inner.marko", (input) => {
 	let focused = 0;
 	const focus = _resume_scoped(() => {
 		focused++;
-	}, "__tests__/tags/inner.marko_0/focus", $scope0_id);
+	}, "__tests__/tags/inner.marko/fn/$focus#0", $scope0_id);
 	_html(`<p>focused ${_text_mark($scope0_id, "#text/0", focused, 2)}</p>`);
 	const $return = focus;
 	_scope($scope0_id, { focused }, "__tests__/tags/inner.marko", 0, { focused: "1:6" });
@@ -18,9 +18,9 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $childScope = _peek_scope_id();
 	let focus = inner_default({});
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/child.marko_0_focus#7/var");
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/child.marko/var/focus#0");
 	_html(`<span>${_text_mark($scope0_id, "#text/2", input.label, _write_guard($scope0_reason, 0))}</span><button class=focus>focus</button>${_el_mark($scope0_id, "#button/3")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#1");
 	_scope($scope0_id, {
 		focus,
 		"#childScope/0": _existing_scope($childScope)
@@ -50,11 +50,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $scope4_id = _scope_id();
 				_html(`<span class=err>${_text_mark($scope4_id, "#text/0", err.message, _write_guard($scope4_reason, 0))}</span>`);
 				_write_if($scope4_reason, 0) && _scope($scope4_id, {}, "__tests__/template.marko", "9:6");
-			}, "__tests__/template.marko_3*content", "__tests__/template.marko_4*content");
+			}, "__tests__/template.marko/content#1", "__tests__/template.marko/content#2");
 			_scope($scope1_id, {}, "__tests__/template.marko", "5:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

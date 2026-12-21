@@ -10,15 +10,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope1_id = _scope_id();
 			let a = {
 				v: b,
-				self: _resume_scoped(() => a, "__tests__/template.marko_1/a", $scope1_id)
+				self: _resume_scoped(() => a, "__tests__/template.marko/fn/$a#0", $scope1_id)
 			};
 			_html(`<p>${_escape(b)}</p><button class=log>log</button>${_el_mark($scope1_id, "#button/1")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
+			_script($scope1_id, "__tests__/template.marko/effect#2");
 			_scope($scope1_id, { a }, "__tests__/template.marko", "4:2", { a: "5:8" });
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		b,
 		show

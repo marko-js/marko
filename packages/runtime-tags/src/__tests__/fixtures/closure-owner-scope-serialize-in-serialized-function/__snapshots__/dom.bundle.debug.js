@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<!><!><!>";
 const $walks = "b%c";
-const $if_content__run__script = _script("__tests__/template.marko_1_run#1", ($scope) => $scope.run());
+const $if_content__run__script = _script("__tests__/template.marko/effect/run#2", ($scope) => $scope.run());
 const $if_content__run = /*@__PURE__*/ _const("run", $if_content__run__script);
 const $if_content__text = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__run($scope, $run($scope)));
 const $if_content__setup = $if_content__text;
@@ -17,6 +17,6 @@ const $run = ($scope) => function() {
 function $text() {
 	return "HI";
 }
-_resumed["__tests__/template.marko_1/run"] = $run;
-_resumed["__tests__/template.marko_0/text"] = $text;
+_resumed["__tests__/template.marko/fn/$run#1"] = $run;
+_resumed["__tests__/template.marko/fn/$text#0"] = $text;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup);

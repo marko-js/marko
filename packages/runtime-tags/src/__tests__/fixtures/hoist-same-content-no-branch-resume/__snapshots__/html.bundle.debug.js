@@ -11,13 +11,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_if(() => {
 				if (input.inner) {
 					const $scope2_id = _scope_id();
-					const read = _resume_scoped(() => input.label, "__tests__/template.marko_2/read", $scope2_id);
+					const read = _resume_scoped(() => input.label, "__tests__/template.marko/fn/$read#0", $scope2_id);
 					_html(`<span></span>${_el_mark($scope2_id, "#span/0")}`);
-					_script($scope2_id, "__tests__/template.marko_2");
+					_script($scope2_id, "__tests__/template.marko/effect#1");
 					_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 						read,
 						_: _scope_with_id($scope1_id)
-					}, "__tests__/template.marko", "3:6", { read: "6:14" }), "__tests__/template.marko_2_input_label#0:5/subscribe");
+					}, "__tests__/template.marko", "3:6", { read: "6:14" }), "__tests__/template.marko/subscribe/input_label#2");
 					_debug_assert_hoist(read);
 					return 0;
 				}

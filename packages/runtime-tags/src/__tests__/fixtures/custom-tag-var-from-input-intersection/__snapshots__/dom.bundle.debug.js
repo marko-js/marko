@@ -18,7 +18,7 @@ const $x = /*@__PURE__*/ _let("x/4", ($scope) => $input_x($scope["#childScope/0"
 const $y = /*@__PURE__*/ _let("y/5", ($scope) => $input_y($scope["#childScope/0"], $scope.y));
 const $b__OR__v = /*@__PURE__*/ _or(8, ($scope) => _text($scope["#text/3"], $scope.v + ":" + $scope.b), 1, "#scopeOffset/1");
 const $b = /*@__PURE__*/ _let("b/6", $b__OR__v);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/2"], "click", function() {
 	$x($scope, +$scope.x + 1);
 	$b($scope, +$scope.b + 1);
 }));
@@ -29,5 +29,5 @@ function $setup($scope) {
 	$b($scope, 0);
 	$setup__script($scope);
 }
-const $v = _var_resume("__tests__/template.marko_0_v#7/var", /*@__PURE__*/ _const("v", $b__OR__v));
+const $v = _var_resume("__tests__/template.marko/var/v#0", /*@__PURE__*/ _const("v", $b__OR__v));
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

@@ -18,13 +18,13 @@ var template_default = _template("b", (input) => {
 		const $scope1_id = _scope_id();
 		_html("<b>content</b>");
 		_dynamic_tag($scope1_id, "a", null, {});
-		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b0");
+		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1");
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>loading</em>");
-	}, void 0, "b1");
-	_script($scope0_id, "b2");
+	}, void 0, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		c: show,
 		d: $show__closures

@@ -18,6 +18,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	child_default({});
 	const [, ...[second, ...more]] = list;
 	_html(`<div>${_text_mark($scope0_id, "#text/2", second)} ${_text_mark($scope0_id, "#text/3", more.length, 2)}</div><button>update</button>${_el_mark($scope0_id, "#button/4")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

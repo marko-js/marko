@@ -2,13 +2,13 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $a_getter = _hoist($scope0_id, "__tests__/template.marko_0_a#6/hoist");
+	const $a_getter = _hoist($scope0_id, "__tests__/template.marko/getter/a#0");
 	let n = 1;
 	const getA = () => $a_getter;
 	const got = getA();
-	const a = _resume_scoped(() => n, "__tests__/template.marko_0/a", $scope0_id);
+	const a = _resume_scoped(() => n, "__tests__/template.marko/fn/$a#1", $scope0_id);
 	_html(`<button class=got></button>${_el_mark($scope0_id, "#button/0")}<button class=direct></button>${_el_mark($scope0_id, "#button/1")}<div>${_escape(n)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#2");
 	_scope($scope0_id, {
 		n,
 		got,

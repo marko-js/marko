@@ -2,12 +2,12 @@
 const $template = "<button id=load>load</button><button id=inc>inc</button><!><!>";
 const $walks = " b b%c";
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "LOADING");
-const $try_content__n__script = _script("__tests__/template.marko_1_n#0:3", ($scope) => console.log("script n=" + $scope._.n + " connected=" + _debug_el_read($scope["#div/0"]).isConnected));
+const $placeholder_content = _content_resume("__tests__/template.marko/content#4", "LOADING");
+const $try_content__n__script = _script("__tests__/template.marko/effect/n#1", ($scope) => console.log("script n=" + $scope._.n + " connected=" + _debug_el_read($scope["#div/0"]).isConnected));
 const $try_content__n = /*@__PURE__*/ _closure_get("n/5", ($scope) => {
 	_text($scope["#text/1"], $scope._.n);
 	$try_content__n__script($scope);
-}, 0, "__tests__/template.marko_1_n#0:3/subscribe");
+}, 0, "__tests__/template.marko/subscribe/n#2");
 const $try_content__setup = ($scope) => {
 	$try_content__n($scope);
 	$try_content__m($scope);
@@ -15,13 +15,13 @@ const $try_content__setup = ($scope) => {
 };
 const $await_content = /*@__PURE__*/ _await_content("#text/2", "value <!>", "b%");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/2", $await_content__$params);
-const $try_content__m = /*@__PURE__*/ _closure_get("m/6", ($scope) => $try_content__await_promise($scope, $scope._.m ? resolveAfter($scope._.m) : 0), 0, "__tests__/template.marko_1_m#0:4/subscribe");
+const $try_content__m = /*@__PURE__*/ _closure_get("m/6", ($scope) => $try_content__await_promise($scope, $scope._.m ? resolveAfter($scope._.m) : 0), 0, "__tests__/template.marko/subscribe/m#3");
 const $n__closure = /*@__PURE__*/ _closure($try_content__n);
 const $n = /*@__PURE__*/ _let("n/3", $n__closure);
 const $m__closure = /*@__PURE__*/ _closure($try_content__m);
 const $m = /*@__PURE__*/ _let("m/4", $m__closure);
 const $try = /*@__PURE__*/ _try("#text/2", "<div>n <!></div><!><!>", " Db%l%", $try_content__setup, $placeholder_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$m($scope, +$scope.m + 1);
 	});

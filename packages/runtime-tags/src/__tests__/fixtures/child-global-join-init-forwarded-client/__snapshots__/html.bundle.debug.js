@@ -8,13 +8,13 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 		if (open) {
 			const $scope1_id = _scope_id();
 			_html(`<div></div>${_el_mark($scope1_id, "#div/0")}`);
-			_script($scope1_id, "__tests__/tags/child.marko_1_input_a#0:5");
+			_script($scope1_id, "__tests__/tags/child.marko/effect/input_a#1");
 			_scope($scope1_id, {}, "__tests__/tags/child.marko", "3:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, 1, 0, 0, 1);
 	_html(`<button class=t>t</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/tags/child.marko_0");
+	_script($scope0_id, "__tests__/tags/child.marko/effect#0");
 	_scope($scope0_id, {
 		input_a: input.a,
 		input_b: _write_if($scope0_reason, 1) && input.b,
@@ -49,7 +49,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	mid_default({ b: n });
 	_html(`<button class=n>+</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/0": _existing_scope($childScope)

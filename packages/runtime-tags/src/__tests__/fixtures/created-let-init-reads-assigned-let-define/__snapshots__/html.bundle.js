@@ -10,7 +10,7 @@ var template_default = _template("a", (input) => {
 			$rendered = 1;
 			let x = 1;
 			let y = x;
-			({ content: _content("a0", ({ v, w }) => {
+			({ content: _content("a1", ({ v, w }) => {
 				_scope_id();
 				_scope_reason();
 				_html(`<span>${_escape(v + w)}</span>`);
@@ -19,7 +19,7 @@ var template_default = _template("a", (input) => {
 				w: WORD
 			});
 			_html(`<p>${_text_mark($scope1_id, "b", input.a, _write_guard($scope0_reason, 2))}</p><button>${_text_mark($scope1_id, "d", x + input.a)}</button>${_el_mark($scope1_id, "c")}`);
-			_script($scope1_id, "a1");
+			_script($scope1_id, "a0");
 			_scope($scope1_id, {
 				e: _write_if($scope0_reason, 2) && x,
 				_: _scope_with_id($scope0_id)

@@ -4,15 +4,15 @@ const $await_content__value = ($scope, value) => _text($scope.a, value > 1 ? (()
 })() : value);
 const $await_content__$params = $await_content__value;
 const $catch_content__$params = ($scope, err) => _text($scope.a, err);
-const $catch_content = _content("a3", " ", " ", 0, $catch_content__$params);
-const $placeholder_content = _content("a2", "LOADING...");
+const $catch_content = _content("a4", " ", " ", 0, $catch_content__$params);
+const $placeholder_content = _content("a3", "LOADING...");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise(0, $await_content__$params);
-const $try_content__clickCount__script = _script("a0", ($scope) => $scope._.b.textContent = $scope._.d);
+const $try_content__clickCount__script = _script("a1", ($scope) => $scope._.b.textContent = $scope._.d);
 const $try_content__clickCount = /*@__PURE__*/ _closure_get(4, ($scope) => {
 	$try_content__await_promise($scope, resolveAfter($scope._.d));
 	$try_content__clickCount__script($scope);
-}, 0, "a1");
+}, 0, "a2");
 const $clickCount = /*@__PURE__*/ _let(3, /* @__PURE__ */ _closure($try_content__clickCount));
-const $setup__script = _script("a4", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$clickCount($scope, +$scope.d + 1);
 }));

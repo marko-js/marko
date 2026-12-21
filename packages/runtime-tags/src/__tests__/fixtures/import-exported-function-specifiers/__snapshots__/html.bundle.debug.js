@@ -10,7 +10,7 @@ var handlers_default = _template("__tests__/tags/handlers.marko", (input) => {
 });
 
 // template.marko
-_resume("__tests__/tags/handlers.marko_0/export/shout", shout);
+_resume("__tests__/tags/handlers.marko/export/shout#0", shout);
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
@@ -20,7 +20,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const label = "static";
 	_html(`<button>${_escape(label)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/2", handlers_default, { message });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		loud,
 		quiet,

@@ -27,16 +27,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope4_id = _scope_id();
 			let count = 0;
 			_html(`<button>${_escape(value)} ${_text_mark($scope4_id, "#text/2", count, 2)}</button>${_el_mark($scope4_id, "#button/0")}`);
-			_script($scope4_id, "__tests__/template.marko_4");
+			_script($scope4_id, "__tests__/template.marko/effect#3");
 			_scope($scope4_id, { count }, "__tests__/template.marko", "8:4", { count: "9:10" });
 		});
-		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:2"), "__tests__/template.marko_1_show#0:1/subscribe");
+		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:2"), "__tests__/template.marko/subscribe/show#1");
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("loading");
-	}, void 0, "__tests__/template.marko_2*content");
-	_script($scope0_id, "__tests__/template.marko_0", 0);
+	}, void 0, "__tests__/template.marko/content#2");
+	_script($scope0_id, "__tests__/template.marko/effect#0", 0);
 	_scope($scope0_id, { "ClosureScopes:show/2": $show__closures }, "__tests__/template.marko", 0);
 	_resume_branch($scope0_id);
 }, 1);

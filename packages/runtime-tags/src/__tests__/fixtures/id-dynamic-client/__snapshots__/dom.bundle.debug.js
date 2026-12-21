@@ -25,7 +25,7 @@ const $own = ($scope, own) => {
 	_attr($scope["#input/3"], "id", own);
 	_attr($scope["#label/4"], "for", own);
 };
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$on($scope, !$scope.on);
 }));
 function $setup($scope) {

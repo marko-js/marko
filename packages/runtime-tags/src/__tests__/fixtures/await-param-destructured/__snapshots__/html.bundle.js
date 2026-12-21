@@ -8,9 +8,9 @@ var template_default = _template("a", (input) => {
 	_await($scope0_id, "c", resolveAfter(input.user), ({ name, tags: [first] }) => {
 		const $scope1_id = _scope_id();
 		_html(`<span>${_text_mark($scope1_id, "a", name, $wg__input_user)}:${_text_mark($scope1_id, "b", first, $wg__input_user * 2)}:${_text_mark($scope1_id, "c", count, 2)}</span>`);
-		_subscribe($count__closures, _scope($scope1_id, {}), "a0");
+		_subscribe($count__closures, _scope($scope1_id, {}), "a1");
 	});
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		g: count,
 		h: $count__closures

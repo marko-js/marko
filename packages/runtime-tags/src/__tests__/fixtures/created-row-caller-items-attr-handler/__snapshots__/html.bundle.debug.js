@@ -6,7 +6,7 @@ var navlist_default = _template("__tests__/tags/navlist.marko", (input) => {
 		const $scope1_id = _scope_id();
 		const active = item.href === input.path;
 		_html(`<a class=${active ? "\"link active\"" : "link"}${_attr("href", item.href)}>${_text_mark($scope1_id, "#text/1", item.label, $wg__input_items)}</a>${_el_mark($scope1_id, "#a/0")}`);
-		_script($scope1_id, "__tests__/tags/navlist.marko_1");
+		_script($scope1_id, "__tests__/tags/navlist.marko/effect#0");
 		_scope($scope1_id, {
 			item_href: item?.href,
 			_: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id)
@@ -40,7 +40,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0", 1, _write_guard($scope0_reason, 0));
 	_html(`<button class=add>add</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_path: _write_if($scope0_reason, 0) && input.path,
 		items

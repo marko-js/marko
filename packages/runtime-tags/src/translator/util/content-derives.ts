@@ -17,6 +17,10 @@ const contentDerivesBySection = createAnalysisMap<
   >
 >();
 
+function createContentDerives() {
+  return new Map();
+}
+
 export function setTagContentDerives(
   tag: t.NodePath<t.MarkoTag>,
   binding: Opt<Binding>,
@@ -24,7 +28,7 @@ export function setTagContentDerives(
 ) {
   if (binding) {
     contentDerivesBySection
-      .ensure(getSection(tag), () => new Map())
+      .ensure(getSection(tag), createContentDerives)
       .set(tag, { binding, exprs });
   }
 }

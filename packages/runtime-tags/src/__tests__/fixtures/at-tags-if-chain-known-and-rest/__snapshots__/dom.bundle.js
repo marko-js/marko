@@ -6,7 +6,7 @@ const $item = ($scope, item) => $for($scope, [item]);
 const $rest = ($scope, rest) => _text($scope.b, Object.keys(rest).join());
 
 // template.marko
-const $item_content = /*@__PURE__*/ _content("a0", "A");
+const $item_content = /*@__PURE__*/ _content("a1", "A");
 const $mode = /*@__PURE__*/ _let(2, ($scope) => {
 	let $item$1, $other;
 	if ($scope.c === 0) $item$1 = attrTag({ content: $item_content($scope) });
@@ -14,6 +14,6 @@ const $mode = /*@__PURE__*/ _let(2, ($scope) => {
 	$item($scope.b, $item$1);
 	$rest($scope.b, { other: $other });
 });
-const $setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$mode($scope, 1 - $scope.c);
 }));

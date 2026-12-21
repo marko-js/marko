@@ -20,7 +20,7 @@ const $setup = $setup__script$1;
 const $input = /*@__PURE__*/ _const(2, ($scope) => _attr_class($scope.a, $scope.c.class));
 
 // template.marko
-const $if_content2__$pattern = _var_resume("a1", ($scope, $pattern2) => {
+const $if_content2__$pattern = _var_resume("a2", ($scope, $pattern2) => {
 	$if_content2__valueChange($scope, $pattern2.valueChange);
 	$if_content2__value($scope, $pattern2.value);
 });
@@ -39,7 +39,7 @@ const $if_content2__setup = ($scope) => {
 	$setup($scope.c);
 	_var($scope, 0, $if_content2__$pattern);
 };
-const $if_content__$pattern = _var_resume("a0", ($scope, $pattern) => {
+const $if_content__$pattern = _var_resume("a1", ($scope, $pattern) => {
 	$if_content__value($scope, $pattern.value);
 	$if_content__valueChange($scope, $pattern.valueChange);
 });
@@ -64,6 +64,6 @@ const $show = /*@__PURE__*/ _let(3, ($scope) => {
 	$if($scope, $scope.d ? 0 : 1);
 	$if2($scope, $scope.d ? 0 : 1);
 });
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$show($scope, true);
 }));

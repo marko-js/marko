@@ -2,7 +2,7 @@
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $if_content2__input_a = /*@__PURE__*/ _closure_get("input_a/6", ($scope) => _text($scope["#text/0"], $scope._._.input_a), ($scope) => $scope._._, "__tests__/template.marko_2_input_a#0:4/subscribe");
+const $if_content2__input_a = /*@__PURE__*/ _closure_get("input_a/6", ($scope) => _text($scope["#text/0"], $scope._._.input_a), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_a#1");
 const $if_content2__setup = $if_content2__input_a;
 const $if_content__input_b__OR__x = /*@__PURE__*/ _or(4, ($scope) => _text($scope["#text/2"], $scope.x + $scope._.input_b));
 const $if_content__input_b = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__input_b__OR__x);
@@ -12,7 +12,7 @@ const $if_content__x = /*@__PURE__*/ _let("x/3", ($scope) => {
 	$if_content__y($scope, $scope.x);
 	$if_content__input_b__OR__x($scope);
 });
-const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $if_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$if_content__x($scope, 2);
 }));
 const $if_content__setup = ($scope) => {

@@ -3,7 +3,7 @@ var text_area_default = _template("__tests__/tags/text-area.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<textarea>${_attr_textarea_value($scope0_id, "#textarea/0", input.value, input.valueChange)}</textarea>${_el_mark($scope0_id, "#textarea/0")}`);
-	_script($scope0_id, "__tests__/tags/text-area.marko_0");
+	_script($scope0_id, "__tests__/tags/text-area.marko/effect#0");
 	_scope($scope0_id, {
 		input_value: _write_if($scope0_reason, 1) && input.value,
 		input_valueChange: _write_if($scope0_reason, 0) && input.valueChange
@@ -26,7 +26,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $childScope = _peek_scope_id();
 			text_area_default({
 				value: text,
-				valueChange: _resume_scoped((_new_text) => text = _new_text, "__tests__/template.marko_1/valueChange", $scope1_id)
+				valueChange: _resume_scoped((_new_text) => text = _new_text, "__tests__/template.marko/fn/$valueChange#0", $scope1_id)
 			});
 			_scope($scope1_id, {
 				_: _scope_with_id($scope0_id),

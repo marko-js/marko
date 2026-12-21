@@ -4,12 +4,12 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $k__closures = new Set();
 	let k = input.n;
-	const Panel = { content: _content("__tests__/tags/card.marko_1*content", () => {
+	const Panel = { content: _content("__tests__/tags/card.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<button>${_text_mark($scope1_id, "#text/1", k)}</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/tags/card.marko_1");
-		_subscribe($k__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/card.marko", "2:2"), "__tests__/tags/card.marko_1_k#0:4/subscribe");
+		_script($scope1_id, "__tests__/tags/card.marko/effect#1");
+		_subscribe($k__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/card.marko", "2:2"), "__tests__/tags/card.marko/subscribe/k#2");
 	}, $scope0_id) };
 	Panel.content({});
 	_scope($scope0_id, {

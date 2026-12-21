@@ -2,10 +2,10 @@
 const $template = "<button> </button><!><!>";
 const $walks = " D l%c";
 const $await_content__$params = ($scope, result) => _text($scope["#text/0"], result);
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "loading");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#2", "loading");
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<div> </div>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
-const $try_content__query = /*@__PURE__*/ _closure_get("query/4", ($scope) => $try_content__await_promise($scope, $scope._.query ? resolveAfter(`found ${$scope._.query}`, 1) : "no query"), 0, "__tests__/template.marko_1_query#0:3/subscribe");
+const $try_content__query = /*@__PURE__*/ _closure_get("query/4", ($scope) => $try_content__await_promise($scope, $scope._.query ? resolveAfter(`found ${$scope._.query}`, 1) : "no query"), 0, "__tests__/template.marko/subscribe/query#1");
 const $try_content__setup = ($scope) => {
 	$try_content__query($scope);
 	$await_content($scope);
@@ -16,7 +16,7 @@ const $query = /*@__PURE__*/ _let("query/3", ($scope) => {
 	$query__closure($scope);
 });
 const $try = /*@__PURE__*/ _try("#text/2", "<!><!><!>", "b%", $try_content__setup, $placeholder_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$query($scope, $scope.query === "a" ? "b" : "");
 }));
 function $setup($scope) {

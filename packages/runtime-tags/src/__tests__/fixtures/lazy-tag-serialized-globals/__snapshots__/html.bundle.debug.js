@@ -5,7 +5,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $global$1 = $global();
 	let count = 0;
 	_html(`<button>count: ${_text_mark($scope0_id, "#text/1", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/child.marko", 0, { count: "1:6" });
 });
 

@@ -13,7 +13,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 			_scope_reason();
 			const $scope3_id = _scope_id();
 			_html("err");
-		}, 0, "__tests__/tags/show-await.marko_3*content");
+		}, 0, "__tests__/tags/show-await.marko/content#0");
 		_write_if($scope0_reason, 0) && _scope($scope1_id, {}, "__tests__/tags/show-await.marko", "1:2");
 	}, $wg__input_promise);
 });
@@ -37,6 +37,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { p: _write_if($scope0_reason, 0) && p }, "__tests__/template.marko", 0, { p: "1:6" });
 }, 1);

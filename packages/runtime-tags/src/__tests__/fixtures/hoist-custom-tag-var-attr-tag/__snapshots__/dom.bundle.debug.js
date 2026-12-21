@@ -5,7 +5,7 @@ function $setup$2($scope) {
 	_return($scope, $_return($scope));
 }
 const $_return = ($scope) => () => (html) => _debug_el_read($scope["#div/0"]).innerHTML = html;
-_resumed["__tests__/tags/child.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/child.marko/fn/$_return#0"] = $_return;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$2, " b", /*@__PURE__*/ _debug_return_setup($setup$2));
 
 // tags/thing.marko
@@ -27,8 +27,8 @@ const $what_content__setup = ($scope) => {
 	$setup$2($scope["#childScope/0"]);
 	_var($scope, "#childScope/0", $what_content__setHtml);
 };
-const $what_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", $template$2, /*@__PURE__*/ ((_w0) => `0${_w0}&`)(" b"), $what_content__setup, 0, "ClosureScopes:1");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $what_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", $template$2, /*@__PURE__*/ ((_w0) => `0${_w0}&`)(" b"), $what_content__setup, 0, "ClosureScopes:1");
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	for (const fn of $setHtml_getter($scope)) {
 		fn("Hoist from custom tag");
 	}

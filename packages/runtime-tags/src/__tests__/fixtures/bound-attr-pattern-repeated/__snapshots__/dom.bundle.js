@@ -6,7 +6,7 @@ const $Wrap_content__a__OR__$aChange = /*@__PURE__*/ _or(7, ($scope) => {
 });
 const $Wrap_content__a = /*@__PURE__*/ _const(6, $Wrap_content__a__OR__$aChange);
 const $Wrap_content__$aChange = /*@__PURE__*/ _const(5, $Wrap_content__a__OR__$aChange);
-const $Wrap_content__setup = _script("a1", ($scope) => {
+const $Wrap_content__setup = _script("a2", ($scope) => {
 	_attr_input_value_script($scope, "a");
 	_attr_input_value_script($scope, "b");
 	_attr_input_value_script($scope, "c");
@@ -19,6 +19,6 @@ const $n = /*@__PURE__*/ _let(3, ($scope) => {
 	_text($scope.b, $scope.d);
 	$Wrap_content__tag_param_($scope.c, { a: "z" + $scope.d });
 });
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$n($scope, +$scope.d + 1);
 }));

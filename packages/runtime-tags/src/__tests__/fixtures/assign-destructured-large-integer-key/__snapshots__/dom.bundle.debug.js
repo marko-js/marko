@@ -14,12 +14,12 @@ function $setup($scope) {
 	});
 }
 const $value2 = ($scope, value) => _text($scope["#text/1"], value);
-const $2345678901234567890Change2__script = _script("__tests__/template.marko_0_$2345678901234567890Change#6", ($scope) => _on($scope["#button/0"], "click", function() {
+const $2345678901234567890Change2__script = _script("__tests__/template.marko/effect/$2345678901234567890Change#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.$2345678901234567890Change($scope.bar + 1);
 }));
 const $2345678901234567890Change2 = /*@__PURE__*/ _const("$2345678901234567890Change", $2345678901234567890Change2__script);
 const $value = ($scope) => function(v) {
 	$bar($scope, v);
 };
-_resumed["__tests__/template.marko_0/value"] = $value;
+_resumed["__tests__/template.marko/fn/$value#0"] = $value;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

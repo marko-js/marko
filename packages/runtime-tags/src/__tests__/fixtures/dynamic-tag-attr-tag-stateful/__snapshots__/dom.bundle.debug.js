@@ -3,13 +3,13 @@ const $template = "<main><!></main>";
 const $walks = "D%l";
 const $Plain_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $Plain_content__$params = ($scope, $params3) => $Plain_content__dynamicTag($scope, $params3[0].item);
-const $Plain_content = _content_resume("__tests__/template.marko_4*content", "<!><!><!>", "b%", 0, $Plain_content__$params);
+const $Plain_content = _content_resume("__tests__/template.marko/content#4", "<!><!><!>", "b%", 0, $Plain_content__$params);
 const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $if_content__item = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $if_content__dynamicTag($scope, $scope._.item));
 const $if_content__setup = $if_content__item;
 const $Wrap_content__if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $Wrap_content__open = /*@__PURE__*/ _let("open/5", ($scope) => $Wrap_content__if($scope, $scope.open ? 0 : 1));
-const $Wrap_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Wrap_content__setup__script = _script("__tests__/template.marko/effect#3", ($scope) => _on($scope["#button/0"], "click", function() {
 	$Wrap_content__open($scope, !$scope.open);
 }));
 const $Wrap_content__setup = ($scope) => {
@@ -18,10 +18,10 @@ const $Wrap_content__setup = ($scope) => {
 };
 const $Wrap_content__$params = ($scope, $params2) => $Wrap_content__item($scope, $params2[0].item);
 const $Wrap_content__item = /*@__PURE__*/ _const("item", $if_content__item);
-const $Wrap_content = _content_resume("__tests__/template.marko_2*content", "<button class=toggle>t</button><!><!>", " b%", $Wrap_content__setup, $Wrap_content__$params);
-const $item_content__input_note = /*@__PURE__*/ _closure_get("input_note/8", ($scope) => _text($scope["#text/0"], $scope._.input_note), 0, "__tests__/template.marko_1_input_note#0:4/subscribe");
+const $Wrap_content = _content_resume("__tests__/template.marko/content#2", "<button class=toggle>t</button><!><!>", " b%", $Wrap_content__setup, $Wrap_content__$params);
+const $item_content__input_note = /*@__PURE__*/ _closure_get("input_note/8", ($scope) => _text($scope["#text/0"], $scope._.input_note), 0, "__tests__/template.marko/subscribe/input_note#1");
 const $item_content__setup = $item_content__input_note;
-const $item_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<em> </em>", "D ", $item_content__setup);
+const $item_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<em> </em>", "D ", $item_content__setup);
 _content_closures_resume($item_content);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $input_on__OR__Wrap__OR__Plain = /*@__PURE__*/ _or(7, ($scope) => $dynamicTag($scope, $scope.input_on ? $scope.Wrap : $scope.Plain, ($_) => ({ item: attrTag({ content: $item_content($scope) }) })), 2);

@@ -14,7 +14,7 @@ var template_default = _template("a", (input) => {
 					depth: input.depth - 1,
 					label: input.label
 				});
-				$wi__input_depth__OR__input_label && _var($scope2_id, "b", $childScope, "a0");
+				$wi__input_depth__OR__input_label && _var($scope2_id, "b", $childScope, "a2");
 				_html(`<span>${_text_mark($scope2_id, "c", child, $wg__input_label)}</span>`);
 				$wi__input_depth__OR__input_label && _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
@@ -37,7 +37,7 @@ var template_default = _template("a", (input) => {
 		label
 	});
 	_html(`<button>${_text_mark($scope0_id, "d", label)}</button>${_el_mark($scope0_id, "c")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		e: label,
 		b: _existing_scope($childScope2)

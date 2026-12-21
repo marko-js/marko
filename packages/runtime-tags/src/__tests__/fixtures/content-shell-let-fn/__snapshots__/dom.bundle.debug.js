@@ -3,7 +3,7 @@ const $template$2 = "<button> </button>";
 const $walks$2 = " D l";
 const $f = /*@__PURE__*/ _let("f/5", ($scope) => _text($scope["#text/1"], $scope.f()));
 const $input_fn = $f;
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$f($scope, () => "x");
 }));
 const $setup$2 = $setup__script;
@@ -31,12 +31,12 @@ const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
 const $wrapper_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $input_fn($scope["#childScope/0"], function() {
 	return "f:" + $scope._.input_label;
-}), 0, "__tests__/template.marko_1_input_label#0:4/subscribe");
+}), 0, "__tests__/template.marko/subscribe/input_label#1");
 const $wrapper_content__setup = ($scope) => {
 	$wrapper_content__input_label($scope);
 	$setup$2($scope["#childScope/0"]);
 };
-const $wrapper_content = _content_resume("__tests__/template.marko_1*content", $template$2, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$2), $wrapper_content__setup);
+const $wrapper_content = _content_resume("__tests__/template.marko/content#0", $template$2, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$2), $wrapper_content__setup);
 function $setup($scope) {
 	$input_content($scope["#childScope/0"], $wrapper_content($scope));
 }

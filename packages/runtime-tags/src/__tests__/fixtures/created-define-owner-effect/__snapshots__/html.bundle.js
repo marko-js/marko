@@ -5,15 +5,15 @@ var card_default = _template("b", (input) => {
 	const $input_w__closures = /* @__PURE__ */ new Set();
 	const $k__closures = /* @__PURE__ */ new Set();
 	let k = input.n;
-	({ content: _content("b0", () => {
+	({ content: _content("b1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
-		_script($scope1_id, "b1", 0);
-		_subscribe($k__closures, _subscribe($wi__input_w && $input_w__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b2", 0), "b3", 0);
+		_script($scope1_id, "b2", 0);
+		_subscribe($k__closures, _subscribe($wi__input_w && $input_w__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b3", 0), "b4", 0);
 		_resume_branch($scope1_id);
 	}, $scope0_id) }).content({});
 	_html(`<button>x</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "b4");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: input.w,
 		g: k,

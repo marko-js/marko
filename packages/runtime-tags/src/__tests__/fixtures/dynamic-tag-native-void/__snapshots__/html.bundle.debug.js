@@ -6,6 +6,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<br><p>${_text_mark($scope0_id, "#text/0", count)}</p><img src=x.png><input name=a><meta content=description><textarea>${_textarea_value(`count & ${count}`)}</textarea>${_el_mark($scope0_id, "#textarea/1")}<title>count ${_escape(count)}</title>${_el_mark($scope0_id, "#title/2")}<if>core tag name</if><custom>custom tag name</custom><div>before`);
 	_dynamic_tag($scope0_id, "#text/3", input.show && "span", {}, 0, 0, _write_guard($scope0_reason, 0));
 	_html(`${_text_mark($scope0_id, "#text/4", count, 2)}<button>inc</button>${_el_mark($scope0_id, "#button/5")}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/template.marko", 0, { count: "1:6" });
 }, 1);

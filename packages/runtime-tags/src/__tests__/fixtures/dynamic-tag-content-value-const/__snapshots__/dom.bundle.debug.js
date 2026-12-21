@@ -6,7 +6,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($sco
 const $if_content__setup = $if_content__input_content;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -20,9 +20,9 @@ var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $templat
 // template.marko
 const $template = "<!><!><!>";
 const $walks = "b%c";
-const $Label_content__input_note = /*@__PURE__*/ _closure_get("input_note/7", ($scope) => _text($scope["#text/0"], $scope._.input_note), 0, "__tests__/template.marko_1_input_note#0:3/subscribe");
+const $Label_content__input_note = /*@__PURE__*/ _closure_get("input_note/7", ($scope) => _text($scope["#text/0"], $scope._.input_note), 0, "__tests__/template.marko/subscribe/input_note#1");
 const $Label_content__setup = $Label_content__input_note;
-const $Label_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<em> </em>", "D ", $Label_content__setup);
+const $Label_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<em> </em>", "D ", $Label_content__setup);
 _content_closures_resume($Label_content);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $input_on__OR__C = /*@__PURE__*/ _or(6, ($scope) => $dynamicTag($scope, $scope.input_on ? card_default : "div", ($_) => ({ content: $scope.Label })));

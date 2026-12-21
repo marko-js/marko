@@ -2,7 +2,7 @@
 const $template$1 = "";
 const $walks$1 = "";
 const $setup$1 = ($_) => {};
-const $input__script = _script("__tests__/tags/child.marko_0_input#1", ($scope) => {
+const $input__script = _script("__tests__/tags/child.marko/effect/input#0", ($scope) => {
 	{
 		$scope.input;
 		const updated = _call($scope.input.valueChange, 2);
@@ -26,5 +26,5 @@ function $setup($scope) {
 	$count($scope, 0);
 }
 const $valueChange = ($scope) => (_new_count) => $count($scope, _new_count);
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

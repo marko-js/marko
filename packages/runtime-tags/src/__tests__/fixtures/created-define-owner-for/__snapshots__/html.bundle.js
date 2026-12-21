@@ -10,7 +10,7 @@ var card_default = _template("b", (input) => {
 		_for_of(items, (x) => {
 			const $scope2_id = _scope_id();
 			_html(`<li>${_text_mark($scope2_id, "a", x)} ${_text_mark($scope2_id, "b", input.w, _write_guard($scope0_reason, 0) * 2)}</li>`);
-			_subscribe($wi__input_w && $input_w__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0");
+			_subscribe($wi__input_w && $input_w__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b2");
 		}, 0, $scope1_id, "a", 1, 1, 0, 0, 1);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 	}, $scope0_id) };
@@ -18,7 +18,7 @@ var card_default = _template("b", (input) => {
 	const $childScope = _peek_scope_id();
 	List.content({ items: k });
 	_html(`<button>x</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: input.w,
 		h: $wi__input_w && $input_w__closures,

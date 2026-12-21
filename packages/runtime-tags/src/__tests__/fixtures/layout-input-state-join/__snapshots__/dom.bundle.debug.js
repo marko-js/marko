@@ -27,11 +27,11 @@ var layout_default = /*@__PURE__*/ _template("__tests__/layout.marko", $template
 // template.marko
 const $template = $template$1;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1);
-const $Layout_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Layout_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$a($scope._, +$scope._.a + 1);
 }));
 const $Layout_content__setup = $Layout_content__setup__script;
-const $Layout_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<button>inc</button>", " ", $Layout_content__setup);
+const $Layout_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<button>inc</button>", " ", $Layout_content__setup);
 const $a = /*@__PURE__*/ _let("a/5", ($scope) => $input_a($scope["#childScope/0"], $scope.a));
 function $setup($scope) {
 	$input_content_direct($scope["#childScope/0"], $Layout_content($scope));

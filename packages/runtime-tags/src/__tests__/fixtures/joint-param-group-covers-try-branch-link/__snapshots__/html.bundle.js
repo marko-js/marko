@@ -30,15 +30,15 @@ var child_default = _template("b", (input) => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`<p>${_text_mark($scope2_id, "a", check(input.title, input.fail), $wg__input_title__OR__input_fail)}</p>`);
-			_subscribe($wi__input_fail && $input_fail__closures, _subscribe($wi__input_title && $input_title__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", $wg__input_title__OR__input_fail), "b1", $wg__input_title__OR__input_fail);
+			_subscribe($wi__input_fail && $input_fail__closures, _subscribe($wi__input_title && $input_title__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", $wg__input_title__OR__input_fail), "b2", $wg__input_title__OR__input_fail);
 		}, void 0, (err) => {
 			const $scope4_reason = _scope_reason();
 			const $scope4_id = _scope_id();
 			_html(`<p>${_text_mark($scope4_id, "a", err.message, _write_guard($scope4_reason, 0))}</p>`);
 			_write_if($scope4_reason, 0) && _scope($scope4_id, {});
-		}, 0, "b2");
+		}, 0, "b4");
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
-	}, void 0, "b4");
+	}, void 0, "b0");
 	_scope($scope0_id, {
 		d: input.title,
 		e: input.fail,

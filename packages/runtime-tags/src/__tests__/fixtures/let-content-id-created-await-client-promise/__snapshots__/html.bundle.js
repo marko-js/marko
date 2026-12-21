@@ -36,12 +36,12 @@ var template_default = _template("a", (input) => {
 			const $childScope = _peek_scope_id();
 			outer_default({
 				promise: input.promise,
-				content: _content("a1", () => {
+				content: _content("a0", () => {
 					_scope_reason();
 					const $scope2_id = _scope_id();
 					const uid = _id();
 					_html(`<input${_attr("id", uid)}><label${_attr("for", uid)}>${_text_mark($scope2_id, "c", input.label, $wg__input_label)}</label>`);
-					$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_label);
+					$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", $wg__input_label);
 				}, $scope1_id)
 			});
 			_write_if($scope0_reason, 2) && _scope($scope1_id, {

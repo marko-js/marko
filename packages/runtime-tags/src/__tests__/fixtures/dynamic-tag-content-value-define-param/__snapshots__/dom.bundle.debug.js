@@ -6,7 +6,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($sco
 const $if_content__setup = $if_content__input_content;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -22,13 +22,13 @@ const $Outer_content__walks = "b%c";
 const $Outer_content__template = "<!><!><!>";
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Outer_content__template);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Outer_content__walks);
-const $Label_content__v = /*@__PURE__*/ _closure_get("v/6", ($scope) => _text($scope["#text/0"], $scope._.v), 0, "__tests__/template.marko_2_v#1:3/subscribe");
+const $Label_content__v = /*@__PURE__*/ _closure_get("v/6", ($scope) => _text($scope["#text/0"], $scope._.v), 0, "__tests__/template.marko/subscribe/v#3");
 const $Label_content__setup = $Label_content__v;
-const $Label_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<em> </em>", "D ", $Label_content__setup);
+const $Label_content = /*@__PURE__*/ _content("__tests__/template.marko/content#2", "<em> </em>", "D ", $Label_content__setup);
 _content_closures_resume($Label_content);
 const $Outer_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $Outer_content__input_on__OR__Label = /*@__PURE__*/ _or(5, ($scope) => $Outer_content__dynamicTag($scope, $scope._.input_on ? card_default : "div", ($_) => ({ content: $scope.Label })));
-const $Outer_content__input_on = /*@__PURE__*/ _closure_get("input_on/5", $Outer_content__input_on__OR__Label, 0, "__tests__/template.marko_1_input_on#0:3/subscribe");
+const $Outer_content__input_on = /*@__PURE__*/ _closure_get("input_on/5", $Outer_content__input_on__OR__Label, 0, "__tests__/template.marko/subscribe/input_on#1");
 const $Outer_content__Label = /*@__PURE__*/ _const("Label", $Outer_content__input_on__OR__Label);
 const $Outer_content__setup = ($scope) => {
 	$Outer_content__input_on($scope);

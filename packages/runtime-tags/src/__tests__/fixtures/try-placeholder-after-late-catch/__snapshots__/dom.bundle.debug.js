@@ -2,21 +2,21 @@
 const $template = "<main><!><!></main>";
 const $walks = "D%b%l";
 const $await_content4__$params = ($scope, d) => _text($scope["#text/0"], d);
-const $placeholder_content = _content_resume("__tests__/template.marko_7*content", "<i>loading</i>");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#4", "<i>loading</i>");
 const $await_content3__$params = ($scope, c) => _text($scope["#text/0"], c);
 const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_4*content", "<em> </em>", "D ", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#3", "<em> </em>", "D ", 0, $catch_content__$params);
 const $await_content4 = /*@__PURE__*/ _await_content("#text/0", "<span> </span>", "D ");
 const $try_content2__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content4__$params);
-const $try_content2__input_d = /*@__PURE__*/ _closure_get("input_d/10", ($scope) => $try_content2__await_promise($scope, $scope._._.input_d), ($scope) => $scope._._, "__tests__/template.marko_3_input_d#0:7/subscribe");
+const $try_content2__input_d = /*@__PURE__*/ _closure_get("input_d/10", ($scope) => $try_content2__await_promise($scope, $scope._._.input_d), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_d#2");
 const $try_content2__setup = ($scope) => {
 	$try_content2__input_d($scope);
 	$await_content4($scope);
 };
 const $await_content3 = /*@__PURE__*/ _await_content("#text/0", "<p> </p>", "D ");
 const $await_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content3__$params);
-const $await_content__input_c = /*@__PURE__*/ _closure_get("input_c/9", ($scope) => $await_content__await_promise($scope, $scope._.input_c), 0, "__tests__/template.marko_2_input_c#0:6/subscribe");
+const $await_content__input_c = /*@__PURE__*/ _closure_get("input_c/9", ($scope) => $await_content__await_promise($scope, $scope._.input_c), 0, "__tests__/template.marko/subscribe/input_c#1");
 const $await_content__try = /*@__PURE__*/ _try("#text/1", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content);
 const $await_content__setup = ($scope) => {
 	$await_content__input_c($scope);
@@ -25,7 +25,7 @@ const $await_content__setup = ($scope) => {
 };
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<b> </b>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
-const $try_content__input_a = /*@__PURE__*/ _closure_get("input_a/8", ($scope) => $try_content__await_promise($scope, $scope._.input_a), 0, "__tests__/template.marko_1_input_a#0:4/subscribe");
+const $try_content__input_a = /*@__PURE__*/ _closure_get("input_a/8", ($scope) => $try_content__await_promise($scope, $scope._.input_a), 0, "__tests__/template.marko/subscribe/input_a#0");
 const $try_content__setup = ($scope) => {
 	$try_content__input_a($scope);
 	$await_content2($scope);

@@ -2,9 +2,9 @@
 const $template = "<!><!><!><!>";
 const $walks = "b%b%c";
 const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
-const $placeholder_content = _content_resume("__tests__/template.marko_3*content", "loading button");
-const $await_content__value = /*@__PURE__*/ _closure_get("value/3", ($scope) => _text($scope["#text/1"], $scope._._.value), ($scope) => $scope._._, "__tests__/template.marko_2_value#0:2/subscribe");
-const $await_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $placeholder_content = _content_resume("__tests__/template.marko/content#2", "loading button");
+const $await_content__value = /*@__PURE__*/ _closure_get("value/3", ($scope) => _text($scope["#text/1"], $scope._._.value), ($scope) => $scope._._, "__tests__/template.marko/subscribe/value#1");
+const $await_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$value($scope._._, +$scope._._.value + 1);
 }));
 const $await_content__setup = ($scope) => {

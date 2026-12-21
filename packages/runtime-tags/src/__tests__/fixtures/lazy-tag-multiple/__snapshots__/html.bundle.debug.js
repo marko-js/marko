@@ -3,7 +3,7 @@ var child_a_default = _template("__tests__/child-a.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_value = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	_html(`<span class=a>${_text_mark($scope0_id, "#text/0", input.value, $wg__input_value)}</span>`);
-	_script($scope0_id, "__tests__/child-a.marko_0", $wg__input_value);
+	_script($scope0_id, "__tests__/child-a.marko/effect#0", $wg__input_value);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/child-a.marko", 0);
 });
 
@@ -12,7 +12,7 @@ var child_b_default = _template("__tests__/child-b.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_value = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	_html(`<span class=b>${_text_mark($scope0_id, "#text/0", input.value * 2, $wg__input_value)}</span>`);
-	_script($scope0_id, "__tests__/child-b.marko_0", $wg__input_value);
+	_script($scope0_id, "__tests__/child-b.marko/effect#0", $wg__input_value);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/child-b.marko", 0);
 });
 
@@ -30,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	const $childScope2 = _peek_scope_id();
 	$ChildB_withLoadAssets({ value });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		value,
 		"#childScope/2": _existing_scope($childScope),

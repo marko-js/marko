@@ -18,12 +18,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	_dynamic_tag($scope0_id, "#text/0", _marko_template, {}, 0, 0, 0);
-	_dynamic_tag($scope0_id, "#text/1", input.debugKey, {}, _content_resume("__tests__/template.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/1", input.debugKey, {}, _content_resume("__tests__/template.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("<span>debug key</span>");
 	}, $scope0_id), 0, _write_guard($scope0_reason, 1));
-	_dynamic_tag($scope0_id, "#text/2", input.optimizeKey, {}, _content_resume("__tests__/template.marko_2*content", () => {
+	_dynamic_tag($scope0_id, "#text/2", input.optimizeKey, {}, _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		_html("<span>optimize key</span>");

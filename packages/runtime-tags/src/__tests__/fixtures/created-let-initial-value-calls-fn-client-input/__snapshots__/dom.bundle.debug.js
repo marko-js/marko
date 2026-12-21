@@ -30,7 +30,7 @@ const $template = /*@__PURE__*/ ((_w0) => `<button class=set>set</button>${_w0}<
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
 const $v = /*@__PURE__*/ _let("v/7", ($scope) => $input_v$1($scope["#childScope/1"], $scope.v));
 const $input_v = $v;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$v($scope, $scope.v + "!");
 }));
 const $setup = $setup__script;

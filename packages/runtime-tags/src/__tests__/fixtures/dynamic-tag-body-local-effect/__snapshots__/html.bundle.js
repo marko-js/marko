@@ -30,13 +30,13 @@ var template_default = _template("a", (input) => {
 			const $if_content__x__closures = /* @__PURE__ */ new Set();
 			const x = input.note + "!";
 			_html(`<div></div>${_el_mark($scope1_id, "a")}`);
-			_dynamic_tag($scope1_id, "b", input.on ? card_default : "div", {}, _content_resume("a0", () => {
+			_dynamic_tag($scope1_id, "b", input.on ? card_default : "div", {}, _content_resume("a1", () => {
 				const $scope2_id = _scope_id();
 				_scope_reason();
 				_html(`<em>${_text_mark($scope2_id, "a", x, $wg__input_note)}</em>`);
-				$wi__input_note__OR__input_on && _subscribe($wi__input_note && $if_content__x__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", $wg__input_note);
+				$wi__input_note__OR__input_on && _subscribe($wi__input_note && $if_content__x__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a2", $wg__input_note);
 			}, $scope1_id), 0, _write_guard($scope0_reason, 4));
-			_script($scope1_id, "a2");
+			_script($scope1_id, "a0");
 			_scope($scope1_id, {
 				c: x,
 				_: $wi__input_note__OR__input_on && _scope_with_id($scope0_id),

@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Wrap = { content: _content("__tests__/template.marko_1*content", ([$a, b]) => {
+	const Wrap = { content: _content("__tests__/template.marko/content#1", ([$a, b]) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		const a = void 0 !== $a ? $a : 1;
@@ -17,7 +17,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(42);
 	const $childScope2 = _peek_scope_id();
 	Wrap.content([n, 10]);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/1": _existing_scope($childScope),

@@ -3,7 +3,7 @@ const $template = "<output> </output><button>toggle</button>";
 const $walks = "D l b";
 const $upper__OR__up__OR__low = /*@__PURE__*/ _or(8, ($scope) => _text($scope["#text/0"], ($scope.upper ? $scope.up : $scope.low)()), 2);
 const $upper = /*@__PURE__*/ _let("upper/5", $upper__OR__up__OR__low);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/1"], "click", function() {
 	$upper($scope, !$scope.upper);
 }));
 function $setup($scope) {
@@ -19,6 +19,6 @@ const $input_title = /*@__PURE__*/ _const("input_title", ($scope) => {
 const $input = ($scope, input) => $input_title($scope, input.title);
 const $up = ($scope) => () => "U" + $scope.input_title;
 const $low = ($scope) => () => "l" + $scope.input_title;
-_resumed["__tests__/template.marko_0/up"] = $up;
-_resumed["__tests__/template.marko_0/low"] = $low;
+_resumed["__tests__/template.marko/fn/$up#0"] = $up;
+_resumed["__tests__/template.marko/fn/$low#1"] = $low;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

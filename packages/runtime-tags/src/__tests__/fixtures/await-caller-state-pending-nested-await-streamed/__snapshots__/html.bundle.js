@@ -15,14 +15,14 @@ var show_await_default = _template("b", (input) => {
 				_html(`<em>${_text_mark($scope4_id, "a", y, $wg__input_inner)}</em>`);
 				$wi__input_inner && _scope($scope4_id, {});
 			}, $wg__input_inner);
-			$wi__input_inner && _subscribe($input_inner__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", 0);
+			$wi__input_inner && _subscribe($input_inner__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", 0);
 			$wi__input_inner && _resume_branch($scope2_id);
 		}, () => {
 			_scope_reason();
 			_scope_id();
 			_html("<i>inner loading</i>");
-		}, void 0, "b1");
-		_write_if($scope0_reason, 1) && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {}), "b2", $wg__input_promise || $wg__input_label);
+		}, void 0, "b2");
+		_write_if($scope0_reason, 1) && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {}), "b0", $wg__input_promise || $wg__input_label);
 	}, _write_guard($scope0_reason, 1));
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {
 		h: $wi__input_inner && $input_inner__closures,

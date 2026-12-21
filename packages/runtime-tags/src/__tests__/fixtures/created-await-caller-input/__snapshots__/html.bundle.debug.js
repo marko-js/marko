@@ -17,7 +17,7 @@ var under_wrapper_default = _template("__tests__/under-wrapper.marko", (input) =
 	const $showSecond__closures = new Set();
 	let showSecond = false;
 	_html("<main>");
-	frame_default({ content: _content("__tests__/under-wrapper.marko_1*content", () => {
+	frame_default({ content: _content("__tests__/under-wrapper.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_await($scope1_id, "#text/0", showSecond ? input.second : input.first, (value) => {
@@ -25,11 +25,11 @@ var under_wrapper_default = _template("__tests__/under-wrapper.marko", (input) =
 			_html(`<p>${_text_mark($scope2_id, "#text/0", value)}</p>`);
 			_scope($scope2_id, {}, "__tests__/under-wrapper.marko", "4:6");
 		});
-		_subscribe($showSecond__closures, _subscribe($wi__input_first && $input_first__closures, _subscribe($wi__input_second && $input_second__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/under-wrapper.marko", "3:4"), "__tests__/under-wrapper.marko_1_input_second#0:4/subscribe", 0), "__tests__/under-wrapper.marko_1_input_first#0:5/subscribe", 0), "__tests__/under-wrapper.marko_1_showSecond#0:6/subscribe", 0);
+		_subscribe($showSecond__closures, _subscribe($wi__input_first && $input_first__closures, _subscribe($wi__input_second && $input_second__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/under-wrapper.marko", "3:4"), "__tests__/under-wrapper.marko/subscribe/input_second#2", 0), "__tests__/under-wrapper.marko/subscribe/input_first#3", 0), "__tests__/under-wrapper.marko/subscribe/showSecond#4", 0);
 		_resume_branch($scope1_id);
 	}, $scope0_id) });
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "#button/1")}</main>`);
-	_script($scope0_id, "__tests__/under-wrapper.marko_0");
+	_script($scope0_id, "__tests__/under-wrapper.marko/effect#0");
 	_scope($scope0_id, {
 		input_second: input.second,
 		input_first: input.first,

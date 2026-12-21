@@ -37,15 +37,15 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 const $template = "<button>translate</button><!><!>";
 const $walks = " b%c";
 _resumed["__tests__/components/class-list.marko"] = _marko_template;
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", "<em> </em>", "D "), { label: ($scope) => _text($scope["#text/0"], $scope.label) });
-_resumed["__tests__/template.marko_1*content"] = $item_content;
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", "<em> </em>", "D "), { label: ($scope) => _text($scope["#text/0"], $scope.label) });
+_resumed["__tests__/template.marko/content#1"] = $item_content;
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $labels = /*@__PURE__*/ _let("labels/2", ($scope) => $dynamicTag($scope, _marko_template, ($_) => {
 	let $item;
 	forOf($scope.labels, (label) => $item = attrTags($item, { renderBody: $item_content($scope, { label }) }));
 	return { item: $item };
 }));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$labels($scope, ["uno", "dos"]);
 }));
 function $setup($scope) {

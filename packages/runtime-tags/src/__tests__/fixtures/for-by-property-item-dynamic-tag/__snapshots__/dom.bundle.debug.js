@@ -14,7 +14,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button>add</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)("b%c");
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", "<b> </b>", "D "), { id: ($scope) => _text($scope["#text/0"], $scope.id) });
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", "<b> </b>", "D "), { id: ($scope) => _text($scope["#text/0"], $scope.id) });
 const $ids = /*@__PURE__*/ _let("ids/2", ($scope) => {
 	let $item;
 	forOf($scope.ids, (id) => $item = attrTags($item, {
@@ -23,7 +23,7 @@ const $ids = /*@__PURE__*/ _let("ids/2", ($scope) => {
 	}));
 	$input_item($scope["#childScope/0"], $item);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$ids($scope, [...$scope.ids, "b"]);
 }));
 function $setup($scope) {

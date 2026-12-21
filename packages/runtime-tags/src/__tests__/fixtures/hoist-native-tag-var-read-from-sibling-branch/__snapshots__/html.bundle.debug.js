@@ -16,8 +16,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			if (true) {
 				const $scope2_id = _scope_id();
 				_html(`<button>${_text_mark($scope2_id, "#text/1", out)}</button>${_el_mark($scope2_id, "#button/0")}`);
-				_script($scope2_id, "__tests__/template.marko_2");
-				_subscribe($out__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:4"), "__tests__/template.marko_2_out#0:4/subscribe");
+				_script($scope2_id, "__tests__/template.marko/effect#0");
+				_subscribe($out__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:4"), "__tests__/template.marko/subscribe/out#1");
 			}
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2");
 			return 1;

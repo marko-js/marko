@@ -150,6 +150,9 @@ export interface Section {
    * chain: a key never changes, so it is no closure. */
   referencedConstants: ReferencedBindings;
   bindings: ReferencedBindings;
+  contentId: string | undefined;
+  effectIds: Map<ReferencedBindings, string> | undefined;
+  subscribeIds: Map<Binding, string> | undefined;
   /** Its bindings a hoist from an ancestor section reads, which reaches them
    * through its scopes. */
   hoisted: ReferencedBindings;
@@ -197,9 +200,9 @@ export interface Section {
   /** Whether analysis found work keyed by setup in the section, or in a
    * `<define>` body or template it calls in place. */
   hasSetupWork: boolean;
-  /** A tag variable in it holds a child's `<return>`, whose scope offset its
-   * renders may wait for. */
-  hasReturnedVar: boolean;
+  /** Tag variables, including those only written to, which pruning leaves
+   * out of `bindings` but whose child scope still resumes. */
+  returnedVars: Opt<Binding>;
   /** Its tag, which renders it in place into branch scopes at the tag's node
    * binding; an `<if>` chain's at `index`, the renderer index it renders as. */
   branch:
@@ -295,6 +298,9 @@ export function ensureBodySection(
       referencedClosures: undefined,
       referencedConstants: undefined,
       bindings: undefined,
+      contentId: undefined,
+      effectIds: undefined,
+      subscribeIds: undefined,
       hoisted: undefined,
       selector: undefined,
       intersections: undefined,
@@ -315,7 +321,7 @@ export function ensureBodySection(
       abortSignalExprs: 0,
       readsOwner: false,
       hasSetupWork: false,
-      hasReturnedVar: false,
+      returnedVars: undefined,
       branch: undefined,
       structure: parentSection && !parentSection.structure ? null : [],
       outputStates: undefined,

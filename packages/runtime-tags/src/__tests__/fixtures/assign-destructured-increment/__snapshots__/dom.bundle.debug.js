@@ -16,12 +16,12 @@ function $setup($scope) {
 	$bar($scope, 0);
 }
 const $foo2 = /*@__PURE__*/ _const("foo", ($scope) => _text($scope["#text/1"], $scope.foo));
-const $fooChange2__script = _script("__tests__/template.marko_0_$fooChange#6", ($scope) => _on($scope["#button/0"], "click", function() {
+const $fooChange2__script = _script("__tests__/template.marko/effect/$fooChange#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.$fooChange(+$scope.foo + 1);
 }));
 const $fooChange2 = /*@__PURE__*/ _const("$fooChange", $fooChange2__script);
 const $foo = ($scope) => function(v) {
 	$bar($scope, v);
 };
-_resumed["__tests__/template.marko_0/foo"] = $foo;
+_resumed["__tests__/template.marko/fn/$foo#0"] = $foo;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

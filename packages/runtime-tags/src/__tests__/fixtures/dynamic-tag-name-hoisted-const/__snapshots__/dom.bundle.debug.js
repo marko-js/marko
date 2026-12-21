@@ -2,9 +2,9 @@
 const $template = "<!><!><!><!><!>";
 const $walks = "b%b%b%c";
 function getTag() {}
-const $Param_getter = _hoist_resume("__tests__/template.marko_0_Param#8/hoist", "Param");
-const $Unknown_getter = _hoist_resume("__tests__/template.marko_0_Unknown#9/hoist", "Unknown");
-const $Fn_getter = _hoist_resume("__tests__/template.marko_0_Fn#10/hoist", "Fn");
+const $Param_getter = _hoist_resume("__tests__/template.marko/getter/Param#0", "Param");
+const $Unknown_getter = _hoist_resume("__tests__/template.marko/getter/Unknown#1", "Unknown");
+const $Fn_getter = _hoist_resume("__tests__/template.marko/getter/Fn#2", "Fn");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $dynamicTag2 = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $dynamicTag3 = /*@__PURE__*/ _dynamic_tag("#text/2");
@@ -26,5 +26,5 @@ const $input = ($scope, input) => {
 	$input_renderer($scope, input.renderer);
 };
 function $Fn() {}
-_resumed["__tests__/template.marko_0/Fn"] = $Fn;
+_resumed["__tests__/template.marko/fn/$Fn#3"] = $Fn;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

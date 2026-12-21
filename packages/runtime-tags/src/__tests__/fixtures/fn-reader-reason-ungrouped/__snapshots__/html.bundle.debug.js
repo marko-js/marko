@@ -2,7 +2,7 @@
 function $f(v) {
 	return v + "!";
 }
-_resume("__tests__/template.marko_1/f", $f);
+_resume("__tests__/template.marko/fn/$f#0", $f);
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_w = _write_if($scope0_reason, 6), $wg__input_w = _write_guard($scope0_reason, 6), $wi__input_show__OR__input_inner__OR__input_v__OR__input_w = _write_if($scope0_reason, 2), $wg__input_inner = _write_guard($scope0_reason, 4), $wi__input_show__OR__input_inner = _write_if($scope0_reason, 0), $wi__input_v = _write_if($scope0_reason, 5);
 	const $scope0_id = _scope_id();
@@ -22,7 +22,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					$wi__input_show__OR__input_inner__OR__input_v__OR__input_w && _subscribe($wi__input_w && $input_w__closures, _subscribe($wi__input_v && $input_v__closures, _scope($scope2_id, {
 						y: $wi__input_w && y,
 						_: _scope_with_id($scope1_id)
-					}, "__tests__/template.marko", "3:4", { y: "4:10" }), "__tests__/template.marko_2_input_v#0:5/subscribe", $wg__input_w), "__tests__/template.marko_2_input_w#0:6/subscribe", $wg__input_w);
+					}, "__tests__/template.marko", "3:4", { y: "4:10" }), "__tests__/template.marko/subscribe/input_v#1", $wg__input_w), "__tests__/template.marko/subscribe/input_w#2", $wg__input_w);
 					$wg__input_w || $wi__input_show__OR__input_inner__OR__input_v__OR__input_w && _write_guard($scope0_reason, 5) && _resume_branch($scope2_id);
 					return 0;
 				}

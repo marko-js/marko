@@ -2,7 +2,7 @@
 const $template$1 = "<meta>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $input_attrs__script = _script("__tests__/tags/meta-tag.marko_0_input_attrs#3", ($scope) => _attrs_script($scope, "#meta/0"));
+const $input_attrs__script = _script("__tests__/tags/meta-tag.marko/effect/input_attrs#0", ($scope) => _attrs_script($scope, "#meta/0"));
 const $input_attrs = /*@__PURE__*/ _const("input_attrs", ($scope) => {
 	_attrs($scope, "#meta/0", $scope.input_attrs);
 	$input_attrs__script($scope);
@@ -17,7 +17,7 @@ const $description = /*@__PURE__*/ _let("description/3", ($scope) => $input_attr
 	name: "description",
 	content: $scope.description
 }));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$description($scope, $scope.description + "!");
 }));
 function $setup($scope) {

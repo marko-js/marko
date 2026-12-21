@@ -1,5 +1,5 @@
 // template.marko
-const $if_content__input_color = /*@__PURE__*/ _if_closure(1, 0, ($scope) => _style_rule_item($scope.a, "--M_a0", $scope._.e));
+const $if_content__input_color = /*@__PURE__*/ _if_closure(1, 0, ($scope) => _style_rule_item($scope.a, "--M_a", $scope._.e));
 const $if_content__setup = ($scope) => {
 	$if_content__input_color._($scope);
 	_style_shell($scope, "a");

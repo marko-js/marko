@@ -5,10 +5,10 @@ const $for = /*@__PURE__*/ _for_of_unkeyed(0, "<!><!><!>", "b%", 0, $for_content
 const $input_item = ($scope, input_item) => $for($scope, [input_item]);
 
 // template.marko
-const $item_content5 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a8", "<p> </p>", "D "), { 1: ($scope) => _text($scope.a, typeof $scope.b) });
-const $for_content__firstExtra = /*@__PURE__*/ _closure_get(18, ($scope) => _text($scope.a, $scope._._.p), ($scope) => $scope._._, "a6");
-const $item_content4__r__script = _script("a2", ($scope) => _attrs_script($scope, "a"));
-const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a0", "<p><!>:<!></p>", "D%c%"), {
+const $item_content5 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a9", "<p> </p>", "D "), { 1: ($scope) => _text($scope.a, typeof $scope.b) });
+const $for_content__firstExtra = /*@__PURE__*/ _closure_get(18, ($scope) => _text($scope.a, $scope._._.p), ($scope) => $scope._._, "a8");
+const $item_content4__r__script = _script("a5", ($scope) => _attrs_script($scope, "a"));
+const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a2", "<p><!>:<!></p>", "D%c%"), {
 	2: ($scope) => _text($scope.a, $scope.c),
 	3: ($scope) => _text($scope.b, $scope.d)
 });
@@ -26,7 +26,7 @@ const $items = /*@__PURE__*/ _let(10, ($scope) => {
 });
 const $temp4 = /*@__PURE__*/ _const(14, ($scope) => $firstExtra($scope, $scope.o?.extra));
 const $firstExtra = /*@__PURE__*/ _const(15, /* @__PURE__ */ _closure($for_content__firstExtra));
-const $setup__script = _script("a9", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$items($scope, $scope.k.map((it) => ({
 		...it,
 		extra: it.extra + "!"

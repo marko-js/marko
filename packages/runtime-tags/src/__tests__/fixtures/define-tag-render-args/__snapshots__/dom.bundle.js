@@ -12,6 +12,6 @@ const $x = /*@__PURE__*/ _let(5, ($scope) => {
 	$Outer_content__v($scope.c, $scope.f);
 	_text($scope.e, $scope.f);
 });
-const $setup__script = _script("a2", ($scope) => _on($scope.d, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.d, "click", function() {
 	$x($scope, +$scope.f + 1);
 }));

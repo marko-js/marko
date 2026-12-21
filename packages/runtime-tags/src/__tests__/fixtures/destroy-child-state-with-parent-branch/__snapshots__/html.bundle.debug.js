@@ -2,7 +2,7 @@
 var child_default = _template("__tests__/tags/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	_script($scope0_id, "__tests__/tags/child.marko_0_value#2_$valueChange#3", 0);
+	_script($scope0_id, "__tests__/tags/child.marko/effect/value+$valueChange#0", 0);
 	_scope($scope0_id, {
 		value: input.value,
 		$valueChange: input.valueChange
@@ -20,7 +20,7 @@ var counter_default = _template("__tests__/tags/counter.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	child_default({
 		value: count,
-		valueChange: _resume_scoped((_new_count) => count = _new_count, "__tests__/tags/counter.marko_0/valueChange", $scope0_id)
+		valueChange: _resume_scoped((_new_count) => count = _new_count, "__tests__/tags/counter.marko/fn/$valueChange#0", $scope0_id)
 	});
 	_scope($scope0_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/tags/counter.marko", 0);
 	_resume_branch($scope0_id);
@@ -40,6 +40,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0");
 	_html(`<button>hide</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

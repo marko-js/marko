@@ -22,15 +22,15 @@ var template_default = _template("b", (input) => {
 		_subscribe($count__closures, _scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			b: _existing_scope($childScope)
-		}), "b0", 0);
+		}), "b1", 0);
 		_resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading...");
-	}, void 0, "b1");
+	}, void 0, "b2");
 	_html(`<button>click</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: count,
 		g: $count__closures

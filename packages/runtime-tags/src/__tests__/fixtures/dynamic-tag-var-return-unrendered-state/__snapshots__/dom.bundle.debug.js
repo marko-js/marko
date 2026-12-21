@@ -11,7 +11,7 @@ function $setup$1($scope) {
 const $_return = ($scope) => function(value) {
 	$n($scope, value);
 };
-_resumed["__tests__/tags/child.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/child.marko/fn/$_return#0"] = $_return;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
@@ -20,18 +20,18 @@ const $walks = "b1b D l%c";
 _dynamic_tag_var_resume("#text/0");
 const $for_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", 0, ($_) => $for_content__row);
 const $for_content__Tag = /*@__PURE__*/ _for_closure("#text/4", ($scope) => $for_content__dynamicTag($scope, $scope._.Tag), 8);
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/2"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#3", ($scope) => _on($scope["#button/2"], "click", function() {
 	$scope.row.set($scope.row.n + 1);
 }));
 const $for_content__setup = ($scope) => {
 	$for_content__Tag._($scope);
 	$for_content__setup__script($scope);
 };
-const $for_content__row = _var_resume("__tests__/template.marko_1_row#4/var", /*@__PURE__*/ _const("row", ($scope) => _text($scope["#text/3"], $scope.row?.n)));
+const $for_content__row = _var_resume("__tests__/template.marko/var/row#2", /*@__PURE__*/ _const("row", ($scope) => _text($scope["#text/3"], $scope.row?.n)));
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", 0, ($_) => $v);
 const $Tag = /*@__PURE__*/ _let("Tag/5", ($scope) => $dynamicTag($scope, $scope.Tag));
 const $for = /*@__PURE__*/ _for_until_unkeyed("#text/4", "<!><!><button class=row> </button>", "b1b D ", $for_content__setup);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/2"], "click", function() {
 	$scope.v.set($scope.v.n + 1);
 }));
 function $setup($scope) {
@@ -39,5 +39,5 @@ function $setup($scope) {
 	$for($scope, [2]);
 	$setup__script($scope);
 }
-const $v = _var_resume("__tests__/template.marko_0_v#6/var", /*@__PURE__*/ _const("v", ($scope) => _text($scope["#text/3"], $scope.v?.n)));
+const $v = _var_resume("__tests__/template.marko/var/v#0", /*@__PURE__*/ _const("v", ($scope) => _text($scope["#text/3"], $scope.v?.n)));
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

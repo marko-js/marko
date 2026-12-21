@@ -29,19 +29,19 @@ const $await_content__$params = ($scope, value) => _text($scope["#text/0"], valu
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<p> </p>", "D ");
 const $frame_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $frame_content__input_second__OR__input_first__OR__showSecond = /*@__PURE__*/ _or(1, ($scope) => $frame_content__await_promise($scope, $scope._.showSecond ? $scope._.input_second : $scope._.input_first), 2);
-const $frame_content__input_second = /*@__PURE__*/ _closure_get("input_second/7", $frame_content__input_second__OR__input_first__OR__showSecond, 0, "__tests__/tags/inner.marko_1_input_second#0:4/subscribe");
+const $frame_content__input_second = /*@__PURE__*/ _closure_get("input_second/7", $frame_content__input_second__OR__input_first__OR__showSecond, 0, "__tests__/tags/inner.marko/subscribe/input_second#2");
 const $frame_content__setup = ($scope) => {
 	$frame_content__input_second($scope);
 	$frame_content__input_first($scope);
 	$frame_content__showSecond($scope);
 	$await_content($scope);
 };
-const $frame_content__input_first = /*@__PURE__*/ _closure_get("input_first/8", $frame_content__input_second__OR__input_first__OR__showSecond, 0, "__tests__/tags/inner.marko_1_input_first#0:5/subscribe");
-const $frame_content__showSecond = /*@__PURE__*/ _closure_get("showSecond/9", $frame_content__input_second__OR__input_first__OR__showSecond, 0, "__tests__/tags/inner.marko_1_showSecond#0:6/subscribe");
-const $frame_content = /*@__PURE__*/ _content("__tests__/tags/inner.marko_1*content", "<!><!><!>", "b%", $frame_content__setup);
+const $frame_content__input_first = /*@__PURE__*/ _closure_get("input_first/8", $frame_content__input_second__OR__input_first__OR__showSecond, 0, "__tests__/tags/inner.marko/subscribe/input_first#3");
+const $frame_content__showSecond = /*@__PURE__*/ _closure_get("showSecond/9", $frame_content__input_second__OR__input_first__OR__showSecond, 0, "__tests__/tags/inner.marko/subscribe/showSecond#4");
+const $frame_content = /*@__PURE__*/ _content("__tests__/tags/inner.marko/content#1", "<!><!><!>", "b%", $frame_content__setup);
 const $showSecond__closure = /*@__PURE__*/ _closure($frame_content__showSecond);
 const $showSecond = /*@__PURE__*/ _let("showSecond/6", $showSecond__closure);
-const $setup__script = _script("__tests__/tags/inner.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/inner.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$showSecond($scope, !$scope.showSecond);
 }));
 function $setup($scope) {

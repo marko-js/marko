@@ -16,11 +16,11 @@ var box_default = _template("__tests__/tags/box/index.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	box_default({ item: attrTags(attrTag({ content: _content("__tests__/template.marko_2*content", () => {
+	box_default({ item: attrTags(attrTag({ content: _content("__tests__/template.marko/content#0", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("one");
-	}, $scope0_id) }), { content: _content("__tests__/template.marko_3*content", () => {
+	}, $scope0_id) }), { content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("two");

@@ -28,11 +28,11 @@ var template_default = _template("b", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("loading");
-			}, void 0, "b0");
+			}, void 0, "b1");
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "b");
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, { c: show });
 }, 1);

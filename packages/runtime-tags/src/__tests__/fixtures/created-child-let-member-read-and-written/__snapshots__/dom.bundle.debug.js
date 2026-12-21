@@ -30,7 +30,7 @@ const $walks = "D l b";
 const $o = /*@__PURE__*/ _let("o/5", ($scope) => $o_label($scope, $scope.o?.label));
 const $o_label = /*@__PURE__*/ _const("o_label", ($scope) => _text($scope["#text/0"], $scope.o_label));
 const $input_opts = $o;
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	console.log($scope.o_label);
 }));
 const $setup = $setup__script;

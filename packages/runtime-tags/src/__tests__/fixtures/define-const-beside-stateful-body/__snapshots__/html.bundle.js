@@ -3,7 +3,7 @@ var child_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	let open = false;
-	const Panel = { content: _content_resume("b0", ({ isOpen, label }) => {
+	const Panel = { content: _content_resume("b1", ({ isOpen, label }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_if(() => {
@@ -28,7 +28,7 @@ var child_default = _template("b", (input) => {
 		label: input.label + "!"
 	});
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "c")}`);
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: input.label,
 		h: open,

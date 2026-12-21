@@ -17,8 +17,8 @@ var my_for_default = /*@__PURE__*/ _template("__tests__/tags/my-for.marko", $tem
 // template.marko
 const $template = "<!><!><!>";
 const $walks = "b%c";
-const $myfor_content__count = /*@__PURE__*/ _closure_get("count/5", ($scope) => _text($scope["#text/1"], $scope._._.count), ($scope) => $scope._._, "__tests__/template.marko_2_count#0:4/subscribe");
-const $myfor_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/0"], "click", function() {
+const $myfor_content__count = /*@__PURE__*/ _closure_get("count/5", ($scope) => _text($scope["#text/1"], $scope._._.count), ($scope) => $scope._._, "__tests__/template.marko/subscribe/count#2");
+const $myfor_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope._._, $scope._._.count + ($scope.i + 1));
 }));
 const $myfor_content__setup = ($scope) => {
@@ -27,7 +27,7 @@ const $myfor_content__setup = ($scope) => {
 };
 const $myfor_content__$params = ($scope, $params2) => $myfor_content__i($scope, $params2[0]);
 const $myfor_content__i = /*@__PURE__*/ _const("i");
-const $myfor_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<button class=r> </button>", " D ", $myfor_content__setup, $myfor_content__$params);
+const $myfor_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<button class=r> </button>", " D ", $myfor_content__setup, $myfor_content__$params);
 const $if_content__setup = ($scope) => {
 	$input_content($scope["#childScope/0"], $myfor_content($scope));
 	$input_to($scope["#childScope/0"], 2);

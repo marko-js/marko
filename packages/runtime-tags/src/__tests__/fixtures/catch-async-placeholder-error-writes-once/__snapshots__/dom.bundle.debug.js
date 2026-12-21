@@ -1,7 +1,7 @@
 // child.marko
 const $template = "<div id=ref>0</div>";
 const $walks = "b";
-const $promise__script = _script("__tests__/child.marko_0_promise#0", ($scope) => (async () => {
+const $promise__script = _script("__tests__/child.marko/effect/promise#0", ($scope) => (async () => {
 	document.getElementById("ref").textContent = await $scope.promise;
 })());
 const $promise = /*@__PURE__*/ _const("promise", $promise__script);
@@ -17,7 +17,7 @@ let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.mark
 const $await_content2__$params = ($scope, value) => _text($scope["#text/0"], value);
 const $catch_content__setup = ($scope) => $load_Child_setup($scope, $scope["#childScope/2"], $scope["#text/1"]);
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_4*content", "caught <!><!><!>", "b%b%/&", $catch_content__setup, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#1", "caught <!><!><!>", "b%b%/&", $catch_content__setup, $catch_content__$params);
 const $await_content__$params = ($scope, value) => _text($scope["#text/0"], value);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", " ", " ");
 const $placeholder_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
@@ -25,7 +25,7 @@ const $placeholder_content__setup = ($scope) => {
 	$await_content($scope);
 	$placeholder_content__await_promise($scope, resolveAfter("placeholder", 2));
 };
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "<!><!><!>", "b%", $placeholder_content__setup);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#0", "<!><!><!>", "b%", $placeholder_content__setup);
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", " ", " ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
 const $try_content__setup = ($scope) => {

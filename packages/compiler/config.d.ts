@@ -41,12 +41,8 @@ declare const Config: {
   hydrateInit?: boolean;
   optimize?: boolean;
   optimizeKnownTemplates?: string[];
-  /** Overrides the default template id (the root-relative, percent-encoded path). */
-  getTemplateId?(request: string): string;
-  /**
-   * Share analysis across outputs, including different `entry` and `ast` settings.
-   * Use separate caches when options affecting parsing through analysis differ.
-   */
+  /** The default cache is process-wide. Share caches across outputs only when parsing
+   * and analysis options match, including `optimizeKnownTemplates` and `runtimeId`. */
   cache?: Map<unknown, unknown>;
   hot?: boolean;
   /** @deprecated Marko 5 (class API) only; currently inert under Marko 6. */

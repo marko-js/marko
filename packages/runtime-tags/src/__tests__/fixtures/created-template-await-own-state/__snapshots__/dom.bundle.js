@@ -1,11 +1,11 @@
 // tags/card.marko
 const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(0);
-const $if_content__input_content = /*@__PURE__*/ _closure_get(6, ($scope) => $if_content__dynamicTag($scope, $scope._._.e), ($scope) => $scope._._, "b0");
+const $if_content__input_content = /*@__PURE__*/ _closure_get(6, ($scope) => $if_content__dynamicTag($scope, $scope._._.e), ($scope) => $scope._._, "b1");
 const $await_content__if = /*@__PURE__*/ _if(0, "<!><!><!>", "b%", $if_content__input_content);
 const $await_content__$params = ($scope, x) => $await_content__if($scope, x ? 0 : 1);
 const $await_promise = /*@__PURE__*/ _await_promise(1, $await_content__$params);
 const $n = /*@__PURE__*/ _let(5, ($scope) => $await_promise($scope, Promise.resolve($scope.f)));
-const $setup__script = _script("b1", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
 	$n($scope, $scope.f ? 0 : 1);
 }));
 

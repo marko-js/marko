@@ -23,13 +23,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			label: "x",
 			value
 		});
-		_subscribe($value__closures, _subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:2"), "__tests__/template.marko_1_show#0:3/subscribe"), "__tests__/template.marko_1_value#0:4/subscribe");
+		_subscribe($value__closures, _subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:2"), "__tests__/template.marko/subscribe/show#1"), "__tests__/template.marko/subscribe/value#2");
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("loading...");
-	}, void 0, "__tests__/template.marko_2*content");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, void 0, "__tests__/template.marko/content#3");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		show,
 		value,

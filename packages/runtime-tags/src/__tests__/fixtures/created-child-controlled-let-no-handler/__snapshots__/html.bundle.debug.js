@@ -7,7 +7,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 			const $scope1_id = _scope_id();
 			let count = 1;
 			_html(`<button>${_text_mark($scope1_id, "#text/1", count)}</button>${_el_mark($scope1_id, "#button/0")}`);
-			_script($scope1_id, "__tests__/tags/child.marko_1");
+			_script($scope1_id, "__tests__/tags/child.marko/effect#0");
 			_scope($scope1_id, {
 				count,
 				_: _write_if($scope0_reason, 2) && _scope_with_id($scope0_id),

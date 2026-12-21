@@ -10,7 +10,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let selected = ["b", "a"];
 	_attr_select_value($scope0_id, "#select/0", selected, _resume_scoped(function(v) {
 		selected = v;
-	}, "__tests__/template.marko_0/valueChange", $scope0_id), () => {
+	}, "__tests__/template.marko/fn/$valueChange#0", $scope0_id), () => {
 		_html("<select multiple>");
 		_for_of(options, (opt) => {
 			const $scope1_id = _scope_id();
@@ -19,7 +19,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}, (v) => v, $scope0_id, "#select/0", 1, 1, 1, "</select>", 1);
 	});
 	_html(`<span>sel:${_text_mark($scope0_id, "#text/1", selected.join(","), 2)}</span><button>Add</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, { options }, "__tests__/template.marko", 0, {
 		options: "1:6",
 		"ControlledHandler:#select/0": ["valueChange", "3:33"]

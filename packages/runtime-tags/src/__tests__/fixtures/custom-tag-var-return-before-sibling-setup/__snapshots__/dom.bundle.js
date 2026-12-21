@@ -8,7 +8,7 @@ const $template = "<style></style><div class=swatch></div>";
 function $setup($scope) {
 	_style_shell($scope, "a");
 }
-const $input_color = /*@__PURE__*/ _const(3, ($scope) => _style_rule_item($scope.a, "--M_c0", $scope.d));
+const $input_color = /*@__PURE__*/ _const(3, ($scope) => _style_rule_item($scope.a, "--M_c", $scope.d));
 
 // template.marko
 const $Box_content__walks = " c";
@@ -33,7 +33,7 @@ const $if_content__setup = ($scope) => {
 	_var($scope, 0, $if_content__color);
 };
 const $Box_content__setup = ($scope) => _style_shell($scope, "a");
-const $Box_content__color = /*@__PURE__*/ _const(3, ($scope) => _style_rule_item($scope.a, "--M_a0", $scope.d));
+const $Box_content__color = /*@__PURE__*/ _const(3, ($scope) => _style_rule_item($scope.a, "--M_a", $scope.d));
 const $if = /*@__PURE__*/ _if(4, /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `${_w0}${_w1}${_w2}${_w3}<!>`)("", $Box_content__template, $template, $Later_content__template), /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `0${_w0}&/${_w1}&/${_w2}&/${_w3}&b`)("", $Box_content__walks, " c", $Later_content__walks), $if_content__setup);
 const $open = /*@__PURE__*/ _let(6, ($scope) => $if($scope, $scope.g ? 0 : 1));
 const $setup__script = _script("a0", ($scope) => _on($scope.d, "click", function() {

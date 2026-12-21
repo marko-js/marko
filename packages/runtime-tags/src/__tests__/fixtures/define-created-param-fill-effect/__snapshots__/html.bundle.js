@@ -3,7 +3,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	let o = true;
-	const Panel = { content: _content("a0", ({ isOpen, label }) => {
+	const Panel = { content: _content("a1", ({ isOpen, label }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_if(() => {
@@ -14,7 +14,7 @@ var template_default = _template("a", (input) => {
 				return 0;
 			}
 		}, $scope2_id, "a", 1, 1, 0, 0, 1);
-		_script($scope2_id, "a1");
+		_script($scope2_id, "a2");
 		_scope($scope2_id, { e: label });
 	}, $scope0_id) };
 	_if(() => {
@@ -34,7 +34,7 @@ var template_default = _template("a", (input) => {
 		}
 	}, $scope0_id, "a", 1, _write_guard($scope0_reason, 0));
 	_html(`<button id=t>toggle</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: _write_if($scope0_reason, 0) && input.label,
 		g: o

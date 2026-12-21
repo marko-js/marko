@@ -18,7 +18,7 @@ const $for_content__input_label__OR__x = /*@__PURE__*/ _or(3, ($scope) => $Panel
 const $for_content__input_label = /*@__PURE__*/ _for_closure(0, $for_content__input_label__OR__x, 10);
 const $if = /*@__PURE__*/ _if(1, "<b> </b>", "D ", $if_content__setup);
 const $open = /*@__PURE__*/ _let(8, ($scope) => $if($scope, $scope.i ? 0 : 1));
-const $setup__script$1 = _script("b2", ($scope) => _on($scope.c, "click", function() {
+const $setup__script$1 = _script("b1", ($scope) => _on($scope.c, "click", function() {
 	$open($scope, !$scope.i);
 }));
 const $input_label = /*@__PURE__*/ _const(7, ($scope) => {

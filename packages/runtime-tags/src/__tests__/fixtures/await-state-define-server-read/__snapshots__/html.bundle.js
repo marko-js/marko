@@ -5,11 +5,11 @@ var template_default = _template("a", (input) => {
 	const $input_label__closures = /* @__PURE__ */ new Set();
 	let n = 0;
 	_html(`<button class=open>inc</button>${_el_mark($scope0_id, "a")}`);
-	const Row = { content: _content("a0", (r) => {
+	const Row = { content: _content("a1", (r) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<em>${_text_mark($scope1_id, "a", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope1_id, "b", r.v, 2)}</em>`);
-		_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: $wi__input_label && _scope_with_id($scope0_id) }), "a1");
+		_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: $wi__input_label && _scope_with_id($scope0_id) }), "a2");
 	}, $scope0_id) };
 	_await($scope0_id, "b", Promise.resolve(n), (x) => {
 		const $scope2_id = _scope_id();
@@ -18,7 +18,7 @@ var template_default = _template("a", (input) => {
 		Row.content({ v: x });
 		_scope($scope2_id, { a: _existing_scope($childScope) });
 	});
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: n,
 		g: $wi__input_label && $input_label__closures

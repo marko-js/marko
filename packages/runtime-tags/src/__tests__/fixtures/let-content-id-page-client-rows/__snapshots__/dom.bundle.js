@@ -7,6 +7,6 @@ const $input_content = $dynamicTag;
 const $for_content__$params = ($scope, field) => $input_content($scope.a, field);
 const $for = /*@__PURE__*/ _for_of_unkeyed(1, $template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D%l"), 0, $for_content__$params);
 const $rows = /*@__PURE__*/ _let(6, ($scope) => $for($scope, [$scope.g]));
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$rows($scope, []);
 }));

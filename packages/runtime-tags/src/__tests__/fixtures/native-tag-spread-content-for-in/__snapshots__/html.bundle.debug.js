@@ -13,7 +13,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 					...tag
 				}, "#div/0", $scope2_id, "div");
 				_html(`</div>${_el_mark($scope2_id, "#div/0")}`);
-				_script($scope2_id, "__tests__/tags/child.marko_2_tag#1:3");
+				_script($scope2_id, "__tests__/tags/child.marko/effect/tag#0");
 				_scope($scope2_id, { _: $wi__input && _scope_with_id($scope1_id) }, "__tests__/tags/child.marko", "2:4", { "EventAttributes:#div/0": ["...tag", "2:49"] });
 				return 0;
 			}
@@ -35,15 +35,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		a: attrTag({
 			onClick: _resume_scoped(function() {
 				count++;
-			}, "__tests__/template.marko_0/onClick", $scope0_id),
-			content: _content("__tests__/template.marko_1*content", () => {
+			}, "__tests__/template.marko/fn/$onClick#0", $scope0_id),
+			content: _content("__tests__/template.marko/content#1", () => {
 				_scope_reason();
 				const $scope1_id = _scope_id();
 				_html(`A ${_text_mark($scope1_id, "#text/0", count, 2)}`);
-				_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:4"), "__tests__/template.marko_1_count#0:1/subscribe");
+				_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "3:4"), "__tests__/template.marko/subscribe/count#2");
 			}, $scope0_id)
 		}),
-		b: attrTag({ content: _content("__tests__/template.marko_2*content", () => {
+		b: attrTag({ content: _content("__tests__/template.marko/content#3", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html("B");

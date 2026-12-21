@@ -7,7 +7,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	debugger;
 	let y = 0;
 	debugger;
-	_script($scope0_id, "__tests__/template.marko_0_x#0_y#1", 0);
+	_script($scope0_id, "__tests__/template.marko/effect/x+y#0", 0);
 	_scope($scope0_id, {
 		x,
 		y

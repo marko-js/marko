@@ -22,13 +22,13 @@ var c1_default = /*@__PURE__*/ _template("__tests__/tags/c1.marko", $template$1,
 // template.marko
 const $template = "<!><!><button></button>";
 const $walks = "b%b b";
-const $tab_content = /*@__PURE__*/ _content("__tests__/template.marko_3*content");
+const $tab_content = /*@__PURE__*/ _content("__tests__/template.marko/content#3");
 const $c1_content__v = /*@__PURE__*/ _closure_get("v/3", ($scope) => $input_tab($scope["#childScope/0"], attrTag({
 	x: $scope._._.v,
 	content: $tab_content($scope)
-})), ($scope) => $scope._._, "__tests__/template.marko_2_v#0:2/subscribe");
+})), ($scope) => $scope._._, "__tests__/template.marko/subscribe/v#2");
 const $c1_content__setup = $c1_content__v;
-const $c1_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$2), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c"), $c1_content__setup);
+const $c1_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$2), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c"), $c1_content__setup);
 const $if_content__setup = ($scope) => $input_content_direct($scope["#childScope/0"], $c1_content($scope));
 const $if = /*@__PURE__*/ _if("#text/0", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c"), $if_content__setup);
 const $v__closure = /*@__PURE__*/ _closure($c1_content__v);
@@ -36,7 +36,7 @@ const $v = /*@__PURE__*/ _let("v/2", ($scope) => {
 	$if($scope, $scope.v ? 0 : 1);
 	$v__closure($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$v($scope, false);
 }));
 function $setup($scope) {

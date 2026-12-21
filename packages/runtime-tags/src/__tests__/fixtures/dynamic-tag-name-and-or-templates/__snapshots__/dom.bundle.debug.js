@@ -23,10 +23,10 @@ var full_default = /*@__PURE__*/ _template("__tests__/tags/full.marko", $templat
 // template.marko
 const $template = "<button>toggle</button><!><!>";
 const $walks = " b%c";
-const $compactCompactFull_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "Hello");
+const $compactCompactFull_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "Hello");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1", $compactCompactFull_content);
 const $compact = /*@__PURE__*/ _let("compact/2", ($scope) => $dynamicTag($scope, $scope.compact && compact_default || full_default, ($_) => ({ label: "row" })));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$compact($scope, !$scope.compact);
 }));
 function $setup($scope) {

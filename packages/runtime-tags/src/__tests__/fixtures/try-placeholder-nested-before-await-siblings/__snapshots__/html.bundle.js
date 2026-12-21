@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("a inner loading");
-		}, void 0, "a0");
+		}, void 0, "a1");
 		_await($scope1_id, "b", resolveAfter("a", 3), (y) => {
 			_scope_id();
 			_html(`<div>${_escape(y)}</div>`);
@@ -25,7 +25,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("a loading");
-	}, void 0, "a1");
+	}, void 0, "a0");
 	_try($scope0_id, "b", () => {
 		_scope_reason();
 		const $scope7_id = _scope_id();
@@ -40,7 +40,7 @@ var template_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("b inner loading");
-		}, void 0, "a2");
+		}, void 0, "a3");
 		_await($scope7_id, "b", resolveAfter("b", 2), (y) => {
 			_scope_id();
 			_html(`<div>${_escape(y)}</div>`);
@@ -49,5 +49,5 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("b loading");
-	}, void 0, "a3");
+	}, void 0, "a2");
 }, 1);

@@ -12,7 +12,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -27,11 +27,11 @@ var heading_default = _template("__tests__/tags/heading.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_depth = _write_guard($scope0_reason, 2), $wi__input_depth = _write_if($scope0_reason, 2), $wi__input_type__OR__input_depth = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_depth__closures = new Set();
-	_dynamic_tag($scope0_id, "#text/0", input.type, {}, _content_resume("__tests__/tags/heading.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/0", input.type, {}, _content_resume("__tests__/tags/heading.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`depth ${_text_mark($scope1_id, "#text/0", input.depth, $wg__input_depth * 2)}`);
-		$wi__input_type__OR__input_depth && _subscribe($wi__input_depth && $input_depth__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/heading.marko", "1:4"), "__tests__/tags/heading.marko_1_input_depth#0:4/subscribe", $wg__input_depth);
+		$wi__input_type__OR__input_depth && _subscribe($wi__input_depth && $input_depth__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/heading.marko", "1:4"), "__tests__/tags/heading.marko/subscribe/input_depth#1", $wg__input_depth);
 	}, $scope0_id, ($scope) => [{ input_depth: input.depth }]), 0, _write_guard($scope0_reason, 1));
 	$wi__input_type__OR__input_depth && _scope($scope0_id, {
 		input_depth: _write_if($scope0_reason, 1) && input.depth,
@@ -52,7 +52,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		type: $Card_withLoadAssets,
 		depth
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		depth,
 		"#childScope/1": _existing_scope($childScope)

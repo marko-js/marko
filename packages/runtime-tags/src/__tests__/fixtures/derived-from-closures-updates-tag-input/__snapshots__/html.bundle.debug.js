@@ -3,7 +3,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<button>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 1))}</button>${_el_mark($scope0_id, "#button/0")}<a${_attr("href", input.hrefFor("x"))} class=${input.count % 2 ? "odd" : "even"}>x</a>${_el_mark($scope0_id, "#a/2", _write_guard($scope0_reason, 0))}`);
-	_script($scope0_id, "__tests__/tags/child.marko_0");
+	_script($scope0_id, "__tests__/tags/child.marko/effect#0");
 	_scope($scope0_id, { input_onToggle: input.onToggle }, "__tests__/tags/child.marko", 0, { input_onToggle: ["input.onToggle"] });
 });
 
@@ -11,7 +11,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 function $hrefFor(key) {
 	return `#${key}`;
 }
-_resume("__tests__/tags/parent.marko_0/hrefFor", $hrefFor);
+_resume("__tests__/tags/parent.marko/fn/$hrefFor#0", $hrefFor);
 var parent_default = _template("__tests__/tags/parent.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
@@ -33,7 +33,7 @@ var parent_default = _template("__tests__/tags/parent.marko", (input) => {
 				onToggle: _resume_scoped(function() {
 					shut = !shut;
 					input.onToggle();
-				}, "__tests__/tags/parent.marko_1/onToggle", $scope1_id)
+				}, "__tests__/tags/parent.marko/fn/$onToggle#1", $scope1_id)
 			});
 			_scope($scope1_id, {
 				label: _write_if($scope0_reason, 0) && label,
@@ -70,7 +70,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		count,
 		onToggle: _resume_scoped(function() {
 			count++;
-		}, "__tests__/template.marko_0/onToggle", $scope0_id)
+		}, "__tests__/template.marko/fn/$onToggle#0", $scope0_id)
 	});
 	_scope($scope0_id, {
 		count,

@@ -2,7 +2,7 @@
 const $template$1 = "<output></output>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $get__script = _script("__tests__/tags/label.marko_0_get#3", ($scope) => {
+const $get__script = _script("__tests__/tags/label.marko/effect/get#0", ($scope) => {
 	_debug_el_read($scope["#output/0"]).textContent = $scope.get();
 	console.log("run", $scope.get());
 });
@@ -19,5 +19,5 @@ const $input = ($scope, input) => $input_title($scope, input.title);
 const $get = ($scope) => function() {
 	return $scope.input_title;
 };
-_resumed["__tests__/template.marko_0/get"] = $get;
+_resumed["__tests__/template.marko/fn/$get#0"] = $get;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, 0, $input);

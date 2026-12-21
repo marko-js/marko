@@ -4,7 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_a__closures = new Set();
 	const $input_b__closures = new Set();
-	const Wrap = { content: _content_resume("__tests__/template.marko_3*content", ({ item }) => {
+	const Wrap = { content: _content_resume("__tests__/template.marko/content#4", ({ item }) => {
 		const $scope3_id = _scope_id();
 		const $scope3_reason = _scope_reason(), $wg__item = _write_guard($scope3_reason, 0);
 		let open = true;
@@ -21,7 +21,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope3_id, "#text/1");
-		_script($scope3_id, "__tests__/template.marko_3");
+		_script($scope3_id, "__tests__/template.marko/effect#5");
 		_scope($scope3_id, {
 			item,
 			open
@@ -30,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			open: "2:8"
 		});
 	}, $scope0_id) };
-	const Plain = { content: _content_resume("__tests__/template.marko_6*content", ({ item }) => {
+	const Plain = { content: _content_resume("__tests__/template.marko/content#6", ({ item }) => {
 		const $scope6_id = _scope_id();
 		const $scope6_reason = _scope_reason(), $wg__item2 = _write_guard($scope6_reason, 0), $wi__item = _write_if($scope6_reason, 0);
 		_for_of(item, (it) => {
@@ -41,16 +41,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		$wi__item && _scope($scope6_id, {}, "__tests__/template.marko", "6:2");
 	}, $scope0_id) };
 	_html("<main>");
-	_dynamic_tag($scope0_id, "#text/0", input.on ? Wrap : Plain, { item: attrTags(attrTag({ content: _content_resume("__tests__/template.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/0", input.on ? Wrap : Plain, { item: attrTags(attrTag({ content: _content_resume("__tests__/template.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<em>${_text_mark($scope1_id, "#text/0", input.a, $wg__input_a)}</em>`);
-		_write_if($scope0_reason, 0) && _subscribe($wi__input_a && $input_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "11:6"), "__tests__/template.marko_1_input_a#0:4/subscribe", $wg__input_a);
-	}, $scope0_id, ($scope) => [{ input_a: input.a }]) }), { content: _content_resume("__tests__/template.marko_2*content", () => {
+		_write_if($scope0_reason, 0) && _subscribe($wi__input_a && $input_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "11:6"), "__tests__/template.marko/subscribe/input_a#1", $wg__input_a);
+	}, $scope0_id, ($scope) => [{ input_a: input.a }]) }), { content: _content_resume("__tests__/template.marko/content#2", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`<b>${_text_mark($scope2_id, "#text/0", input.b, $wg__input_b)}</b>`);
-		_write_if($scope0_reason, 1) && _subscribe($wi__input_b && $input_b__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "12:6"), "__tests__/template.marko_2_input_b#0:5/subscribe", $wg__input_b);
+		_write_if($scope0_reason, 1) && _subscribe($wi__input_b && $input_b__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "12:6"), "__tests__/template.marko/subscribe/input_b#3", $wg__input_b);
 	}, $scope0_id, ($scope2) => [{ input_b: input.b }]) }) }, 0, 0, _write_guard($scope0_reason, 3));
 	_html("</main>");
 	_write_if($scope0_reason, 2) && _scope($scope0_id, {

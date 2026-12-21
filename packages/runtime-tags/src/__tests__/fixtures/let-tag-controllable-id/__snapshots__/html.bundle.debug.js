@@ -5,10 +5,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let x = 1;
 	let handler = _resume_scoped(function(newValue) {
 		x = newValue + 1;
-	}, "__tests__/template.marko_0/handler", $scope0_id);
+	}, "__tests__/template.marko/fn/$handler#0", $scope0_id);
 	let y = x;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", x)}|${_text_mark($scope0_id, "#text/2", y, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		handler,
 		y,

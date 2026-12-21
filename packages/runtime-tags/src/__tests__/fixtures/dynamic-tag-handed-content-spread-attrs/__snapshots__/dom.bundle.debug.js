@@ -15,9 +15,9 @@ var one_default = /*@__PURE__*/ _template("__tests__/tags/one.marko", $template$
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<button class=z>z</button>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
-const $one_content = _content_resume("__tests__/template.marko_1*content", "A");
+const $one_content = _content_resume("__tests__/template.marko/content#1", "A");
 const $z = /*@__PURE__*/ _let("z/5");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$z($scope, +$scope.z + 1);
 }));
 function $setup($scope) {

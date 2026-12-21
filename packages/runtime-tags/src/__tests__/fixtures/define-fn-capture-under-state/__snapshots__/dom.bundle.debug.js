@@ -12,7 +12,7 @@ const $if_content__setup = ($scope) => {
 	$Show_content__setup($scope["#childScope/0"]);
 };
 const $Show_content__if = /*@__PURE__*/ _if("#text/0", "<span> </span>", "D ", $if_content2__setup);
-const $Show_content__input_x = /*@__PURE__*/ _closure_get("input_x/7", ($scope) => $Show_content__if($scope, $scope._.input_x ? 0 : 1), 0, "__tests__/template.marko_1_input_x#0:4/subscribe");
+const $Show_content__input_x = /*@__PURE__*/ _closure_get("input_x/7", ($scope) => $Show_content__if($scope, $scope._.input_x ? 0 : 1), 0, "__tests__/template.marko/subscribe/input_x#3");
 const $Show_content__setup = $Show_content__input_x;
 const $Show_content__f = /*@__PURE__*/ _const("f", $if_content2__f);
 const $Show_content__v = /*@__PURE__*/ _const("v", ($scope) => $Show_content__f($scope, $f($scope)));
@@ -20,7 +20,7 @@ const $Show_content__$params = ($scope, $params2) => $Show_content__$temp($scope
 const $Show_content__$temp = ($scope, $temp) => $Show_content__v($scope, $temp.v);
 const $if = /*@__PURE__*/ _if("#text/1", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Show_content__template), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Show_content__walks), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/6", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {
@@ -37,5 +37,5 @@ const $input_a = /*@__PURE__*/ _const("input_a", $if_content__input_a);
 const $f = ($scope) => function() {
 	return $scope.v;
 };
-_resumed["__tests__/template.marko_1/f"] = $f;
+_resumed["__tests__/template.marko/fn/$f#0"] = $f;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

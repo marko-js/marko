@@ -5,7 +5,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let count = 0;
 	const b = { value: input.x };
 	_html(`<p>${_text_mark($scope0_id, "#text/0", count + ":" + JSON.stringify(b))}</p><button>+</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		b

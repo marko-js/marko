@@ -10,7 +10,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 			_await($scope1_id, "#text/0", input.promise, (x) => {
 				const $scope2_id = _scope_id();
 				_html(`<p>${_text_mark($scope2_id, "#text/0", input.label, $wg__input_label)}:${_text_mark($scope2_id, "#text/1", x, $wg__input_promise * 2)}</p>`);
-				$wi__input_show__OR__input_promise__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {}, "__tests__/tags/show-await.marko", "2:4"), "__tests__/tags/show-await.marko_2_input_label#0:5/subscribe", $wg__input_promise || $wg__input_label);
+				$wi__input_show__OR__input_promise__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {}, "__tests__/tags/show-await.marko", "2:4"), "__tests__/tags/show-await.marko/subscribe/input_label#0", $wg__input_promise || $wg__input_label);
 			}, _write_guard($scope0_reason, 2));
 			$wi__input_show__OR__input_promise__OR__input_label && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/show-await.marko", "1:2");
 			return 0;
@@ -40,7 +40,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		label: input.label,
 		show: input.show
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		resolve,
 		"#childScope/2": _existing_scope($childScope)

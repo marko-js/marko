@@ -11,7 +11,7 @@ var template_default = _template("a", (input) => {
 		_await($scope2_id, "a", p, (x) => {
 			const $scope3_id = _scope_id();
 			_html(`<p>${_text_mark($scope3_id, "a", label, _write_guard($scope2_reason, 2))}:${_text_mark($scope3_id, "b", x, 2)}</p>`);
-			_subscribe($wi__label && $Show_content__label__closures, _scope($scope3_id, {}), "a0");
+			_subscribe($wi__label && $Show_content__label__closures, _scope($scope3_id, {}), "a2");
 		});
 		$wi__label && _scope($scope2_id, { j: $Show_content__label__closures });
 	}, $scope0_id) };
@@ -31,7 +31,7 @@ var template_default = _template("a", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "b", 1, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: _write_if($scope0_reason, 0) && input.label,
 		g: n

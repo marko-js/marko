@@ -33,19 +33,19 @@ var template_default = _template("a", (input) => {
 					const $scope3_id = _scope_id();
 					let count = 0;
 					_html(`<span>Seen ${_text_mark($scope3_id, "a", count, 2)}</span><button>+</button>${_el_mark($scope3_id, "b")}`);
-					_script($scope3_id, "a1");
+					_script($scope3_id, "a2");
 					_subscribe($for_content__store_set__closures, _scope($scope3_id, {
 						c: count,
 						_: _scope_with_id($scope2_id),
 						d: store.set || void 0
-					}), "a2");
+					}), "a3");
 					return 0;
 				}
 			}, $scope2_id, "a", $wg__input_show, $wg__input_show);
 			_subscribe($wi__input_show && $input_show__closures, _scope($scope2_id, {
 				c: $wi__input_show && other,
 				_: _scope_with_id($scope1_id)
-			}), "a3", $wg__input_show);
+			}), "a1", $wg__input_show);
 		});
 		_scope($scope1_id, {
 			j: $wi__input_show && name,

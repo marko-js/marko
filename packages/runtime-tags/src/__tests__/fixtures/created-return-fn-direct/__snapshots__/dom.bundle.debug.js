@@ -7,7 +7,7 @@ const $input$1 = ($scope, input) => $input_label$1($scope, input.label);
 const $_return = ($scope) => function() {
 	return "f:" + $scope.input_label;
 };
-_resumed["__tests__/tags/card.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/card.marko/fn/$_return#0"] = $_return;
 var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", "", "", 0, /*@__PURE__*/ _debug_return_setup($input$1));
 
 // template.marko
@@ -16,7 +16,7 @@ const $walks = "b%c";
 const $setup = ($_) => {};
 const $if_content__input_label = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_label$1($scope["#childScope/0"], $scope._.input_label));
 const $if_content__shown = /*@__PURE__*/ _let("shown/6", ($scope) => _text($scope["#text/3"], $scope.shown));
-const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/4"], "click", function() {
+const $if_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/4"], "click", function() {
 	$if_content__shown($scope, $scope.r.fn());
 }));
 const $if_content__setup = ($scope) => {
@@ -25,7 +25,7 @@ const $if_content__setup = ($scope) => {
 	$if_content__shown($scope, "-");
 	$if_content__setup__script($scope);
 };
-const $if_content__r = _var_resume("__tests__/template.marko_1_r#5/var", /*@__PURE__*/ _const("r", ($scope) => _text($scope["#text/2"], $scope.r.fn())));
+const $if_content__r = _var_resume("__tests__/template.marko/var/r#0", /*@__PURE__*/ _const("r", ($scope) => _text($scope["#text/2"], $scope.r.fn())));
 const $if = /*@__PURE__*/ _if("#text/0", /*@__PURE__*/ ((_w0) => `${_w0}<p><!> <!></p><button>show</button>`)(""), /*@__PURE__*/ ((_w0) => `0${_w0}&D%c%l b`)(""), $if_content__setup);
 const $input_show = ($scope, input_show) => $if($scope, input_show ? 0 : 1);
 const $input = ($scope, input) => {

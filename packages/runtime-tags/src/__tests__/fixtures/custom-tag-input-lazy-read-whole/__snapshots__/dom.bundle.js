@@ -10,8 +10,8 @@ const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function
 }));
 
 // template.marko
-const $spreadinput_content__count = /*@__PURE__*/ _closure_get(4, ($scope) => _text($scope.a, $scope._.d), 0, "a5");
-const $button_content__count = /*@__PURE__*/ _closure_get(4, ($scope) => _text($scope.a, $scope._.d), 0, "a3");
+const $spreadinput_content__count = /*@__PURE__*/ _closure_get(4, ($scope) => _text($scope.a, $scope._.d), 0, "a6");
+const $button_content__count = /*@__PURE__*/ _closure_get(4, ($scope) => _text($scope.a, $scope._.d), 0, "a4");
 const $count = /*@__PURE__*/ _let(3, /* @__PURE__ */ _closure($button_content__count, $spreadinput_content__count));
 const $run = ($scope) => function() {
 	$count($scope, $scope.d + 10);

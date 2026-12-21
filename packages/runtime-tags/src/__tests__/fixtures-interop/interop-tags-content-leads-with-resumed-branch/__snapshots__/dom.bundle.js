@@ -19,10 +19,10 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 
 // template.marko
 _resumed.b = _marko_template;
-const $if_content__count = /*@__PURE__*/ _closure_get(4, ($scope) => _text($scope.a, $scope._._.b), ($scope) => $scope._._, "a1");
+const $if_content__count = /*@__PURE__*/ _closure_get(4, ($scope) => _text($scope.a, $scope._._.b), ($scope) => $scope._._, "a3");
 const $mybutton_content__if = /*@__PURE__*/ _if(0, " <i></i>", " ", $if_content__count);
-const $mybutton_content__show = /*@__PURE__*/ _closure_get(5, ($scope) => $mybutton_content__if($scope, $scope._.c ? 0 : 1), 0, "a3");
-const $mybutton_content = _content("a2", "<!><!><!>", "b%", $mybutton_content__show);
+const $mybutton_content__show = /*@__PURE__*/ _closure_get(5, ($scope) => $mybutton_content__if($scope, $scope._.c ? 0 : 1), 0, "a2");
+const $mybutton_content = _content("a1", "<!><!><!>", "b%", $mybutton_content__show);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag(0, $mybutton_content);
 const $count__OR__show = /*@__PURE__*/ _or(3, ($scope) => $dynamicTag($scope, _marko_template, ($_) => ({ onClick: $onClick($scope) })));
 const $count__closure = /*@__PURE__*/ _closure($if_content__count);

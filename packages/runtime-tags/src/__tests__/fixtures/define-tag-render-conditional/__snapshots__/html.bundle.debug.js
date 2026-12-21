@@ -4,7 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let show = true;
 	let x = 1;
-	const MyTag = { content: _content("__tests__/template.marko_2*content", ({ value }) => {
+	const MyTag = { content: _content("__tests__/template.marko/content#1", ({ value }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_html(`<div>Hello ${_text_mark($scope2_id, "#text/0", value, 2)}</div>`);
@@ -21,6 +21,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0", 1, 1, 0, 0, 1);
 	_html(`<button>${_text_mark($scope0_id, "#text/2", x)}</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { x }, "__tests__/template.marko", 0, { x: "2:6" });
 }, 1);

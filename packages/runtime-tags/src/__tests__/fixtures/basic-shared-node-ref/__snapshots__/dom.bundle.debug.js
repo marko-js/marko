@@ -7,7 +7,7 @@ const $for = /*@__PURE__*/ _for_of("#ul/0", "<li> </li>", "D ", $for_content__se
 const $list = /*@__PURE__*/ _let("list/4", ($scope) => $for($scope, [$scope.list, function(x) {
 	return x;
 }]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$open($scope, !$scope.open);
 	});

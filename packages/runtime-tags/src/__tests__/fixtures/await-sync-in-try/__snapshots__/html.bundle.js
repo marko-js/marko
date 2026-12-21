@@ -22,6 +22,6 @@ var template_default = _template("a", (input) => {
 		const $scope2_id = _scope_id();
 		_html(`Error: ${_text_mark($scope2_id, "a", err.message, _write_guard($scope2_reason, 0) * 2)}`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {});
-	}, "a1", "a2");
+	}, "a2", "a1");
 	$wi__input_value && _scope($scope0_id, { e: $input_value__closures });
 }, 1);

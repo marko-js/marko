@@ -12,7 +12,7 @@ const $content = (input) => {
 			const $childScope = _peek_scope_id();
 			$content({
 				depth: input.depth - 1,
-				content: _content("__tests__/tags/tree/index.marko_2*content", () => {
+				content: _content("__tests__/tags/tree/index.marko/content#0", () => {
 					const $scope2_reason = _scope_reason();
 					const $scope2_id = _scope_id();
 					_if(() => {
@@ -23,7 +23,7 @@ const $content = (input) => {
 							return 0;
 						}
 					}, $scope2_id, "#text/0", $wg__input_depth, $wg__input_depth);
-					$wi__input_depth && _subscribe($input_depth__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/tree/index.marko", "5:6"), "__tests__/tags/tree/index.marko_2_input_depth#0:5/subscribe", $wg__input_depth);
+					$wi__input_depth && _subscribe($input_depth__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/tree/index.marko", "5:6"), "__tests__/tags/tree/index.marko/subscribe/input_depth#1", $wg__input_depth);
 				}, $scope1_id)
 			});
 			$wi__input_depth && _scope($scope1_id, {

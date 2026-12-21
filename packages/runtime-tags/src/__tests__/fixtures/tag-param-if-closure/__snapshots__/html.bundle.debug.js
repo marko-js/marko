@@ -4,7 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	const a = "abc";
-	const Foo = { content: _content("__tests__/template.marko_3*content", (input) => {
+	const Foo = { content: _content("__tests__/template.marko/content#2", (input) => {
 		const $scope3_id = _scope_id();
 		const $scope3_reason = _scope_reason();
 		_dynamic_tag($scope3_id, "#text/0", input.content, [input.value], 0, 1);
@@ -18,7 +18,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	Foo.content({
 		value: count,
-		content: _content_resume("__tests__/template.marko_1*content", (v) => {
+		content: _content_resume("__tests__/template.marko/content#1", (v) => {
 			const $scope1_reason = _scope_reason(), $wg__v = _write_guard($scope1_reason, 0);
 			const $scope1_id = _scope_id();
 			_if(() => {
@@ -32,7 +32,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "9:2");
 		}, $scope0_id)
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		a,

@@ -16,11 +16,11 @@ var tags_outer_default = _template("c", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0), $wi__input_label = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_label__closures = /* @__PURE__ */ new Set();
-	tags_inner_default({ item: attrTag({ content: _content("c1", () => {
+	tags_inner_default({ item: attrTag({ content: _content("c0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<b id=item>${_text_mark($scope1_id, "a", input.label, $wg__input_label)}</b>`);
-		$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c0", $wg__input_label);
+		$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c1", $wg__input_label);
 	}, $scope0_id) }) });
 	tags_inner_default({ item: attrTag({}) });
 	$wi__input_label && _scope($scope0_id, { f: $input_label__closures });

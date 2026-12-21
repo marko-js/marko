@@ -6,7 +6,7 @@ const $x = /*@__PURE__*/ _let("x/5", ($scope) => {
 	_text($scope["#text/1"], $scope.x);
 	$input_extra__OR__x($scope);
 });
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$x($scope, +$scope.x + 1);
 }));
 function $setup$1($scope) {
@@ -28,5 +28,5 @@ function $setup($scope) {
 	_var($scope, "#childScope/0", $data);
 	$name($scope, "Marko");
 }
-const $data = _var_resume("__tests__/template.marko_0_data#4/var", /*@__PURE__*/ _const("data", $name__OR__data));
+const $data = _var_resume("__tests__/template.marko/var/data#0", /*@__PURE__*/ _const("data", $name__OR__data));
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

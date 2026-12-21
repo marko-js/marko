@@ -5,7 +5,7 @@ const $setup$2 = ($_) => {};
 const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $if_content__dynamicTag($scope, $scope._.input_content));
 const $if_content__setup = $if_content__input_content;
-const $input__script = _script("__tests__/tags/wrap.marko_0_input#3", ($scope) => _attrs_script($scope, "#div/0"));
+const $input__script = _script("__tests__/tags/wrap.marko/effect/input#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $input$1 = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs_content($scope, "#div/0", $scope.input);
 	$if($scope, $scope.input.show ? 0 : 1);
@@ -20,9 +20,9 @@ var wrap_default = /*@__PURE__*/ _template("__tests__/tags/wrap.marko", $templat
 const $template$1 = /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template$2);
 const $walks$1 = /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks$2);
 const $setup$1 = ($_) => {};
-const $wrap_content__input_value = /*@__PURE__*/ _closure_get("input_value/5", ($scope) => _text($scope["#text/0"], $scope._.input_value), 0, "__tests__/tags/outer.marko_1_input_value#0:4/subscribe");
+const $wrap_content__input_value = /*@__PURE__*/ _closure_get("input_value/5", ($scope) => _text($scope["#text/0"], $scope._.input_value), 0, "__tests__/tags/outer.marko/subscribe/input_value#1");
 const $wrap_content__setup = $wrap_content__input_value;
-const $wrap_content = _content_resume("__tests__/tags/outer.marko_1*content", " ", " ", $wrap_content__setup);
+const $wrap_content = _content_resume("__tests__/tags/outer.marko/content#0", " ", " ", $wrap_content__setup);
 const $input_show = ($scope, input_show) => $input$1($scope["#childScope/0"], {
 	show: input_show,
 	content: $wrap_content($scope)
@@ -42,7 +42,7 @@ const $x = /*@__PURE__*/ _let("x/2", ($scope) => {
 	$input_value($scope["#childScope/0"], $scope.x);
 	$input_show($scope["#childScope/0"], $scope.x > 1);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$x($scope, +$scope.x + 1);
 }));
 function $setup($scope) {

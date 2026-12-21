@@ -14,7 +14,7 @@ const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
 const $if_content__input_label = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_x($scope["#childScope/0"], $scope._.input_label));
-const $if_content__setup__script = _script("__tests__/tags/wrap.marko_1", ($scope) => _on($scope["#button/3"], "click", function() {
+const $if_content__setup__script = _script("__tests__/tags/wrap.marko/effect#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	console.log($scope.v);
 }));
 const $if_content__setup = ($scope) => {
@@ -22,7 +22,7 @@ const $if_content__setup = ($scope) => {
 	_var($scope, "#childScope/0", $if_content__v);
 	$if_content__setup__script($scope);
 };
-const $if_content__v = _var_resume("__tests__/tags/wrap.marko_1_v#4/var", /*@__PURE__*/ _const("v", ($scope) => _text($scope["#text/2"], $scope.v)));
+const $if_content__v = _var_resume("__tests__/tags/wrap.marko/var/v#0", /*@__PURE__*/ _const("v", ($scope) => _text($scope["#text/2"], $scope.v)));
 const $if = /*@__PURE__*/ _if("#text/0", /*@__PURE__*/ ((_w0) => `${_w0}<p> </p><button class=log>log</button>`)($template$2), /*@__PURE__*/ ((_w0) => `0${_w0}&D l b`)("D l"), $if_content__setup);
 const $input_show$1 = ($scope, input_show) => $if($scope, input_show ? 0 : 1);
 const $input$1 = ($scope, input) => {
@@ -37,7 +37,7 @@ const $template = /*@__PURE__*/ ((_w0) => `<button class=edit>edit</button>${_w0
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
 const $label = /*@__PURE__*/ _let("label/6", ($scope) => $input_label$1($scope["#childScope/1"], $scope.label));
 const $input_label = $label;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$label($scope, $scope.label + "?");
 }));
 const $setup = $setup__script;

@@ -4,7 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<html><head><title>t</title>${_flush_head()}</head><body><button>${_text_mark($scope0_id, "#text/1", count)}</button>`), _trailers("</body></html>");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		"#html/0": _document_element

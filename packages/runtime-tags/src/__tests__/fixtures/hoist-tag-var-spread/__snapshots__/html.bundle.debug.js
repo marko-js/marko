@@ -13,13 +13,13 @@ function $y() {
 function $x() {
 	return 1;
 }
-_resume("__tests__/template.marko_0/y", $y);
-_resume("__tests__/template.marko_2/x", $x);
+_resume("__tests__/template.marko/fn/$y#3", $y);
+_resume("__tests__/template.marko/fn/$x#2", $x);
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_b = _write_guard($scope0_reason, 2), $wg__input_a = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const $y_getter = _hoist($scope0_id, "__tests__/template.marko_0_y#7/hoist");
-	const $x_getter = _hoist($scope0_id, "__tests__/template.marko_0_x#2:0/hoist");
+	const $y_getter = _hoist($scope0_id, "__tests__/template.marko/getter/y#1");
+	const $x_getter = _hoist($scope0_id, "__tests__/template.marko/getter/x#0");
 	_if(() => {
 		if (input.a) {
 			const $scope2_id = _scope_id();

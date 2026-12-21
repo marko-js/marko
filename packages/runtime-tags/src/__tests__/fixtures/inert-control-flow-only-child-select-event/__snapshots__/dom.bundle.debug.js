@@ -8,7 +8,7 @@ const $for_content__setup = ($scope) => {
 };
 const $selected = /*@__PURE__*/ _let("selected/1", $for_content__selected);
 const $for = /*@__PURE__*/ _for_until_unkeyed("#select/0", "<option> </option>", " D ", $for_content__setup);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#select/0"], "change", function(e) {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#select/0"], "change", function(e) {
 	$selected($scope, e.target.value);
 }));
 function $setup($scope) {

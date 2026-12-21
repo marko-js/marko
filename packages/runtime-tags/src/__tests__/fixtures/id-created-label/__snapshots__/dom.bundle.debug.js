@@ -4,7 +4,7 @@ const $walks$1 = " b%c";
 const $dynamicTag$1 = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $c = /*@__PURE__*/ _let("c/5", ($scope) => $dynamicTag$1($scope, $scope.c));
 const $input_content = $c;
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$c($scope, undefined);
 }));
 const $setup$1 = $setup__script;
@@ -22,7 +22,7 @@ const $card_content__setup = ($scope) => {
 	_text($scope["#text/2"], $scope._["#LoopKey"]);
 	$card_content__uid($scope, _id($scope));
 };
-const $card_content = /*@__PURE__*/ _content("__tests__/template.marko_6*content", "<input><label> </label>", " b D ", $card_content__setup);
+const $card_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<input><label> </label>", " b D ", $card_content__setup);
 const $for_content2__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $card_content($scope));
@@ -33,7 +33,7 @@ const $Field_content__uid = /*@__PURE__*/ _const("uid", ($scope) => _attr($scope
 const $Field_content__setup = ($scope) => $Field_content__uid($scope, _id($scope));
 const $Field_content__if = /*@__PURE__*/ _if("#text/1", "<label>field</label>", " ", $if_content2__setup);
 const $Field_content__$params = ($scope, $params3) => $Field_content__if($scope, $params3[0].show ? 0 : 1);
-const $Field_content = _content_resume("__tests__/template.marko_3*content", "<input><!><!>", " b%", $Field_content__setup, $Field_content__$params);
+const $Field_content = _content_resume("__tests__/template.marko/content#0", "<input><!><!>", " b%", $Field_content__setup, $Field_content__$params);
 const $if_content__uid = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => _attr($scope["#label/0"], "for", $scope._.uid));
 const $if_content__setup = ($scope) => {
 	$if_content__uid._($scope);

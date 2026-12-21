@@ -4,7 +4,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_label__closures = new Set();
 	const $n__closures = new Set();
-	const Card = { content: _content_resume("__tests__/template.marko_3*content", ({ label, content }) => {
+	const Card = { content: _content_resume("__tests__/template.marko/content#4", ({ label, content }) => {
 		const $scope3_id = _scope_id();
 		const $scope3_reason = _scope_reason(), $wg__label = _write_guard($scope3_reason, 1);
 		_html(`<p>${_text_mark($scope3_id, "#text/0", label, $wg__label)}`);
@@ -20,11 +20,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_write_if($scope3_reason, 1) && _scope($scope3_id, { content }, "__tests__/template.marko", "1:2", { content: "1:23" });
 	}, $scope0_id) };
 	let n = 0;
-	const Label = { content: _content_resume("__tests__/template.marko_1*content", () => {
+	const Label = { content: _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<em>${_text_mark($scope1_id, "#text/0", input.label, _write_guard($scope0_reason, 1))} ${_text_mark($scope1_id, "#text/1", n, 2)}</em>`);
-		_subscribe($n__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2"), "__tests__/template.marko_1_input_label#0:5/subscribe"), "__tests__/template.marko_1_n#0:9/subscribe");
+		_subscribe($n__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:2"), "__tests__/template.marko/subscribe/input_label#2"), "__tests__/template.marko/subscribe/n#3");
 	}, $scope0_id, ($scope) => [{ input_label: input.label }]) };
 	_html(`<button>${_text_mark($scope0_id, "#text/1", n)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	_for_of(input.tags, (tag) => {
@@ -38,7 +38,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_: _scope_with_id($scope0_id)
 		}, "__tests__/template.marko", "7:2", { tag: "7:6" });
 	}, 0, $scope0_id, "#text/2", $wg__input_tags__OR__input_card, _write_guard($scope0_reason, 2));
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: $wi__input_tags__OR__input_card && input.label,
 		input_card: _write_if($scope0_reason, 2) && input.card,

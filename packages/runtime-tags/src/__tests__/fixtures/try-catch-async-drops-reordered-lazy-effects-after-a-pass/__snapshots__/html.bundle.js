@@ -25,7 +25,7 @@ var child_default = _template("a", (input) => {
 			_scope_reason();
 			_scope_id();
 			_html("loading");
-		}, void 0, "a0");
+		}, void 0, "a1");
 		_await($scope1_id, "b", resolveAfter("mid", 1), (v) => {
 			_scope_id();
 			_html(_escape(v));
@@ -39,7 +39,7 @@ var child_default = _template("a", (input) => {
 		const $scope2_id = _scope_id();
 		_html(_text_mark($scope2_id, "a", err.message, _write_guard($scope2_reason, 0) * 2));
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {});
-	}, 0, "a1");
+	}, 0, "a0");
 });
 
 // template.marko

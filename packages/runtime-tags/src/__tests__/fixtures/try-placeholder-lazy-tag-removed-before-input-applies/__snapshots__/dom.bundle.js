@@ -5,17 +5,17 @@ const $if_content2__setup = ($scope) => {
 	$load_Child_setup($scope, $scope.b, $scope.a);
 	$load_Child_tag_input_value($scope.b, "second");
 };
-const $placeholder_content = _content("b1", "<em>loading</em>");
+const $placeholder_content = _content("b2", "<em>loading</em>");
 const $if_content__setup = ($scope) => {
 	$load_Child_setup($scope, $scope.b, $scope.a);
 	$load_Child_tag_input_value($scope.b, "first");
 };
 const $try_content__if = /*@__PURE__*/ _if(0, "<!><!><!>", "b%/&", $if_content2__setup);
-const $try_content__show = /*@__PURE__*/ _closure_get(6, ($scope) => $try_content__if($scope, $scope._.f ? 0 : 1), 0, "b0");
+const $try_content__show = /*@__PURE__*/ _closure_get(6, ($scope) => $try_content__if($scope, $scope._.f ? 0 : 1), 0, "b1");
 const $if = /*@__PURE__*/ _if(2, "<!><!><!>", "b%/&", $if_content__setup);
 const $first = /*@__PURE__*/ _let(4, ($scope) => $if($scope, $scope.e ? 0 : 1));
 const $show = /*@__PURE__*/ _let(5, /* @__PURE__ */ _closure($try_content__show));
-const $setup__script = _script("b2", ($scope) => {
+const $setup__script = _script("b0", ($scope) => {
 	_on($scope.a, "click", function() {
 		$first($scope, true);
 	});

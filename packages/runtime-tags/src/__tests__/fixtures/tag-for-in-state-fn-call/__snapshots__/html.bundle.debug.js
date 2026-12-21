@@ -5,7 +5,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	const $s__closures = new Set();
 	let $fmt2__closures;
 	let s = 0;
-	const fmt = _resume_scoped((v) => input.prefix + v, "__tests__/tags/card.marko_0/fmt", $scope0_id);
+	const fmt = _resume_scoped((v) => input.prefix + v, "__tests__/tags/card.marko/fn/$fmt#0", $scope0_id);
 	_for_in(input.obj, (k, v) => {
 		const $scope1_id = _scope_id();
 		$fmt2__closures ||= new Set();
@@ -15,7 +15,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 				const $scope2_id = _scope_id();
 				$rendered = 1;
 				_html(`<span>${_text_mark($scope2_id, "#text/0", fmt(v + s))}</span>`);
-				_subscribe($wi__input_prefix && $fmt2__closures, _subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/card.marko", "3:26"), "__tests__/tags/card.marko_2_s#0:7/subscribe"), "__tests__/tags/card.marko_2_fmt#0:8/subscribe");
+				_subscribe($wi__input_prefix && $fmt2__closures, _subscribe($s__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/card.marko", "3:26"), "__tests__/tags/card.marko/subscribe/s#2"), "__tests__/tags/card.marko/subscribe/fmt#3");
 				return 0;
 			}
 		}, $scope1_id, "#text/0", $wg__input_obj__OR__input_sel, $wg__input_sel, 0, 0, 1);
@@ -29,7 +29,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 		});
 	}, 0, $scope0_id, "#text/0", $wg__input_obj__OR__input_sel, $wg__input_obj);
 	_html(`<button class=s>+</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#1");
 	_scope($scope0_id, {
 		input_prefix: input.prefix,
 		input_sel: _write_if($scope0_reason, 2) && input.sel,
@@ -58,7 +58,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		prefix: input.dyn ? pre : input.prefix
 	});
 	_html(`<button class=p>p</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_dyn: input.dyn,
 		input_prefix: input.prefix,

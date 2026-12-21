@@ -21,7 +21,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 		}, "__tests__/tags/child.marko", "5:2", { item: "5:6" });
 	}, 0, $scope0_id, "#text/1", $wg__input_b__OR__input_items, _write_guard($scope0_reason, 2), 0, 0, 1);
 	_html(`<button class=t>t</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/tags/child.marko_0");
+	_script($scope0_id, "__tests__/tags/child.marko/effect#0");
 	_scope($scope0_id, {
 		input_b: input.b,
 		open
@@ -53,7 +53,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0", 1, _write_guard($scope0_reason, 0));
 	_html(`<button class=l>l</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_b: _write_if($scope0_reason, 0) && input.b,
 		list

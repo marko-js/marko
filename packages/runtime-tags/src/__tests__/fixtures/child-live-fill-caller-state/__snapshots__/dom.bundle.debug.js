@@ -13,14 +13,14 @@ const $input$1 = ($scope, input) => {
 	$input_show$1($scope, input.show);
 };
 const $fmt = ($scope) => (v) => v + $scope.input_suffix;
-_resumed["__tests__/tags/child.marko_0/fmt"] = $fmt;
+_resumed["__tests__/tags/child.marko/fn/$fmt#0"] = $fmt;
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template$2, "b%c", 0, $input$1);
 
 // tags/mid.marko
 const $template$1 = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button class=s>s</button>`)($template$2);
 const $walks$1 = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)("b%c");
 const $s = /*@__PURE__*/ _let("s/5", ($scope) => $input_suffix($scope["#childScope/0"], $scope.s));
-const $setup__script$1 = _script("__tests__/tags/mid.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/mid.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$s($scope, $scope.s + "!");
 }));
 function $setup$1($scope) {
@@ -35,7 +35,7 @@ var mid_default = /*@__PURE__*/ _template("__tests__/tags/mid.marko", $template$
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button class=show>show</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)($walks$1);
 const $show = /*@__PURE__*/ _let("show/2", ($scope) => $input_show($scope["#childScope/0"], $scope.show));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

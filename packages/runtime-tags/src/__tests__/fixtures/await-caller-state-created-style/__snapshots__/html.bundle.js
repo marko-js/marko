@@ -4,7 +4,7 @@ var show_await_default = _template("b", (input) => {
 	const $scope0_id = _scope_id();
 	_await($scope0_id, "a", input.promise, (x) => {
 		const $scope1_id = _scope_id();
-		_html(`${_style_html(`--M_b0:${_escape_style_value(x)};`)}${_el_mark($scope1_id, "a", $wg__input_promise)}<p>${_text_mark($scope1_id, "b", x, $wg__input_promise)}</p>`);
+		_html(`${_style_html(`--M_b:${_escape_style_value(x)};`)}${_el_mark($scope1_id, "a", $wg__input_promise)}<p>${_text_mark($scope1_id, "b", x, $wg__input_promise)}</p>`);
 		_write_if($scope0_reason, 0) && _scope($scope1_id, {});
 	}, $wg__input_promise);
 });

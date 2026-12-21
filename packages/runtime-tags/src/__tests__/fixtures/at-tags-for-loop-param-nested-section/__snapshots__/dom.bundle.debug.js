@@ -19,28 +19,28 @@ const $for_content__setup = ($scope) => {
 	$for_content__i._($scope);
 	_text($scope["#text/1"], $scope["#LoopKey"]);
 };
-const $showbi_content__i = /*@__PURE__*/ _closure_get("i/9", ($scope) => _text($scope["#text/0"], $scope._.i), 0, "__tests__/template.marko_4_i#1:3/subscribe");
+const $showbi_content__i = /*@__PURE__*/ _closure_get("i/9", ($scope) => _text($scope["#text/0"], $scope._.i), 0, "__tests__/template.marko/subscribe/i#6");
 const $showbi_content__setup = $showbi_content__i;
-const $showbi_content = /*@__PURE__*/ _content("__tests__/template.marko_4*content", "tag <!>", "b%", $showbi_content__setup);
+const $showbi_content = /*@__PURE__*/ _content("__tests__/template.marko/content#5", "tag <!>", "b%", $showbi_content__setup);
 const $if_content__i = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => _text($scope["#text/0"], $scope._.i));
 const $if_content__setup = $if_content__i;
 const $item_content2__if = /*@__PURE__*/ _if("#text/0", "<strong> </strong>", "D ", $if_content2__setup);
-const $item_content2__show = /*@__PURE__*/ _closure_get("show/8", ($scope) => $item_content2__if($scope, $scope._.show ? 0 : 1), 0, "__tests__/template.marko_2_show#0:6/subscribe");
+const $item_content2__show = /*@__PURE__*/ _closure_get("show/8", ($scope) => $item_content2__if($scope, $scope._.show ? 0 : 1), 0, "__tests__/template.marko/subscribe/show#4");
 const $item_content2__setup = $item_content2__show;
-const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_2*content", "<!><!><!>", "b%", $item_content2__setup), { item_text: $if_content2__item_text });
+const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#3", "<!><!><!>", "b%", $item_content2__setup), { item_text: $if_content2__item_text });
 const $item_content__if = /*@__PURE__*/ _if("#text/0", "<em>if <!></em>", "Db%", $if_content__setup);
 const $item_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1", $showbi_content);
 const $item_content__show = /*@__PURE__*/ _closure_get("show/8", ($scope) => {
 	$item_content__if($scope, $scope._.show ? 0 : 1);
 	$item_content__dynamicTag($scope, $scope._.show ? "b" : "i");
-}, 0, "__tests__/template.marko_1_show#0:6/subscribe");
+}, 0, "__tests__/template.marko/subscribe/show#2");
 const $item_content__for = /*@__PURE__*/ _for_until_unkeyed("#text/2", "<span><!>.<!></span>", "D%c%", $for_content__setup);
 const $item_content__setup = ($scope) => {
 	$item_content__show($scope);
 	$item_content__for($scope, [2]);
 };
 const $item_content__i__closure = /*@__PURE__*/ _closure($showbi_content__i);
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", "<!><!><!><!><!>", "b%b%b%", $item_content__setup), { i($scope) {
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", "<!><!><!><!><!>", "b%b%b%", $item_content__setup), { i($scope) {
 	$if_content__i($scope);
 	$item_content__i__closure($scope);
 	$for_content__i($scope);
@@ -57,7 +57,7 @@ const $items = /*@__PURE__*/ _let("items/7", ($scope) => {
 	forOf($scope.items, (item) => $item2 = attrTags($item2, { content: $item_content2($scope, { item_text: item?.text }) }));
 	$input_item($scope["#childScope/4"], $item2);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$count($scope, +$scope.count + 1);
 	});

@@ -4,7 +4,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))}:${_text_mark($scope0_id, "#text/2", count, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/child.marko", 0, { count: "1:6" });
 });
 
@@ -32,7 +32,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`<p>${_text_mark($scope2_id, "#text/0", input.error ? boom(input.error) : "ok", $wg__input_error)}</p>`);
-		$wi__input_error && _subscribe($input_error__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2"), "__tests__/template.marko_2_input_error#0:4/subscribe", $wg__input_error);
+		$wi__input_error && _subscribe($input_error__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2"), "__tests__/template.marko/subscribe/input_error#2", $wg__input_error);
 	}, void 0, (err) => {
 		const $scope1_reason = _scope_reason(), $wg__err_message = _write_guard($scope1_reason, 0);
 		const $scope1_id = _scope_id();
@@ -43,9 +43,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			"#childScope/1": $wi__input_label && _existing_scope($childScope)
-		}, "__tests__/template.marko", "6:4"), "__tests__/template.marko_1_input_label#0:3/subscribe", $wg__err_message);
+		}, "__tests__/template.marko", "6:4"), "__tests__/template.marko/subscribe/input_label#1", $wg__err_message);
 		$wg__err_message || $wg__input_label && _resume_branch($scope1_id);
-	}, 0, "__tests__/template.marko_1*content");
+	}, 0, "__tests__/template.marko/content#0");
 	_scope($scope0_id, {
 		input_label: input.label,
 		"ClosureScopes:input_label/5": $wi__input_label && $input_label__closures,

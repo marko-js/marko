@@ -3,7 +3,7 @@ const $template$1 = "";
 const $walks$1 = "";
 const $setup$1 = ($_) => {};
 let id = 0;
-const $input__script = _script("__tests__/tags/child.marko_0_input#1", ($scope) => $scope.input.value()?.classList.add(`child${id++}`));
+const $input__script = _script("__tests__/tags/child.marko/effect/input#0", ($scope) => $scope.input.value()?.classList.add(`child${id++}`));
 const $input$1 = /*@__PURE__*/ _const("input", $input__script);
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", "", $setup$1, $input$1);
 
@@ -11,8 +11,8 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", "", ""
 const $template = /*@__PURE__*/ ((_w0) => `<!><!>${_w0}<hr><!><!>`)("");
 const $walks = /*@__PURE__*/ ((_w0) => `b%/${_w0}&c%c`)("");
 const $el2_getter = /*@__PURE__*/ _hoist("#div/0", "BranchScopes:#text/2");
-const $el_getter = _hoist_resume("__tests__/template.marko_0_#div#2:0/hoist", "#div/0", "BranchScopes:#text/0", "BranchScopes:#text/0");
-const $if_content2__$el_getter = _el_resume("__tests__/template.marko_2_#div#0", "#div/0");
+const $el_getter = _hoist_resume("__tests__/template.marko/getter/$el#1", "#div/0", "BranchScopes:#text/0", "BranchScopes:#text/0");
+const $if_content2__$el_getter = _el_resume("__tests__/template.marko/getter/$el#0", "#div/0");
 const $if_content2__setup = ($scope) => {
 	/* @__PURE__ */ $setup$1($scope["#childScope/1"]);
 	$input$1($scope["#childScope/1"], { value: $if_content2__$el_getter($scope) });
@@ -26,7 +26,7 @@ const $input_show = /*@__PURE__*/ _const("input_show", ($scope) => {
 	$if_content__input_show($scope);
 });
 const $if2 = /*@__PURE__*/ _if("#text/2", "<div></div>", " ");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => {
 	{
 		const el = $el_getter($scope)();
 		if (el) {

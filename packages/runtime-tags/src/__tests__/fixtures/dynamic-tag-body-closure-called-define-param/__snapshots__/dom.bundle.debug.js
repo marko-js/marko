@@ -6,7 +6,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($sco
 const $if_content__setup$1 = $if_content__input_content;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup$1);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -28,16 +28,16 @@ const $inputonCarddiv_content__setup = ($scope) => {
 	$Note_content__setup($scope["#childScope/0"]);
 	$Note_content__tag_input_label($scope["#childScope/0"], "x");
 };
-const $inputonCarddiv_content = /*@__PURE__*/ _content("__tests__/template.marko_3*content", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Note_content__template), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Note_content__walks), $inputonCarddiv_content__setup);
+const $inputonCarddiv_content = /*@__PURE__*/ _content("__tests__/template.marko/content#3", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($Note_content__template), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($Note_content__walks), $inputonCarddiv_content__setup);
 _content_closures_resume($inputonCarddiv_content);
-const $if_content__input_note = /*@__PURE__*/ _closure_get("input_note/6", ($scope) => _text($scope["#text/1"], $scope._._.input_note), ($scope) => $scope._._, "__tests__/template.marko_2_input_note#0:4/subscribe");
+const $if_content__input_note = /*@__PURE__*/ _closure_get("input_note/6", ($scope) => _text($scope["#text/1"], $scope._._.input_note), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_note#2");
 const $if_content__setup = ($scope) => {
 	$if_content__input_note($scope);
 	$if_content__label._($scope);
 };
 const $if_content__label = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => _text($scope["#text/0"], $scope._.label));
 const $Note_content__if = /*@__PURE__*/ _if("#text/0", "<em><!> <!></em>", "D%c%", $if_content__setup);
-const $Note_content__input_on = /*@__PURE__*/ _closure_get("input_on/5", ($scope) => $Note_content__if($scope, $scope._.input_on ? 0 : 1), 0, "__tests__/template.marko_1_input_on#0:3/subscribe");
+const $Note_content__input_on = /*@__PURE__*/ _closure_get("input_on/5", ($scope) => $Note_content__if($scope, $scope._.input_on ? 0 : 1), 0, "__tests__/template.marko/subscribe/input_on#1");
 const $Note_content__setup = $Note_content__input_on;
 const $Note_content__tag_input_label = /*@__PURE__*/ _const("label", $if_content__label);
 const $Note_content__$params = ($scope, $params2) => $Note_content__$temp($scope, $params2[0]);

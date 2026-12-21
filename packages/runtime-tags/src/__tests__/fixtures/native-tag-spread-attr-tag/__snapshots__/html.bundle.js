@@ -19,12 +19,12 @@ var template_default = _template("a", (input) => {
 	my_box_default({
 		head: attrTag({
 			id: "h",
-			content: _content("a1", () => {
+			content: _content("a0", () => {
 				_scope_reason();
 				const $scope1_id = _scope_id();
 				let n = 0;
 				_html(`<button>${_text_mark($scope1_id, "b", n)}</button>${_el_mark($scope1_id, "a")}`);
-				_script($scope1_id, "a0");
+				_script($scope1_id, "a1");
 				_scope($scope1_id, { c: n });
 			}, $scope0_id)
 		}),

@@ -2,7 +2,7 @@
 const $template$1 = "<div> </div>";
 const $walks$1 = "D l";
 const $setup$1 = ($_) => {};
-const $input_name__OR__input_write__script = _script("__tests__/tags/child.marko_0_name#3_write#4", ($scope) => {
+const $input_name__OR__input_write__script = _script("__tests__/tags/child.marko/effect/name+write#0", ($scope) => {
 	$scope.write(`mounted ${$scope.name}`);
 	onAbort($scope, 0, () => {
 		$scope.write(`destroyed ${$scope.name}`);
@@ -32,7 +32,7 @@ const $for_content__$params = ($scope, item) => $name($scope["#childScope/0"], i
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/2", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D l"), $for_content__setup, $for_content__$params);
 const $items = /*@__PURE__*/ _let("items/3", ($scope) => $for($scope, [$scope.items]));
 const $write2 = /*@__PURE__*/ _const("write");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, $scope.items.length ? $scope.items.slice(0, -1) : [
 		1,
 		2,
@@ -51,5 +51,5 @@ function $setup($scope) {
 const $write = ($scope) => function(msg) {
 	_debug_el_read($scope["#div/1"]).innerHTML += "\n" + msg;
 };
-_resumed["__tests__/template.marko_0/write"] = $write;
+_resumed["__tests__/template.marko/fn/$write#0"] = $write;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

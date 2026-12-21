@@ -5,7 +5,7 @@ const $count = /*@__PURE__*/ _let("count/3", ($scope) => {
 	_text($scope["#comment/0"], `${_to_text(_debug_global_read($scope.$global, "x"))} ${_to_text($scope.count)}`);
 	_text($scope["#text/2"], $scope.count);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

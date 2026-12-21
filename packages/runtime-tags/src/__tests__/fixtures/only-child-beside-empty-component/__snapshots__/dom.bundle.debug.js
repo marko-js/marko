@@ -2,7 +2,7 @@
 const $template$1 = "";
 const $walks$1 = "";
 const $setup$1 = ($_) => {};
-const $input_v__script = _script("__tests__/tags/noop.marko_0_input_v#2", ($scope) => void $scope.input_v);
+const $input_v__script = _script("__tests__/tags/noop.marko/effect/input_v#0", ($scope) => void $scope.input_v);
 const $input_v = /*@__PURE__*/ _const("input_v", $input_v__script);
 const $input = ($scope, input) => $input_v($scope, input.v);
 var noop_default = /*@__PURE__*/ _template("__tests__/tags/noop.marko", "", "", 0, $input);
@@ -11,7 +11,7 @@ var noop_default = /*@__PURE__*/ _template("__tests__/tags/noop.marko", "", "", 
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<div>${_w0}${_w1}</div><ul></ul><button>toggle</button>`)("", "");
 const $walks = /*@__PURE__*/ ((_w0, _w1) => ` /${_w0}&/${_w1}&b /&b b`)("", "");
 const $for_content__$params = ($scope, item) => _text($scope["#text/0"], item);
-const $Nothing_content__v__script = _script("__tests__/template.marko_1_v#2", ($scope) => void $scope.v);
+const $Nothing_content__v__script = _script("__tests__/template.marko/effect/v#2", ($scope) => void $scope.v);
 const $Nothing_content__v = /*@__PURE__*/ _const("v", $Nothing_content__v__script);
 const $Nothing_content__$params = ($scope, $params2) => $Nothing_content__$temp($scope, $params2[0]);
 const $Nothing_content__$temp = ($scope, $temp) => $Nothing_content__v($scope, $temp.v);
@@ -24,7 +24,7 @@ const $open = /*@__PURE__*/ _let("open/6", ($scope) => {
 	$if($scope, $scope.open ? 0 : 1);
 	$for($scope, [$scope.open ? [1, 2] : [1]]);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/5"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/5"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

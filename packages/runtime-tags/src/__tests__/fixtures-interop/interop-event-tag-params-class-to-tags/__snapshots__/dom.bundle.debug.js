@@ -37,7 +37,7 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 // template.marko
 const $template = "<!><!><!>";
 const $walks = "b%c";
-const $classlayout_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $classlayout_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.onBump();
 }));
 const $classlayout_content__setup = $classlayout_content__setup__script;
@@ -46,7 +46,7 @@ const $classlayout_content__$params = ($scope, $params2) => {
 	$classlayout_content__onBump($scope, $params2[1]);
 };
 const $classlayout_content__onBump = /*@__PURE__*/ _const("onBump");
-const $classlayout_content = _content_resume("__tests__/template.marko_1*content", "<button id=tags> </button>", " D ", $classlayout_content__setup, $classlayout_content__$params);
+const $classlayout_content = _content_resume("__tests__/template.marko/content#0", "<button id=tags> </button>", " D ", $classlayout_content__setup, $classlayout_content__$params);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $classlayout_content);
 function $setup($scope) {
 	$dynamicTag($scope, _marko_template);

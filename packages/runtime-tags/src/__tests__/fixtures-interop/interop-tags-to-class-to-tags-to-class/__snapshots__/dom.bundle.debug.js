@@ -43,14 +43,14 @@ _resumed["__tests__/components/class-leaf.marko"] = _marko_template$1;
 const $dynamicTag$1 = /*@__PURE__*/ _dynamic_tag("#text/2");
 const $input_count__OR__input_n__OR__m = /*@__PURE__*/ _or(9, ($scope) => $dynamicTag$1($scope, _marko_template$1, ($_) => ({ label: `${$scope.input_count} ${$scope.input_n} ${$scope.m}` })), 2);
 const $m = /*@__PURE__*/ _let("m/8", $input_count__OR__input_n__OR__m);
-const $setup__script$1 = _script("__tests__/components/tags-child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/components/tags-child.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$m($scope, +$scope.m + 1);
 }));
 function $setup$1($scope) {
 	$m($scope, 0);
 	$setup__script$1($scope);
 }
-const $input_foo__script = _script("__tests__/components/tags-child.marko_0_input_foo#5", ($scope) => _attrs_script($scope, "#div/1"));
+const $input_foo__script = _script("__tests__/components/tags-child.marko/effect/input_foo#0", ($scope) => _attrs_script($scope, "#div/1"));
 const $input_foo = /*@__PURE__*/ _const("input_foo", ($scope) => {
 	_attrs_content($scope, "#div/1", $scope.input_foo);
 	$input_foo__script($scope);
@@ -104,7 +104,7 @@ const $walks = " b%c";
 _resumed["__tests__/components/class-child.marko"] = _marko_template;
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $count = /*@__PURE__*/ _let("count/2", ($scope) => $dynamicTag($scope, _marko_template, ($_) => ({ count: $scope.count })));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

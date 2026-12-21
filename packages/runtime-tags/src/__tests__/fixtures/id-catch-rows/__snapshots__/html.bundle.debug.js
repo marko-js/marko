@@ -24,7 +24,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_html(`<p>${_text_mark($scope4_id, "#text/0", v, $wg__input_rows)}</p>`);
 				$wi__input_rows && _scope($scope4_id, {}, "__tests__/template.marko", "4:4");
 			}, $wg__input_rows);
-			$wi__input_rows && _subscribe($for_content__row_promise__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "3:3"), "__tests__/template.marko_3_row_promise#1:3/subscribe", 0);
+			$wi__input_rows && _subscribe($for_content__row_promise__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "3:3"), "__tests__/template.marko/subscribe/row_promise#1", 0);
 			$wi__input_rows && _resume_branch($scope3_id);
 		}, void 0, (error) => {
 			const $scope2_reason = _scope_reason(), $wg__error_message = _write_guard($scope2_reason, 0);
@@ -39,7 +39,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_: _scope_with_id($scope1_id),
 				"#childScope/0": _write_if($scope2_reason, 0) && _existing_scope($childScope)
 			}, "__tests__/template.marko", "5:4");
-		}, 0, "__tests__/template.marko_2*content");
+		}, 0, "__tests__/template.marko/content#0");
 		_scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			"ClosureScopes:row_promise/7": $wi__input_rows && $for_content__row_promise__closures

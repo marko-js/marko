@@ -8,7 +8,7 @@ const $if_content__input_item = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope)
 const $if_content__setup = $if_content__input_item;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/list.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/list.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, true);
 }));
 function $setup$1($scope) {
@@ -22,9 +22,9 @@ var list_default = /*@__PURE__*/ _template("__tests__/tags/list.marko", $templat
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<!><div> </div>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&%bD l`)($walks$1);
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_2*content", "<span> </span>", "D "), { item: ($scope) => _text($scope["#text/0"], JSON.stringify($scope.item)) });
-_resumed["__tests__/template.marko_2*content"] = $item_content;
-const $await_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", "<span> </span>", "D "), { item: ($scope) => _text($scope["#text/0"], JSON.stringify($scope.item)) });
+_resumed["__tests__/template.marko/content#1"] = $item_content;
+const $await_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$picked($scope._, $scope.v);
 }));
 const $await_content__setup = $await_content__setup__script;

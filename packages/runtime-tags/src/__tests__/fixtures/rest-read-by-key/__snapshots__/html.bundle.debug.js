@@ -80,6 +80,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope($scope9_id, {}, "__tests__/template.marko", "42:2");
 	}, 0, $scope0_id, "#text/6", 1, 1, 0, 0, 1);
 	_html(`<button>Update</button>${_el_mark($scope0_id, "#button/7")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/template.marko", 0, { n: "10:6" });
 }, 1);

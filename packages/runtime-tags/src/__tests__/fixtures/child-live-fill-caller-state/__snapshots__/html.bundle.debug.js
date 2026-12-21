@@ -2,7 +2,7 @@
 var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const fmt = _resume_scoped((v) => v + input.suffix, "__tests__/tags/child.marko_0/fmt", $scope0_id);
+	const fmt = _resume_scoped((v) => v + input.suffix, "__tests__/tags/child.marko/fn/$fmt#0", $scope0_id);
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
@@ -32,7 +32,7 @@ var mid_default = _template("__tests__/tags/mid.marko", (input) => {
 		show: input.show
 	});
 	_html(`<button class=s>s</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/mid.marko_0");
+	_script($scope0_id, "__tests__/tags/mid.marko/effect#0");
 	_scope($scope0_id, {
 		s,
 		"#childScope/0": _existing_scope($childScope)
@@ -48,7 +48,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	mid_default({ show });
 	_html(`<button class=show>show</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		show,
 		"#childScope/0": _existing_scope($childScope)

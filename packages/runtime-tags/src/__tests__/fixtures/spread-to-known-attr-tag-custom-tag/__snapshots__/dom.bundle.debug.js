@@ -14,9 +14,9 @@ var wrap_default = /*@__PURE__*/ _template("__tests__/tags/wrap.marko", $templat
 // template.marko
 const $template = $template$1;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1);
-const $option_content3 = /*@__PURE__*/ _content("__tests__/template.marko_3*content", "Three");
-const $option_content2 = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "Two");
-const $option_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "One");
+const $option_content3 = /*@__PURE__*/ _content("__tests__/template.marko/content#2", "Three");
+const $option_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "Two");
+const $option_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "One");
 function $setup($scope) {
 	$rest_option($scope["#childScope/0"], attrTags(attrTags(attrTag({
 		value: 1,
@@ -36,7 +36,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 const $template = "<select></select>";
 const $walks = " b";
 const $setup = ($_) => {};
-const $for_content__option__script = _script("__tests__/tags/child.marko_1_option#2", ($scope) => _attrs_script($scope, "#option/0"));
+const $for_content__option__script = _script("__tests__/tags/child.marko/effect/option#0", ($scope) => _attrs_script($scope, "#option/0"));
 const $for_content__option = /*@__PURE__*/ _const("option", ($scope) => {
 	_attrs_content($scope, "#option/0", $scope.option);
 	$for_content__option__script($scope);

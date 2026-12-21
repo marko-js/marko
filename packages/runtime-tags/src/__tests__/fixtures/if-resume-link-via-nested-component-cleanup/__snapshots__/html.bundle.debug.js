@@ -3,7 +3,7 @@ var leaf_default = _template("__tests__/tags/leaf.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html("<p>leaf</p>");
-	_script($scope0_id, "__tests__/tags/leaf.marko_0", 0);
+	_script($scope0_id, "__tests__/tags/leaf.marko/effect#0", 0);
 	_resume_branch($scope0_id);
 });
 
@@ -39,7 +39,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/2");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		outer,
 		show

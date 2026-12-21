@@ -24,12 +24,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let x = true;
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "#button/0")}`);
 	a_default({ label: "first" });
-	_dynamic_tag($scope0_id, "#text/2", x ? b_default : Tag, { label: "second" }, _content("__tests__/template.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/2", x ? b_default : Tag, { label: "second" }, _content("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("Hello");
 	}, $scope0_id));
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		Tag,
 		x

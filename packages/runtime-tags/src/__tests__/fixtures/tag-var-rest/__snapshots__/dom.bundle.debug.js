@@ -14,7 +14,7 @@ const $partialObj = /*@__PURE__*/ _const("partialObj", ($scope) => {
 const $partialObj_a = /*@__PURE__*/ _const("partialObj_a", ($scope) => _text($scope["#text/4"], $scope.partialObj_a === undefined ? "removed a" : "didn't remove a"));
 const $a = /*@__PURE__*/ _const("a", ($scope) => _text($scope["#text/2"], $scope.a));
 const $obj_b = /*@__PURE__*/ _const("obj_b", ($scope) => _text($scope["#text/3"], $scope.obj_b));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/5"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/5"], "click", function() {
 	$obj($scope, {
 		a: 4,
 		b: 5,

@@ -12,7 +12,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -33,13 +33,13 @@ var heading_default = _template("__tests__/tags/heading.marko", (input) => {
 			const $scope1_id = _scope_id();
 			$input_depth__closures ||= new Set();
 			_html(`<button id=inc>${_text_mark($scope1_id, "#text/1", count)}</button>${_el_mark($scope1_id, "#button/0")}`);
-			_dynamic_tag($scope1_id, "#text/2", input.type, {}, _content_resume("__tests__/tags/heading.marko_2*content", () => {
+			_dynamic_tag($scope1_id, "#text/2", input.type, {}, _content_resume("__tests__/tags/heading.marko/content#1", () => {
 				const $scope2_id = _scope_id();
 				const $scope2_reason = _scope_reason();
 				_html(`depth ${_text_mark($scope2_id, "#text/0", input.depth, $wg__input_depth * 2)}`);
-				_write_if($scope0_reason, 1) && _subscribe($wi__input_depth && $input_depth__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/heading.marko", "4:6"), "__tests__/tags/heading.marko_2_input_depth#0:5/subscribe", $wg__input_depth);
+				_write_if($scope0_reason, 1) && _subscribe($wi__input_depth && $input_depth__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/heading.marko", "4:6"), "__tests__/tags/heading.marko/subscribe/input_depth#2", $wg__input_depth);
 			}, $scope1_id, ($scope) => [{ input_depth: input.depth }, { _: $scope($scope0_id) }]), 0, _write_guard($scope0_reason, 3));
-			_script($scope1_id, "__tests__/tags/heading.marko_1");
+			_script($scope1_id, "__tests__/tags/heading.marko/effect#0");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/heading.marko", "2:2");
 			return 0;
 		}

@@ -2,9 +2,9 @@
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $card_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko_2_input_label#0:4/subscribe");
+const $card_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_label#1");
 const $card_content__setup = $card_content__input_label;
-const $card_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<em>static <!></em>", "Db%", $card_content__setup);
+const $card_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<em>static <!></em>", "Db%", $card_content__setup);
 const $if_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $card_content($scope));
@@ -24,8 +24,8 @@ const $template = "<!><!><!>";
 const $walks = "b%c";
 const $await_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $await_content__c = /*@__PURE__*/ _let("c/2", ($scope) => $await_content__dynamicTag($scope, $scope.c));
-const $await_content__input_content = /*@__PURE__*/ _closure_get("input_content/4", ($scope) => $await_content__c($scope, $scope._.input_content), 0, "__tests__/tags/card.marko_1_input_content#0:3/subscribe");
-const $await_content__setup__script = _script("__tests__/tags/card.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $await_content__input_content = /*@__PURE__*/ _closure_get("input_content/4", ($scope) => $await_content__c($scope, $scope._.input_content), 0, "__tests__/tags/card.marko/subscribe/input_content#1");
+const $await_content__setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$await_content__c($scope, undefined);
 }));
 const $await_content__setup = ($scope) => {

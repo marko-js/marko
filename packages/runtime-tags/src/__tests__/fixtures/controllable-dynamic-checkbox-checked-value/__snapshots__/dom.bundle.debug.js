@@ -3,7 +3,7 @@ const $template = "<input type=radio><!><input type=radio><span> </span><button>
 const $walks = " b%b bD l b";
 const $if_content__checkedValue__OR__$checkedValueChange = /*@__PURE__*/ _or(1, ($scope) => _attr_input_checkedValue($scope, "#input/0", $scope._.checkedValue, $scope._.$checkedValueChange, "b"));
 const $if_content__checkedValue = /*@__PURE__*/ _if_closure("#text/1", 0, $if_content__checkedValue__OR__$checkedValueChange);
-const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _attr_input_checkedValue_script($scope, "#input/0"));
+const $if_content__setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _attr_input_checkedValue_script($scope, "#input/0"));
 const $if_content__setup = ($scope) => {
 	$if_content__checkedValue._($scope);
 	$if_content__$checkedValueChange._($scope);
@@ -22,7 +22,7 @@ const $checkedValue = /*@__PURE__*/ _let("checkedValue/6", ($scope) => {
 	$if_content__checkedValue($scope);
 });
 const $checkedValueChange3 = /*@__PURE__*/ _const("$checkedValueChange", $checkedValue__OR__$checkedValueChange);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_attr_input_checkedValue_script($scope, "#input/0");
 	_attr_input_checkedValue_script($scope, "#input/2");
 	_on($scope["#button/4"], "click", function() {
@@ -36,5 +36,5 @@ function $setup($scope) {
 	$setup__script($scope);
 }
 const $checkedValueChange2 = ($scope) => (_new_checkedValue) => $checkedValue($scope, _new_checkedValue);
-_resumed["__tests__/template.marko_0/checkedValueChange2"] = $checkedValueChange2;
+_resumed["__tests__/template.marko/fn/$checkedValueChange2#0"] = $checkedValueChange2;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

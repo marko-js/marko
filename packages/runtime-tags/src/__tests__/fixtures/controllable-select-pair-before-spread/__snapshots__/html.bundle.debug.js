@@ -11,7 +11,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_html(`<select${_attrs($select_input, "#select/0", $scope0_id, "select")}><option${_attr_option_value("a")}>A</option><option${_attr_option_value("b")}>B</option><option${_attr_option_value("c")}>C</option></select>`);
 	});
 	_html(_el_mark($scope0_id, "#select/0"));
-	_script($scope0_id, "__tests__/template.marko_0_input_value#3_input_valueChange#4_input_attrs#5");
+	_script($scope0_id, "__tests__/template.marko/effect/input_value+input_valueChange+input_attrs#0");
 	_scope($scope0_id, {
 		input_value: _write_if($scope0_reason, 2) && input.value,
 		input_valueChange: _write_if($scope0_reason, 1) && input.valueChange,

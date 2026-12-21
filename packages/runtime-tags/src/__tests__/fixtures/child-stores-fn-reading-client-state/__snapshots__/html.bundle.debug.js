@@ -2,13 +2,13 @@
 function $g() {
 	return "-";
 }
-_resume("__tests__/tags/card.marko_0/g", $g);
+_resume("__tests__/tags/card.marko/fn/$g#0", $g);
 var card_default = _template("__tests__/tags/card.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	let open = true;
 	const g = open ? input.fn : $g;
-	_script($scope0_id, "__tests__/tags/card.marko_0_g#5", 0);
+	_script($scope0_id, "__tests__/tags/card.marko/effect/g#1", 0);
 	_scope($scope0_id, {
 		open: _write_if($scope0_reason, 0) && open,
 		g
@@ -27,9 +27,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	card_default({ fn: _resume_scoped(function() {
 		return "f:" + input.label + n;
-	}, "__tests__/template.marko_0/fn", $scope0_id) });
+	}, "__tests__/template.marko/fn/$fn#0", $scope0_id) });
 	_html(`<button>more</button>${_el_mark($scope0_id, "#button/1")}<span>${_text_mark($scope0_id, "#text/2", input.x, _write_guard($scope0_reason, 0))}</span>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		input_label: input.label,
 		n,

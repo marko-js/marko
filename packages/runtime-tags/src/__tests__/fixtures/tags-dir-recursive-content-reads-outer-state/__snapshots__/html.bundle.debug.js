@@ -22,11 +22,11 @@ const $content = (input) => {
 			const $childScope = _peek_scope_id();
 			$content({
 				depth: input.depth + 1,
-				content: _content_resume("__tests__/tags/rec.marko_3*content", () => {
+				content: _content_resume("__tests__/tags/rec.marko/content#1", () => {
 					_scope_reason();
 					const $scope3_id = _scope_id();
 					_html(`<em>held ${_text_mark($scope3_id, "#text/0", label, 2)}</em>`);
-					_subscribe($label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/tags/rec.marko", "6:4"), "__tests__/tags/rec.marko_3_label#0:9/subscribe");
+					_subscribe($label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/tags/rec.marko", "6:4"), "__tests__/tags/rec.marko/subscribe/label#2");
 				}, $scope2_id)
 			});
 			_scope($scope2_id, {
@@ -36,7 +36,7 @@ const $content = (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/3", $wg__input_depth, $wg__input_depth);
-	_script($scope0_id, "__tests__/tags/rec.marko_0");
+	_script($scope0_id, "__tests__/tags/rec.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		shown,

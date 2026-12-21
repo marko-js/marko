@@ -29,12 +29,12 @@ var template_default = _template("a", (input) => {
 	let $tab;
 	forOf(["a", "b"], (t) => $tab = attrTags($tab, {
 		title: t,
-		content: _content_resume("a1", () => {
+		content: _content_resume("a0", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			let count = 0;
 			_html(`<button class=inc>${_text_mark($scope1_id, "b", t, _write_guard($scope1_reason, 0))}: ${_text_mark($scope1_id, "c", count, 2)}</button>${_el_mark($scope1_id, "a")}`);
-			_script($scope1_id, "a0");
+			_script($scope1_id, "a1");
 			_scope($scope1_id, { e: count });
 		}, $scope0_id, () => [{ 3: t }])
 	}));

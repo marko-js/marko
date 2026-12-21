@@ -73,6 +73,7 @@ import {
   isTagVarUsed,
 } from "../../util/references";
 import { replaceWithStatements } from "../../util/replace-with-statements";
+import { trackEffect } from "../../util/resume-ids";
 import {
   absentArg,
   callRuntime,
@@ -95,7 +96,6 @@ import {
 } from "../../util/sections";
 import { addSetupExpr, addSetupWork } from "../../util/setup-work";
 import {
-  addHTMLEffectCall,
   addStatement,
   setSectionDebugVar,
   writeSlot,
@@ -211,9 +211,7 @@ export default {
       for (let i = attributes.length; i--;) {
         const attr = attributes[i];
         if (t.isMarkoSpreadAttribute(attr)) {
-          const valueExtra = (attr.value.extra ??= {});
-          valueExtra.isEffect = true;
-          valueExtra.retained = true;
+          (attr.value.extra ??= {}).retained = true;
           hasEventHandlers = true;
           if (!spread) {
             spread = [];
@@ -274,7 +272,6 @@ export default {
           }
 
           if (isEventHandlerAttr) {
-            valueExtra.isEffect = true;
             valueExtra.consumed = true;
             // Attached once and only invoked, so reads inside can be lazy.
             valueExtra.invokeOnly = true;
@@ -330,6 +327,7 @@ export default {
       if (controllable?.attrs[1] !== undefined) {
         hasEventHandlers = true;
         addSetupWork(tagSection);
+        trackEffect(tagSection);
       }
 
       assertExclusiveAttrs(
@@ -424,10 +422,6 @@ export default {
           !!node.var,
         ));
 
-        if (hasEventHandlers) {
-          getProgram().node.extra.isInteractive = true;
-        }
-
         if (spread) {
           const spreadExtra = mergeReferences(
             tagSection,
@@ -458,9 +452,12 @@ export default {
         }
         if (handlers) {
           for (const index of handlers) {
-            exprExtras = push(exprExtras, attributes[index].value.extra!);
+            const extra = attributes[index].value.extra!;
+            trackEffect(tagSection, extra);
+            exprExtras = push(exprExtras, extra);
           }
         }
+        if (spread) trackEffect(tagSection, tagExtra);
         if (content !== undefined) {
           exprExtras = push(exprExtras, attributes[content].value.extra!);
         }
@@ -578,7 +575,7 @@ export default {
 
         const { attributes } = tag.node;
         const nativeAttrs = tagExtra[kNativeAttrs]!;
-        const { own, handlers, content, controllable, spread, injectsNonce } =
+        const { own, content, controllable, spread, injectsNonce } =
           nativeAttrs;
         const contentAttr = attrAt(attributes, content);
         const skipExpression =
@@ -683,10 +680,6 @@ export default {
               ...args,
             );
           }
-
-          if (controllable.attrs[1] !== undefined) {
-            addHTMLEffectCall(tagSection, undefined);
-          }
         }
 
         if (
@@ -750,19 +743,12 @@ export default {
           }
         }
 
-        if (handlers) {
-          for (const index of handlers) {
-            addHTMLEffectCall(tagSection, attributes[index].value.extra);
-          }
-        }
-
         const isOpenOnly = getTagDef(tag)?.parseOptions?.openTagOnly;
         const isTextOnly = getTagFacts(tag).textBody;
         const { spreadContent } = nativeAttrs;
         let spreadCall: t.Expression | undefined;
 
         if (spreadExpression) {
-          addHTMLEffectCall(tagSection, tagExtra);
           const scopeIdArg = getScopeIdIdentifier(tagSection);
           const tagNameArg = t.stringLiteral(tagName);
           const markerGuard = spreadContent && getMarkerGuard(nodeBinding!);

@@ -1,7 +1,6 @@
 import { getProgram, isAttributeTag } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
-import { ReservedId } from "../../common/types";
 import {
   type Binding,
   BindingType,
@@ -14,7 +13,6 @@ import {
   isInvokeOnlyBinding,
   isOwnBinding,
   propertiesUtil,
-  reserveId,
 } from "./bindings";
 import { setTagContentDerives } from "./content-derives";
 import { generateUidIdentifier } from "./generate-uid";
@@ -55,6 +53,7 @@ import {
   type ReferencedExtra,
   setDerivedFrom,
   trackParamsReferences,
+  trackReturnedVar,
   trackVarReferences,
 } from "./references";
 import { replaceWithStatements } from "./replace-with-statements";
@@ -82,7 +81,6 @@ import {
 import { addSetupExpr, addSetupWork } from "./setup-work";
 import {
   addStatement,
-  getResumeRegistryId,
   initValue,
   writeHTMLResumeStatements,
   writeSlot,
@@ -98,17 +96,12 @@ import {
   propsToExpression,
   translateAttrs,
 } from "./translate-attrs";
-import translateVar, {
-  buildVarChange,
-  getRestPattern,
-  isTagVarAssigned,
-} from "./translate-var";
+import translateVar, { buildVarChange, getRestPattern } from "./translate-var";
 import {
   buildGroupMask,
   getExprIfWritten,
   getWriteGuard,
-  getWriteReason,
-  isEverWritten,
+  isChildScopeResumed,
 } from "./write-guard";
 
 // Bound after every tag in the section is set up, so a `<return>` a setup
@@ -188,14 +181,14 @@ export function knownTagAnalyze(
     // Tag variables emit a `_var` statement in the parent's setup.
     addSetupWork(section);
     const { childScopeBinding } = tagExtra;
-    section.hasReturnedVar = true;
-    varBinding.returnedBy = {
-      scope: childScopeBinding,
-      section: childSection,
+    const { assigned } = trackReturnedVar(
+      tag,
+      varBinding,
+      childScopeBinding,
       exprs,
-    };
-    reserveId(childScopeBinding, ReservedId.ScopeOffset);
-    if (isTagVarAssigned(tag)) addAlwaysReason(childScopeBinding);
+      childSection,
+    );
+    if (assigned) addAlwaysReason(childScopeBinding);
     // A recursive call's var derives once its content's `<return>` settles.
     if (!recursive) {
       assertReturns(tag, childSection);
@@ -300,12 +293,6 @@ function assertReturns(tag: t.NodePath<t.MarkoTag>, childSection: Section) {
   }
 }
 
-// The child's scope resumes, and with it any tag variable, which HTML wires
-// with `_var` and DOM registers for.
-function isChildScopeResumed(section: Section, tagExtra: t.MarkoTagExtra) {
-  return isEverWritten(section, getWriteReason(tagExtra.childScopeBinding!));
-}
-
 // Arguments are dropped when a child reads none of them nor the input after
 // them; otherwise a dropped argument holds its place as undefined.
 function getRenderArgs(
@@ -354,7 +341,7 @@ export function knownTagTranslateHTML(
   const childScopeBinding = tagExtra.childScopeBinding!;
 
   let varStatement: t.Statement | undefined;
-  if (isChildScopeResumed(section, tagExtra)) {
+  if (isChildScopeResumed(childScopeBinding)) {
     const peekScopeId = generateUidIdentifier(childScopeBinding.name);
     // After the attr statements: building attribute tags can consume scope
     // ids (eg `_resume_locals`), and the peek must see the child's root id.
@@ -379,9 +366,7 @@ export function knownTagTranslateHTML(
             getScopeIdIdentifier(section),
             getScopeOffsetAccessorLiteral(childScopeBinding),
             peekScopeId,
-            t.stringLiteral(
-              getResumeRegistryId(section, tagVar.extra?.binding, "var"),
-            ),
+            t.stringLiteral(tagVar.extra!.binding!.returnedBy!.id!),
           ),
         )!,
       );
@@ -449,9 +434,6 @@ export function knownTagTranslateDOM(
   if (node.var) {
     const varBinding = node.var.extra!.binding!;
     const signal = initValue(varBinding);
-    // The `_var` setup call below references the signal.
-    signal.register = isChildScopeResumed(tagSection, extra);
-    signal.referenced = true;
     signal.buildAssignment = (valueSection, value) =>
       buildVarChange(
         createScopeReadExpression(childScopeBinding, valueSection),

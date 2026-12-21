@@ -13,7 +13,7 @@ var menu_default = _template("__tests__/tags/menu.marko", (input) => {
 				if (input.content) {
 					const $scope2_id = _scope_id();
 					_dynamic_tag($scope2_id, "#text/0", input.content, {}, 0, 0, $wg__input_content);
-					_subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/menu.marko", "6:4"), "__tests__/tags/menu.marko_2_input_content#0:5/subscribe", $wg__input_content);
+					_subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/menu.marko", "6:4"), "__tests__/tags/menu.marko/subscribe/input_content#1", $wg__input_content);
 					return 0;
 				}
 			}, $scope1_id, "#text/0", $wg__input_content, $wg__input_content);
@@ -21,7 +21,7 @@ var menu_default = _template("__tests__/tags/menu.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/2");
-	_script($scope0_id, "__tests__/tags/menu.marko_0");
+	_script($scope0_id, "__tests__/tags/menu.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open,
@@ -41,7 +41,7 @@ const PEOPLE = [
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	menu_default({ content: _content_resume("__tests__/template.marko_1*content", () => {
+	menu_default({ content: _content_resume("__tests__/template.marko/content#0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		forOf(PEOPLE, (person) => {

@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let graph = buildGraph();
 	let result = "pending";
 	_html(`<button id=go>go</button>${_el_mark($scope0_id, "#button/0")}<div id=out>${_text_mark($scope0_id, "#text/1", result)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		graph_byId: graph?.byId,
 		graph_current: graph?.current,

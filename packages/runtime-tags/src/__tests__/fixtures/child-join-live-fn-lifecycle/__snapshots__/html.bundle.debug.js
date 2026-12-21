@@ -2,9 +2,9 @@
 var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_a__OR__input_b = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const fmt = _resume_scoped(() => input.a + "!", "__tests__/tags/child.marko_0/fmt", $scope0_id);
+	const fmt = _resume_scoped(() => input.a + "!", "__tests__/tags/child.marko/fn/$fmt#0", $scope0_id);
 	_html(`<p>${_text_mark($scope0_id, "#text/0", fmt() + input.b, $wg__input_a__OR__input_b)}</p>`);
-	_script($scope0_id, "__tests__/tags/child.marko_0_input_b#4_fmt#5", $wg__input_a__OR__input_b);
+	_script($scope0_id, "__tests__/tags/child.marko/effect/input_b+fmt#1", $wg__input_a__OR__input_b);
 	_scope($scope0_id, {
 		input_a: input.a,
 		input_b: input.b,
@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		b: input.b
 	});
 	_html(`<button>+</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/0": _existing_scope($childScope),

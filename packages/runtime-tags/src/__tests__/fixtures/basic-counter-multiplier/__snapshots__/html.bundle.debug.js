@@ -6,7 +6,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let multiplier = 1;
 	const multipliedCount = count * multiplier;
 	_html(`<button id=multiplier>increase multiplier (${_text_mark($scope0_id, "#text/1", multiplier, 2)})</button>${_el_mark($scope0_id, "#button/0")}<button id=count>increase count</button>${_el_mark($scope0_id, "#button/2")}<div>${_text_mark($scope0_id, "#text/3", multipliedCount)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		multiplier

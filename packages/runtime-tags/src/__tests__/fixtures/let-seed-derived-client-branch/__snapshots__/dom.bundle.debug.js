@@ -12,7 +12,7 @@ const $d = /*@__PURE__*/ _const("d", $if_content__d);
 const $input_v = ($scope, input_v) => $d($scope, input_v + "!");
 const $if = /*@__PURE__*/ _if("#text/1", "<p><!> <!></p>", "D%c%", $if_content__setup);
 const $on = /*@__PURE__*/ _let("on/7", ($scope) => $if($scope, $scope.on ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$on($scope, !$scope.on);
 }));
 function $setup($scope) {

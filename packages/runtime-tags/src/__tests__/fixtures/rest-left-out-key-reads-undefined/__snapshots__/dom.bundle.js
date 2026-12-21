@@ -11,7 +11,7 @@ const $if_content2__q2_a = /*@__PURE__*/ _if_closure(2, 0, ($scope) => _text($sc
 const $if_content__obj_b = /*@__PURE__*/ _if_closure(5, 0, ($scope) => _text($scope.a, $scope._.k));
 const $if_content__q3_a = /*@__PURE__*/ _if_closure(5, 0, ($scope) => _text($scope.b, String($scope._.r)));
 const $Show_content__if = /*@__PURE__*/ _if(2, "<p><!> <!></p>", "D%c%", $if_content2__setup);
-const $Show_content__show = /*@__PURE__*/ _closure_get(19, ($scope) => $Show_content__if($scope, $scope._.l ? 0 : 1), 0, "a1");
+const $Show_content__show = /*@__PURE__*/ _closure_get(19, ($scope) => $Show_content__if($scope, $scope._.l ? 0 : 1), 0, "a2");
 const $Show_content__q = ($scope, q1) => _text($scope.b, JSON.stringify(q1));
 const $Show_content__tag_input = ($scope, $temp) => {
 	$Show_content__r($scope, (({ a, ...r1 }) => r1)($temp));
@@ -47,7 +47,7 @@ const $obj_a = /*@__PURE__*/ _const(9, ($scope) => {
 const $a = ($scope) => _text($scope.a, $scope.j);
 const $obj_b = /*@__PURE__*/ _const(10, $if_content__obj_b);
 const $show = /*@__PURE__*/ _let(11, /* @__PURE__ */ _closure($Show_content__show));
-const $setup__script = _script("a2", ($scope) => {
+const $setup__script = _script("a0", ($scope) => {
 	_on($scope.g, "click", function() {
 		$obj($scope, {
 			a: $scope.j + 2,

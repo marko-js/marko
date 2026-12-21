@@ -15,7 +15,7 @@ const $list = /*@__PURE__*/ _let("list/2", ($scope) => {
 const $list_ = /*@__PURE__*/ _const("list_2");
 const $list_2 = /*@__PURE__*/ _const("list_0");
 const $list_3 = /*@__PURE__*/ _const("list_1");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$list($scope, [
 		$scope.list_2,
 		$scope.list_0,

@@ -15,9 +15,9 @@ var panel_default = _template("b", (input) => {
 				_await($scope2_id, "a", input.promise, (label) => {
 					const $scope3_id = _scope_id();
 					_html(`<span>${_text_mark($scope3_id, "a", label, $wg__input_promise)} ${_text_mark($scope3_id, "b", input.value, $wg__input_value * 2)}</span>`);
-					$wi__input_show__OR__input_promise__OR__input_value && _subscribe($wi__input_value && $input_value__closures, _scope($scope3_id, {}), "b0", $wg__input_promise || $wg__input_value);
+					$wi__input_show__OR__input_promise__OR__input_value && _subscribe($wi__input_value && $input_value__closures, _scope($scope3_id, {}), "b1", $wg__input_promise || $wg__input_value);
 				}, _write_guard($scope0_reason, 1));
-				$wi__input_show__OR__input_promise__OR__input_value && _subscribe($wi__input_promise && $input_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", 0);
+				$wi__input_show__OR__input_promise__OR__input_value && _subscribe($wi__input_promise && $input_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", 0);
 				$wi__input_show__OR__input_promise__OR__input_value && $wg__input_promise && _resume_branch($scope2_id);
 			}, () => {
 				_scope_reason();

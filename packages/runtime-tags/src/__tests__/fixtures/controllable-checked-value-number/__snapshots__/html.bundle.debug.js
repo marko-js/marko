@@ -5,12 +5,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let checked = 0;
 	_html(`<input${_attr_input_checkedValue($scope0_id, "#input/0", checked + "", _resume_scoped(function(v) {
 		checked = +v;
-	}, "__tests__/template.marko_0/checkedValueChange", $scope0_id), 0)} type=radio>${_el_mark($scope0_id, "#input/0")}<input${_attr_input_checkedValue($scope0_id, "#input/1", checked, _resume_scoped(function(v) {
+	}, "__tests__/template.marko/fn/$checkedValueChange#0", $scope0_id), 0)} type=radio>${_el_mark($scope0_id, "#input/0")}<input${_attr_input_checkedValue($scope0_id, "#input/1", checked, _resume_scoped(function(v) {
 		checked = +v;
-	}, "__tests__/template.marko_0/checkedValueChange2", $scope0_id), "1")} type=radio>${_el_mark($scope0_id, "#input/1")}<input${_attr_input_checkedValue($scope0_id, "#input/2", checked, _resume_scoped(function(v) {
+	}, "__tests__/template.marko/fn/$checkedValueChange2#1", $scope0_id), "1")} type=radio>${_el_mark($scope0_id, "#input/1")}<input${_attr_input_checkedValue($scope0_id, "#input/2", checked, _resume_scoped(function(v) {
 		checked = +v;
-	}, "__tests__/template.marko_0/checkedValueChange3", $scope0_id), 2)} type=radio>${_el_mark($scope0_id, "#input/2")}<span>${_text_mark($scope0_id, "#text/3", checked)}</span>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, "__tests__/template.marko/fn/$checkedValueChange3#2", $scope0_id), 2)} type=radio>${_el_mark($scope0_id, "#input/2")}<span>${_text_mark($scope0_id, "#text/3", checked)}</span>`);
+	_script($scope0_id, "__tests__/template.marko/effect#3");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0, {
 		"ControlledHandler:#input/0": ["checkedValueChange", "3:53"],
 		"ControlledHandler:#input/1": ["checkedValueChange", "4:52"],

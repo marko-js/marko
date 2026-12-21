@@ -6,7 +6,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	let c = input.content;
 	_html(`<input${_attr("id", own)}><label${_attr("for", own)}>own</label><button>clear</button>${_el_mark($scope0_id, "#button/2")}`);
 	_dynamic_tag($scope0_id, "#text/3", c, {});
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/tags/card.marko", 0);
 });
 
@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	_for_of(input.rows, (row) => {
 		const $scope1_id = _scope_id();
-		card_default({ content: _content("__tests__/template.marko_2*content", () => {
+		card_default({ content: _content("__tests__/template.marko/content#0", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			const uid = _id();

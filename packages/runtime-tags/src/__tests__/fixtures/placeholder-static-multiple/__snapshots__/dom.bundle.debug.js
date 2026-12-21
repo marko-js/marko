@@ -2,7 +2,7 @@
 const $template = "<div> </div>";
 const $walks = "D l";
 const $mounted = /*@__PURE__*/ _let("mounted/1", ($scope) => _text($scope["#text/0"], $scope.mounted ? `${_to_text("A")}B${_to_text($scope.mounted && "C")}D` : ""));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => $mounted($scope, true));
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => $mounted($scope, true));
 function $setup($scope) {
 	$mounted($scope);
 	$setup__script($scope);

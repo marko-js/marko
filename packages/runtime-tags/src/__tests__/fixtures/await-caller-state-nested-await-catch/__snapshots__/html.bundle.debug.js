@@ -13,15 +13,15 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 			_await($scope2_id, "#text/0", input.other, (y) => {
 				const $scope3_id = _scope_id();
 				_html(`<b>${_text_mark($scope3_id, "#text/0", x, $wg__input_promise)}</b>`);
-				$wi__input_promise && _subscribe($await_content__x__closures, _scope($scope3_id, {}, "__tests__/tags/show-await.marko", "4:6"), "__tests__/tags/show-await.marko_3_x#1:3/subscribe", $wg__input_promise);
+				$wi__input_promise && _subscribe($await_content__x__closures, _scope($scope3_id, {}, "__tests__/tags/show-await.marko", "4:6"), "__tests__/tags/show-await.marko/subscribe/x#1", $wg__input_promise);
 			}, $wg__input_promise);
-			$wi__input_promise__OR__input_other && _subscribe($wi__input_other && $input_other__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/show-await.marko", "3:4"), "__tests__/tags/show-await.marko_2_input_other#0:4/subscribe", 0);
+			$wi__input_promise__OR__input_other && _subscribe($wi__input_other && $input_other__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/show-await.marko", "3:4"), "__tests__/tags/show-await.marko/subscribe/input_other#0", 0);
 			$wi__input_promise__OR__input_other && _write_guard($scope0_reason, 2) && _resume_branch($scope2_id);
 		}, void 0, () => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html("<span>caught</span>");
-		}, 0, "__tests__/tags/show-await.marko_4*content");
+		}, 0, "__tests__/tags/show-await.marko/content#2");
 		$wi__input_promise__OR__input_other && _scope($scope1_id, { "ClosureScopes:x/6": $wi__input_promise && $await_content__x__closures }, "__tests__/tags/show-await.marko", "1:2");
 	}, _write_guard($scope0_reason, 0));
 	$wi__input_other && _scope($scope0_id, { "ClosureScopes:input_other/5": $input_other__closures }, "__tests__/tags/show-await.marko", 0);
@@ -39,6 +39,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		promise: p,
 		other: input.other
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", 0);
 }, 1);

@@ -17,5 +17,5 @@ function $setup($scope) {
 }
 const $input = ($scope, input) => $input_tag($scope, input.tag);
 const $valueChange = ($scope) => (_new_v) => $v($scope, _new_v);
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

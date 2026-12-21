@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_show__closures = new Set();
 	let $item;
-	forOf(["a", "b"], (item) => $item = attrTags($item, { content: _content("__tests__/template.marko_1*content", () => {
+	forOf(["a", "b"], (item) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#0", () => {
 		const $scope1_reason = _scope_reason(), $wi__item = _write_if($scope1_reason, 0), $wg__item = _write_guard($scope1_reason, 0);
 		const $scope1_id = _scope_id();
 		_if(() => {
@@ -30,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		$wi__input_show && _subscribe($input_show__closures, _scope($scope1_id, {
 			item,
 			_: _scope_with_id($scope0_id)
-		}, "__tests__/template.marko", "4:6", { item: "3:8" }), "__tests__/template.marko_1_input_show#0:3/subscribe", $wg__input_show);
+		}, "__tests__/template.marko", "4:6", { item: "3:8" }), "__tests__/template.marko/subscribe/input_show#1", $wg__input_show);
 	}, $scope0_id) }));
 	list_default({ item: $item });
 	$wi__input_show && _scope($scope0_id, { "ClosureScopes:input_show/4": $input_show__closures }, "__tests__/template.marko", 0);

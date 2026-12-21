@@ -10,4 +10,4 @@ const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function
 }));
 
 // template.marko
-const $card_content__uid__script = _script("a0", ($scope) => $scope.a.setAttribute("data-self", $scope.d));
+const $card_content__uid__script = _script("a1", ($scope) => $scope.a.setAttribute("data-self", $scope.d));

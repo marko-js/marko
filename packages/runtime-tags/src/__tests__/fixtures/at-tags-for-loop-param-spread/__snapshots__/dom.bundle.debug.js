@@ -43,7 +43,7 @@ const $item_content__item_text = /*@__PURE__*/ _const("item_text", ($scope) => {
 	$Row_content__text($scope["#childScope/1"], $scope.item_text);
 	$if_content__item_text($scope);
 });
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", /*@__PURE__*/ ((_w0, _w1) => `${_w0}${_w1}<!><!>`)($template$2, $Row_content__template), /*@__PURE__*/ ((_w0, _w1) => `/${_w0}&/${_w1}&%c`)($walks$2, $Row_content__walks), $item_content__setup), { item($scope) {
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", /*@__PURE__*/ ((_w0, _w1) => `${_w0}${_w1}<!><!>`)($template$2, $Row_content__template), /*@__PURE__*/ ((_w0, _w1) => `/${_w0}&/${_w1}&%c`)($walks$2, $Row_content__walks), $item_content__setup), { item($scope) {
 	$item_content__item_title($scope, $scope.item?.title);
 	$item_content__item_text($scope, $scope.item?.text);
 } });
@@ -53,7 +53,7 @@ const $items = /*@__PURE__*/ _let("items/3", ($scope) => {
 	forOf($scope.items, (item) => $item = attrTags($item, { content: $item_content($scope, { item }) }));
 	$input_item($scope["#childScope/1"], $item);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, $scope.items.map((it) => ({
 		text: it.text + "!",
 		title: it.title + "!"

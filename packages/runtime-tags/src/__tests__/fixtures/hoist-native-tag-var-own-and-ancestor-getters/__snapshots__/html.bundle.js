@@ -9,14 +9,14 @@ var template_default = _template("a", (input) => {
 			const $scope1_id = _scope_id();
 			const v = _hoist($scope1_id, "a0");
 			_html(`<div></div>${_el_mark($scope1_id, "a")}`);
-			_script($scope1_id, "a2");
 			_script($scope1_id, "a3");
+			_script($scope1_id, "a4");
 			_scope($scope1_id, { b: v });
 			return 0;
 		}
 	}, $scope0_id, "a", 1, 0, 0, 0, 1);
 	const w = $el_getter;
-	_script($scope0_id, "a4", 0);
+	_script($scope0_id, "a2", 0);
 	_scope($scope0_id, {
 		b: x,
 		c: w

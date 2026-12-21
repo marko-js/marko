@@ -2,7 +2,7 @@
 const $template = "<span> </span>";
 const $walks = "D l";
 const $input_value = ($scope, input_value) => _text($scope["#text/0"], input_value);
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => console.log("loaded"));
+const $setup__script = _script("__tests__/tags/child.marko/effect#0", ($scope) => console.log("loaded"));
 const $setup = $setup__script;
 const $input = ($scope, input) => $input_value($scope, input.value);
 var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $template, "D l", $setup, $input);
@@ -38,7 +38,7 @@ const $value = /*@__PURE__*/ _let("value/3", ($scope) => {
 	$input_value$1($scope["#childScope/1"], $scope.value);
 	$input_value($scope["#childScope/2"], $scope.value);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$value($scope, +$scope.value + 1);
 }));
 function $setup($scope) {

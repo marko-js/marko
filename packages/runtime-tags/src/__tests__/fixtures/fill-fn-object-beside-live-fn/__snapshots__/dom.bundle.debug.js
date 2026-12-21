@@ -61,7 +61,7 @@ const $o_get = /*@__PURE__*/ _const("o_get", $if_content__o_get);
 const $o_ = /*@__PURE__*/ _const("o_0", $if_content__o_);
 const $if = /*@__PURE__*/ _if("#text/0", /*@__PURE__*/ ((_w0, _w1, _w2, _w3, _w4, _w5, _w6, _w7) => `${_w0}${_w1}${_w2}${_w3}${_w4}${_w5}${_w6}${_w7}`)($template$1, $template$1, $template$1, $template$1, $template$1, $template$1, $template$1, $template$1), /*@__PURE__*/ ((_w0, _w1, _w2, _w3, _w4, _w5, _w6, _w7) => `/${_w0}&/${_w1}&/${_w2}&/${_w3}&/${_w4}&/${_w5}&/${_w6}&/${_w7}&`)("D l", "D l", "D l", "D l", "D l", "D l", "D l", "D l"), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/15", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#8", ($scope) => _on($scope["#button/1"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {
@@ -79,12 +79,12 @@ const $fmtWrapQuotedKeyedTemplated = ($scope) => (s) => s + ":" + $scope.input_t
 const $o2 = ($scope) => (s) => s + "0" + $scope.input_title;
 const $o = ($scope) => (s) => s + "=" + $scope.input_title;
 const $tag = ($scope) => (s) => s + "#" + $scope.input_title;
-_resumed["__tests__/template.marko_0/fmtWrapQuotedKeyedTemplated5"] = $fmtWrapQuotedKeyedTemplated5;
-_resumed["__tests__/template.marko_0/fmtWrapQuotedKeyedTemplated4"] = $fmtWrapQuotedKeyedTemplated4;
-_resumed["__tests__/template.marko_0/fmtWrapQuotedKeyedTemplated3"] = $fmtWrapQuotedKeyedTemplated3;
-_resumed["__tests__/template.marko_0/fmtWrapQuotedKeyedTemplated2"] = $fmtWrapQuotedKeyedTemplated2;
-_resumed["__tests__/template.marko_0/fmtWrapQuotedKeyedTemplated"] = $fmtWrapQuotedKeyedTemplated;
-_resumed["__tests__/template.marko_0/o2"] = $o2;
-_resumed["__tests__/template.marko_0/o"] = $o;
-_resumed["__tests__/template.marko_0/tag"] = $tag;
+_resumed["__tests__/template.marko/fn/$fmtWrapQuotedKeyedTemplated5#4"] = $fmtWrapQuotedKeyedTemplated5;
+_resumed["__tests__/template.marko/fn/$fmtWrapQuotedKeyedTemplated4#3"] = $fmtWrapQuotedKeyedTemplated4;
+_resumed["__tests__/template.marko/fn/$fmtWrapQuotedKeyedTemplated3#2"] = $fmtWrapQuotedKeyedTemplated3;
+_resumed["__tests__/template.marko/fn/$fmtWrapQuotedKeyedTemplated2#1"] = $fmtWrapQuotedKeyedTemplated2;
+_resumed["__tests__/template.marko/fn/$fmtWrapQuotedKeyedTemplated#0"] = $fmtWrapQuotedKeyedTemplated;
+_resumed["__tests__/template.marko/fn/$o2#6"] = $o2;
+_resumed["__tests__/template.marko/fn/$o#5"] = $o;
+_resumed["__tests__/template.marko/fn/$tag#7"] = $tag;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

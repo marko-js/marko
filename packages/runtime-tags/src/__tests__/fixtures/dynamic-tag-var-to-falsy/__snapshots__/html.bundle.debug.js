@@ -5,9 +5,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let clicks = 0;
 	const $inputtag_scope = _peek_scope_id();
 	let el = _dynamic_tag($scope0_id, "#text/0", input.tag, {}, 0, 0, 1, 1);
-	_var($scope0_id, "#scopeOffset/1", $inputtag_scope, "__tests__/template.marko_0_el#8/var");
+	_var($scope0_id, "#scopeOffset/1", $inputtag_scope, "__tests__/template.marko/var/el#0");
 	_html(`<button>${_text_mark($scope0_id, "#text/3", clicks)}</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		clicks,
 		el

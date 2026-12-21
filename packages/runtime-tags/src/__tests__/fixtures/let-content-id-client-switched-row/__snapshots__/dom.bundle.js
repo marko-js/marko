@@ -1,6 +1,6 @@
 // tags/card.marko
-const $Other_content = _content("b0", "<b>other</b>");
-const $setup__script = _script("b1", ($scope) => _on($scope.a, "click", function() {
+const $Other_content = _content("b1", "<b>other</b>");
+const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
 	$c($scope, $scope.g);
 }));
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag(1);

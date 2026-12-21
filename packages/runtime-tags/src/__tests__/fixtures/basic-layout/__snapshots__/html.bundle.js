@@ -13,11 +13,11 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_name = _write_guard($scope0_reason, 0), $wi__input_name = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $name__closures = /* @__PURE__ */ new Set();
-	layout_default({ content: _content("a1", () => {
+	layout_default({ content: _content("a0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<h1>Hello ${_text_mark($scope1_id, "a", input.name, $wg__input_name * 2)}</h1>`);
-		$wi__input_name && _subscribe($name__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0", $wg__input_name);
+		$wi__input_name && _subscribe($name__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_name);
 	}, $scope0_id) });
 	$wi__input_name && _scope($scope0_id, { e: $name__closures });
 }, 1);

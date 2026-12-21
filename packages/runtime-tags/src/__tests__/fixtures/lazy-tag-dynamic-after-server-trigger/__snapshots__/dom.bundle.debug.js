@@ -15,7 +15,7 @@ let $load_Child_setup = /*@__PURE__*/ _load_setup(/*@__PURE__*/ $load_Child_trig
 let $load_Child_tag_input_label = /*@__PURE__*/ _load_signal(/*@__PURE__*/ $load_Child_trigger(($_) => import("./v:child.marko.input_label.mjs")));
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/3");
 const $show = /*@__PURE__*/ _let("show/4", ($scope) => $dynamicTag($scope, $scope.show ? Child : null, ($_) => ({ label: "dynamic" })));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

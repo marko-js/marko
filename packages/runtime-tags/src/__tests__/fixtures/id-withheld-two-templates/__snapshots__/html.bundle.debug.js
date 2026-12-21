@@ -7,7 +7,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	_html(`<button>clear</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/1", c, {});
 	_dynamic_tag($scope0_id, "#text/2", o, {});
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/tags/card.marko", 0);
 });
 
@@ -18,7 +18,7 @@ var relay_default = _template("__tests__/tags/relay.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	card_default({
 		other: input.content,
-		content: _content("__tests__/tags/relay.marko_1*content", () => {
+		content: _content("__tests__/tags/relay.marko/content#0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			const rid = _id();
@@ -34,7 +34,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	_for_of(input.rows, (row) => {
 		const $scope1_id = _scope_id();
-		relay_default({ content: _content("__tests__/template.marko_2*content", () => {
+		relay_default({ content: _content("__tests__/template.marko/content#0", () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			const uid = _id();

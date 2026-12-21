@@ -1,7 +1,7 @@
 // tags/tabs.marko
 const $template$1 = "<!><!><section></section>";
 const $walks$1 = "b%b b";
-const $for_content__setup__script = _script("__tests__/tags/tabs.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/tags/tabs.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$i($scope._, $scope["#LoopKey"]);
 }));
 const $for_content__setup = ($scope) => {
@@ -9,7 +9,7 @@ const $for_content__setup = ($scope) => {
 	$for_content__setup__script($scope);
 };
 const $for_content__$params = ($scope, tab) => _text($scope["#text/1"], tab?.title);
-const $i__OR__tabs__script = _script("__tests__/tags/tabs.marko_0_i#5_tabs#6", ($scope) => _attrs_script($scope, "#section/1"));
+const $i__OR__tabs__script = _script("__tests__/tags/tabs.marko/effect/i+tabs#0", ($scope) => _attrs_script($scope, "#section/1"));
 const $i__OR__tabs = /*@__PURE__*/ _or(7, ($scope) => {
 	_attrs_content($scope, "#section/1", $scope.tabs[$scope.i]);
 	$i__OR__tabs__script($scope);
@@ -31,15 +31,15 @@ var tabs_default = /*@__PURE__*/ _template("__tests__/tags/tabs.marko", $templat
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&`)($walks$1);
 const $tab_content__count = /*@__PURE__*/ _let("count/4", ($scope) => _text($scope["#text/2"], $scope.count));
-const $tab_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $tab_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$tab_content__count($scope, +$scope.count + 1);
 }));
 const $tab_content__setup = ($scope) => {
 	$tab_content__count($scope, 0);
 	$tab_content__setup__script($scope);
 };
-const $tab_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", "<button class=inc><!>: <!></button>", " D%c%", $tab_content__setup), { t: ($scope) => _text($scope["#text/1"], $scope.t) });
-_resumed["__tests__/template.marko_1*content"] = $tab_content;
+const $tab_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#0", "<button class=inc><!>: <!></button>", " D%c%", $tab_content__setup), { t: ($scope) => _text($scope["#text/1"], $scope.t) });
+_resumed["__tests__/template.marko/content#0"] = $tab_content;
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);
 	let $tab;

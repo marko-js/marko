@@ -5,7 +5,7 @@ const $await_content__setup = ($scope) => {
 	$load_Child_setup($scope, $scope.b, $scope.a);
 	$load_Child_tag_input_value($scope.b, 1);
 };
-const $placeholder_content = _content("b0", "loading");
+const $placeholder_content = _content("b1", "loading");
 const $await_content = /*@__PURE__*/ _await_content(0, "<!><!><!>", "b%/&", $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise(0);
 const $try_content__setup = ($scope) => {
@@ -14,7 +14,7 @@ const $try_content__setup = ($scope) => {
 };
 const $if = /*@__PURE__*/ _if(1, "<!><!><!>", "b%", /* @__PURE__ */ _try(0, "<!><!><!>", "b%", $try_content__setup, $placeholder_content));
 const $show = /*@__PURE__*/ _let(2, ($scope) => $if($scope, $scope.c ? 0 : 1));
-const $setup__script = _script("b1", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function() {
 	$show($scope, !$scope.c);
 }));
 

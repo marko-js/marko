@@ -40,11 +40,11 @@ var template_default = _template("a", (input) => {
 		$input_note__closures ||= /* @__PURE__ */ new Set();
 		const $for_content__a__closures = /* @__PURE__ */ new Set();
 		let $item;
-		forOf(input.bs, (b) => $item = attrTags($item, { content: _content_resume("a2", () => {
+		forOf(input.bs, (b) => $item = attrTags($item, { content: _content_resume("a1", () => {
 			const $scope2_reason = _scope_reason(), $wg__b = _write_guard($scope2_reason, 0);
 			const $scope2_id = _scope_id();
 			_html(`${_text_mark($scope2_id, "a", a, $wg__input_as * 2)}:${_text_mark($scope2_id, "b", b, $wg__b * 2)}:${_text_mark($scope2_id, "c", input.note, $wg__input_note * 2)}`);
-			($wi__input_as__OR__input_on__OR__input_bs__OR__input_note || _write_if($scope2_reason, 0)) && _subscribe($wi__input_as && $for_content__a__closures, _subscribe($wi__input_note && $input_note__closures, _scope($scope2_id, { _: $wi__input_as__OR__input_on__OR__input_bs__OR__input_note && _scope_with_id($scope1_id) }), "a0", $wg__input_as || $wg__input_note || $wg__b), "a1", $wg__input_as || $wg__input_note || $wg__b);
+			($wi__input_as__OR__input_on__OR__input_bs__OR__input_note || _write_if($scope2_reason, 0)) && _subscribe($wi__input_as && $for_content__a__closures, _subscribe($wi__input_note && $input_note__closures, _scope($scope2_id, { _: $wi__input_as__OR__input_on__OR__input_bs__OR__input_note && _scope_with_id($scope1_id) }), "a2", $wg__input_as || $wg__input_note || $wg__b), "a3", $wg__input_as || $wg__input_note || $wg__b);
 		}, $scope1_id, () => [{ 3: b }]) }));
 		_dynamic_tag($scope1_id, "a", input.on ? list_default : list2_default, { item: $item }, 0, 0, _write_guard($scope0_reason, 2));
 		$wi__input_as__OR__input_on__OR__input_bs__OR__input_note && _scope($scope1_id, {
@@ -53,7 +53,7 @@ var template_default = _template("a", (input) => {
 			n: $wi__input_as && $for_content__a__closures
 		});
 	}, 0, $scope0_id, "c", _write_guard($scope0_reason, 3), $wg__input_as);
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		g: _write_if($scope0_reason, 1) && input.on,
 		h: _write_if($scope0_reason, 0) && input.bs,

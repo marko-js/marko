@@ -9,7 +9,7 @@ var import_vdom = require_vdom();
 const $template$1 = "<button id=counter> </button>";
 const $walks$1 = " D l";
 const $n = /*@__PURE__*/ _let("n/2", ($scope) => _text($scope["#text/1"], $scope.n));
-const $setup__script = _script("__tests__/tags/tags-counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/tags-counter.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup$1($scope) {

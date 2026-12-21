@@ -2,7 +2,7 @@
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Tree = { content: _content("a0", (input) => {
+	const Tree = { content: _content("a1", (input) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_if(() => {
@@ -35,7 +35,7 @@ var template_default = _template("a", (input) => {
 		label: "x"
 	});
 	_html(`<button>deeper</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: depth,
 		a: _existing_scope($childScope2)

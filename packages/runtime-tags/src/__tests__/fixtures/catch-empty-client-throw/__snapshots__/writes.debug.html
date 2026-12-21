@@ -1,0 +1,20 @@
+<button>fail</button><!--M_$1 #button/0--><!--M_[--><span>first<!--M_$2 #text/0--></span><!--M_]1 #text/1 2--><!--M_[--><span>second<!--M_$3 #text/0--></span><!--M_]1 #text/2 3-->
+<script>
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.r = [_ => [1, {
+      failed: 0,
+      "ClosureScopes:failed/4": new Set([_(2), _(3)])
+    }, {
+      _: _(1),
+      "#CatchContent": 1
+    }, {
+      _: _(1),
+      "ClosureSignalIndex:failed/4": 1,
+      "#CatchContent": _._[
+        "packages/runtime-tags/src/__tests__/fixtures/catch-empty-client-throw/template.marko/content#3"
+        ]
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/catch-empty-client-throw/template.marko/effect#0 1"
+  ];
+  M.$?.("_")()
+</script>

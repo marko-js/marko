@@ -6,10 +6,10 @@ var template_default = _template("a", (input) => {
 	const $input_promise__closures = /* @__PURE__ */ new Set();
 	const fn = _resume_scoped(() => input.x, "a0", $scope0_id);
 	_html("<pre id=log></pre>");
-	const Use = { content: _content("a1", ({ fn, where }) => {
+	const Use = { content: _content("a3", ({ fn, where }) => {
 		const $scope3_id = _scope_id();
 		_scope_reason();
-		_script($scope3_id, "a2", 0);
+		_script($scope3_id, "a4", 0);
 		_scope($scope3_id, {
 			c: fn,
 			d: where
@@ -30,10 +30,10 @@ var template_default = _template("a", (input) => {
 				fn,
 				where: "late"
 			});
-			$wi__input_x && _subscribe($fn2__closures, _scope($scope2_id, { a: _existing_scope($childScope2) }), "a3", 0);
+			$wi__input_x && _subscribe($fn2__closures, _scope($scope2_id, { a: _existing_scope($childScope2) }), "a2", 0);
 			$wi__input_x && _resume_branch($scope2_id);
 		}, _write_guard($scope0_reason, 1));
-		$wi__input_x__OR__input_promise && _subscribe($wi__input_promise && $input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a4", 0);
+		$wi__input_x__OR__input_promise && _subscribe($wi__input_promise && $input_promise__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", 0);
 		$wi__input_x__OR__input_promise && _write_guard($scope0_reason, 2) && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();

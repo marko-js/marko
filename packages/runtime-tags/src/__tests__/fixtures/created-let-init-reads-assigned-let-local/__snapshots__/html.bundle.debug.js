@@ -11,8 +11,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			let y = x;
 			const k = y + 1;
 			_html(`<span>${_text_mark($scope1_id, "#text/1", input.a, _write_guard($scope0_reason, 2))}</span>${_el_mark($scope1_id, "#span/0")}<button>${_text_mark($scope1_id, "#text/3", x + input.a)}</button>${_el_mark($scope1_id, "#button/2")}`);
-			_script($scope1_id, "__tests__/template.marko_1");
-			_script($scope1_id, "__tests__/template.marko_1_y#6");
+			_script($scope1_id, "__tests__/template.marko/effect#0");
+			_script($scope1_id, "__tests__/template.marko/effect/y#1");
 			_scope($scope1_id, {
 				x: _write_if($scope0_reason, 2) && x,
 				y,

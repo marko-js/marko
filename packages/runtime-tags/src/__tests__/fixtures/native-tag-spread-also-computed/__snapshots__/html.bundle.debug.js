@@ -14,9 +14,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`</div>${_el_mark($scope0_id, "#div/0")}<div`);
 	_attrs_content(withCount(input.attrs, count), "#div/1", $scope0_id, "div");
 	_html(`</div>${_el_mark($scope0_id, "#div/1")}<button>+</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
-	_script($scope0_id, "__tests__/template.marko_0_input_attrs#5_count#6");
-	_script($scope0_id, "__tests__/template.marko_0_input_attrs#5");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
+	_script($scope0_id, "__tests__/template.marko/effect/input_attrs+count#1");
+	_script($scope0_id, "__tests__/template.marko/effect/input_attrs#2");
 	_scope($scope0_id, {
 		input_attrs: input.attrs,
 		count

@@ -1,12 +1,12 @@
 // template.marko
 const $template = "<button class=open>inc</button><!><!>";
 const $walks = " b%c";
-const $await_content2__s = /*@__PURE__*/ _closure_get("s/9", ($scope) => _text($scope["#text/0"], $scope._.s), 0, "__tests__/template.marko_3_s#2:2/subscribe");
+const $await_content2__s = /*@__PURE__*/ _closure_get("s/9", ($scope) => _text($scope["#text/0"], $scope._.s), 0, "__tests__/template.marko/subscribe/s#2");
 const $await_content2__setup = $await_content2__s;
 const $await_content2__$params = ($scope, x) => _text($scope["#text/1"], x);
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<p><!>:<!></p>", "D%c%", $await_content2__setup);
 const $await_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
-const $await_content__n = /*@__PURE__*/ _closure_get("n/8", ($scope) => $await_content__await_promise($scope, Promise.resolve($scope._._.n)), ($scope) => $scope._._, "__tests__/template.marko_2_n#0:6/subscribe");
+const $await_content__n = /*@__PURE__*/ _closure_get("n/8", ($scope) => $await_content__await_promise($scope, Promise.resolve($scope._._.n)), ($scope) => $scope._._, "__tests__/template.marko/subscribe/n#1");
 const $await_content__setup = ($scope) => {
 	$await_content__n($scope);
 	$await_content2($scope);
@@ -23,7 +23,7 @@ const $if_content__setup = ($scope) => {
 };
 const $n__closure = /*@__PURE__*/ _closure($await_content__n);
 const $n = /*@__PURE__*/ _let("n/6", $n__closure);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

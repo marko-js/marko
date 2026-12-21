@@ -17,19 +17,19 @@ _resumed.b1 = $_return2;
 _resumed.b0 = $_return;
 
 // template.marko
-const $LastRenamed_content__onValue__script = _script("a16", ($scope) => _on($scope.a, "click", function() {
+const $LastRenamed_content__onValue__script = _script("a21", ($scope) => _on($scope.a, "click", function() {
 	$scope.f($scope.g + "?");
 }));
 const $LastRenamed_content__value = /*@__PURE__*/ _const(6, ($scope) => _text($scope.b, $scope.g));
-const $FirstRenamed_content__onValue__script = _script("a14", ($scope) => _on($scope.a, "click", function() {
+const $FirstRenamed_content__onValue__script = _script("a19", ($scope) => _on($scope.a, "click", function() {
 	$scope.g($scope.f + "?");
 }));
 const $FirstRenamed_content__value = /*@__PURE__*/ _const(5, ($scope) => _text($scope.b, $scope.f));
-const $Last_content__valueChange__script = _script("a12", ($scope) => _on($scope.a, "click", function() {
+const $Last_content__valueChange__script = _script("a17", ($scope) => _on($scope.a, "click", function() {
 	$scope.f($scope.g + "?");
 }));
 const $Last_content__value = /*@__PURE__*/ _const(6, ($scope) => _text($scope.b, $scope.g));
-const $First_content__valueChange__script = _script("a10", ($scope) => _on($scope.a, "click", function() {
+const $First_content__valueChange__script = _script("a15", ($scope) => _on($scope.a, "click", function() {
 	$scope.g($scope.f + "?");
 }));
 const $First_content__value = /*@__PURE__*/ _const(5, ($scope) => _text($scope.b, $scope.f));
@@ -38,7 +38,7 @@ const $pattern5 = _var_resume("a4", ($scope, $pattern) => {
 	$aChange3($scope, $pattern.aChange);
 });
 const $a = /*@__PURE__*/ _const(35, ($scope) => _text($scope.j, $scope.a9));
-const $aChange3__script = _script("a21", ($scope) => _on($scope.i, "click", function() {
+const $aChange3__script = _script("a13", ($scope) => _on($scope.i, "click", function() {
 	$scope.aa($scope.a9 + "!");
 }));
 const $aChange3 = /*@__PURE__*/ _const(36, ($scope) => {
@@ -65,7 +65,7 @@ const $pattern6 = _var_resume("a5", ($scope, $pattern2) => {
 	$bChange($scope, $pattern2.bChange);
 	$b($scope, $pattern2.b);
 });
-const $bChange__script = _script("a20", ($scope) => _on($scope.l, "click", function() {
+const $bChange__script = _script("a12", ($scope) => _on($scope.l, "click", function() {
 	$scope.ac($scope.ad + "!");
 }));
 const $bChange = /*@__PURE__*/ _const(38, ($scope) => {
@@ -78,7 +78,7 @@ const $pattern7 = _var_resume("a6", ($scope, $pattern3) => {
 	$onC($scope, $pattern3.aChange);
 });
 const $c = /*@__PURE__*/ _const(41, ($scope) => _text($scope.p, $scope.af));
-const $onC__script = _script("a19", ($scope) => _on($scope.o, "click", function() {
+const $onC__script = _script("a11", ($scope) => _on($scope.o, "click", function() {
 	$scope.ag($scope.af + "!");
 }));
 const $onC = /*@__PURE__*/ _const(42, ($scope) => {
@@ -89,7 +89,7 @@ const $pattern8 = _var_resume("a7", ($scope, $pattern4) => {
 	$onD($scope, $pattern4.bChange);
 	$d($scope, $pattern4.b);
 });
-const $onD__script = _script("a18", ($scope) => _on($scope.r, "click", function() {
+const $onD__script = _script("a10", ($scope) => _on($scope.r, "click", function() {
 	$scope.ai($scope.aj + "!");
 }));
 const $onD = /*@__PURE__*/ _const(44, ($scope) => {
@@ -103,7 +103,7 @@ const $obj = _var_resume("a8", ($scope, obj) => {
 	$e($scope, obj.a);
 });
 const $rest = ($scope, rest) => _text($scope.z, Object.keys(rest).join());
-const $obj_aChange__script = _script("a17", ($scope) => _on($scope.w, "click", function() {
+const $obj_aChange__script = _script("a9", ($scope) => _on($scope.w, "click", function() {
 	$scope.al($scope.am + "!");
 }));
 const $obj_aChange = /*@__PURE__*/ _const(47, ($scope) => {

@@ -32,7 +32,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	forTo(1, 0, 1, (i) => $item2 = attrTags($item2, { label: `for ${i}` }));
 	label_child_default({ item: $item2 });
 	_html(`<span>${_escape(m)}</span><button class=inc>inc</button>${_el_mark($scope0_id, "#button/5")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/2": _existing_scope($childScope)

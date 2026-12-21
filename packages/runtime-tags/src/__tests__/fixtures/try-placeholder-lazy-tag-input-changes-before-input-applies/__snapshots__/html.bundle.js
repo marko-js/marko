@@ -31,8 +31,8 @@ var template_default = _template("b", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("<em>loading</em>");
-	}, void 0, "b2");
-	_script($scope0_id, "b3");
+	}, void 0, "b3");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		h: count,
 		j: $count__closures,

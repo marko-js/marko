@@ -42,7 +42,7 @@ const $input$1 = ($scope, input) => {
 function $fmt(v) {
 	return lib.format(v);
 }
-_resumed["__tests__/tags/rowsx.marko_0/fmt"] = $fmt;
+_resumed["__tests__/tags/rowsx.marko/fn/$fmt#0"] = $fmt;
 var rowsx_default = /*@__PURE__*/ _template("__tests__/tags/rowsx.marko", $template$1, $walks$1, $setup$1, $input$1);
 
 // template.marko
@@ -56,7 +56,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if_content__l = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_label($scope["#childScope/0"], $scope._.l));
 const $l = /*@__PURE__*/ _let("l/6", $if_content__l);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$l($scope, $scope.l + "!");
 }));
 function $setup($scope) {

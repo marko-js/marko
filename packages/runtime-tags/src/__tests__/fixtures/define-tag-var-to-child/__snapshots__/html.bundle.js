@@ -11,14 +11,14 @@ var show_value_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_a = _write_guard($scope0_reason, 0), $wi__input_a = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Inc = { content: _content("a0", ({ a }) => {
+	const Inc = { content: _content("a1", ({ a }) => {
 		_scope_id();
 		_scope_reason();
 		return a + 1;
 	}, $scope0_id) };
 	const $childScope = _peek_scope_id();
 	let x = Inc.content({ a: input.a });
-	$wi__input_a && _var($scope0_id, "b", $childScope, "a1");
+	$wi__input_a && _var($scope0_id, "b", $childScope, "a0");
 	_set_scope_reason($wg__input_a << 1);
 	const $childScope2 = _peek_scope_id();
 	show_value_default({ value: x });

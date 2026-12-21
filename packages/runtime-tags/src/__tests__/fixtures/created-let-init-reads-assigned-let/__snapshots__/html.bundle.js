@@ -39,20 +39,20 @@ var template_default = _template("a", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			$input_label__closures ||= /* @__PURE__ */ new Set();
-			card_default({ content: _content_resume("a1", () => {
+			card_default({ content: _content_resume("a0", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<em>static ${_text_mark($scope2_id, "a", input.label, $wg__input_label * 2)}</em>`);
-				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_label);
+				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", $wg__input_label);
 			}, $scope1_id) });
-			relay_default({ content: _content_resume("a3", () => {
+			relay_default({ content: _content_resume("a2", () => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html(`<em>relayed ${_text_mark($scope3_id, "a", input.label, $wg__input_label * 2)}</em>`);
 				_subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, {
 					_: _scope_with_id($scope1_id),
 					Cf: $wi__input_label && 1
-				}), "a2", $wg__input_label);
+				}), "a3", $wg__input_label);
 			}, $scope1_id) });
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;

@@ -1,8 +1,8 @@
 // template.marko
-const $placeholder_content = _content("a2", "loading...");
-const $await_content__count = /*@__PURE__*/ _closure_get(3, ($scope) => _text($scope.a, $scope._._.c), ($scope) => $scope._._, "a1");
-const $await_content__setup__script = _script("a0", ($scope) => onAbort($scope, 0, () => {}));
+const $placeholder_content = _content("a3", "loading...");
+const $await_content__count = /*@__PURE__*/ _closure_get(3, ($scope) => _text($scope.a, $scope._._.c), ($scope) => $scope._._, "a2");
+const $await_content__setup__script = _script("a1", ($scope) => onAbort($scope, 0, () => {}));
 const $count = /*@__PURE__*/ _let(2, /* @__PURE__ */ _closure($await_content__count));
-const $setup__script = _script("a3", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$count($scope, 2);
 }));

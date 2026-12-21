@@ -55,7 +55,7 @@ const $Box_content__$temp = ($scope, $temp) => $Box_content__color($scope, $temp
 const $top = ($scope, top) => $input_color($scope["#childScope/2"], top);
 const $if = /*@__PURE__*/ _if("#text/4", /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `${_w0}${_w1}${_w2}${_w3}<!>`)("", $Box_content__template, $template$1, $Later_content__template), /*@__PURE__*/ ((_w0, _w1, _w2, _w3) => `0${_w0}&/${_w1}&/${_w2}&/${_w3}&b`)("", $Box_content__walks, " c", $Later_content__walks), $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/6", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/3"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup($scope) {

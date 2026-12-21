@@ -25,7 +25,7 @@ const $for_content__data__OR__item_id = /*@__PURE__*/ _or(5, ($scope) => {
 	$input_label($scope["#childScope/1"], $card_input_spread.label);
 });
 const $for_content__data = /*@__PURE__*/ _for_closure("#ul/0", $for_content__data__OR__item_id, 4);
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#li/0"], "mouseenter", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#li/0"], "mouseenter", function() {
 	$hovered($scope._, $scope.item_id);
 }));
 const $for_content__setup = ($scope) => {

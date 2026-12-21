@@ -35,7 +35,7 @@ const $o_n = /*@__PURE__*/ _const("o_n", ($scope) => _text($scope["#text/0"], $s
 const $o_label = /*@__PURE__*/ _const("o_label");
 const $input_opts = $o;
 const $shown = /*@__PURE__*/ _let("shown/9", ($scope) => _text($scope["#text/1"], $scope.shown));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$shown($scope, $scope.o_label);
 }));
 function $setup($scope) {

@@ -12,13 +12,13 @@ const $input = ($scope, input) => {
 	$input_plain($scope, input.plain);
 };
 const $get = ($scope) => () => "v:" + $scope.input_title;
-_resumed["__tests__/template.marko_0/get"] = $get;
+_resumed["__tests__/template.marko/fn/$get#0"] = $get;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);
 
 // tags/reader.marko
 const $template = "<button class=call>call</button>";
 const $walks = " b";
-const $setup__script = _script("__tests__/tags/reader.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/reader.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	document.getElementById("out").textContent = $scope.input_value;
 }));
 const $setup = $setup__script;

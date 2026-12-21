@@ -11,7 +11,7 @@ const $Card_content__input = ($scope, input) => {
 	$Card_content__title($scope, input.title);
 };
 const $t = /*@__PURE__*/ _let("t/2", ($scope) => $Card_content__title($scope["#childScope/0"], $scope.t));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$t($scope, $scope.t + "b");
 }));
 function $setup($scope) {

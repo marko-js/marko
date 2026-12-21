@@ -11,9 +11,9 @@ var layout_default = /*@__PURE__*/ _template("__tests__/tags/layout.marko", $tem
 // template.marko
 const $template = $template$1;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D%l");
-const $layout_content__input_name = /*@__PURE__*/ _closure_get("name/4", ($scope) => _text($scope["#text/0"], $scope._.name), 0, "__tests__/template.marko_1_name#0:3/subscribe");
+const $layout_content__input_name = /*@__PURE__*/ _closure_get("name/4", ($scope) => _text($scope["#text/0"], $scope._.name), 0, "__tests__/template.marko/subscribe/name#1");
 const $layout_content__setup = $layout_content__input_name;
-const $layout_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<h1>Hello <!></h1>", "Db%", $layout_content__setup);
+const $layout_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<h1>Hello <!></h1>", "Db%", $layout_content__setup);
 function $setup($scope) {
 	$content_direct($scope["#childScope/0"], $layout_content($scope));
 }

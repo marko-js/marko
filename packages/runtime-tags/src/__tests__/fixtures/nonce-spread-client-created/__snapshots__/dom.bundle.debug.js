@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<button>show</button><!><!>";
 const $walks = " b%c";
-const $if_content__input_attrs__script = _script("__tests__/template.marko_1_input_attrs#0:4", ($scope) => {
+const $if_content__input_attrs__script = _script("__tests__/template.marko/effect/input_attrs#1", ($scope) => {
 	_attrs_script($scope, "#script/0");
 	_attrs_script($scope, "#style/1");
 });
@@ -23,7 +23,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if = /*@__PURE__*/ _if("#text/1", "<script>window.fromSpread = 1<\/script><style>.b { color: blue }</style>", " b ", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/5", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, true);
 }));
 function $setup($scope) {

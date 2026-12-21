@@ -12,7 +12,7 @@ const $walks$1 = " D l";
 const $input_value__OR__doubled = /*@__PURE__*/ _or(7, ($scope) => _text($scope["#text/1"], $scope.input_value + ":" + $scope.doubled));
 const $doubled = /*@__PURE__*/ _const("doubled", $input_value__OR__doubled);
 const $n = /*@__PURE__*/ _let("n/5", ($scope) => $doubled($scope, $scope.n * 2));
-const $setup__script$1 = _script("__tests__/tags/tags-child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/tags-child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup$1($scope) {
@@ -47,7 +47,7 @@ const $walks = " b%c";
 _resumed["__tests__/components/class-wrap.marko"] = _marko_template;
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $y = /*@__PURE__*/ _let("y/2", ($scope) => $dynamicTag($scope, _marko_template, ($_) => ({ value: $scope.y })));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$y($scope, +$scope.y + 1);
 }));
 function $setup($scope) {

@@ -29,7 +29,7 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 // template.marko
 const $template = "<!><!><div id=tags-api> </div>";
 const $walks = "b%bD l";
-const $inlinebutton_content = _content_resume("__tests__/template.marko_1*content", "Reset");
+const $inlinebutton_content = _content_resume("__tests__/template.marko/content#1", "Reset");
 const $msg = /*@__PURE__*/ _let("msg/2", ($scope) => _text($scope["#text/1"], $scope.msg));
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inlinebutton_content);
 function $setup($scope) {
@@ -39,5 +39,5 @@ function $setup($scope) {
 const $onClick = ($scope) => function() {
 	$msg($scope, "");
 };
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$onClick#0"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

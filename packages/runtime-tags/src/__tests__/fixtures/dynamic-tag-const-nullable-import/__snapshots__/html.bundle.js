@@ -11,12 +11,12 @@ var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let show = false;
-	_dynamic_tag($scope0_id, "a", null, {}, _content("a0", () => {
+	_dynamic_tag($scope0_id, "a", null, {}, _content("a1", () => {
 		_scope_id();
 		_scope_reason();
 		_html("Fallback Body");
 	}, $scope0_id));
 	_html(`<button id=toggle></button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { c: show });
 }, 1);

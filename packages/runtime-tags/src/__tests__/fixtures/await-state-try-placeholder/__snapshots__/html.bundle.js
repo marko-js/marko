@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 				_await($scope2_id, "a", Promise.resolve(n), (x) => {
 					const $scope3_id = _scope_id();
 					_html(`<p>${_text_mark($scope3_id, "a", input.label, _write_guard($scope0_reason, 2))}:${_text_mark($scope3_id, "b", x, 2)}</p>`);
-					_subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, {}), "a0");
+					_subscribe($wi__input_label && $input_label__closures, _scope($scope3_id, {}), "a2");
 				});
 				_subscribe($n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", 0);
 				_resume_branch($scope2_id);
@@ -24,12 +24,12 @@ var template_default = _template("a", (input) => {
 				_scope_reason();
 				_scope_id();
 				_html("loading");
-			}, void 0, "a2");
+			}, void 0, "a3");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
 	}, $scope0_id, "b", $wg__input_show, $wg__input_show);
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: _write_if($scope0_reason, 1) && input.label,
 		g: n,

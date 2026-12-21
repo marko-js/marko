@@ -8,6 +8,7 @@ import { decode } from "@jridgewell/sourcemap-codec";
 import * as compiler from "@marko/compiler";
 
 import * as translator from "../translator";
+import { allocateRegistrationId } from "../translator/util/resume-ids";
 
 const require = createRequire(import.meta.url);
 
@@ -57,19 +58,185 @@ describe("runtime-tags/translator-api", () => {
     });
   });
 
-  it("normalizes a custom getTemplateId like a built-in id", () => {
-    const { code } = compiler.compileSync(
-      "<div/>",
-      path.join(import.meta.dirname, "tmp.marko"),
+  it("assigns the same resume ids in independent HTML and DOM builds", () => {
+    const dir = fixture("assign-destructured-change-handler-shadowed");
+    const filename = path.join(dir, "template.marko");
+    function compile(output: "html" | "dom") {
+      return compiler.compileFileSync(filename, {
+        ...baseConfig,
+        cache: new Map(),
+        optimize: true,
+        optimizeKnownTemplates: [path.join(dir, "tags/child.marko"), filename],
+        output,
+      }).code;
+    }
+
+    const html = Array.from(
+      compile("html").matchAll(/_var\([^)]*?"([^"]+)"\);/g),
+      (match) => match[1],
+    );
+    const dom = Array.from(
+      compile("dom").matchAll(/_var_resume\("([^"]+)"/g),
+      (match) => match[1],
+    );
+    assert.equal(html.length, 2);
+    assert.notEqual(html[0], html[1]);
+    assert.deepEqual(dom, html);
+  });
+
+  it("rejects allocation during translation, even without an analysis visitor", () => {
+    const filename = path.join(import.meta.dirname, "late.marko");
+    assert.throws(
+      () =>
+        compiler.compileSync("", filename, {
+          ...baseConfig,
+          cache: new Map(),
+          translator: {
+            taglibs: [],
+            tagDiscoveryDirs: [],
+            translate: {
+              Program() {
+                allocateRegistrationId("content");
+              },
+            },
+          },
+        }),
+      /Registration ids must be allocated during analysis/,
+    );
+  });
+
+  it("keeps style indexes separate from runtime ids and resume scripts", () => {
+    const filename = path.join(import.meta.dirname, "style-and-effect.marko");
+    for (const output of ["html", "dom"] as const) {
+      for (const runtimeId of ["app", "app1"]) {
+        let css = "";
+        const { code } = compiler.compileSync(
+          "<style>.button { color: ${input.color}; width: ${input.width} }</style><button onClick() { console.log(1) }/>",
+          filename,
+          {
+            ...baseConfig,
+            cache: new Map(),
+            optimize: true,
+            optimizeKnownTemplates: [filename],
+            runtimeId,
+            resolveVirtualDependency(_, dep) {
+              css = dep.code;
+              return dep.virtualPath;
+            },
+            output,
+          },
+        );
+        const names = [`--${runtimeId}a`, `--${runtimeId}a1`];
+        assert.deepEqual(css.match(/--\w+/g), names);
+        assert.deepEqual(code.match(/--\w+/g), names);
+        assert.match(code, /_script\([^)]*"a0"/);
+      }
+    }
+  });
+
+  it("uses a single CSS character for a generated dollar sign", () => {
+    const filename = path.join(import.meta.dirname, "dollar.marko");
+    const known = Array.from({ length: 52 }, (_, i) => `other-${i}.marko`);
+    const { code, meta } = compiler.compileSync(
+      "<style>.button { color: ${input.color} }</style>",
+      filename,
       {
         ...baseConfig,
         cache: new Map(),
-        output: "html",
         optimize: true,
-        getTemplateId: () => 'my template;"id"',
+        optimizeKnownTemplates: [...known, filename],
+        resolveVirtualDependency: (_, dep) => dep.virtualPath,
+        output: "html",
       },
     );
-    assert.ok(code.includes('"my%20template%3b%22id%22"'), code);
+    assert.equal(meta.id, "$");
+    assert.match(code, /--M_-:/);
+  });
+
+  it("hashes registration indexes for files missing from the template list", () => {
+    const filename = path.join(import.meta.dirname, "hashed.marko");
+    const source =
+      "<style>.a { color: ${input.color}; width: ${input.width} }</style><button onClick() { console.log(1) }/>";
+    function compile(
+      output: "html" | "dom",
+      optimizeKnownTemplates?: string[],
+    ) {
+      const { code, meta } = compiler.compileSync(source, filename, {
+        ...baseConfig,
+        cache: new Map(),
+        optimize: true,
+        optimizeKnownTemplates,
+        resolveVirtualDependency: (_, dep) => dep.virtualPath,
+        output,
+      });
+      const id = /_script\([^)]*?"([^"]+)"/.exec(code)![1];
+      assert.notEqual(id, meta.id);
+      assert.match(id, /^[a-z$][\w$]{0,6}$/i);
+      return { id, names: code.match(/--M_[\w-]+/g) };
+    }
+
+    const html = compile("html");
+    assert.deepEqual(compile("dom", ["other.marko"]), html);
+    assert.equal(new Set(html.names).size, 2);
+    for (const name of html.names!) assert.ok(name.length <= "--M_".length + 7);
+  });
+
+  it("does not reserve resume ids for dropped content or its effects", () => {
+    const filename = path.join(import.meta.dirname, "dropped.marko");
+    const button = "<button onClick() { console.log(1) }/>";
+    const options: compiler.Config = {
+      ...baseConfig,
+      cache: new Map(),
+      optimize: true,
+      optimizeKnownTemplates: [filename],
+      output: "html",
+    };
+    const { code } = compiler.compileSync(
+      `<define/Unused>${button}</define><if=input.show>${button}</if>`,
+      filename,
+      options,
+    );
+    // The live script is the first registration in the template.
+    assert.match(code, /_script\([^,]+, "a0"\)/);
+  });
+
+  it("keeps a getter hoisted out of dropped content", () => {
+    const filename = path.join(import.meta.dirname, "hoisted.marko");
+    function compile(output: "html" | "dom") {
+      return compiler.compileSync(
+        "<define/Unused><div/el/></define><return=el/>",
+        filename,
+        {
+          ...baseConfig,
+          cache: new Map(),
+          optimize: true,
+          optimizeKnownTemplates: [filename],
+          output,
+        },
+      ).code;
+    }
+    assert.match(compile("html"), /_hoist\([^,]+, "a0"\)/);
+    assert.match(compile("dom"), /_hoist_resume\("a0",/);
+  });
+
+  it("numbers resume ids from the edited template when reusing the template list", () => {
+    const filename = path.join(import.meta.dirname, "edited.marko");
+    const options: compiler.Config = {
+      ...baseConfig,
+      cache: new Map(),
+      optimize: true,
+      optimizeKnownTemplates: [filename],
+      output: "dom",
+    };
+    const button = "<button onClick() { console.log(1) }/>";
+    compiler.compileSync(`<if=true>${button}</if>`, filename, options);
+    const edited = compiler.compileSync(button, filename, options);
+    const clean = compiler.compileSync(button, filename, {
+      ...options,
+      cache: new Map(),
+      optimizeKnownTemplates: [filename],
+    });
+    assert.equal(edited.code, clean.code);
   });
 
   it("calls a tag named by its template's import through that import", () => {
@@ -379,6 +546,31 @@ describe("runtime-tags/translator-api", () => {
         linkAssets: { runtime: "asset-runtime", onAsset() {} },
         resolveVirtualDependency,
       }).code;
+
+    it("reuses the analyzed template id for entry wrappers", () => {
+      const filename = path.join(dir, "entry.marko");
+      for (const [output, entry] of [
+        ["html", "page"],
+        ["dom", "page"],
+        ["dom", "load"],
+      ] as const) {
+        const { code, meta } = compiler.compileSync(
+          "<button onClick() { console.log(1) }/>",
+          filename,
+          {
+            ...baseConfig,
+            cache: new Map(),
+            output,
+            entry,
+            linkAssets: { runtime: "asset-runtime", onAsset() {} },
+            optimize: true,
+            optimizeKnownTemplates: [filename],
+          },
+        );
+        const id = entry === "load" ? "_" + meta.id : meta.id;
+        assert.ok(code.includes(JSON.stringify(id)), code);
+      }
+    });
 
     it("visits the children of a Class lazy-load entry, which the Class builder walks itself", () => {
       write({

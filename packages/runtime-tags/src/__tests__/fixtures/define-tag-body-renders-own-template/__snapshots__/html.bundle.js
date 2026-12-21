@@ -32,7 +32,7 @@ var countdown_default = _template("c", $content$1);
 const $content = (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_depth = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Level = { content: _content("b0", ({ depth }) => {
+	const Level = { content: _content("b1", ({ depth }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_set_scope_reason(_write_guard($scope2_reason, 0) << 1);
@@ -54,7 +54,7 @@ const $content = (input) => {
 			return 0;
 		}
 	}, $scope0_id, "c", $wg__input_depth, $wg__input_depth);
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {});
 };
 var countdown_buttons_default = _template("b", $content);

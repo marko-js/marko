@@ -21,9 +21,9 @@ var plain_default = /*@__PURE__*/ _template("__tests__/tags/plain.marko", $templ
 // template.marko
 const $template = "<button id=inc> </button><!><!>";
 const $walks = " D l%c";
-const $inputcardCardPlain_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "known hosts: not registered");
+const $inputcardCardPlain_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "known hosts: not registered");
 const $count = /*@__PURE__*/ _let("count/6", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

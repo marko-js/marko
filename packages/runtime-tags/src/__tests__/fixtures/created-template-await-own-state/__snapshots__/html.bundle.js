@@ -11,13 +11,13 @@ var card_default = _template("b", (input) => {
 			if (x) {
 				const $scope2_id = _scope_id();
 				_dynamic_tag($scope2_id, "a", input.content, {}, 0, 0, $wg__input_content);
-				_subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, {}), "b0", $wg__input_content);
+				_subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, {}), "b1", $wg__input_content);
 				return 0;
 			}
 		}, $scope1_id, "a");
 		_scope($scope1_id, {});
 	});
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		e: input.content,
 		f: n,

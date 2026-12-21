@@ -17,10 +17,10 @@ function aFn(message) {
 var chain_a_default = /*@__PURE__*/ _template("__tests__/tags/chain-a.marko", $template$1, "b");
 
 // tags/v:chain-b.marko.register-bFn.js
-_resumed["__tests__/tags/chain-b.marko_0/export/bFn"] = bFn;
+_resumed["__tests__/tags/chain-b.marko/export/bFn#0"] = bFn;
 
 // tags/v:chain-a.marko.register-aFn.js
-_resumed["__tests__/tags/chain-a.marko_0/export/aFn"] = aFn;
+_resumed["__tests__/tags/chain-a.marko/export/aFn#0"] = aFn;
 
 // template.marko
 const $template = "<button>go</button><div> </div>";
@@ -28,7 +28,7 @@ const $walks = " bD l";
 const $first = /*@__PURE__*/ _let("first/2");
 const $second = /*@__PURE__*/ _let("second/3");
 const $message = /*@__PURE__*/ _let("message/4", ($scope) => _text($scope["#text/1"], $scope.message));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$message($scope, $scope.second($scope.first($scope.message)));
 }));
 function $setup($scope) {

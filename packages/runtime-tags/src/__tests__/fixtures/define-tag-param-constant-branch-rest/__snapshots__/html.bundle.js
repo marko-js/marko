@@ -2,7 +2,7 @@
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	({ content: _content("a1", ({ on, item }) => {
+	({ content: _content("a0", ({ on, item }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_if(() => {
@@ -10,7 +10,7 @@ var template_default = _template("a", (input) => {
 				const $scope2_id = _scope_id();
 				const { foo: $foo, ...rest } = item;
 				_html(`<span${_attrs(rest, "a", $scope2_id, "span")}>${_escape(item.foo)}</span>${_el_mark($scope2_id, "a")}`);
-				_script($scope2_id, "a0");
+				_script($scope2_id, "a1");
 				_scope($scope2_id, {});
 				return 0;
 			}

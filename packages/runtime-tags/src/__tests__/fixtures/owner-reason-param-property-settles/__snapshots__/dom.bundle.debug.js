@@ -2,19 +2,19 @@
 const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
-const $if_content__input_obj__OR__input_count__OR__item__script = _script("__tests__/tags/child.marko_2_input_obj#0:3_input_count#0:6_item#1:2", ($scope) => document.body.dataset.seen = JSON.stringify([
+const $if_content__input_obj__OR__input_count__OR__item__script = _script("__tests__/tags/child.marko/effect/input_obj+input_count+item#0", ($scope) => document.body.dataset.seen = JSON.stringify([
 	$scope._._.input_obj,
 	$scope._._.input_count,
 	$scope._.item
 ]));
 const $if_content__input_obj__OR__input_count__OR__item = /*@__PURE__*/ _or(1, $if_content__input_obj__OR__input_count__OR__item__script, 2);
-const $if_content__input_obj = /*@__PURE__*/ _closure_get("input_obj/7", $if_content__input_obj__OR__input_count__OR__item, ($scope) => $scope._._, "__tests__/tags/child.marko_2_input_obj#0:3/subscribe");
+const $if_content__input_obj = /*@__PURE__*/ _closure_get("input_obj/7", $if_content__input_obj__OR__input_count__OR__item, ($scope) => $scope._._, "__tests__/tags/child.marko/subscribe/input_obj#1");
 const $if_content__setup = ($scope) => {
 	$if_content__input_obj($scope);
 	$if_content__input_count($scope);
 	$if_content__item._($scope);
 };
-const $if_content__input_count = /*@__PURE__*/ _closure_get("input_count/9", $if_content__input_obj__OR__input_count__OR__item, ($scope) => $scope._._, "__tests__/tags/child.marko_2_input_count#0:6/subscribe");
+const $if_content__input_count = /*@__PURE__*/ _closure_get("input_count/9", $if_content__input_obj__OR__input_count__OR__item, ($scope) => $scope._._, "__tests__/tags/child.marko/subscribe/input_count#2");
 const $if_content__item = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => {
 	_text($scope["#text/0"], $scope._.item);
 	$if_content__input_obj__OR__input_count__OR__item($scope);
@@ -45,7 +45,7 @@ const $template = /*@__PURE__*/ ((_w0) => `<button>update</button>${_w0}<!>`)($t
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
 const $obj = /*@__PURE__*/ _let("obj/2", ($scope) => $input_obj($scope["#childScope/1"], $scope.obj));
 const $count = /*@__PURE__*/ _let("count/3", ($scope) => $input_count($scope["#childScope/1"], $scope.count));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$obj($scope, {
 		list: ["a"],
 		show: true,

@@ -32,13 +32,13 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	one_default({
 		t: input.y,
-		content: _content_resume("a0", () => {
+		content: _content_resume("a1", () => {
 			_scope_reason();
 			_scope_id();
 			_html("A");
 		}, $scope0_id)
 	});
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: z,
 		b: _write_if($scope0_reason, 0) && _existing_scope($childScope)

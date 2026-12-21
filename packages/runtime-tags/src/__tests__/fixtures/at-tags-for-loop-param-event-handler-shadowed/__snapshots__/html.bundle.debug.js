@@ -7,7 +7,7 @@ var my_menu_default = _template("__tests__/tags/my-menu/index.marko", (input) =>
 		_html("<button");
 		_attrs_content(item, "#button/0", $scope1_id, "button");
 		_html(`</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/tags/my-menu/index.marko_1_item#2");
+		_script($scope1_id, "__tests__/tags/my-menu/index.marko/effect/item#0");
 		_scope($scope1_id, {}, "__tests__/tags/my-menu/index.marko", "1:2", { "EventAttributes:#button/0": ["...item", "2:14"] });
 	}, 0, $scope0_id, "#text/0", $wg__input_item, $wg__input_item, 0, 0, 1);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/tags/my-menu/index.marko", 0);
@@ -22,8 +22,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	forOf(["a", "b"], (foo) => $item = attrTags($item, {
 		onClick: _resume_locals(function(ev) {
 			ev.target.textContent = foo;
-		}, "__tests__/template.marko_0/onClick", { "foo/5": foo }),
-		content: _content("__tests__/template.marko_1*content", () => {
+		}, "__tests__/template.marko/fn/$onClick#0", { "foo/5": foo }),
+		content: _content("__tests__/template.marko/content#1", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(_text_mark($scope1_id, "#text/0", foo, _write_guard($scope1_reason, 0)));

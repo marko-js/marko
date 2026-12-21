@@ -22,7 +22,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let $item;
 	let $other;
 	if (mode === 0) {
-		$item = attrTag({ content: _content("__tests__/template.marko_1*content", () => {
+		$item = attrTag({ content: _content("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html("A");
@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		item: $item,
 		other: $other
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		mode,
 		"#childScope/1": _existing_scope($childScope)

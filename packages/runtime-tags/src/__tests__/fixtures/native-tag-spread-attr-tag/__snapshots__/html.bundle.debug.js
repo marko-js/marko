@@ -7,8 +7,8 @@ var my_box_default = _template("__tests__/tags/my-box.marko", (input) => {
 	_html(`</section>${_el_mark($scope0_id, "#section/0")}<footer`);
 	_attrs_content(input.foot, "#footer/1", $scope0_id, "footer");
 	_html(`</footer>${_el_mark($scope0_id, "#footer/1")}`);
-	_script($scope0_id, "__tests__/tags/my-box.marko_0_input_foot#5");
-	_script($scope0_id, "__tests__/tags/my-box.marko_0_input_head#4");
+	_script($scope0_id, "__tests__/tags/my-box.marko/effect/input_foot#0");
+	_script($scope0_id, "__tests__/tags/my-box.marko/effect/input_head#1");
 	_scope($scope0_id, {}, "__tests__/tags/my-box.marko", 0, {
 		"EventAttributes:#section/0": ["...input.head", "1:13"],
 		"EventAttributes:#footer/1": ["...input.foot", "2:12"]
@@ -22,12 +22,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	my_box_default({
 		head: attrTag({
 			id: "h",
-			content: _content("__tests__/template.marko_1*content", () => {
+			content: _content("__tests__/template.marko/content#0", () => {
 				_scope_reason();
 				const $scope1_id = _scope_id();
 				let n = 0;
 				_html(`<button>${_text_mark($scope1_id, "#text/1", n)}</button>${_el_mark($scope1_id, "#button/0")}`);
-				_script($scope1_id, "__tests__/template.marko_1");
+				_script($scope1_id, "__tests__/template.marko/effect#1");
 				_scope($scope1_id, { n }, "__tests__/template.marko", "2:4", { n: "3:10" });
 			}, $scope0_id)
 		}),

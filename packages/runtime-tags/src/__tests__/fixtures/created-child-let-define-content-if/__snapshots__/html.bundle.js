@@ -15,7 +15,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_label = _write_if($scope0_reason, 1), $wg__input_label = _write_guard($scope0_reason, 1), $wi__input_label__OR__input_show = _write_if($scope0_reason, 0), $wg__input_show = _write_guard($scope0_reason, 2), $wi__input_show = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
 	const $input_label__closures = /* @__PURE__ */ new Set();
-	const Body = { content: _content_resume("a1", () => {
+	const Body = { content: _content_resume("a0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_if(() => {
@@ -25,11 +25,11 @@ var template_default = _template("a", (input) => {
 				$wi__input_label__OR__input_show && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
 					Ch: $wi__input_label && 1
-				}), "a0", $wg__input_label);
+				}), "a2", $wg__input_label);
 				return 0;
 			}
 		}, $scope1_id, "a", $wg__input_label, $wg__input_label, 0, 0, 1);
-		$wi__input_label__OR__input_show && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_label);
+		$wi__input_label__OR__input_show && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_label);
 	}, $scope0_id) };
 	_if(() => {
 		if (input.show) {

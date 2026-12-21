@@ -32,15 +32,15 @@ var template_default = _template("a", (input) => {
 				_set_scope_reason(_write_guard($scope3_reason, 0) << 1);
 				const $childScope = _peek_scope_id();
 				let count = field_default({ name: error.message });
-				_var($scope3_id, "b", $childScope, "a0");
+				_var($scope3_id, "b", $childScope, "a1");
 				_html(`<p>${_text_mark($scope3_id, "c", count)}</p>`);
 				_scope($scope3_id, { a: _existing_scope($childScope) });
-			}, 0, "a1");
+			}, 0, "a2");
 			_scope($scope1_id, {});
 			return 0;
 		}
 	}, $scope0_id, "a");
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { c: show });
 }, 1);

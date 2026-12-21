@@ -29,7 +29,6 @@ import {
 } from "../util/sections";
 import {
   addValue,
-  getResumeRegistryId,
   getSignal,
   trimEmptyArgs,
   writeHTMLResumeStatements,
@@ -152,21 +151,13 @@ export default {
           getScopeAccessorLiteral(nodeBinding),
           buildContent(tagBody),
           placeholderSection && buildContent(placeholderTag!.get("body")),
-          catchTag &&
-            (catchSection
-              ? buildContent(catchTag.get("body"))
-              : t.arrowFunctionExpression([], t.blockStatement([]))),
+          catchSection
+            ? buildContent(catchTag!.get("body"))
+            : catchTag && t.numericLiteral(1),
           (placeholderSection &&
-            t.stringLiteral(
-              getResumeRegistryId(placeholderSection, "content"),
-            )) ||
+            t.stringLiteral(placeholderSection.contentId!)) ||
             absentArg(0),
-          catchTag &&
-            t.stringLiteral(
-              catchSection
-                ? getResumeRegistryId(catchSection, "content")
-                : getResumeRegistryId(section, nodeBinding, "catch"),
-            ),
+          catchSection && t.stringLiteral(catchSection.contentId!),
         ];
 
         replaceWithStatements(tag, [
@@ -180,30 +171,12 @@ export default {
         const section = getSection(tag);
         const bodySection = getSectionForBody(tag.get("body"))!;
         const { catchTag, catchSection, placeholderSection } = getTryParts(tag);
-        // An empty `@catch` still catches, so it has an empty renderer of its own.
-        const emptyCatchId =
-          catchTag &&
-          !catchSection &&
-          getResumeRegistryId(section, nodeBinding, "catch");
         const signal = getSignal(section, nodeBinding, "try");
 
         signal.build = () => {
           importRuntimeFeature("catch");
           if (catchTag) importRuntimeFeature("catch-content");
           if (placeholderSection) importRuntimeFeature("placeholder");
-          let catchContent: t.Expression | undefined =
-            catchSection && t.identifier(catchSection.name);
-          if (emptyCatchId) {
-            catchContent = t.identifier(`${signal.identifier.name}__catch`);
-            (signal.prependStatements ||= []).push(
-              t.variableDeclaration("const", [
-                t.variableDeclarator(
-                  catchContent,
-                  callRuntime("_content", t.stringLiteral(emptyCatchId)),
-                ),
-              ]),
-            );
-          }
           const [template, walks, setup] = branchRendererArgs.get(bodySection);
           return callRuntime(
             "_try",
@@ -213,7 +186,9 @@ export default {
               walks,
               setup,
               placeholderSection && t.identifier(placeholderSection.name),
-              catchContent,
+              catchSection
+                ? t.identifier(catchSection.name)
+                : catchTag && t.numericLiteral(1),
             ]),
           );
         };

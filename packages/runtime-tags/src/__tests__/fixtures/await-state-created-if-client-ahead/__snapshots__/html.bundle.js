@@ -25,18 +25,18 @@ var template_default = _template("b", (input) => {
 				_set_scope_reason(2);
 				const $childScope = _peek_scope_id();
 				$Lazy_withLoadAssets({ label: input.label + x });
-				_script($scope2_id, "b0", 0);
+				_script($scope2_id, "b1", 0);
 				_subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 					d: x,
 					b: _existing_scope($childScope)
-				}), "b1", 0);
+				}), "b2", 0);
 				_write_guard($scope0_reason, 1) && _resume_branch($scope2_id);
 			});
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;
 		}
 	}, $scope0_id, "b", 1, $wg__input_show);
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		f: ($wg__input_show || $input_label__closures) && input.label,
 		g: n,

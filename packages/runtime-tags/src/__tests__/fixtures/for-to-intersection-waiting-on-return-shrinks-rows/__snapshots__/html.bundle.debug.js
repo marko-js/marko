@@ -18,14 +18,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let short = false;
 	const $childScope = _peek_scope_id();
 	let r = child_default({ v: short });
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_r#7/var");
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/r#0");
 	_for_to(r ? 0 : list.length - 1, 0, 1, (i) => {
 		const $scope1_id = _scope_id();
 		_html(`<span>${_text_mark($scope1_id, "#text/0", list[i].name)}</span>`);
 		_scope($scope1_id, { "#LoopKey": i }, "__tests__/template.marko", "4:2", { "#LoopKey": "4:6" });
 	}, 0, $scope0_id, "#text/2", 1, 1, 0, 0, 1);
 	_html(`<button>go</button>${_el_mark($scope0_id, "#button/3")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		list,
 		list_length: list?.length,

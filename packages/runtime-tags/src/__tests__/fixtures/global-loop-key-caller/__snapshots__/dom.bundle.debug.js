@@ -12,7 +12,7 @@ var rows_default = /*@__PURE__*/ _template("__tests__/tags/rows.marko", $templat
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<button>+</button>${_w0}${_w1}`)($template$1, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => ` b/${_w0}&/${_w1}&`)(" b", " b");
 const $n = /*@__PURE__*/ _let("n/6", ($scope) => $input_n($scope["#childScope/1"], $scope.n));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

@@ -4,7 +4,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let item = input.item;
 	_html(`<button class=child>${_text_mark($scope0_id, "#text/1", item.name)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/child.marko_0");
+	_script($scope0_id, "__tests__/child.marko/effect#0");
 	_scope($scope0_id, { item }, "__tests__/child.marko", 0, { item: "1:6" });
 });
 
@@ -32,11 +32,11 @@ var parent_default = _template("__tests__/parent.marko", (input) => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html("loading");
-		}, void 0, "__tests__/parent.marko_4*content");
-		_script($scope1_id, "__tests__/parent.marko_1");
+		}, void 0, "__tests__/parent.marko/content#2");
+		_script($scope1_id, "__tests__/parent.marko/effect#1");
 		_scope($scope1_id, { second }, "__tests__/parent.marko", "9:2", { second: "10:10" });
 	});
-	_script($scope0_id, "__tests__/parent.marko_0");
+	_script($scope0_id, "__tests__/parent.marko/effect#0");
 	_scope($scope0_id, { first }, "__tests__/parent.marko", 0, { first: "4:8" });
 });
 

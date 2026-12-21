@@ -10,7 +10,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_for_of(input.rows, (row) => {
 				const $scope2_id = _scope_id();
 				_html(`<li${selected === row.id ? " class=danger" : ""}><button class=select>${_text_mark($scope2_id, "#text/2", row.label, $wg__input_rows)}</button>${_el_mark($scope2_id, "#button/1")}</li>${_el_mark($scope2_id, "#li/0")}`);
-				_script($scope2_id, "__tests__/template.marko_2");
+				_script($scope2_id, "__tests__/template.marko/effect#0");
 				_scope($scope2_id, {
 					"#LoopKey": row?.id,
 					_: _scope_with_id($scope1_id)

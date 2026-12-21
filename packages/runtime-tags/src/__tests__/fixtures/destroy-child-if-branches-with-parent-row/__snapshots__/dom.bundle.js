@@ -1,7 +1,7 @@
 // tags/c2.marko
 const $template = "<!><!><!><button class=inc></button>";
 const $walks = "b%b%b b";
-const $if_content2__setup = _script("b0", ($scope) => _lifecycle($scope, { onDestroy: function() {
+const $if_content2__setup = _script("b2", ($scope) => _lifecycle($scope, { onDestroy: function() {
 	console.log("destroy static");
 } }));
 const $if_content__n__script = _script("b1", ($scope) => _lifecycle($scope, { onDestroy: function() {
@@ -10,7 +10,7 @@ const $if_content__n__script = _script("b1", ($scope) => _lifecycle($scope, { on
 const $if_content__n = /*@__PURE__*/ _if_closure(1, 0, $if_content__n__script);
 const $if_content__setup = $if_content__n;
 const $n = /*@__PURE__*/ _let(6, $if_content__n);
-const $setup__script$1 = _script("b2", ($scope) => _on($scope.c, "click", function() {
+const $setup__script$1 = _script("b0", ($scope) => _on($scope.c, "click", function() {
 	$n($scope, +$scope.g + 1);
 }));
 function $setup($scope) {

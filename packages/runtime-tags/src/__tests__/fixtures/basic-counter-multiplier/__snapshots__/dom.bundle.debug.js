@@ -7,7 +7,7 @@ const $multiplier = /*@__PURE__*/ _let("multiplier/5", ($scope) => {
 	_text($scope["#text/1"], $scope.multiplier);
 	$count__OR__multiplier($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$multiplier($scope, +$scope.multiplier + 1);
 	});

@@ -53,15 +53,15 @@ var template_default = _template("c", (input) => {
 		}), "c3", 0);
 		$wg__input_label && _resume_branch($scope2_id);
 	}, $scope0_id) };
-	const OwnBody = { content: _content("c4", () => {
+	const OwnBody = { content: _content("c8", () => {
 		const $scope6_id = _scope_id();
 		_scope_reason();
 		let count = 0;
 		_html(`<button>own:${_text_mark($scope6_id, "b", count, 2)}</button>${_el_mark($scope6_id, "a")}`);
-		_script($scope6_id, "c5");
+		_script($scope6_id, "c9");
 		_scope($scope6_id, { c: count });
 	}, $scope0_id) };
-	const Inner = { content: _content("c6", () => {
+	const Inner = { content: _content("c4", () => {
 		const $scope3_id = _scope_id();
 		_scope_reason();
 		_set_scope_reason($wg__input_label << 1);
@@ -71,10 +71,10 @@ var template_default = _template("c", (input) => {
 			_: _scope_with_id($scope0_id),
 			b: $wi__input_label && _existing_scope($childScope3),
 			Cf: $wi__input_label && 2
-		}), "c7", 0);
+		}), "c5", 0);
 		$wg__input_label && _resume_branch($scope3_id);
 	}, $scope0_id) };
-	const Outer = { content: _content("c8", () => {
+	const Outer = { content: _content("c10", () => {
 		const $scope7_id = _scope_id();
 		_scope_reason();
 		Inner.content({});
@@ -84,7 +84,7 @@ var template_default = _template("c", (input) => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html(`<p>${_text_mark($scope4_id, "a", input.error ? boom(input.error) : "ok", $wg__input_error)}</p>`);
-		$wi__input_error && _subscribe($input_error__closures, _scope($scope4_id, { _: _scope_with_id($scope0_id) }), "c9", $wg__input_error);
+		$wi__input_error && _subscribe($input_error__closures, _scope($scope4_id, { _: _scope_with_id($scope0_id) }), "c6", $wg__input_error);
 	}, void 0, (err) => {
 		const $scope5_reason = _scope_reason();
 		const $scope5_id = _scope_id();
@@ -94,7 +94,7 @@ var template_default = _template("c", (input) => {
 		OwnBody.content({});
 		Outer.content({});
 		_scope($scope5_id, { _: _scope_with_id($scope0_id) });
-	}, 0, "c10");
+	}, 0, "c7");
 	_scope($scope0_id, {
 		d: input.label,
 		f: $wi__input_label && $input_label__closures,

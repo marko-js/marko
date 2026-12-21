@@ -16,7 +16,7 @@ const $label = /*@__PURE__*/ _let("label/7", ($scope) => {
 	$for_content2__label($scope);
 });
 const $suffix = /*@__PURE__*/ _let("suffix/8", $for_content2__suffix);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$label($scope, "b");
 	$suffix($scope, "?");
 }));

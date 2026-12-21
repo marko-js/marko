@@ -11,7 +11,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 const $template$1 = "<button>count:<!></button>";
 const $walks$1 = " Db%l";
 const $count = /*@__PURE__*/ _let("count/2", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/counter.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup$1($scope) {
@@ -37,7 +37,7 @@ const $walks = "b%c";
 const $input_tag_direct = /*@__PURE__*/ _dynamic_tag_content("#text/0");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $input_tag = $dynamicTag;
-const $setup__script = _script("__tests__/grand-child.marko_0", ($scope) => console.log("grand-child"));
+const $setup__script = _script("__tests__/grand-child.marko/effect#0", ($scope) => console.log("grand-child"));
 const $setup = $setup__script;
 const $input = ($scope, input) => $input_tag($scope, input.tag);
 var grand_child_default = /*@__PURE__*/ _template("__tests__/grand-child.marko", $template, "b%c", $setup, $input);

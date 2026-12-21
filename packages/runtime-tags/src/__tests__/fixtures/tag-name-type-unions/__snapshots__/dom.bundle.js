@@ -14,10 +14,10 @@ var b_default = /*@__PURE__*/ _template("c", $template, $walks, 0, $input);
 
 // template.marko
 const localTag = a_default;
-const $xdivA_content = _content("a3", "m");
-const $navigator_content = _content("a2", "g");
-const $xdivspan_content = /*@__PURE__*/ _content("a1", "n");
-const $dynamicTag = /*@__PURE__*/ _dynamic_tag(1, /* @__PURE__ */ _content("a0", "u"));
+const $xdivA_content = _content("a4", "m");
+const $navigator_content = _content("a3", "g");
+const $xdivspan_content = /*@__PURE__*/ _content("a2", "n");
+const $dynamicTag = /*@__PURE__*/ _dynamic_tag(1, /* @__PURE__ */ _content("a1", "u"));
 const $dynamicTag2 = /*@__PURE__*/ _dynamic_tag(2, $xdivspan_content);
 const $dynamicTag4 = /*@__PURE__*/ _dynamic_tag(4);
 const $dynamicTag5 = /*@__PURE__*/ _dynamic_tag(5, $xdivA_content);
@@ -29,6 +29,6 @@ const $x = /*@__PURE__*/ _let(7, ($scope) => {
 	$dynamicTag5($scope, $scope.h ? "div" : a_default, ($_) => ({ label: "ad" }));
 	$dynamicTag6($scope, $scope.h ? localTag : a_default, ($_) => ({ label: "la" }));
 });
-const $setup__script = _script("a4", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$x($scope, !$scope.h);
 }));

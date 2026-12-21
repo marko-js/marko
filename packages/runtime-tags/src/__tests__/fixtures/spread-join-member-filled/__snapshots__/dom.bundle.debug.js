@@ -1,12 +1,12 @@
 // template.marko
 const $template = "<div>x</div><!><!>";
 const $walks = " b%c";
-const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko_2_input_id#0:5/subscribe");
+const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko/subscribe/input_id#3");
 const $try_content__setup = $try_content__input_id;
-const $placeholder_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko_1_input_id#0:5/subscribe");
+const $placeholder_content__input_id = /*@__PURE__*/ _closure_get("input_id/7", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko/subscribe/input_id#2");
 const $placeholder_content__setup = $placeholder_content__input_id;
-const $placeholder_content = _content_resume("__tests__/template.marko_1*content", "loading <!>", "b%", $placeholder_content__setup);
-const $input_which__OR__input_id__script = _script("__tests__/template.marko_0_input_which#4_input_id#5", ($scope) => _attrs_script($scope, "#div/0"));
+const $placeholder_content = _content_resume("__tests__/template.marko/content#1", "loading <!>", "b%", $placeholder_content__setup);
+const $input_which__OR__input_id__script = _script("__tests__/template.marko/effect/input_which+input_id#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $input_which__OR__input_id = /*@__PURE__*/ _or(6, ($scope) => {
 	_attrs($scope, "#div/0", $scope.input_which ? {
 		class: "one",

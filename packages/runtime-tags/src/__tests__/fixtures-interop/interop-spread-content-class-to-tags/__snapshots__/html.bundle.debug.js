@@ -29,7 +29,7 @@ var tags_spread_default = _template("__tests__/components/tags-spread.marko", (i
 	_html("<div");
 	_attrs_content(input, "#div/0", $scope0_id, "div");
 	_html(`</div>${_el_mark($scope0_id, "#div/0")}`);
-	_script($scope0_id, "__tests__/components/tags-spread.marko_0_input#2");
+	_script($scope0_id, "__tests__/components/tags-spread.marko/effect/input#0");
 	_scope($scope0_id, {}, "__tests__/components/tags-spread.marko", 0, { "EventAttributes:#div/0": ["...input", "2:9"] });
 });
 

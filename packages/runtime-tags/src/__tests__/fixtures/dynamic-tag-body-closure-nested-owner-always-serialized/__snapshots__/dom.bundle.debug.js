@@ -17,7 +17,7 @@ const $if_content__input_content = /*@__PURE__*/ _if_closure("#text/1", 0, ($sco
 const $if_content__setup$1 = $if_content__input_content;
 const $if$1 = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup$1);
 const $open = /*@__PURE__*/ _let("open/5", ($scope) => $if$1($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -31,13 +31,13 @@ var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $templat
 // tags/heading.marko
 const $template = "<!><!><!>";
 const $walks = "b%c";
-const $inputtype_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/8", ($scope) => _text($scope["#text/0"], $scope._._.input_depth), ($scope) => $scope._._, "__tests__/tags/heading.marko_2_input_depth#0:5/subscribe");
+const $inputtype_content__input_depth = /*@__PURE__*/ _closure_get("input_depth/8", ($scope) => _text($scope["#text/0"], $scope._._.input_depth), ($scope) => $scope._._, "__tests__/tags/heading.marko/subscribe/input_depth#2");
 const $inputtype_content__setup = $inputtype_content__input_depth;
-const $inputtype_content = /*@__PURE__*/ _content("__tests__/tags/heading.marko_2*content", "depth <!>", "b%", $inputtype_content__setup);
+const $inputtype_content = /*@__PURE__*/ _content("__tests__/tags/heading.marko/content#1", "depth <!>", "b%", $inputtype_content__setup);
 _content_closures_resume($inputtype_content);
 const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/2", $inputtype_content);
 const $if_content__input_type = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__dynamicTag($scope, $scope._.input_type));
-const $if_content__setup__script = _script("__tests__/tags/heading.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content__setup__script = _script("__tests__/tags/heading.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope._, +$scope._.count + 1);
 }));
 const $if_content__setup = ($scope) => {

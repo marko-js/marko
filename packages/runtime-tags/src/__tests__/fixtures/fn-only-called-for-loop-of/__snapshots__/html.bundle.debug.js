@@ -7,7 +7,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_for_of([get()], (v) => {
 		const $scope1_id = _scope_id();
 		_html(`<button class=call>call</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#0");
 		_scope($scope1_id, { v }, "__tests__/template.marko", "3:2", { v: "3:6" });
 	}, 0, $scope0_id, "#text/0", $wg__input_title, $wg__input_title, 0, 0, 1);
 	_write_if($scope0_reason, 0) && _scope($scope0_id, {}, "__tests__/template.marko", 0);

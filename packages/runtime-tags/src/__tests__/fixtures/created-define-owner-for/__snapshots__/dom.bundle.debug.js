@@ -25,7 +25,7 @@ const $List_content__walks = "b%c";
 const $List_content__template = "<!><!><!>";
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button>x</button>`)($List_content__template);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)($List_content__walks);
-const $for_content__input_w = /*@__PURE__*/ _closure_get("input_w/7", ($scope) => _text($scope["#text/1"], $scope._._.input_w), ($scope) => $scope._._, "__tests__/tags/card.marko_2_input_w#0:5/subscribe");
+const $for_content__input_w = /*@__PURE__*/ _closure_get("input_w/7", ($scope) => _text($scope["#text/1"], $scope._._.input_w), ($scope) => $scope._._, "__tests__/tags/card.marko/subscribe/input_w#2");
 const $for_content__setup = $for_content__input_w;
 const $for_content__$params = ($scope, x) => _text($scope["#text/0"], x);
 const $List_content__for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<li><!> <!></li>", "D%c%", $for_content__setup, $for_content__$params);
@@ -34,7 +34,7 @@ const $List_content__$params = ($scope, $params2) => $List_content__$temp($scope
 const $List_content__$temp = ($scope, $temp) => $List_content__items($scope, $temp.items);
 const $k = /*@__PURE__*/ _let("k/6", ($scope) => $List_content__items($scope["#childScope/0"], $scope.k));
 const $input_n = ($scope, input_n) => $k($scope, [input_n]);
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$k($scope, []);
 }));
 function $setup($scope) {

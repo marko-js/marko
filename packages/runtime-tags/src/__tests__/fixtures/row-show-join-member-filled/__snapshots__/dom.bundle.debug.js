@@ -1,11 +1,11 @@
 // template.marko
 const $template = "<!><!><!><!>";
 const $walks = "b%b%c";
-const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/6", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko_3_input_id#0:5/subscribe");
+const $try_content__input_id = /*@__PURE__*/ _closure_get("input_id/6", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko/subscribe/input_id#2");
 const $try_content__setup = $try_content__input_id;
-const $placeholder_content__input_id = /*@__PURE__*/ _closure_get("input_id/6", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko_2_input_id#0:5/subscribe");
+const $placeholder_content__input_id = /*@__PURE__*/ _closure_get("input_id/6", ($scope) => _text($scope["#text/0"], $scope._.input_id), 0, "__tests__/template.marko/subscribe/input_id#1");
 const $placeholder_content__setup = $placeholder_content__input_id;
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "loading <!>", "b%", $placeholder_content__setup);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#0", "loading <!>", "b%", $placeholder_content__setup);
 const $for_content__show = /*@__PURE__*/ _show("#div/0");
 const $for_content__input_id__OR__item_on = /*@__PURE__*/ _or(4, ($scope) => $for_content__show($scope, $scope.item_on ? $scope._.input_id : ""));
 const $for_content__input_id = /*@__PURE__*/ _for_closure("#text/0", $for_content__input_id__OR__item_on, 6);

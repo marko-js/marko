@@ -15,15 +15,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_await($scope3_id, "#text/0", resolveAfter("inner", 2), () => {
 					const $scope4_id = _scope_id();
 					_html(`<div>changes: ${_text_mark($scope4_id, "#text/1", changes, 2)}</div>${_el_mark($scope4_id, "#div/0")}`);
-					_script($scope4_id, "__tests__/template.marko_4");
-					_subscribe($changes__closures, _scope($scope4_id, {}, "__tests__/template.marko", "9:8"), "__tests__/template.marko_4_changes#0:1/subscribe");
+					_script($scope4_id, "__tests__/template.marko/effect#0");
+					_subscribe($changes__closures, _scope($scope4_id, {}, "__tests__/template.marko", "9:8"), "__tests__/template.marko/subscribe/changes#1");
 				});
 				_scope($scope3_id, { _: _scope_with_id($scope2_id) }, "__tests__/template.marko", "7:6");
 			}, () => {
 				_scope_reason();
 				const $scope6_id = _scope_id();
 				_html("loading inner...");
-			}, void 0, "__tests__/template.marko_6*content");
+			}, void 0, "__tests__/template.marko/content#3");
 			_scope($scope2_id, {}, "__tests__/template.marko", "6:4");
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:2");
@@ -31,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope5_id = _scope_id();
 		_html("loading outer...");
-	}, void 0, "__tests__/template.marko_5*content");
+	}, void 0, "__tests__/template.marko/content#2");
 	_scope($scope0_id, {
 		changes,
 		"ClosureScopes:changes/2": $changes__closures

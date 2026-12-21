@@ -2,7 +2,7 @@
 const $template$1 = "<button class=call>call</button><pre></pre>";
 const $walks$1 = " b b";
 const $setup$1 = ($_) => {};
-const $input_fn__script = _script("__tests__/tags/reader.marko_0_input_fn#4", ($scope) => {
+const $input_fn__script = _script("__tests__/tags/reader.marko/effect/input_fn#0", ($scope) => {
 	{
 		const el = _debug_el_read($scope["#pre/1"]);
 		el.textContent += el.fn === $scope.input_fn ? "same;" : "new;";
@@ -29,5 +29,5 @@ const $input = ($scope, input) => {
 const $fn = ($scope) => () => {
 	document.getElementById("out").textContent = "v:" + $scope.input_title;
 };
-_resumed["__tests__/template.marko_0/fn"] = $fn;
+_resumed["__tests__/template.marko/fn/$fn#0"] = $fn;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

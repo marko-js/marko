@@ -7,14 +7,14 @@ function num(v) {
 const $input_countChange__OR__input_count = /*@__PURE__*/ _or(5, ($scope) => _attr_input_value($scope, "#input/0", $scope.count, $scope.$countChange && $valueChange($scope)));
 const $countChange2 = /*@__PURE__*/ _const("$countChange", $input_countChange__OR__input_count);
 const $count = /*@__PURE__*/ _const("count", $input_countChange__OR__input_count);
-const $setup__script = _script("__tests__/tags/my-input.marko_0", ($scope) => _attr_input_value_script($scope, "#input/0"));
+const $setup__script = _script("__tests__/tags/my-input.marko/effect#1", ($scope) => _attr_input_value_script($scope, "#input/0"));
 const $setup$1 = $setup__script;
 const $input = ($scope, input) => {
 	$countChange2($scope, input.countChange);
 	$count($scope, input.count);
 };
 const $valueChange = ($scope) => ($next) => $scope.$countChange(num($next));
-_resumed["__tests__/tags/my-input.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/tags/my-input.marko/fn/$valueChange#0"] = $valueChange;
 var my_input_default = /*@__PURE__*/ _template("__tests__/tags/my-input.marko", $template$1, " b", $setup$1, $input);
 
 // template.marko
@@ -31,5 +31,5 @@ function $setup($scope) {
 	$value($scope, 0);
 }
 const $countChange = ($scope) => (_new_value) => $value($scope, _new_value);
-_resumed["__tests__/template.marko_0/countChange"] = $countChange;
+_resumed["__tests__/template.marko/fn/$countChange#0"] = $countChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

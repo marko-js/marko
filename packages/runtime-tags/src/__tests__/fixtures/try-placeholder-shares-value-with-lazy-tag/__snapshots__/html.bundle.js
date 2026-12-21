@@ -30,10 +30,10 @@ var template_default = _template("b", (input) => {
 		$Child_withLoadAssets({ shared });
 		let count = 0;
 		_html(`<button class=placeholder>${_text_mark($scope2_id, "d", count)}</button>${_el_mark($scope2_id, "c")}`);
-		_script($scope2_id, "b0");
+		_script($scope2_id, "b1");
 		_scope($scope2_id, {
 			e: shared,
 			f: count
 		});
-	}, void 0, "b1");
+	}, void 0, "b0");
 }, 1);

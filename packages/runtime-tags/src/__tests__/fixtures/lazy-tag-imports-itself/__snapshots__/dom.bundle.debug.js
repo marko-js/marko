@@ -19,7 +19,7 @@ const $if_content__setup = ($scope) => {
 	$load_Self_setup($scope, $scope["#childScope/1"], $scope["#text/0"]);
 };
 const $n = /*@__PURE__*/ _let("n/7", ($scope) => _text($scope["#text/2"], $scope.n));
-const $setup__script = _script("__tests__/under.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/under.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

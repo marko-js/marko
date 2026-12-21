@@ -15,8 +15,8 @@ var template_default = _template("a", (input) => {
 			})() : value, 2)}`);
 			_scope($scope4_id, {});
 		});
-		_script($scope1_id, "a0", 0);
-		_subscribe($clickCount__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", 0);
+		_script($scope1_id, "a1", 0);
+		_subscribe($clickCount__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", 0);
 		_resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
@@ -27,8 +27,8 @@ var template_default = _template("a", (input) => {
 		const $scope3_id = _scope_id();
 		_html(_text_mark($scope3_id, "a", err, _write_guard($scope3_reason, 0) * 2));
 		_write_if($scope3_reason, 0) && _scope($scope3_id, {});
-	}, "a2", "a3");
-	_script($scope0_id, "a4");
+	}, "a3", "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: clickCount,
 		e: $clickCount__closures

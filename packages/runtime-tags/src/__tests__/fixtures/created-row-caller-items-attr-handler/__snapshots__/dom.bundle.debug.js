@@ -4,7 +4,7 @@ const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
 const $for_content__input_path__OR__item_href = /*@__PURE__*/ _or(5, ($scope) => _attr_class_item($scope["#a/0"], "active", $scope.item_href === $scope._.input_path));
 const $for_content__input_path = /*@__PURE__*/ _for_closure("#text/0", $for_content__input_path__OR__item_href, 5);
-const $for_content__setup__script = _script("__tests__/tags/navlist.marko_1", ($scope) => _on($scope["#a/0"], "click", function(e) {
+const $for_content__setup__script = _script("__tests__/tags/navlist.marko/effect#0", ($scope) => _on($scope["#a/0"], "click", function(e) {
 	e.preventDefault();
 	e.target.textContent += $scope.item_href;
 }));
@@ -39,7 +39,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if_content__items = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_items($scope["#childScope/0"], $scope._.items));
 const $items = /*@__PURE__*/ _let("items/6", $if_content__items);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$items($scope, $scope.items.concat({
 		href: "/b",
 		label: "B"

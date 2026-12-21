@@ -21,7 +21,7 @@ const $graph_byId = /*@__PURE__*/ _const("graph_byId");
 const $graph_current = /*@__PURE__*/ _const("graph_current");
 const $graph_all = /*@__PURE__*/ _const("graph_all");
 const $result = /*@__PURE__*/ _let("result/6", ($scope) => _text($scope["#text/1"], $scope.result));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$result($scope, [
 		$scope.graph_byId.get(1) === $scope.graph_current,
 		$scope.graph_byId.get(2) === $scope.graph_current.next,

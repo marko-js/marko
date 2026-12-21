@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Once = { content: _content("__tests__/template.marko_1*content", ({ value }) => {
+	const Once = { content: _content("__tests__/template.marko/content#8", ({ value }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		let call = 1;
@@ -11,7 +11,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				call--;
 				value();
 			}
-		}, "__tests__/template.marko_1/_return", $scope1_id);
+		}, "__tests__/template.marko/fn/$_return#0", $scope1_id);
 		_scope($scope1_id, {
 			value,
 			call
@@ -26,10 +26,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	let onClickOnce = Once.content({ value: _resume_scoped(function() {
 		clickOnceCount++;
-	}, "__tests__/template.marko_0/onClickOnce", $scope0_id) });
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_onClickOnce#9/var");
+	}, "__tests__/template.marko/fn/$onClickOnce#1", $scope0_id) });
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/onClickOnce#4");
 	_html(`<button class=once>${_text_mark($scope0_id, "#text/3", clickOnceCount)}</button>${_el_mark($scope0_id, "#button/2")}`);
-	const Twice = { content: _content("__tests__/template.marko_2*content", ({ value }) => {
+	const Twice = { content: _content("__tests__/template.marko/content#9", ({ value }) => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		let call = 2;
@@ -38,7 +38,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				call--;
 				value();
 			}
-		}, "__tests__/template.marko_2/_return2", $scope2_id);
+		}, "__tests__/template.marko/fn/$_return2#2", $scope2_id);
 		_scope($scope2_id, {
 			value,
 			call
@@ -53,11 +53,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope2 = _peek_scope_id();
 	let onClickTwice = Twice.content({ value: _resume_scoped(function() {
 		clickTwiceCount++;
-	}, "__tests__/template.marko_0/onClickTwice", $scope0_id) });
-	_var($scope0_id, "#scopeOffset/5", $childScope2, "__tests__/template.marko_0_onClickTwice#11/var");
+	}, "__tests__/template.marko/fn/$onClickTwice#3", $scope0_id) });
+	_var($scope0_id, "#scopeOffset/5", $childScope2, "__tests__/template.marko/var/onClickTwice#5");
 	_html(`<button class=twice>${_text_mark($scope0_id, "#text/7", clickTwiceCount)}</button>${_el_mark($scope0_id, "#button/6")}`);
-	_script($scope0_id, "__tests__/template.marko_0_onClickTwice#11");
-	_script($scope0_id, "__tests__/template.marko_0_onClickOnce#9");
+	_script($scope0_id, "__tests__/template.marko/effect/onClickTwice#6");
+	_script($scope0_id, "__tests__/template.marko/effect/onClickOnce#7");
 	_scope($scope0_id, {
 		clickOnceCount,
 		onClickOnce,

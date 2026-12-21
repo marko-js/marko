@@ -10,8 +10,8 @@
     },
     "child.mjs": {
       "total": {
-        "min": 1207,
-        "brotli": 671
+        "min": 1185,
+        "brotli": 664
       },
       "files": {
         "tags/log-effect.marko": 121,

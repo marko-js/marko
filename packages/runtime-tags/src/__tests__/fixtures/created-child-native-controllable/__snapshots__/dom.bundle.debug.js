@@ -14,7 +14,7 @@ const $walks$1 = " b";
 const $input_value__OR__input_valueChange = /*@__PURE__*/ _or(5, ($scope) => _attr_input_value($scope, "#input/0", $scope.input_value, $scope.input_valueChange));
 const $input_value = /*@__PURE__*/ _const("input_value", $input_value__OR__input_valueChange);
 const $input_valueChange = /*@__PURE__*/ _const("input_valueChange", $input_value__OR__input_valueChange);
-const $setup__script = _script("__tests__/tags/field.marko_0", ($scope) => _attr_input_value_script($scope, "#input/0"));
+const $setup__script = _script("__tests__/tags/field.marko/effect#0", ($scope) => _attr_input_value_script($scope, "#input/0"));
 const $setup$1 = $setup__script;
 const $input = ($scope, input) => {
 	$input_value($scope, input.value);
@@ -35,5 +35,5 @@ function $setup($scope) {
 	$text($scope, "a");
 }
 const $valueChange = ($scope) => (_new_text) => $text($scope, _new_text);
-_resumed["__tests__/tags/page-b.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/tags/page-b.marko/fn/$valueChange#0"] = $valueChange;
 var page_b_default = /*@__PURE__*/ _template("__tests__/tags/page-b.marko", $template, $walks, $setup);

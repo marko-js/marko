@@ -30,7 +30,7 @@ const $if_content__x = /*@__PURE__*/ _let("x/3", ($scope) => {
 	$if_content__y($scope, $scope.x);
 	$if_content__input_a__OR__x($scope);
 });
-const $if_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $if_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$if_content__x($scope, 2);
 }));
 const $if_content__setup = ($scope) => {

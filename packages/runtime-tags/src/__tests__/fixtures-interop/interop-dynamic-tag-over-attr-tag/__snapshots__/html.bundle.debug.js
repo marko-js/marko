@@ -3,7 +3,7 @@ var import_html = require_html();
 var tags_inner_default = _template("__tests__/components/tags-inner.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	_dynamic_tag($scope0_id, "#text/0", input.item, {}, _content_resume("__tests__/components/tags-inner.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/0", input.item, {}, _content_resume("__tests__/components/tags-inner.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("<i>body</i>");
@@ -16,11 +16,11 @@ var tags_outer_default = _template("__tests__/components/tags-outer.marko", (inp
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0), $wi__input_label = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_label__closures = new Set();
-	tags_inner_default({ item: attrTag({ content: _content("__tests__/components/tags-outer.marko_1*content", () => {
+	tags_inner_default({ item: attrTag({ content: _content("__tests__/components/tags-outer.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<b id=item>${_text_mark($scope1_id, "#text/0", input.label, $wg__input_label)}</b>`);
-		$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/components/tags-outer.marko", "3:4"), "__tests__/components/tags-outer.marko_1_input_label#0:4/subscribe", $wg__input_label);
+		$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/components/tags-outer.marko", "3:4"), "__tests__/components/tags-outer.marko/subscribe/input_label#1", $wg__input_label);
 	}, $scope0_id) }) });
 	tags_inner_default({ item: attrTag({}) });
 	$wi__input_label && _scope($scope0_id, { "ClosureScopes:input_label/5": $input_label__closures }, "__tests__/components/tags-outer.marko", 0);

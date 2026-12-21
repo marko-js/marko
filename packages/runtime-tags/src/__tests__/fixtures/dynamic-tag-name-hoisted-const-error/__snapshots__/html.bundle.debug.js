@@ -2,8 +2,8 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const $Tag_getter = _hoist($scope0_id, "__tests__/template.marko_0_Tag#4/hoist");
-	_dynamic_tag($scope0_id, "#text/0", input.show ? $Tag_getter : "div", {}, _content_resume("__tests__/template.marko_1*content", () => {
+	const $Tag_getter = _hoist($scope0_id, "__tests__/template.marko/getter/Tag#0");
+	_dynamic_tag($scope0_id, "#text/0", input.show ? $Tag_getter : "div", {}, _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("body");

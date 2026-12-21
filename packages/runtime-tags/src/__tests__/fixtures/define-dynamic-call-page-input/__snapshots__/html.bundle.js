@@ -3,7 +3,7 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_other = _write_if($scope0_reason, 5);
 	const $scope0_id = _scope_id();
 	let open = false;
-	const Panel = { content: _content_resume("a0", ({ isOpen, label }) => {
+	const Panel = { content: _content_resume("a1", ({ isOpen, label }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_if(() => {
@@ -16,7 +16,7 @@ var template_default = _template("a", (input) => {
 		}, $scope1_id, "a", _write_guard($scope1_reason, 0), _write_guard($scope1_reason, 1), 0, 0, 1);
 		_write_if($scope1_reason, 1) && _scope($scope1_id, { e: label });
 	}, $scope0_id) };
-	const Other = { content: _content_resume("a1", ({ label }) => {
+	const Other = { content: _content_resume("a2", ({ label }) => {
 		const $scope3_id = _scope_id();
 		const $scope3_reason = _scope_reason();
 		_html(`<i>${_text_mark($scope3_id, "a", label, _write_guard($scope3_reason, 0))}</i>`);
@@ -34,7 +34,7 @@ var template_default = _template("a", (input) => {
 		label: input.label + "!"
 	}, 0, 0, _write_guard($scope0_reason, 3));
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "c")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: _write_if($scope0_reason, 2) && input.label,
 		h: _write_if($scope0_reason, 0) && input.show,

@@ -14,9 +14,9 @@ const $template$1 = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$2);
 const $walks$1 = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c");
 const $setup$1 = ($_) => {};
 const $item_content__if = /*@__PURE__*/ _if("#text/0", "<span>shown</span>");
-const $item_content__input_show = /*@__PURE__*/ _closure_get("input_show/5", ($scope) => $item_content__if($scope, $scope._.input_show ? 0 : 1), 0, "__tests__/tags/child.marko_1_input_show#0:4/subscribe");
+const $item_content__input_show = /*@__PURE__*/ _closure_get("input_show/5", ($scope) => $item_content__if($scope, $scope._.input_show ? 0 : 1), 0, "__tests__/tags/child.marko/subscribe/input_show#1");
 const $item_content__setup = $item_content__input_show;
-const $item_content = /*@__PURE__*/ _content("__tests__/tags/child.marko_1*content", "<!><!><!>", "b%", $item_content__setup);
+const $item_content = /*@__PURE__*/ _content("__tests__/tags/child.marko/content#0", "<!><!><!>", "b%", $item_content__setup);
 const $input_items = /*@__PURE__*/ _const("input_items", ($scope) => {
 	let $item;
 	forOf($scope.input_items, (item) => $item = attrTags($item, { content: $item_content($scope) }));
@@ -34,7 +34,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 const $template = /*@__PURE__*/ ((_w0) => `<button id=add>add</button>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)($walks$1);
 const $items = /*@__PURE__*/ _let("items/2", ($scope) => $input_items($scope["#childScope/1"], $scope.items));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, [...$scope.items, $scope.items.length + 1]);
 }));
 function $setup($scope) {

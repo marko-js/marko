@@ -36,7 +36,7 @@ const $items = /*@__PURE__*/ _let(3, ($scope) => {
 	forOf($scope.d, (item) => $item = attrTags($item, { content: $item_content($scope, { 3: item }) }));
 	$input_item($scope.b, $item);
 });
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$items($scope, $scope.d.map((it) => ({
 		text: it.text + "!",
 		title: it.title + "!"

@@ -14,7 +14,7 @@ const $input_value = /*@__PURE__*/ _const("input_value", ($scope) => {
 	$input_value__OR__input_valueChange($scope);
 });
 const $input_valueChange = /*@__PURE__*/ _const("input_valueChange", $input_value__OR__input_valueChange);
-const $setup__script = _script("__tests__/tags/child.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/tags/child.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$state($scope, +$scope.state + 1);
 	});
@@ -49,5 +49,5 @@ function $setup($scope) {
 	$source($scope, 1);
 }
 const $valueChange = ($scope) => (_new_source) => $source($scope, _new_source);
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

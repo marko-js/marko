@@ -33,7 +33,7 @@ var template_default = _template("a", (input) => {
 	let mode = 0;
 	_html(`<button id=add>add</button>${_el_mark($scope0_id, "a")}<button id=mode>mode</button>${_el_mark($scope0_id, "b")}`);
 	let $item;
-	forUntil(3, 0, 1, (i) => $item = attrTags($item, { content: _content("a0", () => {
+	forUntil(3, 0, 1, (i) => $item = attrTags($item, { content: _content("a1", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`static ${_text_mark($scope1_id, "a", i, _write_guard($scope1_reason, 0) * 2)}`);
@@ -42,7 +42,7 @@ var template_default = _template("a", (input) => {
 	list_default({ item: $item });
 	_set_scope_reason(2);
 	let $item2;
-	forUntil(count, 0, 1, (i) => $item2 = attrTags($item2, { content: _content("a1", () => {
+	forUntil(count, 0, 1, (i) => $item2 = attrTags($item2, { content: _content("a2", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`if ${_text_mark($scope2_id, "a", i, _write_guard($scope2_reason, 0) * 2)}`);
@@ -61,7 +61,7 @@ var template_default = _template("a", (input) => {
 	_set_scope_reason(2);
 	let $item5;
 	forUntil(count, 0, 1, (j) => {
-		if (j % 2 === 0) $item5 = attrTags($item5, { content: _content("a4", () => {
+		if (j % 2 === 0) $item5 = attrTags($item5, { content: _content("a5", () => {
 			const $scope5_reason = _scope_reason();
 			const $scope5_id = _scope_id();
 			_html(`for-if ${_text_mark($scope5_id, "a", j, _write_guard($scope5_reason, 0) * 2)}`);
@@ -79,7 +79,7 @@ var template_default = _template("a", (input) => {
 		label: $label,
 		item: $item6
 	});
-	_script($scope0_id, "a6");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		i: count,
 		j: mode,

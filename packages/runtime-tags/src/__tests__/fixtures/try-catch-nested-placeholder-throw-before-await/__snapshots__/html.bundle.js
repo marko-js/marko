@@ -18,7 +18,7 @@ var template_default = _template("a", (input) => {
 			_html(`inner loading ${_escape((() => {
 				throw new Error("inner placeholder");
 			})())}`);
-		}, void 0, "a0");
+		}, void 0, "a2");
 		_await($scope1_id, "b", resolveAfter("outer", 2), (y) => {
 			_scope_id();
 			_html(`<div>${_escape(y)}</div>`);
@@ -32,5 +32,5 @@ var template_default = _template("a", (input) => {
 		const $scope3_id = _scope_id();
 		_html(`caught ${_text_mark($scope3_id, "a", err.message, _write_guard($scope3_reason, 0) * 2)}`);
 		_write_if($scope3_reason, 0) && _scope($scope3_id, {});
-	}, "a1", "a2");
+	}, "a0", "a1");
 }, 1);

@@ -2,7 +2,7 @@
 var make_default = _template("__tests__/tags/make.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $return = _resume_scoped(() => input.v, "__tests__/tags/make.marko_0/_return", $scope0_id);
+	const $return = _resume_scoped(() => input.v, "__tests__/tags/make.marko/fn/$_return#0", $scope0_id);
 	_scope($scope0_id, { input_v: input.v }, "__tests__/tags/make.marko", 0, { input_v: ["input.v"] });
 	return $return;
 });
@@ -12,7 +12,7 @@ var reader_default = _template("__tests__/tags/reader.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<p></p>${_el_mark($scope0_id, "#p/0")}`);
-	_script($scope0_id, "__tests__/tags/reader.marko_0_input#2");
+	_script($scope0_id, "__tests__/tags/reader.marko/effect/input#0");
 	_scope($scope0_id, { input }, "__tests__/tags/reader.marko", 0, { input: 0 });
 });
 
@@ -31,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $childScope = _peek_scope_id();
 	let fn = make_default({ v: input.v });
-	$wi__input_v && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_fn#6/var");
+	$wi__input_v && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/fn#0");
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1);
 	const $childScope2 = _peek_scope_id();
 	middle_default({ fn });

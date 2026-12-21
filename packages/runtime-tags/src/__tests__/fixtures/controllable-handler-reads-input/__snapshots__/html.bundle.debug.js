@@ -5,7 +5,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let count = 0;
 	_html(`<p>${_text_mark($scope0_id, "#text/0", input.label, $wg__input_label)}</p><input${_attr_input_value($scope0_id, "#input/1", input.label, _resume_scoped(function(v) {
 		console.log(v + ":" + input.label);
-	}, "__tests__/template.marko_0/valueChange", $scope0_id))}>${_el_mark($scope0_id, "#input/1")}`);
+	}, "__tests__/template.marko/fn/$valueChange#0", $scope0_id))}>${_el_mark($scope0_id, "#input/1")}`);
 	_if(() => {
 		if (count) {
 			const $scope1_id = _scope_id();
@@ -15,7 +15,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/2", 1, 1, 0, 0, 1);
 	_html(`<button>${_text_mark($scope0_id, "#text/4", count)}</button>${_el_mark($scope0_id, "#button/3")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		input_label: input.label,
 		count

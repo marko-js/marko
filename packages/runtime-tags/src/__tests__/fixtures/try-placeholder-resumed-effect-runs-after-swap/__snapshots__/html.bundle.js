@@ -8,7 +8,7 @@ var template_default = _template("a", (input) => {
 		_await($scope1_id, "a", resolveAfter("a", 1), (a) => {
 			const $scope3_id = _scope_id();
 			_html(`<span>${_escape(a)}</span>${_el_mark($scope3_id, "a")}`);
-			_script($scope3_id, "a0");
+			_script($scope3_id, "a1");
 			_scope($scope3_id, {});
 		});
 		_await($scope1_id, "b", resolveAfter("b", 3), (b) => {
@@ -19,7 +19,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a1");
+	}, void 0, "a0");
 	_await($scope0_id, "b", resolveAfter("c", 2), (c) => {
 		_scope_id();
 		_html(`<p>${_escape(c)}</p>`);

@@ -9,7 +9,7 @@ var card_default = _template("b", (input) => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_if(() => {}, $scope3_id, "a");
-		_subscribe($fail__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }), "b1");
+		_subscribe($fail__closures, _scope($scope3_id, { _: _scope_with_id($scope0_id) }), "b3");
 	}, void 0, (err) => {
 		const $scope1_reason = _scope_reason(), $wg__err = _write_guard($scope1_reason, 0);
 		const $scope1_id = _scope_id();
@@ -18,13 +18,13 @@ var card_default = _template("b", (input) => {
 			if (err) {
 				const $scope2_id = _scope_id();
 				_dynamic_tag($scope2_id, "a", input.content, {}, 0, 0, $wg__input_content);
-				_subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", $wg__input_content);
+				_subscribe($wi__input_content && $input_content__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b2", $wg__input_content);
 				return 0;
 			}
 		}, $scope1_id, "b", $wg__err, $wg__err);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
-	}, 0, "b2");
-	_script($scope0_id, "b3");
+	}, 0, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		e: input.content,
 		g: $wi__input_content && $input_content__closures,

@@ -10,11 +10,11 @@ _resumed.b0 = $_return;
 
 // template.marko
 _dynamic_tag_var_resume(0);
-const $for_content__setup__script = _script("a2", ($scope) => _on($scope.c, "click", function() {
+const $for_content__setup__script = _script("a3", ($scope) => _on($scope.c, "click", function() {
 	$scope.e.set($scope.e.n + 1);
 }));
-const $for_content__row = _var_resume("a1", /*@__PURE__*/ _const(4, ($scope) => _text($scope.d, $scope.e?.n)));
-const $setup__script = _script("a3", ($scope) => _on($scope.c, "click", function() {
+const $for_content__row = _var_resume("a2", /*@__PURE__*/ _const(4, ($scope) => _text($scope.d, $scope.e?.n)));
+const $setup__script = _script("a1", ($scope) => _on($scope.c, "click", function() {
 	$scope.g.set($scope.g.n + 1);
 }));
 const $v = _var_resume("a0", /*@__PURE__*/ _const(6, ($scope) => _text($scope.d, $scope.g?.n)));

@@ -16,7 +16,7 @@ var list_default = _template("__tests__/tags/list.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/list.marko_0");
+	_script($scope0_id, "__tests__/tags/list.marko/effect#0");
 	_scope($scope0_id, { input_item: input.item }, "__tests__/tags/list.marko", 0, { input_item: ["input.item"] });
 });
 
@@ -27,7 +27,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let picked = null;
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1);
 	let $item;
-	forOf(input.items, (item) => $item = attrTags($item, { content: _content_resume("__tests__/template.marko_2*content", () => {
+	forOf(input.items, (item) => $item = attrTags($item, { content: _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`<span>${_text_mark($scope2_id, "#text/0", JSON.stringify(item), _write_guard($scope2_reason, 0))}</span>`);
@@ -38,7 +38,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_await($scope0_id, "#text/1", resolveAfter(input.items[1]), (v) => {
 		const $scope1_id = _scope_id();
 		_html(`<button id=pick>pick</button>${_el_mark($scope1_id, "#button/0")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#0");
 		_scope($scope1_id, { v }, "__tests__/template.marko", "10:2", { v: "10:8" });
 	});
 	_html(`<div>${_text_mark($scope0_id, "#text/2", picked && picked.text)}</div>`);

@@ -10,7 +10,7 @@ const $card_content__setup = ($scope) => {
 	_text($scope["#text/2"], $scope._["#LoopKey"]);
 	$card_content__uid($scope, _id($scope));
 };
-const $card_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "<input><label> </label>", " b D ", $card_content__setup);
+const $card_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<input><label> </label>", " b D ", $card_content__setup);
 const $for_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $card_content($scope));
@@ -27,7 +27,7 @@ const $own = ($scope, own) => {
 	_attr($scope["#input/0"], "id", own);
 	_attr($scope["#label/1"], "for", own);
 };
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$c($scope, undefined);
 }));
 function $setup($scope) {

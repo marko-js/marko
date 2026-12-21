@@ -5,16 +5,16 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	const $input_w__closures = new Set();
 	const $k__closures = new Set();
 	let k = input.n;
-	const Panel = { content: _content("__tests__/tags/card.marko_1*content", () => {
+	const Panel = { content: _content("__tests__/tags/card.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
-		_script($scope1_id, "__tests__/tags/card.marko_1_input_w#0:5_k#0:6", 0);
-		_subscribe($k__closures, _subscribe($wi__input_w && $input_w__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/card.marko", "2:2"), "__tests__/tags/card.marko_1_input_w#0:5/subscribe", 0), "__tests__/tags/card.marko_1_k#0:6/subscribe", 0);
+		_script($scope1_id, "__tests__/tags/card.marko/effect/input_w+k#2", 0);
+		_subscribe($k__closures, _subscribe($wi__input_w && $input_w__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/card.marko", "2:2"), "__tests__/tags/card.marko/subscribe/input_w#3", 0), "__tests__/tags/card.marko/subscribe/k#4", 0);
 		_resume_branch($scope1_id);
 	}, $scope0_id) };
 	Panel.content({});
 	_html(`<button>x</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		input_w: input.w,
 		k,

@@ -33,26 +33,26 @@ var template_default = _template("a", (input) => {
 								_scope_reason();
 								_scope_id();
 								_html("LOADING B2");
-							}, void 0, "a0");
+							}, void 0, "a3");
 							_html("</div>");
 						}, 0);
 					}, () => {
 						_scope_reason();
 						_scope_id();
 						_html("LOADING B1");
-					}, void 0, "a1");
+					}, void 0, "a2");
 					_html("</div>");
 				}, 0);
 			}, () => {
 				_scope_reason();
 				_scope_id();
 				_html("LOADING A2");
-			}, void 0, "a2");
+			}, void 0, "a1");
 			_html("</div>");
 		}, 0);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("LOADING A1");
-	}, void 0, "a3");
+	}, void 0, "a0");
 }, 1);

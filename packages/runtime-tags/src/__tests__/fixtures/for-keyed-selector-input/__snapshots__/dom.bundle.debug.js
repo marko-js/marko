@@ -10,7 +10,7 @@ const $for_content__setup = ($scope) => {
 const $for_content__enabled = /*@__PURE__*/ _for_closure("#ul/1", $for_content__input_selected__OR__enabled, 8);
 const $for_content__$params = ($scope, row) => _text($scope["#text/1"], row?.label);
 const $enabled = /*@__PURE__*/ _let("enabled/6", $for_content__enabled);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$enabled($scope, !$scope.enabled);
 }));
 function $setup($scope) {

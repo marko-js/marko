@@ -33,26 +33,26 @@ var template_default = _template("__tests__/template.marko", (input) => {
 								_scope_reason();
 								const $scope11_id = _scope_id();
 								_html("LOADING B2");
-							}, void 0, "__tests__/template.marko_11*content");
+							}, void 0, "__tests__/template.marko/content#3");
 							_html("</div>");
 						}, 0);
 					}, () => {
 						_scope_reason();
 						const $scope10_id = _scope_id();
 						_html("LOADING B1");
-					}, void 0, "__tests__/template.marko_10*content");
+					}, void 0, "__tests__/template.marko/content#2");
 					_html("</div>");
 				}, 0);
 			}, () => {
 				_scope_reason();
 				const $scope5_id = _scope_id();
 				_html("LOADING A2");
-			}, void 0, "__tests__/template.marko_5*content");
+			}, void 0, "__tests__/template.marko/content#1");
 			_html("</div>");
 		}, 0);
 	}, () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html("LOADING A1");
-	}, void 0, "__tests__/template.marko_4*content");
+	}, void 0, "__tests__/template.marko/content#0");
 }, 1);

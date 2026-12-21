@@ -23,5 +23,5 @@ const $input = ($scope, input) => {
 	$input_label($scope, input.label);
 };
 const $fn = ($scope) => (v) => $scope.input_prefix + v;
-_resumed["__tests__/template.marko_0/fn"] = $fn;
+_resumed["__tests__/template.marko/fn/$fn#0"] = $fn;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, 0, $input);

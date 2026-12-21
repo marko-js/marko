@@ -7,7 +7,7 @@ const $input_button_id = ($scope, button_id) => {
 	_text($scope["#text/0"], button_id);
 	$if($scope, button_id ? 0 : 1);
 };
-const $rest__script = _script("__tests__/template.marko_0_rest#9", ($scope) => _attrs_script($scope, "#span/2"));
+const $rest__script = _script("__tests__/template.marko/effect/rest#0", ($scope) => _attrs_script($scope, "#span/2"));
 const $rest = /*@__PURE__*/ _const("rest", ($scope) => {
 	_attrs($scope, "#span/2", $scope.rest);
 	$rest__script($scope);

@@ -15,7 +15,7 @@ var template_default = _template("a", (input) => {
 	const $wrap_content__subscribers = /* @__PURE__ */ new Set();
 	const $input_a__closures = /* @__PURE__ */ new Set();
 	const $input_b__closures = /* @__PURE__ */ new Set();
-	wrap_default({ content: _content("a2", () => {
+	wrap_default({ content: _content("a1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_if(() => {
@@ -34,10 +34,10 @@ var template_default = _template("a", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "b", 1, $wg__input_b, 0, 0, 1);
-		_subscribe($wi__input_b && $input_b__closures, _subscribe($wi__input_a && $input_a__closures, _subscribe($wrap_content__subscribers, _scope($scope1_id, { _: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id) })), "a0", $wg__input_a || $wg__input_b), "a1", $wg__input_a || $wg__input_b);
+		_subscribe($wi__input_b && $input_b__closures, _subscribe($wi__input_a && $input_a__closures, _subscribe($wrap_content__subscribers, _scope($scope1_id, { _: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id) })), "a2", $wg__input_a || $wg__input_b), "a3", $wg__input_a || $wg__input_b);
 	}, $scope0_id) });
 	_html(`<button>set</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		B1: $wrap_content__subscribers,
 		g: $wi__input_a && $input_a__closures,

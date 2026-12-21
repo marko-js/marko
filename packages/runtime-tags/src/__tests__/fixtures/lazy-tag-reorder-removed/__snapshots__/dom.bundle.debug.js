@@ -4,7 +4,7 @@ const $walks = " D%c%l";
 const $shared = /*@__PURE__*/ _let("shared/7");
 const $input_shared = $shared;
 const $count = /*@__PURE__*/ _let("count/8", ($scope) => _text($scope["#text/2"], $scope.count));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, $scope.count + $scope.shared[$scope.input_label]);
 }));
 function $setup($scope) {
@@ -28,7 +28,7 @@ let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.mark
 let $load_Child_tag_input_label = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_label.mjs"));
 let $load_Child_tag_input_shared = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_shared.mjs"));
 const $await_content2__$params = ($scope, value) => _text($scope["#text/0"], value);
-const $placeholder_content = _content_resume("__tests__/template.marko_4*content", "loading");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#2", "loading");
 const $await_content__shared = /*@__PURE__*/ _closure_get("shared/9", ($scope) => $load_Child_tag_input_shared($scope["#childScope/1"], $scope._.shared));
 const $await_content__setup = ($scope) => {
 	$await_content__shared($scope);
@@ -45,7 +45,7 @@ const $try_content__setup = ($scope) => {
 };
 const $await_content2 = /*@__PURE__*/ _await_content("#text/2", " ", " ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/2", $await_content2__$params);
-const $try_content__tick = /*@__PURE__*/ _closure_get("tick/10", ($scope) => $try_content__await_promise($scope, $scope._._.tick ? new Promise(() => {}) : resolveAfter("done", 2)), ($scope) => $scope._._, "__tests__/template.marko_2_tick#0:7/subscribe");
+const $try_content__tick = /*@__PURE__*/ _closure_get("tick/10", ($scope) => $try_content__await_promise($scope, $scope._._.tick ? new Promise(() => {}) : resolveAfter("done", 2)), ($scope) => $scope._._, "__tests__/template.marko/subscribe/tick#1");
 const $if_content__try = /*@__PURE__*/ _try("#text/0", "<!><!><!><!>", "b%/&b%", $try_content__setup, $placeholder_content);
 const $if_content__setup = $if_content__try;
 const $shared = /*@__PURE__*/ _const("shared");
@@ -55,7 +55,7 @@ const $if = /*@__PURE__*/ _if("#text/4", "<!><!><!>", "b%", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/8", ($scope) => $if($scope, $scope.show ? 0 : 1));
 const $await_content = /*@__PURE__*/ _await_content("#text/5", "<!><!><!>", "b%/&", $await_content__setup);
 const $await_promise = /*@__PURE__*/ _await_promise("#text/5", $await_content__$params);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/2"], "click", function() {
 		$tick($scope, +$scope.tick + 1);
 	});

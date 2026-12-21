@@ -16,7 +16,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html("inner loading");
-		}, void 0, "__tests__/template.marko_4*content");
+		}, void 0, "__tests__/template.marko/content#1");
 		_await($scope1_id, "#text/1", resolveAfter("outer", 2), (y) => {
 			const $scope6_id = _scope_id();
 			_html(`<div>${_escape(y)}</div>`);
@@ -25,5 +25,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("outer loading");
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#0");
 }, 1);

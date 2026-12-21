@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<div><!><!></div><!>";
 const $walks = "D%b%l%b";
-const $y_getter = _hoist_resume("__tests__/template.marko_0_y#4/hoist", "y");
+const $y_getter = _hoist_resume("__tests__/template.marko/getter/y#0", "y");
 const $y2 = /*@__PURE__*/ _const("y", ($scope) => {
 	_text($scope["#text/1"], $scope.y());
 	_debug_assert_hoist($scope.y);
@@ -14,5 +14,5 @@ function $setup($scope) {
 function $y() {
 	return 1;
 }
-_resumed["__tests__/template.marko_0/y"] = $y;
+_resumed["__tests__/template.marko/fn/$y#1"] = $y;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

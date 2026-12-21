@@ -13,15 +13,15 @@ var template_default = _template("a", (input) => {
 		_subscribe($count__closures, _subscribe($wi__input_message && $input_message__closures, _scope($scope2_id, {
 			_: _scope_with_id($scope0_id),
 			Ch: $wi__input_message && 1
-		}), "a1"), "a2");
+		}), "a3"), "a4");
 	}, void 0, (err) => {
 		const $scope1_reason = _scope_reason(), $wg__err_message = _write_guard($scope1_reason, 0);
 		const $scope1_id = _scope_id();
 		_html(`<b>${_text_mark($scope1_id, "a", err.message, $wg__err_message)} ${_text_mark($scope1_id, "b", input.message, $wg__input_message * 2)}</b>`);
-		_subscribe($wi__input_message && $input_message__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0", $wg__input_message || $wg__err_message);
-	}, 0, "a3");
+		_subscribe($wi__input_message && $input_message__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_message || $wg__err_message);
+	}, 0, "a1");
 	_html(`<button>${_text_mark($scope0_id, "c", count)}</button>${_el_mark($scope0_id, "b")}</main>`);
-	_script($scope0_id, "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: input.message,
 		g: count,

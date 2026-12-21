@@ -2,7 +2,7 @@
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const fmt = _resume_scoped(() => input.a + ":" + input.b, "__tests__/template.marko_0/fmt", $scope0_id);
+	const fmt = _resume_scoped(() => input.a + ":" + input.b, "__tests__/template.marko/fn/$fmt#0", $scope0_id);
 	let open = false;
 	_html("<main>");
 	_if(() => {
@@ -14,7 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0", 1, 1, 0, 0, 1);
 	_html(`<button>+</button>${_el_mark($scope0_id, "#button/1")}</main>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		input_a: input.a,
 		input_b: input.b,

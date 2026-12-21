@@ -25,12 +25,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_scope_reason();
 			const $scope5_id = _scope_id();
 			_html("_A_");
-		}, void 0, "__tests__/template.marko_5*content");
+		}, void 0, "__tests__/template.marko/content#1");
 	}, () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html("_B_");
-	}, void 0, "__tests__/template.marko_2*content");
+	}, void 0, "__tests__/template.marko/content#0");
 	_html("h");
 	_await($scope0_id, "#text/1", resolveAfter("i", 1), (data) => {
 		const $scope7_id = _scope_id();

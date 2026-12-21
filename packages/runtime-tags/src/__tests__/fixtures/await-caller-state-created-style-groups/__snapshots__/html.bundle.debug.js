@@ -9,7 +9,7 @@ var show_await_default = _template("__tests__/tags/show-await.marko", (input) =>
 	_await($scope0_id, "#text/0", input.promise, (x) => {
 		const $scope1_id = _scope_id();
 		_html(`${_style_html(`--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bawait-19caller-19state-19created-19style-19groups-1btags-1bshow-19await-1amarko_0:${_escape_style_value(x)};--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bawait-19caller-19state-19created-19style-19groups-1btags-1bshow-19await-1amarko_1:${_escape_style_value(input.label)};--M_packages-1bruntime-19tags-1bsrc-1b__tests__-1bfixtures-1bawait-19caller-19state-19created-19style-19groups-1btags-1bshow-19await-1amarko_2:${_escape_style_value(x)};`)}${_el_mark($scope1_id, "#style/0", $wg__input_promise__OR__input_label)}<p>${_text_mark($scope1_id, "#text/1", x, $wg__input_promise)}</p>`);
-		_write_if($scope0_reason, 0) && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {}, "__tests__/tags/show-await.marko", "1:2"), "__tests__/tags/show-await.marko_1_input_label#0:4/subscribe", $wg__input_promise__OR__input_label || $wg__input_promise);
+		_write_if($scope0_reason, 0) && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {}, "__tests__/tags/show-await.marko", "1:2"), "__tests__/tags/show-await.marko/subscribe/input_label#0", $wg__input_promise__OR__input_label || $wg__input_promise);
 	}, $wg__input_promise__OR__input_label);
 	$wi__input_label && _scope($scope0_id, { "ClosureScopes:input_label/5": $input_label__closures }, "__tests__/tags/show-await.marko", 0);
 });
@@ -61,7 +61,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/3", 1, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		input_label: $wi__input_show && input.label,
 		p: $wi__input_show && p

@@ -16,7 +16,7 @@ const $walks = "b%c";
 const $setup = ($_) => {};
 const $if_content__count = /*@__PURE__*/ _let_change("count/2", ($scope) => _text($scope["#text/1"], $scope.count));
 const $if_content__input_on = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__count($scope, 1, $scope._.input_on));
-const $if_content__setup__script = _script("__tests__/tags/child.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content__setup__script = _script("__tests__/tags/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$if_content__count($scope, +$scope.count + 1);
 }));
 const $if_content__setup = ($scope) => {

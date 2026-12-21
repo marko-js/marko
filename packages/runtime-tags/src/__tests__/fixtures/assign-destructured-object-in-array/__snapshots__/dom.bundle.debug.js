@@ -13,12 +13,12 @@ function $setup($scope) {
 	$count($scope, 0);
 }
 const $value2 = /*@__PURE__*/ _const("value", ($scope) => _text($scope["#text/1"], $scope.value));
-const $valueChange2__script = _script("__tests__/template.marko_0_$valueChange#6", ($scope) => _on($scope["#button/0"], "click", function() {
+const $valueChange2__script = _script("__tests__/template.marko/effect/$valueChange#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.$valueChange(+$scope.value + 1);
 }));
 const $valueChange2 = /*@__PURE__*/ _const("$valueChange", $valueChange2__script);
 const $value = ($scope) => function(v) {
 	$count($scope, v);
 };
-_resumed["__tests__/template.marko_0/value"] = $value;
+_resumed["__tests__/template.marko/fn/$value#0"] = $value;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

@@ -21,7 +21,7 @@ const $if_content__setup = ($scope) => {
 };
 const $await_content__if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%/&", $if_content__setup);
 const $await_content__show = /*@__PURE__*/ _let("show/4", ($scope) => $await_content__if($scope, $scope.show ? 0 : 1));
-const $await_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $await_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$await_content__show($scope, !$scope.show);
 }));
 const $await_content__setup = ($scope) => {

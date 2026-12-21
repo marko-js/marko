@@ -69,20 +69,20 @@ const $forward_content__setup = ($scope) => {
 	$input_heading($scope["#childScope/0"]);
 	$input_content$1($scope["#childScope/0"]);
 };
-const $forward_content = /*@__PURE__*/ _content("__tests__/template.marko_8*content", /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template$4), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks$4), $forward_content__setup);
+const $forward_content = /*@__PURE__*/ _content("__tests__/template.marko/content#4", /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template$4), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks$4), $forward_content__setup);
 const $item_content__setup = ($scope) => {
 	$input_uid($scope["#childScope/0"]);
 	$input_heading($scope["#childScope/0"]);
 	$input_content$1($scope["#childScope/0"]);
 };
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_7*content", /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template$4), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks$4), $item_content__setup), { item_key: ($scope) => $input_name($scope["#childScope/0"], $scope.item_key) });
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#3", /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template$4), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks$4), $item_content__setup), { item_key: ($scope) => $input_name($scope["#childScope/0"], $scope.item_key) });
 const $inputflipFieldsection_content__setup = ($scope) => {
 	$input_name($scope["#childScope/0"], "content");
 	$input_uid($scope["#childScope/0"]);
 	$input_heading($scope["#childScope/0"]);
 	$input_content$1($scope["#childScope/0"]);
 };
-const $inputflipFieldsection_content = _content_resume("__tests__/template.marko_6*content", /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template$4), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks$4), $inputflipFieldsection_content__setup);
+const $inputflipFieldsection_content = _content_resume("__tests__/template.marko/content#2", /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template$4), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks$4), $inputflipFieldsection_content__setup);
 const $for_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $for_content__$params = ($scope, item) => $for_content__dynamicTag($scope, item);
 const $Content_content__for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<!><!><!>", "b%", 0, $for_content__$params);

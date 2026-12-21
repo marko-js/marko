@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $scope2_id = _scope_id();
 				$rendered2 = 1;
 				_html(`<li${$class[(selected === row.id ? 1 : 0) + (hovered === row.id ? 2 : 0)]}><button class=select>${_escape(row.label)}</button>${_el_mark($scope2_id, "#button/1")}<button class=hover>h</button>${_el_mark($scope2_id, "#button/3")}</li>${_el_mark($scope2_id, "#li/0")}`);
-				_script($scope2_id, "__tests__/template.marko_2");
+				_script($scope2_id, "__tests__/template.marko/effect#0");
 				_scope($scope2_id, {
 					"#LoopKey": row?.id,
 					_: _scope_with_id($scope1_id)

@@ -4,8 +4,8 @@ const $walks = "b%c";
 const $setup = ($_) => {};
 const $inputdyn_content__if = /*@__PURE__*/ _if("#text/0", "y");
 const $inputdyn_content__setup = ($scope) => $inputdyn_content__if($scope, $getLabel_getter($scope._._) ? 0 : 1);
-const $inputdyn_content = _content_resume("__tests__/template.marko_3*content", "<!><!><!>", "b%", $inputdyn_content__setup);
-const $getLabel_getter = _hoist_resume("__tests__/template.marko_0_getLabel#2:0/hoist", "getLabel", [
+const $inputdyn_content = _content_resume("__tests__/template.marko/content#3", "<!><!><!>", "b%", $inputdyn_content__setup);
+const $getLabel_getter = _hoist_resume("__tests__/template.marko/getter/getLabel#0", "getLabel", [
 	"BranchScopes:#text/0",
 	"ConditionalRenderer:#text/0",
 	0
@@ -19,7 +19,7 @@ const $else_content__count = /*@__PURE__*/ _let("count/3", ($scope) => {
 	_text($scope["#text/1"], $scope.count);
 	$else_content__input_dyn__OR__count($scope);
 });
-const $else_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $else_content__setup__script = _script("__tests__/template.marko/effect#2", ($scope) => _on($scope["#button/0"], "click", function() {
 	$else_content__count($scope, +$scope.count + 1);
 }));
 const $else_content__setup = ($scope) => {
@@ -37,5 +37,5 @@ const $input_dyn = /*@__PURE__*/ _const("input_dyn", $else_content__input_dyn);
 function $getLabel() {
 	return "a";
 }
-_resumed["__tests__/template.marko_2/getLabel"] = $getLabel;
+_resumed["__tests__/template.marko/fn/$getLabel#1"] = $getLabel;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

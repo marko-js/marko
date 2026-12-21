@@ -6,7 +6,7 @@ const $n = /*@__PURE__*/ _let("n/2", ($scope) => {
 	_text($scope["#text/1"], $scope.n);
 	$m($scope, $scope.n * 2);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, $scope.n + $scope.m);
 }));
 function $setup($scope) {

@@ -7,7 +7,7 @@ const $for_content__setup = $for_content__compact;
 const $for_content__$params = ($scope, label) => _text($scope["#text/0"], label);
 const $compact = /*@__PURE__*/ _let("compact/2", $for_content__compact);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#ul/1", "<!><li> </li><!><!>", "bD l%", $for_content__setup, $for_content__$params);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$compact($scope, !$scope.compact);
 }));
 function $setup($scope) {

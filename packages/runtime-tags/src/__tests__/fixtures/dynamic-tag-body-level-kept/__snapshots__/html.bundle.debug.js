@@ -12,7 +12,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -29,7 +29,7 @@ var counter_default = _template("__tests__/tags/counter.marko", (input) => {
 	let c = 1;
 	_html(`<button class=inc>${_text_mark($scope0_id, "#text/1", c)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	const $return = c;
-	_script($scope0_id, "__tests__/tags/counter.marko_0");
+	_script($scope0_id, "__tests__/tags/counter.marko/effect#0");
 	_scope($scope0_id, { c }, "__tests__/tags/counter.marko", 0, { c: "1:6" });
 	return $return;
 });
@@ -43,12 +43,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html("<main>");
 	const $childScope = _peek_scope_id();
 	let v = counter_default({});
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_v#7/var");
-	_dynamic_tag($scope0_id, "#text/2", input.on ? card_default : "div", {}, _content_resume("__tests__/template.marko_1*content", () => {
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/v#0");
+	_dynamic_tag($scope0_id, "#text/2", input.on ? card_default : "div", {}, _content_resume("__tests__/template.marko/content#1", () => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<em>${_text_mark($scope1_id, "#text/0", input.note, _write_guard($scope0_reason, 1))} ${_text_mark($scope1_id, "#text/1", v, 2)}</em>`);
-		_subscribe($v__closures, _subscribe($wi__input_note && $input_note__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:6"), "__tests__/template.marko_1_input_note#0:6/subscribe"), "__tests__/template.marko_1_v#0:7/subscribe");
+		_subscribe($v__closures, _subscribe($wi__input_note && $input_note__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "4:6"), "__tests__/template.marko/subscribe/input_note#2"), "__tests__/template.marko/subscribe/v#3");
 	}, $scope0_id, ($scope) => [{
 		v,
 		input_note: input.note

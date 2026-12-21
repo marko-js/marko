@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<button class=toggle>toggle</button><button class=bump>bump</button><button class=a>a</button><button class=b>b</button><div class=state><!>:<!></div><div class=log> </div>";
 const $walks = " b b b bD%c%lD l";
-const $enabled__script = _script("__tests__/template.marko_0_enabled#7", ($scope) => {
+const $enabled__script = _script("__tests__/template.marko/effect/enabled#1", ($scope) => {
 	_on($scope["#button/2"], "click", $scope.enabled && (() => {
 		$log($scope, `${$scope.log}a(${$scope.count})`);
 	}));
@@ -14,7 +14,7 @@ const $enabled = /*@__PURE__*/ _let("enabled/7", ($scope) => {
 });
 const $count = /*@__PURE__*/ _let("count/8", ($scope) => _text($scope["#text/5"], $scope.count));
 const $log = /*@__PURE__*/ _let("log/9", ($scope) => _text($scope["#text/6"], $scope.log));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#2", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$enabled($scope, !$scope.enabled);
 	});
@@ -31,5 +31,5 @@ function $setup($scope) {
 const $onClick = ($scope) => function() {
 	$log($scope, `${$scope.log}b(${$scope.count})`);
 };
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$onClick#0"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

@@ -18,7 +18,7 @@ var my_box_default = _template("__tests__/tags/my-box.marko", (input) => {
 	_set_scope_reason(_write_guard($scope0_reason, 0) << 1);
 	const $childScope = _peek_scope_id();
 	echo_default(input);
-	_script($scope0_id, "__tests__/tags/my-box.marko_0_input#3");
+	_script($scope0_id, "__tests__/tags/my-box.marko/effect/input#0");
 	_scope($scope0_id, { "#childScope/1": _write_if($scope0_reason, 0) && _existing_scope($childScope) }, "__tests__/tags/my-box.marko", 0, { "EventAttributes:#div/0": ["...input", "1:9"] });
 });
 
@@ -28,7 +28,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	my_box_default({
 		class: "x",
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html("Hello");

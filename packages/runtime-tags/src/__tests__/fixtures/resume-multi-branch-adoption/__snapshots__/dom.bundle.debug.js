@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<button id=clear>clear</button><div></div><!><!>";
 const $walks = " b b%c";
-const $if_content__item__script = _script("__tests__/template.marko_2_item#1:2", ($scope) => onAbort($scope, 0, () => _debug_el_read($scope._._["#div/1"]).append(`destroyed ${$scope._.item}`)));
+const $if_content__item__script = _script("__tests__/template.marko/effect/item#1", ($scope) => onAbort($scope, 0, () => _debug_el_read($scope._._["#div/1"]).append(`destroyed ${$scope._.item}`)));
 const $if_content__item = /*@__PURE__*/ _if_closure("#div/0", 0, ($scope) => {
 	$signalReset($scope, 0);
 	_text($scope["#text/0"], $scope._.item);
@@ -16,7 +16,7 @@ const $for_content__item = /*@__PURE__*/ _const("item", ($scope) => {
 const $for_content__$params = $for_content__item;
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/2", "<div></div>", " ", 0, $for_content__$params);
 const $items = /*@__PURE__*/ _let("items/3", ($scope) => $for($scope, [$scope.items]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, []);
 }));
 function $setup($scope) {

@@ -17,8 +17,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<button>Count: ${_text_mark($scope0_id, "#text/1", x, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	const $tags0_scope = _peek_scope_id();
 	let y = _dynamic_tag($scope0_id, "#text/2", tags[0], [x], 0, 1, 1, 1);
-	_var($scope0_id, "#scopeOffset/3", $tags0_scope, "__tests__/template.marko_0_y#6/var");
+	_var($scope0_id, "#scopeOffset/3", $tags0_scope, "__tests__/template.marko/var/y#0");
 	_html(`<div>Parent: ${_text_mark($scope0_id, "#text/4", y, 2)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, { x }, "__tests__/template.marko", 0, { x: "3:6" });
 }, 1);

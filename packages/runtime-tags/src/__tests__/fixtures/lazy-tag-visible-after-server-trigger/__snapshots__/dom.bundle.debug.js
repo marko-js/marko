@@ -23,7 +23,7 @@ const $show = /*@__PURE__*/ _let("show/5", ($scope) => {
 	$if($scope, $scope.show ? 0 : 1);
 	$dynamicTag($scope, $scope.show ? Child : null, ($_) => ({ label: "dynamic" }));
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

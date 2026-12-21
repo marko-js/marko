@@ -23,7 +23,7 @@ var keeper_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const Level = { content: _content("a2", ({ n, label, content }) => {
+	const Level = { content: _content("a0", ({ n, label, content }) => {
 		const $scope1_id = _scope_id();
 		let $Level_content__label__closures;
 		const $scope1_reason = _scope_reason(), $wg__label = _write_guard($scope1_reason, 2), $wg__n__OR__label = _write_guard($scope1_reason, 0), $wi__label = _write_if($scope1_reason, 2);
@@ -40,7 +40,7 @@ var template_default = _template("a", (input) => {
 						_scope_reason();
 						const $scope3_id = _scope_id();
 						_html(`<em>${_escape(n)}:${_text_mark($scope3_id, "b", label, $wg__label * 2)}</em>`);
-						_subscribe($wi__label && $Level_content__label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), "a0", $wg__label);
+						_subscribe($wi__label && $Level_content__label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), "a3", $wg__label);
 					}, $scope2_id)
 				});
 				_scope($scope2_id, {

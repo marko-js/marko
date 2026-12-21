@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<input></input><span> </span>";
 const $walks = " bD l";
-const $value__script = _script("__tests__/template.marko_0_value#2", ($scope) => _attrs_script($scope, "#input/0"));
+const $value__script = _script("__tests__/template.marko/effect/value#1", ($scope) => _attrs_script($scope, "#input/0"));
 const $value = /*@__PURE__*/ _let("value/2", ($scope) => {
 	_attrs_content($scope, "#input/0", {
 		value: $scope.value,
@@ -16,5 +16,5 @@ function $setup($scope) {
 const $valueChange = ($scope) => function(v) {
 	$value($scope, v);
 };
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

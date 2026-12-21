@@ -3,8 +3,8 @@ const $template = "<!><!><output> </output>";
 const $walks = "b%bD l";
 let n = 0;
 const $await_content__input_name__OR__uid = /*@__PURE__*/ _or(5, ($scope) => _attr($scope["#label/0"], "for", `${$scope.uid}-${$scope._.input_name}`));
-const $await_content__input_name = /*@__PURE__*/ _closure_get("input_name/7", $await_content__input_name__OR__uid, 0, "__tests__/template.marko_1_input_name#0:4/subscribe");
-const $await_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/2"], "click", function() {
+const $await_content__input_name = /*@__PURE__*/ _closure_get("input_name/7", $await_content__input_name__OR__uid, 0, "__tests__/template.marko/subscribe/input_name#1");
+const $await_content__setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$shown($scope._, $scope.uid);
 }));
 const $await_content__setup = ($scope) => {
@@ -12,7 +12,7 @@ const $await_content__setup = ($scope) => {
 	$await_content__input_label($scope);
 	$await_content__setup__script($scope);
 };
-const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/1"], $scope._.input_label), 0, "__tests__/template.marko_1_input_label#0:5/subscribe");
+const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/8", ($scope) => _text($scope["#text/1"], $scope._.input_label), 0, "__tests__/template.marko/subscribe/input_label#2");
 const $await_content__uid = /*@__PURE__*/ _const("uid", $await_content__input_name__OR__uid);
 const $await_content__$params = $await_content__uid;
 const $shown = /*@__PURE__*/ _let("shown/6", ($scope) => _text($scope["#text/1"], $scope.shown));

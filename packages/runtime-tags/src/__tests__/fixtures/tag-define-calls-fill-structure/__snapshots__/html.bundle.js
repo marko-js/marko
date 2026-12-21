@@ -14,7 +14,7 @@ var shape_default = _template("b", (input) => {
 			if (on) {
 				const $scope2_id = _scope_id();
 				_html(`<span>${_text_mark($scope2_id, "a", f(), $wg__input_a)}</span>`);
-				($wi__input_a || $wi__on) && _subscribe($wi__input_a && $f2__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", $wg__input_a);
+				($wi__input_a || $wi__on) && _subscribe($wi__input_a && $f2__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b3", $wg__input_a);
 				return 0;
 			}
 		}, $scope1_id, "a", $wg__on, $wg__on, 0, 0, 1);
@@ -27,7 +27,7 @@ var shape_default = _template("b", (input) => {
 	const $childScope2 = _peek_scope_id();
 	D.content({ on: input.y });
 	_html(`<button>${_text_mark($scope0_id, "d", n)}</button>${_el_mark($scope0_id, "c")}`);
-	_script($scope0_id, "b3");
+	_script($scope0_id, "b1");
 	_scope($scope0_id, {
 		g: $wi__input_x__OR__input_y && input.a,
 		j: n,

@@ -6,7 +6,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	_html(`<section><button>clear</button>${_el_mark($scope0_id, "#button/0")}`);
 	_dynamic_tag($scope0_id, "#text/1", c, {});
 	_html(`<p>${_text_mark($scope0_id, "#text/2", input.user.name, _write_guard($scope0_reason, 0))}</p></section>`);
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/tags/card.marko", 0);
 });
 
@@ -18,7 +18,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	card_default({
 		user: input.user,
-		content: _content("__tests__/template.marko_1*content", () => {
+		content: _content("__tests__/template.marko/content#0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html("<em>static</em>");

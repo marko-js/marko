@@ -5,8 +5,8 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	let count = 0;
 	_html(`<p>${_text_mark($scope0_id, "#text/0", input.label, _write_guard($scope0_reason, 0))}</p><input${_attr_input_value($scope0_id, "#input/1", void 0, _resume_scoped(function(v) {
 		count += v.length;
-	}, "__tests__/tags/child.marko_0/valueChange", $scope0_id))}>${_el_mark($scope0_id, "#input/1")}<span>${_text_mark($scope0_id, "#text/2", count)}</span>`);
-	_script($scope0_id, "__tests__/tags/child.marko_0");
+	}, "__tests__/tags/child.marko/fn/$valueChange#0", $scope0_id))}>${_el_mark($scope0_id, "#input/1")}<span>${_text_mark($scope0_id, "#text/2", count)}</span>`);
+	_script($scope0_id, "__tests__/tags/child.marko/effect#1");
 	_scope($scope0_id, { count }, "__tests__/tags/child.marko", 0, {
 		count: "1:6",
 		"ControlledHandler:#input/1": ["valueChange", "3:8"]

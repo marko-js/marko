@@ -27,7 +27,7 @@ const $count = /*@__PURE__*/ _let("count/2", ($scope) => {
 	$if($scope, $scope.count % 2 === 0 ? 0 : 1);
 	$if_content__count($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

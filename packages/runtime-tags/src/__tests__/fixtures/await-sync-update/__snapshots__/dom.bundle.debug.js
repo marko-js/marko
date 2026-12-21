@@ -5,7 +5,7 @@ const $await_content__$params = ($scope, value) => _text($scope["#text/0"], valu
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "Got: <!>", "b%");
 const $await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $n = /*@__PURE__*/ _let("n/2", ($scope) => $await_promise($scope, `v${$scope.n}`));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

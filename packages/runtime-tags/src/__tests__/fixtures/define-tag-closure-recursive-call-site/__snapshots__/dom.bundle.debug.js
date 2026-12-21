@@ -11,7 +11,7 @@ const $if_content__setup = ($scope) => {
 };
 const $Tree_content__if = /*@__PURE__*/ _if("#text/2", /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($Tree_content__template), /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($Tree_content__walks), $if_content__setup);
 const $Tree_content__depth__OR__level = /*@__PURE__*/ _or(6, ($scope) => $Tree_content__if($scope, $scope.level < $scope._.depth ? 0 : 1));
-const $Tree_content__depth = /*@__PURE__*/ _closure_get("depth/4", $Tree_content__depth__OR__level, 0, "__tests__/template.marko_1_depth#0:2/subscribe");
+const $Tree_content__depth = /*@__PURE__*/ _closure_get("depth/4", $Tree_content__depth__OR__level, 0, "__tests__/template.marko/subscribe/depth#2");
 const $Tree_content__setup = ($scope) => {
 	$Tree_content__depth($scope);
 	$Tree_content__label($scope);
@@ -27,7 +27,7 @@ const $Tree_content__$temp = ($scope, $temp) => $Tree_content__level($scope, $te
 const $depth__closure = /*@__PURE__*/ _closure($Tree_content__depth);
 const $depth = /*@__PURE__*/ _let("depth/2", $depth__closure);
 const $label = /*@__PURE__*/ _const("label");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$depth($scope, +$scope.depth + 1);
 }));
 function $setup($scope) {

@@ -18,8 +18,8 @@ const $input = ($scope, input) => $input_label($scope, input.label);
 var full_default = /*@__PURE__*/ _template("c", $template, $walks, 0, $input);
 
 // template.marko
-const $dynamicTag = /*@__PURE__*/ _dynamic_tag(1, /* @__PURE__ */ _content("a0", "Hello"));
+const $dynamicTag = /*@__PURE__*/ _dynamic_tag(1, /* @__PURE__ */ _content("a1", "Hello"));
 const $compact = /*@__PURE__*/ _let(2, ($scope) => $dynamicTag($scope, $scope.c && compact_default || full_default, ($_) => ({ label: "row" })));
-const $setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$compact($scope, !$scope.c);
 }));

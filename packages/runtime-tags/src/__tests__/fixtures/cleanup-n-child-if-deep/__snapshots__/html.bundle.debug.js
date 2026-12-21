@@ -3,7 +3,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_name = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	_html(`<div>${_text_mark($scope0_id, "#text/0", input.name, $wg__input_name)} a</div><span>${_text_mark($scope0_id, "#text/1", input.name, $wg__input_name)} a</span><p>${_text_mark($scope0_id, "#text/2", input.name, $wg__input_name)} a</p>`);
-	_script($scope0_id, "__tests__/tags/child.marko_0_name#5_write#6", $wg__input_name);
+	_script($scope0_id, "__tests__/tags/child.marko/effect/name+write#0", $wg__input_name);
 	_scope($scope0_id, {
 		name: input.name,
 		write: input.write
@@ -24,7 +24,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let showInner = true;
 	const write = _resume_scoped(function(msg) {
 		((el) => el())(_el_read_error).innerHTML += "\n" + msg;
-	}, "__tests__/template.marko_0/write", $scope0_id);
+	}, "__tests__/template.marko/fn/$write#0", $scope0_id);
 	_html(`<button id=outer>Toggle Outer</button>${_el_mark($scope0_id, "#button/0")}<button id=middle>Toggle Middle</button>${_el_mark($scope0_id, "#button/1")}<button id=inner>Toggle Inner</button>${_el_mark($scope0_id, "#button/2")}<pre></pre>${_el_mark($scope0_id, "#pre/3")}`);
 	_if(() => {
 		if (showOuter) {
@@ -54,7 +54,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 						}
 					}, $scope2_id, "#text/1");
 					_html("</div>");
-					_subscribe($showInner__closures, _scope($scope2_id, {}, "__tests__/template.marko", "14:6"), "__tests__/template.marko_2_showInner#0:7/subscribe");
+					_subscribe($showInner__closures, _scope($scope2_id, {}, "__tests__/template.marko", "14:6"), "__tests__/template.marko/subscribe/showInner#2");
 					return 0;
 				}
 			}, $scope1_id, "#text/1", 1, 1, 0, 0, 1);
@@ -63,7 +63,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/4", 1, 1, 0, 0, 1);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		showOuter,
 		showMiddle,

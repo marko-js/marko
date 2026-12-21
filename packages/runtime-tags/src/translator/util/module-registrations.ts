@@ -1,7 +1,6 @@
 import {
   getFile,
   getProgram,
-  getTemplateId,
   importDefault,
   loadFileForImport,
   type TemplateFile,
@@ -25,6 +24,7 @@ import {
   type RegisteredFnExtra,
 } from "./references";
 import { relativePath, sibling } from "./relative-path";
+import { allocateRegistrationId } from "./resume-ids";
 import { callRuntime, getRuntimePath, importRuntime } from "./runtime";
 import { getReasonForExpr, getReasonForFunction } from "./solve-reasons";
 import { mergeSources } from "./sources";
@@ -121,7 +121,9 @@ export function finalizeRegistrations() {
   const programExtra = getProgram().node.extra;
   for (const fnExtra of referencesByFn.keys()) {
     if (isEverWritten(fnExtra.section, fnExtra.reason)) {
-      registerFunction(fnExtra);
+      fnExtra.name = generateUid(fnExtra.name);
+      fnExtra.registryId =
+        fnExtra.exportRegistryId ?? allocateRegistrationId("fn", fnExtra.name);
       programExtra.isInteractive ||= !isGuardedReason(fnExtra.reason);
     }
   }
@@ -310,31 +312,25 @@ function isTemplateShipped(
   return false;
 }
 
-// An exported function is always module scoped, so any template that imports it
-// can register it as is; the id is reserved here so every one of them agrees.
-// A function exported under several names still gets one id, keyed by the first.
+function isImportableName(name: string) {
+  return t.isValidIdentifier(name);
+}
+
+// Allocate the id in the declaring template. Every export alias and every
+// importer shares this registration.
 function reserveExportRegistryId(
   fnExtra: RegisteredFnExtra,
   fn: t.NodePath<t.Function>,
   markoRoot: MarkoRootPath,
 ) {
   const exportNames = getExportNames(fn, markoRoot);
-  // The generated module imports the function by name, so the id is keyed by a
-  // name that can be spelled in an import.
-  const exportName = exportNames?.find((name) => t.isValidIdentifier(name));
+  // The generated registration module imports the function by name.
+  const exportName = exportNames?.find(isImportableName);
   if (!exportName) return;
 
-  const {
-    markoOpts,
-    opts: { filename },
-  } = getFile();
+  const { filename } = getFile();
   const programExtra = getProgram().node.extra;
-  const registryId = getTemplateId(
-    markoOpts,
-    filename,
-    `${fnExtra.section.id}/export/${exportName}`,
-  );
-
+  const registryId = allocateRegistrationId("export", exportName);
   const registered: RegisteredExport = {
     registryId,
     exportName,
@@ -440,21 +436,6 @@ function addBindingExprs(
       exprs.add((exprRoot.node.extra ??= {}));
     }
   }
-}
-
-function registerFunction(fnExtra: RegisteredFnExtra) {
-  const {
-    markoOpts,
-    opts: { filename },
-  } = getFile();
-  fnExtra.name = generateUid(fnExtra.name);
-  fnExtra.registryId =
-    fnExtra.exportRegistryId ??
-    getTemplateId(
-      markoOpts,
-      filename,
-      `${fnExtra.section.id}/${fnExtra.name.slice(1)}`,
-    );
 }
 
 // The exporting template registers itself inline: it is the only module that

@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $input_id__closures = new Set();
 	const $inputwhichOneTwo_scope = _peek_scope_id();
 	let v = _dynamic_tag($scope0_id, "#text/0", input.which ? one_default : two_default, { id: input.id }, 0, 0, 1, 1);
-	_var($scope0_id, "#scopeOffset/1", $inputwhichOneTwo_scope, "__tests__/template.marko_0_v#9/var");
+	_var($scope0_id, "#scopeOffset/1", $inputwhichOneTwo_scope, "__tests__/template.marko/var/v#0");
 	_html(`<span>${_text_mark($scope0_id, "#text/2", v)}</span>`);
 	_try($scope0_id, "#text/3", () => {
 		const $scope2_reason = _scope_reason();
@@ -32,13 +32,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		$wi__input_id && _subscribe($input_id__closures, _scope($scope2_id, {
 			_: _scope_with_id($scope0_id),
 			"ClosureSignalIndex:input_id/10": 1
-		}, "__tests__/template.marko", "5:2"), "__tests__/template.marko_2_input_id#0:7/subscribe", $wg__input_id);
+		}, "__tests__/template.marko", "5:2"), "__tests__/template.marko/subscribe/input_id#3", $wg__input_id);
 	}, () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`loading ${_text_mark($scope1_id, "#text/0", input.id, $wg__input_id * 2)}`);
-		_subscribe($wi__input_id && $input_id__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:4"), "__tests__/template.marko_1_input_id#0:7/subscribe", $wg__input_id);
-	}, void 0, "__tests__/template.marko_1*content");
+		_subscribe($wi__input_id && $input_id__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "7:4"), "__tests__/template.marko/subscribe/input_id#2", $wg__input_id);
+	}, void 0, "__tests__/template.marko/content#1");
 	_scope($scope0_id, {
 		input_which: $wi__input_id && input.which,
 		input_id: input.id,

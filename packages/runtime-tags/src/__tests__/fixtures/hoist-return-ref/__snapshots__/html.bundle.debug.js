@@ -3,7 +3,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<div></div>${_el_mark($scope0_id, "#div/0")}`);
-	_script($scope0_id, "__tests__/tags/child.marko_0_input#2");
+	_script($scope0_id, "__tests__/tags/child.marko/effect/input#0");
 	_scope($scope0_id, { input }, "__tests__/tags/child.marko", 0, { input: 0 });
 });
 
@@ -11,7 +11,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 function $_return() {
 	return 1;
 }
-_resume("__tests__/tags/source.marko_0/_return", $_return);
+_resume("__tests__/tags/source.marko/fn/$_return#0", $_return);
 var source_default = _template("__tests__/tags/source.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
@@ -23,7 +23,7 @@ var source_default = _template("__tests__/tags/source.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $x_getter = _hoist($scope0_id, "__tests__/template.marko_0_x#3/hoist");
+	const $x_getter = _hoist($scope0_id, "__tests__/template.marko/getter/x#0");
 	child_default({ y: $x_getter });
 	let x = source_default({});
 	_scope($scope0_id, { x }, "__tests__/template.marko", 0, { x: "2:9" });

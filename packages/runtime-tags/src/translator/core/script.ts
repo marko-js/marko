@@ -4,7 +4,6 @@ import {
   assertNoParams,
   diagnosticWarn,
   getFile,
-  getProgram,
   parseBlock,
   type Tag,
 } from "@marko/compiler/babel-utils";
@@ -19,10 +18,11 @@ import {
 import { isOutputDOM } from "../util/marko-config";
 import { dropNodes, getAllTagReferenceNodes } from "../util/references";
 import { replaceWithStatements } from "../util/replace-with-statements";
+import { trackEffect } from "../util/resume-ids";
 import runtimeInfo from "../util/runtime-info";
 import { ensureSection, getSection } from "../util/sections";
 import { addSetupExpr } from "../util/setup-work";
-import { addHTMLEffectCall, addStatement } from "../util/signals";
+import { addStatement } from "../util/signals";
 import {
   isFunctionNode,
   skip,
@@ -98,10 +98,10 @@ export default {
         // A function without statements, such as a body of only comments, runs nothing.
         if (!isEmptyFunction(attr.value)) {
           const valueExtra = (attr.value.extra ??= {});
-          valueExtra.isEffect = true;
           valueExtra.consumed = true;
-          addSetupExpr(ensureSection(tag), attr.value);
-          getProgram().node.extra.isInteractive = true;
+          const section = ensureSection(tag);
+          addSetupExpr(section, attr.value);
+          trackEffect(section, valueExtra);
         }
       } else {
         throw tag.hub.buildError(
@@ -172,8 +172,6 @@ export default {
           value.extra,
           inlineBody || t.callExpression(value, []),
         );
-      } else {
-        addHTMLEffectCall(section, value.extra);
       }
 
       replaceWithStatements(tag);

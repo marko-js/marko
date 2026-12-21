@@ -4,7 +4,7 @@ var reader_default = _template("__tests__/tags/reader.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const r = input.onRead();
 	_html(`<button class=call>call</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/reader.marko_0");
+	_script($scope0_id, "__tests__/tags/reader.marko/effect#0");
 	_scope($scope0_id, { r }, "__tests__/tags/reader.marko", 0, { r: "1:8" });
 });
 

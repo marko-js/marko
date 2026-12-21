@@ -11,7 +11,7 @@ function $setup$1($scope) {
 const $_return = ($scope) => function() {
 	$n($scope, +$scope.n + 1);
 };
-_resumed["__tests__/tags/counter.marko_0/_return"] = $_return;
+_resumed["__tests__/tags/counter.marko/fn/$_return#0"] = $_return;
 var counter_default = /*@__PURE__*/ _template("__tests__/tags/counter.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$1));
 
 // template.marko
@@ -23,7 +23,7 @@ const $for_content__v_n__OR__item = /*@__PURE__*/ _or(4, ($scope) => $for_conten
 const $for_content__v_n = /*@__PURE__*/ _for_closure("#text/2", $for_content__v_n__OR__item, 5);
 const $for_content__label = /*@__PURE__*/ _const("label", $for_content__label__OR__c);
 const $for_content__m = /*@__PURE__*/ _let("m/5", ($scope) => $for_content__label($scope, "m" + $scope.m));
-const $for_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$for_content__m($scope, +$scope.m + 1);
 	$scope._.v.inc();
 }));
@@ -37,7 +37,7 @@ const $for_content__item = /*@__PURE__*/ _const("item", ($scope) => {
 	$for_content__v_n__OR__item($scope);
 });
 const $for_content__$params = $for_content__item;
-const $v = _var_resume("__tests__/template.marko_0_v#3/var", /*@__PURE__*/ _const("v", ($scope) => $v_n($scope, $scope.v?.n)));
+const $v = _var_resume("__tests__/template.marko/var/v#0", /*@__PURE__*/ _const("v", ($scope) => $v_n($scope, $scope.v?.n)));
 const $v_n = /*@__PURE__*/ _const("v_n", $for_content__v_n);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/2", "<button> </button>", " D ", $for_content__setup, $for_content__$params);
 function $setup($scope) {

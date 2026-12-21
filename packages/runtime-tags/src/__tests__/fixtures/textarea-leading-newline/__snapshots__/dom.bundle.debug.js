@@ -8,9 +8,9 @@ const $input_v = /*@__PURE__*/ _const("input_v", ($scope) => {
 	_text($scope["#text/3"], $scope.input_v);
 	$bound($scope, $scope.input_v);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _attr_textarea_value_script($scope, "#textarea/1"));
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _attr_textarea_value_script($scope, "#textarea/1"));
 const $setup = $setup__script;
 const $input = ($scope, input) => $input_v($scope, input.v);
 const $valueChange = ($scope) => (_new_bound) => $bound($scope, _new_bound);
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

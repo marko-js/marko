@@ -29,7 +29,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html("<div id=tags-api>tags</div>");
-	_dynamic_tag($scope0_id, "#text/0", _marko_template, {}, _content_resume("__tests__/template.marko_1*content", () => {
+	_dynamic_tag($scope0_id, "#text/0", _marko_template, {}, _content_resume("__tests__/template.marko/content#0", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html("<em>body</em>");

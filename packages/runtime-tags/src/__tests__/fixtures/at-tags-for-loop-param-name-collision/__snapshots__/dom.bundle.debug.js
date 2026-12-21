@@ -14,13 +14,13 @@ const $template = /*@__PURE__*/ ((_w0) => `<button id=rename>rename</button>${_w
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
 const $item_content__$item_text = ($scope, $item_text) => _text($scope["#text/1"], $item_text.n);
 const $item_content__setup = ($scope) => $item_content__$item_text($scope, { n: 1 });
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", "<p><!>|<!></p>", "D%c%", $item_content__setup), { item_text: ($scope) => _text($scope["#text/0"], $scope.item_text) });
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", "<p><!>|<!></p>", "D%c%", $item_content__setup), { item_text: ($scope) => _text($scope["#text/0"], $scope.item_text) });
 const $items = /*@__PURE__*/ _let("items/2", ($scope) => {
 	let $item;
 	forOf($scope.items, (item) => $item = attrTags($item, { content: $item_content($scope, { item_text: item?.text }) }));
 	$input_item($scope["#childScope/1"], $item);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, $scope.items.map((it) => ({ text: it.text + "!" })));
 }));
 function $setup($scope) {

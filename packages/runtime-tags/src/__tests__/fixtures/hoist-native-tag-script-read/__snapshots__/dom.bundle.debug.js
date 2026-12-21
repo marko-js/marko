@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<div></div>";
 const $walks = " b";
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_debug_el_read($scope["#div/0"]).innerHTML = "Hello World";
 	_debug_el_read($scope["#div/0"]).classList.add("optional");
 });

@@ -11,7 +11,7 @@ const $list = /*@__PURE__*/ _let("list/3", ($scope) => {
 	$for2($scope, [$scope.list]);
 });
 const $empty = /*@__PURE__*/ _const("empty");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$list($scope, $scope.list.slice(1));
 }));
 function $setup($scope) {

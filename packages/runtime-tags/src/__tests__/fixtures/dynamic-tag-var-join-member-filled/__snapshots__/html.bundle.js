@@ -32,13 +32,13 @@ var template_default = _template("a", (input) => {
 		$wi__input_id && _subscribe($input_id__closures, _scope($scope2_id, {
 			_: _scope_with_id($scope0_id),
 			Ck: 1
-		}), "a2", $wg__input_id);
+		}), "a3", $wg__input_id);
 	}, () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`loading ${_text_mark($scope1_id, "a", input.id, $wg__input_id * 2)}`);
-		_subscribe($wi__input_id && $input_id__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_id);
-	}, void 0, "a3");
+		_subscribe($wi__input_id && $input_id__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_id);
+	}, void 0, "a1");
 	_scope($scope0_id, {
 		g: $wi__input_id && input.which,
 		h: input.id,

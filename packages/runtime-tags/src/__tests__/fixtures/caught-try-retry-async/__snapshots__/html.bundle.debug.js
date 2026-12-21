@@ -16,13 +16,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_html(`<p>${_text_mark($scope4_id, "#text/0", value, $wg__input_value)}</p>`);
 					$wi__input_value && _scope($scope4_id, {}, "__tests__/template.marko", "4:8");
 				}, $wg__input_value);
-				$wi__input_show__OR__input_value && _subscribe($wi__input_value && $input_value__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "3:6"), "__tests__/template.marko_2_input_value#0:4/subscribe", 0);
+				$wi__input_show__OR__input_value && _subscribe($wi__input_value && $input_value__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "3:6"), "__tests__/template.marko/subscribe/input_value#0", 0);
 				$wi__input_show__OR__input_value && $wg__input_value && _resume_branch($scope2_id);
 			}, void 0, () => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html("Unavailable");
-			}, 0, "__tests__/template.marko_3*content");
+			}, 0, "__tests__/template.marko/content#1");
 			$wi__input_show__OR__input_value && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:4");
 			return 0;
 		}

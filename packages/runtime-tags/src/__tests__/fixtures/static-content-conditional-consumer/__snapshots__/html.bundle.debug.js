@@ -12,7 +12,7 @@ var consumer_default = _template("__tests__/tags/consumer.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/consumer.marko_0");
+	_script($scope0_id, "__tests__/tags/consumer.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		show
@@ -26,7 +26,7 @@ var consumer_default = _template("__tests__/tags/consumer.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	consumer_default({ content: _content_resume("__tests__/template.marko_1*content", () => {
+	consumer_default({ content: _content_resume("__tests__/template.marko/content#0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html("<div>static content</div>");

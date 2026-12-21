@@ -2,11 +2,11 @@
 function $getX() {
 	return 1;
 }
-_resume("a0", $getX);
+_resume("a1", $getX);
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_b = _write_guard($scope0_reason, 2), $wg__input_a = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const $getX_getter = _hoist($scope0_id, "a1");
+	const $getX_getter = _hoist($scope0_id, "a0");
 	_if(() => {
 		if (input.a) {
 			const $scope2_id = _scope_id();

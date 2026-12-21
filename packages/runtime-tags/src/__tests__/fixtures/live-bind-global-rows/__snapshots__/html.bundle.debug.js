@@ -2,10 +2,10 @@
 var stepper_default = _template("__tests__/tags/stepper.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const clamp = _resume_scoped((v) => Math.min(input.max, Number(v)), "__tests__/tags/stepper.marko_0/clamp", $scope0_id);
+	const clamp = _resume_scoped((v) => Math.min(input.max, Number(v)), "__tests__/tags/stepper.marko/fn/$clamp#0", $scope0_id);
 	let current = input.value;
-	_html(`<input${_attr_input_value($scope0_id, "#input/0", current, _resume_scoped((_new_current) => current = clamp(_new_current), "__tests__/tags/stepper.marko_0/valueChange", $scope0_id))} type=number>${_el_mark($scope0_id, "#input/0")}`);
-	_script($scope0_id, "__tests__/tags/stepper.marko_0");
+	_html(`<input${_attr_input_value($scope0_id, "#input/0", current, _resume_scoped((_new_current) => current = clamp(_new_current), "__tests__/tags/stepper.marko/fn/$valueChange#1", $scope0_id))} type=number>${_el_mark($scope0_id, "#input/0")}`);
+	_script($scope0_id, "__tests__/tags/stepper.marko/effect#2");
 	_scope($scope0_id, {
 		input_max: input.max,
 		input_value: _write_if($scope0_reason, 2) && input.value,
@@ -36,7 +36,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $childScope = _peek_scope_id();
 		stepper_default({
 			value: qty,
-			valueChange: _resume_scoped((_new_qty) => qty = _new_qty, "__tests__/template.marko_1/valueChange", $scope1_id),
+			valueChange: _resume_scoped((_new_qty) => qty = _new_qty, "__tests__/template.marko/fn/$valueChange#0", $scope1_id),
 			max: row.qty
 		});
 		_scope($scope1_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", "1:2");

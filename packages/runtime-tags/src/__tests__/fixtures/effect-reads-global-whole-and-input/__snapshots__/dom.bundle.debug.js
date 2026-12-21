@@ -2,7 +2,7 @@
 const $template = "<div></div>";
 const $walks = " b";
 const $setup = ($_) => {};
-const $input_page__script = _script("__tests__/template.marko_0_input_page#3", ($scope) => {
+const $input_page__script = _script("__tests__/template.marko/effect/input_page#0", ($scope) => {
 	{
 		const g = $scope.$global;
 		_debug_el_read($scope["#div/0"]).textContent = g.user + ":" + $scope.input_page;

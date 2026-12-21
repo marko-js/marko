@@ -9,7 +9,7 @@ const $await_content__b = /*@__PURE__*/ _let("b/4", ($scope) => {
 		self: $a($scope)
 	});
 });
-const $await_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $await_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	console.log($scope.a.v, $scope.a.self() === $scope.a);
 }));
 const $await_content__setup = $await_content__setup__script;
@@ -20,5 +20,5 @@ const $setup = $await_content;
 const $input_promise = $await_promise;
 const $input = ($scope, input) => $input_promise($scope, input.promise);
 const $a = ($scope) => () => $scope.a;
-_resumed["__tests__/template.marko_1/a"] = $a;
+_resumed["__tests__/template.marko/fn/$a#0"] = $a;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup, $input);

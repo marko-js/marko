@@ -8,10 +8,10 @@ const $setup__script$1 = _script("b0", ($scope) => _on($scope.a, "click", functi
 }));
 
 // template.marko
-const $item_content__n = /*@__PURE__*/ _closure_get(8, ($scope) => _text($scope.b, $scope._._.g), ($scope) => $scope._._, "a0");
+const $item_content__n = /*@__PURE__*/ _closure_get(8, ($scope) => _text($scope.b, $scope._._.g), ($scope) => $scope._._, "a2");
 const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a1", "<em><!> <!></em>", "D%c%", $item_content__n), { 2: ($scope) => _text($scope.a, $scope.c) });
 _resumed.a1 = $item_content;
 const $n = /*@__PURE__*/ _let(6, /* @__PURE__ */ _closure($item_content__n));
-const $setup__script = _script("a2", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$n($scope, +$scope.g + 1);
 }));

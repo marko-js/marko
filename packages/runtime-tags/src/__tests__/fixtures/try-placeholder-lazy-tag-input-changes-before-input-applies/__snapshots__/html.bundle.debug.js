@@ -40,17 +40,17 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_set_scope_reason(2);
 				const $childScope = _peek_scope_id();
 				$Child_withLoadAssets({ value: count });
-				_subscribe($count__closures, _scope($scope2_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", "14:4"), "__tests__/template.marko_2_count#0:7/subscribe", 0);
+				_subscribe($count__closures, _scope($scope2_id, { "#childScope/1": _existing_scope($childScope) }, "__tests__/template.marko", "14:4"), "__tests__/template.marko/subscribe/count#2", 0);
 				return 0;
 			}
 		}, $scope1_id, "#text/0");
-		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "12:2"), "__tests__/template.marko_1_show#0:6/subscribe");
+		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "12:2"), "__tests__/template.marko/subscribe/show#1");
 	}, () => {
 		_scope_reason();
 		const $scope4_id = _scope_id();
 		_html("<em>loading</em>");
-	}, void 0, "__tests__/template.marko_4*content");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, void 0, "__tests__/template.marko/content#3");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		"ClosureScopes:count/9": $count__closures,

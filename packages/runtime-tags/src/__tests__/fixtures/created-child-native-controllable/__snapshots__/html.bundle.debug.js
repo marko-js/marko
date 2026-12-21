@@ -3,7 +3,7 @@ var field_default = _template("__tests__/tags/field.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<input${_attr_input_value($scope0_id, "#input/0", input.value, input.valueChange)}>${_el_mark($scope0_id, "#input/0")}`);
-	_script($scope0_id, "__tests__/tags/field.marko_0");
+	_script($scope0_id, "__tests__/tags/field.marko/effect#0");
 	_scope($scope0_id, {
 		input_value: _write_if($scope0_reason, 1) && input.value,
 		input_valueChange: _write_if($scope0_reason, 0) && input.valueChange
@@ -23,7 +23,7 @@ var page_b_default = _template("__tests__/tags/page-b.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	field_default({
 		value: text,
-		valueChange: _resume_scoped((_new_text) => text = _new_text, "__tests__/tags/page-b.marko_0/valueChange", $scope0_id)
+		valueChange: _resume_scoped((_new_text) => text = _new_text, "__tests__/tags/page-b.marko/fn/$valueChange#0", $scope0_id)
 	});
 	_html(`<output>${_text_mark($scope0_id, "#text/1", text)}</output>`);
 	_scope($scope0_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/tags/page-b.marko", 0);

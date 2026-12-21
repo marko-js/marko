@@ -24,19 +24,19 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	wrap_default({
 		show: input.show,
-		content: _content_resume("__tests__/template.marko_1*content", () => {
+		content: _content_resume("__tests__/template.marko/content#0", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_try($scope1_id, "#text/0", () => {
 				const $scope2_reason = _scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<p>${_text_mark($scope2_id, "#text/0", input.id, $wg__input_id)}</p>`);
-				$wi__input_show__OR__input_id && _subscribe($wi__input_id && $input_id__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "2:4"), "__tests__/template.marko_2_input_id#0:4/subscribe", $wg__input_id);
+				$wi__input_show__OR__input_id && _subscribe($wi__input_id && $input_id__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "2:4"), "__tests__/template.marko/subscribe/input_id#1", $wg__input_id);
 			}, void 0, () => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html("failed");
-			}, 0, "__tests__/template.marko_3*content");
+			}, 0, "__tests__/template.marko/content#2");
 			$wi__input_show__OR__input_id && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2");
 		}, $scope0_id)
 	});

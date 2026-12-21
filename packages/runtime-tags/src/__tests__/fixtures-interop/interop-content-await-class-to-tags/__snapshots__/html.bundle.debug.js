@@ -11,7 +11,7 @@ var tags_child_default = _template("__tests__/components/tags-child.marko", (inp
 	_html("</div><section");
 	_attrs_content(input.foo, "#section/1", $scope0_id, "section");
 	_html(`</section>${_el_mark($scope0_id, "#section/1")}`);
-	_script($scope0_id, "__tests__/components/tags-child.marko_0_input_foo#4");
+	_script($scope0_id, "__tests__/components/tags-child.marko/effect/input_foo#0");
 	_scope($scope0_id, {}, "__tests__/components/tags-child.marko", 0, { "EventAttributes:#section/1": ["...input.foo", "3:13"] });
 });
 

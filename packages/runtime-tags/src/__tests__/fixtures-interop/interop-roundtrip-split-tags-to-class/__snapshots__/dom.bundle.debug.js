@@ -52,5 +52,5 @@ function $setup($scope) {
 const $onIncrement = ($scope) => function() {
 	$count($scope, +$scope.count + 1);
 };
-_resumed["__tests__/template.marko_0/onIncrement"] = $onIncrement;
+_resumed["__tests__/template.marko/fn/$onIncrement#0"] = $onIncrement;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

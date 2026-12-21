@@ -14,12 +14,12 @@ var child_default = _template("b", (input) => {
 	const $scope0_id = _scope_id();
 	let native = true;
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "a")}`);
-	_dynamic_tag($scope0_id, "b", "a", {}, _content_resume("b0", () => {
+	_dynamic_tag($scope0_id, "b", "a", {}, _content_resume("b1", () => {
 		_scope_id();
 		_scope_reason();
 		_html("body");
 	}, $scope0_id));
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, { c: native });
 });
 

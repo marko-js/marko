@@ -41,11 +41,11 @@ _resumed["__tests__/nav-b.marko"] = nav_b_default;
 // template.marko
 const $template = $template$3;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$3);
-const $Layout_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $Layout_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/0"], "click", function() {
 	$alt($scope._, !$scope._.alt);
 }));
 const $Layout_content__setup = $Layout_content__setup__script;
-const $Layout_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<button>swap</button>", " ", $Layout_content__setup);
+const $Layout_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<button>swap</button>", " ", $Layout_content__setup);
 const $alt = /*@__PURE__*/ _let("alt/4", ($scope) => $input_nav($scope["#childScope/0"], $scope.alt ? nav_b_default : nav_a_default));
 function $setup($scope) {
 	$input_content_direct($scope["#childScope/0"], $Layout_content($scope));

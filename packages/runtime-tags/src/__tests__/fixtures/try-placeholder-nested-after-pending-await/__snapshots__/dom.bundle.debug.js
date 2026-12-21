@@ -2,19 +2,19 @@
 const $template = "<main><!></main>";
 const $walks = "D%l";
 const $await_content2__$params = ($scope, b) => _text($scope["#text/0"], b);
-const $placeholder_content2 = _content_resume("__tests__/template.marko_5*content", "<i>inner</i>");
+const $placeholder_content2 = _content_resume("__tests__/template.marko/content#3", "<i>inner</i>");
 const $await_content__$params = ($scope, a) => _text($scope["#text/0"], a);
-const $placeholder_content = _content_resume("__tests__/template.marko_3*content", "<i>outer</i>");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#2", "<i>outer</i>");
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<span> </span>", "D ");
 const $try_content2__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
-const $try_content2__input_b = /*@__PURE__*/ _closure_get("input_b/6", ($scope) => $try_content2__await_promise($scope, $scope._._.input_b), ($scope) => $scope._._, "__tests__/template.marko_2_input_b#0:4/subscribe");
+const $try_content2__input_b = /*@__PURE__*/ _closure_get("input_b/6", ($scope) => $try_content2__await_promise($scope, $scope._._.input_b), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_b#1");
 const $try_content2__setup = ($scope) => {
 	$try_content2__input_b($scope);
 	$await_content2($scope);
 };
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<p> </p>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
-const $try_content__input_a = /*@__PURE__*/ _closure_get("input_a/5", ($scope) => $try_content__await_promise($scope, $scope._.input_a), 0, "__tests__/template.marko_1_input_a#0:3/subscribe");
+const $try_content__input_a = /*@__PURE__*/ _closure_get("input_a/5", ($scope) => $try_content__await_promise($scope, $scope._.input_a), 0, "__tests__/template.marko/subscribe/input_a#0");
 const $try_content__try = /*@__PURE__*/ _try("#text/1", "<!><!><!>", "b%", $try_content2__setup, $placeholder_content2);
 const $try_content__setup = ($scope) => {
 	$try_content__input_a($scope);

@@ -5,13 +5,13 @@ const $setup = ($_) => {};
 const $if_content2__input_w__OR__y = /*@__PURE__*/ _or(3, ($scope) => _text($scope["#text/0"], $scope.y + $scope._._.input_w));
 const $if_content2__y = /*@__PURE__*/ _let("y/2", $if_content2__input_w__OR__y);
 const $if_content2__input_v__OR__f = /*@__PURE__*/ _or(1, ($scope) => $if_content2__y($scope, $scope._.f($scope._._.input_v)));
-const $if_content2__input_v = /*@__PURE__*/ _closure_get("input_v/8", $if_content2__input_v__OR__f, ($scope) => $scope._._, "__tests__/template.marko_2_input_v#0:5/subscribe");
+const $if_content2__input_v = /*@__PURE__*/ _closure_get("input_v/8", $if_content2__input_v__OR__f, ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_v#1");
 const $if_content2__setup = ($scope) => {
 	$if_content2__input_v($scope);
 	$if_content2__input_w($scope);
 	$if_content2__f._($scope);
 };
-const $if_content2__input_w = /*@__PURE__*/ _closure_get("input_w/9", $if_content2__input_w__OR__y, ($scope) => $scope._._, "__tests__/template.marko_2_input_w#0:6/subscribe");
+const $if_content2__input_w = /*@__PURE__*/ _closure_get("input_w/9", $if_content2__input_w__OR__y, ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_w#2");
 const $if_content2__f = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content2__input_v__OR__f);
 const $if_content__if = /*@__PURE__*/ _if("#text/0", "<p> </p>", "D ", $if_content2__setup);
 const $if_content__input_inner = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__if($scope, $scope._.input_inner ? 0 : 1));
@@ -36,5 +36,5 @@ const $input_w = /*@__PURE__*/ _const("input_w", $input_w__closure);
 function $f(v) {
 	return v + "!";
 }
-_resumed["__tests__/template.marko_1/f"] = $f;
+_resumed["__tests__/template.marko/fn/$f#0"] = $f;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

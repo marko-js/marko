@@ -7,9 +7,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let log = "";
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "#button/0")}<button class=bump>bump</button>${_el_mark($scope0_id, "#button/1")}<button class=a>a</button>${_el_mark($scope0_id, "#button/2")}<button class=b${_attrs_partial(enabled && { onClick: _resume_scoped(function() {
 		log = `${log}b(${count})`;
-	}, "__tests__/template.marko_0/onClick", $scope0_id) }, { class: 1 }, "#button/3", $scope0_id, "button")}>b</button>${_el_mark($scope0_id, "#button/3")}<div class=state>${_text_mark($scope0_id, "#text/4", enabled)}:${_text_mark($scope0_id, "#text/5", count, 2)}</div><div class=log>${_text_mark($scope0_id, "#text/6", log)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0_enabled#7");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, "__tests__/template.marko/fn/$onClick#0", $scope0_id) }, { class: 1 }, "#button/3", $scope0_id, "button")}>b</button>${_el_mark($scope0_id, "#button/3")}<div class=state>${_text_mark($scope0_id, "#text/4", enabled)}:${_text_mark($scope0_id, "#text/5", count, 2)}</div><div class=log>${_text_mark($scope0_id, "#text/6", log)}</div>`);
+	_script($scope0_id, "__tests__/template.marko/effect/enabled#1");
+	_script($scope0_id, "__tests__/template.marko/effect#2");
 	_scope($scope0_id, {
 		enabled,
 		count,

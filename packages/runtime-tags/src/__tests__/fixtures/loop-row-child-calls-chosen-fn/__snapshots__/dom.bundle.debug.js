@@ -2,7 +2,7 @@
 const $template$1 = "<output></output>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $input__script = _script("__tests__/tags/label-view.marko_0_input#2", ($scope) => {
+const $input__script = _script("__tests__/tags/label-view.marko/effect/input#0", ($scope) => {
 	_debug_el_read($scope["#output/0"]).textContent = $scope.input.get();
 	console.log("run", $scope.input.get());
 });
@@ -36,6 +36,6 @@ const $input = ($scope, input) => {
 };
 const $up = ($scope) => () => "U" + $scope.input_title;
 const $low = ($scope) => () => "l" + $scope.input_title;
-_resumed["__tests__/template.marko_0/up"] = $up;
-_resumed["__tests__/template.marko_0/low"] = $low;
+_resumed["__tests__/template.marko/fn/$up#0"] = $up;
+_resumed["__tests__/template.marko/fn/$low#1"] = $low;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

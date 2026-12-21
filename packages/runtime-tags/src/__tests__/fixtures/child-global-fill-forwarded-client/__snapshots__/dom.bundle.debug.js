@@ -27,7 +27,7 @@ var mid_default = /*@__PURE__*/ _template("__tests__/tags/mid.marko", $template$
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button>t</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)($walks$1);
 const $show = /*@__PURE__*/ _let("show/2", ($scope) => $input_show($scope["#childScope/0"], $scope.show));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup($scope) {

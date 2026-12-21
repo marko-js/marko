@@ -9,7 +9,7 @@ var v_template_marko_hydrate_5_default = () => (0, import_components.init)();
 var import_vdom = require_vdom();
 const $template$2 = "<button>keep</button>";
 const $walks$2 = " b";
-const $setup__script$1 = _script("__tests__/components/tags-inner.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/components/tags-inner.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input.ref().textContent = "kept";
 }));
 const $setup$2 = $setup__script$1;
@@ -36,7 +36,7 @@ _marko_template$1.Component = (0, import_defineComponent.default)(_marko_compone
 // components/tags-child.marko
 const $template$1 = "<button>press</button>";
 const $walks$1 = " b";
-const $setup__script = _script("__tests__/components/tags-child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/components/tags-child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.getRef();
 }));
 const $setup$1 = $setup__script;
@@ -62,7 +62,7 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 // template.marko
 const $template = "<!><!><div></div><!><!>";
 const $walks = "b%b b%c";
-const $el_getter = _el_resume("__tests__/template.marko_0_#div#1", "#div/1");
+const $el_getter = _el_resume("__tests__/template.marko/getter/el#0", "#div/1");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 function $setup($scope) {
 	$dynamicTag($scope, _marko_template);
@@ -73,5 +73,5 @@ const $input = ($scope, input) => $input_useClass($scope, input.useClass);
 const $getRef = ($scope) => function() {
 	return $el_getter($scope);
 };
-_resumed["__tests__/template.marko_0/getRef"] = $getRef;
+_resumed["__tests__/template.marko/fn/$getRef#1"] = $getRef;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

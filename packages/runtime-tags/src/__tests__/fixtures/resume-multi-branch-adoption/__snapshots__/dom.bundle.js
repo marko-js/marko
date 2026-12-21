@@ -1,5 +1,5 @@
 // template.marko
-const $if_content__item__script = _script("a0", ($scope) => onAbort($scope, 0, () => $scope._._.b.append(`destroyed ${$scope._.c}`)));
+const $if_content__item__script = _script("a1", ($scope) => onAbort($scope, 0, () => $scope._._.b.append(`destroyed ${$scope._.c}`)));
 const $if_content__item = /*@__PURE__*/ _if_closure(0, 0, ($scope) => {
 	$signalReset($scope, 0);
 	_text($scope.a, $scope._.c);
@@ -11,6 +11,6 @@ const $for = /*@__PURE__*/ _for_of_unkeyed(2, "<div></div>", " ", 0, /* @__PURE_
 	$if_content__item($scope);
 }));
 const $items = /*@__PURE__*/ _let(3, ($scope) => $for($scope, [$scope.d]));
-const $setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.a, "click", function() {
 	$items($scope, []);
 }));

@@ -12,7 +12,7 @@ var keeper_default = _template("__tests__/tags/keeper.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/keeper.marko_0");
+	_script($scope0_id, "__tests__/tags/keeper.marko/effect#0");
 	_scope($scope0_id, {
 		input_content: input.content,
 		open
@@ -37,11 +37,11 @@ const $content = (input) => {
 			$content({
 				n: input.n - 1,
 				label: input.label,
-				content: _content_resume("__tests__/tags/level.marko_2*content", () => {
+				content: _content_resume("__tests__/tags/level.marko/content#0", () => {
 					const $scope2_reason = _scope_reason();
 					const $scope2_id = _scope_id();
 					_html(`<em>${_text_mark($scope2_id, "#text/0", input.n, $wg__input_n)}:${_text_mark($scope2_id, "#text/1", input.label, $wg__input_label * 2)}</em>`);
-					_subscribe($wi__input_label && $input_label__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/level.marko", "2:4"), "__tests__/tags/level.marko_2_input_n#0:4/subscribe", $wg__input_n || $wg__input_label), "__tests__/tags/level.marko_2_input_label#0:5/subscribe", $wg__input_n || $wg__input_label);
+					_subscribe($wi__input_label && $input_label__closures, _subscribe($wi__input_n && $input_n__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/level.marko", "2:4"), "__tests__/tags/level.marko/subscribe/input_n#1", $wg__input_n || $wg__input_label), "__tests__/tags/level.marko/subscribe/input_label#2", $wg__input_n || $wg__input_label);
 				}, $scope1_id)
 			});
 			_scope($scope1_id, {

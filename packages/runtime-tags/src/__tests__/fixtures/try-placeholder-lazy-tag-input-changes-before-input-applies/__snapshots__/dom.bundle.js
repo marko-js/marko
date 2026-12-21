@@ -1,12 +1,12 @@
 // template.marko
 let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.marko.setup.mjs"));
 let $load_Child_tag_input_value = /*@__PURE__*/ _load_signal(($_) => import("./v:child.marko.input_value.mjs"));
-const $placeholder_content = _content("b2", "<em>loading</em>");
+const $placeholder_content = _content("b3", "<em>loading</em>");
 const $if_content2__setup = ($scope) => {
 	$load_Child_setup($scope, $scope.b, $scope.a);
 	$load_Child_tag_input_value($scope.b, 0);
 };
-const $if_content__count = /*@__PURE__*/ _closure_get(9, ($scope) => $load_Child_tag_input_value($scope.b, $scope._._.h), ($scope) => $scope._._, "b0");
+const $if_content__count = /*@__PURE__*/ _closure_get(9, ($scope) => $load_Child_tag_input_value($scope.b, $scope._._.h), ($scope) => $scope._._, "b2");
 const $if_content__setup = ($scope) => {
 	$if_content__count($scope);
 	$load_Child_setup($scope, $scope.b, $scope.a);
@@ -17,7 +17,7 @@ const $if = /*@__PURE__*/ _if(3, "<!><!><!>", "b%/&", $if_content2__setup);
 const $first = /*@__PURE__*/ _let(5, ($scope) => $if($scope, $scope.f ? 0 : 1));
 const $show = /*@__PURE__*/ _let(6, /* @__PURE__ */ _closure($try_content__show));
 const $count = /*@__PURE__*/ _let(7, /* @__PURE__ */ _closure($if_content__count));
-const $setup__script = _script("b3", ($scope) => {
+const $setup__script = _script("b0", ($scope) => {
 	_on($scope.a, "click", function() {
 		$first($scope, true);
 	});

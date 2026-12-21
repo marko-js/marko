@@ -19,7 +19,7 @@ const $o = /*@__PURE__*/ _let("o/2", ($scope) => {
 });
 const $o_a = /*@__PURE__*/ _const("o_a", ($scope) => $input_a($scope["#childScope/0"], $scope.o_a));
 const $o_b = /*@__PURE__*/ _const("o_b", ($scope) => $input_b($scope["#childScope/0"], $scope.o_b));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$o($scope, {
 		a: 3,
 		b: 4

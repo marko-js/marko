@@ -6,7 +6,7 @@ var c2_default = _template("__tests__/tags/c2.marko", (input) => {
 	_if(() => {
 		if (input.on) {
 			const $scope2_id = _scope_id();
-			_script($scope2_id, "__tests__/tags/c2.marko_2", 0);
+			_script($scope2_id, "__tests__/tags/c2.marko/effect#2", 0);
 			_write_if($scope0_reason, 0) && _scope($scope2_id, {}, "__tests__/tags/c2.marko", "2:2");
 			_resume_branch($scope2_id);
 			return 0;
@@ -15,14 +15,14 @@ var c2_default = _template("__tests__/tags/c2.marko", (input) => {
 	_if(() => {
 		if (input.on) {
 			const $scope1_id = _scope_id();
-			_script($scope1_id, "__tests__/tags/c2.marko_1_n#0:6", 0);
+			_script($scope1_id, "__tests__/tags/c2.marko/effect/n#1", 0);
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/c2.marko", "5:2");
 			_resume_branch($scope1_id);
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, $wg__input_on);
 	_html(`<button class=inc></button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/tags/c2.marko_0");
+	_script($scope0_id, "__tests__/tags/c2.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/tags/c2.marko", 0, { n: "1:6" });
 });
 
@@ -37,6 +37,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_scope($scope1_id, {}, "__tests__/template.marko", "2:2");
 	}, 0, $scope0_id, "#text/0");
 	_html(`<button id=clear></button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

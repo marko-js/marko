@@ -15,7 +15,7 @@ var template_default = _template("a", (input) => {
 	let selected = false;
 	const myThing = {
 		selected,
-		content: _content("a0", () => {
+		content: _content("a1", () => {
 			_scope_id();
 			_scope_reason();
 			_html("<span>The thing</span>");
@@ -25,7 +25,7 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	child_default({ thing: myThing });
 	_html(`<button>Toggle</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: selected,
 		a: _existing_scope($childScope)

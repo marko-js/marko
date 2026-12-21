@@ -13,7 +13,7 @@ const $setup$1 = $await_content;
 const $input_promise$1 = $await_promise;
 const $input$1 = ($scope, input) => $input_promise$1($scope, input.promise);
 const $valueChange = ($scope) => (_new_n) => $await_content__n($scope, _new_n);
-_resumed["__tests__/tags/show-await.marko_1/valueChange"] = $valueChange;
+_resumed["__tests__/tags/show-await.marko/fn/$valueChange#0"] = $valueChange;
 var show_await_default = /*@__PURE__*/ _template("__tests__/tags/show-await.marko", $template$1, "b%c", $setup$1, $input$1);
 
 // template.marko
@@ -26,7 +26,7 @@ const $if_content__setup = ($scope) => {
 };
 const $p = /*@__PURE__*/ _let("p/6", $if_content__p);
 const $input_promise = $p;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, Promise.resolve("swapped"));
 }));
 const $setup = $setup__script;

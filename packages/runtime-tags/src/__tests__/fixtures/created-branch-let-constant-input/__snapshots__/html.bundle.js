@@ -40,11 +40,11 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	outer_default({
 		show: input.show,
-		content: _content_resume("a1", () => {
+		content: _content_resume("a0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<em>static ${_text_mark($scope1_id, "a", input.label, $wg__input_label * 2)}</em>`);
-			$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0", $wg__input_label);
+			$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_label);
 		}, $scope0_id)
 	});
 	$wi__input_show__OR__input_label && _scope($scope0_id, {

@@ -23,7 +23,7 @@ const $if_content__setup = ($scope) => {
 	$setup$1($scope["#childScope/0"]);
 };
 const $l = /*@__PURE__*/ _let("l/5", $if_content__l);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$l($scope, $scope.l + "!");
 }));
 function $setup($scope) {

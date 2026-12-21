@@ -12,13 +12,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<em>${_text_mark($scope1_id, "#text/0", input.message, $wg__input_message)}${_text_mark($scope1_id, "#text/1", input.boom ? boom() : "", $wg__input_boom * 2)}</em>`);
-		$wi__input_message__OR__input_boom && _subscribe($wi__input_boom && $input_boom__closures, _subscribe($wi__input_message && $input_message__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:4"), "__tests__/template.marko_1_input_message#0:3/subscribe", $wg__input_message || $wg__input_boom), "__tests__/template.marko_1_input_boom#0:4/subscribe", $wg__input_message || $wg__input_boom);
+		$wi__input_message__OR__input_boom && _subscribe($wi__input_boom && $input_boom__closures, _subscribe($wi__input_message && $input_message__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "5:4"), "__tests__/template.marko/subscribe/input_message#0", $wg__input_message || $wg__input_boom), "__tests__/template.marko/subscribe/input_boom#1", $wg__input_message || $wg__input_boom);
 	}, void 0, (err) => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`<b>${_text_mark($scope2_id, "#text/0", err.message, _write_guard($scope2_reason, 0))}</b>`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {}, "__tests__/template.marko", "7:6");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko/content#2");
 	_html("</main>");
 	$wi__input_message__OR__input_boom && _scope($scope0_id, {
 		"ClosureScopes:input_message/5": $wi__input_message && $input_message__closures,

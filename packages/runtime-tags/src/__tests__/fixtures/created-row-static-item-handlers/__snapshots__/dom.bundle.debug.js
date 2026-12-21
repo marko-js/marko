@@ -2,7 +2,7 @@
 const $template$1 = "<textarea></textarea>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $input_onKeyDown__script = _script("__tests__/tags/field.marko_0_input_onKeyDown#3", ($scope) => _on($scope["#textarea/0"], "keydown", $scope.input_onKeyDown));
+const $input_onKeyDown__script = _script("__tests__/tags/field.marko/effect/input_onKeyDown#0", ($scope) => _on($scope["#textarea/0"], "keydown", $scope.input_onKeyDown));
 const $input_onKeyDown = /*@__PURE__*/ _const("input_onKeyDown", $input_onKeyDown__script);
 const $input$1 = ($scope, input) => $input_onKeyDown($scope, input.onKeyDown);
 var field_default = /*@__PURE__*/ _template("__tests__/tags/field.marko", $template$1, " b", 0, $input$1);
@@ -10,7 +10,7 @@ var field_default = /*@__PURE__*/ _template("__tests__/tags/field.marko", $templ
 // template.marko
 const $template = "<!><!><p> </p>";
 const $walks = "b%bD l";
-const $for_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/1"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$count($scope._._, $scope._._.count + $scope.i * 10);
 }));
 const $for_content__setup = ($scope) => {
@@ -31,5 +31,5 @@ const $input = ($scope, input) => $input_show($scope, input.show);
 const $onKeyDown = ($scope) => function() {
 	$count($scope._._, $scope._._.count + $scope.i);
 };
-_resumed["__tests__/template.marko_2/onKeyDown"] = $onKeyDown;
+_resumed["__tests__/template.marko/fn/$onKeyDown#0"] = $onKeyDown;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

@@ -43,7 +43,7 @@ const $template = "<div><!></div><section></section>";
 const $walks = "D%l b";
 const $setup = ($_) => {};
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
-const $input_foo__script = _script("__tests__/components/tags-child.marko_0_input_foo#4", ($scope) => _attrs_script($scope, "#section/1"));
+const $input_foo__script = _script("__tests__/components/tags-child.marko/effect/input_foo#0", ($scope) => _attrs_script($scope, "#section/1"));
 const $input_foo = /*@__PURE__*/ _const("input_foo", ($scope) => {
 	_attrs_content($scope, "#section/1", $scope.input_foo);
 	$dynamicTag($scope, $scope.input_foo?.content);

@@ -31,7 +31,7 @@ var template_default = _template("a", (input) => {
 		title: "tb"
 	}];
 	_html(`<button id=rename>rename</button>${_el_mark($scope0_id, "a")}`);
-	const Row = { content: _content("a0", ({ text }) => {
+	const Row = { content: _content("a2", ({ text }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		_html(`<em>${_text_mark($scope2_id, "a", text, _write_guard($scope2_reason, 0))}</em>`);
@@ -72,7 +72,7 @@ var template_default = _template("a", (input) => {
 	}, $scope0_id) }));
 	const $childScope4 = _peek_scope_id();
 	list_default({ item: $item });
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: show,
 		d: items,

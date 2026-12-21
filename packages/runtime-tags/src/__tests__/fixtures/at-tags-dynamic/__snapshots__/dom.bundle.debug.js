@@ -1,10 +1,10 @@
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($walks$1);
-const $row_content2 = /*@__PURE__*/ _content("__tests__/template.marko_4*content", "Outside");
-const $row_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_3*content", " ", " "), { row: ($scope) => _text($scope["#text/0"], $scope.row) });
-const $item_content2 = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "bar");
-const $item_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "foo");
+const $row_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#3", "Outside");
+const $row_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#2", " ", " "), { row: ($scope) => _text($scope["#text/0"], $scope.row) });
+const $item_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "bar");
+const $item_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "foo");
 function $setup($scope) {
 	let $item;
 	forOf([
@@ -52,7 +52,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 const $template = "<!><!><!><!>";
 const $walks = "b%b%c";
 const $setup = ($_) => {};
-const $for_content3__attrs__script = _script("__tests__/tags/hello/index.marko_3_attrs#5", ($scope) => _attrs_script($scope, "#div/0"));
+const $for_content3__attrs__script = _script("__tests__/tags/hello/index.marko/effect/attrs#2", ($scope) => _attrs_script($scope, "#div/0"));
 const $for_content3__attrs = /*@__PURE__*/ _const("attrs", ($scope) => {
 	_attrs_partial($scope, "#div/0", $scope.attrs, { class: 1 });
 	$for_content3__attrs__script($scope);
@@ -63,7 +63,7 @@ const $for_content3__$temp = ($scope, $temp3) => {
 	$for_content3__attrs($scope, (({ content, ...attrs }) => attrs)($temp3));
 	$for_content3__dynamicTag($scope, $temp3.content);
 };
-const $for_content2__attrs__script = _script("__tests__/tags/hello/index.marko_2_attrs#5", ($scope) => _attrs_script($scope, "#div/0"));
+const $for_content2__attrs__script = _script("__tests__/tags/hello/index.marko/effect/attrs#1", ($scope) => _attrs_script($scope, "#div/0"));
 const $for_content2__attrs = /*@__PURE__*/ _const("attrs", ($scope) => {
 	_attrs_partial_content($scope, "#div/0", $scope.attrs, { class: 1 });
 	$for_content2__attrs__script($scope);
@@ -74,7 +74,7 @@ const $for_content2__$temp = ($scope, $temp2) => {
 	$for_content2__attrs($scope, (({ content, row, ...attrs }) => attrs)($temp2));
 	$for_content2__for($scope, [$temp2.row]);
 };
-const $for_content__attrs__script = _script("__tests__/tags/hello/index.marko_1_attrs#5", ($scope) => _attrs_script($scope, "#div/0"));
+const $for_content__attrs__script = _script("__tests__/tags/hello/index.marko/effect/attrs#0", ($scope) => _attrs_script($scope, "#div/0"));
 const $for_content__attrs = /*@__PURE__*/ _const("attrs", ($scope) => {
 	_attrs_partial($scope, "#div/0", $scope.attrs, { class: 1 });
 	$for_content__attrs__script($scope);

@@ -7,7 +7,7 @@ const $for_content__if = /*@__PURE__*/ _if("#text/0", "<pre>code <!></pre>", "Db
 const $for_content__$params = ($scope, item) => $for_content__if($scope, item?.code ? 0 : 1);
 const $for = /*@__PURE__*/ _for_of("#div/0", "<!><!><!>", "b%", 0, $for_content__$params);
 const $items = /*@__PURE__*/ _let("items/4", ($scope) => $for($scope, [$scope.items, "id"]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$items($scope, [...$scope.items.slice(1), $scope.items[0]]);
 	});

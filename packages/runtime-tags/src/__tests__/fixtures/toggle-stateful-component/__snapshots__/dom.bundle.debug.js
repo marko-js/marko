@@ -4,7 +4,7 @@ const $walks$1 = " D l";
 const $clickCount = /*@__PURE__*/ _let("clickCount/5", ($scope) => _text($scope["#text/1"], ((() => {
 	if ($scope.clickCount > 0) throw new Error("This should not have executed since the parent removes this component when the count is greater than 0");
 })(), $scope.clickCount)));
-const $setup__script = _script("__tests__/tags/counter.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/counter.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input_onCount($clickCount($scope, +$scope.clickCount + 1));
 }));
 function $setup$1($scope) {
@@ -33,5 +33,5 @@ function $setup($scope) {
 const $onCount = ($scope) => function(count) {
 	$show($scope, count < 1);
 };
-_resumed["__tests__/template.marko_0/onCount"] = $onCount;
+_resumed["__tests__/template.marko/fn/$onCount#0"] = $onCount;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, " b", $setup);

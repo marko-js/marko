@@ -10,8 +10,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		value: "",
 		...rest
 	}, "#input/1", $scope0_id, "input")}>${_el_mark($scope0_id, "#input/1")}<output>${_text_mark($scope0_id, "#text/2", v === undefined ? "undefined" : "value=" + v)}</output>`);
-	_script($scope0_id, "__tests__/template.marko_0_v#3_rest#4");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect/v+rest#0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		v,
 		rest

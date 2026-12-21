@@ -21,7 +21,7 @@ const $wrapper_content__for = /*@__PURE__*/ _for_to_unkeyed("#text/0", "<span> <
 const $wrapper_content__l_length__OR__short = /*@__PURE__*/ _or(5, ($scope) => $wrapper_content__for($scope, [$scope.short ? 0 : $scope.l_length - 1]));
 const $wrapper_content__l_length = /*@__PURE__*/ _const("l_length", $wrapper_content__l_length__OR__short);
 const $wrapper_content__short = /*@__PURE__*/ _let("short/4", $wrapper_content__l_length__OR__short);
-const $wrapper_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $wrapper_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$wrapper_content__short($scope, true);
 	$wrapper_content__l($scope, [{ name: "z" }]);
 }));
@@ -34,7 +34,7 @@ const $wrapper_content__setup = ($scope) => {
 	$wrapper_content__short($scope, false);
 	$wrapper_content__setup__script($scope);
 };
-const $wrapper_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<!><!><button>go</button>", "b%b ", $wrapper_content__setup);
+const $wrapper_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<!><!><button>go</button>", "b%b ", $wrapper_content__setup);
 function $setup($scope) {
 	$input_content_direct($scope["#childScope/0"], $wrapper_content($scope));
 }

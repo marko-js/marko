@@ -1,9 +1,9 @@
 // tags/wrap.marko
 const $template$1 = /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($template$2);
 const $walks$1 = /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($walks$2);
-const $card_content__input_label = /*@__PURE__*/ _closure_get("input_label/4", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/wrap.marko_1_input_label#0:3/subscribe");
+const $card_content__input_label = /*@__PURE__*/ _closure_get("input_label/4", ($scope) => _text($scope["#text/0"], $scope._.input_label), 0, "__tests__/tags/wrap.marko/subscribe/input_label#1");
 const $card_content__setup = $card_content__input_label;
-const $card_content = /*@__PURE__*/ _content("__tests__/tags/wrap.marko_1*content", "<em> </em>", "D ", $card_content__setup);
+const $card_content = /*@__PURE__*/ _content("__tests__/tags/wrap.marko/content#0", "<em> </em>", "D ", $card_content__setup);
 function $setup$1($scope) {
 	$setup$2($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $card_content($scope));
@@ -36,7 +36,7 @@ const $input_fn = $f;
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/2");
 const $c = /*@__PURE__*/ _let("c/8", ($scope) => $dynamicTag($scope, $scope.c));
 const $input_content = $c;
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$f($scope, () => "x");
 	$c($scope, undefined);
 }));

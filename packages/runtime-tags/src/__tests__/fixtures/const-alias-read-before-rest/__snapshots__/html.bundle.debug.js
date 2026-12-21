@@ -13,6 +13,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id, "#text/1", $wg__input_button_id, $wg__input_button_id, 0, 0, 1);
 	const { label, ...rest } = input.button;
 	_html(`<span${_attrs(rest, "#span/2", $scope0_id, "span")}>${_text_mark($scope0_id, "#text/3", label, _write_guard($scope0_reason, 1))}</span>${_el_mark($scope0_id, "#span/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0_rest#9");
+	_script($scope0_id, "__tests__/template.marko/effect/rest#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0, { "EventAttributes:#span/2": ["...rest", "7:10"] });
 }, 1);

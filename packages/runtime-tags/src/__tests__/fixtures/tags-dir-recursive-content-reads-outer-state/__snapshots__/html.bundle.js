@@ -19,7 +19,7 @@ const $content = (input) => {
 					_scope_reason();
 					const $scope3_id = _scope_id();
 					_html(`<em>held ${_text_mark($scope3_id, "a", label, 2)}</em>`);
-					_subscribe($label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), "b0");
+					_subscribe($label__closures, _scope($scope3_id, { _: _scope_with_id($scope2_id) }), "b2");
 				}, $scope2_id)
 			});
 			_scope($scope2_id, {
@@ -29,7 +29,7 @@ const $content = (input) => {
 			return 0;
 		}
 	}, $scope0_id, "d", $wg__input_depth, $wg__input_depth);
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		h: input.content,
 		i: shown,

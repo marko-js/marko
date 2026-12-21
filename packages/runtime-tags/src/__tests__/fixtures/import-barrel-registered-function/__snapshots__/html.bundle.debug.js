@@ -26,8 +26,8 @@ var barrel_default = _template("__tests__/tags/barrel.marko", (input) => {
 });
 
 // template.marko
-_resume("__tests__/tags/handlers.marko_0/export/beta", beta);
-_resume("__tests__/tags/extras.marko_0/export/gamma", gamma);
+_resume("__tests__/tags/handlers.marko/export/beta#1", beta);
+_resume("__tests__/tags/extras.marko/export/gamma#0", gamma);
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let second = gamma;
 	let message = "start";
 	_html(`<button>go</button>${_el_mark($scope0_id, "#button/0")}<div>${_text_mark($scope0_id, "#text/1", message)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		first,
 		second,

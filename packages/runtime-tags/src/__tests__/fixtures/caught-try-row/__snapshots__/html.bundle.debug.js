@@ -13,13 +13,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope3_reason = _scope_reason();
 			const $scope3_id = _scope_id();
 			_html(`<p>${_escape(row.key)}${_text_mark($scope3_id, "#text/1", check(row.fail), $wg__input_rows * 2)}</p>`);
-			$wi__input_rows && _subscribe($for_content__row_fail__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:6"), "__tests__/template.marko_3_row_fail#1:4/subscribe", $wg__input_rows);
+			$wi__input_rows && _subscribe($for_content__row_fail__closures, _scope($scope3_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "6:6"), "__tests__/template.marko/subscribe/row_fail#1", $wg__input_rows);
 		}, void 0, () => {
 			_scope_reason();
 			const $scope2_id = _scope_id();
 			_html(`Unavailable ${_escape(row.key)}`);
 			_scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "8:8");
-		}, 0, "__tests__/template.marko_2*content");
+		}, 0, "__tests__/template.marko/content#0");
 		_scope($scope1_id, {
 			"#LoopKey": row?.key,
 			"ClosureScopes:row_fail/5": $wi__input_rows && $for_content__row_fail__closures

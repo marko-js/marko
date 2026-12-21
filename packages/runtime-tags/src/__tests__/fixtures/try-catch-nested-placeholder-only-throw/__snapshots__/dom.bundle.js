@@ -8,9 +8,9 @@ const $await_content__n = /*@__PURE__*/ _let(6, ($scope) => {
 	_text($scope.d, $scope.g);
 	$await_content__if($scope, $scope.g ? 0 : 1);
 });
-const $await_content__setup__script = _script("a0", ($scope) => _on($scope.b, "click", function() {
+const $await_content__setup__script = _script("a2", ($scope) => _on($scope.b, "click", function() {
 	$await_content__n($scope, +$scope.g + 1);
 }));
 const $placeholder_content = _content("a1", "loading");
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
-const $catch_content = _content("a2", "caught <!>", "b%", 0, $catch_content__$params);
+const $catch_content = _content("a0", "caught <!>", "b%", 0, $catch_content__$params);

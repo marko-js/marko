@@ -15,7 +15,7 @@ const $keeper_content__input_prefix__OR__uid = /*@__PURE__*/ _or(4, ($scope) => 
 	_text($scope.b, $scope._.d + " " + $scope.d);
 	_attr($scope.c, "title", $scope._.d + " " + $scope.d);
 });
-const $keeper_content__input_prefix = /*@__PURE__*/ _closure_get(4, $keeper_content__input_prefix__OR__uid, 0, "a0");
+const $keeper_content__input_prefix = /*@__PURE__*/ _closure_get(4, $keeper_content__input_prefix__OR__uid, 0, "a1");
 const $keeper_content__uid = /*@__PURE__*/ _const(3, ($scope) => {
 	_attr($scope.a, "for", $scope.d);
 	_attr($scope.c, "id", $scope.d);
@@ -25,4 +25,4 @@ const $keeper_content__setup = ($scope) => {
 	$keeper_content__input_prefix($scope);
 	$keeper_content__uid($scope, _id($scope));
 };
-const $keeper_content = _content("a1", "<label> </label><input>", " D l ", $keeper_content__setup);
+const $keeper_content = _content("a0", "<label> </label><input>", " D l ", $keeper_content__setup);

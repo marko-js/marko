@@ -21,7 +21,7 @@ var template_default = _template("a", (input) => {
 	let n = 1;
 	_set_scope_reason(34);
 	let $item;
-	$item = attrTag({ content: _content("a0", () => {
+	$item = attrTag({ content: _content("a1", () => {
 		_scope_reason();
 		_scope_id();
 		_html("item");
@@ -33,7 +33,7 @@ var template_default = _template("a", (input) => {
 	});
 	static_child_default({});
 	_html(`<button class=inc>inc</button>${_el_mark($scope0_id, "c")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: n,
 		a: _existing_scope($childScope)

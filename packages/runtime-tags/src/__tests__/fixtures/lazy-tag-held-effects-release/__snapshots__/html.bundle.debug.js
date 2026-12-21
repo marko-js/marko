@@ -2,7 +2,7 @@
 var log_effect_default = _template("__tests__/tags/log-effect.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	_script($scope0_id, "__tests__/tags/log-effect.marko_0_input_id#2", 0);
+	_script($scope0_id, "__tests__/tags/log-effect.marko/effect/input_id#0", 0);
 	_scope($scope0_id, { input_id: input.id }, "__tests__/tags/log-effect.marko", 0, { input_id: ["input.id"] });
 });
 

@@ -8,9 +8,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_await($scope0_id, "#text/2", resolveAfter(input.user), ({ name, tags: [first] }) => {
 		const $scope1_id = _scope_id();
 		_html(`<span>${_text_mark($scope1_id, "#text/0", name, $wg__input_user)}:${_text_mark($scope1_id, "#text/1", first, $wg__input_user * 2)}:${_text_mark($scope1_id, "#text/2", count, 2)}</span>`);
-		_subscribe($count__closures, _scope($scope1_id, {}, "__tests__/template.marko", "4:2"), "__tests__/template.marko_1_count#0:6/subscribe");
+		_subscribe($count__closures, _scope($scope1_id, {}, "__tests__/template.marko", "4:2"), "__tests__/template.marko/subscribe/count#1");
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		count,
 		"ClosureScopes:count/7": $count__closures

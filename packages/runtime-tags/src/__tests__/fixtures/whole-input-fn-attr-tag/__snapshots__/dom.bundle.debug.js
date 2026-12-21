@@ -1,7 +1,7 @@
 // tags/reader.marko
 const $template$1 = "<button>read</button>";
 const $walks$1 = " b";
-const $setup__script = _script("__tests__/tags/reader.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/reader.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input.onRead($scope.input.read() + ":" + $scope.input.opt.v);
 }));
 const $setup$1 = $setup__script;
@@ -26,6 +26,6 @@ const $onRead = ($scope) => function(v) {
 	$shown($scope, v);
 };
 const $read = ($scope) => () => $scope.input_label;
-_resumed["__tests__/template.marko_0/onRead"] = $onRead;
-_resumed["__tests__/template.marko_0/read"] = $read;
+_resumed["__tests__/template.marko/fn/$onRead#1"] = $onRead;
+_resumed["__tests__/template.marko/fn/$read#0"] = $read;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

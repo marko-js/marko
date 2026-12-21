@@ -36,7 +36,7 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`<em>${_text_mark($scope1_id, "a", input.label, $wg__input_label)}</em>`);
-		$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0", $wg__input_label);
+		$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", $wg__input_label);
 	}, $scope0_id) });
 	_if(() => {
 		{
@@ -56,7 +56,7 @@ var template_default = _template("a", (input) => {
 		_scope($scope3_id, { a: $wi__input_tag && _existing_scope($childScope2) });
 	}, 0, $scope0_id, "c");
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "d")}`);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		h: input.tag,
 		i: show,

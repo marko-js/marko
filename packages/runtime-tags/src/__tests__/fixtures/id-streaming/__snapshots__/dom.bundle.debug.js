@@ -33,17 +33,17 @@ const $catch_content__setup = ($scope) => {
 	$input_uid($scope["#childScope/0"]);
 };
 const $catch_content__$params = ($scope, error) => $input_name($scope["#childScope/0"], error?.message);
-const $catch_content = _content_resume("__tests__/template.marko_3*content", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $catch_content__setup, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#2", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $catch_content__setup, $catch_content__$params);
 const $placeholder_content__heading = /*@__PURE__*/ _closure_get("heading/7", ($scope) => $input_heading($scope["#childScope/0"], $scope._.heading));
 const $placeholder_content__setup = ($scope) => {
 	$placeholder_content__heading($scope);
 	$input_name($scope["#childScope/0"], "loading");
 	$input_uid($scope["#childScope/0"]);
 };
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $placeholder_content__setup);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#1", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $placeholder_content__setup);
 const $await_content = /*@__PURE__*/ _await_content("#text/1", "<!><!><!>", "b%");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/1", $await_content__$params);
-const $try_content__input_promise = /*@__PURE__*/ _closure_get("input_promise/6", ($scope) => $try_content__await_promise($scope, $scope._.input_promise), 0, "__tests__/template.marko_1_input_promise#0:4/subscribe");
+const $try_content__input_promise = /*@__PURE__*/ _closure_get("input_promise/6", ($scope) => $try_content__await_promise($scope, $scope._.input_promise), 0, "__tests__/template.marko/subscribe/input_promise#0");
 const $try_content__setup = ($scope) => {
 	$try_content__input_promise($scope);
 	$try_content__heading($scope);

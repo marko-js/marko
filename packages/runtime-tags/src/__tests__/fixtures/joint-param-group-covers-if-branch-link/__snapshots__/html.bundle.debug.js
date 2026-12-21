@@ -14,7 +14,7 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 				if (input.show) {
 					const $scope2_id = _scope_id();
 					_html(`<i>${_text_mark($scope2_id, "#text/0", input.a + ":" + JSON.stringify(input.b), $wg__input_a__OR__input_b)}</i>`);
-					$wi__input_show__OR__input_a__OR__input_b && _subscribe($wi__input_b && $input_b__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/panel.marko", "3:6"), "__tests__/tags/panel.marko_2_input_a#0:4/subscribe", $wg__input_a__OR__input_b), "__tests__/tags/panel.marko_2_input_b#0:5/subscribe", $wg__input_a__OR__input_b);
+					$wi__input_show__OR__input_a__OR__input_b && _subscribe($wi__input_b && $input_b__closures, _subscribe($wi__input_a && $input_a__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/panel.marko", "3:6"), "__tests__/tags/panel.marko/subscribe/input_a#0", $wg__input_a__OR__input_b), "__tests__/tags/panel.marko/subscribe/input_b#1", $wg__input_a__OR__input_b);
 					return 0;
 				}
 			}, $scope1_id, "#span/0", $wg__input_show, $wg__input_show, $wg__input_show, "</span>", 1);
@@ -132,7 +132,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		b: 1,
 		show: true
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/1": _existing_scope($childScope),

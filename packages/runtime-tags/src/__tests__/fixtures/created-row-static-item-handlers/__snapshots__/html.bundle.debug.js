@@ -3,7 +3,7 @@ var field_default = _template("__tests__/tags/field.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	_html(`<textarea></textarea>${_el_mark($scope0_id, "#textarea/0")}`);
-	_script($scope0_id, "__tests__/tags/field.marko_0_input_onKeyDown#3");
+	_script($scope0_id, "__tests__/tags/field.marko/effect/input_onKeyDown#0");
 	_scope($scope0_id, { input_onKeyDown: input.onKeyDown }, "__tests__/tags/field.marko", 0, { input_onKeyDown: ["input.onKeyDown"] });
 });
 
@@ -19,9 +19,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				const $scope2_id = _scope_id();
 				field_default({ onKeyDown: _resume_scoped(function() {
 					count += i;
-				}, "__tests__/template.marko_2/onKeyDown", $scope2_id) });
+				}, "__tests__/template.marko/fn/$onKeyDown#0", $scope2_id) });
 				_html(`<button>+</button>${_el_mark($scope2_id, "#button/1")}`);
-				_script($scope2_id, "__tests__/template.marko_2");
+				_script($scope2_id, "__tests__/template.marko/effect#1");
 				_scope($scope2_id, {
 					i,
 					_: _scope_with_id($scope1_id)

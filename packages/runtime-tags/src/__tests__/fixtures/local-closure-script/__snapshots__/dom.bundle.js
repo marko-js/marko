@@ -1,2 +1,2 @@
 // template.marko
-const $item_content__item__script = _script("a0", ($scope) => $scope.a.innerHTML = $scope.b);
+const $item_content__item__script = _script("a1", ($scope) => $scope.a.innerHTML = $scope.b);

@@ -8,10 +8,10 @@ var template_default = _template("a", (input) => {
 	_for_of([get()], (v) => {
 		const $scope1_id = _scope_id();
 		_html(`<button class=call>call</button>${_el_mark($scope1_id, "a")}`);
-		_script($scope1_id, "a0");
+		_script($scope1_id, "a1");
 		_scope($scope1_id, { c: v });
 	}, 0, $scope0_id, "a", 1, 1, 0, 0, 1);
 	_html(`<button class=inc>inc</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { c: n });
 }, 1);

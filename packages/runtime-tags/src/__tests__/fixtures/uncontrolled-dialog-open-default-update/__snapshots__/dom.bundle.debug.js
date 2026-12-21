@@ -5,7 +5,7 @@ const $open = /*@__PURE__*/ _let("open/3", ($scope) => {
 	_attr_dialog_open_default($scope, "#dialog/0", $scope.open);
 	_attr_dialog_open($scope, "#dialog/1", $scope.open, undefined);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_attr_dialog_open_script($scope, "#dialog/1");
 	_on($scope["#button/2"], "click", function() {
 		$open($scope, true);

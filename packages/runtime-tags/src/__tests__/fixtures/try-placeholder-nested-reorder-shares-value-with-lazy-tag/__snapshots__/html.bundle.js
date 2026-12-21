@@ -42,22 +42,22 @@ var template_default = _template("b", (input) => {
 						$Child_withLoadAssets({ shared });
 						let count = 0;
 						_html(`<button class=placeholder>${_text_mark($scope8_id, "d", count)}</button>${_el_mark($scope8_id, "c")}`);
-						_script($scope8_id, "b0");
+						_script($scope8_id, "b3");
 						_scope($scope8_id, {
 							e: shared,
 							f: count
 						});
-					}, void 0, "b1");
+					}, void 0, "b2");
 				}, 0);
 			}, () => {
 				_scope_reason();
 				_scope_id();
 				_html("middle");
-			}, void 0, "b2");
+			}, void 0, "b1");
 		}, 0);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("outer");
-	}, void 0, "b3");
+	}, void 0, "b0");
 }, 1);

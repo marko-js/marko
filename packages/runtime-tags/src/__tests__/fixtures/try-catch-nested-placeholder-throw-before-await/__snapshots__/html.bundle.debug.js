@@ -18,7 +18,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_html(`inner loading ${_escape((() => {
 				throw new Error("inner placeholder");
 			})())}`);
-		}, void 0, "__tests__/template.marko_5*content");
+		}, void 0, "__tests__/template.marko/content#2");
 		_await($scope1_id, "#text/1", resolveAfter("outer", 2), (y) => {
 			const $scope7_id = _scope_id();
 			_html(`<div>${_escape(y)}</div>`);
@@ -32,5 +32,5 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope3_id = _scope_id();
 		_html(`caught ${_text_mark($scope3_id, "#text/0", err.message, _write_guard($scope3_reason, 0) * 2)}`);
 		_write_if($scope3_reason, 0) && _scope($scope3_id, {}, "__tests__/template.marko", "5:4");
-	}, "__tests__/template.marko_2*content", "__tests__/template.marko_3*content");
+	}, "__tests__/template.marko/content#0", "__tests__/template.marko/content#1");
 }, 1);

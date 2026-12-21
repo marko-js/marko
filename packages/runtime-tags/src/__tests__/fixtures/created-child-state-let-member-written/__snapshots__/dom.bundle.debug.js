@@ -23,7 +23,7 @@ const $o = /*@__PURE__*/ _let("o/6", ($scope) => $o_label($scope, $scope.o?.labe
 const $a = /*@__PURE__*/ _let("a/5", ($scope) => $o($scope, { label: $scope.a }));
 const $input_label = $a;
 const $o_label = /*@__PURE__*/ _const("o_label", ($scope) => _text($scope["#text/0"], $scope.o_label));
-const $setup__script = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	console.log($scope.o_label);
 }));
 const $setup = $setup__script;

@@ -4,7 +4,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	_dynamic_tag($scope0_id, "#text/0", input.content, {}, 0, 0, _write_guard($scope0_reason, 0));
 	_html(`<div></div>${_el_mark($scope0_id, "#div/1")}`);
-	const $return = _resume_scoped(() => (html) => ((el) => el())(_el_read_error).innerHTML = html, "__tests__/tags/child.marko_0/_return", $scope0_id);
+	const $return = _resume_scoped(() => (html) => ((el) => el())(_el_read_error).innerHTML = html, "__tests__/tags/child.marko/fn/$_return#0", $scope0_id);
 	_scope($scope0_id, {}, "__tests__/tags/child.marko", 0);
 	return $return;
 });
@@ -13,10 +13,10 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	let setHtml = child_default({ content: _content("__tests__/template.marko_1*content", () => {
+	let setHtml = child_default({ content: _content("__tests__/template.marko/content#0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
-		_script($scope1_id, "__tests__/template.marko_1_setHtml#0:2", 0);
+		_script($scope1_id, "__tests__/template.marko/effect/setHtml#1", 0);
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "1:2");
 	}, $scope0_id) });
 	_scope($scope0_id, { setHtml }, "__tests__/template.marko", 0, { setHtml: "1:8" });

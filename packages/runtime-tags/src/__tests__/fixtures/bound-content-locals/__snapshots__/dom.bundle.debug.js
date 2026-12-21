@@ -6,7 +6,7 @@ const $for_content__$params = ($scope, item) => $for_content__dynamicTag($scope,
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/1", "<!><!><!>", "b%", 0, $for_content__$params);
 const $items = /*@__PURE__*/ _let("items/5", ($scope) => $for($scope, [$scope.items]));
 const $input_item = $items;
-const $setup__script$1 = _script("__tests__/tags/list.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/list.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, [...$scope.items]);
 }));
 const $setup$1 = $setup__script$1;
@@ -16,10 +16,10 @@ var list_default = /*@__PURE__*/ _template("__tests__/tags/list.marko", $templat
 // template.marko
 const $template = "<button>+</button><!><!>";
 const $walks = " b%c";
-const $item_content__n = /*@__PURE__*/ _closure_get("n/8", ($scope) => _text($scope["#text/1"], $scope._._.n), ($scope) => $scope._._, "__tests__/template.marko_2_n#0:6/subscribe");
+const $item_content__n = /*@__PURE__*/ _closure_get("n/8", ($scope) => _text($scope["#text/1"], $scope._._.n), ($scope) => $scope._._, "__tests__/template.marko/subscribe/n#2");
 const $item_content__setup = $item_content__n;
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_2*content", "<em><!> <!></em>", "D%c%", $item_content__setup), { item_text: ($scope) => _text($scope["#text/0"], $scope.item_text) });
-_resumed["__tests__/template.marko_2*content"] = $item_content;
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", "<em><!> <!></em>", "D%c%", $item_content__setup), { item_text: ($scope) => _text($scope["#text/0"], $scope.item_text) });
+_resumed["__tests__/template.marko/content#1"] = $item_content;
 const $if_content__input_items = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => {
 	let $item;
 	forOf($scope._.input_items, (item) => $item = attrTags($item, { content: $item_content($scope, { item_text: item?.text }) }));
@@ -31,7 +31,7 @@ const $if_content__setup = ($scope) => {
 };
 const $n__closure = /*@__PURE__*/ _closure($item_content__n);
 const $n = /*@__PURE__*/ _let("n/6", $n__closure);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

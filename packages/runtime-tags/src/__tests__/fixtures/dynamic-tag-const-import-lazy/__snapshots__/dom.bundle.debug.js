@@ -1,7 +1,7 @@
 // child.marko
 const $template = "<button> </button>";
 const $walks = " D l";
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$scope.input_valueChange($scope.input_value + 1);
 }));
 const $setup = $setup__script;
@@ -30,7 +30,7 @@ function $setup($scope) {
 	$value($scope, 0);
 }
 const $valueChange = ($scope) => (_new_value) => $value($scope, _new_value);
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);
 
 // v:child.marko.setup.js

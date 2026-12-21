@@ -31,7 +31,7 @@ var template_default = _template("a", (input) => {
 				_html(_escape((() => {
 					throw new Error("inner placeholder");
 				})()));
-			}, void 0, "a0");
+			}, void 0, "a2");
 			_await($scope3_id, "b", resolveAfter("y", 2), (v) => {
 				_scope_id();
 				_html(_escape(v));
@@ -50,6 +50,6 @@ var template_default = _template("a", (input) => {
 		const $scope2_id = _scope_id();
 		_html(`caught ${_text_mark($scope2_id, "a", err.message, _write_guard($scope2_reason, 0) * 2)}`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {});
-	}, 0, "a2");
+	}, 0, "a0");
 	log_effect_default({ id: "after" });
 }, 1);

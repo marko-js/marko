@@ -32,7 +32,7 @@ var template_default = _template("a", (input) => {
 			const $scope2_id = _scope_id();
 			_await($scope2_id, "a", item.promise, (ready) => {
 				const $scope3_id = _scope_id();
-				_dynamic_tag($scope3_id, "a", input.loaded ? loaded_default : "section", { name: ready }, _content_resume("a0", () => {
+				_dynamic_tag($scope3_id, "a", input.loaded ? loaded_default : "section", { name: ready }, _content_resume("a2", () => {
 					const $scope4_id = _scope_id();
 					_scope_reason();
 					field_default({ name: item.key });
@@ -44,7 +44,7 @@ var template_default = _template("a", (input) => {
 				]), 0, $wg__input_items__OR__input_loaded);
 				$wi__input_items__OR__input_loaded && _subscribe($wi__input_loaded && $input_loaded__closures, _scope($scope3_id, { c: $wi__input_loaded && ready }), "a1", $wg__input_items__OR__input_loaded);
 			}, $wg__input_items__OR__input_loaded);
-			$wi__input_items__OR__input_loaded && _subscribe($wi__input_items && $for_content__item_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a2", 0);
+			$wi__input_items__OR__input_loaded && _subscribe($wi__input_items && $for_content__item_promise__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", 0);
 			$wi__input_items__OR__input_loaded && $wg__input_items && _resume_branch($scope2_id);
 		}, () => {
 			_scope_reason();

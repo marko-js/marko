@@ -44,41 +44,41 @@ var template_default = _template("a", (input) => {
 	_var($scope0_id, "v", $childScope5, "a8");
 	const { aChange: obj_aChange, a: e, ...rest } = obj;
 	_html(`<button class=e>${_text_mark($scope0_id, "x", e)} ${_text_mark($scope0_id, "y", typeof obj.aChange, 2)} ${_text_mark($scope0_id, "z", Object.keys(rest).join(), 2)}</button>${_el_mark($scope0_id, "w")}`);
-	const First = { content: _content("a9", ({ value, valueChange }) => {
+	const First = { content: _content("a14", ({ value, valueChange }) => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<button class=first>${_text_mark($scope1_id, "b", value)} ${_escape(typeof valueChange)}</button>${_el_mark($scope1_id, "a")}`);
-		_script($scope1_id, "a10");
+		_script($scope1_id, "a15");
 		_scope($scope1_id, {
 			f: value,
 			g: valueChange
 		});
 	}, $scope0_id) };
-	const Last = { content: _content("a11", ({ valueChange, value }) => {
+	const Last = { content: _content("a16", ({ valueChange, value }) => {
 		const $scope2_id = _scope_id();
 		_scope_reason();
 		_html(`<button class=last>${_text_mark($scope2_id, "b", value)} ${_escape(typeof valueChange)}</button>${_el_mark($scope2_id, "a")}`);
-		_script($scope2_id, "a12");
+		_script($scope2_id, "a17");
 		_scope($scope2_id, {
 			f: valueChange,
 			g: value
 		});
 	}, $scope0_id) };
-	const FirstRenamed = { content: _content("a13", ({ value, valueChange: onValue }) => {
+	const FirstRenamed = { content: _content("a18", ({ value, valueChange: onValue }) => {
 		const $scope3_id = _scope_id();
 		_scope_reason();
 		_html(`<button class=first-renamed>${_text_mark($scope3_id, "b", value)} ${_escape(typeof onValue)}</button>${_el_mark($scope3_id, "a")}`);
-		_script($scope3_id, "a14");
+		_script($scope3_id, "a19");
 		_scope($scope3_id, {
 			f: value,
 			g: onValue
 		});
 	}, $scope0_id) };
-	const LastRenamed = { content: _content("a15", ({ valueChange: onValue, value }) => {
+	const LastRenamed = { content: _content("a20", ({ valueChange: onValue, value }) => {
 		const $scope4_id = _scope_id();
 		_scope_reason();
 		_html(`<button class=last-renamed>${_text_mark($scope4_id, "b", value)} ${_escape(typeof onValue)}</button>${_el_mark($scope4_id, "a")}`);
-		_script($scope4_id, "a16");
+		_script($scope4_id, "a21");
 		_scope($scope4_id, {
 			f: onValue,
 			g: value
@@ -113,11 +113,11 @@ var template_default = _template("a", (input) => {
 		valueChange: _resume_scoped((_new_z) => z = _new_z, "a3", $scope0_id)
 	});
 	_html(`<div>${_text_mark($scope0_id, "a4", w)} ${_text_mark($scope0_id, "a5", x, 2)} ${_text_mark($scope0_id, "a6", y, 2)} ${_text_mark($scope0_id, "a7", z, 2)}</div>`);
-	_script($scope0_id, "a17");
-	_script($scope0_id, "a18");
-	_script($scope0_id, "a19");
-	_script($scope0_id, "a20");
-	_script($scope0_id, "a21");
+	_script($scope0_id, "a9");
+	_script($scope0_id, "a10");
+	_script($scope0_id, "a11");
+	_script($scope0_id, "a12");
+	_script($scope0_id, "a13");
 	_scope($scope0_id, {
 		a9: a,
 		aa: aChange,

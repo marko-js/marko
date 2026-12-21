@@ -15,7 +15,7 @@ const $list_length = /*@__PURE__*/ _const("list_length", ($scope) => {
 });
 const $if = /*@__PURE__*/ _if("#text/1", "<span> </span>", "D ", $if_content__setup);
 const $open = /*@__PURE__*/ _let("open/6", ($scope) => $if($scope, $scope.open ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/2"], "click", function() {
 		$list($scope, [...$scope.list]);
 	});

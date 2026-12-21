@@ -35,13 +35,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "#text/0");
-		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "10:2"), "__tests__/template.marko_1_show#0:5/subscribe");
+		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "10:2"), "__tests__/template.marko/subscribe/show#1");
 	}, () => {
 		_scope_reason();
 		const $scope3_id = _scope_id();
 		_html("<em>loading</em>");
-	}, void 0, "__tests__/template.marko_3*content");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, void 0, "__tests__/template.marko/content#2");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		show,
 		"ClosureScopes:show/6": $show__closures

@@ -30,10 +30,10 @@ var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_color = _write_guard($scope0_reason, 6), $wi__input_color = _write_if($scope0_reason, 6), $wi__input_color__OR__input_show = _write_if($scope0_reason, 2), $wg__input_show = _write_guard($scope0_reason, 9);
 	const $scope0_id = _scope_id();
 	const $input_color__closures = /* @__PURE__ */ new Set();
-	const Box = { content: _content("a5", ({ color }) => {
+	const Box = { content: _content("a2", ({ color }) => {
 		const $scope5_id = _scope_id();
 		const $scope5_reason = _scope_reason();
-		_html(`${_style_html(`--M_a0:${_escape_style_value(color)};`)}${_el_mark($scope5_id, "a", _write_guard($scope5_reason, 0))}<div class=box></div>`);
+		_html(`${_style_html(`--M_a:${_escape_style_value(color)};`)}${_el_mark($scope5_id, "a", _write_guard($scope5_reason, 0))}<div class=box></div>`);
 		_write_if($scope5_reason, 0) && _scope($scope5_id, {});
 	}, $scope0_id) };
 	_for_of(input.rows, () => {
@@ -66,16 +66,16 @@ var template_default = _template("a", (input) => {
 	const $childScope2 = _peek_scope_id();
 	reveal_default({
 		show: input.show,
-		content: _content_resume("a7", () => {
+		content: _content_resume("a0", () => {
 			_scope_reason();
 			const $scope4_id = _scope_id();
 			_html(`${_style_html(`--M_a3:${_escape_style_value(input.color)};`)}${_el_mark($scope4_id, "a", $wg__input_color)}<div class=content></div>`);
-			$wi__input_color__OR__input_show && _subscribe($wi__input_color && $input_color__closures, _scope($scope4_id, { _: _scope_with_id($scope0_id) }), "a6", $wg__input_color);
+			$wi__input_color__OR__input_show && _subscribe($wi__input_color && $input_color__closures, _scope($scope4_id, { _: _scope_with_id($scope0_id) }), "a1", $wg__input_color);
 		}, $scope0_id)
 	});
 	_set_scope_reason(_write_guard($scope0_reason, 10) << 1);
 	let $item;
-	forOf(input.colors, (color) => $item = attrTags($item, { content: _content("a8", () => {
+	forOf(input.colors, (color) => $item = attrTags($item, { content: _content("a3", () => {
 		const $scope6_reason = _scope_reason();
 		const $scope6_id = _scope_id();
 		_html(`${_style_html(`--M_a4:${_escape_style_value(color)};`)}${_el_mark($scope6_id, "a", _write_guard($scope6_reason, 0))}<div class=item></div>`);

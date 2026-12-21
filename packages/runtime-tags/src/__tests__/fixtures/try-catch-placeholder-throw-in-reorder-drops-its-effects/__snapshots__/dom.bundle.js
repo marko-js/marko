@@ -5,7 +5,7 @@ const $input_id__script = _script("b0", ($scope) => document.getElementById("log
 const $placeholder_content2__setup = ($scope) => _text($scope.a, (() => {
 	throw new Error("inner placeholder");
 })());
-const $placeholder_content2 = _content("a0", " ", " ", $placeholder_content2__setup);
+const $placeholder_content2 = _content("a2", " ", " ", $placeholder_content2__setup);
 const $placeholder_content = _content("a1", "loading");
 const $catch_content__$params = ($scope, err) => _text($scope.a, err?.message);
-const $catch_content = _content("a2", "caught <!>", "b%", 0, $catch_content__$params);
+const $catch_content = _content("a0", "caught <!>", "b%", 0, $catch_content__$params);

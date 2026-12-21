@@ -20,11 +20,11 @@ var wrap_default = _template("c", (input) => {
 		fn: function() {
 			return "f:" + input.label;
 		},
-		content: _content("c1", () => {
+		content: _content("c0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<em>${_text_mark($scope1_id, "a", input.label, $wg__input_label)}</em>`);
-			$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c0", $wg__input_label);
+			$wi__input_label && _subscribe($input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c1", $wg__input_label);
 		}, $scope0_id)
 	});
 	$wi__input_label && _scope($scope0_id, {

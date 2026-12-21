@@ -26,6 +26,7 @@ import {
   Chunk,
   deferBranchStart,
   getAsyncContent,
+  NOOP,
   type ScopeInternals,
   withAsyncContent,
   withBranchId,
@@ -551,7 +552,7 @@ export function _try(
   accessor: Accessor,
   content: () => void,
   placeholderContent?: ServerRenderer,
-  catchContent?: ServerRenderer,
+  catchContent?: ServerRenderer | 1,
   placeholderId?: string,
   catchId?: string,
 ) {
@@ -564,10 +565,12 @@ export function _try(
   const { state } = boundary;
   const { resumeWrites } = boundary;
   const beforeBranch = deferBranchStart(chunk);
+  // An empty catch handles the error but has no renderer to resume.
+  const emptyCatch = catchContent === 1;
   const renderers = (): void =>
     writeTryRenderers(
       branchId,
-      catchContent && register(catchId!, catchContent),
+      emptyCatch ? 1 : catchContent && register(catchId!, catchContent),
       placeholderContent && register(placeholderId!, placeholderContent),
     );
   // Whether `tryBoundary` writes the renderers itself once the body settles,
@@ -583,7 +586,7 @@ export function _try(
             placeholderBranchId,
           )
       : content,
-    catchContent,
+    emptyCatch ? NOOP : catchContent,
     branchId,
     renderers,
   );

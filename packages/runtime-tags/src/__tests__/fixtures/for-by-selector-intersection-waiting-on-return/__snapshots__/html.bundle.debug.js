@@ -19,14 +19,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let short = false;
 	const $childScope = _peek_scope_id();
 	let r = child_default({ v: short });
-	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_0_r#7/var");
+	_var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/r#0");
 	_for_of(r ? items.slice(0, 1) : items, (item) => {
 		const $scope1_id = _scope_id();
 		_html(`<span${item.id === selected ? " class=on" : ""}>${_escape(item.id)}</span>${_el_mark($scope1_id, "#span/0")}`);
 		_scope($scope1_id, { "#LoopKey": item?.id }, "__tests__/template.marko", "5:2", { "#LoopKey": ["item.id", "5:6"] });
 	}, "id", $scope0_id, "#text/2", 1, 1, 0, 0, 1);
 	_html(`<button>go</button>${_el_mark($scope0_id, "#button/3")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		items,
 		selected,

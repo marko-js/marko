@@ -22,7 +22,7 @@ var template_default = _template("b", (input) => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`<p>${_text_mark($scope2_id, "a", input.error ? boom(input.error) : "ok", $wg__input_error)}</p>`);
-		$wi__input_error && _subscribe($input_error__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "b1", $wg__input_error);
+		$wi__input_error && _subscribe($input_error__closures, _scope($scope2_id, { _: _scope_with_id($scope0_id) }), "b2", $wg__input_error);
 	}, void 0, (err) => {
 		const $scope1_reason = _scope_reason(), $wg__err_message = _write_guard($scope1_reason, 0);
 		const $scope1_id = _scope_id();
@@ -33,9 +33,9 @@ var template_default = _template("b", (input) => {
 		_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			c: $wi__input_label && _existing_scope($childScope)
-		}), "b0", $wg__err_message);
+		}), "b1", $wg__err_message);
 		$wg__err_message || $wg__input_label && _resume_branch($scope1_id);
-	}, 0, "b2");
+	}, 0, "b0");
 	_scope($scope0_id, {
 		d: input.label,
 		f: $wi__input_label && $input_label__closures,

@@ -41,13 +41,13 @@ var nested_default = _template("__tests__/tags/nested.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_flip = _write_if($scope0_reason, 1), $wg__input_flip = _write_guard($scope0_reason, 1);
 	const $scope0_id = _scope_id();
-	const Item = { content: _content("__tests__/template.marko_1*content", ({ name }) => {
+	const Item = { content: _content("__tests__/template.marko/content#0", ({ name }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_set_scope_reason(0);
 		field_default({ name });
 	}, $scope0_id) };
-	const Content = { content: _content("__tests__/template.marko_4*content", ({ item: items }) => {
+	const Content = { content: _content("__tests__/template.marko/content#1", ({ item: items }) => {
 		const $scope4_id = _scope_id();
 		const $scope4_reason = _scope_reason(), $wg__items = _write_guard($scope4_reason, 0), $wi__items = _write_if($scope4_reason, 0);
 		_for_of(items, (item) => {
@@ -70,14 +70,14 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 1;
 		}
 	}, $scope0_id, "#text/0", $wg__input_flip, $wg__input_flip);
-	_dynamic_tag($scope0_id, "#text/1", input.flip ? field_default : "section", { name: "dynamic" }, _content_resume("__tests__/template.marko_6*content", () => {
+	_dynamic_tag($scope0_id, "#text/1", input.flip ? field_default : "section", { name: "dynamic" }, _content_resume("__tests__/template.marko/content#2", () => {
 		const $scope6_id = _scope_id();
 		_scope_reason();
 		field_default({ name: "content" });
 	}, $scope0_id), 0, $wg__input_flip);
 	_set_scope_reason(_write_guard($scope0_reason, 2) << 1);
 	let $item;
-	forOf(input.items, (item) => $item = attrTags($item, { content: _content("__tests__/template.marko_7*content", () => {
+	forOf(input.items, (item) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#3", () => {
 		const $scope7_reason = _scope_reason(), $wg__item_key = _write_guard($scope7_reason, 0);
 		const $scope7_id = _scope_id();
 		_set_scope_reason($wg__item_key << 3 | $wg__item_key << 7);
@@ -87,7 +87,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) }));
 	const $childScope2 = _peek_scope_id();
 	Content.content({ item: $item });
-	forward_default({ content: _content("__tests__/template.marko_8*content", () => {
+	forward_default({ content: _content("__tests__/template.marko/content#4", () => {
 		_scope_reason();
 		const $scope8_id = _scope_id();
 		field_default({ name: "forwarded" });

@@ -24,9 +24,9 @@ var template_default = _template("a", (input) => {
 					const $scope7_id = _scope_id();
 					let count = 0;
 					_html(`<button>placeholder ${_text_mark($scope7_id, "b", count, 2)}</button>${_el_mark($scope7_id, "a")}`);
-					_script($scope7_id, "a0");
+					_script($scope7_id, "a4");
 					_scope($scope7_id, { c: count });
-				}, void 0, "a1");
+				}, void 0, "a3");
 				_html(_escape((() => {
 					throw new Error("ERROR!");
 				})()));
@@ -41,11 +41,11 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a3");
+	}, void 0, "a1");
 	_await($scope0_id, "d", resolveAfter("done", 2), (done) => {
 		_scope_id();
 		_html(_escape(done));
 	}, 0);
-	_script($scope0_id, "a4");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { e: count });
 }, 1);

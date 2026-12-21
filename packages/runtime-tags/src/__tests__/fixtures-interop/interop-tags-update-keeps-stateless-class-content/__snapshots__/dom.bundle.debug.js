@@ -35,7 +35,7 @@ const $m = /*@__PURE__*/ _let("m/6", ($scope) => {
 	_text($scope["#text/1"], $scope.m);
 	$input_content__OR__m($scope);
 });
-const $setup__script = _script("__tests__/components/tags-child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/components/tags-child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$m($scope, +$scope.m + 1);
 }));
 function $setup($scope) {

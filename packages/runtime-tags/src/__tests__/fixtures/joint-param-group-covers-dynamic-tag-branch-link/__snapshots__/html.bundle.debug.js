@@ -41,7 +41,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	wrap_default({
 		show: input.show,
-		content: _content_resume("__tests__/tags/child.marko_1*content", () => {
+		content: _content_resume("__tests__/tags/child.marko/content#0", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_dynamic_tag($scope1_id, "#text/0", input.which ? one_default : two_default, { id: input.id }, 0, 0, $wg__input_which__OR__input_id);
@@ -52,7 +52,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 				$wi__input_show__OR__input_id && _subscribe($wi__input_id && $input_id__closures, _scope($scope3_id, {
 					_: _scope_with_id($scope1_id),
 					"ClosureSignalIndex:input_id/7": $wi__input_id && 2
-				}, "__tests__/tags/child.marko", "5:4"), "__tests__/tags/child.marko_3_input_id#0:5/subscribe", $wg__input_id);
+				}, "__tests__/tags/child.marko", "5:4"), "__tests__/tags/child.marko/subscribe/input_id#5", $wg__input_id);
 			}, () => {
 				const $scope2_reason = _scope_reason();
 				const $scope2_id = _scope_id();
@@ -60,9 +60,9 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 				_subscribe($wi__input_id && $input_id__closures, _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
 					"ClosureSignalIndex:input_id/7": $wi__input_id && 1
-				}, "__tests__/tags/child.marko", "7:6"), "__tests__/tags/child.marko_2_input_id#0:5/subscribe", $wg__input_id);
-			}, void 0, "__tests__/tags/child.marko_2*content");
-			_subscribe($wi__input_id && $input_id__closures, _subscribe($wi__input_which && $input_which__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/child.marko", "3:2"), "__tests__/tags/child.marko_1_input_which#0:4/subscribe", $wg__input_which__OR__input_id), "__tests__/tags/child.marko_1_input_id#0:5/subscribe", $wg__input_which__OR__input_id);
+				}, "__tests__/tags/child.marko", "7:6"), "__tests__/tags/child.marko/subscribe/input_id#4", $wg__input_id);
+			}, void 0, "__tests__/tags/child.marko/content#3");
+			_subscribe($wi__input_id && $input_id__closures, _subscribe($wi__input_which && $input_which__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/tags/child.marko", "3:2"), "__tests__/tags/child.marko/subscribe/input_which#1", $wg__input_which__OR__input_id), "__tests__/tags/child.marko/subscribe/input_id#2", $wg__input_which__OR__input_id);
 		}, $scope0_id)
 	});
 	_scope($scope0_id, {
@@ -147,7 +147,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		which: true,
 		id: "i" + n
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		n,
 		"#childScope/1": _existing_scope($childScope),

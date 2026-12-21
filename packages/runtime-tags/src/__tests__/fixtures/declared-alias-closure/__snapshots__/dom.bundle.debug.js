@@ -3,7 +3,7 @@ const $Child_content2__walks = " b";
 const $Child_content2__template = "<div></div>";
 const $template = $Child_content2__template;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($Child_content2__walks);
-const $Child_content2__input__script = _script("__tests__/template.marko_3_input#2", ($scope) => _attrs_script($scope, "#div/0"));
+const $Child_content2__input__script = _script("__tests__/template.marko/effect/input#2", ($scope) => _attrs_script($scope, "#div/0"));
 const $Child_content2__input = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs_content($scope, "#div/0", $scope.input);
 	$Child_content2__input__script($scope);
@@ -18,7 +18,7 @@ const $if_content__text = /*@__PURE__*/ _closure_get("text/6", ($scope) => _text
 const $Child_content__if = /*@__PURE__*/ _if("#text/0", "<span> </span>", " D ", $if_content__setup);
 const $Child_content__value = /*@__PURE__*/ _closure_get("value/4", ($scope) => $Child_content__if($scope, $scope._.value ? 0 : 1));
 const $Child_content__setup = $Child_content__value;
-const $Child_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "<!><!><!>", "b%", $Child_content__setup);
+const $Child_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "<!><!><!>", "b%", $Child_content__setup);
 const $value = /*@__PURE__*/ _const("value", ($scope) => {
 	$value_class($scope, $scope.value?.class);
 	$text($scope, $scope.value?.text);

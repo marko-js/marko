@@ -18,7 +18,7 @@ const $input = /*@__PURE__*/ _const(2, ($scope) => {
 });
 
 // template.marko
-const $mybtn_content__count = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "a0");
+const $mybtn_content__count = /*@__PURE__*/ _closure_get(5, ($scope) => _text($scope.a, $scope._.e), 0, "a2");
 const $mybtn_content = /*@__PURE__*/ _content("a1", "Label <!>", "b%", $mybtn_content__count);
 const $href = /*@__PURE__*/ _let(3, ($scope) => $input($scope.c, {
 	href: $scope.d,
@@ -26,7 +26,7 @@ const $href = /*@__PURE__*/ _let(3, ($scope) => $input($scope.c, {
 	content: $mybtn_content($scope)
 }));
 const $count = /*@__PURE__*/ _let(4, /* @__PURE__ */ _closure($mybtn_content__count));
-const $setup__script = _script("a2", ($scope) => {
+const $setup__script = _script("a0", ($scope) => {
 	_on($scope.a, "click", function() {
 		$href($scope, $scope.d ? void 0 : "/x");
 	});

@@ -15,13 +15,13 @@ var outer_default = _template("c", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_content = _write_guard($scope0_reason, 0), $wi__input_content = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = /* @__PURE__ */ new Set();
-	card_default({ content: _content("c1", () => {
+	card_default({ content: _content("c0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html("<b>");
 		_dynamic_tag($scope1_id, "a", input.content, {}, 0, 0, $wg__input_content);
 		_html("</b>");
-		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c0", $wg__input_content);
+		$wi__input_content && _subscribe($input_content__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c1", $wg__input_content);
 	}, $scope0_id) });
 	$wi__input_content && _scope($scope0_id, { e: $input_content__closures });
 });
@@ -35,11 +35,11 @@ var template_default = _template("a", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			$input_label__closures ||= /* @__PURE__ */ new Set();
-			outer_default({ content: _content("a1", () => {
+			outer_default({ content: _content("a0", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				_html(`<em>static ${_text_mark($scope2_id, "a", input.label, $wg__input_label * 2)}</em>`);
-				$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_label);
+				$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", $wg__input_label);
 			}, $scope1_id) });
 			$wi__input_show__OR__input_label && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;

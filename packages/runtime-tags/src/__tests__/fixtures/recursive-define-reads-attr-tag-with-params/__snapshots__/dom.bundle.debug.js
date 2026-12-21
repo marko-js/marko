@@ -10,7 +10,7 @@ const $if_content__setup = ($scope) => {
 	$D_content__setup($scope["#childScope/0"]);
 };
 const $D_content__if = /*@__PURE__*/ _if("#text/0", "a");
-const $D_content__input_item = /*@__PURE__*/ _closure_get("input_item/4", ($scope) => $D_content__if($scope, $scope._.input_item ? 0 : 1), 0, "__tests__/tags/c1.marko_1_input_item#0:3/subscribe");
+const $D_content__input_item = /*@__PURE__*/ _closure_get("input_item/4", ($scope) => $D_content__if($scope, $scope._.input_item ? 0 : 1), 0, "__tests__/tags/c1.marko/subscribe/input_item#1");
 const $D_content__setup = $D_content__input_item;
 const $D_content__if2 = /*@__PURE__*/ _if("#text/1", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($D_content__template), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($D_content__walks), $if_content__setup);
 const $D_content__tag_input_depth = /*@__PURE__*/ _const("depth", ($scope) => {
@@ -32,7 +32,7 @@ var c1_default = /*@__PURE__*/ _template("__tests__/tags/c1.marko", $template$1,
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)($walks$1);
-const $item_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "a");
+const $item_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "a");
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);
 	$input_item($scope["#childScope/0"], attrTag({ content: $item_content($scope) }));

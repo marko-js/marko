@@ -15,10 +15,10 @@ var child_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const el = _el($scope0_id, "a1");
+	const el = _el($scope0_id, "a0");
 	_html(`<div></div>${_el_mark($scope0_id, "a")}`);
 	child_default({ getRef: _resume_scoped(function() {
 		return el;
-	}, "a0", $scope0_id) });
+	}, "a1", $scope0_id) });
 	_scope($scope0_id, {});
 }, 1);

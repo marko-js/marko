@@ -25,13 +25,13 @@ var keeper_default = _template("c", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const el = _el($scope0_id, "a1");
+	const el = _el($scope0_id, "a0");
 	_html(`<div></div>${_el_mark($scope0_id, "a")}`);
 	_dynamic_tag($scope0_id, "b", input.keep ? keeper_default : child_default, {
 		label: "keep",
 		getRef: _resume_scoped(function() {
 			return el;
-		}, "a0", $scope0_id)
+		}, "a1", $scope0_id)
 	}, 0, 0, _write_guard($scope0_reason, 0));
 	_scope($scope0_id, {});
 }, 1);

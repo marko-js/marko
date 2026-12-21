@@ -27,9 +27,9 @@ var template_default = _template("b", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "a");
-		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b0");
+		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b2");
 	}, $scope0_id) });
-	_script($scope0_id, "b2");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, {
 		d: show,
 		e: $show__closures

@@ -8,7 +8,7 @@ const $input_name__OR__uid = /*@__PURE__*/ _or(11, ($scope) => {
 });
 const $uid = /*@__PURE__*/ _let("uid/10", $input_name__OR__uid);
 const $shown = /*@__PURE__*/ _let("shown/12", ($scope) => _text($scope["#text/4"], $scope.shown));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/3"], "click", function() {
 	$shown($scope, $scope.uid);
 }));
 function $setup($scope) {

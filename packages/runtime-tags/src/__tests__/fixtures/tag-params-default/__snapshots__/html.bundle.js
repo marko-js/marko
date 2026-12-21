@@ -21,10 +21,10 @@ var template_default = _template("a", (input) => {
 		_subscribe($fallback__closures, _scope($scope1_id, {
 			c: $y,
 			_: _scope_with_id($scope0_id)
-		}), "a0");
+		}), "a2");
 	}, $scope0_id) });
 	child_default({});
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		d: fallback,
 		e: $fallback__closures

@@ -30,7 +30,7 @@ const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $input_label__OR__T = /*@__PURE__*/ _or(7, ($scope) => $dynamicTag($scope, $scope.T, ($_) => ({ label: $scope.input_label })));
 const $T = /*@__PURE__*/ _let("T/6", $input_label__OR__T);
 const $input_tag = $T;
-const $setup__script = _script("__tests__/tags/outer.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/outer.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$T($scope, undefined);
 }));
 const $setup = $setup__script;

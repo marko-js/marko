@@ -1,7 +1,7 @@
 // template.marko
 const $template = "<svg width=20 height=20><!></svg><div> </div>";
 const $walks = "D%lD l";
-const $inputtag_content = _content_resume("__tests__/template.marko_1*content", "<stop offset=0%></stop>");
+const $inputtag_content = _content_resume("__tests__/template.marko/content#1", "<stop offset=0%></stop>");
 const $n = /*@__PURE__*/ _let("n/5", ($scope) => _text($scope["#text/1"], $scope.n));
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $inputtag_content);
 const $input_tag__OR__attrs = /*@__PURE__*/ _or(7, ($scope) => $dynamicTag($scope, $scope.input_tag, ($_) => ({
@@ -18,5 +18,5 @@ const $input = ($scope, input) => $input_tag($scope, input.tag);
 const $attrs = ($scope) => function() {
 	$n($scope, 1);
 };
-_resumed["__tests__/template.marko_0/attrs"] = $attrs;
+_resumed["__tests__/template.marko/fn/$attrs#0"] = $attrs;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

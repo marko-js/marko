@@ -17,7 +17,7 @@ var b_default = _template("__tests__/b.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "__tests__/b.marko_0");
+	_script($scope0_id, "__tests__/b.marko/effect#0");
 	_scope($scope0_id, {
 		input_depth: input.depth,
 		obj,
@@ -53,7 +53,7 @@ var a_default = _template("__tests__/a.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1", 1, $wg__input_depth);
-	_script($scope0_id, "__tests__/a.marko_0");
+	_script($scope0_id, "__tests__/a.marko/effect#0");
 	_scope($scope0_id, {
 		obj,
 		from

@@ -30,11 +30,11 @@ var template_default = _template("b", (input) => {
 		a,
 		b: input.b,
 		show: input.show,
-		content: _content("b1", () => {
+		content: _content("b0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<button>inc</button>${_el_mark($scope1_id, "a")}`);
-			_script($scope1_id, "b0");
+			_script($scope1_id, "b1");
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });
 		}, $scope0_id)
 	});

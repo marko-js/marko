@@ -12,7 +12,7 @@ var list_default = /*@__PURE__*/ _template("__tests__/tags/list.marko", $templat
 // template.marko
 const $template = /*@__PURE__*/ ((_w0, _w1) => `<button id=rename>rename</button>${_w0}${_w1}<!>`)($template$1, $template$1);
 const $walks = /*@__PURE__*/ ((_w0, _w1) => ` b/${_w0}&/${_w1}&b`)("b%c", "b%c");
-const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_3*content", "<i><!><!></i>", "D%b%"), {
+const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#2", "<i><!><!></i>", "D%b%"), {
 	x: ($scope) => _text($scope["#text/0"], $scope.x),
 	y: ($scope) => _text($scope["#text/1"], $scope.y)
 });
@@ -21,7 +21,7 @@ const $if_content__setup = $if_content__aa;
 const $item_content__if = /*@__PURE__*/ _if("#text/2", "<span> </span>", "D ", $if_content__setup);
 const $item_content__show = /*@__PURE__*/ _closure_get("show/5", ($scope) => $item_content__if($scope, $scope._.show ? 0 : 1));
 const $item_content__setup = $item_content__show;
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", "<p><!>:<!></p><!><!>", "D%c%l%", $item_content__setup), {
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", "<p><!>:<!></p><!><!>", "D%c%l%", $item_content__setup), {
 	aa($scope) {
 		_text($scope["#text/1"], $scope.aa);
 		$if_content__aa($scope);
@@ -37,7 +37,7 @@ const $items = /*@__PURE__*/ _let("items/4", ($scope) => {
 	}) }));
 	$input_item($scope["#childScope/1"], $item);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, $scope.items.map((it) => ({ a: (it.a || "y") + "!" })));
 }));
 function $setup($scope) {

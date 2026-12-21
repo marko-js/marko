@@ -17,8 +17,8 @@ var custom_tag_default = /*@__PURE__*/ _template("__tests__/tags/custom-tag/inde
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}&`)($walks$1);
 const $setup = ($_) => {};
-const $thing_content2 = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "Goodbye");
-const $thing_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "Hello");
+const $thing_content2 = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "Goodbye");
+const $thing_content = /*@__PURE__*/ _content("__tests__/template.marko/content#0", "Hello");
 const $x = /*@__PURE__*/ _const("x", ($scope) => {
 	let $thing;
 	if ($scope.x) {

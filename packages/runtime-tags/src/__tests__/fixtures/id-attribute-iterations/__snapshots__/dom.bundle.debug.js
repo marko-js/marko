@@ -26,22 +26,22 @@ const $item_content4__setup = ($scope) => {
 	$input_uid($scope["#childScope/0"]);
 	$input_heading($scope["#childScope/0"]);
 };
-const $item_content4 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_6*content", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $item_content4__setup), { i: ($scope) => $input_name($scope["#childScope/0"], $scope.i) });
+const $item_content4 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#4", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $item_content4__setup), { i: ($scope) => $input_name($scope["#childScope/0"], $scope.i) });
 const $item_content3__setup = ($scope) => {
 	$input_uid($scope["#childScope/0"]);
 	$input_heading($scope["#childScope/0"]);
 };
-const $item_content3 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_5*content", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $item_content3__setup), { i: ($scope) => $input_name($scope["#childScope/0"], $scope.i) });
+const $item_content3 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#3", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $item_content3__setup), { i: ($scope) => $input_name($scope["#childScope/0"], $scope.i) });
 const $item_content2__setup = ($scope) => {
 	$input_uid($scope["#childScope/0"]);
 	$input_heading($scope["#childScope/0"]);
 };
-const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_4*content", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $item_content2__setup), { key: ($scope) => $input_name($scope["#childScope/0"], $scope.key) });
+const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#2", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $item_content2__setup), { key: ($scope) => $input_name($scope["#childScope/0"], $scope.key) });
 const $item_content__setup = ($scope) => {
 	$input_uid($scope["#childScope/0"]);
 	$input_heading($scope["#childScope/0"]);
 };
-const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_3*content", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $item_content__setup), { item: ($scope) => $input_name($scope["#childScope/0"], $scope.item) });
+const $item_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $item_content__setup), { item: ($scope) => $input_name($scope["#childScope/0"], $scope.item) });
 const $for_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $for_content__$params = ($scope, item) => $for_content__dynamicTag($scope, item);
 const $Content_content__for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<!><!><!>", "b%", 0, $for_content__$params);

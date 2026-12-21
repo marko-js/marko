@@ -11,12 +11,12 @@ const $if_content__setup = ($scope) => {
 	_var($scope, "#childScope/0", $if_content__child);
 };
 const $if_content__s = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $Rec_content__input_label($scope["#childScope/0"], $scope._.s));
-const $if_content__child = _var_resume("__tests__/template.marko_2_child#3/var", ($scope, child) => _text($scope["#text/2"], child));
+const $if_content__child = _var_resume("__tests__/template.marko/var/child#2", ($scope, child) => _text($scope["#text/2"], child));
 const $Rec_content__s = /*@__PURE__*/ _let("s/7", ($scope) => {
 	_text($scope["#text/2"], $scope.s);
 	$if_content__s($scope);
 });
-const $Rec_content__setup__script = _script("__tests__/template.marko_1", ($scope) => _on($scope["#button/1"], "click", function() {
+const $Rec_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$Rec_content__s($scope, +$scope.s + 1);
 }));
 const $Rec_content__setup = ($scope) => {

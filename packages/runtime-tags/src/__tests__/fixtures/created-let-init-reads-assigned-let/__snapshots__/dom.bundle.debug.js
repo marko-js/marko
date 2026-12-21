@@ -5,7 +5,7 @@ const $dynamicTag$1 = /*@__PURE__*/ _dynamic_tag("#text/1");
 const $c$1 = /*@__PURE__*/ _let("c/7", ($scope) => $dynamicTag$1($scope, $scope.c));
 const $input_content__OR__open$1 = /*@__PURE__*/ _or(6, ($scope) => $c$1($scope, $scope.open ? $scope.input_content : undefined));
 const $open$1 = /*@__PURE__*/ _let("open/5", $input_content__OR__open$1);
-const $setup__script$1 = _script("__tests__/tags/card.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/card.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$c$1($scope, undefined);
 	$open$1($scope, !$scope.open);
 }));
@@ -25,7 +25,7 @@ const $c = /*@__PURE__*/ _let("c/8", ($scope) => $dynamicTag($scope, $scope.c));
 const $picked = /*@__PURE__*/ _let("picked/7", ($scope) => $c($scope, $scope.picked));
 const $input_content__OR__open = /*@__PURE__*/ _or(6, ($scope) => $picked($scope, $scope.open ? $scope.input_content : undefined));
 const $open = /*@__PURE__*/ _let("open/5", $input_content__OR__open);
-const $setup__script = _script("__tests__/tags/relay.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/relay.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -40,12 +40,12 @@ var relay_default = /*@__PURE__*/ _template("__tests__/tags/relay.marko", $templ
 const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
-const $relay_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko_3_input_label#0:4/subscribe");
+const $relay_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_label#3");
 const $relay_content__setup = $relay_content__input_label;
-const $relay_content = _content_resume("__tests__/template.marko_3*content", "<em>relayed <!></em>", "Db%", $relay_content__setup);
-const $card_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko_2_input_label#0:4/subscribe");
+const $relay_content = _content_resume("__tests__/template.marko/content#2", "<em>relayed <!></em>", "Db%", $relay_content__setup);
+const $card_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => _text($scope["#text/0"], $scope._._.input_label), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_label#1");
 const $card_content__setup = $card_content__input_label;
-const $card_content = _content_resume("__tests__/template.marko_2*content", "<em>static <!></em>", "Db%", $card_content__setup);
+const $card_content = _content_resume("__tests__/template.marko/content#0", "<em>static <!></em>", "Db%", $card_content__setup);
 const $if_content__setup = ($scope) => {
 	$setup$2($scope["#childScope/0"]);
 	$input_content$1($scope["#childScope/0"], $card_content($scope));

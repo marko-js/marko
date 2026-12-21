@@ -29,7 +29,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let count = 0;
 	_dynamic_tag($scope0_id, "#text/0", _marko_template, { onCount: _resume_scoped(function(newCount) {
 		count = newCount;
-	}, "__tests__/template.marko_0/onCount", $scope0_id) }, 0, 0, 0);
+	}, "__tests__/template.marko/fn/$onCount#0", $scope0_id) }, 0, 0, 0);
 	_html(`<div id=tags-api>${_text_mark($scope0_id, "#text/1", count)}</div>`);
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

@@ -2,7 +2,7 @@
 const $template = "<textarea></textarea><button>update</button>";
 const $walks = " b b";
 const $value = /*@__PURE__*/ _let("value/2", ($scope) => _attr_textarea_value_default($scope, "#textarea/0", $scope.value));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$value($scope, "after");
 }));
 function $setup($scope) {

@@ -5,7 +5,7 @@ const $count4 = /*@__PURE__*/ _let("count/8", ($scope) => _text($scope["#text/1"
 const $count5 = /*@__PURE__*/ _let("$count/9", ($scope) => _text($scope["#text/3"], $scope.$count));
 const $count6 = /*@__PURE__*/ _let("$count2/10", ($scope) => _text($scope["#text/5"], $scope.$count2));
 const $count7 = /*@__PURE__*/ _let("$count3/11", ($scope) => _text($scope["#text/7"], $scope.$count3));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$count4($scope, +$scope.count + 1);
 	});

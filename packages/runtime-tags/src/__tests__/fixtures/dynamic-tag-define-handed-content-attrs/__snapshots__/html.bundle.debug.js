@@ -3,14 +3,14 @@ var one_default = _template("__tests__/tags/one.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wi__input_content = _write_if($scope0_reason, 1), $wg__input_content = _write_guard($scope0_reason, 1), $wi__input_t = _write_if($scope0_reason, 2);
 	const $scope0_id = _scope_id();
 	const $input_content__closures = new Set();
-	const Wrap = { content: _content("__tests__/tags/one.marko_1*content", ({ t }) => {
+	const Wrap = { content: _content("__tests__/tags/one.marko/content#0", ({ t }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason(), $wg__t = _write_guard($scope1_reason, 0);
 		_dynamic_tag($scope1_id, "#text/0", input.content, { title: t }, 0, 0, $wg__input_content || $wg__t);
 		($wi__input_content || _write_if($scope1_reason, 0)) && _subscribe($wi__input_content && $input_content__closures, _scope($scope1_id, {
 			t: $wi__input_content && t,
 			_: _scope_with_id($scope0_id)
-		}, "__tests__/tags/one.marko", "1:2", { t: "1:16" }), "__tests__/tags/one.marko_1_input_content#0:3/subscribe", $wg__input_content || $wg__t);
+		}, "__tests__/tags/one.marko", "1:2", { t: "1:16" }), "__tests__/tags/one.marko/subscribe/input_content#1", $wg__input_content || $wg__t);
 	}, $scope0_id) };
 	_set_scope_reason(_write_guard($scope0_reason, 2) << 1);
 	const $childScope = _peek_scope_id();
@@ -32,13 +32,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	one_default({
 		t: input.y,
-		content: _content_resume("__tests__/template.marko_1*content", () => {
+		content: _content_resume("__tests__/template.marko/content#1", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			_html("A");
 		}, $scope0_id)
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		z,
 		"#childScope/1": _write_if($scope0_reason, 0) && _existing_scope($childScope)

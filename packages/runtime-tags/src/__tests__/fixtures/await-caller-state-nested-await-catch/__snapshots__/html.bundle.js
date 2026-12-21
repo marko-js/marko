@@ -13,9 +13,9 @@ var show_await_default = _template("b", (input) => {
 			_await($scope2_id, "a", input.other, (y) => {
 				const $scope3_id = _scope_id();
 				_html(`<b>${_text_mark($scope3_id, "a", x, $wg__input_promise)}</b>`);
-				$wi__input_promise && _subscribe($await_content__x__closures, _scope($scope3_id, {}), "b0", $wg__input_promise);
+				$wi__input_promise && _subscribe($await_content__x__closures, _scope($scope3_id, {}), "b1", $wg__input_promise);
 			}, $wg__input_promise);
-			$wi__input_promise__OR__input_other && _subscribe($wi__input_other && $input_other__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", 0);
+			$wi__input_promise__OR__input_other && _subscribe($wi__input_other && $input_other__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b0", 0);
 			$wi__input_promise__OR__input_other && _write_guard($scope0_reason, 2) && _resume_branch($scope2_id);
 		}, void 0, () => {
 			_scope_reason();

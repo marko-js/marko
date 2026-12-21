@@ -10,7 +10,7 @@ const $content = (input) => {
 			_set_scope_reason($wg__input_depth << 1);
 			const $childScope = _peek_scope_id();
 			let v = $content({ depth: input.depth + 1 });
-			_var($scope1_id, "b", $childScope, "b0");
+			_var($scope1_id, "b", $childScope, "b1");
 			_if(() => {}, $scope1_id, "c", 1, 1, 0, 0, 1);
 			_scope($scope1_id, {
 				d: v,
@@ -21,7 +21,7 @@ const $content = (input) => {
 		}
 	}, $scope0_id, "c", 1, $wg__input_depth);
 	const $return = "off";
-	_script($scope0_id, "b1");
+	_script($scope0_id, "b0");
 	_scope($scope0_id, { g: shown });
 	return $return;
 };

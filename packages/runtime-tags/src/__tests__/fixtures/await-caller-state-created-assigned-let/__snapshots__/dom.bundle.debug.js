@@ -4,8 +4,8 @@ const $walks$1 = "b%c";
 const $await_content__f = /*@__PURE__*/ _let("f/9", ($scope) => _text($scope["#text/1"], $scope.f));
 const $await_content__a__OR__l = /*@__PURE__*/ _or(7, ($scope) => $await_content__f($scope, $scope.a + ":" + $scope.l));
 const $await_content__l = /*@__PURE__*/ _let("l/6", $await_content__a__OR__l);
-const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $await_content__l($scope, $scope._.input_label), 0, "__tests__/tags/show-await.marko_1_input_label#0:4/subscribe");
-const $await_content__setup__script = _script("__tests__/tags/show-await.marko_1", ($scope) => _on($scope["#button/2"], "click", function() {
+const $await_content__input_label = /*@__PURE__*/ _closure_get("input_label/5", ($scope) => $await_content__l($scope, $scope._.input_label), 0, "__tests__/tags/show-await.marko/subscribe/input_label#1");
+const $await_content__setup__script = _script("__tests__/tags/show-await.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$await_content__e($scope, $scope.e + "?");
 	$await_content__f($scope, $scope.f + "?");
 }));
@@ -43,7 +43,7 @@ const $if_content__setup = ($scope) => {
 const $if_content__p = /*@__PURE__*/ _if_closure("#text/1", 0, ($scope) => $input_promise$1($scope["#childScope/0"], $scope._.p));
 const $p = /*@__PURE__*/ _let("p/7", $if_content__p);
 const $input_promise = $p;
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$p($scope, Promise.resolve("swapped"));
 }));
 const $setup = $setup__script;

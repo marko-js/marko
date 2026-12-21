@@ -1,0 +1,10 @@
+static function boom(): never {
+  throw new Error("boom");
+}
+<for|item| of=input.items>
+  <try>
+    <let/failed=false/>
+    <button onClick() { failed = true }>${failed ? boom() : item}</button>
+    <@catch/>
+  </try>
+</for>

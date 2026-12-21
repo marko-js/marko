@@ -1,6 +1,6 @@
 // tags/tree-b.marko
-const $wrap_content__input_depth = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._.f), 0, "c0");
-const $wrap_content = _content("c1", "<span> </span>", "D ", $wrap_content__input_depth);
+const $wrap_content__input_depth = /*@__PURE__*/ _closure_get(7, ($scope) => _text($scope.a, $scope._.f), 0, "c1");
+const $wrap_content = _content("c0", "<span> </span>", "D ", $wrap_content__input_depth);
 
 // tags/tree-a.marko
 const $count = /*@__PURE__*/ _let(7, ($scope) => _text($scope.b, $scope.h));

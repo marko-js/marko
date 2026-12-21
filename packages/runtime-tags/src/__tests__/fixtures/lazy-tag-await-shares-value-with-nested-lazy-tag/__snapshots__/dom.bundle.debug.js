@@ -11,7 +11,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 const $template = "<button class=nested>nested:<!></button>";
 const $walks = " Db%l";
 const $count = /*@__PURE__*/ _let("count/5", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/nested.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/nested.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, $scope.count + Object.keys($scope.input_shared).length);
 }));
 function $setup($scope) {
@@ -29,7 +29,7 @@ let $load_Nested_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:nested.ma
 let $load_Nested_tag_input_shared = /*@__PURE__*/ _load_signal(($_) => import("./v:nested.marko.input_shared.mjs"));
 const $await_content__shared = /*@__PURE__*/ _const("shared", ($scope) => $load_Nested_tag_input_shared($scope["#childScope/4"], $scope.shared));
 const $await_content__count = /*@__PURE__*/ _let("count/8", ($scope) => _text($scope["#text/2"], $scope.count));
-const $await_content__setup__script = _script("__tests__/parent.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $await_content__setup__script = _script("__tests__/parent.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$await_content__count($scope, $scope.count + Object.keys($scope.shared).length);
 }));
 const $await_content__setup = ($scope) => {

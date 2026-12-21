@@ -21,7 +21,7 @@ var template_default = _template("a", (input) => {
 	let $item;
 	forOf(ids, (id) => $item = attrTags($item, {
 		id,
-		content: _content("a0", () => {
+		content: _content("a1", () => {
 			const $scope1_reason = _scope_reason();
 			const $scope1_id = _scope_id();
 			_html(`<b>${_text_mark($scope1_id, "a", id, _write_guard($scope1_reason, 0))}</b>`);
@@ -31,7 +31,7 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	child_default({ item: $item });
 	_html(`<button>add</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: ids,
 		a: _existing_scope($childScope)

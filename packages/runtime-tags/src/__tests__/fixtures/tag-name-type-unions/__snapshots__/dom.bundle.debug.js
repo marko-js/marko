@@ -18,10 +18,10 @@ var b_default = /*@__PURE__*/ _template("__tests__/tags/b/index.marko", $templat
 const $template = "<button>toggle</button><!><!><!><!><!><!><!>";
 const $walks = " b%b%b%b%b%b%c";
 const localTag = a_default;
-const $xdivA_content = _content_resume("__tests__/template.marko_4*content", "m");
-const $navigator_content = _content_resume("__tests__/template.marko_3*content", "g");
-const $xdivspan_content = /*@__PURE__*/ _content("__tests__/template.marko_2*content", "n");
-const $xdivundefined_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "u");
+const $xdivA_content = _content_resume("__tests__/template.marko/content#4", "m");
+const $navigator_content = _content_resume("__tests__/template.marko/content#3", "g");
+const $xdivspan_content = /*@__PURE__*/ _content("__tests__/template.marko/content#2", "n");
+const $xdivundefined_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "u");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/1", $xdivundefined_content);
 const $dynamicTag2 = /*@__PURE__*/ _dynamic_tag("#text/2", $xdivspan_content);
 const $dynamicTag4 = /*@__PURE__*/ _dynamic_tag("#text/4");
@@ -35,7 +35,7 @@ const $x = /*@__PURE__*/ _let("x/7", ($scope) => {
 	$dynamicTag6($scope, $scope.x ? localTag : a_default, ($_) => ({ label: "la" }));
 });
 const $dynamicTag3 = /*@__PURE__*/ _dynamic_tag("#text/3", $navigator_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$x($scope, !$scope.x);
 }));
 function $setup($scope) {

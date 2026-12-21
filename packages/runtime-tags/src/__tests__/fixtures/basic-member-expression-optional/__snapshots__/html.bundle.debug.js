@@ -11,6 +11,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	let index = -1;
 	let user = undefined;
 	_html(`<div>${_text_mark($scope0_id, "#text/0", user?.id)}</div><div>${_text_mark($scope0_id, "#text/1", user?.name)}</div><button>Update</button>${_el_mark($scope0_id, "#button/2")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { index }, "__tests__/template.marko", 0, { index: "9:5" });
 }, 1);

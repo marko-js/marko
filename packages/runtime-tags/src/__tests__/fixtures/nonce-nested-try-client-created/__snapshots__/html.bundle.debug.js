@@ -18,16 +18,16 @@ var template_default = _template("__tests__/template.marko", (input) => {
 					_scope_reason();
 					const $scope5_id = _scope_id();
 					_html("inner");
-				}, 0, "__tests__/template.marko_5*content");
+				}, 0, "__tests__/template.marko/content#2");
 			}, void 0, () => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html("outer");
-			}, 0, "__tests__/template.marko_3*content");
+			}, 0, "__tests__/template.marko/content#1");
 			_scope($scope1_id, {}, "__tests__/template.marko", "3:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

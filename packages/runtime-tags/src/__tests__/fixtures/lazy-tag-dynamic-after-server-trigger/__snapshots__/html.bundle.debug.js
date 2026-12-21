@@ -18,6 +18,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<button class=toggle>toggle</button>${_el_mark($scope0_id, "#button/0")}<span id=go>go</span>`);
 	$Child_withLoadAssets({ label: "server" });
 	_dynamic_tag($scope0_id, "#text/3", show ? $Child_withLoadAssets : null, { label: "dynamic" });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { show }, "__tests__/template.marko", 0, { show: "3:6" });
 }, 1);

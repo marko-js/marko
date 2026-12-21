@@ -8,7 +8,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		forOf([1, 2], (c) => {
 			const $scope2_id = _scope_id();
 			_html(`<button class=r>x</button>${_el_mark($scope2_id, "#button/0")}`);
-			_script($scope2_id, "__tests__/template.marko_2");
+			_script($scope2_id, "__tests__/template.marko/effect#0");
 			_scope($scope2_id, {
 				c,
 				_: _scope_with_id($scope1_id)

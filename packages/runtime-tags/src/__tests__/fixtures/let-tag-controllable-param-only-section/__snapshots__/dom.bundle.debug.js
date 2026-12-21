@@ -3,7 +3,7 @@ const $template$1 = "<!><!><!>";
 const $walks$1 = "b%c";
 const $setup$1 = ($_) => {};
 const $if_content__count = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => _text($scope["#text/1"], $scope._.count));
-const $if_content__setup__script = _script("__tests__/tags/ctl.marko_1", ($scope) => _on($scope["#button/0"], "click", function() {
+const $if_content__setup__script = _script("__tests__/tags/ctl.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope._, 5);
 }));
 const $if_content__setup = ($scope) => {
@@ -32,5 +32,5 @@ function $setup($scope) {
 const $countChange = ($scope) => function(v) {
 	$total($scope, v * 10);
 };
-_resumed["__tests__/template.marko_0/countChange"] = $countChange;
+_resumed["__tests__/template.marko/fn/$countChange#0"] = $countChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

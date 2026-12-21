@@ -17,6 +17,6 @@ const $Tree_content__tag_input_label = /*@__PURE__*/ _const(5, ($scope) => {
 	$if_content__input_label($scope);
 });
 const $depth = /*@__PURE__*/ _let(2, ($scope) => $Tree_content__tag_input_depth($scope.a, $scope.c));
-const $setup__script = _script("a1", ($scope) => _on($scope.b, "click", function() {
+const $setup__script = _script("a0", ($scope) => _on($scope.b, "click", function() {
 	$depth($scope, +$scope.c + 1);
 }));

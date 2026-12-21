@@ -24,16 +24,16 @@ var template_default = _template("a", (input) => {
 	const $childScope = _peek_scope_id();
 	wrap_default({
 		show: input.show,
-		content: _content_resume("a2", () => {
+		content: _content_resume("a0", () => {
 			_scope_reason();
 			const $scope1_id = _scope_id();
 			let c = 0;
 			_html(`<button>${_text_mark($scope1_id, "b", c)} ${_text_mark($scope1_id, "c", input.id, _write_guard($scope0_reason, 2) * 2)}</button>${_el_mark($scope1_id, "a")}`);
-			_script($scope1_id, "a0");
+			_script($scope1_id, "a1");
 			_subscribe($wi__input_id && $input_id__closures, _scope($scope1_id, {
 				d: c,
 				_: $wi__input_show__OR__input_id && _scope_with_id($scope0_id)
-			}), "a1");
+			}), "a2");
 		}, $scope0_id)
 	});
 	$wi__input_show__OR__input_id && _scope($scope0_id, {

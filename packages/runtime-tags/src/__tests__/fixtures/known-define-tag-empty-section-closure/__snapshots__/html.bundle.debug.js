@@ -3,7 +3,7 @@ var test_default = _template("__tests__/tags/test.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	const count = 123;
-	const Tag = { content: _content("__tests__/tags/test.marko_1*content", (input) => {
+	const Tag = { content: _content("__tests__/tags/test.marko/content#0", (input) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_if(() => {
@@ -31,6 +31,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#div/0", 1, 1, 1, "</div>");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

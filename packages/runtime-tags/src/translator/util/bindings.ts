@@ -56,12 +56,9 @@ export interface Binding {
   reads: Map<ReferencedExtra, Opt<Read>> | undefined;
   /** Unset while empty, as are `reads`, `getters` and `propertyAliases`. */
   aliases: Set<Binding> | undefined;
-  /** The sections reading it through a hoist: its own or its ancestors, so
-   * the first is the outermost. */
-  hoists: SortedOpt<Section>;
-  /** By the section each is in, whether the server may write it: a read of it
-   * as a value in code the server can run. */
-  getters: Map<Section, boolean> | undefined;
+  /** The outermost section reading it through a hoist, possibly its own. */
+  hoistTo: Section | undefined;
+  getters: Map<Section, BindingGetter> | undefined;
   property: string | undefined;
   propertyAliases: Map<string, Binding> | undefined;
   excludeProperties: SortedOpt<string>;
@@ -81,7 +78,13 @@ export interface Binding {
   /** For a tag variable a `<return>` writes, the call's scope binding, the
    * expressions it passes, and for a known tag its body. */
   returnedBy:
-    | { scope: Binding; section?: Section; exprs?: KnownExprs }
+    | {
+        scope: Binding;
+        section: Section | undefined;
+        exprs: KnownExprs | undefined;
+        assigned: boolean;
+        id: string | undefined;
+      }
     | undefined;
   /** For the node a control flow tag renders at, the bodies it renders there:
    * an `<if>` chain's in order, a loop's, an `<await>`'s, a `<try>`'s. */
@@ -113,6 +116,13 @@ export interface Binding {
   /** For a `<define>` body's param, what the body's calls pass for it, once
    * their sources settle. */
   callSiteSources: Sources | undefined;
+}
+
+/** One getter per section. A local read and a hoisted read can share it. */
+export interface BindingGetter {
+  hoisted: boolean;
+  /** Only a getter read as a value on the server needs a resume id. */
+  id: string | undefined;
 }
 
 /** A param of a template or of a tag body, which its caller supplies. */
@@ -183,7 +193,7 @@ export function createBinding(
     derivedFrom: undefined,
     reads: undefined,
     aliases: undefined,
-    hoists: undefined,
+    hoistTo: undefined,
     getters: undefined,
     propertyAliases: undefined,
     aliasOf: aliased,
@@ -530,7 +540,6 @@ export function isInvokeOnlyBinding(binding: Binding): boolean {
 function isReadBeyondInvoking(binding: Binding) {
   if (
     binding.assignments ||
-    binding.hoists ||
     binding.getters ||
     binding.propertyAliases ||
     isRest(binding)

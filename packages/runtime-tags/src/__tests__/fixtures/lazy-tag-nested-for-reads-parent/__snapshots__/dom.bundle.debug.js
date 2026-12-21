@@ -23,7 +23,7 @@ const $obj = /*@__PURE__*/ _let("obj/3", ($scope) => {
 });
 const $obj_name = /*@__PURE__*/ _const("obj_name", ($scope) => _text($scope["#text/1"], $scope.obj_name));
 const $for = /*@__PURE__*/ _for_until_unkeyed("#text/2", "<!><!><!>", "b%/&", $for_content__setup);
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$obj($scope, { ...$scope.obj });
 }));
 function $setup($scope) {
@@ -39,7 +39,7 @@ const $walks = " D l";
 const $copy = /*@__PURE__*/ _let("copy/5", ($scope) => $copy_name($scope, $scope.copy?.name));
 const $copy_name = /*@__PURE__*/ _const("copy_name", ($scope) => _text($scope["#text/1"], $scope.copy_name));
 const $input_obj = $copy;
-const $setup__script = _script("__tests__/grand-child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/grand-child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$copy($scope, {
 		...$scope.copy,
 		name: $scope.copy.name + "!"

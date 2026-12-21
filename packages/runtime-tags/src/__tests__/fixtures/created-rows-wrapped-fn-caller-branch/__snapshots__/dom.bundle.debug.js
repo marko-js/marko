@@ -44,7 +44,7 @@ const $for_content__x = /*@__PURE__*/ _const("x", $for_content__input_label__OR_
 const $for_content__$params = $for_content__x;
 const $if$1 = /*@__PURE__*/ _if("#text/1", "<b> </b>", "D ", $if_content__setup$1);
 const $open = /*@__PURE__*/ _let("open/8", ($scope) => $if$1($scope, $scope.open ? 0 : 1));
-const $setup__script$1 = _script("__tests__/tags/rowsx.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script$1 = _script("__tests__/tags/rowsx.marko/effect#1", ($scope) => _on($scope["#button/2"], "click", function() {
 	$open($scope, !$scope.open);
 }));
 function $setup$1($scope) {
@@ -66,7 +66,7 @@ const $input_label = /*@__PURE__*/ _const("input_label", ($scope) => {
 function $fmt(v) {
 	return lib.format(v);
 }
-_resumed["__tests__/tags/rowsx.marko_1/fmt"] = $fmt;
+_resumed["__tests__/tags/rowsx.marko/fn/$fmt#0"] = $fmt;
 var rowsx_default = /*@__PURE__*/ _template("__tests__/tags/rowsx.marko", $template$1, $walks$1, $setup$1, $input$1);
 
 // template.marko
@@ -83,7 +83,7 @@ const $if_content__l = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $inpu
 const $if_content__o = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $input_open($scope["#childScope/0"], $scope._.o));
 const $l = /*@__PURE__*/ _let("l/7", $if_content__l);
 const $o = /*@__PURE__*/ _let("o/8", $if_content__o);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$l($scope, $scope.l + "!");
 	});

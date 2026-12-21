@@ -11,13 +11,13 @@ var panel_default = _template("__tests__/tags/panel.marko", (input) => {
 			$rendered2 = 1;
 			const f = _resume_scoped(function() {
 				return input.a;
-			}, "__tests__/tags/panel.marko_1/f", $scope1_id);
+			}, "__tests__/tags/panel.marko/fn/$f#0", $scope1_id);
 			_if(() => {
 				if (input.y) {
 					const $scope2_id = _scope_id();
 					$rendered = 1;
 					_html(`<button class=read>${_text_mark($scope2_id, "#text/1", f(), _write_guard($scope0_reason, 3))}</button>${_el_mark($scope2_id, "#button/0")}`);
-					_script($scope2_id, "__tests__/tags/panel.marko_2");
+					_script($scope2_id, "__tests__/tags/panel.marko/effect#1");
 					_scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/panel.marko", "4:4");
 					return 0;
 				}
@@ -52,7 +52,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		x: input.x,
 		y
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		y,
 		"#childScope/1": _existing_scope($childScope)

@@ -22,25 +22,25 @@ var template_default = _template("a", (input) => {
 		_await($scope1_id, "a", input.p, (v) => {
 			const $scope2_id = _scope_id();
 			const $await_content__v__closures = /* @__PURE__ */ new Set();
-			_dynamic_tag($scope2_id, "a", "b", {}, _content_resume("a0", () => {
+			_dynamic_tag($scope2_id, "a", "b", {}, _content_resume("a4", () => {
 				const $scope4_id = _scope_id();
 				_scope_reason();
 				_html(_text_mark($scope4_id, "a", v, $wg__input_p * 2));
-				_subscribe($wi__input_p && $await_content__v__closures, _scope($scope4_id, { _: _scope_with_id($scope2_id) }), "a1", $wg__input_p);
+				_subscribe($wi__input_p && $await_content__v__closures, _scope($scope4_id, { _: _scope_with_id($scope2_id) }), "a5", $wg__input_p);
 			}, $scope2_id));
 			_subscribe($native__closures, _scope($scope2_id, {
 				c: v,
 				i: $wi__input_p && $await_content__v__closures
 			}), "a2");
 		});
-		_subscribe($wi__input_p && $input_p__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a3", 0);
+		_subscribe($wi__input_p && $input_p__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a1", 0);
 		$wg__input_p && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a4");
-	_script($scope0_id, "a5");
+	}, void 0, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		f: native,
 		h: $native__closures,

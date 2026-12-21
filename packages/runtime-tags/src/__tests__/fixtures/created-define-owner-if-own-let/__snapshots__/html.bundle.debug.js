@@ -4,14 +4,14 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $k__closures = new Set();
 	let k = input.n;
-	const Panel = { content: _content("__tests__/tags/card.marko_1*content", ({ open }) => {
+	const Panel = { content: _content("__tests__/tags/card.marko/content#1", ({ open }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_if(() => {
 			if (open) {
 				const $scope2_id = _scope_id();
 				_html(`<p>${_text_mark($scope2_id, "#text/0", k)}</p>`);
-				_subscribe($k__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/card.marko", "2:26"), "__tests__/tags/card.marko_2_k#0:5/subscribe");
+				_subscribe($k__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/tags/card.marko", "2:26"), "__tests__/tags/card.marko/subscribe/k#2");
 				return 0;
 			}
 		}, $scope1_id, "#text/0", 1, 1, 0, 0, 1);
@@ -21,7 +21,7 @@ var card_default = _template("__tests__/tags/card.marko", (input) => {
 	const $childScope = _peek_scope_id();
 	Panel.content({ open: k });
 	_html(`<button>x</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/tags/card.marko_0");
+	_script($scope0_id, "__tests__/tags/card.marko/effect#0");
 	_scope($scope0_id, {
 		k,
 		"ClosureScopes:k/6": $k__closures,

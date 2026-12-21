@@ -13,11 +13,11 @@ var heading_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_text = _write_guard($scope0_reason, 2), $wi__input_text = _write_if($scope0_reason, 2), $wi__input_type__OR__input_text = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_text__closures = /* @__PURE__ */ new Set();
-	_dynamic_tag($scope0_id, "a", input.type, { item: attrTag({ content: _content_resume("b1", () => {
+	_dynamic_tag($scope0_id, "a", input.type, { item: attrTag({ content: _content_resume("b0", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(`text ${_text_mark($scope1_id, "a", input.text, $wg__input_text * 2)}`);
-		$wi__input_type__OR__input_text && _subscribe($wi__input_text && $input_text__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b0", $wg__input_text);
+		$wi__input_type__OR__input_text && _subscribe($wi__input_text && $input_text__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b1", $wg__input_text);
 	}, $scope0_id, ($scope) => [{ e: input.text }]) }) }, 0, 0, _write_guard($scope0_reason, 1));
 	$wi__input_type__OR__input_text && _scope($scope0_id, {
 		e: _write_if($scope0_reason, 1) && input.text,

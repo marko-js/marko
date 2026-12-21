@@ -11,7 +11,7 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 const $template$1 = "";
 const $walks$1 = "";
 const $setup$1 = ($_) => {};
-const $input_id__script = _script("__tests__/tags/log-effect.marko_0_input_id#2", ($scope) => document.getElementById("log").textContent += "[" + $scope.input_id + "]");
+const $input_id__script = _script("__tests__/tags/log-effect.marko/effect/input_id#0", ($scope) => document.getElementById("log").textContent += "[" + $scope.input_id + "]");
 const $input_id = /*@__PURE__*/ _const("input_id", $input_id__script);
 const $input = ($scope, input) => $input_id($scope, input.id);
 var log_effect_default = /*@__PURE__*/ _template("__tests__/tags/log-effect.marko", "", "", 0, $input);
@@ -28,7 +28,7 @@ const $await_content__setup = ($scope) => {
 };
 const $await_content__$params = ($scope, first) => $input_id($scope["#childScope/0"], first);
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/child.marko_2*content", " ", " ", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/child.marko/content#0", " ", " ", 0, $catch_content__$params);
 const $await_content = /*@__PURE__*/ _await_content("#text/1", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><!>`)(""), /*@__PURE__*/ ((_w0) => `/${_w0}&b%c`)(""), $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/1", $await_content__$params);
 const $try_content__setup = ($scope) => {

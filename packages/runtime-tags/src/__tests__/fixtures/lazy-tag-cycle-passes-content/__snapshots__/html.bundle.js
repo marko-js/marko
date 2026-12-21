@@ -33,11 +33,11 @@ var a_default = _template("a", (input) => {
 			const $childScope = _peek_scope_id();
 			$B_withLoadAssets({
 				depth: input.depth - 1,
-				content: _content("a1", () => {
+				content: _content("a0", () => {
 					_scope_reason();
 					const $scope2_id = _scope_id();
 					_html(`<button>a</button>${_el_mark($scope2_id, "a")}`);
-					_script($scope2_id, "a0");
+					_script($scope2_id, "a1");
 					_scope($scope2_id, {});
 				}, $scope1_id)
 			});

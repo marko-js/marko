@@ -3,7 +3,7 @@
     "template.marko.page.mjs": {
       "total": {
         "min": 4330,
-        "brotli": 2043
+        "brotli": 2045
       },
       "files": {
         "tags/FancyButton.marko": 192,

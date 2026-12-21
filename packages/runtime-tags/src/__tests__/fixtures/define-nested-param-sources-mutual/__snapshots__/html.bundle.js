@@ -4,18 +4,18 @@ var template_default = _template("a", (input) => {
 	const $scope0_id = _scope_id();
 	const $input_label__closures = /* @__PURE__ */ new Set();
 	let n = 0;
-	const Outer = { content: _content("a3", ({ x, y }) => {
+	const Outer = { content: _content("a1", ({ x, y }) => {
 		const $scope1_id = _scope_id();
 		const $Outer_content__x__closures = /* @__PURE__ */ new Set();
 		const $scope1_reason = _scope_reason(), $wi__x = _write_if($scope1_reason, 1), $wg__x = _write_guard($scope1_reason, 1), $wi__y = _write_if($scope1_reason, 2);
-		const Inner = { content: _content("a0", ({ z }) => {
+		const Inner = { content: _content("a2", ({ z }) => {
 			const $scope2_id = _scope_id();
 			const $scope2_reason = _scope_reason(), $wg__z = _write_guard($scope2_reason, 0);
 			_html(`<p>${_text_mark($scope2_id, "a", input.label + x + z, $wg__input_label || $wg__x || $wg__z)}</p>`);
 			($wi__input_label || $wi__x || _write_if($scope2_reason, 0)) && _subscribe($wi__x && $Outer_content__x__closures, _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, {
 				d: ($wi__input_label || $wi__x) && z,
 				_: _scope_with_id($scope1_id)
-			}), "a1", $wg__input_label || $wg__x || $wg__z), "a2", $wg__input_label || $wg__x || $wg__z);
+			}), "a3", $wg__input_label || $wg__x || $wg__z), "a4", $wg__input_label || $wg__x || $wg__z);
 		}, $scope1_id) };
 		_set_scope_reason(_write_guard($scope1_reason, 2) << 1);
 		const $childScope = _peek_scope_id();
@@ -30,7 +30,7 @@ var template_default = _template("a", (input) => {
 	const Wrapper = { content: _content("a5", ({ a, b, depth }) => {
 		const $scope3_id = _scope_id();
 		const $scope3_reason = _scope_reason(), $wi__depth = _write_if($scope3_reason, 4), $wg__a__OR__b = _write_guard($scope3_reason, 0), $wg__b = _write_guard($scope3_reason, 3), $wg__a = _write_guard($scope3_reason, 2), $wg__depth = _write_guard($scope3_reason, 4), $wg__a__OR__b__OR__depth = _write_guard($scope3_reason, 1), $wi__a__OR__b__OR__depth2 = _write_if($scope3_reason, 1);
-		const Relay = { content: _content("a4", ({ a, b, depth }) => {
+		const Relay = { content: _content("a6", ({ a, b, depth }) => {
 			const $scope4_id = _scope_id();
 			const $scope4_reason = _scope_reason(), $wi__a__OR__b__OR__depth = _write_if($scope4_reason, 1);
 			_set_scope_reason(_write_guard($scope4_reason, 0) << 1 | _write_guard($scope4_reason, 1) << 3 | _write_guard($scope4_reason, 3) << 5 | _write_guard($scope4_reason, 2) << 7 | _write_guard($scope4_reason, 4) << 9);
@@ -83,7 +83,7 @@ var template_default = _template("a", (input) => {
 		depth: 2
 	});
 	_html(`<button>+</button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a6");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		e: input.label,
 		g: n,

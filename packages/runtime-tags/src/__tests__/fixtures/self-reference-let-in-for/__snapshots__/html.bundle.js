@@ -11,9 +11,9 @@ var template_default = _template("a", (input) => {
 			self: _resume_scoped(() => a, "a0", $scope1_id)
 		};
 		_html(`<button class=row>${_text_mark($scope1_id, "b", item.v)}</button>${_el_mark($scope1_id, "a")}`);
-		_script($scope1_id, "a1");
+		_script($scope1_id, "a2");
 		_scope($scope1_id, { f: a });
 	}, "id", $scope0_id, "b", 1, 1, 0, 0, 1);
-	_script($scope0_id, "a2");
+	_script($scope0_id, "a1");
 	_scope($scope0_id, { f: items });
 }, 1);

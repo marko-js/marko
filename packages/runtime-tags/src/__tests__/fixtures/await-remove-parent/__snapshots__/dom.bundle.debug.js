@@ -1,9 +1,9 @@
 // template.marko
 const $template = "<div id=outside>Pass</div><!><!>";
 const $walks = "b%c";
-const $await_content__setup__script = _script("__tests__/template.marko_4", ($scope) => document.querySelector("#outside").textContent = "Fail");
+const $await_content__setup__script = _script("__tests__/template.marko/effect#2", ($scope) => document.querySelector("#outside").textContent = "Fail");
 const $await_content__setup = $await_content__setup__script;
-const $placeholder_content = _content_resume("__tests__/template.marko_3*content", "loading...");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#1", "loading...");
 const $await_content = /*@__PURE__*/ _await_content("#text/0", 0, 0, $await_content__setup);
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0");
 const $try_content__setup = ($scope) => {
@@ -14,7 +14,7 @@ const $if_content__try = /*@__PURE__*/ _try("#text/0", "<!><!><!>", "b%", $try_c
 const $if_content__setup = $if_content__try;
 const $if = /*@__PURE__*/ _if("#text/0", "<!><!><!>", "b%", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/1", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => $show($scope, 0));
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => $show($scope, 0));
 function $setup($scope) {
 	$show($scope, 1);
 	$setup__script($scope);

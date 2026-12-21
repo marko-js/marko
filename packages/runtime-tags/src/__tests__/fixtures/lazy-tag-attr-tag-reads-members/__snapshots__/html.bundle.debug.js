@@ -20,13 +20,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		b: 1
 	};
 	_html(`<button>inc</button>${_el_mark($scope0_id, "#button/0")}`);
-	$Child_withLoadAssets({ item: attrTag({ content: _content("__tests__/template.marko_1*content", () => {
+	$Child_withLoadAssets({ item: attrTag({ content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		_html(_text_mark($scope1_id, "#text/0", value.a + value.b));
-		_subscribe($value_b__closures, _subscribe($value_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:4"), "__tests__/template.marko_1_value_a#0:4/subscribe"), "__tests__/template.marko_1_value_b#0:5/subscribe");
+		_subscribe($value_b__closures, _subscribe($value_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "6:4"), "__tests__/template.marko/subscribe/value_a#2"), "__tests__/template.marko/subscribe/value_b#3");
 	}, $scope0_id) }) });
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		value_a: value?.a,
 		"ClosureScopes:value_a/6": $value_a__closures,

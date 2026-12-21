@@ -3,7 +3,7 @@
     "template.marko.page.mjs": {
       "total": {
         "min": 10412,
-        "brotli": 4584
+        "brotli": 4583
       },
       "files": {
         "tags/list.marko": 325,

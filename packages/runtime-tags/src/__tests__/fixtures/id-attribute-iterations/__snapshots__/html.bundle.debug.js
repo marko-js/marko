@@ -11,7 +11,7 @@ var field_default = _template("__tests__/tags/field.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const Content = { content: _content("__tests__/template.marko_1*content", ({ item: items }) => {
+	const Content = { content: _content("__tests__/template.marko/content#0", ({ item: items }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason(), $wg__items = _write_guard($scope1_reason, 0), $wi__items = _write_if($scope1_reason, 0);
 		_for_of(items, (item) => {
@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) };
 	_set_scope_reason(_write_guard($scope0_reason, 3) << 1);
 	let $item;
-	forOf(input.items, (item) => $item = attrTags($item, { content: _content("__tests__/template.marko_3*content", () => {
+	forOf(input.items, (item) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#1", () => {
 		const $scope3_reason = _scope_reason(), $wg__item = _write_guard($scope3_reason, 0);
 		const $scope3_id = _scope_id();
 		_set_scope_reason($wg__item << 3 | $wg__item << 7);
@@ -31,7 +31,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		field_default({ name: item });
 		_write_if($scope3_reason, 0) && _scope($scope3_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/template.marko", "3:28");
 	}, $scope0_id) }));
-	forIn(input.record, (key, value) => $item = attrTags($item, { content: _content("__tests__/template.marko_4*content", () => {
+	forIn(input.record, (key, value) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#2", () => {
 		const $scope4_reason = _scope_reason(), $wg__key = _write_guard($scope4_reason, 0);
 		const $scope4_id = _scope_id();
 		_set_scope_reason($wg__key << 3 | $wg__key << 7);
@@ -39,7 +39,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		field_default({ name: key });
 		_write_if($scope4_reason, 0) && _scope($scope4_id, { "#childScope/0": _existing_scope($childScope2) }, "__tests__/template.marko", "4:34");
 	}, $scope0_id) }));
-	forTo(input.end, 0, 1, (i) => $item = attrTags($item, { content: _content("__tests__/template.marko_5*content", () => {
+	forTo(input.end, 0, 1, (i) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#3", () => {
 		const $scope5_reason = _scope_reason(), $wg__i = _write_guard($scope5_reason, 0);
 		const $scope5_id = _scope_id();
 		_set_scope_reason($wg__i << 3 | $wg__i << 7);
@@ -47,7 +47,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		field_default({ name: i });
 		_write_if($scope5_reason, 0) && _scope($scope5_id, { "#childScope/0": _existing_scope($childScope3) }, "__tests__/template.marko", "5:23");
 	}, $scope0_id) }));
-	forUntil(input.end, 0, 1, (i) => $item = attrTags($item, { content: _content("__tests__/template.marko_6*content", () => {
+	forUntil(input.end, 0, 1, (i) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#4", () => {
 		const $scope6_reason = _scope_reason(), $wg__i2 = _write_guard($scope6_reason, 0);
 		const $scope6_id = _scope_id();
 		_set_scope_reason($wg__i2 << 3 | $wg__i2 << 7);

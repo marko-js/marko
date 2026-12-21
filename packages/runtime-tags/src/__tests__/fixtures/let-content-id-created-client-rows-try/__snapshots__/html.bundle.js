@@ -26,16 +26,16 @@ var outer_default = _template("c", (input) => {
 			_subscribe($for_content__entry__closures, _scope($scope2_id, {
 				_: _scope_with_id($scope1_id),
 				a: _existing_scope($childScope)
-			}), "c0", 0);
+			}), "c1", 0);
 			_resume_branch($scope2_id);
 		}, void 0, () => {
 			_scope_reason();
 			_scope_id();
 			_html("error");
-		}, 0, "c1");
+		}, 0, "c2");
 		_scope($scope1_id, { d: $for_content__entry__closures });
 	}, 0, $scope0_id, "b");
-	_script($scope0_id, "c2");
+	_script($scope0_id, "c0");
 	_scope($scope0_id, {});
 });
 
@@ -48,12 +48,12 @@ var template_default = _template("a", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			$input_label__closures ||= /* @__PURE__ */ new Set();
-			outer_default({ content: _content("a1", () => {
+			outer_default({ content: _content("a0", () => {
 				_scope_reason();
 				const $scope2_id = _scope_id();
 				const uid = _id();
 				_html(`<input${_attr("id", uid)}><label${_attr("for", uid)}>${_text_mark($scope2_id, "c", input.label, $wg__input_label)}</label>`);
-				$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", $wg__input_label);
+				$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", $wg__input_label);
 			}, $scope1_id) });
 			$wi__input_show__OR__input_label && _scope($scope1_id, { _: _scope_with_id($scope0_id) });
 			return 0;

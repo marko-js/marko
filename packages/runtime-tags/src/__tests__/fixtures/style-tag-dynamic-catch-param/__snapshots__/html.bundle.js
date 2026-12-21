@@ -14,9 +14,9 @@ var template_default = _template("a", (input) => {
 			}, void 0, (err) => {
 				const $scope3_reason = _scope_reason();
 				const $scope3_id = _scope_id();
-				_html(`${_style_html(`--M_a0:${_escape_style_value(err.message)};`)}${_el_mark($scope3_id, "a", _write_guard($scope3_reason, 0))}<div class=caught></div>`);
+				_html(`${_style_html(`--M_a:${_escape_style_value(err.message)};`)}${_el_mark($scope3_id, "a", _write_guard($scope3_reason, 0))}<div class=caught></div>`);
 				_write_if($scope3_reason, 0) && _scope($scope3_id, {});
-			}, 0, "a1");
+			}, 0, "a0");
 			$wi__input_show && _scope($scope1_id, {});
 			return 0;
 		}

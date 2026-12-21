@@ -16,14 +16,14 @@ const $if_content__input = /*@__PURE__*/ _if_closure("#div/2", 0, ($scope) => $i
 const $if_content__setup = $if_content__input;
 const $if = /*@__PURE__*/ _if("#div/2", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$2), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c"), $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/5", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/tags/my-box.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/tags/my-box.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$show($scope, !$scope.show);
 }));
 function $setup$1($scope) {
 	$show($scope, false);
 	$setup__script($scope);
 }
-const $input__script = _script("__tests__/tags/my-box.marko_0_input#4", ($scope) => _attrs_script($scope, "#div/0"));
+const $input__script = _script("__tests__/tags/my-box.marko/effect/input#1", ($scope) => _attrs_script($scope, "#div/0"));
 const $input = /*@__PURE__*/ _const("input", ($scope) => {
 	_attrs_content($scope, "#div/0", $scope.input);
 	$if_content__input($scope);
@@ -34,7 +34,7 @@ var my_box_default = /*@__PURE__*/ _template("__tests__/tags/my-box.marko", $tem
 // template.marko
 const $template = $template$1;
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1);
-const $mybox_content = _content_resume("__tests__/template.marko_1*content", "Body Content");
+const $mybox_content = _content_resume("__tests__/template.marko/content#0", "Body Content");
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);
 	$input($scope["#childScope/0"], {

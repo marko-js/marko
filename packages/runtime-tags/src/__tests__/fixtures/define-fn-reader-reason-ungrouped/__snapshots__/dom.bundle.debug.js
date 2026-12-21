@@ -7,13 +7,13 @@ const $setup = ($_) => {};
 const $if_content2__w__OR__y = /*@__PURE__*/ _or(3, ($scope) => _text($scope["#text/0"], $scope.y + $scope._._.w));
 const $if_content2__y = /*@__PURE__*/ _let("y/2", $if_content2__w__OR__y);
 const $if_content2__v__OR__f = /*@__PURE__*/ _or(1, ($scope) => $if_content2__y($scope, $scope._.f($scope._._.v)));
-const $if_content2__v = /*@__PURE__*/ _closure_get("v/8", $if_content2__v__OR__f, ($scope) => $scope._._, "__tests__/template.marko_3_v#1:5/subscribe");
+const $if_content2__v = /*@__PURE__*/ _closure_get("v/8", $if_content2__v__OR__f, ($scope) => $scope._._, "__tests__/template.marko/subscribe/v#2");
 const $if_content2__setup = ($scope) => {
 	$if_content2__v($scope);
 	$if_content2__w($scope);
 	$if_content2__f._($scope);
 };
-const $if_content2__w = /*@__PURE__*/ _closure_get("w/9", $if_content2__w__OR__y, ($scope) => $scope._._, "__tests__/template.marko_3_w#1:6/subscribe");
+const $if_content2__w = /*@__PURE__*/ _closure_get("w/9", $if_content2__w__OR__y, ($scope) => $scope._._, "__tests__/template.marko/subscribe/w#3");
 const $if_content2__f = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content2__v__OR__f);
 const $if_content__if = /*@__PURE__*/ _if("#text/0", "<p> </p>", "D ", $if_content2__setup);
 const $if_content__inner = /*@__PURE__*/ _if_closure("#text/0", 0, ($scope) => $if_content__if($scope, $scope._.inner ? 0 : 1));
@@ -49,5 +49,5 @@ const $input = ($scope, input) => {
 function $f(x) {
 	return x + "!";
 }
-_resumed["__tests__/template.marko_2/f"] = $f;
+_resumed["__tests__/template.marko/fn/$f#0"] = $f;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, 0, $input);

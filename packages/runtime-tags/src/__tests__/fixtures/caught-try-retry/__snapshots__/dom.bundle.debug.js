@@ -5,8 +5,8 @@ const $setup = ($_) => {};
 function check(fail) {
 	if (fail) throw new Error("down");
 }
-const $catch_content = _content_resume("__tests__/template.marko_3*content", "Unavailable");
-const $try_content__input_fail = /*@__PURE__*/ _closure_get("input_fail/5", ($scope) => check($scope._._.input_fail), ($scope) => $scope._._, "__tests__/template.marko_2_input_fail#0:4/subscribe");
+const $catch_content = _content_resume("__tests__/template.marko/content#1", "Unavailable");
+const $try_content__input_fail = /*@__PURE__*/ _closure_get("input_fail/5", ($scope) => check($scope._._.input_fail), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_fail#0");
 const $try_content__setup = $try_content__input_fail;
 const $if_content__try = /*@__PURE__*/ _try("#text/0", "<p>Ready</p>", 0, $try_content__setup, 0, $catch_content);
 const $if_content__setup = $if_content__try;

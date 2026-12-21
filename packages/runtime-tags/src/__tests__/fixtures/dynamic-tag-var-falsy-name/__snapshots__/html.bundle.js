@@ -15,16 +15,16 @@ var child_default = _template("b", (input) => {
 	const $btn_getter = _hoist($scope0_id, "b0");
 	const $wrapper_content__subscribers = /* @__PURE__ */ new Set();
 	const $input_a11yText__closures = /* @__PURE__ */ new Set();
-	wrapper_default({ content: _content("b4", () => {
+	wrapper_default({ content: _content("b2", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		const $inputa11yTextbutton_scope = _peek_scope_id();
-		let $btn = _dynamic_tag($scope1_id, "a", input.a11yText && "button", { "aria-label": input.a11yText }, _content("b1", () => {
+		let $btn = _dynamic_tag($scope1_id, "a", input.a11yText && "button", { "aria-label": input.a11yText }, _content("b4", () => {
 			_scope_id();
 			_scope_reason();
 			_html("content");
 		}, $scope1_id));
-		_var($scope1_id, "b", $inputa11yTextbutton_scope, "b2");
+		_var($scope1_id, "b", $inputa11yTextbutton_scope, "b1");
 		_subscribe($wi__input_a11yText && $input_a11yText__closures, _subscribe($wrapper_content__subscribers, _scope($scope1_id, {
 			c: $btn,
 			_: $wi__input_a11yText && _scope_with_id($scope0_id)

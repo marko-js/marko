@@ -15,11 +15,11 @@ var one_default = /*@__PURE__*/ _template("__tests__/tags/one.marko", $template$
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<button class=s>s</button>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
-const $one_content__input_y = /*@__PURE__*/ _closure_get("input_y/6", ($scope) => _text($scope["#text/0"], $scope._.input_y), 0, "__tests__/template.marko_1_input_y#0:4/subscribe");
+const $one_content__input_y = /*@__PURE__*/ _closure_get("input_y/6", ($scope) => _text($scope["#text/0"], $scope._.input_y), 0, "__tests__/template.marko/subscribe/input_y#2");
 const $one_content__setup = $one_content__input_y;
-const $one_content = _content_resume("__tests__/template.marko_1*content", "A<!>", "b%", $one_content__setup);
+const $one_content = _content_resume("__tests__/template.marko/content#1", "A<!>", "b%", $one_content__setup);
 const $s = /*@__PURE__*/ _let("s/5");
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$s($scope, +$scope.s + 1);
 }));
 function $setup($scope) {

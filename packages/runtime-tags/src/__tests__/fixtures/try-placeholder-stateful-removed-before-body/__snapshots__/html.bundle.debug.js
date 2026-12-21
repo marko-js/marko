@@ -18,13 +18,13 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				_scope_reason();
 				const $scope3_id = _scope_id();
 				_html(" loading");
-				_script($scope3_id, "__tests__/template.marko_3", 0);
+				_script($scope3_id, "__tests__/template.marko/effect#2", 0);
 				_resume_branch($scope3_id);
-			}, void 0, "__tests__/template.marko_3*content");
+			}, void 0, "__tests__/template.marko/content#1");
 			_scope($scope1_id, {}, "__tests__/template.marko", "5:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {}, "__tests__/template.marko", 0);
 }, 1);

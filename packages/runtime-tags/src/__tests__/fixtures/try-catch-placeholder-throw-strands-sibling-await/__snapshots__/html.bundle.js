@@ -30,7 +30,7 @@ var template_default = _template("a", (input) => {
 						_html(_escape((() => {
 							throw new Error("ERROR!");
 						})()));
-					}, void 0, "a0");
+					}, void 0, "a2");
 				}, 0);
 			}, void 0, (err) => {
 				const $scope5_reason = _scope_reason();
@@ -43,5 +43,5 @@ var template_default = _template("a", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "a2");
+	}, void 0, "a0");
 }, 1);

@@ -10,14 +10,14 @@ var child_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_show = _write_guard($scope0_reason, 0), $wi__input_show = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const $el_getter = _hoist($scope0_id, "a0");
+	const $el_getter = _hoist($scope0_id, "a1");
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			_if(() => {
 				if (input.show) {
 					const $scope2_id = _scope_id();
-					const $el = _el($scope2_id, "a1");
+					const $el = _el($scope2_id, "a0");
 					_html(`<div></div>${_el_mark($scope2_id, "a")}`);
 					child_default({ value: $el });
 					_scope($scope2_id, {});

@@ -11,7 +11,7 @@ var outer_default = _template("__tests__/tags/outer.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const fn = _resume_scoped((v) => input.prefix + v, "__tests__/template.marko_0/fn", $scope0_id);
+	const fn = _resume_scoped((v) => input.prefix + v, "__tests__/template.marko/fn/$fn#0", $scope0_id);
 	_set_scope_reason(_write_guard($scope0_reason, 1) << 1);
 	const $childScope = _peek_scope_id();
 	outer_default({

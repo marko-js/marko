@@ -1,22 +1,22 @@
 // template.marko
 const $Card_content__walks = "D%b%l";
 const $Card_content__template = "<p><!><!></p>";
-const $rowcardCardspan_content__row_label = /*@__PURE__*/ _closure_get(13, ($scope) => _text($scope.a, $scope._.h), 0, "a8");
+const $rowcardCardspan_content__row_label = /*@__PURE__*/ _closure_get(13, ($scope) => _text($scope.a, $scope._.h), 0, "a9");
 const $rowcardCardspan_content__setup = ($scope) => {
 	$rowcardCardspan_content__row_label($scope);
 	$rowcardCardspan_content__n($scope);
 };
-const $rowcardCardspan_content__n = /*@__PURE__*/ _closure_get(15, ($scope) => _text($scope.b, $scope._.l), 0, "a9");
-const $rowcardCardspan_content = /*@__PURE__*/ _content("a7", "<b><!> <!></b>", "D%c%", $rowcardCardspan_content__setup);
+const $rowcardCardspan_content__n = /*@__PURE__*/ _closure_get(15, ($scope) => _text($scope.b, $scope._.l), 0, "a10");
+const $rowcardCardspan_content = /*@__PURE__*/ _content("a8", "<b><!> <!></b>", "D%c%", $rowcardCardspan_content__setup);
 _content_closures_resume($rowcardCardspan_content);
-const $Card_content2__n = /*@__PURE__*/ _closure_get(15, ($scope) => _text($scope.b, $scope._.l), 0, "a5");
-const $Label_content__row_label = /*@__PURE__*/ _closure_get(13, ($scope) => _text($scope.a, $scope._.h), 0, "a2");
+const $Card_content2__n = /*@__PURE__*/ _closure_get(15, ($scope) => _text($scope.b, $scope._.l), 0, "a7");
+const $Label_content__row_label = /*@__PURE__*/ _closure_get(13, ($scope) => _text($scope.a, $scope._.h), 0, "a3");
 const $Label_content__setup = ($scope) => {
 	$Label_content__row_label($scope);
 	$Label_content__n($scope);
 };
-const $Label_content__n = /*@__PURE__*/ _closure_get(15, ($scope) => _text($scope.b, $scope._.l), 0, "a3");
-const $Label_content = /*@__PURE__*/ _content("a1", "<em><!> <!></em>", "D%c%", $Label_content__setup);
+const $Label_content__n = /*@__PURE__*/ _closure_get(15, ($scope) => _text($scope.b, $scope._.l), 0, "a4");
+const $Label_content = /*@__PURE__*/ _content("a2", "<em><!> <!></em>", "D%c%", $Label_content__setup);
 _content_closures_resume($Label_content);
 const $if_content__dynamicTag = /*@__PURE__*/ _dynamic_tag(0);
 const $if_content__content = /*@__PURE__*/ _if_closure(1, 0, ($scope) => $if_content__dynamicTag($scope, $scope._.f));
@@ -26,7 +26,7 @@ const $for_content__n = /*@__PURE__*/ _let(11, ($scope) => {
 	_text($scope.b, $scope.l);
 	$for_content__n__closure($scope);
 });
-const $for_content__setup__script = _script("a10", ($scope) => _on($scope.a, "click", function() {
+const $for_content__setup__script = _script("a1", ($scope) => _on($scope.a, "click", function() {
 	$for_content__n($scope, +$scope.l + 1);
 }));
 const $Card_content__if = /*@__PURE__*/ _if(1, "<!><!><!>", "b%", $if_content__setup);

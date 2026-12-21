@@ -12,7 +12,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<button id=toggle>toggle</button>${_w0}<!>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&b`)("b%c");
-const $item_content = /*@__PURE__*/ _content("__tests__/template.marko_1*content", "A");
+const $item_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "A");
 const $mode = /*@__PURE__*/ _let("mode/2", ($scope) => {
 	let $item;
 	if ($scope.mode === 0) {
@@ -20,7 +20,7 @@ const $mode = /*@__PURE__*/ _let("mode/2", ($scope) => {
 	} else {}
 	$input_item($scope["#childScope/1"], $item);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$mode($scope, 1 - $scope.mode);
 }));
 function $setup($scope) {

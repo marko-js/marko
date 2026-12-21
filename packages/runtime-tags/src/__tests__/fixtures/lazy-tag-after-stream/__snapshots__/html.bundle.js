@@ -30,7 +30,7 @@ var template_default = _template("c", (input) => {
 			_html(`<input${_attr_input_value($scope6_id, "a", text, _resume_scoped(function(next) {
 				if (next.length < 5) text = next;
 			}, "c0", $scope6_id))}>${_el_mark($scope6_id, "a")}<button>${_escape(value)} ${_text_mark($scope6_id, "d", count, 2)}</button>${_el_mark($scope6_id, "b")}`);
-			_script($scope6_id, "c2");
+			_script($scope6_id, "c6");
 			_scope($scope6_id, { g: count });
 		});
 		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "c3");
@@ -38,7 +38,7 @@ var template_default = _template("c", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "c4");
+	}, void 0, "c5");
 	_try($scope0_id, "b", () => {
 		_scope_reason();
 		const $scope2_id = _scope_id();
@@ -49,13 +49,13 @@ var template_default = _template("c", (input) => {
 			_subscribe($show__closures, _scope($scope3_id, {
 				_: _scope_with_id($scope2_id),
 				Cd: 1
-			}), "c5");
+			}), "c4");
 		}, void 0, (err) => {
 			const $scope8_reason = _scope_reason();
 			const $scope8_id = _scope_id();
 			_html(`<em>${_text_mark($scope8_id, "a", err.message, _write_guard($scope8_reason, 0))}</em>`);
 			_write_if($scope8_reason, 0) && _scope($scope8_id, {});
-		}, 0, "c6");
+		}, 0, "c8");
 		_await($scope2_id, "b", resolveAfter("caught", 2), (value) => {
 			const $scope10_id = _scope_id();
 			let count = 0;
@@ -63,7 +63,7 @@ var template_default = _template("c", (input) => {
 			_html(`<input${_attr_input_value($scope10_id, "a", text, _resume_scoped(function(next) {
 				if (next.length < 5) text = next;
 			}, "c1", $scope10_id))}>${_el_mark($scope10_id, "a")}<button>${_escape(value)} ${_text_mark($scope10_id, "d", count, 2)}</button>${_el_mark($scope10_id, "b")}`);
-			_script($scope10_id, "c7");
+			_script($scope10_id, "c9");
 			_scope($scope10_id, { g: count });
 		});
 		_scope($scope2_id, { _: _scope_with_id($scope0_id) });
@@ -71,8 +71,8 @@ var template_default = _template("c", (input) => {
 		_scope_reason();
 		_scope_id();
 		_html("loading");
-	}, void 0, "c8");
-	_script($scope0_id, "c9", 0);
+	}, void 0, "c7");
+	_script($scope0_id, "c2", 0);
 	_scope($scope0_id, { d: $show__closures });
 	_resume_branch($scope0_id);
 }, 1);

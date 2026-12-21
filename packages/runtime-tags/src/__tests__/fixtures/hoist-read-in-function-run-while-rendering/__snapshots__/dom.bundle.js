@@ -1,5 +1,5 @@
 // template.marko
-const $a_getter = _hoist_resume("a1", 6);
+const $a_getter = _hoist_resume("a0", 6);
 const $setup__script = _script("a2", ($scope) => {
 	_on($scope.a, "click", function() {
 		console.log($scope.f());
@@ -10,4 +10,4 @@ const $setup__script = _script("a2", ($scope) => {
 	});
 });
 const $a = ($scope) => () => $scope.d;
-_resumed.a0 = $a;
+_resumed.a1 = $a;

@@ -4,7 +4,7 @@ var child_default = _template("__tests__/tags/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const bar = _resume_scoped(function(test) {
 		return input.c + test;
-	}, "__tests__/tags/child.marko_0/bar", $scope0_id);
+	}, "__tests__/tags/child.marko/fn/$bar#0", $scope0_id);
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
@@ -34,7 +34,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		c: "c"
 	});
 	_html(`<button>toggle</button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		show,
 		"#childScope/0": _existing_scope($childScope)

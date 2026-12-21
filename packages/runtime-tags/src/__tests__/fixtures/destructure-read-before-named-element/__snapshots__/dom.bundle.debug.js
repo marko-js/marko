@@ -18,7 +18,7 @@ const $list_ = /*@__PURE__*/ _const("list_1", ($scope) => {
 	$second($scope, $scope.list_1);
 });
 const $second = ($scope) => _text($scope["#text/2"], $scope.list_1);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/4"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/4"], "click", function() {
 	$list($scope, [
 		4,
 		5,

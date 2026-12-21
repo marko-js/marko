@@ -11,9 +11,9 @@ var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $temp
 // tags/rec.marko
 const $template = "<button> </button><!><!><!>";
 const $walks = " D l%b%c";
-const $rec_content__label = /*@__PURE__*/ _closure_get("label/12", ($scope) => _text($scope["#text/0"], $scope._._.label), ($scope) => $scope._._, "__tests__/tags/rec.marko_3_label#0:9/subscribe");
+const $rec_content__label = /*@__PURE__*/ _closure_get("label/12", ($scope) => _text($scope["#text/0"], $scope._._.label), ($scope) => $scope._._, "__tests__/tags/rec.marko/subscribe/label#2");
 const $rec_content__setup = $rec_content__label;
-const $rec_content = _content_resume("__tests__/tags/rec.marko_3*content", "<em>held <!></em>", "Db%", $rec_content__setup);
+const $rec_content = _content_resume("__tests__/tags/rec.marko/content#1", "<em>held <!></em>", "Db%", $rec_content__setup);
 const $if_content2__input_depth = /*@__PURE__*/ _if_closure("#text/3", 0, ($scope) => $input_depth($scope["#childScope/0"], $scope._.input_depth + 1));
 const $if_content2__setup = ($scope) => {
 	$if_content2__input_depth._($scope);
@@ -30,7 +30,7 @@ const $shown = /*@__PURE__*/ _let("shown/8", ($scope) => {
 	$label($scope, $scope.shown ? "on" : "off");
 	$if($scope, $scope.shown ? 0 : 1);
 });
-const $setup__script = _script("__tests__/tags/rec.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/rec.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$shown($scope, !$scope.shown);
 }));
 function $setup($scope) {

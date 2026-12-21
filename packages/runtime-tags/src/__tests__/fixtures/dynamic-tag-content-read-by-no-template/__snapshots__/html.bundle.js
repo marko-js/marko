@@ -19,12 +19,12 @@ var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let useB = false;
-	_dynamic_tag($scope0_id, "a", a_default, { x: 1 }, _content("a0", () => {
+	_dynamic_tag($scope0_id, "a", a_default, { x: 1 }, _content("a1", () => {
 		_scope_id();
 		_scope_reason();
 		_html("Hello");
 	}, $scope0_id));
 	_html(`<button></button>${_el_mark($scope0_id, "b")}`);
-	_script($scope0_id, "a1");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, { c: useB });
 }, 1);

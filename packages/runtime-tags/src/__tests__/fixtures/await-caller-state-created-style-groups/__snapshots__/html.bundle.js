@@ -5,8 +5,8 @@ var show_await_default = _template("b", (input) => {
 	const $input_label__closures = /* @__PURE__ */ new Set();
 	_await($scope0_id, "a", input.promise, (x) => {
 		const $scope1_id = _scope_id();
-		_html(`${_style_html(`--M_b0:${_escape_style_value(x)};--M_b1:${_escape_style_value(input.label)};--M_b2:${_escape_style_value(x)};`)}${_el_mark($scope1_id, "a", $wg__input_promise__OR__input_label)}<p>${_text_mark($scope1_id, "b", x, $wg__input_promise)}</p>`);
-		_write_if($scope0_reason, 0) && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {}), "b3", $wg__input_promise__OR__input_label || $wg__input_promise);
+		_html(`${_style_html(`--M_b:${_escape_style_value(x)};--M_b1:${_escape_style_value(input.label)};--M_b2:${_escape_style_value(x)};`)}${_el_mark($scope1_id, "a", $wg__input_promise__OR__input_label)}<p>${_text_mark($scope1_id, "b", x, $wg__input_promise)}</p>`);
+		_write_if($scope0_reason, 0) && _subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, {}), "b0", $wg__input_promise__OR__input_label || $wg__input_promise);
 	}, $wg__input_promise__OR__input_label);
 	$wi__input_label && _scope($scope0_id, { f: $input_label__closures });
 });

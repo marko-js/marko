@@ -5,13 +5,13 @@ const $setup = ($_) => {};
 function check(fail) {
 	if (fail) throw new Error("down");
 }
-const $try_content__row_fail = /*@__PURE__*/ _closure_get("row_fail/5", ($scope) => _text($scope["#text/1"], check($scope._.row_fail)), 0, "__tests__/template.marko_3_row_fail#1:4/subscribe");
+const $try_content__row_fail = /*@__PURE__*/ _closure_get("row_fail/5", ($scope) => _text($scope["#text/1"], check($scope._.row_fail)), 0, "__tests__/template.marko/subscribe/row_fail#1");
 const $try_content__setup = ($scope) => {
 	$try_content__row_fail($scope);
 	_text($scope["#text/0"], $scope._["#LoopKey"]);
 };
 const $catch_content__setup = ($scope) => _text($scope["#text/0"], $scope._["#LoopKey"]);
-const $catch_content = _content_resume("__tests__/template.marko_2*content", "Unavailable <!>", "b%", $catch_content__setup);
+const $catch_content = _content_resume("__tests__/template.marko/content#0", "Unavailable <!>", "b%", $catch_content__setup);
 const $for_content__try = /*@__PURE__*/ _try("#text/0", "<p><!><!></p>", "D%b%", $try_content__setup, 0, $catch_content);
 const $for_content__setup = $for_content__try;
 const $for_content__$params = ($scope, row) => $for_content__row_fail($scope, row?.fail);

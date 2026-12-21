@@ -12,7 +12,7 @@ var n5_default = _template("__tests__/tags/n5.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let n = 0;
 	_html(`<button class=n5>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))} ${_text_mark($scope0_id, "#text/2", n, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/n5.marko_0");
+	_script($scope0_id, "__tests__/tags/n5.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/tags/n5.marko", 0, { n: "1:6" });
 });
 
@@ -22,7 +22,7 @@ var n1_default = _template("__tests__/tags/n1.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let n = 0;
 	_html(`<button class=n1>${_text_mark($scope0_id, "#text/1", input.label, _write_guard($scope0_reason, 0))} ${_text_mark($scope0_id, "#text/2", n, 2)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/n1.marko_0");
+	_script($scope0_id, "__tests__/tags/n1.marko/effect#0");
 	_scope($scope0_id, { n }, "__tests__/tags/n1.marko", 0, { n: "1:6" });
 });
 
@@ -44,7 +44,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			_subscribe($tag__closures, _subscribe($clicks__closures, _scope($scope3_id, {
 				body,
 				"ClosureSignalIndex:clicks/6": 1
-			}, "__tests__/template.marko", "11:4", { body: "11:10" }), "__tests__/template.marko_3_clicks#0:4/subscribe"), "__tests__/template.marko_3_tag#0:5/subscribe");
+			}, "__tests__/template.marko", "11:4", { body: "11:10" }), "__tests__/template.marko/subscribe/clicks#3"), "__tests__/template.marko/subscribe/tag#4");
 		});
 		_scope($scope2_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "9:2");
 	}, () => {
@@ -56,10 +56,10 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_subscribe($clicks__closures, _scope($scope1_id, {
 			_: _scope_with_id($scope0_id),
 			"#childScope/0": _existing_scope($childScope)
-		}, "__tests__/template.marko", "10:4"), "__tests__/template.marko_1_clicks#0:4/subscribe", 0);
+		}, "__tests__/template.marko", "10:4"), "__tests__/template.marko/subscribe/clicks#2", 0);
 		_resume_branch($scope1_id);
-	}, void 0, "__tests__/template.marko_1*content");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, void 0, "__tests__/template.marko/content#1");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		clicks,
 		tag,

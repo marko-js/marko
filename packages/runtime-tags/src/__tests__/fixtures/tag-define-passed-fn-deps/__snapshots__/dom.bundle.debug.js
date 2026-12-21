@@ -3,7 +3,7 @@ const $TextField_content__walks = " b";
 const $TextField_content__template = "<input>";
 const $template$1 = $TextField_content__template;
 const $walks$1 = /*@__PURE__*/ ((_w0) => `/${_w0}&/&`)($TextField_content__walks);
-const $Log_content__log__OR__value__script = _script("__tests__/tags/field.marko_2_log#2_value#3", ($scope) => $scope.log($scope.value));
+const $Log_content__log__OR__value__script = _script("__tests__/tags/field.marko/effect/log+value#6", ($scope) => $scope.log($scope.value));
 const $Log_content__log__OR__value = /*@__PURE__*/ _or(4, $Log_content__log__OR__value__script);
 const $Log_content__log = /*@__PURE__*/ _const("log", $Log_content__log__OR__value);
 const $Log_content__value = /*@__PURE__*/ _const("value", $Log_content__log__OR__value);
@@ -15,9 +15,9 @@ const $Log_content__$temp = ($scope, $temp) => {
 const $TextField_content__value__OR__valueChange = /*@__PURE__*/ _or(5, ($scope) => _attr_input_value($scope, "#input/0", $scope.value, $scope.valueChange));
 const $TextField_content__value = /*@__PURE__*/ _const("value", $TextField_content__value__OR__valueChange);
 const $TextField_content__valueChange = /*@__PURE__*/ _const("valueChange", $TextField_content__value__OR__valueChange);
-const $TextField_content__setup__script = _script("__tests__/tags/field.marko_1", ($scope) => _attr_input_value_script($scope, "#input/0"));
+const $TextField_content__setup__script = _script("__tests__/tags/field.marko/effect#4", ($scope) => _attr_input_value_script($scope, "#input/0"));
 const $TextField_content__setup = $TextField_content__setup__script;
-const $TextField_content__attrs__script = _script("__tests__/tags/field.marko_1_attrs#6", ($scope) => _attrs_script($scope, "#input/0"));
+const $TextField_content__attrs__script = _script("__tests__/tags/field.marko/effect/attrs#3", ($scope) => _attrs_script($scope, "#input/0"));
 const $TextField_content__attrs = /*@__PURE__*/ _const("attrs", ($scope) => {
 	_attrs_partial($scope, "#input/0", $scope.attrs, {
 		value: 1,
@@ -53,15 +53,15 @@ function $valueChange(next) {
 const $log = ($scope) => function(value) {
 	console.log(value, $scope.input_hint);
 };
-_resumed["__tests__/tags/field.marko_0/valueChange"] = $valueChange;
-_resumed["__tests__/tags/field.marko_0/log"] = $log;
+_resumed["__tests__/tags/field.marko/fn/$valueChange#0"] = $valueChange;
+_resumed["__tests__/tags/field.marko/fn/$log#1"] = $log;
 var field_default = /*@__PURE__*/ _template("__tests__/tags/field.marko", $template$1, $walks$1, $setup$1, $input$1);
 
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<button>v</button>${_w0}`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => ` b/${_w0}&`)($walks$1);
 const $v = /*@__PURE__*/ _let("v/5", ($scope) => $input_v($scope["#childScope/1"], $scope.v));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$v($scope, $scope.v + "!");
 }));
 function $setup($scope) {

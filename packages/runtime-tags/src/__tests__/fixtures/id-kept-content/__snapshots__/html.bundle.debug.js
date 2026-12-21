@@ -13,7 +13,7 @@ var keeper_default = _template("__tests__/tags/keeper.marko", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/keeper.marko_0");
+	_script($scope0_id, "__tests__/tags/keeper.marko/effect#0");
 	_scope($scope0_id, {
 		content,
 		show
@@ -28,7 +28,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_prefix = _write_guard($scope0_reason, 0), $wi__input_prefix = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_prefix__closures = new Set();
-	keeper_default({ content: _content_resume("__tests__/template.marko_1*content", () => {
+	keeper_default({ content: _content_resume("__tests__/template.marko/content#0", () => {
 		const $scope1_reason = _scope_reason();
 		const $scope1_id = _scope_id();
 		const uid = _id();
@@ -36,7 +36,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_subscribe($wi__input_prefix && $input_prefix__closures, _scope($scope1_id, {
 			uid: $wi__input_prefix && uid,
 			_: _scope_with_id($scope0_id)
-		}, "__tests__/template.marko", "1:2", { uid: "2:6" }), "__tests__/template.marko_1_input_prefix#0:3/subscribe", $wg__input_prefix);
+		}, "__tests__/template.marko", "1:2", { uid: "2:6" }), "__tests__/template.marko/subscribe/input_prefix#1", $wg__input_prefix);
 	}, $scope0_id) });
 	_scope($scope0_id, {
 		input_prefix: input.prefix,

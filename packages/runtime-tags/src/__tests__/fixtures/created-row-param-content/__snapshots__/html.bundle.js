@@ -25,15 +25,15 @@ var template_default = _template("a", (input) => {
 			$count__closures ||= /* @__PURE__ */ new Set();
 			my_for_default({
 				to: 2,
-				content: _content("a2", (i) => {
+				content: _content("a0", (i) => {
 					_scope_reason();
 					const $scope2_id = _scope_id();
 					_html(`<button class=r>${_text_mark($scope2_id, "b", count)}</button>${_el_mark($scope2_id, "a")}`);
-					_script($scope2_id, "a0");
+					_script($scope2_id, "a1");
 					_subscribe($count__closures, _scope($scope2_id, {
 						d: i,
 						_: _scope_with_id($scope1_id)
-					}), "a1");
+					}), "a2");
 				}, $scope1_id)
 			});
 			_scope($scope1_id, { _: _scope_with_id($scope0_id) });

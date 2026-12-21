@@ -2,7 +2,7 @@
 const $template$1 = "<button>go</button>";
 const $walks$1 = " b";
 const $setup$1 = ($_) => {};
-const $input_onClick__script = _script("__tests__/components/child.marko_0_input_onClick#3", ($scope) => _on($scope["#button/0"], "click", $scope.input_onClick));
+const $input_onClick__script = _script("__tests__/components/child.marko/effect/input_onClick#0", ($scope) => _on($scope["#button/0"], "click", $scope.input_onClick));
 const $input_onClick = /*@__PURE__*/ _const("input_onClick", $input_onClick__script);
 const $input$1 = ($scope, input) => $input_onClick($scope, input.onClick);
 var child_default = /*@__PURE__*/ _template("__tests__/components/child.marko", $template$1, " b", 0, $input$1);
@@ -24,5 +24,5 @@ const $input = ($scope, input) => {
 const $log = ($scope) => () => {
 	console.log($scope.input_step);
 };
-_resumed["__tests__/template.marko_0/log"] = $log;
+_resumed["__tests__/template.marko/fn/$log#0"] = $log;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", 0, $input);

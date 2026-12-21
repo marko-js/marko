@@ -4,7 +4,7 @@ const $dynamicTag = /*@__PURE__*/ _dynamic_tag(0);
 const $input_content = $dynamicTag;
 
 // tags/outer.marko
-const $await_content__c = /*@__PURE__*/ _closure_get(8, ($scope) => $input_content($scope.a, $scope._._.g), ($scope) => $scope._._, "c0");
+const $await_content__c = /*@__PURE__*/ _closure_get(8, ($scope) => $input_content($scope.a, $scope._._.g), ($scope) => $scope._._, "c1");
 const $await_content = /*@__PURE__*/ _await_content(0, $template, /*@__PURE__*/ ((_w0) => `/${_w0}&`)("D%l"), $await_content__c);
 const $if_content__await_promise = /*@__PURE__*/ _await_promise(0);
 const $if_content__input_promise = /*@__PURE__*/ _if_closure(1, 0, ($scope) => $if_content__await_promise($scope, $scope._.f));
@@ -18,6 +18,6 @@ const $c = /*@__PURE__*/ _let(6, ($scope) => {
 	$if($scope, $scope.g ? 0 : 1);
 	$c__closure($scope);
 });
-const $setup__script = _script("c1", ($scope) => _on($scope.a, "click", function() {
+const $setup__script = _script("c0", ($scope) => _on($scope.a, "click", function() {
 	$c($scope, void 0);
 }));

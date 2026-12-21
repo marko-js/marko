@@ -3,17 +3,17 @@ var host_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_label = _write_guard($scope0_reason, 0), $wi__input_label = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_label__closures = /* @__PURE__ */ new Set();
-	const extra = { content: _content_resume("b0", () => {
+	const extra = { content: _content_resume("b1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<em>${_text_mark($scope1_id, "a", input.label, $wg__input_label)}</em>`);
-		_script($scope1_id, "b1", $wg__input_label);
-		_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b2", $wg__input_label);
+		_script($scope1_id, "b2", $wg__input_label);
+		_subscribe($wi__input_label && $input_label__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "b3", $wg__input_label);
 	}, $scope0_id) };
 	_html("<div>");
 	_attr_content("a", $scope0_id, extra, 0);
 	_html("</div>");
-	_script($scope0_id, "b3", 0);
+	_script($scope0_id, "b0", 0);
 	_scope($scope0_id, {
 		d: input.label,
 		e: extra,

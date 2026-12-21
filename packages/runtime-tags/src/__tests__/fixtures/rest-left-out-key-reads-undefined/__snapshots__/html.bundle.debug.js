@@ -23,7 +23,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(42);
 	const $childScope = _peek_scope_id();
 	pick_default({ a: obj.a });
-	const Show = { content: _content("__tests__/template.marko_1*content", ({ a, ...r1 }) => {
+	const Show = { content: _content("__tests__/template.marko/content#1", ({ a, ...r1 }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		const { a: picked, ...q1 } = r1;
@@ -44,7 +44,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}, "__tests__/template.marko", "7:2", {
 			b: "11:14",
 			q2_a: ["q2.a", "11:20"]
-		}), "__tests__/template.marko_1_show#0:11/subscribe");
+		}), "__tests__/template.marko/subscribe/show#2");
 	}, $scope0_id) };
 	_set_scope_reason(682);
 	const $childScope2 = _peek_scope_id();
@@ -63,7 +63,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/5", 1, 0, 0, 0, 1);
 	_html(`<button class=update>Update</button>${_el_mark($scope0_id, "#button/6")}<button class=toggle>Toggle</button>${_el_mark($scope0_id, "#button/7")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		obj_a: obj.a,
 		obj_b: obj.b,

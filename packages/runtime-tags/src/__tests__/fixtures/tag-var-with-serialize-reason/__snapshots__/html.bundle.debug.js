@@ -24,8 +24,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_set_scope_reason(2);
 	const $childScope = _peek_scope_id();
 	let x = child_default({ value: count });
-	_var($scope0_id, "#scopeOffset/3", $childScope, "__tests__/template.marko_0_x#6/var");
-	_script($scope0_id, "__tests__/template.marko_0");
+	_var($scope0_id, "#scopeOffset/3", $childScope, "__tests__/template.marko/var/x#0");
+	_script($scope0_id, "__tests__/template.marko/effect#1");
 	_scope($scope0_id, {
 		count,
 		"#childScope/2": _existing_scope($childScope)

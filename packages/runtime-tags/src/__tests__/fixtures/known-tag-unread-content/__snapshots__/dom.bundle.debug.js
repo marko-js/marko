@@ -24,7 +24,7 @@ const $n = /*@__PURE__*/ _let("n/6", ($scope) => {
 	$input_item($scope["#childScope/2"], $item);
 });
 const $m = /*@__PURE__*/ _let("m/7", ($scope) => _text($scope["#text/4"], $scope.m));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/5"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/5"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

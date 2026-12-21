@@ -14,24 +14,24 @@ var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, 
 const $template = "<button class=toggle>Toggle</button><button class=inc>Inc</button><!><!>";
 const $walks = " b b%c";
 const Child = /*@__PURE__*/ _load_template("__tests__/child.marko", ($_) => import("./child.mjs").then((mod) => mod.default));
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "loading...");
+const $placeholder_content = _content_resume("__tests__/template.marko/content#3", "loading...");
 const $try_content__dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0");
 const $try_content__show__OR__value = /*@__PURE__*/ _or(1, ($scope) => $try_content__dynamicTag($scope, $scope._.show ? Child : null, ($_) => ({
 	label: "x",
 	value: $scope._.value
 })));
-const $try_content__show = /*@__PURE__*/ _closure_get("show/5", $try_content__show__OR__value, 0, "__tests__/template.marko_1_show#0:3/subscribe");
+const $try_content__show = /*@__PURE__*/ _closure_get("show/5", $try_content__show__OR__value, 0, "__tests__/template.marko/subscribe/show#1");
 const $try_content__setup = ($scope) => {
 	$try_content__show($scope);
 	$try_content__value($scope);
 };
-const $try_content__value = /*@__PURE__*/ _closure_get("value/6", $try_content__show__OR__value, 0, "__tests__/template.marko_1_value#0:4/subscribe");
+const $try_content__value = /*@__PURE__*/ _closure_get("value/6", $try_content__show__OR__value, 0, "__tests__/template.marko/subscribe/value#2");
 const $show__closure = /*@__PURE__*/ _closure($try_content__show);
 const $show = /*@__PURE__*/ _let("show/3", $show__closure);
 const $value__closure = /*@__PURE__*/ _closure($try_content__value);
 const $value = /*@__PURE__*/ _let("value/4", $value__closure);
 const $try = /*@__PURE__*/ _try("#text/2", "<!><!><!>", "b%", $try_content__setup, $placeholder_content);
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$show($scope, !$scope.show);
 	});

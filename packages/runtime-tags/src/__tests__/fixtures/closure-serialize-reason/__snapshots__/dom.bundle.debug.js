@@ -8,7 +8,7 @@ const $x = /*@__PURE__*/ _let("x/6", ($scope) => {
 	_text($scope["#text/2"], $scope.x);
 	$if($scope, $scope.x ? 0 : 1);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$x($scope, +$scope.x + 1);
 }));
 function $setup($scope) {
@@ -19,5 +19,5 @@ const $getMessage2 = /*@__PURE__*/ _const("getMessage", $if_content__getMessage)
 const $input_message = /*@__PURE__*/ _const("input_message", ($scope) => $getMessage2($scope, $getMessage($scope)));
 const $input = ($scope, input) => $input_message($scope, input.message);
 const $getMessage = ($scope) => () => $scope.input_message;
-_resumed["__tests__/template.marko_0/getMessage"] = $getMessage;
+_resumed["__tests__/template.marko/fn/$getMessage#0"] = $getMessage;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup, $input);

@@ -11,8 +11,8 @@ var label_text_default = _template("__tests__/tags/label-text.marko", (input) =>
 	const $scope0_reason = _scope_reason(), $wi__input_label = _write_if($scope0_reason, 1), $wi__input_show = _write_if($scope0_reason, 2), $wi__input_label__OR__input_show = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $childScope = _peek_scope_id();
-	let getLabel = child_default({ value: _resume_scoped(() => input.label, "__tests__/tags/label-text.marko_0/value", $scope0_id) });
-	$wi__input_label && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/tags/label-text.marko_0_getLabel#7/var");
+	let getLabel = child_default({ value: _resume_scoped(() => input.label, "__tests__/tags/label-text.marko/fn/$value#0", $scope0_id) });
+	$wi__input_label && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/tags/label-text.marko/var/getLabel#1");
 	_if(() => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
@@ -43,7 +43,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		show,
 		label: "hello"
 	});
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		show,
 		"#childScope/1": _existing_scope($childScope)

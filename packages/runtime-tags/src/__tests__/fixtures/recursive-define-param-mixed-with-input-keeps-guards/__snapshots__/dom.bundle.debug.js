@@ -4,7 +4,7 @@ const $Rec_content__template = "<span> </span><!><!>";
 const $template$1 = /*@__PURE__*/ ((_w0) => `${_w0}<!>`)($Rec_content__template);
 const $walks$1 = /*@__PURE__*/ ((_w0) => `/${_w0}&b`)($Rec_content__walks);
 const $if_content__input_x__OR__a = /*@__PURE__*/ _or(1, ($scope) => $Rec_content__a($scope["#childScope/0"], $scope._.a || $scope._._.input_x));
-const $if_content__input_x = /*@__PURE__*/ _closure_get("input_x/4", $if_content__input_x__OR__a, ($scope) => $scope._._, "__tests__/tags/child.marko_2_input_x#0:3/subscribe");
+const $if_content__input_x = /*@__PURE__*/ _closure_get("input_x/4", $if_content__input_x__OR__a, ($scope) => $scope._._, "__tests__/tags/child.marko/subscribe/input_x#1");
 const $if_content__setup = ($scope) => {
 	$if_content__input_x($scope);
 	$if_content__a._($scope);
@@ -41,7 +41,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/tags/child.marko", $templ
 const $template = /*@__PURE__*/ ((_w0) => `${_w0}<button>inc</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `/${_w0}& b`)($walks$1);
 const $x = /*@__PURE__*/ _let("x/2", ($scope) => $input_x($scope["#childScope/0"], $scope.x));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$x($scope, +$scope.x + 1);
 }));
 function $setup($scope) {

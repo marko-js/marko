@@ -10,20 +10,20 @@ const $input$2 = ($scope, input) => $input_value($scope, input.value);
 const $valueChange = ($scope) => function(next) {
 	$value($scope, next);
 };
-_resumed["__tests__/tags/plain-let.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/tags/plain-let.marko/fn/$valueChange#0"] = $valueChange;
 var plain_let_default = /*@__PURE__*/ _template("__tests__/tags/plain-let.marko", "", "", /*@__PURE__*/ _debug_return_setup($setup$2), $input$2);
 
 // tags/row-list.marko
 const $template$1 = /*@__PURE__*/ ((_w0) => `<!>${_w0}<!><button>+</button>`)("");
 const $walks$1 = /*@__PURE__*/ ((_w0) => `0${_w0}&b%b b`)("");
 const $if_content__input_settled__OR__bounty__OR__t = /*@__PURE__*/ _or(1, ($scope) => _text($scope["#text/0"], $scope._.t + $scope._._.bounty + $scope._._.input_settled), 2);
-const $if_content__input_settled = /*@__PURE__*/ _closure_get("input_settled/11", $if_content__input_settled__OR__bounty__OR__t, ($scope) => $scope._._, "__tests__/tags/row-list.marko_2_input_settled#0:8/subscribe");
+const $if_content__input_settled = /*@__PURE__*/ _closure_get("input_settled/11", $if_content__input_settled__OR__bounty__OR__t, ($scope) => $scope._._, "__tests__/tags/row-list.marko/subscribe/input_settled#2");
 const $if_content__setup$1 = ($scope) => {
 	$if_content__input_settled($scope);
 	$if_content__bounty($scope);
 	$if_content__t._($scope);
 };
-const $if_content__bounty = /*@__PURE__*/ _closure_get("bounty/12", $if_content__input_settled__OR__bounty__OR__t, ($scope) => $scope._._, "__tests__/tags/row-list.marko_2_bounty#0:9/subscribe");
+const $if_content__bounty = /*@__PURE__*/ _closure_get("bounty/12", $if_content__input_settled__OR__bounty__OR__t, ($scope) => $scope._._, "__tests__/tags/row-list.marko/subscribe/bounty#3");
 const $if_content__t = /*@__PURE__*/ _if_closure("#text/0", 0, $if_content__input_settled__OR__bounty__OR__t);
 const $for_content__if = /*@__PURE__*/ _if("#text/0", "<span> </span>", "D ", $if_content__setup$1);
 const $for_content__input_type = /*@__PURE__*/ _for_closure("#text/2", ($scope) => $for_content__if($scope, $scope._.input_type ? 0 : 1), 10);
@@ -31,8 +31,8 @@ const $for_content__setup = $for_content__input_type;
 const $for_content__t = /*@__PURE__*/ _const("t", $if_content__t);
 const $for_content__$params = $for_content__t;
 const $bounty__closure = /*@__PURE__*/ _closure($if_content__bounty);
-const $bounty = _var_resume("__tests__/tags/row-list.marko_0_bounty#9/var", /*@__PURE__*/ _const("bounty", $bounty__closure));
-const $setup__script$1 = _script("__tests__/tags/row-list.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $bounty = _var_resume("__tests__/tags/row-list.marko/var/bounty#0", /*@__PURE__*/ _const("bounty", $bounty__closure));
+const $setup__script$1 = _script("__tests__/tags/row-list.marko/effect#1", ($scope) => _on($scope["#button/3"], "click", function() {
 	_var_change($scope["#childScope/0"], +$scope.bounty + 1, "bounty");
 }));
 function $setup$1($scope) {
@@ -64,7 +64,7 @@ const $if_content__setup = ($scope) => {
 };
 const $if = /*@__PURE__*/ _if("#text/2", /*@__PURE__*/ ((_w0) => `<!>${_w0}`)($template$1), /*@__PURE__*/ ((_w0) => `b/${_w0}&`)($walks$1), $if_content__setup);
 const $more = /*@__PURE__*/ _let("more/8", ($scope) => $if($scope, $scope.more ? 0 : 1));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#p/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#p/1"], "click", function() {
 	$more($scope, true);
 }));
 function $setup($scope) {

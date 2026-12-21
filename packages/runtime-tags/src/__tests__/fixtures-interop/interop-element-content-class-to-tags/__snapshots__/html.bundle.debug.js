@@ -10,7 +10,7 @@ var tags_child_default = _template("__tests__/components/tags-child.marko", (inp
 	_html(`</div>${_el_mark($scope0_id, "#div/0")}<span>`);
 	_attr_content("#span/1", $scope0_id, input.content, $wg__input_content);
 	_html(`</span>${_el_mark($scope0_id, "#span/1", $wg__input_content)}`);
-	_script($scope0_id, "__tests__/components/tags-child.marko_0_input_foo#4");
+	_script($scope0_id, "__tests__/components/tags-child.marko/effect/input_foo#0");
 	_scope($scope0_id, {}, "__tests__/components/tags-child.marko", 0, { "EventAttributes:#div/0": ["...input.foo", "2:9"] });
 });
 

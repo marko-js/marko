@@ -10,7 +10,7 @@ const $more = /*@__PURE__*/ _const("more", ($scope) => $more_length($scope, $sco
 const $more_length = /*@__PURE__*/ _const("more_length", ($scope) => _text($scope["#text/2"], $scope.more_length));
 const $first = /*@__PURE__*/ _const("first", ($scope) => _text($scope["#text/0"], $scope.first));
 const $third = /*@__PURE__*/ _const("third", ($scope) => _text($scope["#text/1"], $scope.third));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/3"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/3"], "click", function() {
 	$list($scope, [
 		4,
 		5,

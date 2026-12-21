@@ -8,7 +8,7 @@ const $content = /*@__PURE__*/ _let("content/5", $if_content__content);
 const $input_content = $content;
 const $if = /*@__PURE__*/ _if("#text/1", "<!><!><!>", "b%", $if_content__setup);
 const $show = /*@__PURE__*/ _let("show/6", ($scope) => $if($scope, $scope.show ? 0 : 1));
-const $setup__script = _script("__tests__/tags/keeper.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/tags/keeper.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$content($scope, $scope.content);
 	$show($scope, !$scope.show);
 }));
@@ -26,7 +26,7 @@ const $keeper_content__input_prefix__OR__uid = /*@__PURE__*/ _or(4, ($scope) => 
 	_text($scope["#text/1"], $scope._.input_prefix + " " + $scope.uid);
 	_attr($scope["#input/2"], "title", $scope._.input_prefix + " " + $scope.uid);
 });
-const $keeper_content__input_prefix = /*@__PURE__*/ _closure_get("input_prefix/4", $keeper_content__input_prefix__OR__uid, 0, "__tests__/template.marko_1_input_prefix#0:3/subscribe");
+const $keeper_content__input_prefix = /*@__PURE__*/ _closure_get("input_prefix/4", $keeper_content__input_prefix__OR__uid, 0, "__tests__/template.marko/subscribe/input_prefix#1");
 const $keeper_content__uid = /*@__PURE__*/ _const("uid", ($scope) => {
 	_attr($scope["#label/0"], "for", $scope.uid);
 	_attr($scope["#input/2"], "id", $scope.uid);
@@ -36,7 +36,7 @@ const $keeper_content__setup = ($scope) => {
 	$keeper_content__input_prefix($scope);
 	$keeper_content__uid($scope, _id($scope));
 };
-const $keeper_content = _content_resume("__tests__/template.marko_1*content", "<label> </label><input>", " D l ", $keeper_content__setup);
+const $keeper_content = _content_resume("__tests__/template.marko/content#0", "<label> </label><input>", " D l ", $keeper_content__setup);
 function $setup($scope) {
 	$setup$1($scope["#childScope/0"]);
 	$input_content($scope["#childScope/0"], $keeper_content($scope));

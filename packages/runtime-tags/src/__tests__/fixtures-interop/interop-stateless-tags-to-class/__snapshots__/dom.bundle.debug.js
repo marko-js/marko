@@ -39,7 +39,7 @@ _marko_template.Component = (0, import_defineComponent.default)(_marko_component
 // template.marko
 const $template = "<!><!><span id=display></span>";
 const $walks = "b%c";
-const $mybutton_content = _content_resume("__tests__/template.marko_1*content", "Say Hi");
+const $mybutton_content = _content_resume("__tests__/template.marko/content#1", "Say Hi");
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/0", $mybutton_content);
 function $setup($scope) {
 	$dynamicTag($scope, _marko_template, ($_) => ({ onClick: $onClick }));
@@ -47,5 +47,5 @@ function $setup($scope) {
 function $onClick() {
 	document.getElementById("display").innerHTML = "Hi!";
 }
-_resumed["__tests__/template.marko_0/onClick"] = $onClick;
+_resumed["__tests__/template.marko/fn/$onClick#0"] = $onClick;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup);

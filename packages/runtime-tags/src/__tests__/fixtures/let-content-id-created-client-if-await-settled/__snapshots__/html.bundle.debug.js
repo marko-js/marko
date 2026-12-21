@@ -23,14 +23,14 @@ var outer_default = _template("__tests__/tags/outer.marko", (input) => {
 				_set_scope_reason(2);
 				const $childScope = _peek_scope_id();
 				card_default({ content: c });
-				_subscribe($c__closures, _scope($scope2_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/tags/outer.marko", "3:8"), "__tests__/tags/outer.marko_2_c#0:6/subscribe", 0);
+				_subscribe($c__closures, _scope($scope2_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/tags/outer.marko", "3:8"), "__tests__/tags/outer.marko/subscribe/c#1", 0);
 				_resume_branch($scope2_id);
 			});
 			_scope($scope1_id, {}, "__tests__/tags/outer.marko", "3:2");
 			return 0;
 		}
 	}, $scope0_id, "#text/1");
-	_script($scope0_id, "__tests__/tags/outer.marko_0");
+	_script($scope0_id, "__tests__/tags/outer.marko/effect#0");
 	_scope($scope0_id, {
 		input_promise: input.promise,
 		"ClosureScopes:c/8": $c__closures
@@ -49,12 +49,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			$input_label__closures ||= new Set();
 			outer_default({
 				promise: Promise.resolve(0),
-				content: _content("__tests__/template.marko_2*content", () => {
+				content: _content("__tests__/template.marko/content#0", () => {
 					const $scope2_reason = _scope_reason();
 					const $scope2_id = _scope_id();
 					const uid = _id();
 					_html(`<input${_attr("id", uid)}><label${_attr("for", uid)}>${_text_mark($scope2_id, "#text/2", input.label, $wg__input_label)}</label>`);
-					$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "2:17"), "__tests__/template.marko_2_input_label#0:4/subscribe", $wg__input_label);
+					$wi__input_show__OR__input_label && _subscribe($wi__input_label && $input_label__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "2:17"), "__tests__/template.marko/subscribe/input_label#1", $wg__input_label);
 				}, $scope1_id)
 			});
 			$wi__input_show__OR__input_label && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2");

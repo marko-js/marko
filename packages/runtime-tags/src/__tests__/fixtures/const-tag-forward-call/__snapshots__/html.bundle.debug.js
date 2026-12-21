@@ -11,33 +11,33 @@ function $third(...nums) {
 function $second(name, num) {
 	return `${name}:${num}`;
 }
-_resume("__tests__/template.marko_0/defaulted", $defaulted);
-_resume("__tests__/template.marko_0/nullary", $nullary);
-_resume("__tests__/template.marko_0/third", $third);
-_resume("__tests__/template.marko_0/second", $second);
+_resume("__tests__/template.marko/fn/$defaulted#7", $defaulted);
+_resume("__tests__/template.marko/fn/$nullary#5", $nullary);
+_resume("__tests__/template.marko/fn/$third#3", $third);
+_resume("__tests__/template.marko/fn/$second#1", $second);
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	let result = "pending";
 	const first = _resume_scoped(() => {
 		result = ((second) => second("A", 42))(_hoist_read_error);
-	}, "__tests__/template.marko_0/first", $scope0_id);
+	}, "__tests__/template.marko/fn/$first#0", $scope0_id);
 	const second = $second;
 	const viaAlias = _resume_scoped(() => {
 		const alias = _hoist_read_error;
 		result = alias(1, 2, 3);
-	}, "__tests__/template.marko_0/viaAlias", $scope0_id);
+	}, "__tests__/template.marko/fn/$viaAlias#2", $scope0_id);
 	const third = $third;
 	const callNullary = _resume_scoped(() => {
 		result = ((nullary) => nullary())(_hoist_read_error);
-	}, "__tests__/template.marko_0/callNullary", $scope0_id);
+	}, "__tests__/template.marko/fn/$callNullary#4", $scope0_id);
 	const nullary = $nullary;
 	const callDefaulted = _resume_scoped(() => {
 		result = ((defaulted) => defaulted("x"))(_hoist_read_error);
-	}, "__tests__/template.marko_0/callDefaulted", $scope0_id);
+	}, "__tests__/template.marko/fn/$callDefaulted#6", $scope0_id);
 	const defaulted = $defaulted;
 	_html(`<button id=direct>direct</button>${_el_mark($scope0_id, "#button/0")}<button id=alias>alias</button>${_el_mark($scope0_id, "#button/1")}<button id=nullary>nullary</button>${_el_mark($scope0_id, "#button/2")}<button id=defaulted>defaulted</button>${_el_mark($scope0_id, "#button/3")}<div>${_text_mark($scope0_id, "#text/4", result)}</div>`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#8");
 	_scope($scope0_id, {
 		first,
 		second,

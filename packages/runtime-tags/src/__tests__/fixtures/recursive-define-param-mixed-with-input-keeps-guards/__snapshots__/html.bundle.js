@@ -3,7 +3,7 @@ var child_default = _template("b", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_x = _write_guard($scope0_reason, 0), $wi__input_x = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
 	const $input_x__closures = /* @__PURE__ */ new Set();
-	const Rec = { content: _content("b1", ({ a, depth }) => {
+	const Rec = { content: _content("b0", ({ a, depth }) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason(), $wg__a = _write_guard($scope1_reason, 1), $wi__a__OR__depth = _write_if($scope1_reason, 0), $wg__a__OR__depth = _write_guard($scope1_reason, 0);
 		_html(`<span>${_text_mark($scope1_id, "a", a, $wg__a)}</span>`);
@@ -19,7 +19,7 @@ var child_default = _template("b", (input) => {
 				($wi__input_x || $wi__a__OR__depth) && _subscribe($wi__input_x && $input_x__closures, _scope($scope2_id, {
 					_: _scope_with_id($scope1_id),
 					a: _existing_scope($childScope)
-				}), "b0", 0);
+				}), "b1", 0);
 				($wi__input_x || $wi__a__OR__depth) && $wg__input_x && _resume_branch($scope2_id);
 				return 0;
 			}

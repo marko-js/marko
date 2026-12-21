@@ -2,11 +2,11 @@
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const Outer = { content: _content("a3", (input) => {
+	const Outer = { content: _content("a0", (input) => {
 		const $scope1_id = _scope_id();
 		let $Outer_content__label__closures;
 		const $scope1_reason = _scope_reason(), $wg__input_depth = _write_guard($scope1_reason, 0);
-		const Inner = { content: _content("a0", (inner) => {
+		const Inner = { content: _content("a2", (inner) => {
 			const $scope2_id = _scope_id();
 			const $scope2_reason = _scope_reason();
 			_set_scope_reason(_write_guard($scope2_reason, 1) << 1);
@@ -29,11 +29,11 @@ var template_default = _template("a", (input) => {
 				const $childScope2 = _peek_scope_id();
 				Inner.content({
 					depth: input.depth + 1,
-					content: _content_resume("a2", () => {
+					content: _content_resume("a3", () => {
 						_scope_reason();
 						const $scope5_id = _scope_id();
 						_html(`<em>held ${_text_mark($scope5_id, "a", label, 2)}</em>`);
-						_subscribe($Outer_content__label__closures, _scope($scope5_id, { _: _scope_with_id($scope4_id) }), "a1");
+						_subscribe($Outer_content__label__closures, _scope($scope5_id, { _: _scope_with_id($scope4_id) }), "a4");
 					}, $scope4_id)
 				});
 				_scope($scope4_id, {
@@ -43,7 +43,7 @@ var template_default = _template("a", (input) => {
 				return 0;
 			}
 		}, $scope1_id, "d", $wg__input_depth, $wg__input_depth);
-		_script($scope1_id, "a4");
+		_script($scope1_id, "a1");
 		_scope($scope1_id, {
 			h: input.content,
 			i: shown,

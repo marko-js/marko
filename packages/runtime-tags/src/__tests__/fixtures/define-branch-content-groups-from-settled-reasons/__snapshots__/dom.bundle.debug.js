@@ -14,13 +14,13 @@ const $Box_content2__$temp = ($scope, $temp) => {
 	$Box_content2__open($scope, $temp.open);
 	$Box_content2__tag_input_content($scope, $temp.content);
 };
-const $Box_content__input_a = /*@__PURE__*/ _closure_get("input_a/6", ($scope) => _text($scope["#text/0"], $scope._.input_a), 0, "__tests__/template.marko_1_input_a#0:4/subscribe");
+const $Box_content__input_a = /*@__PURE__*/ _closure_get("input_a/6", ($scope) => _text($scope["#text/0"], $scope._.input_a), 0, "__tests__/template.marko/subscribe/input_a#1");
 const $Box_content__setup = ($scope) => {
 	$Box_content__input_a($scope);
 	$Box_content__input_b($scope);
 };
-const $Box_content__input_b = /*@__PURE__*/ _closure_get("input_b/7", ($scope) => _text($scope["#text/1"], $scope._.input_b), 0, "__tests__/template.marko_1_input_b#0:5/subscribe");
-const $Box_content = _content_resume("__tests__/template.marko_1*content", "<!> <!>", "%c%", $Box_content__setup);
+const $Box_content__input_b = /*@__PURE__*/ _closure_get("input_b/7", ($scope) => _text($scope["#text/1"], $scope._.input_b), 0, "__tests__/template.marko/subscribe/input_b#2");
+const $Box_content = _content_resume("__tests__/template.marko/content#0", "<!> <!>", "%c%", $Box_content__setup);
 function $setup($scope) {
 	$Box_content2__tag_input_content($scope["#childScope/0"], $Box_content($scope));
 }

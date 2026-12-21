@@ -31,15 +31,15 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $multiplier__closures = new Set();
 	let multiplier = 1;
-	_dynamic_tag($scope0_id, "#text/0", _marko_template, {}, _content_resume("__tests__/template.marko_1*content", (baseCount, message) => {
+	_dynamic_tag($scope0_id, "#text/0", _marko_template, {}, _content_resume("__tests__/template.marko/content#0", (baseCount, message) => {
 		const $scope1_id = _scope_id();
 		const $scope1_reason = _scope_reason();
 		_html(`<h1>${_text_mark($scope1_id, "#text/0", message, _write_guard($scope1_reason, 1))}</h1><button id=tags>${_text_mark($scope1_id, "#text/2", multiplier)} * ${_text_mark($scope1_id, "#text/3", baseCount, _write_guard($scope1_reason, 0) * 2)} = ${_text_mark($scope1_id, "#text/4", multiplier * baseCount, 2)}</button>${_el_mark($scope1_id, "#button/1")}`);
-		_script($scope1_id, "__tests__/template.marko_1");
+		_script($scope1_id, "__tests__/template.marko/effect#1");
 		_subscribe($multiplier__closures, _scope($scope1_id, {
 			baseCount,
 			_: _scope_with_id($scope0_id)
-		}, "__tests__/template.marko", "2:2", { baseCount: "2:15" }), "__tests__/template.marko_1_multiplier#0:1/subscribe");
+		}, "__tests__/template.marko", "2:2", { baseCount: "2:15" }), "__tests__/template.marko/subscribe/multiplier#2");
 	}, $scope0_id), 0, 0);
 	_scope($scope0_id, {
 		multiplier,

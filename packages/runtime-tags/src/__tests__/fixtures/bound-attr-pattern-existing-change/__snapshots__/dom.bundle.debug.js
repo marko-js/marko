@@ -12,7 +12,7 @@ const $walks = /*@__PURE__*/ ((_w0, _w1) => ` Db%l/${_w0}&/${_w1}&`)("D l", "D l
 const $pattern3 = ($scope, $pattern) => $input_value($scope["#childScope/2"], $pattern.a);
 const $pattern4 = ($scope, $pattern2) => $input_value($scope["#childScope/3"], $pattern2.b);
 const $n = /*@__PURE__*/ _let("n/8", ($scope) => _text($scope["#text/1"], $scope.n));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$n($scope, +$scope.n + 1);
 }));
 function $setup($scope) {

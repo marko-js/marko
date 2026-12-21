@@ -4,7 +4,7 @@ var child_default = _template("__tests__/child.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const promise = resolveAfter("hello", 2);
 	_html("<div id=ref>0</div>");
-	_script($scope0_id, "__tests__/child.marko_0_promise#0", 0);
+	_script($scope0_id, "__tests__/child.marko/effect/promise#0", 0);
 	_scope($scope0_id, { promise }, "__tests__/child.marko", 0, { promise: "3:8" });
 });
 
@@ -14,7 +14,7 @@ var counter_default = _template("__tests__/tags/counter.marko", (input) => {
 	const $scope0_id = _scope_id();
 	let count = 0;
 	_html(`<button>${_text_mark($scope0_id, "#text/1", count)}</button>${_el_mark($scope0_id, "#button/0")}`);
-	_script($scope0_id, "__tests__/tags/counter.marko_0");
+	_script($scope0_id, "__tests__/tags/counter.marko/effect#0");
 	_scope($scope0_id, { count }, "__tests__/tags/counter.marko", 0, { count: "1:6" });
 });
 
@@ -38,7 +38,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope2_id = _scope_id();
 		_html(_text_mark($scope2_id, "#text/0", err.message, _write_guard($scope2_reason, 0) * 2));
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {}, "__tests__/template.marko", "13:8");
-	}, 0, "__tests__/template.marko_2*content");
+	}, 0, "__tests__/template.marko/content#0");
 	_await($scope0_id, "#text/2", resolveAfter("b", 3), (v) => {
 		const $scope4_id = _scope_id();
 		_html(`<p>${_escape(v)}</p>`);

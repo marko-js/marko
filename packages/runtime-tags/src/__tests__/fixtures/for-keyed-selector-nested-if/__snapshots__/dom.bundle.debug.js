@@ -6,7 +6,7 @@ function rendered(id) {
 	return true;
 }
 const $for_content__selected = /*@__PURE__*/ _for_selector("#ul/0", "selected", ($scope) => _attr_class_item($scope["#li/0"], "danger", rendered($scope["#LoopKey"]) && $scope._._.selected === $scope["#LoopKey"]), ($scope) => $scope._);
-const $for_content__setup__script = _script("__tests__/template.marko_2", ($scope) => _on($scope["#button/1"], "click", function() {
+const $for_content__setup__script = _script("__tests__/template.marko/effect#1", ($scope) => _on($scope["#button/1"], "click", function() {
 	$selected($scope._._, $scope["#LoopKey"]);
 }));
 const $for_content__setup = ($scope) => {
@@ -26,7 +26,7 @@ const $rows = /*@__PURE__*/ _let("rows/4", ($scope) => {
 	$rows_length($scope, $scope.rows?.length);
 	$if_content__rows($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => {
 	_on($scope["#button/1"], "click", function() {
 		$rows($scope, [...$scope.rows, {
 			id: $scope.rows.length + 1,

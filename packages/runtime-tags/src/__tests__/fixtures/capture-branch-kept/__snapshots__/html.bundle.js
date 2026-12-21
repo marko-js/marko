@@ -43,7 +43,7 @@ var child_default = _template("b", (input) => {
 						return 0;
 					}
 				}, $scope2_id, "a", $wg__input_show, $wg__input_show, 0, 0, 1);
-				_subscribe($wi__input_show && $if_content__s__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b1", $wg__input_show);
+				_subscribe($wi__input_show && $if_content__s__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "b3", $wg__input_show);
 			}, $scope1_id) }));
 			const $childScope = _peek_scope_id();
 			list_default({ item: $item });
@@ -61,7 +61,7 @@ var child_default = _template("b", (input) => {
 			return 0;
 		}
 	}, $scope0_id, "b", 1, _write_guard($scope0_reason, 0));
-	_script($scope0_id, "b3");
+	_script($scope0_id, "b1");
 	_scope($scope0_id, {
 		f: _write_if($scope0_reason, 0) && input.show,
 		g: items

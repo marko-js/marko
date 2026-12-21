@@ -7,7 +7,7 @@ var template_default = _template("a", (input) => {
 			const $scope1_id = _scope_id();
 			_await($scope1_id, "a", resolveAfter(input.color, 1), (color) => {
 				const $scope2_id = _scope_id();
-				_html(`${_style_html(`--M_a0:${_escape_style_value(color)};`)}${_el_mark($scope2_id, "a", $wg__input_color)}<div class=later></div>`);
+				_html(`${_style_html(`--M_a:${_escape_style_value(color)};`)}${_el_mark($scope2_id, "a", $wg__input_color)}<div class=later></div>`);
 				$wi__input_color && _scope($scope2_id, {});
 			}, $wg__input_color);
 			_await($scope1_id, "b", input.color, (color) => {

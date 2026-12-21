@@ -10,7 +10,7 @@ const $content = (input) => {
 			_set_scope_reason($wg__input_depth << 1);
 			const $childScope = _peek_scope_id();
 			let v = $content({ depth: input.depth + 1 });
-			_var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/tags/rec.marko_1_v#3/var");
+			_var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/tags/rec.marko/var/v#1");
 			_if(() => {
 				if (shown) {
 					const $scope2_id = _scope_id();
@@ -28,7 +28,7 @@ const $content = (input) => {
 		}
 	}, $scope0_id, "#text/2", 1, $wg__input_depth);
 	const $return = shown ? "on" : "off";
-	_script($scope0_id, "__tests__/tags/rec.marko_0");
+	_script($scope0_id, "__tests__/tags/rec.marko/effect#0");
 	_scope($scope0_id, { shown }, "__tests__/tags/rec.marko", 0, { shown: "1:6" });
 	return $return;
 };

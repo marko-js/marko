@@ -334,10 +334,11 @@ export function getTagDefForTagName(
   tagName: string,
 ): TagDefinition | undefined;
 
+/** Pass a zero-based index for a registration within the template. */
 export function getTemplateId(
-  optimize: boolean | Config,
+  config: Config,
   request: string,
-  child?: string,
+  index?: number,
 ): string;
 export function resolveTagImport(
   path: t.NodePath<any>,

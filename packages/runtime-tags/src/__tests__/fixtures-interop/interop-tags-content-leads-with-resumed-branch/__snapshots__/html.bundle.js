@@ -28,18 +28,18 @@ var template_default = _template("a", (input) => {
 	_dynamic_tag($scope0_id, "a", _marko_template, { onClick: _resume_scoped(function() {
 		count++;
 		show = !show;
-	}, "a0", $scope0_id) }, _content_resume("a2", () => {
+	}, "a0", $scope0_id) }, _content_resume("a1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_if(() => {
 			if (show) {
 				const $scope2_id = _scope_id();
 				_html(`${_text_mark($scope2_id, "a", count)}<i></i>`);
-				_subscribe($count__closures, _scope($scope2_id, {}), "a1");
+				_subscribe($count__closures, _scope($scope2_id, {}), "a3");
 				return 0;
 			}
 		}, $scope1_id, "a");
-		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a3");
+		_subscribe($show__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
 	}, $scope0_id));
 	_scope($scope0_id, {
 		b: count,

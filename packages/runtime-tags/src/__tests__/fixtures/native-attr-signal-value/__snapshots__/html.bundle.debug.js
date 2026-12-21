@@ -11,7 +11,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 				...input.attrs,
 				checked: _signal_read_error()
 			}, "#input/2", $scope1_id, "input")}>${_el_mark($scope1_id, "#input/2")}`);
-			_script($scope1_id, "__tests__/template.marko_1_input_attrs#0:4");
+			_script($scope1_id, "__tests__/template.marko/effect/input_attrs#1");
 			_scope($scope1_id, {}, "__tests__/template.marko", "2:2", {
 				"ControlledHandler:#input/2": ["...input.attrs", "5:29"],
 				"EventAttributes:#input/2": ["...input.attrs", "5:29"]
@@ -20,6 +20,6 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		}
 	}, $scope0_id, "#text/0");
 	_html(`<button></button>${_el_mark($scope0_id, "#button/1")}`);
-	_script($scope0_id, "__tests__/template.marko_0");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, { input_attrs: input.attrs }, "__tests__/template.marko", 0, { input_attrs: ["input.attrs"] });
 }, 1);

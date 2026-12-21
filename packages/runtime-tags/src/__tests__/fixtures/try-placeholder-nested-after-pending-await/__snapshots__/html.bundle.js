@@ -21,20 +21,20 @@ var template_default = _template("a", (input) => {
 				_html(`<span>${_text_mark($scope6_id, "a", b, $wg__input_b)}</span>`);
 				$wi__input_b && _scope($scope6_id, {});
 			}, $wg__input_b);
-			$wi__input_b && _subscribe($input_b__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a0", 0);
+			$wi__input_b && _subscribe($input_b__closures, _scope($scope2_id, { _: _scope_with_id($scope1_id) }), "a1", 0);
 			$wi__input_b && _resume_branch($scope2_id);
 		}, () => {
 			_scope_reason();
 			_scope_id();
 			_html("<i>inner</i>");
-		}, void 0, "a1");
-		$wi__input_a__OR__input_b && _subscribe($wi__input_a && $input_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2", 0);
+		}, void 0, "a3");
+		$wi__input_a__OR__input_b && _subscribe($wi__input_a && $input_a__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a0", 0);
 		$wi__input_a__OR__input_b && $wg__input_a && _resume_branch($scope1_id);
 	}, () => {
 		_scope_reason();
 		_scope_id();
 		_html("<i>outer</i>");
-	}, void 0, "a3");
+	}, void 0, "a2");
 	_html("</main>");
 	$wi__input_a__OR__input_b && _scope($scope0_id, {
 		g: $wi__input_b && $input_b__closures,

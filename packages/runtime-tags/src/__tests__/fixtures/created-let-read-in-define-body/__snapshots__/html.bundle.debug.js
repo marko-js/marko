@@ -6,7 +6,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		if (input.show) {
 			const $scope1_id = _scope_id();
 			let x = input.v;
-			const Show = { content: _content("__tests__/template.marko_2*content", () => {
+			const Show = { content: _content("__tests__/template.marko/content#0", () => {
 				const $scope2_id = _scope_id();
 				_scope_reason();
 				_html(`<p>${_escape(x)}</p>`);

@@ -11,11 +11,11 @@ var card_default = /*@__PURE__*/ _template("__tests__/tags/card.marko", $templat
 // template.marko
 const $template = "<button>toggle</button><!><!><!>";
 const $walks = " b%b%c";
-const $nativebCard_content = _content_resume("__tests__/template.marko_2*content", "body");
+const $nativebCard_content = _content_resume("__tests__/template.marko/content#1", "body");
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $dynamicTag = /*@__PURE__*/ _dynamic_tag("#text/2", $nativebCard_content);
 const $native = /*@__PURE__*/ _let("native/6", ($scope) => $dynamicTag($scope, $scope.native ? "b" : card_default));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$native($scope, !$scope.native);
 }));
 function $setup($scope) {

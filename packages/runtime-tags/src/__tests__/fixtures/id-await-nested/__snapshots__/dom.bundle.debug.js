@@ -27,7 +27,7 @@ const $await_content2__setup = ($scope) => {
 const $await_content2__$params = ($scope, inner) => $input_name($scope["#childScope/0"], inner);
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)($walks$1), $await_content2__setup);
 const $await_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
-const $await_content__item_inner = /*@__PURE__*/ _closure_get("item_inner/5", ($scope) => $await_content__await_promise($scope, $scope._.item_inner), 0, "__tests__/template.marko_2_item_inner#1:4/subscribe");
+const $await_content__item_inner = /*@__PURE__*/ _closure_get("item_inner/5", ($scope) => $await_content__await_promise($scope, $scope._.item_inner), 0, "__tests__/template.marko/subscribe/item_inner#0");
 const $await_content__setup = ($scope) => {
 	$await_content__item_inner($scope);
 	$await_content2($scope);

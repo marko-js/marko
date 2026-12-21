@@ -12,7 +12,7 @@ const $Body_content__uid = ($scope, uid) => {
 	_attr($scope["#input/1"], "id", uid);
 };
 const $Body_content__setup = ($scope) => $Body_content__uid($scope, _id($scope));
-const $Body_content = _content_resume("__tests__/template.marko_1*content", "<label>body</label><input>", " b ", $Body_content__setup);
+const $Body_content = _content_resume("__tests__/template.marko/content#0", "<label>body</label><input>", " b ", $Body_content__setup);
 const $Body = /*@__PURE__*/ _const("Body");
 function $setup($scope) {
 	$Body($scope, { content: $Body_content($scope) });

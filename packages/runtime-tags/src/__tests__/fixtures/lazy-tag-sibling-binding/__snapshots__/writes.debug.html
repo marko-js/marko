@@ -9,22 +9,22 @@
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/child-s.marko": [
       _ => [2, {
         isShared: _(1,
-          "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/template.marko_0/isShared"
+          "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/template.marko/fn/$isShared#0"
           ),
         holder: _(1).shared
       }],
-      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/child-s.marko_0 2"
+      "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/child-s.marko/effect#0 2"
     ]
   };
   M._.b[
     "ready:packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/child-b.marko"
     ] = [_ => [3, {
       isInner: _(1,
-        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/template.marko_0/isInner"
+        "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/template.marko/fn/$isInner#1"
         ),
       inner: _(1).shared.inner
     }],
-    "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/child-b.marko_0 3"
+    "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/child-b.marko/effect#0 3"
   ];
   M._.r = [_ => [1, {
       shared: {
@@ -34,7 +34,7 @@
       },
       count: 0
     }],
-    "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/template.marko_0 1"
+    "packages/runtime-tags/src/__tests__/fixtures/lazy-tag-sibling-binding/template.marko/effect#2 1"
   ];
   M.$?.("_")()
 </script>

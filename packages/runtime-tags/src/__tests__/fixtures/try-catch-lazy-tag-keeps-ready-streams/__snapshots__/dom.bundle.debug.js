@@ -2,7 +2,7 @@
 const $template = "<button id=child> </button>";
 const $walks = " D l";
 const $count = /*@__PURE__*/ _let("count/2", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/child.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/child.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -15,7 +15,7 @@ var child_default = /*@__PURE__*/ _template("__tests__/child.marko", $template, 
 const $template = "<button id=other> </button>";
 const $walks = " D l";
 const $count = /*@__PURE__*/ _let("count/2", ($scope) => _text($scope["#text/1"], $scope.count));
-const $setup__script = _script("__tests__/other.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/other.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {
@@ -32,8 +32,8 @@ let $load_Child_setup = /*@__PURE__*/ _load_setup(($_) => import("./v:child.mark
 const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_3*content", " ", " ", 0, $catch_content__$params);
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "loading");
+const $catch_content = _content_resume("__tests__/template.marko/content#1", " ", " ", 0, $catch_content__$params);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#0", "loading");
 const $await_content = /*@__PURE__*/ _await_content("#text/2", "<p> </p>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/2", $await_content__$params);
 const $try_content__setup = ($scope) => {

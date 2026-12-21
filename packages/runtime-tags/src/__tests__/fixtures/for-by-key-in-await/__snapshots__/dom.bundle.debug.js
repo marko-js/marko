@@ -12,7 +12,7 @@ const $for_content__setup = ($scope) => {
 };
 const $for = /*@__PURE__*/ _for_of("#text/1", "<div><!></div>", "D%", $for_content__setup);
 const $items = /*@__PURE__*/ _let("items/5", ($scope) => $for($scope, [$scope.items, "id"]));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$items($scope, [...$scope.items, { id: "c" }]);
 }));
 function $setup($scope) {

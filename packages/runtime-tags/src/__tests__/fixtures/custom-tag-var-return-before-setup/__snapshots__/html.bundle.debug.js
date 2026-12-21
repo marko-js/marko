@@ -12,7 +12,7 @@ var row_default = _template("__tests__/tags/row.marko", (input) => {
 	const $scope0_id = _scope_id();
 	const $childScope = _peek_scope_id();
 	let v = child_default({ x: input.x });
-	$wi__input_x && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/tags/row.marko_0_v#6/var");
+	$wi__input_x && _var($scope0_id, "#scopeOffset/1", $childScope, "__tests__/tags/row.marko/var/v#0");
 	_html(`<p class=row>${_text_mark($scope0_id, "#text/2", v, _write_guard($scope0_reason, 0))}</p>`);
 	$wi__input_x && _scope($scope0_id, { "#childScope/0": _existing_scope($childScope) }, "__tests__/tags/row.marko", 0);
 });
@@ -35,7 +35,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope1_id = _scope_id();
 		const $childScope = _peek_scope_id();
 		let v = child_default({ x: item });
-		_var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/template.marko_1_v#6/var");
+		_var($scope1_id, "#scopeOffset/1", $childScope, "__tests__/template.marko/var/v#1");
 		_html(`<p>${_text_mark($scope1_id, "#text/2", v)}</p>`);
 		_set_scope_reason(2);
 		const $childScope2 = _peek_scope_id();
@@ -45,24 +45,24 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			"#childScope/3": _existing_scope($childScope2)
 		}, "__tests__/template.marko", "5:2");
 	}, 0, $scope0_id, "#text/1");
-	const Count = { content: _content("__tests__/template.marko_2*content", ({ x }) => {
+	const Count = { content: _content("__tests__/template.marko/content#3", ({ x }) => {
 		const $scope2_id = _scope_id();
 		const $scope2_reason = _scope_reason();
 		const $childScope3 = _peek_scope_id();
 		let v = child_default({ x });
-		_var($scope2_id, "#scopeOffset/1", $childScope3, "__tests__/template.marko_2_v#6/var");
+		_var($scope2_id, "#scopeOffset/1", $childScope3, "__tests__/template.marko/var/v#2");
 		_html(`<p class=define>${_text_mark($scope2_id, "#text/2", v)}</p>`);
 		_scope($scope2_id, { "#childScope/0": _existing_scope($childScope3) }, "__tests__/template.marko", "10:2");
 	}, $scope0_id) };
 	_set_scope_reason(2);
 	const $childScope4 = _peek_scope_id();
 	Count.content({ x: list.length });
-	wrap_default({ content: _content("__tests__/template.marko_3*content", ({ value }) => {
+	wrap_default({ content: _content("__tests__/template.marko/content#5", ({ value }) => {
 		const $scope3_reason = _scope_reason(), $wi__value = _write_if($scope3_reason, 0);
 		const $scope3_id = _scope_id();
 		const $childScope5 = _peek_scope_id();
 		let v = child_default({ x: value });
-		$wi__value && _var($scope3_id, "#scopeOffset/1", $childScope5, "__tests__/template.marko_3_v#6/var");
+		$wi__value && _var($scope3_id, "#scopeOffset/1", $childScope5, "__tests__/template.marko/var/v#4");
 		_html(`<p class=wrap>${_text_mark($scope3_id, "#text/2", v, _write_guard($scope3_reason, 0))}</p>`);
 		$wi__value && _scope($scope3_id, { "#childScope/0": _existing_scope($childScope5) }, "__tests__/template.marko", "15:2");
 	}, $scope0_id) });
@@ -83,11 +83,11 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope6_id = _scope_id();
 		const $childScope6 = _peek_scope_id();
 		let v = child_default({ x: err.message });
-		$wi__err_message && _var($scope6_id, "#scopeOffset/1", $childScope6, "__tests__/template.marko_6_v#6/var");
+		$wi__err_message && _var($scope6_id, "#scopeOffset/1", $childScope6, "__tests__/template.marko/var/v#6");
 		_html(`<p class=catch>${_text_mark($scope6_id, "#text/2", v, _write_guard($scope6_reason, 0))}</p>`);
 		$wi__err_message && _scope($scope6_id, { "#childScope/0": _existing_scope($childScope6) }, "__tests__/template.marko", "25:4");
-	}, 0, "__tests__/template.marko_6*content");
-	_script($scope0_id, "__tests__/template.marko_0");
+	}, 0, "__tests__/template.marko/content#7");
+	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
 		list,
 		"#childScope/2": _existing_scope($childScope4)

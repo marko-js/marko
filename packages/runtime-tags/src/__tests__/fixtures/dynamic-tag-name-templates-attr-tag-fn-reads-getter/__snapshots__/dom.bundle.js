@@ -7,8 +7,8 @@ const $setup__script = _script("b0", ($scope) => _on($scope.a, "click", function
 function show(getEl) {
 	getEl().textContent = "pressed";
 }
-const $el_getter = _el_resume("a1", 0);
+const $el_getter = _el_resume("a0", 0);
 const $onPress = ($scope) => function() {
 	show($el_getter($scope));
 };
-_resumed.a0 = $onPress;
+_resumed.a1 = $onPress;

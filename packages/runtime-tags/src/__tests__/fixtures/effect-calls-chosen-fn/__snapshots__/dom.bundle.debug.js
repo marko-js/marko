@@ -2,7 +2,7 @@
 const $template = "<output></output>";
 const $walks = " b";
 const $setup = ($_) => {};
-const $pick__script = _script("__tests__/template.marko_0_pick#8", ($scope) => {
+const $pick__script = _script("__tests__/template.marko/effect/pick#2", ($scope) => {
 	_debug_el_read($scope["#output/0"]).textContent = $scope.pick();
 	console.log("run", $scope.pick());
 });
@@ -21,6 +21,6 @@ const $input = ($scope, input) => {
 };
 const $up = ($scope) => () => "U" + $scope.input_title;
 const $low = ($scope) => () => "l" + $scope.input_title;
-_resumed["__tests__/template.marko_0/up"] = $up;
-_resumed["__tests__/template.marko_0/low"] = $low;
+_resumed["__tests__/template.marko/fn/$up#0"] = $up;
+_resumed["__tests__/template.marko/fn/$low#1"] = $low;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, " b", 0, $input);

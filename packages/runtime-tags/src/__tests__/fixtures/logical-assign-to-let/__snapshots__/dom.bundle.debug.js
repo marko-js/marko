@@ -11,7 +11,7 @@ const $value = /*@__PURE__*/ _let("value/6", ($scope) => {
 	_text($scope["#text/3"], $scope.value);
 	$changes__OR__value($scope);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => {
+const $setup__script = _script("__tests__/template.marko/effect#1", ($scope) => {
 	_on($scope["#button/0"], "click", function() {
 		$scope.x || $x($scope, 5);
 	});
@@ -31,5 +31,5 @@ const $valueChange = ($scope) => function(v) {
 	$value($scope, v);
 	$changes($scope, +$scope.changes + 1);
 };
-_resumed["__tests__/template.marko_0/valueChange"] = $valueChange;
+_resumed["__tests__/template.marko/fn/$valueChange#0"] = $valueChange;
 var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, $walks, $setup);

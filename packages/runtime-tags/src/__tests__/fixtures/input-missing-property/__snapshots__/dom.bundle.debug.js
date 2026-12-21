@@ -3,7 +3,7 @@ const $Child_content__walks = "b%c";
 const $Child_content__template = "<!><!><!>";
 const $template = /*@__PURE__*/ ((_w0) => `<button> </button>${_w0}<!>`)($Child_content__template);
 const $walks = /*@__PURE__*/ ((_w0) => ` D l/${_w0}&b`)($Child_content__walks);
-const $if_content2__input_name = /*@__PURE__*/ _closure_get("input_name/5", ($scope) => _text($scope["#text/0"], $scope._._.input_name || "Fallback"), ($scope) => $scope._._, "__tests__/template.marko_3_input_name#1:4/subscribe");
+const $if_content2__input_name = /*@__PURE__*/ _closure_get("input_name/5", ($scope) => _text($scope["#text/0"], $scope._._.input_name || "Fallback"), ($scope) => $scope._._, "__tests__/template.marko/subscribe/input_name#2");
 const $if_content2__setup = $if_content2__input_name;
 const $if_content__if = /*@__PURE__*/ _if("#text/0", "<div> </div>", "D ", $if_content2__setup);
 const $if_content__setup = ($scope) => $if_content__if($scope, true ? 0 : 1);
@@ -20,7 +20,7 @@ const $count = /*@__PURE__*/ _let("count/3", ($scope) => {
 	_text($scope["#text/1"], $scope.count);
 	$Child_content__input_count($scope["#childScope/2"], $scope.count);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/0"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
 	$count($scope, +$scope.count + 1);
 }));
 function $setup($scope) {

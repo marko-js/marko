@@ -3,7 +3,7 @@ const $template = "<!><!><!><!>";
 const $walks = "b%b%c";
 const $await_content2__$params = ($scope, v) => _text($scope["#text/0"], v);
 const $catch_content__$params = ($scope, err) => _text($scope["#text/0"], err?.message);
-const $catch_content = _content_resume("__tests__/template.marko_5*content", " ", " ", 0, $catch_content__$params);
+const $catch_content = _content_resume("__tests__/template.marko/content#2", " ", " ", 0, $catch_content__$params);
 const $await_content2 = /*@__PURE__*/ _await_content("#text/0", "<p> </p>", "D ");
 const $try_content2__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content2__$params);
 const $try_content2__setup = ($scope) => {
@@ -11,12 +11,12 @@ const $try_content2__setup = ($scope) => {
 	$try_content2__await_promise($scope, rejectAfter(new Error("caught"), 1));
 };
 const $await_content__$params = ($scope, v) => _text($scope["#text/0"], v);
-const $placeholder_content__promise__script = _script("__tests__/template.marko_2_promise#0", ($scope) => (async () => {
+const $placeholder_content__promise__script = _script("__tests__/template.marko/effect/promise#1", ($scope) => (async () => {
 	document.getElementById("ref").textContent = await $scope.promise;
 })());
 const $placeholder_content__promise = /*@__PURE__*/ _const("promise", $placeholder_content__promise__script);
 const $placeholder_content__setup = ($scope) => $placeholder_content__promise($scope, resolveAfter("hello", 2));
-const $placeholder_content = _content_resume("__tests__/template.marko_2*content", "<div id=ref>0</div>", 0, $placeholder_content__setup);
+const $placeholder_content = _content_resume("__tests__/template.marko/content#0", "<div id=ref>0</div>", 0, $placeholder_content__setup);
 const $await_content = /*@__PURE__*/ _await_content("#text/0", "<span> </span>", "D ");
 const $try_content__await_promise = /*@__PURE__*/ _await_promise("#text/0", $await_content__$params);
 const $try_content__setup = ($scope) => {

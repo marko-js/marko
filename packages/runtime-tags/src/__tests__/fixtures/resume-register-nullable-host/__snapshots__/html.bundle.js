@@ -16,14 +16,14 @@ var template_default = _template("a", (input) => {
 	let show = false;
 	let count = 0;
 	_html(`<button id=toggle>toggle</button>${_el_mark($scope0_id, "a")}`);
-	_dynamic_tag($scope0_id, "b", null, {}, _content("a0", () => {
+	_dynamic_tag($scope0_id, "b", null, {}, _content("a1", () => {
 		const $scope1_id = _scope_id();
 		_scope_reason();
 		_html(`<button id=inc>${_text_mark($scope1_id, "b", count)}</button>${_el_mark($scope1_id, "a")}`);
-		_script($scope1_id, "a1");
-		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a2");
+		_script($scope1_id, "a2");
+		_subscribe($count__closures, _scope($scope1_id, { _: _scope_with_id($scope0_id) }), "a3");
 	}, $scope0_id));
-	_script($scope0_id, "a3");
+	_script($scope0_id, "a0");
 	_scope($scope0_id, {
 		c: show,
 		d: count,

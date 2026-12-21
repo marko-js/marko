@@ -1,7 +1,7 @@
 import { getFile } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
-import { BindingType } from "../../util/bindings";
+import { type Binding, BindingType } from "../../util/bindings";
 import {
   generateUidIdentifier,
   ensureSharedUid,
@@ -10,7 +10,7 @@ import {
 import isStatic from "../../util/is-static";
 import { getMarkoOpts } from "../../util/marko-config";
 import { writeModuleRegistrations } from "../../util/module-registrations";
-import { first, forEach } from "../../util/optional";
+import { forEach } from "../../util/optional";
 import { getReadReplacement } from "../../util/read-replacement";
 import { callRuntime, importRuntime } from "../../util/runtime";
 import {
@@ -19,13 +19,11 @@ import {
   getSection,
   isOptionalBranch,
   type Section,
-  sectionUtil,
 } from "../../util/sections";
 import {
   addWriteScopeBuilder,
   getBindingGetterIdentifier,
   htmlSectionStatements,
-  getResumeRegistryId,
   replaceRegisteredFunctionNode,
   writeHTMLResumeStatements,
   writeRegisteredFns,
@@ -41,48 +39,11 @@ export default {
     enter() {
       const sectionDynamicSubscribers = new Set<Section>();
       forEachSection((section) => {
-        forEach(section.bindings, (binding) => {
-          if (!binding.getters) return;
-          for (const [getterSection, hasReference] of binding.getters) {
-            if (hasReference) {
-              htmlSectionStatements.push(
-                getterSection,
-                t.variableDeclaration("const", [
-                  sectionUtil.has(binding.hoists, getterSection)
-                    ? t.variableDeclarator(
-                        getBindingGetterIdentifier(binding, getterSection),
-                        callRuntime(
-                          "_hoist",
-                          getScopeIdIdentifier(getterSection),
-                          t.stringLiteral(
-                            getResumeRegistryId(
-                              getterSection,
-                              binding,
-                              "hoist",
-                            ),
-                          ),
-                        ),
-                      )
-                    : t.variableDeclarator(
-                        t.identifier(binding.originalName!),
-                        callRuntime(
-                          "_el",
-                          getScopeIdIdentifier(section),
-                          t.stringLiteral(
-                            getResumeRegistryId(section, binding),
-                          ),
-                        ),
-                      ),
-                ]),
-              );
-            }
-          }
-        });
+        forEach(section.bindings, writeBindingGetters);
 
         forEach(section.hoisted, (binding) => {
-          const highestHoistSection = first(binding.hoists!);
           let currentSection = section;
-          while (currentSection !== highestHoistSection) {
+          while (currentSection !== binding.hoistTo) {
             const parentSection = currentSection.parent!;
             if (
               !isOptionalBranch(currentSection) &&
@@ -184,6 +145,28 @@ export default {
     },
   },
 } satisfies TemplateVisitor<t.Program>;
+
+function writeBindingGetters(binding: Binding) {
+  if (!binding.getters) return;
+  for (const [getterSection, getter] of binding.getters) {
+    if (!getter.id) continue;
+    htmlSectionStatements.push(
+      getterSection,
+      t.variableDeclaration("const", [
+        t.variableDeclarator(
+          getter.hoisted
+            ? getBindingGetterIdentifier(binding, getterSection)
+            : t.identifier(binding.originalName!),
+          callRuntime(
+            getter.hoisted ? "_hoist" : "_el",
+            getScopeIdIdentifier(getterSection),
+            t.stringLiteral(getter.id),
+          ),
+        ),
+      ]),
+    );
+  }
+}
 
 function replaceNode(node: t.Node, parent?: t.Node) {
   return (

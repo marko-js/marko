@@ -8,7 +8,7 @@ const $a_b = /*@__PURE__*/ _const("a_b", ($scope) => {
 	$a_b_c($scope, $scope.a_b?.c);
 });
 const $a_b_c = /*@__PURE__*/ _const("a_b_c", ($scope) => _text($scope["#text/1"], String($scope.a_b_c)));
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/2"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/2"], "click", function() {
 	$obj($scope, { a: { b: { c: 2 } } });
 }));
 function $setup($scope) {

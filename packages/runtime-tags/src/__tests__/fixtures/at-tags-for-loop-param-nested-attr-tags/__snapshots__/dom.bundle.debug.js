@@ -23,11 +23,11 @@ var outer_default = /*@__PURE__*/ _template("__tests__/tags/outer.marko", $templ
 // template.marko
 const $template = /*@__PURE__*/ ((_w0) => `<!>${_w0}<button>Add</button>`)($template$1);
 const $walks = /*@__PURE__*/ ((_w0) => `b/${_w0}& b`)("b%c");
-const $cell_content__a_id = /*@__PURE__*/ _closure_get("a_id/3", ($scope) => _text($scope["#text/0"], $scope._.a_id), 0, "__tests__/template.marko_2_a_id#1:2/subscribe");
+const $cell_content__a_id = /*@__PURE__*/ _closure_get("a_id/3", ($scope) => _text($scope["#text/0"], $scope._.a_id), 0, "__tests__/template.marko/subscribe/a_id#3");
 const $cell_content__setup = $cell_content__a_id;
-const $cell_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_2*content", "<!>-<!>;", "%c%", $cell_content__setup), { b: ($scope) => _text($scope["#text/1"], $scope.b) });
+const $cell_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#2", "<!>-<!>;", "%c%", $cell_content__setup), { b: ($scope) => _text($scope["#text/1"], $scope.b) });
 const $row_content__a_id__closure = /*@__PURE__*/ _closure($cell_content__a_id);
-const $row_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko_1*content", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$2), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c")), {
+const $row_content = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#1", /*@__PURE__*/ ((_w0) => `<!>${_w0}<!>`)($template$2), /*@__PURE__*/ ((_w0) => `b/${_w0}&b`)("b%c")), {
 	a_items($scope) {
 		let $cell;
 		forOf($scope.a_items, (b) => $cell = attrTags($cell, { content: $cell_content($scope, { b }) }));
@@ -43,7 +43,7 @@ const $rows = /*@__PURE__*/ _let("rows/2", ($scope) => {
 	}) }));
 	$input_row($scope["#childScope/0"], $row);
 });
-const $setup__script = _script("__tests__/template.marko_0", ($scope) => _on($scope["#button/1"], "click", function() {
+const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/1"], "click", function() {
 	$rows($scope, [...$scope.rows, {
 		id: 2,
 		items: [30]

@@ -4,7 +4,7 @@ function rendered(id) {
 	return true;
 }
 const $for_content__selected = /*@__PURE__*/ _for_selector(0, 3, ($scope) => _attr_class_item($scope.a, "danger", rendered($scope.M) && $scope._._.d === $scope.M), ($scope) => $scope._);
-const $for_content__setup__script = _script("a0", ($scope) => _on($scope.b, "click", function() {
+const $for_content__setup__script = _script("a1", ($scope) => _on($scope.b, "click", function() {
 	$selected($scope._._, $scope.M);
 }));
 const $for_content__setup = ($scope) => {
@@ -24,7 +24,7 @@ const $rows = /*@__PURE__*/ _let(4, ($scope) => {
 	$rows_length($scope, $scope.e?.length);
 	$if_content__rows($scope);
 });
-const $setup__script = _script("a1", ($scope) => {
+const $setup__script = _script("a0", ($scope) => {
 	_on($scope.b, "click", function() {
 		$rows($scope, [...$scope.e, {
 			id: $scope.e.length + 1,
