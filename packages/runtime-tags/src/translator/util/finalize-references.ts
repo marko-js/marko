@@ -57,6 +57,7 @@ import {
   assignments,
   getBindingsDerivedFrom,
   getCanonicalExpr,
+  getReferencedBindings,
   readsByExpression,
   referenceFinalizers,
   getValueReferences,
@@ -552,7 +553,8 @@ function resolveIntersectionSource(
     const rootIntersection = getRootIntersection(member);
     if (
       rootIntersection &&
-      !getIntersectionSource(rootIntersection, section, resolved)
+      (rootIntersection === true ||
+        !getIntersectionSource(rootIntersection, section, resolved))
     ) {
       return undefined;
     }
@@ -608,11 +610,20 @@ function resolveDerivedSources(binding: Binding) {
   } else if (exprs) {
     const refs = getValueReferences(exprs);
     binding.sources = reduce(refs, mergeResolvedSources, binding.sources);
-    binding.intersection = Array.isArray(refs)
-      ? refs
-      : refs && getRootIntersection(refs);
     const { returnedBy } = binding;
+    binding.intersection = getValueIntersection(refs);
     if (returnedBy) {
+      const child = returnedBy.section!;
+      const returned = getValueIntersection(
+        getReferencedBindings(child.returnValueExpr),
+      );
+      // A child can queue its return even when the caller passes just one
+      // changing input. An intersection collapsed into its source runs inline.
+      if (
+        returned &&
+        (returned === true || !child.intersections?.get(returned)?.source)
+      )
+        binding.intersection = true;
       if (binding.sources) {
         mapReturnedParams(binding, binding.sources, returnedBy);
       }
@@ -632,14 +643,14 @@ function mapReturnedParams(
   let mapped: Sources | undefined;
   const params = bindingUtil.filter(sources.param, (param) => {
     if (param.section !== section) return true;
-    mapped = reduce(
-      getValueReferences(mapParamBindingToExpr(exprs!, param)),
-      mergeResolvedSources,
-      mapped,
-    );
+    const refs = getValueReferences(mapParamBindingToExpr(exprs!, param));
+    mapped = reduce(refs, mergeResolvedSources, mapped);
+    binding.intersection ||= getValueIntersection(refs);
     return false;
   });
   const state = getStateSurvivingCall(sources.state, section!);
+  // A definition reads enclosing values in a queued closure.
+  if (section!.parent && (state || params)) binding.intersection = true;
   if (state !== sources.state) {
     mapped = mergeSources(mapped, createSources(binding, undefined));
   }
@@ -651,6 +662,10 @@ function mapReturnedParams(
 function mergeResolvedSources(sources: Sources | undefined, ref: Binding) {
   resolveBindingSources(ref);
   return mergeSources(sources, ref.sources);
+}
+
+function getValueIntersection(refs: ReferencedBindings) {
+  return Array.isArray(refs) ? refs : refs && getRootIntersection(refs);
 }
 
 function getRootIntersection(binding: Binding) {

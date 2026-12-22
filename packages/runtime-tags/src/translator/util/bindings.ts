@@ -46,8 +46,8 @@ export interface Binding {
   assignments: Opt<AssignedBindingExtra>;
   sources: undefined | Sources;
   /** The intersection whose work computes it, or the nearest one it derives
-   * from. Set on alias roots only. */
-  intersection: Intersection | undefined;
+   * from. `true` means it waits for a return queued by another section. */
+  intersection: Intersection | true | undefined;
   /** The expressions its value is computed from, `false` for none; unset when
    * analysis cannot see them, which makes it its own source. */
   derivedFrom: Opt<t.NodeExtra> | false;
