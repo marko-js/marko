@@ -4,7 +4,7 @@ import {
   classNamesReg,
   findRepeatedName,
   getStyleProperties,
-  getWrongAttrSuggestion,
+  getWrongAttrMessage,
   invalidNativeAttrNameReg,
   stringifyClassEntry,
   toDelimitedString,
@@ -212,12 +212,8 @@ export function assertValidAttrName(name: string) {
   if (invalidNativeAttrNameReg.test(name)) {
     throw new Error(`Invalid attribute name: ${JSON.stringify(name)}`);
   }
-  const suggestion = getWrongAttrSuggestion(name);
-  if (suggestion) {
-    throw new Error(
-      `\`${name}\` is not a valid attribute, did you mean \`${suggestion}\`?`,
-    );
-  }
+  const message = getWrongAttrMessage(name);
+  if (message) throw new Error(message);
 }
 
 export function _el_read_error() {

@@ -26,9 +26,21 @@ const knownWrongAttrs: Record<string, string> = {
   "v-text": "${text}",
 };
 
-export function getWrongAttrSuggestion(name: string): string | undefined {
+export function getWrongAttrMessage(name: string) {
+  const suggestion = getWrongAttrSuggestion(name);
+  return (
+    suggestion &&
+    `\`${name}\` is not a valid attribute, did you mean \`${suggestion}\`?`
+  );
+}
+
+function getWrongAttrSuggestion(name: string): string | undefined {
   if (Object.prototype.hasOwnProperty.call(knownWrongAttrs, name))
     return knownWrongAttrs[name];
+  if (/^[@:][a-z][a-z0-9-]*$/i.test(name))
+    return getWrongAttrSuggestion(
+      `${name[0] === "@" ? "v-on" : "v-bind"}:${name.slice(1)}`,
+    );
 
   const colon = name.indexOf(":");
   if (colon > 0) {
