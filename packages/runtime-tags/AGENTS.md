@@ -143,7 +143,7 @@ To add a fixture: create the dir + `template.marko` (+ `test.ts` with steps exer
 3. Runtime helpers in `src/dom/` / `src/html/`, exported from `src/dom.ts` / `src/html.ts`; add to `util/runtime.ts` lists as needed.
 4. Several small fixtures covering static values, dynamic updates, nesting, and interaction with `<for>`/`<if>`.
 5. `pnpm run change` — user-facing changes need a changeset.
-6. Update `cheatsheet.md` (the LLM syntax reference shipped in the published package) when the change affects user-facing syntax, idioms, or guidance. Keep it dense: a line earns its place only by preventing a real mistake.
+6. Update `cheatsheet.md` (the LLM syntax reference shipped in the published package) when the change affects user-facing syntax, idioms, or guidance. Keep it dense: a line earns its place only by preventing a real mistake. State each fact inline and link to the docs only for depth: agents skip a link when they think they already know what it says.
 7. Expect broad snapshot/`sizes.json` churn.
 
 **Changing generated output**: iterate with `pnpm run compile -- -o dom -d file.marko` (and `-o html`), then `test:update` and audit snapshot diffs — output shape changes ripple through hundreds of fixtures; verify a sample by hand, don't rubber-stamp.
