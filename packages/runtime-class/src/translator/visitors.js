@@ -332,6 +332,20 @@ export const translate = {
       const { componentFile, componentBrowserFile } = state.componentFiles;
       const isHTML = markoOpts.output === "html";
 
+      if (!isHTML) {
+        // Component modules keep the effects of their own imports in the browser.
+        if (componentFile) {
+          (meta.sideEffectImports ||= []).push(
+            resolveRelativePath(file, componentFile),
+          );
+        }
+        if (componentBrowserFile && !state.implicitSplitComponent) {
+          (meta.sideEffectImports ||= []).push(
+            resolveRelativePath(file, componentBrowserFile),
+          );
+        }
+      }
+
       const renderBlock = file._renderBlock;
       const componentClass =
         (componentFile &&

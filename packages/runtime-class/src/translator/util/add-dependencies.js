@@ -205,9 +205,9 @@ export const entryBuilder = {
       const splitComponentId = t.identifier(
         `component_${state.splitComponentIndex++}`,
       );
-      const splitComponentImport = importPath(
-        resolveEntryImport(file, fileMeta.component),
-      );
+      const request = resolveEntryImport(file, fileMeta.component);
+      const splitComponentImport = importPath(request);
+      (entryFile.metadata.marko.sideEffectImports ||= []).push(request);
       splitComponentImport.specifiers.push(
         t.importDefaultSpecifier(splitComponentId),
       );

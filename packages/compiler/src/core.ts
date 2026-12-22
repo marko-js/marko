@@ -577,7 +577,10 @@ export class Compiler {
       file = new MarkoFile(opts, code, createOutputAST(sourceFile, config));
       outputState = translateFile(file, sourceFile, context, config);
       // Read off the imports, before CommonJS turns them into requires.
-      sideEffectImports = getSideEffectImports(file.ast.program);
+      sideEffectImports = getSideEffectImports(
+        file.ast.program,
+        file.metadata.marko.sideEffectImports,
+      );
       if (config.modules === "cjs") toCommonJS(file);
     } catch (err) {
       const thrown = getThrown(err, filename);
