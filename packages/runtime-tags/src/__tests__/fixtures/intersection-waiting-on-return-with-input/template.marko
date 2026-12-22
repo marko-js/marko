@@ -1,0 +1,18 @@
+<let/a=1/>
+<button onClick() { a++ }>+</button>
+<child/v p=a q="!"/>
+<p>${v + a}</p>
+<child/w p=(a > 0) q="!"/>
+<em>${w + a}</em>
+<if=(a > 1)><i>${w}</i></if>
+<define/Row|{ text }|><return=(text + "?")/></define>
+<Row/r text=v/>
+<strong>${r + a}</strong>
+<define/Double><const/t=(a * 2)/><return=t/></define>
+<Double/d/>
+<b>${d + a}</b>
+<sync/s p=a/>
+<u>${s + a}</u>
+<wrap/n p=a/>
+<small>${n + a}</small>
+<local a=a/>
