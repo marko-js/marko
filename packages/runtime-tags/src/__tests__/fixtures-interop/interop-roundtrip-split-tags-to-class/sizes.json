@@ -3,7 +3,7 @@
     "template.marko.page.mjs": {
       "total": {
         "min": 63671,
-        "brotli": 19804
+        "brotli": 19777
       },
       "files": {
         "components/split-counter/component-browser.js": 159,

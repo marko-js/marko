@@ -110,7 +110,8 @@ export function resolveVirtualProgram(
 }
 
 // The requests imported for their effects alone, which a tree-shaking build keeps.
-export function getSideEffectImports(program: t.Program, imports?: string[]) {
+export function getSideEffectImports(program: t.Program) {
+  let imports: string[] | undefined;
   for (const node of program.body) {
     if (
       (node.type === "ImportDeclaration" ||

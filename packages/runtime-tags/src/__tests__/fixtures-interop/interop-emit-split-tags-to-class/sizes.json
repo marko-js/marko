@@ -3,11 +3,11 @@
     "template.marko.page.mjs": {
       "total": {
         "min": 58994,
-        "brotli": 18049
+        "brotli": 18042
       },
       "files": {
-        "components/split-button/component-browser.js": 238,
-        "components/split-button/index.marko": 833,
+        "components/split-button/component-browser.js": 196,
+        "components/split-button/index.marko": 875,
         "template.marko": 217,
         "v:template.marko.hydrate-6.js": 59,
         "v:template.marko.hydrate-5.js": 184

@@ -33,8 +33,6 @@ export interface MarkoMeta {
   analyzedTags?: [string, ...string[]];
   diagnostics: Diagnostic[];
   api: undefined | string;
-  /** Requests the output imports by name whose module effects a tree-shaking build must still keep. */
-  sideEffectImports?: string[];
   /** Browser entries this compile needs built, as `linkAssets` reports them. */
   entries?: { kind: "client" | "load"; file: string; id: string }[];
 }

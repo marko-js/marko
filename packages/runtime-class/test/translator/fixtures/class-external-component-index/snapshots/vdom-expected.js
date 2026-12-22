@@ -2,6 +2,7 @@ import { t as _t } from "marko/src/runtime/vdom/index.js";
 const _marko_componentType = "__tests__/index.marko",
   _marko_template = _t(_marko_componentType);
 export default _marko_template;
+import "./component.js";
 import _marko_component from "./component.js";
 import { f as _marko_renderer } from "marko/src/runtime/vdom/index.js";
 import { r as _marko_registerComponent } from "marko/src/runtime/components/registry.js";

@@ -206,8 +206,9 @@ export const entryBuilder = {
         `component_${state.splitComponentIndex++}`,
       );
       const request = resolveEntryImport(file, fileMeta.component);
+      // Imported bare too, so bundlers keep the effects of what it imports.
+      addImport(imports, body, request);
       const splitComponentImport = importPath(request);
-      (entryFile.metadata.marko.sideEffectImports ||= []).push(request);
       splitComponentImport.specifiers.push(
         t.importDefaultSpecifier(splitComponentId),
       );

@@ -14,8 +14,8 @@ var require_component_browser = /* @__PURE__ */ __commonJSMin(((exports, module)
 
 // components/split-display/index.marko
 var import_vdom = require_vdom();
-var import_registry = require_registry();
 var import_component_browser = /* @__PURE__ */ __toESM(require_component_browser());
+var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "__tests__/components/split-display/index.marko";
 const _marko_template = import_vdom.t(_marko_componentType);

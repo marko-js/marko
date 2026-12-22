@@ -333,14 +333,13 @@ export const translate = {
       const isHTML = markoOpts.output === "html";
 
       if (!isHTML) {
-        // Component modules keep the effects of their own imports in the browser.
+        // Imported bare too, so bundlers keep the effects of what they import.
         if (componentFile) {
-          (meta.sideEffectImports ||= []).push(
-            resolveRelativePath(file, componentFile),
-          );
+          importSideEffects(path, resolveRelativePath(file, componentFile));
         }
         if (componentBrowserFile && !state.implicitSplitComponent) {
-          (meta.sideEffectImports ||= []).push(
+          importSideEffects(
+            path,
             resolveRelativePath(file, componentBrowserFile),
           );
         }
@@ -667,4 +666,12 @@ function resolveRelativeTagEntry(file, tagDef) {
   // TODO: support transform and other entries.
   const entry = tagDef.template || tagDef.renderer;
   return entry && resolveRelativePath(file, entry, tagDef);
+}
+
+// Kept apart from the import helpers' declarations, which gain specifiers.
+function importSideEffects(program, request) {
+  program.pushContainer(
+    "body",
+    t.importDeclaration([], t.stringLiteral(request)),
+  );
 }
