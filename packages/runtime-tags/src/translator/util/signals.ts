@@ -1652,7 +1652,10 @@ function pushAssertHoist(binding: Binding, body: t.Statement[]) {
   const assertHoist =
     binding.hoistTo &&
     binding.type !== BindingType.dom &&
-    callDebugRuntime("_debug_assert_hoist", t.identifier(binding.name));
+    callDebugRuntime(
+      "_debug_assert_hoist",
+      getDeclaredBindingExpression(binding),
+    );
   if (assertHoist) body.push(t.expressionStatement(assertHoist));
 }
 

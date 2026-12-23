@@ -12,10 +12,9 @@ var wrap_default = _template("__tests__/tags/wrap.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $x__closures = new Set();
-	let x = 1;
-	const z = x;
-	_html(`<button class=x>${_text_mark($scope0_id, "#text/1", x)}</button>${_el_mark($scope0_id, "#button/0")}`);
+	const $x2__closures = new Set();
+	let $x = 1;
+	_html(`<button class=x>${_text_mark($scope0_id, "#text/1", $x)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	wrap_default({ content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
@@ -31,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		_script($scope1_id, "__tests__/template.marko/effect/x#2");
 		_script($scope1_id, "__tests__/template.marko/effect/x#3");
 		_script($scope1_id, "__tests__/template.marko/effect#4");
-		_subscribe($x__closures, _scope($scope1_id, {
+		_subscribe($x2__closures, _scope($scope1_id, {
 			x,
 			_: _scope_with_id($scope0_id),
 			"ClosureScopes:x/5": $wrap_content__x__closures
@@ -39,7 +38,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) });
 	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
-		x,
-		"ClosureScopes:x/4": $x__closures
-	}, "__tests__/template.marko", 0, { x: "1:6" });
+		$x,
+		"ClosureScopes:$x/4": $x2__closures
+	}, "__tests__/template.marko", 0, { $x: "1:6" });
 }, 1);

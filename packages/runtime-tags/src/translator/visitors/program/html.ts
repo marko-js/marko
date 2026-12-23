@@ -114,7 +114,7 @@ export default {
 
       const contentId = hasSharedUid("content") && ensureSharedUid("content");
       const contentFn = t.arrowFunctionExpression(
-        [t.identifier("input")],
+        [t.identifier(program.node.params![0].extra?.binding?.name || "input")],
         t.blockStatement(renderContent),
       );
       traverseReplace(contentFn.body, "body", replaceNode);

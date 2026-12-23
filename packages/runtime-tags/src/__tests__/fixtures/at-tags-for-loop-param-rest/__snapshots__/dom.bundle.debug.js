@@ -37,23 +37,23 @@ const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("_
 const $item_content__for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<i> </i>", "D ", $for_content__setup);
 const $item_content__setup = ($scope) => $item_content__for($scope, [[0]]);
 const $item_content = /*@__PURE__*/ _content("__tests__/template.marko/content#1", "<!><!><!>", "b%", $item_content__setup);
-const $items = /*@__PURE__*/ _let("items/10", ($scope) => {
+const $items2 = /*@__PURE__*/ _let("$items/10", ($scope) => {
 	let $item;
-	forOf($scope.items, ({ id, ...rest }) => $item = attrTags($item, { content: $item_content2($scope, {
+	forOf($scope.$items, ({ id, ...rest }) => $item = attrTags($item, { content: $item_content2($scope, {
 		id,
 		$temp_extra: rest.extra
 	}) }));
 	$input_item($scope["#childScope/1"], $item);
 	let $item5;
-	forOf($scope.items, (row) => $item5 = attrTags($item5, { content: $item_content5($scope, { row_idChange: row?.idChange }) }));
+	forOf($scope.$items, (row) => $item5 = attrTags($item5, { content: $item_content5($scope, { row_idChange: row?.idChange }) }));
 	$input_item($scope["#childScope/5"], $item5);
-	$temp4($scope, $scope.items?.[0]);
+	$temp4($scope, $scope.$items?.[0]);
 });
 const $temp4 = /*@__PURE__*/ _const("$temp3", ($scope) => $firstExtra($scope, $scope.$temp3?.extra));
 const $firstExtra__closure = /*@__PURE__*/ _closure($for_content__firstExtra);
 const $firstExtra = /*@__PURE__*/ _const("firstExtra", $firstExtra__closure);
 const $setup__script = _script("__tests__/template.marko/effect#0", ($scope) => _on($scope["#button/0"], "click", function() {
-	$items($scope, $scope.items.map((it) => ({
+	$items2($scope, $scope.$items.map((it) => ({
 		...it,
 		extra: it.extra + "!"
 	})));
@@ -65,7 +65,7 @@ function $setup($scope) {
 		$temp2_1: others[0]
 	}) }));
 	$input_item($scope["#childScope/2"], $item2);
-	$items($scope, [{
+	$items2($scope, [{
 		id: 1,
 		extra: "x"
 	}, {

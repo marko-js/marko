@@ -101,7 +101,7 @@ export interface Binding {
    * creates that reads it. */
   localClosures: Map<Section, Binding> | undefined;
   /** Declared by its own name in its own section; an alias only in a pattern
-   * holding a rest or where what it reads from is hidden from a read of it. */
+   * holding a rest. */
   declared: boolean;
   nullable: boolean;
   /** Settled only once `finalizeReferences` runs at program analyze exit. */
@@ -417,7 +417,7 @@ export function someUpToAliasRoot<A>(
 }
 
 // The nearest binding declared by name that it is, or is read from.
-export function getNearestDeclared(binding: Binding) {
+function getNearestDeclared(binding: Binding) {
   for (let cur: Binding | undefined = binding; cur; cur = cur.aliasOf) {
     if (cur.declared) return cur;
   }

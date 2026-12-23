@@ -12,9 +12,9 @@ var wrap_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $x__closures = /* @__PURE__ */ new Set();
-	let x = 1;
-	_html(`<button class=x>${_text_mark($scope0_id, "b", x)}</button>${_el_mark($scope0_id, "a")}`);
+	const $x2__closures = /* @__PURE__ */ new Set();
+	let $x = 1;
+	_html(`<button class=x>${_text_mark($scope0_id, "b", $x)}</button>${_el_mark($scope0_id, "a")}`);
 	wrap_default({ content: _content("a1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
@@ -30,7 +30,7 @@ var template_default = _template("a", (input) => {
 		_script($scope1_id, "a2");
 		_script($scope1_id, "a3");
 		_script($scope1_id, "a4");
-		_subscribe($x__closures, _scope($scope1_id, {
+		_subscribe($x2__closures, _scope($scope1_id, {
 			d: x,
 			_: _scope_with_id($scope0_id),
 			f: $wrap_content__x__closures
@@ -38,7 +38,7 @@ var template_default = _template("a", (input) => {
 	}, $scope0_id) });
 	_script($scope0_id, "a0");
 	_scope($scope0_id, {
-		d: x,
-		e: $x__closures
+		d: $x,
+		e: $x2__closures
 	});
 }, 1);

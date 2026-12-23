@@ -22,11 +22,7 @@ import { some, type SortedOpt, toArray } from "./optional";
 import { insertStatementBefore } from "./replace-with-statements";
 import { importRuntime } from "./runtime";
 import { getSection, type Section } from "./sections";
-import {
-  getLiteralName,
-  toMemberExpression,
-  toPropertyName,
-} from "./to-property-name";
+import { getLiteralName, toPropertyName } from "./to-property-name";
 import { getWriteReason, isEverWritten } from "./write-guard";
 
 export default function translateVar(
@@ -45,25 +41,20 @@ export default function translateVar(
 
   const varBinding = tagVar.extra?.binding;
   if (!varBinding || varBinding.aliasOf) {
-    // A var of another binding declares only the patterns holding a rest; a
-    // rest or name its own section declares is declared there alone.
-    const section = getSection(tag);
+    // A var of another binding declares only the patterns holding a rest; one
+    // its own section declares is declared there alone.
     let sectionDeclares = false;
     forEachIdentifier(tagVar, (id) => {
       const binding = id.extra!.binding!;
       if (binding.pruned) return;
       if (binding.declared) {
-        if (binding.section === section) {
-          sectionDeclares = true;
-        } else {
-          translateAliasInSection(tag, id, binding, kind);
-        }
+        sectionDeclares = true;
       } else if (isRest(binding)) {
         translateRest(tag, id, binding, kind);
       }
     });
     if (!sectionDeclares) return;
-    removeUndeclared(tagVar, section);
+    removeUndeclared(tagVar);
     initialValue = getDeclaredBindingExpression(
       initialValue.extra!.binding!,
       false,
@@ -168,17 +159,14 @@ export function buildVarChange(
 
 // Removes the parts read through what they alias, keeping what is declared
 // here.
-function removeUndeclared(pattern: t.LVal, section: Section): boolean {
+function removeUndeclared(pattern: t.LVal): boolean {
   switch (pattern.type) {
-    case "Identifier": {
-      const binding = pattern.extra!.binding!;
-      return binding.declared && binding.section === section;
-    }
+    case "Identifier":
+      return pattern.extra!.binding!.declared;
     case "ObjectPattern":
       pattern.properties = pattern.properties.filter((prop) =>
         removeUndeclared(
           (prop.type === "RestElement" ? prop.argument : prop.value) as t.LVal,
-          section,
         ),
       );
       return pattern.properties.length > 0;
@@ -191,7 +179,6 @@ function removeUndeclared(pattern: t.LVal, section: Section): boolean {
             (element.type === "RestElement"
               ? element.argument
               : element) as t.LVal,
-            section,
           )
         ) {
           kept = i + 1;
@@ -204,29 +191,6 @@ function removeUndeclared(pattern: t.LVal, section: Section): boolean {
     }
   }
   return false;
-}
-
-// Read where what it reads from is hidden, so its own section declares it by
-// name, whether or not this tag renders.
-function translateAliasInSection(
-  tag: t.NodePath<t.MarkoTag>,
-  id: t.Identifier,
-  alias: Binding,
-  kind: "let" | "const",
-) {
-  const aliased = alias.aliasOf!;
-  const value = getDeclaredBindingExpression(aliased);
-  insertStatementBefore(
-    getSectionTarget(tag, alias.section),
-    t.variableDeclaration(kind, [
-      t.variableDeclarator(
-        id,
-        alias.property === undefined
-          ? value
-          : toMemberExpression(value, alias.property, aliased.nullable),
-      ),
-    ]),
-  );
 }
 
 function translateRest(
@@ -327,7 +291,7 @@ function getSectionTarget(tag: t.NodePath<t.MarkoTag>, section: Section) {
     target = cur;
     cur = cur.parentPath!;
   }
-  return cur.parentPath ? cur : target;
+  return cur.isMarkoTag() ? cur : target;
 }
 
 function toExcludedProperty(name: string) {

@@ -13,6 +13,6 @@ const $if = /*@__PURE__*/ _if("#text/0", "<button> </button>", " D ", $if_conten
 function $setup($scope) {
 	$if($scope, true ? 0 : 1);
 }
-const $input = ($scope, input) => $x($scope, input.x);
+const $input2 = ($scope, $input) => $x($scope, $input.x);
 const $x = /*@__PURE__*/ _const("x");
-var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup, $input);
+var template_default = /*@__PURE__*/ _template("__tests__/template.marko", $template, "b%c", $setup, $input2);

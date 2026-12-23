@@ -1,0 +1,7 @@
+<for|item| of=input.items>
+  <const/parent=item/>
+  <const/{ children, ...details }=item/>
+  <for|item| of=children>
+    <p>${parent.name} (${details.kind}) / ${item.name}</p>
+  </for>
+</for>

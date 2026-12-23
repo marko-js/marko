@@ -11,13 +11,12 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	const $x_n__closures = new Set();
-	let x = { n: 1 };
-	const { n } = x;
+	let $x = { n: 1 };
 	wrap_default({ content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		let x = 10;
-		_html(`<span>${_text_mark($scope1_id, "#text/0", n)}-${_text_mark($scope1_id, "#text/1", x, 2)}</span><button></button>${_el_mark($scope1_id, "#button/2")}`);
+		_html(`<span>${_text_mark($scope1_id, "#text/0", $x.n)}-${_text_mark($scope1_id, "#text/1", x, 2)}</span><button></button>${_el_mark($scope1_id, "#button/2")}`);
 		_script($scope1_id, "__tests__/template.marko/effect#2");
 		_subscribe($x_n__closures, _scope($scope1_id, {
 			x,
@@ -27,7 +26,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	_html(`<button class=outer></button>${_el_mark($scope0_id, "#button/1")}`);
 	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
-		x_n: x.n,
+		x_n: $x.n,
 		"ClosureScopes:x_n/4": $x_n__closures
-	}, "__tests__/template.marko", 0, { x_n: ["x.n", "1:6"] });
+	}, "__tests__/template.marko", 0, { x_n: ["$x.n", "1:6"] });
 }, 1);

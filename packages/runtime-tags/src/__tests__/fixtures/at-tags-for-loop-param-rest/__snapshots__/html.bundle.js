@@ -17,7 +17,7 @@ var template_default = _template("a", (input) => {
 	const $b2__closures = /* @__PURE__ */ new Set();
 	const $r__closures = /* @__PURE__ */ new Set();
 	const $firstExtra__closures = /* @__PURE__ */ new Set();
-	let items = [{
+	let $items = [{
 		id: 1,
 		extra: "x"
 	}, {
@@ -27,7 +27,7 @@ var template_default = _template("a", (input) => {
 	_html(`<button id=rename>rename</button>${_el_mark($scope0_id, "a")}`);
 	_set_scope_reason(2);
 	let $item;
-	forOf(items, ({ id, ...rest }) => $item = attrTags($item, { content: _content("a2", () => {
+	forOf($items, ({ id, ...rest }) => $item = attrTags($item, { content: _content("a2", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
 		_html(`<p>${_text_mark($scope2_id, "a", id, _write_guard($scope2_reason, 1))}:${_text_mark($scope2_id, "b", rest.extra, _write_guard($scope2_reason, 2) * 2)}</p>`);
@@ -56,7 +56,6 @@ var template_default = _template("a", (input) => {
 	}, $scope0_id) });
 	const $childScope2 = _peek_scope_id();
 	list_default({ item: $item3 });
-	const firstExtra = items?.[0]?.extra;
 	_set_scope_reason($wg__input_show << 1);
 	let $item4;
 	if (input.show) $item4 = attrTag({ content: _content("a1", () => {
@@ -64,7 +63,7 @@ var template_default = _template("a", (input) => {
 		const $scope1_id = _scope_id();
 		forOf([0], (items) => {
 			const $scope5_id = _scope_id();
-			_html(`<i>${_text_mark($scope5_id, "a", firstExtra)}</i>`);
+			_html(`<i>${_text_mark($scope5_id, "a", $items[0].extra)}</i>`);
 			_subscribe($firstExtra__closures, _scope($scope5_id, { _: _scope_with_id($scope1_id) }), "a8");
 		});
 		_scope($scope1_id, { _: _scope_with_id($scope0_id) });
@@ -73,7 +72,7 @@ var template_default = _template("a", (input) => {
 	list_default({ item: $item4 });
 	_set_scope_reason(2);
 	let $item5;
-	forOf(items, (row) => $item5 = attrTags($item5, { content: _content("a9", () => {
+	forOf($items, (row) => $item5 = attrTags($item5, { content: _content("a9", () => {
 		const $scope6_reason = _scope_reason();
 		const $scope6_id = _scope_id();
 		_html(`<p>${_text_mark($scope6_id, "a", typeof row.idChange, _write_guard($scope6_reason, 0))}</p>`);
@@ -83,10 +82,10 @@ var template_default = _template("a", (input) => {
 	list_default({ item: $item5 });
 	_script($scope0_id, "a0");
 	_scope($scope0_id, {
-		k: items,
+		k: $items,
 		m: $wi__input_show && r1.b,
 		n: $wi__input_show && r2,
-		p: $wi__input_show && firstExtra,
+		p: $wi__input_show && $items?.[0]?.extra,
 		b: _existing_scope($childScope),
 		q: $wi__input_o && $b2__closures,
 		r: $wi__input_o && $r__closures,

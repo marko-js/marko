@@ -15,7 +15,7 @@ const $template = "<!><!><!>";
 const $walks = "b%c";
 const $setup = ($_) => {};
 const $for_content__v = /*@__PURE__*/ _const("v", ($scope) => $get$1($scope["#childScope/0"], $get($scope)));
-const $for_content__$params = ($scope, item) => $for_content__v($scope, item.v);
+const $for_content__$params = ($scope, $item) => $for_content__v($scope, $item.v);
 const $for = /*@__PURE__*/ _for_of_unkeyed("#text/0", $template$1, /*@__PURE__*/ ((_w0) => `/${_w0}&`)(" b"), 0, $for_content__$params);
 const $input_items = ($scope, input_items) => $for($scope, [input_items]);
 const $input = ($scope, input) => $input_items($scope, input.items);

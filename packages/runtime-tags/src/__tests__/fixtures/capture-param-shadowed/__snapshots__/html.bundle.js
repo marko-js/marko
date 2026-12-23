@@ -8,16 +8,15 @@ var label_default = _template("b", (input) => {
 });
 
 // template.marko
-var template_default = _template("a", (input) => {
+var template_default = _template("a", ($input) => {
 	const $scope0_reason = _scope_reason();
 	const $scope0_id = _scope_id();
-	const { v } = input;
 	const $childScope = _peek_scope_id();
 	label_default({ get: _resume_scoped(function() {
-		return v + "!";
+		return $input.v + "!";
 	}, "a0", $scope0_id) });
 	_scope($scope0_id, {
-		d: v,
+		d: $input.v,
 		a: _write_if($scope0_reason, 0) && _existing_scope($childScope)
 	});
 }, 1);

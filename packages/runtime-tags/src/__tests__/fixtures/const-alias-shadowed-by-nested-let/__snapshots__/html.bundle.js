@@ -11,13 +11,12 @@ var template_default = _template("a", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
 	const $x_n__closures = /* @__PURE__ */ new Set();
-	let x = { n: 1 };
-	const { n } = x;
+	let $x = { n: 1 };
 	wrap_default({ content: _content("a1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
 		let x = 10;
-		_html(`<span>${_text_mark($scope1_id, "a", n)}-${_text_mark($scope1_id, "b", x, 2)}</span><button></button>${_el_mark($scope1_id, "c")}`);
+		_html(`<span>${_text_mark($scope1_id, "a", $x.n)}-${_text_mark($scope1_id, "b", x, 2)}</span><button></button>${_el_mark($scope1_id, "c")}`);
 		_script($scope1_id, "a2");
 		_subscribe($x_n__closures, _scope($scope1_id, {
 			d: x,
@@ -27,7 +26,7 @@ var template_default = _template("a", (input) => {
 	_html(`<button class=outer></button>${_el_mark($scope0_id, "b")}`);
 	_script($scope0_id, "a0");
 	_scope($scope0_id, {
-		d: x.n,
+		d: $x.n,
 		e: $x_n__closures
 	});
 }, 1);

@@ -1,0 +1,10 @@
+static const sizes = [
+  { id: 1, label: "Small" },
+  { id: 2, label: "Large" },
+];
+<let/items=input.items/>
+<button onClick() { items = items.toReversed() }>Reverse</button>
+<for|item| of=items by="name">
+  <const/{ size }=item/>
+  <p>${sizes.find((item) => item.id === size)?.label}</p>
+</for>

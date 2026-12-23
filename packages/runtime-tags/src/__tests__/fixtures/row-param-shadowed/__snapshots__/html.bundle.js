@@ -11,15 +11,14 @@ var label_default = _template("b", (input) => {
 var template_default = _template("a", (input) => {
 	const $scope0_reason = _scope_reason(), $wg__input_items = _write_guard($scope0_reason, 0), $wi__input_items = _write_if($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	_for_of(input.items, (item) => {
+	_for_of(input.items, ($item) => {
 		const $scope1_id = _scope_id();
-		const { v } = item;
 		const $childScope = _peek_scope_id();
 		label_default({ get: _resume_scoped(function() {
-			return v + "!";
+			return $item.v + "!";
 		}, "a0", $scope1_id) });
 		_scope($scope1_id, {
-			d: v,
+			d: $item.v,
 			a: $wi__input_items && _existing_scope($childScope)
 		});
 	}, 0, $scope0_id, "a", $wg__input_items, $wg__input_items, 0, 0, 1);
