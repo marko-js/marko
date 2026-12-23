@@ -1,0 +1,19 @@
+<const/{ ...copy }=input/>
+<card ...copy/>
+
+<let/pet=input.pet/>
+<button onClick() { pet = { ...pet, age: pet.age + 1 } }>birthday</button>
+<const/{ ...petCopy }=pet/>
+<card ...petCopy/>
+<if=pet.age>
+  <card ...petCopy/>
+</if>
+
+<const/{ name, ...details }=pet/>
+<const/{ color, ...others }=details/>
+<card name=name ...others/>
+
+<for|friend| of=input.friends by="name">
+  <const/{ ...friendCopy }=friend/>
+  <card ...friendCopy/>
+</for>

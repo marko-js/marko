@@ -14,6 +14,7 @@ var template_default = _template("a", (input) => {
 		2,
 		3
 	];
+	const [, ...copy] = list;
 	_html(`<div>${_text_mark($scope0_id, "a", list[1])}</div>`);
 	child_default({});
 	const [, ...[second, ...more]] = list;

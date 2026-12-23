@@ -30,7 +30,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	forOf($items, ({ id, ...rest }) => $item = attrTags($item, { content: _content("__tests__/template.marko/content#2", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
-		_html(`<p>${_text_mark($scope2_id, "#text/0", id, _write_guard($scope2_reason, 1))}:${_text_mark($scope2_id, "#text/1", rest.extra, _write_guard($scope2_reason, 2) * 2)}</p>`);
+		_html(`<p>${_text_mark($scope2_id, "#text/0", id, _write_guard($scope2_reason, 1))}:${_text_mark($scope2_id, "#text/1", rest.extra, _write_guard($scope2_reason, 2) * 2)}</p><p>${_text_mark($scope2_id, "#text/2", String(rest.id), _write_guard($scope2_reason, 3))}:${_text_mark($scope2_id, "#text/3", rest.extra, _write_guard($scope2_reason, 4) * 2)}</p>`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {}, "__tests__/template.marko", "6:6");
 	}, $scope0_id) }));
 	const $childScope = _peek_scope_id();
@@ -39,8 +39,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	forOf([["a", "b"], ["c", "d"]], ([first, ...others]) => $item2 = attrTags($item2, { content: _content("__tests__/template.marko/content#3", () => {
 		const $scope3_reason = _scope_reason();
 		const $scope3_id = _scope_id();
-		_html(`<b>${_text_mark($scope3_id, "#text/0", first, _write_guard($scope3_reason, 1))}${_text_mark($scope3_id, "#text/1", others[0], _write_guard($scope3_reason, 2) * 2)}</b>`);
-		_write_if($scope3_reason, 0) && _scope($scope3_id, {}, "__tests__/template.marko", "12:6");
+		_html(`<b>${_text_mark($scope3_id, "#text/0", first, _write_guard($scope3_reason, 1))}${_text_mark($scope3_id, "#text/1", others[0], _write_guard($scope3_reason, 2) * 2)}${_text_mark($scope3_id, "#text/2", others.length, _write_guard($scope3_reason, 3) * 2)}</b>`);
+		_write_if($scope3_reason, 0) && _scope($scope3_id, {}, "__tests__/template.marko", "16:6");
 	}, $scope0_id) }));
 	list_default({ item: $item2 });
 	const { a, ...r1 } = input.o;
@@ -53,7 +53,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope4_id = _scope_id();
 			_html(`<p${_attrs(r2, "#p/0", $scope4_id, "p")}>${_text_mark($scope4_id, "#text/1", r1.b, _write_guard($scope0_reason, 1))}</p>${_el_mark($scope4_id, "#p/0")}`);
 			_script($scope4_id, "__tests__/template.marko/effect/r2#5");
-			_subscribe($wi__input_o && $r__closures, _subscribe($wi__input_o && $b2__closures, _scope($scope4_id, { _: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id) }, "__tests__/template.marko", "19:6", { "EventAttributes:#p/0": ["...r2", "21:13"] }), "__tests__/template.marko/subscribe/b#6"), "__tests__/template.marko/subscribe/r2#7");
+			_subscribe($wi__input_o && $r__closures, _subscribe($wi__input_o && $b2__closures, _scope($scope4_id, { _: _write_if($scope0_reason, 0) && _scope_with_id($scope0_id) }, "__tests__/template.marko", "26:6", { "EventAttributes:#p/0": ["...r2", "28:13"] }), "__tests__/template.marko/subscribe/b#6"), "__tests__/template.marko/subscribe/r2#7");
 		}, $scope0_id) });
 	}
 	const $childScope2 = _peek_scope_id();
@@ -67,9 +67,9 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			forOf([0], (items) => {
 				const $scope5_id = _scope_id();
 				_html(`<i>${_text_mark($scope5_id, "#text/0", $items[0].extra)}</i>`);
-				_subscribe($firstExtra__closures, _scope($scope5_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "30:8"), "__tests__/template.marko/subscribe/firstExtra#8");
+				_subscribe($firstExtra__closures, _scope($scope5_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "37:8"), "__tests__/template.marko/subscribe/firstExtra#8");
 			});
-			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "28:6");
+			_scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "35:6");
 		}, $scope0_id) });
 	}
 	const $childScope3 = _peek_scope_id();
@@ -80,7 +80,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		const $scope6_reason = _scope_reason();
 		const $scope6_id = _scope_id();
 		_html(`<p>${_text_mark($scope6_id, "#text/0", typeof row.idChange, _write_guard($scope6_reason, 0))}</p>`);
-		_write_if($scope6_reason, 0) && _scope($scope6_id, {}, "__tests__/template.marko", "37:6");
+		_write_if($scope6_reason, 0) && _scope($scope6_id, {}, "__tests__/template.marko", "44:6");
 	}, $scope0_id) }));
 	const $childScope4 = _peek_scope_id();
 	list_default({ item: $item5 });
@@ -99,8 +99,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		"#childScope/5": _existing_scope($childScope4)
 	}, "__tests__/template.marko", 0, {
 		$items: "1:6",
-		b: "20:16",
-		r2: "20:22",
-		firstExtra: "29:24"
+		b: "27:16",
+		r2: "27:22",
+		firstExtra: "36:24"
 	});
 }, 1);

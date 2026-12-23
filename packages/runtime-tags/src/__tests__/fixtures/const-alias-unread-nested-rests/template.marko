@@ -1,0 +1,9 @@
+<const/{ id, ...details }=input.user/>
+<const/{ address: { city, ...unread } }=details/>
+<const/{ address: { city: city2, ...read }, ...others }=input.user/>
+<let/shown=true/>
+<button onClick() { shown = !shown }>toggle</button>
+<if=shown>
+  <p>${details.address.street}</p>
+  <p>${read.street}</p>
+</if>

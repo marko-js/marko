@@ -8,15 +8,19 @@ const $input_item = ($scope, input_item) => $for($scope, [input_item]);
 const $item_content5 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a9", "<p> </p>", "D "), { 1: ($scope) => _text($scope.a, typeof $scope.b) });
 const $for_content__firstExtra = /*@__PURE__*/ _closure_get(18, ($scope) => _text($scope.a, $scope._._.p), ($scope) => $scope._._, "a8");
 const $item_content4__r__script = _script("a5", ($scope) => _attrs_script($scope, "a"));
-const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a2", "<p><!>:<!></p>", "D%c%"), {
-	2: ($scope) => _text($scope.a, $scope.c),
-	3: ($scope) => _text($scope.b, $scope.d)
+const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("a2", "<p><!>:<!></p><p><!>:<!></p>", "D%c%lD%c%"), {
+	4: ($scope) => _text($scope.a, $scope.e),
+	5: ($scope) => _text($scope.b, $scope.f),
+	6: ($scope) => _text($scope.c, String($scope.g)),
+	7: ($scope) => _text($scope.d, $scope.h)
 });
 const $items2 = /*@__PURE__*/ _let(10, ($scope) => {
 	let $item;
 	forOf($scope.k, ({ id, ...rest }) => $item = attrTags($item, { content: $item_content2($scope, {
-		2: id,
-		3: rest.extra
+		4: id,
+		5: rest.extra,
+		6: rest.id,
+		7: rest.extra
 	}) }));
 	$input_item($scope.b, $item);
 	let $item5;

@@ -15,26 +15,35 @@ import { toMemberExpression } from "./to-property-name";
 
 // An object rest its pattern declares that nothing reads but through keys it
 // keeps, and nothing else names a part of: the server takes those keys instead.
-export const isRestReadByKey = createOutputMemo((rest: Alias) => {
-  if (
-    rest.restOffset !== undefined ||
-    rest.type === BindingType.local ||
-    rest.aliasOf.aliases
-  ) {
-    return false;
+export const isRestReadByKey = createOutputMemo(
+  (rest: Alias) =>
+    rest.restOffset === undefined &&
+    rest.type !== BindingType.local &&
+    !rest.aliasOf.aliases &&
+    !isRestTakenFrom(rest),
+  false,
+);
+
+// Whether a pattern may take from a rest: a later one names a rest of the same
+// value, or any names part of what this one keeps.
+export function isRestTakenFrom({ uid, aliasOf, excludeProperties }: Alias) {
+  if (aliasOf.aliases) {
+    for (const alias of aliasOf.aliases) {
+      if (alias.declared && alias.uid > uid) return true;
+    }
   }
-  if (rest.aliasOf.propertyAliases) {
-    for (const [key, alias] of rest.aliasOf.propertyAliases) {
+  if (aliasOf.propertyAliases) {
+    for (const [key, alias] of aliasOf.propertyAliases) {
       if (
-        !propertiesUtil.has(rest.excludeProperties, key) &&
+        !propertiesUtil.has(excludeProperties, key) &&
         someAlias(alias, isDeclared)
       ) {
-        return false;
+        return true;
       }
     }
   }
-  return true;
-}, false);
+  return false;
+}
 
 // The server's name for a key such a rest takes, which no author's name hides.
 export const getRestKeyName = createOutputMemo(

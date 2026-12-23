@@ -3,13 +3,20 @@
 
 <list>
   <for|{ id, ...rest }| of=items>
-    <@item><p>${id}:${rest.extra}</p></@item>
+    <@item>
+      <p>${id}:${rest.extra}</p>
+      <const/{ id: leftOut, extra }=rest/>
+      <p>${String(leftOut)}:${extra}</p>
+    </@item>
   </for>
 </list>
 
 <list>
   <for|[first, ...others]| of=[["a", "b"], ["c", "d"]]>
-    <@item><b>${first}${others[0]}</b></@item>
+    <@item>
+      <const/{ length }=others/>
+      <b>${first}${others[0]}${length}</b>
+    </@item>
   </for>
 </list>
 

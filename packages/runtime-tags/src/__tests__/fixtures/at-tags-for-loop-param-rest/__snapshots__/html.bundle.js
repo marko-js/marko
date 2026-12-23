@@ -30,7 +30,7 @@ var template_default = _template("a", (input) => {
 	forOf($items, ({ id, ...rest }) => $item = attrTags($item, { content: _content("a2", () => {
 		const $scope2_reason = _scope_reason();
 		const $scope2_id = _scope_id();
-		_html(`<p>${_text_mark($scope2_id, "a", id, _write_guard($scope2_reason, 1))}:${_text_mark($scope2_id, "b", rest.extra, _write_guard($scope2_reason, 2) * 2)}</p>`);
+		_html(`<p>${_text_mark($scope2_id, "a", id, _write_guard($scope2_reason, 1))}:${_text_mark($scope2_id, "b", rest.extra, _write_guard($scope2_reason, 2) * 2)}</p><p>${_text_mark($scope2_id, "c", String(rest.id), _write_guard($scope2_reason, 3))}:${_text_mark($scope2_id, "d", rest.extra, _write_guard($scope2_reason, 4) * 2)}</p>`);
 		_write_if($scope2_reason, 0) && _scope($scope2_id, {});
 	}, $scope0_id) }));
 	const $childScope = _peek_scope_id();
@@ -39,7 +39,7 @@ var template_default = _template("a", (input) => {
 	forOf([["a", "b"], ["c", "d"]], ([first, ...others]) => $item2 = attrTags($item2, { content: _content("a3", () => {
 		const $scope3_reason = _scope_reason();
 		const $scope3_id = _scope_id();
-		_html(`<b>${_text_mark($scope3_id, "a", first, _write_guard($scope3_reason, 1))}${_text_mark($scope3_id, "b", others[0], _write_guard($scope3_reason, 2) * 2)}</b>`);
+		_html(`<b>${_text_mark($scope3_id, "a", first, _write_guard($scope3_reason, 1))}${_text_mark($scope3_id, "b", others[0], _write_guard($scope3_reason, 2) * 2)}${_text_mark($scope3_id, "c", others.length, _write_guard($scope3_reason, 3) * 2)}</b>`);
 		_write_if($scope3_reason, 0) && _scope($scope3_id, {});
 	}, $scope0_id) }));
 	list_default({ item: $item2 });

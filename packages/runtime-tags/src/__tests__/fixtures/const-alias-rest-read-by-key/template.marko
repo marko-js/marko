@@ -1,0 +1,19 @@
+<let/user=input.user/>
+<button onClick() { user = { ...user, title: "Baker" } }>promote</button>
+<const/{ id, ...attrs }=user/>
+<p ...attrs/>
+<const/details=attrs/>
+<p>${details.title}</p>
+
+<const/{ address: home, ...person }=input.people.find(({ id }) => id === "b")/>
+<const/same=person/>
+<p>${same.title}</p>
+<const/{ city, ...rest }=home/>
+<p ...rest>${city}</p>
+
+<const/pet=input.pet/>
+<const/{ id: petId, ...petDetails }=pet/>
+<if=petDetails.lang>
+  <const/{ title, ...others }=pet/>
+  <p ...others>${title}</p>
+</if>

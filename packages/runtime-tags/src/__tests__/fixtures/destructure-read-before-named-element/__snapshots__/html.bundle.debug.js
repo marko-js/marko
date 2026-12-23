@@ -14,6 +14,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 		2,
 		3
 	];
+	const [, ...copy] = list;
 	_html(`<div>${_text_mark($scope0_id, "#text/0", list[1])}</div>`);
 	child_default({});
 	const [, ...[second, ...more]] = list;

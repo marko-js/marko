@@ -65,7 +65,7 @@ export const { analyze, translate } = {
         // Never read as written: its parts read through the aliased binding, and
         // a pattern holding a rest is declared from it.
         dropNodes(valueAttr.value);
-        valueExtra.binding = aliased;
+        valueExtra.binding = aliased.canonical;
       } else {
         setDerivedFrom(binding, valueExtra);
         addSetupExpr(ensureSection(tag), valueAttr.value);
@@ -88,7 +88,11 @@ export const { analyze, translate } = {
           const signal = initValue(varBinding);
           addValue(section, value.extra, signal, value);
         }
-      } else if (!varBinding?.pruned || !value.extra?.dropped) {
+      } else if (
+        varBinding?.aliasOf ||
+        !varBinding?.pruned ||
+        !value.extra?.dropped
+      ) {
         translateVar(tag, value);
       }
 
