@@ -1,0 +1,7 @@
+<define/Row>
+  <const/active=(input.count > 0)/>
+  <button onClick() { console.log(active) }>Test</button>
+  <return=(active + "!")/>
+</define>
+<Row/r/>
+<p>${r + input.count}</p>

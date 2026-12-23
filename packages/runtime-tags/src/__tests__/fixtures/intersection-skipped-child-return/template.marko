@@ -1,0 +1,16 @@
+<let/count=1/>
+<let/suffix="!"/>
+<button onClick() { count++ }>+</button>
+<button onClick() { suffix += "!" }>!</button>
+<child/a count=count/>
+<p>${a + count}</p>
+<pair/b active=(count > 0) suffix=suffix/>
+<em>${b + count}</em>
+<wrap/c active=(count > 0) suffix=suffix/>
+<if=(count > 1)><i>${c}</i></if>
+<define/Row|{ active, suffix }|>
+  <return=(active + suffix)/>
+</define>
+<Row/d active=(count > 0) suffix=suffix/>
+<strong>${d + count}</strong>
+<panel count=count/>
