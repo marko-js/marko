@@ -1,18 +1,15 @@
 import { importNamed } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 
-/**
- * Writes the page's assets, unless an earlier call has. A page that never does
- * gets them ahead of its doctype, which puts browsers in quirks mode.
- */
-export default function flushHead(file) {
+/** Calls a runtime helper which writes the page's assets, unless they are written. */
+export default function flushAssets(file, helper) {
   return t.expressionStatement(
     t.callExpression(
       importNamed(
         file,
         "marko/src/runtime/helpers/load-tag.js",
-        "flushHead",
-        "marko_flush_head",
+        helper,
+        `marko_${helper}`,
       ),
       [t.identifier("out")],
     ),

@@ -57,6 +57,7 @@ const _marko_component = {
 };
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<!doctype html>");
+	(0, import_load_tag.flushDoctype)(out);
 	(0, import_render_tag.default)(_marko_template$1, { "renderBody": (out) => {
 		out.w("<button>");
 		out.w((0, import_escape_xml.x)(state.count));

@@ -9,6 +9,13 @@ var DEFAULT_RUNTIME_ID = "M";
 var kAssets = Symbol();
 var kBlockIndex = Symbol();
 var kDeferIndex = Symbol();
+var kDoctype = Symbol();
+var flushInput = { renderBody: flush };
+var flushBeforeInput = {
+  renderBody: function (out) {
+    if (!out.global[kDoctype]) flush(out);
+  },
+};
 
 exports.withPageAssets = function withPageAssets(
   typeId,
@@ -16,7 +23,6 @@ exports.withPageAssets = function withPageAssets(
   runtime,
   runtimeId,
 ) {
-  var flushBeforeInput = { renderBody: flush };
   return createFacade(template, function (input, out) {
     var g = out.global;
     if (runtimeId) {
@@ -122,6 +128,15 @@ function createFacade(template, render) {
 exports.flushHead = function flushHead(out) {
   if (out.global[kAssets]) {
     flush(out);
+  }
+};
+
+// Assets no head or body takes go here instead of ahead of the page, where they
+// would put the document in quirks mode.
+exports.flushDoctype = function flushDoctype(out) {
+  if (out.global[kAssets] && !out.isSync()) {
+    out.global[kDoctype] = true;
+    flushHereAndAfter(flushInput, out);
   }
 };
 

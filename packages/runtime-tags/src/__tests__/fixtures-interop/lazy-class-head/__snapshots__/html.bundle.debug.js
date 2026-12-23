@@ -26,6 +26,7 @@ const _marko_load_Child = (0, import_load_tag.withLoadAssets)("__tests__/child.m
 const _marko_component = {};
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<!DOCTYPE html>");
+	(0, import_load_tag.flushDoctype)(out);
 	out.w("<html>");
 	out.w("<head>");
 	out.w("<title>");

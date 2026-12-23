@@ -6,7 +6,7 @@ import {
 import * as t from "@marko/compiler/types";
 import SELF_CLOSING from "self-closing-tags";
 
-import flushHead from "../../util/flush-head";
+import flushAssets from "../../util/flush-assets";
 import { getClassState } from "../../util/get-component-files";
 import write from "../../util/html-out-write";
 import { hasUserKey } from "../../util/key-manager";
@@ -218,10 +218,10 @@ export default function (path, isNullable) {
   }
 
   if (isAssetHead) {
-    nodes.push(flushHead(file));
+    nodes.push(flushAssets(file, "flushHead"));
   } else if (linkAssets && t.isStringLiteral(name, { value: "body" })) {
     // Browsers move these into the head, which may have been left out.
-    nodes.unshift(flushHead(file));
+    nodes.unshift(flushAssets(file, "flushHead"));
   }
 
   nodes.push(writeEndNode);

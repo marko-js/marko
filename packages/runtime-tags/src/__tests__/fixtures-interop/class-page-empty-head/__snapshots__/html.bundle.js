@@ -9,7 +9,9 @@ var import_preferred_script_location_tag = /* @__PURE__ */ __toESM(require_prefe
 const _marko_componentType = "a";
 const _marko_template = import_html.t(_marko_componentType);
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
-	out.w("<!doctype html><html><head>");
+	out.w("<!doctype html>");
+	(0, import_load_tag.flushDoctype)(out);
+	out.w("<html><head>");
 	(0, import_load_tag.flushHead)(out);
 	out.w("</head>");
 	(0, import_load_tag.flushHead)(out);
