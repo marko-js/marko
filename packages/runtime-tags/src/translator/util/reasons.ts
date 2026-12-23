@@ -4,7 +4,6 @@ import {
   type Binding,
   bindingUtil,
   getDeepestPropertyAlias,
-  isOwnBinding,
   type ParamBinding,
   propertiesUtil,
   type ReferencedBindings,
@@ -182,35 +181,27 @@ function mergeCallSiteSources(
   );
 }
 
-// Dereferences params through the call site's expressions (every one of
-// them without expressions), keeping the others in their own terms: the
-// deriving program's params (`ownParams`), or every other program's,
-// for a reason a deriving template recorded in its own terms.
+// A called body's reason in its caller's terms: the body's own params become what the
+// call passes, any from outside it stay, and state it holds is read always.
 export function mapParamReason(
   body: Section,
   reason: Sources,
-  exprs: KnownExprs | undefined,
-  ownParams: boolean,
+  exprs: KnownExprs,
 ): Reason | undefined {
+  const inBody = mapBodyParams(body, reason);
+  if (!inBody) return;
   let mapped: Reason | undefined;
   // The params kept in their own terms: mapping one drops it.
-  const params = bindingUtil.filter(reason.param, (param) => {
-    if ((param.section.program === body.program) !== ownParams) return true;
-    mapped = exprs
-      ? mergeSources(mapped, getCallSiteSources(exprs, param))
-      : ALWAYS;
+  const params = bindingUtil.filter(inBody.param, (param) => {
+    if (param.section !== body) return true;
+    mapped = mergeSources(mapped, getCallSiteSources(exprs, param));
     return false;
   });
-  // Another template's state is nothing this one tracks, nor is the called
-  // body's past its call: each is read always.
-  const state = exprs
-    ? getStateSurvivingCall(reason.state, body)
-    : bindingUtil.filter(reason.state, isOwnBinding);
-  const foreignState = state !== reason.state;
-  if (params === reason.param && !foreignState) return reason;
+  const state = getStateSurvivingCall(inBody.state, body);
+  if (params === inBody.param && state === inBody.state) return inBody;
   return mergeSources(
-    mergeSources(mapped, withSources(reason, state, params)),
-    foreignState ? ALWAYS : undefined,
+    mergeSources(mapped, withSources(inBody, state, params)),
+    state === inBody.state ? undefined : ALWAYS,
   );
 }
 

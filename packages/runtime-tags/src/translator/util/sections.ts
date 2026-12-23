@@ -33,7 +33,6 @@ import {
   isGuardedReason,
   type KnownExprs,
   mapBodyParams,
-  mapParamReason,
   type Reason,
 } from "./reasons";
 import { type Slot } from "./slots";
@@ -775,21 +774,9 @@ export function getRendererReason(section: Section) {
 
   if (derives) {
     const { properties, exprs } = derives;
-    const derivedReasons = reduce(
-      derives.binding,
-      (reasons: Reason | undefined, binding) => {
-        const reason = getReasonForBinding(binding, properties, exprs);
-        // A known call site (a same-file `<define>` included) maps the callee's
-        // own params; without one only cross-file params are read always.
-        return mergeSources(
-          reasons,
-          reason && !exprs
-            ? mapParamReason(section.program, reason, undefined, false)
-            : reason,
-        );
-      },
+    return reduce(derives.binding, (reasons: Reason | undefined, binding) =>
+      mergeSources(reasons, getReasonForBinding(binding, properties, exprs)),
     );
-    return derivedReasons;
   }
 
   return ALWAYS;

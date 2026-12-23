@@ -3,6 +3,7 @@ import * as t from "@marko/compiler/types";
 
 import {
   type Binding,
+  BindingType,
   type Intersection,
   type ParamBinding,
   bindingUtil,
@@ -24,6 +25,7 @@ import {
   every,
   first,
   forEach,
+  includes,
   type Opt,
   push,
   reduce,
@@ -39,6 +41,7 @@ import {
   getSourcesForExpr,
   getSourcesForReferencedBindings,
   type KnownExprs,
+  mapParamBindingToExpr,
   mapParamReason,
   type Reason,
 } from "./reasons";
@@ -46,7 +49,9 @@ import {
   type Read,
   type ReferencedExtra,
   getConstantBindingsInFunction,
+  getReferencedBindings,
   getReferencedBindingsInFunction,
+  getValueReferences,
   getBindingsDerivedFrom,
 } from "./references";
 import {
@@ -69,6 +74,7 @@ import {
   sharesSources,
   withSources,
 } from "./sources";
+import { isEverWritten } from "./write-guard";
 
 export function solveReasons(
   intersectionsBySection: Map<Section, Intersection[]>,
@@ -94,7 +100,9 @@ export function solveReasons(
 // What translate reads of who reads the section's renderer.
 function settleRenderer(section: Section) {
   const { derives } = section;
-  section.rendererReason = getRendererReason(section);
+  const reason = getRendererReason(section);
+  // Content no render writes is never revived, so nothing registers it.
+  section.rendererReason = isEverWritten(section, reason) ? reason : undefined;
   section.landsRetained =
     !!derives && some(derives.binding, landsRetainedAt, derives.properties);
 }
@@ -140,7 +148,7 @@ function addIntersectionReasons(
           if (member === partner) continue;
           if (
             !isSupersetSources(member, partner) ||
-            hasReadIntermediate(member, partner, new Set())
+            hasReadIntermediate(member, partner)
           ) {
             addMemberReason(section, member, partner.sources);
           }
@@ -182,29 +190,86 @@ function addMemberReason(
 
 // Whether `member` reads `partner`'s sources through a binding with readers,
 // whose dirty check then holds the resumed value and can skip `member`.
-function hasReadIntermediate(
-  member: Binding,
-  partner: Binding,
-  seen: Set<Binding>,
-): boolean {
-  return some(getBindingsDerivedFrom(member), (from) => {
-    if (seen.has(from) || !sharesSources(from, partner)) return false;
-    seen.add(from);
-    if (
-      bindingUtil.has(partner.sources!.state, from) ||
-      some(partner.sources!.param, isCoveredParam, from as ParamBinding)
-    ) {
-      return false;
+function hasReadIntermediate(member: Binding, partner: Binding): boolean {
+  const visited = new Set<Binding>();
+  return reads(member);
+
+  function reads(binding: Binding, call?: ReturnCall): boolean {
+    const tag = binding.returnedBy;
+    if (tag?.section) {
+      for (let outer = call; outer; outer = outer.caller) {
+        if (outer.tag === tag) return false;
+      }
+      return some(getReferencedBindings(tag.section.returnValueExpr), visit, {
+        tag,
+        seen: new Set<Binding>(),
+        caller: call,
+      });
     }
-    return !!findSlot(from)?.reason || hasReadIntermediate(from, partner, seen);
-  });
+    return some(getBindingsDerivedFrom(binding), visit, call);
+  }
+
+  function visit(from: Binding, call?: ReturnCall, stored = false): boolean {
+    // A definition can read a binding from outside its body.
+    while (call && !isSameOrAncestorSection(call.tag.section!, from.section))
+      call = call.caller;
+    if (!sharesSources(atCaller(from.sources, call), partner.sources))
+      return false;
+    if (
+      !call &&
+      (bindingUtil.has(partner.sources!.state, from) ||
+        some(partner.sources!.param, isCoveredParam, from as ParamBinding))
+    )
+      return false;
+
+    stored ||= !!atCaller(findSlot(from)?.reason, call);
+    if (
+      call &&
+      from.type === BindingType.param &&
+      from.section === call.tag.section
+    ) {
+      const passed = mapParamBindingToExpr(
+        call.tag.exprs!,
+        from as ParamBinding,
+      );
+      // A parameter passed the source itself changes whenever the source does.
+      if (
+        passed &&
+        !Array.isArray(passed) &&
+        passed.read &&
+        !passed.read.properties &&
+        includes(passed.derives, from)
+      )
+        return visit(passed.read.binding, call.caller, stored);
+      return stored || some(getValueReferences(passed), visit, call.caller);
+    }
+    if (stored) return true;
+    const seen = call ? call.seen : visited;
+    if (seen.has(from)) return false;
+    seen.add(from);
+    return reads(from, call);
+  }
+}
+
+interface ReturnCall {
+  seen: Set<Binding>;
+  tag: NonNullable<Binding["returnedBy"]>;
+  caller: ReturnCall | undefined;
+}
+
+function atCaller(sources: Sources | undefined, call: ReturnCall | undefined) {
+  for (; call && sources; call = call.caller) {
+    const { section, exprs } = call.tag;
+    sources = mapParamReason(section!, sources, exprs!);
+  }
+  return sources;
 }
 
 // `sources` less the closure's own, whose change recomputes it before creating
 // a branch that reads it, unless a read binding's dirty check skips that.
 function withoutOwnSources(closure: Binding, sources: Sources | undefined) {
   const own = closure.sources;
-  if (!sources || !own || hasReadIntermediate(closure, closure, new Set())) {
+  if (!sources || !own || hasReadIntermediate(closure, closure)) {
     return sources;
   }
   const state = bindingUtil.difference(sources.state, own.state);
@@ -468,7 +533,7 @@ function readersOf(
   const linked = readers(getWalkKey(binding, path));
   return exprs && linked.reason
     ? {
-        reason: mapParamReason(binding.section, linked.reason, exprs, true),
+        reason: mapParamReason(binding.section, linked.reason, exprs),
         lands: linked.lands,
       }
     : linked;

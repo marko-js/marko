@@ -34,13 +34,13 @@ export const globalSources: Sources = {
   always: undefined,
 };
 
-export function sharesSources(a: Binding, b: Binding) {
+export function sharesSources(a: Sources | undefined, b: Sources | undefined) {
   return (
-    !!a.sources &&
-    !!b.sources &&
-    (bindingUtil.intersects(a.sources.state, b.sources.state) ||
-      some(a.sources.param, isCoveredParam, b.sources.param) ||
-      some(b.sources.param, isCoveredParam, a.sources.param))
+    !!a &&
+    !!b &&
+    (bindingUtil.intersects(a.state, b.state) ||
+      some(a.param, isCoveredParam, b.param) ||
+      some(b.param, isCoveredParam, a.param))
   );
 }
 

@@ -1,0 +1,8 @@
+<define/Card|{ heading }|>
+  <define/Title|{ text }|><h2>${text}</h2></define>
+  <define/Frame|{ content }|><${content} text=heading/></define>
+  <Frame content=Title/>
+</define>
+<Card heading="News"/>
+<let/count=0/>
+<button onClick() { count++ }>${count}</button>
