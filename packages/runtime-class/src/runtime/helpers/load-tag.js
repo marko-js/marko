@@ -52,7 +52,7 @@ exports.withPageAssets = function withPageAssets(
       } else {
         flush(out);
       }
-    } else {
+    } else if (!out.isSync()) {
       flushHereAndAfter(flushBeforeInput, out);
     }
 
@@ -63,6 +63,9 @@ exports.withPageAssets = function withPageAssets(
       // so emit them here for hydration state + `<await>` reorder (no-op if present).
       initComponents(input, out);
       awaitReorderer(input, out);
+
+      // Nothing ends a sync render, so the flush reserved above would never run.
+      if (out.isSync()) flush(out);
     }
   });
 };
