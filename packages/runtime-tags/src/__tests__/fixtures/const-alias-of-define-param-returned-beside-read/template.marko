@@ -1,0 +1,9 @@
+<let/count=0/>
+<button onClick() { count++ }>+</button>
+<define/Field|{ value }|>
+  <const/current=value/>
+  <b>${value}</b>
+  <return=current/>
+</define>
+<Field/current value=count/>
+<p>${current}</p>
