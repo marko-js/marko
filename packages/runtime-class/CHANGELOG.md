@@ -1,5 +1,14 @@
 # Change Log
 
+## 5.44.1
+
+### Patch Changes
+
+- [#4869](https://github.com/marko-js/marko/pull/4869) [`1f5f75f`](https://github.com/marko-js/marko/commit/1f5f75f7e09a8fade10505d1f8631d9df40562e7) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Let a tag library give a function as the `code` of a dependency it adds to a template's metadata. It is called with the module format (`modules`) of each output, which is not known yet when `@marko/compiler/core` migrates a template.
+- Updated dependencies [[`1f5f75f`](https://github.com/marko-js/marko/commit/1f5f75f7e09a8fade10505d1f8631d9df40562e7), [`8b71072`](https://github.com/marko-js/marko/commit/8b71072fec70d9c01338817e60d6de5ece2f66f3), [`8aa5b41`](https://github.com/marko-js/marko/commit/8aa5b41960950babdc94868ecc437f29289ffeb9), [`ccfefb6`](https://github.com/marko-js/marko/commit/ccfefb6cf13b485e5b5bf1093d5ebed2be058f7a), [`6e79a64`](https://github.com/marko-js/marko/commit/6e79a64814d7338169ffc664d79322325c48c239), [`dc2f3f2`](https://github.com/marko-js/marko/commit/dc2f3f25072cbba63705f44fb361f8d36518b740), [`4fca870`](https://github.com/marko-js/marko/commit/4fca870572fccad064e1d4dadc4b86e93dd5d393), [`4fca870`](https://github.com/marko-js/marko/commit/4fca870572fccad064e1d4dadc4b86e93dd5d393), [`8b71072`](https://github.com/marko-js/marko/commit/8b71072fec70d9c01338817e60d6de5ece2f66f3), [`8b71072`](https://github.com/marko-js/marko/commit/8b71072fec70d9c01338817e60d6de5ece2f66f3)]:
+  - @marko/compiler@5.47.0
+  - @marko/runtime-tags@6.6.1
+
 ## 5.44.0
 
 ### Minor Changes

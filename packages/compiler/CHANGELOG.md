@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.47.0
+
+### Minor Changes
+
+- [#4869](https://github.com/marko-js/marko/pull/4869) [`1f5f75f`](https://github.com/marko-js/marko/commit/1f5f75f7e09a8fade10505d1f8631d9df40562e7) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Let a tag library give a function as the `code` of a dependency it adds to a template's metadata. It is called with the module format (`modules`) of each output, which is not known yet when `@marko/compiler/core` migrates a template.
+
 ## 5.46.0
 
 ### Minor Changes

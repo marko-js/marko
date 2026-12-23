@@ -337,7 +337,7 @@ importers:
         specifier: ^9.0.0
         version: 9.0.0
       marko:
-        specifier: ^5.44.0
+        specifier: ^5.44.1
         version: link:../runtime-class
       relative-import-path:
         specifier: ^1.0.1
@@ -346,10 +346,10 @@ importers:
   packages/runtime-class:
     dependencies:
       '@marko/compiler':
-        specifier: ^5.46.0
+        specifier: ^5.47.0
         version: link:../compiler
       '@marko/runtime-tags':
-        specifier: 6.6.0
+        specifier: 6.6.1
         version: link:../runtime-tags
       app-module-path:
         specifier: ^2.2.0
@@ -395,7 +395,7 @@ importers:
   packages/runtime-tags:
     dependencies:
       '@marko/compiler':
-        specifier: ^5.46.0
+        specifier: ^5.47.0
         version: link:../compiler
       csstype:
         specifier: ^3.2.4

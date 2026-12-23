@@ -1,6 +1,6 @@
 {
   "name": "@marko/compiler",
-  "version": "5.46.0",
+  "version": "5.47.0",
   "description": "Marko template to JS compiler.",
   "keywords": [
     "babel",
@@ -102,7 +102,7 @@
   },
   "devDependencies": {
     "entities": "^9.0.0",
-    "marko": "^5.44.0",
+    "marko": "^5.44.1",
     "relative-import-path": "^1.0.1"
   },
   "engines": {

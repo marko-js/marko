@@ -1,5 +1,29 @@
 # @marko/runtime-tags
 
+## 6.6.1
+
+### Patch Changes
+
+- [#4868](https://github.com/marko-js/marko/pull/4868) [`8b71072`](https://github.com/marko-js/marko/commit/8b71072fec70d9c01338817e60d6de5ece2f66f3) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Show the right value when a nested loop, branch or callback reuses the name of a variable around it.
+
+- [#4866](https://github.com/marko-js/marko/pull/4866) [`8aa5b41`](https://github.com/marko-js/marko/commit/8aa5b41960950babdc94868ecc437f29289ffeb9) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Keep a value's text when a second name for it is also used, such as `<const/draft=title/>` in a `<textarea>`.
+
+- [#4861](https://github.com/marko-js/marko/pull/4861) [`ccfefb6`](https://github.com/marko-js/marko/commit/ccfefb6cf13b485e5b5bf1093d5ebed2be058f7a) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Vue's `@click` shorthand now suggests `onClick`. Vue's `:title` shorthand, which compiled to a `value:title` attribute, is now an error suggesting `title`.
+
+- [#4853](https://github.com/marko-js/marko/pull/4853) [`6e79a64`](https://github.com/marko-js/marko/commit/6e79a64814d7338169ffc664d79322325c48c239) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Shorten the cheat sheet so agents read it whole.
+
+- [#4864](https://github.com/marko-js/marko/pull/4864) [`dc2f3f2`](https://github.com/marko-js/marko/commit/dc2f3f25072cbba63705f44fb361f8d36518b740) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Wait for a child’s return before updating an expression that also reads its input.
+
+- [#4867](https://github.com/marko-js/marko/pull/4867) [`4fca870`](https://github.com/marko-js/marko/commit/4fca870572fccad064e1d4dadc4b86e93dd5d393) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Keep content passed to a `<define>` so it renders and updates in the browser when the `<define>` uses it with outer values.
+
+- [#4867](https://github.com/marko-js/marko/pull/4867) [`4fca870`](https://github.com/marko-js/marko/commit/4fca870572fccad064e1d4dadc4b86e93dd5d393) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Keep a child tag's return value available when its parent updates in the browser after server rendering.
+
+- [#4868](https://github.com/marko-js/marko/pull/4868) [`8b71072`](https://github.com/marko-js/marko/commit/8b71072fec70d9c01338817e60d6de5ece2f66f3) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Keep a development build working when a handler calls a function that a later tag destructures from an object.
+
+- [#4868](https://github.com/marko-js/marko/pull/4868) [`8b71072`](https://github.com/marko-js/marko/commit/8b71072fec70d9c01338817e60d6de5ece2f66f3) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Render a template on the server when a pattern with a rest destructures an outer value inside `<else>`, `<else if>` or `<define>` content that the browser can show or hide.
+- Updated dependencies [[`1f5f75f`](https://github.com/marko-js/marko/commit/1f5f75f7e09a8fade10505d1f8631d9df40562e7)]:
+  - @marko/compiler@5.47.0
+
 ## 6.6.0
 
 ### Minor Changes
