@@ -355,6 +355,7 @@ export function getSignal(
           // A member only its intersection reads is computed there from the source,
           // unless client code reads it after resume: then it reads what the server wrote.
           const inline =
+            !member.aliases &&
             !member.propertyAliases &&
             member.reads?.size === 1 &&
             !getWriteReason(member) &&
@@ -479,6 +480,7 @@ export function initValue(binding: Binding, isLet = false) {
       return undefined;
     }
 
+    signal.storesValue ||= aliasStoresValue(binding);
     const fn = buildSignalFn(signal);
     if (!buildsStore(binding, signal)) {
       return fn;
