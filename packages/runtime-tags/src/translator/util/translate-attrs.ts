@@ -363,7 +363,7 @@ function getConditionTestValue({
 
 function buildContent(body: t.NodePath<t.MarkoTagBody>) {
   const bodySection = getSectionForBody(body);
-  if (bodySection) {
+  if (bodySection && !bodySection.dropped) {
     if (isOutputHTML()) {
       const serialized = bodySection.rendererReason;
       (body.node.body as t.Statement[]).unshift(

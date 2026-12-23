@@ -1,0 +1,6 @@
+<let/name="Ann"/>
+<button onClick() { name += "!" }>${name}</button>
+<define/Item|{ icon, ...rest }|>
+  <p>${String(rest.icon?.label)}</p>
+</define>
+<Item><@icon label="A">${name}</@icon></Item>
