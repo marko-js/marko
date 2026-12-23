@@ -553,39 +553,71 @@ function loadImports(
   const imports: Taglib[] = [];
   for (const spec of specs) {
     if (typeof spec !== "string") continue;
-    // As `require` resolves it, through the file system the taglib is read by.
-    const resolved = resolveRequire(taglib.fs, taglib.dirname, spec, deps);
-    if (!resolved) {
-      throw new Error(`Import not found: ${spec} (from ${taglib.dirname})`);
-    }
-
-    const { file: path } = resolved;
-    if (nodePath.basename(path) === "package.json") {
-      throw new Error(
-        `taglib-imports no longer takes a package.json: list each dependency's marko.json instead (${spec} from ${taglib.dirname})`,
+    for (const resolved of resolveImport(taglib, spec, deps)) {
+      const { file: path } = resolved;
+      if (imported.has(path)) continue;
+      imported.add(path);
+      const owner = resolved.owner ?? taglib.owner;
+      const owned = owner && isWithin(owner.dir, nodePath.dirname(path));
+      const inherit = owned && owner.dir === taglib.owner?.dir;
+      const child = loadTaglibFile(
+        path,
+        {
+          fs: taglib.fs,
+          classTaglibs: taglib.classTaglibs,
+          packageName: inherit ? taglib.packageName : undefined,
+          owner: owned ? owner : undefined,
+          deps,
+        },
+        imported,
       );
+      imports.push(child);
+      if (child.imports) {
+        for (const nested of child.imports) imports.push(nested);
+      }
     }
-    if (imported.has(path)) continue;
-    imported.add(path);
-    const owner = resolved.owner ?? taglib.owner;
-    const owned = owner && isWithin(owner.dir, nodePath.dirname(path));
-    const inherit = owned && owner.dir === taglib.owner?.dir;
-    const child = loadTaglibFile(
-      path,
-      {
-        fs: taglib.fs,
-        classTaglibs: taglib.classTaglibs,
-        packageName: inherit ? taglib.packageName : undefined,
-        owner: owned ? owner : undefined,
-        deps,
-      },
-      imported,
-    );
-    imports.push(child);
-    if (child.imports) for (const nested of child.imports) imports.push(nested);
   }
 
   return imports;
+}
+
+const packageImporters = new Set<string>();
+
+// A package.json, which is deprecated, stands for the taglibs of its dependencies.
+function resolveImport(
+  { fs, dirname, filePath }: Taglib,
+  spec: string,
+  deps: LookupDependencies | undefined,
+) {
+  // As `require` resolves it, through the file system the taglib is read by.
+  const resolved = resolveRequire(fs, dirname, spec, deps);
+  if (!resolved) throw new Error(`Import not found: ${spec} (from ${dirname})`);
+
+  const { file } = resolved;
+  if (nodePath.basename(spec) !== "package.json") return [resolved];
+
+  if (!packageImporters.has(filePath)) {
+    packageImporters.add(filePath);
+    console.warn(
+      `A package.json in "taglib-imports" is deprecated: list each dependency's marko.json instead (${spec} in ${filePath})`,
+    );
+  }
+
+  const taglibs: (typeof resolved)[] = [];
+  const { dependencies } = parseJSON(
+    file,
+    readJSONText(fs, file, inNodeModules(file) ? undefined : deps),
+  );
+  for (const name in dependencies as Props | undefined) {
+    const dependency = resolveRequire(
+      fs,
+      nodePath.dirname(file),
+      name + "/marko.json",
+      deps,
+    );
+    if (dependency) taglibs.push(dependency);
+  }
+  return taglibs;
 }
 
 function isWithin(dir: string, path: string) {

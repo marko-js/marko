@@ -698,15 +698,40 @@ describe("compiler/taglib-loader", () => {
       assert.equal(tags.getTag("other"), undefined);
     });
 
-    it("rejects a package.json import, asking for its dependencies' marko.json files", () => {
+    it("imports the taglibs a package.json depends on, warning once", () => {
+      const pkg = file("vendor/package.json");
+      const uiTaglib = { "<ui-tag>": { template: "./tag.marko" } };
       write({
         "marko.json": { "taglib-imports": ["./vendor/package.json"] },
-        "vendor/package.json": { name: "vendor" },
+        "vendor/package.json": {},
+        "vendor/node_modules/ui/package.json": {},
+        "vendor/node_modules/ui/marko.json": uiTaglib,
+        "vendor/node_modules/ui/tag.marko": "",
+        "vendor/node_modules/plain/package.json": {},
       });
-      assert.throws(
-        () => lookup(),
-        /taglib-imports no longer takes a package\.json/,
-      );
+      const { warn } = console;
+      const warnings = [];
+      console.warn = (message) => warnings.push(message);
+      try {
+        assert.equal(lookup().getTag("ui-tag"), undefined);
+        // It can gain dependencies.
+        const deps = lookupDependencies(dir, tagsTranslator);
+        assert.ok(listed(deps).file.includes(pkg));
+        write({
+          "vendor/package.json": {
+            dependencies: { plain: "1", absent: "1", ui: "1" },
+          },
+        });
+        taglib.clearCaches();
+        assert.equal(
+          lookup().getTag("ui-tag").template,
+          file("vendor/node_modules/ui/tag.marko"),
+        );
+      } finally {
+        console.warn = warn;
+      }
+      assert.equal(warnings.length, 1);
+      assert.ok(warnings[0].includes(file("marko.json")), warnings[0]);
     });
 
     it("loads an imported taglib once for templates in its own directory", () => {
