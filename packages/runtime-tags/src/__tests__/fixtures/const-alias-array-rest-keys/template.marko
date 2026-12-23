@@ -1,0 +1,12 @@
+<let/names=["Ann", "Bob", "Cat"]/>
+<button onClick() { names = names.slice(1) }>remove</button>
+<const/[first, ...others]=names/>
+<const/{ length, ...rest }=others/>
+<p>${first}, then ${rest[0]}, ${length} in all</p>
+<const/{ "1": third }=others/>
+<p>${third}</p>
+<if=input.show>
+  <const/shown=others/>
+  <const/{ length, ...items }=shown/>
+  <p>${JSON.stringify(items)}</p>
+</if>

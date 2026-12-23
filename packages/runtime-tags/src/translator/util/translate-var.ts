@@ -6,6 +6,7 @@ import {
   getDeclaredAlias,
   isRest,
   propertiesUtil,
+  someAlias,
 } from "./bindings";
 import {
   forEachIdentifier,
@@ -16,6 +17,7 @@ import {
   getDeclaredBindingExpression,
   getRestKeyName,
   isRestReadByKey,
+  isRestTakenFrom,
 } from "./get-declared-binding-expression";
 import { isOptimize } from "./marko-config";
 import { some, type SortedOpt, toArray } from "./optional";
@@ -46,7 +48,10 @@ export default function translateVar(
     let sectionDeclares = false;
     forEachIdentifier(tagVar, (id) => {
       const binding = id.extra!.binding!;
-      if (binding.pruned) return;
+      // A rest nothing reads is still written for a pattern taking from it.
+      if (binding.pruned && !(isRest(binding) && isRestTakenFrom(binding))) {
+        return;
+      }
       if (binding.declared) {
         sectionDeclares = true;
       } else if (isRest(binding)) {
@@ -205,9 +210,9 @@ function translateRest(
   const from = getDeclaredAlias(source) || source;
   let target: t.NodePath = tag;
   let inPlace = true;
-  if (rest.section !== getSection(tag) && isWrittenThrough(rest)) {
-    // Its own section serializes it, or a key read from it, so declares it
-    // whether or not this tag renders.
+  if (rest.section !== getSection(tag) && someAlias(rest, isWritten)) {
+    // Its own section serializes it, or a key or rest taken from it, so declares
+    // it whether or not this tag renders.
     target = getSectionTarget(tag, rest.section);
     inPlace = false;
   }
@@ -223,14 +228,8 @@ function translateRest(
   );
 }
 
-function isWrittenThrough(binding: Binding): boolean {
-  if (isEverWritten(binding.section, getWriteReason(binding))) return true;
-  if (binding.propertyAliases) {
-    for (const alias of binding.propertyAliases.values()) {
-      if (isWrittenThrough(alias)) return true;
-    }
-  }
-  return false;
+function isWritten(binding: Binding) {
+  return isEverWritten(binding.section, getWriteReason(binding));
 }
 
 // The pattern taking `rest` out of `from`'s value. One alone in a function

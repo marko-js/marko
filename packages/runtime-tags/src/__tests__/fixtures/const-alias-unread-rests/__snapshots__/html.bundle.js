@@ -1,0 +1,53 @@
+// template.marko
+var template_default = _template("a", (input) => {
+	const $scope0_reason = _scope_reason(), $wg__input_codes = _write_guard($scope0_reason, 2), $wg__input_names = _write_guard($scope0_reason, 3);
+	const $scope0_id = _scope_id();
+	let users = input.users;
+	_html(`<button>reverse</button>${_el_mark($scope0_id, "a")}`);
+	_for_of(users, (user) => {
+		const $scope1_id = _scope_id();
+		const { id, ...details } = user;
+		const { name, ...attrs } = details;
+		const { title, ...others } = details;
+		const { id: id2, ...rest } = user;
+		const { id: $id, ...unread } = user;
+		const { name: name2, ...attrs2 } = unread;
+		const { id: $id2, ...read } = user;
+		const { name: name3, ...attrs3 } = read;
+		const { name: name4, ...attrs4 } = user;
+		const { id: key, ...info } = user;
+		const { name: name5, ...attrs5 } = info;
+		_html(`<p${_attrs(attrs, "a", $scope1_id, "p")}>${_text_mark($scope1_id, "b", name)}</p>${_el_mark($scope1_id, "a")}<p${_attrs(others, "c", $scope1_id, "p")}>${_text_mark($scope1_id, "d", title)}</p>${_el_mark($scope1_id, "c")}<p${_attrs(attrs2, "e", $scope1_id, "p")}>${_text_mark($scope1_id, "f", name2)}</p>${_el_mark($scope1_id, "e")}<p${_attrs(attrs3, "g", $scope1_id, "p")}>${_text_mark($scope1_id, "h", name3)} ${_text_mark($scope1_id, "i", Object.keys(read).length, 2)}</p>${_el_mark($scope1_id, "g")}<p${_attrs(attrs4, "j", $scope1_id, "p")}>${_text_mark($scope1_id, "k", name4)}</p>${_el_mark($scope1_id, "j")}<p${_attrs(attrs5, "l", $scope1_id, "p")}>${_text_mark($scope1_id, "m", key)} ${_text_mark($scope1_id, "n", name5, 2)}</p>${_el_mark($scope1_id, "l")}`);
+		_script($scope1_id, "a4");
+		_script($scope1_id, "a5");
+		_script($scope1_id, "a6");
+		_script($scope1_id, "a7");
+		_script($scope1_id, "a8");
+		_script($scope1_id, "a9");
+		_scope($scope1_id, {});
+	}, "id", $scope0_id, "b");
+	const { id, ...details } = input.place;
+	const { address: { city, ...address } } = details;
+	_html(`<p${_attrs(address, "c", $scope0_id, "p")}>${_text_mark($scope0_id, "d", city, _write_guard($scope0_reason, 1))}</p>${_el_mark($scope0_id, "c")}`);
+	_for_of(input.codes, ([first, ...others]) => {
+		const $scope2_id = _scope_id();
+		const [second, ...unread] = others;
+		const [third, ...rest] = unread;
+		_html(`<p>${_text_mark($scope2_id, "a", first, $wg__input_codes)} ${_text_mark($scope2_id, "b", third, $wg__input_codes * 2)} ${_text_mark($scope2_id, "c", rest.join(), $wg__input_codes * 2)}</p>`);
+		_write_if($scope0_reason, 2) && _scope($scope2_id, {});
+	}, 0, $scope0_id, "e", $wg__input_codes, $wg__input_codes, 0, 0, 1);
+	const { id: petId, ...petDetails } = input.pet;
+	const { ...petCopy } = petDetails;
+	_html("<p");
+	_attrs_content(petCopy, "f", $scope0_id, "p");
+	const [skipped, ...unreadNames] = input.names;
+	const [next, ...later] = unreadNames;
+	const { id: id3, ...found } = input.users.find(({ id }) => id === "b");
+	const { name: name6, ...attrs6 } = found;
+	_html(`</p>${_el_mark($scope0_id, "f")}<p>${_text_mark($scope0_id, "g", next, $wg__input_names)} ${_text_mark($scope0_id, "h", later.join(), $wg__input_names * 2)}</p><p${_attrs(attrs6, "i", $scope0_id, "p")}>${_text_mark($scope0_id, "j", name6, _write_guard($scope0_reason, 0))}</p>${_el_mark($scope0_id, "i")}`);
+	_script($scope0_id, "a0");
+	_script($scope0_id, "a1");
+	_script($scope0_id, "a2");
+	_script($scope0_id, "a3");
+	_scope($scope0_id, { r: users });
+}, 1);

@@ -116,7 +116,7 @@ export function translateAttrs(
     if (t.isMarkoSpreadAttribute(attr) && attr.extra?.knownSpread) {
       // Analysis reads it prop by prop, so it spreads what those props read.
       const { knownSpread } = attr.extra;
-      if (!knownSpread.canonical.pruned) {
+      if (!knownSpread.pruned) {
         attrProperties.push(
           t.spreadElement(getDeclaredBindingExpression(knownSpread, true)),
         );

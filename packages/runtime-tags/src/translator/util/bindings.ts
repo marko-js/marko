@@ -405,10 +405,19 @@ export function someAlias(
 }
 
 // Whether the binding, or a value it aliases (transitively), passes `test`.
+export function someUpToAliasRoot(
+  binding: Binding | undefined,
+  test: (binding: Binding) => boolean,
+): boolean;
 export function someUpToAliasRoot<A>(
   binding: Binding | undefined,
   test: (binding: Binding, arg: A) => boolean,
   arg: A,
+): boolean;
+export function someUpToAliasRoot<A>(
+  binding: Binding | undefined,
+  test: (binding: Binding, arg: A | undefined) => boolean,
+  arg?: A,
 ): boolean {
   for (let cur: Binding | undefined = binding; cur; cur = cur.aliasOf) {
     if (test(cur, arg)) return true;
@@ -416,19 +425,21 @@ export function someUpToAliasRoot<A>(
   return false;
 }
 
-// The nearest binding declared by name that it is, or is read from.
-function getNearestDeclared(binding: Binding) {
-  for (let cur: Binding | undefined = binding; cur; cur = cur.aliasOf) {
-    if (cur.declared) return cur;
-  }
-}
-
-// The name a pattern declares for a value no declared name reaches.
+// The name a pattern declares for a value no other name reaches, whether its own
+// or one of what holds it.
 export function getDeclaredAlias(binding: Binding) {
   return (
     binding.declaredAlias &&
-    !getNearestDeclared(binding) &&
+    !someUpToAliasRoot(binding, isNamed) &&
     binding.declaredAlias
+  );
+}
+
+function isNamed({ declared, aliasOf, property }: Binding) {
+  const holder = aliasOf?.declaredAlias;
+  return (
+    declared ||
+    (!!holder && !propertiesUtil.has(holder.excludeProperties, property!))
   );
 }
 

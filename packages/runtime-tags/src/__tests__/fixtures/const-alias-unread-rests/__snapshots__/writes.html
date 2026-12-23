@@ -1,0 +1,47 @@
+<button>reverse</button><!--M_$1 a--><!--M_[-->
+<p title=Author>Ann<!--M_$2 b--></p><!--M_$2 a-->
+<p name=Ann>Author<!--M_$2 d--></p><!--M_$2 c-->
+<p title=Author>Ann<!--M_$2 f--></p><!--M_$2 e-->
+<p title=Author>Ann<!--M_$2 h-->
+  <!>2<!--M_$2 i-->
+</p><!--M_$2 g-->
+<p id=a title=Author>Ann<!--M_$2 k--></p><!--M_$2 j-->
+<p title=Author>a<!--M_$2 m-->
+  <!>Ann<!--M_$2 n-->
+</p><!--M_$2 l--><!--M_[2-->
+<p title=Baker>Bob<!--M_$3 b--></p><!--M_$3 a-->
+<p name=Bob>Baker<!--M_$3 d--></p><!--M_$3 c-->
+<p title=Baker>Bob<!--M_$3 f--></p><!--M_$3 e-->
+<p title=Baker>Bob<!--M_$3 h-->
+  <!>2<!--M_$3 i-->
+</p><!--M_$3 g-->
+<p id=b title=Baker>Bob<!--M_$3 k--></p><!--M_$3 j-->
+<p title=Baker>b<!--M_$3 m-->
+  <!>Bob<!--M_$3 n-->
+</p><!--M_$3 l--><!--M_]1 b 3-->
+<p lang=it>Rome</p><!--M_$1 c-->
+<p>a c d,e</p>
+<p title=Dog></p><!--M_$1 f-->
+<p>Bob Cat,Dan</p>
+<p title=Baker>Bob</p><!--M_$1 i-->
+<script>
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.r = [_ => [1, {
+      r: [{
+        id: "a",
+        name: "Ann",
+        title: "Author"
+      }, {
+        id: "b",
+        name: "Bob",
+        title: "Baker"
+      }]
+    }, {
+      M: "a"
+    }, {
+      M: "b"
+    }],
+    "a4 2 a5 2 a6 2 a7 2 a8 2 a9 2 a4 3 a5 3 a6 3 a7 3 a8 3 a9 3 a0 1 a1 1 a2 1 a3 1"
+  ];
+  M.$?.("_")()
+</script>

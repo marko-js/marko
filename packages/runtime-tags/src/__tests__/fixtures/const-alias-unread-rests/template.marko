@@ -1,0 +1,50 @@
+<let/users=input.users/>
+<button onClick() { users = users.toReversed() }>reverse</button>
+<for|user| of=users by="id">
+  <const/{ id, ...details }=user/>
+  <const/{ name, ...attrs }=details/>
+  <p ...attrs>${name}</p>
+  <const/{ title, ...others }=details/>
+  <p ...others>${title}</p>
+
+  <const/{ id: id2, ...rest }=user/>
+  <const/unread=rest/>
+  <const/{ name: name2, ...attrs2 }=unread/>
+  <p ...attrs2>${name2}</p>
+  <const/read=rest/>
+  <const/{ name: name3, ...attrs3 }=read/>
+  <p ...attrs3>${name3} ${Object.keys(read).length}</p>
+
+  <const/{ ...copy }=user/>
+  <const/{ name: name4, ...attrs4 }=copy/>
+  <p ...attrs4>${name4}</p>
+
+  <const/{ id: key, ...info }=user/>
+  <const/{ name: name5, ...attrs5 }=info/>
+  <p ...attrs5>${key} ${name5}</p>
+</for>
+
+<const/place=input.place/>
+<const/{ id, ...details }=place/>
+<const/{ address: { city, ...address } }=details/>
+<p ...address>${city}</p>
+
+<for|[first, ...others]| of=input.codes>
+  <const/[second, ...unread]=others/>
+  <const/[third, ...rest]=unread/>
+  <p>${first} ${third} ${rest.join()}</p>
+</for>
+
+<const/pet=input.pet/>
+<const/{ id: petId, ...petDetails }=pet/>
+<const/{ ...petCopy }=petDetails/>
+<p ...petCopy/>
+
+<const/names=input.names/>
+<const/[skipped, ...unreadNames]=names/>
+<const/[next, ...later]=unreadNames/>
+<p>${next} ${later.join()}</p>
+
+<const/{ id: id3, ...found }=input.users.find(({ id }) => id === "b")/>
+<const/{ name: name6, ...attrs6 }=found/>
+<p ...attrs6>${name6}</p>

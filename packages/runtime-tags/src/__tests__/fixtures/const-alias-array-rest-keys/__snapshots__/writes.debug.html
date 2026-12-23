@@ -1,0 +1,17 @@
+<button>remove</button><!--M_$1 #button/0-->
+<p>Ann<!--M_$1 #text/1-->, then <!>Bob<!--M_$1 #text/2-->, <!>
+      2<!--M_$1 #text/3--> in all</p>
+<p>Cat<!--M_$1 #text/4--></p>
+<p>{"0":"Bob","1":"Cat"}<!--M_$2 #text/0--></p>
+<script>
+  VISITS_RUNTIME("M_", "_", self.M ||= {}, 2);
+  M._.r = [_ => [1, {
+      "BranchScopes:#text/5": _(2),
+      names: ["Ann", "Bob", "Cat"]
+    }, {
+      _: _(1)
+    }],
+    "packages/runtime-tags/src/__tests__/fixtures/const-alias-array-rest-keys/template.marko/effect#0 1"
+  ];
+  M.$?.("_")()
+</script>

@@ -945,7 +945,7 @@ function getKnownSpread(
       return;
     }
   }
-  return binding;
+  return binding.canonical;
 }
 
 // A child reading its params as one value (with a rest, or from a spread

@@ -282,25 +282,9 @@ export function trackVarReferences(
     let target = aliased?.canonical;
     if (target) {
       const { excludeProperties, restOffset } = target;
-      if (isRest(target)) {
-        const rest = target;
+      // An object pattern reads each key of a rest as a member read does.
+      if (isRest(target) && tagVar.type !== "ObjectPattern") {
         target = target.aliasOf;
-        // A pattern picking a key the rest may leave out reads the rest, except of
-        // an attribute tag `<for>` param, whose content cannot declare that rest.
-        if (
-          tagVar.type === "ObjectPattern" &&
-          rest.type !== BindingType.local
-        ) {
-          for (const prop of tagVar.properties) {
-            if (
-              prop.type === "ObjectProperty" &&
-              mayLeaveOut(rest, getPatternKey(tag.scope, prop))
-            ) {
-              target = rest;
-              break;
-            }
-          }
-        }
       }
       // An alias is read as what it aliases, so declares only a pattern holding
       // a rest.
@@ -720,6 +704,10 @@ function createBindingsAndTrackReferences(
         property,
         excludeProperties,
       );
+      if (patternBinding.restOffset !== undefined) {
+        // An array's rest shifts its indices, so its keys are its own.
+        excludeProperties = undefined;
+      }
       const hasRest = lVal.properties.at(-1)?.type === "RestElement";
       // A rest is a new object no read expresses, so its pattern is declared as
       // written, and the parts beside it are read by the names it declares.
@@ -733,7 +721,9 @@ function createBindingsAndTrackReferences(
             type,
             scope,
             section,
-            isRest(patternBinding) ? patternBinding.aliasOf : patternBinding,
+            isRest(patternBinding) && patternBinding.restOffset === undefined
+              ? patternBinding.aliasOf
+              : patternBinding,
             undefined,
             excludeProperties,
             undefined,
@@ -747,13 +737,14 @@ function createBindingsAndTrackReferences(
           }
 
           if (t.isLVal(prop.value)) {
+            const sourceKey = getRestSourceKey(patternBinding, key);
             createBindingsAndTrackReferences(
               prop.value,
               type,
               scope,
               section,
-              patternBinding,
-              key,
+              sourceKey === undefined ? patternBinding : patternBinding.aliasOf,
+              sourceKey ?? key,
               undefined,
               undefined,
               declaresPattern,
@@ -938,17 +929,10 @@ function trackReference(
       break;
     }
 
-    if (isRest(reference)) {
-      if (reference.restOffset !== undefined) {
-        // A shifted array rest only mirrors the source at offset indices;
-        // anything else (length, methods) belongs to the rest array itself.
-        if (isIndexProperty(prop)) {
-          prop = `${+prop + reference.restOffset}`;
-          reference = reference.aliasOf;
-        }
-      } else if (!mayLeaveOut(reference, prop)) {
-        reference = reference.aliasOf;
-      }
+    const sourceKey = getRestSourceKey(reference, prop);
+    if (sourceKey !== undefined) {
+      prop = sourceKey;
+      reference = reference.aliasOf!;
     }
 
     root = root.parentPath as
@@ -966,6 +950,19 @@ function trackReference(
   // name as authored.
   (referencePath.node.extra ??= {}).binding = binding;
   addReadToExpression(root, reference, undefined, isInvokedFunction(root));
+}
+
+// The key that reads a rest's `key` from the value it is taken from, if one does.
+function getRestSourceKey(binding: Binding, key: string) {
+  if (isRest(binding)) {
+    if (binding.restOffset === undefined) {
+      if (!mayLeaveOut(binding, key)) return key;
+    } else if (isIndexProperty(key)) {
+      // A shifted array rest only mirrors the source at offset indices;
+      // anything else (length, methods) belongs to the rest array itself.
+      return `${+key + binding.restOffset}`;
+    }
+  }
 }
 
 // Assigning a member (`obj.x = 1`, `obj.x++`, `delete obj.x`, a destructuring

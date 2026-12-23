@@ -26,13 +26,16 @@ const $item_content4__r = /*@__PURE__*/ _closure_get("r2/17", ($scope) => {
 	$item_content4__r__script($scope);
 }, 0, "__tests__/template.marko/subscribe/r2#7");
 const $item_content4 = /*@__PURE__*/ _content("__tests__/template.marko/content#4", "<p> </p>", " D ", $item_content4__setup);
-const $item_content3 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#3", "<b><!><!></b>", "D%b%"), {
+const $item_content3 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#3", "<b><!><!><!></b>", "D%b%b%"), {
 	first: ($scope) => _text($scope["#text/0"], $scope.first),
-	$temp2_1: ($scope) => _text($scope["#text/1"], $scope.$temp2_1)
+	$temp2_1: ($scope) => _text($scope["#text/1"], $scope.$temp2_1),
+	length: ($scope) => _text($scope["#text/2"], $scope.length)
 });
-const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#2", "<p><!>:<!></p>", "D%c%"), {
+const $item_content2 = /*@__PURE__*/ _content_closures(/*@__PURE__*/ _content("__tests__/template.marko/content#2", "<p><!>:<!></p><p><!>:<!></p>", "D%c%lD%c%"), {
 	id: ($scope) => _text($scope["#text/0"], $scope.id),
-	$temp_extra: ($scope) => _text($scope["#text/1"], $scope.$temp_extra)
+	$temp_extra: ($scope) => _text($scope["#text/1"], $scope.$temp_extra),
+	leftOut: ($scope) => _text($scope["#text/2"], String($scope.leftOut)),
+	extra: ($scope) => _text($scope["#text/3"], $scope.extra)
 });
 const $item_content__for = /*@__PURE__*/ _for_of_unkeyed("#text/0", "<i> </i>", "D ", $for_content__setup);
 const $item_content__setup = ($scope) => $item_content__for($scope, [[0]]);
@@ -41,7 +44,9 @@ const $items2 = /*@__PURE__*/ _let("$items/10", ($scope) => {
 	let $item;
 	forOf($scope.$items, ({ id, ...rest }) => $item = attrTags($item, { content: $item_content2($scope, {
 		id,
-		$temp_extra: rest.extra
+		$temp_extra: rest.extra,
+		leftOut: rest.id,
+		extra: rest.extra
 	}) }));
 	$input_item($scope["#childScope/1"], $item);
 	let $item5;
@@ -62,7 +67,8 @@ function $setup($scope) {
 	let $item2;
 	forOf([["a", "b"], ["c", "d"]], ([first, ...others]) => $item2 = attrTags($item2, { content: $item_content3($scope, {
 		first,
-		$temp2_1: others[0]
+		$temp2_1: others[0],
+		length: others.length
 	}) }));
 	$input_item($scope["#childScope/2"], $item2);
 	$items2($scope, [{
