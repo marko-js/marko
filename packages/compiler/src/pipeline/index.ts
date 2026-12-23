@@ -100,10 +100,16 @@ export function translateFile(
     state.dependencies = new CompileDependencies(
       sourceFile[compile].dependencies,
     );
+    setFileInternal(file);
     const { metadata } = file;
     const source = sourceFile.metadata.marko;
     metadata.marko =
       legacy?.createOutputMeta(source) ?? createOutputMeta(source);
+    metadata.marko.deps = source.deps.map((dep) =>
+      typeof dep === "object" && typeof dep.code === "function"
+        ? { ...dep, code: dep.code({ modules: markoOpts.modules! }) }
+        : dep,
+    );
 
     if (!isTranslatedOutput(markoOpts.output)) return state;
 
@@ -117,7 +123,6 @@ export function translateFile(
       return state;
     }
 
-    setFileInternal(file);
     const kind = getEntryKind(markoOpts);
     if (kind) {
       if (markoOpts.entry && !markoOpts.linkAssets) {
@@ -482,7 +487,7 @@ function createOutputMeta(
     api,
     component,
     tags: source.tags?.slice(),
-    deps: source.deps.slice(),
+    deps: source.deps,
     diagnostics: source.diagnostics.slice(),
     watchFiles: [],
   };

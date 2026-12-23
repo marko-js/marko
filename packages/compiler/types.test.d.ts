@@ -33,6 +33,16 @@ type Expect<T extends true> = T;
 
 export type CompileResultTests = [
   Expect<Equal<CompileResult["code"], string>>,
+  // Only a tag library's own `deps` can have a function.
+  Expect<
+    Equal<
+      Extract<
+        CompileResult["meta"]["deps"][number],
+        { virtualPath: string }
+      >["code"],
+      string
+    >
+  >,
   Expect<Equal<CompileResult["ast"], types.File | null>>,
   Expect<Equal<CompileResult["map"], SourceMap | null>>,
   Expect<Equal<CompileResult<{ code: false }>["code"], null>>,

@@ -48,7 +48,7 @@ interface BabelResult {
   ast: CompileResult["ast"];
   map: CompileResult["map"];
   code: string | null;
-  metadata: { marko: MarkoMeta };
+  metadata: { marko: CompileResult["meta"] };
 }
 
 const hasBabel = !!(
