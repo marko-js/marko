@@ -12,9 +12,9 @@ interface Dep {
   [x: string]: unknown;
 }
 
-interface VirtualDep {
+interface VirtualDep<Code = string> {
   type: string;
-  code: string;
+  code: Code;
   virtualPath: string;
   startPos?: number;
   endPos?: number;
@@ -26,7 +26,12 @@ export interface MarkoMeta {
   component?: string;
   watchFiles: string[];
   tags?: string[];
-  deps: Array<string | Dep | VirtualDep>;
+  /** Before translation, `code` can be a function that returns it for each output. */
+  deps: Array<
+    | string
+    | Dep
+    | VirtualDep<string | ((output: { modules: "esm" | "cjs" }) => string)>
+  >;
   /** The templates whose analysis this compile read for its output: a template's own
    * loads, or every template a page entry reaches. Its output also follows what those
    * read, so a bundler plugin recompiles each template an edit reaches through these. */
@@ -53,7 +58,7 @@ export interface CompileResult<C extends Config = Config> {
       : C extends { sourceMaps: false | "inline" }
         ? null
         : SourceMap | null;
-  meta: MarkoMeta;
+  meta: Omit<MarkoMeta, "deps"> & { deps: Array<string | Dep | VirtualDep> };
 }
 
 export const version: string;

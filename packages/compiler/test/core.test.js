@@ -2933,6 +2933,70 @@ describe("compiler/core", () => {
       assert.equal("analyzedTags" in result, false);
     });
 
+    it("asks a tag hook's script for the module format of each output", () => {
+      write({
+        "marko.json":
+          '{"<scripted>":{"migrate":"./migrate.js"},"<read-late>":{"migrate":"./getter.js"}}',
+        // Reads the output being generated itself, as marko-widgets does.
+        "getter.js": `const { getFile } = require(${JSON.stringify(classRequire.resolve("@marko/compiler/babel-utils"))});
+        module.exports = (tag) => {
+          tag.hub.file.metadata.marko.deps.push({
+            type: "js",
+            virtualPath: "./late.marko.init.js",
+            get code() {
+              return getFile().markoOpts.modules === "cjs"
+                ? 'require("./init")'
+                : 'import "./init"';
+            },
+          });
+          tag.remove();
+        };`,
+        "late.marko": "<read-late/>\n<div/>",
+        "migrate.js": `module.exports = (tag) => {
+          const { file } = tag.hub;
+          file.metadata.marko.deps.push({
+            type: "js",
+            virtualPath: "./" + file.opts.filename.split(/[\\\\/]/).pop() + ".init.js",
+            code: ({ modules }) =>
+              modules === "cjs" ? 'require("./init")' : 'import "./init"',
+          });
+          tag.remove();
+        };`,
+        "components/child.marko": "<scripted/>\n<div/>",
+        "page.marko": "<scripted/>\n<child/>",
+      });
+      const page = path.join(tmp, "page.marko");
+      // Every output shares one analysis.
+      const compiler = new Compiler({ root: tmp, translator: classTranslator });
+      for (const [modules, expected] of [
+        ["cjs", 'require("./init")'],
+        ["esm", 'import "./init"'],
+      ]) {
+        assert.deepEqual(
+          compiler
+            .compileSync(page, { entry: "client", modules })
+            .files.map((file) => file.code),
+          [expected, expected],
+        );
+        for (const target of [{ output: "dom" }, { entry: "client" }]) {
+          for (const { code } of compiler.compileSync("late.marko", {
+            ...target,
+            modules,
+          }).files) {
+            assert.equal(code, expected);
+          }
+        }
+        const { meta } = legacy(fs.readFileSync(page, "utf8"), page, {
+          translator: classTranslator,
+          modules,
+        });
+        assert.deepEqual(
+          meta.deps.map((dep) => dep.code),
+          [expected],
+        );
+      }
+    });
+
     it("returns warnings alongside the generated code", () => {
       const source = '<div id="first" id="last"/>';
       const { code, diagnostics } = new Compiler({ translator }).compileSync(

@@ -231,10 +231,14 @@ function visitTemplate(entryFile, file, request, visitChild) {
 }
 
 // A dependency `file` holds inline (a `style {}` block's css) as the file it extracts.
-function toVirtualFile(file, dep, sourceMaps) {
+function toVirtualFile(file, dep, { markoOpts, opts: { sourceMaps } }) {
   const { virtualPath } = dep;
   let { code } = dep;
   let map;
+
+  if (typeof code === "function") {
+    code = dep.code({ modules: markoOpts.modules });
+  }
 
   if (sourceMaps && dep.startPos !== undefined) {
     map = new MagicString(file.code, { filename: file.filename })
@@ -262,7 +266,7 @@ function addBrowserImports(seenImports, lassoDeps, body, file, entryFile) {
     if (typeof dep !== "string") {
       dep = entryFile.markoOpts.resolveVirtualDependency(
         filename,
-        toVirtualFile(file, dep, entryFile.opts.sourceMaps),
+        toVirtualFile(file, dep, entryFile),
       );
 
       if (!dep) {
