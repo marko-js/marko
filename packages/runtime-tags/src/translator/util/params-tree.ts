@@ -153,18 +153,18 @@ export function getSettledParamsTree(
 }
 
 // The params tree at `name`: `true` when the prop is read only whole or through
-// a rest, `undefined` when it is not read.
+// a rest, `undefined` when it is not read or the rest leaves it out.
 export function getParamsTreeAt(
   paramsTree: ParamsTree | true,
   name: string,
 ): ParamsTree | true | undefined {
   return paramsTree === true
     ? true
-    : paramsTree.properties
-      ? paramsTree.properties[name] ||
-        (paramsTree.rest ? getParamsTreeAt(paramsTree.rest, name) : undefined)
-      : propertiesUtil.has(paramsTree.binding.excludeProperties, name)
-        ? undefined
+    : propertiesUtil.has(paramsTree.binding.excludeProperties, name)
+      ? undefined
+      : paramsTree.properties
+        ? paramsTree.properties[name] ||
+          (paramsTree.rest ? getParamsTreeAt(paramsTree.rest, name) : undefined)
         : true;
 }
 
@@ -172,7 +172,9 @@ export function getAllKnownPropertyNames(paramsTree: ParamsTree) {
   const keys = new Set<string>();
   // Intentionally shallow: own prop names plus the immediate `rest`'s.
   for (const key in paramsTree.properties) keys.add(key);
-  for (const key in paramsTree.rest?.properties) keys.add(key);
+  for (const key in paramsTree.rest?.properties) {
+    if (getParamsTreeAt(paramsTree.rest!, key)) keys.add(key);
+  }
   return keys;
 }
 

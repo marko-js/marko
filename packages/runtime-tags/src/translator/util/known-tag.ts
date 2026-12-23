@@ -908,6 +908,14 @@ function analyzeAttrs(
     }
   }
 
+  for (const name in paramsTree.rest?.properties) {
+    if (!getParamsTreeAt(paramsTree.rest!, name)) {
+      // A key the rest leaves out is applied with no value in setup.
+      addSetupWork(section);
+      break;
+    }
+  }
+
   dropNodes(dropReferenceNodes);
 
   return inputExpr;
