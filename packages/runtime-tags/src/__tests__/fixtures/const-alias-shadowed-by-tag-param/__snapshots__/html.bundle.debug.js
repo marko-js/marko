@@ -1,11 +1,10 @@
 // template.marko
-var template_default = _template("__tests__/template.marko", (input) => {
-	const $scope0_reason = _scope_reason(), $wg__input_value = _write_guard($scope0_reason, 0);
+var template_default = _template("__tests__/template.marko", ($input) => {
+	const $scope0_reason = _scope_reason(), $wg__$input_value = _write_guard($scope0_reason, 0);
 	const $scope0_id = _scope_id();
-	const { value } = input;
 	_for_of([1, 2], (input) => {
 		const $scope1_id = _scope_id();
-		_html(`<span>${_text_mark($scope1_id, "#text/0", value, $wg__input_value)}-${_escape(input)}</span>`);
+		_html(`<span>${_text_mark($scope1_id, "#text/0", $input.value, $wg__$input_value)}-${_escape(input)}</span>`);
 		_write_if($scope0_reason, 0) && _scope($scope1_id, { _: _scope_with_id($scope0_id) }, "__tests__/template.marko", "2:2");
-	}, 0, $scope0_id, "#text/0", $wg__input_value, 0, 0, 0, 1);
+	}, 0, $scope0_id, "#text/0", $wg__$input_value, 0, 0, 0, 1);
 }, 1);

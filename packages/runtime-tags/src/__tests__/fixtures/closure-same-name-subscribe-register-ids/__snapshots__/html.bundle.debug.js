@@ -12,10 +12,9 @@ var wrap_default = _template("__tests__/tags/wrap.marko", (input) => {
 var template_default = _template("__tests__/template.marko", (input) => {
 	_scope_reason();
 	const $scope0_id = _scope_id();
-	const $x__closures = new Set();
-	let x = 1;
-	const z = x;
-	_html(`<button class=x>${_text_mark($scope0_id, "#text/1", x)}</button>${_el_mark($scope0_id, "#button/0")}`);
+	const $x2__closures = new Set();
+	let $x = 1;
+	_html(`<button class=x>${_text_mark($scope0_id, "#text/1", $x)}</button>${_el_mark($scope0_id, "#button/0")}`);
 	wrap_default({ content: _content("__tests__/template.marko/content#1", () => {
 		_scope_reason();
 		const $scope1_id = _scope_id();
@@ -27,8 +26,8 @@ var template_default = _template("__tests__/template.marko", (input) => {
 			const $scope2_id = _scope_id();
 			_await($scope2_id, "#text/0", resolveAfter(1, 1), (v) => {
 				const $scope3_id = _scope_id();
-				_html(`<i>${_text_mark($scope3_id, "#text/0", z)}</i><b>${_text_mark($scope3_id, "#text/1", x)}</b>`);
-				_subscribe($wrap_content__x__closures, _subscribe($x__closures, _scope($scope3_id, {}, "__tests__/template.marko", "11:6"), "__tests__/template.marko/subscribe/x#3"), "__tests__/template.marko/subscribe/x#4");
+				_html(`<i>${_text_mark($scope3_id, "#text/0", $x)}</i><b>${_text_mark($scope3_id, "#text/1", x)}</b>`);
+				_subscribe($wrap_content__x__closures, _subscribe($x2__closures, _scope($scope3_id, {}, "__tests__/template.marko", "11:6"), "__tests__/template.marko/subscribe/x#3"), "__tests__/template.marko/subscribe/x#4");
 			});
 			_scope($scope2_id, { _: _scope_with_id($scope1_id) }, "__tests__/template.marko", "9:4");
 		}, () => {
@@ -54,7 +53,7 @@ var template_default = _template("__tests__/template.marko", (input) => {
 	}, $scope0_id) });
 	_script($scope0_id, "__tests__/template.marko/effect#0");
 	_scope($scope0_id, {
-		x,
-		"ClosureScopes:x/4": $x__closures
-	}, "__tests__/template.marko", 0, { x: "3:6" });
+		$x,
+		"ClosureScopes:$x/4": $x2__closures
+	}, "__tests__/template.marko", 0, { $x: "3:6" });
 }, 1);

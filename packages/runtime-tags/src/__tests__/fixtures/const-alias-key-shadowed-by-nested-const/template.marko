@@ -1,0 +1,9 @@
+<for|user| of=input.users>
+  <const/{ name, ...attrs }=user/>
+  <p ...attrs>${name}</p>
+  <if=user.friend>
+    <const/name=user.friend/>
+    <const/self=user/>
+    <p>${name} knows ${self.name}</p>
+  </if>
+</for>

@@ -1,0 +1,10 @@
+<let/open=true/>
+<button onClick() { open = !open }>Toggle</button>
+<const/link=input.home/>
+<for|page| of=input.pages>
+  <if=open>
+    <const/{ label, ...link }=page/>
+    <a ...link>${label}</a>
+  </if>
+  <a href=link.href>Home</a>
+</for>

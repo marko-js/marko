@@ -10,13 +10,13 @@ import {
   bindingUtil,
   createBinding,
   ensurePropertyAlias,
+  getAliasRoot,
   isRest,
   isIndexProperty,
   mayLeaveOut,
   isOwnBinding,
   propertiesUtil,
   reserveId,
-  getNearestDeclared,
 } from "./bindings";
 import { forEachIdentifierPath } from "./for-each-identifier";
 import { generateUid } from "./generate-uid";
@@ -451,14 +451,18 @@ function trackReferencesForBinding(babelBinding: t.Binding, binding: Binding) {
     const markoRoot = getMarkoRoot(ref);
     assertReferencedInRender(ref, ref.node.name, markoRoot);
     const refSection = ensureSection(ref);
-    // HTML writes a read of an undeclared binding through what it reads from,
-    // so where that name is hidden the binding is declared and read by its own.
-    if (!binding.declared && !isRest(binding)) {
-      const root = getNearestDeclared(binding);
-      binding.declared =
-        !!root &&
-        ref.scope.getBinding(root.name) !==
-          babelBinding.scope.getBinding(root.name);
+    // A read may be written by another name for what it reads, which takes a
+    // unique one where the template reuses it.
+    for (let { scope } = ref; scope.parent; scope = scope.parent) {
+      for (const name in scope.bindings) {
+        const outer = scope.parent.getBinding(name)?.identifier.extra?.binding;
+        if (
+          outer?.name === name &&
+          getAliasRoot(outer) === getAliasRoot(binding)
+        ) {
+          outer.name = generateUid(name);
+        }
+      }
     }
     // A tag's name, arguments and attributes evaluate before it sets its variable,
     // as do its attribute tags' and those of the control flow holding them.
@@ -700,6 +704,11 @@ function createBindingsAndTrackReferences(
         lVal.name,
       ));
       trackReferencesForBinding(scope.getBinding(lVal.name)!, binding);
+      // The section owning its value may declare it, where a name the template
+      // uses takes a unique one.
+      if (binding.section !== section && scope.parent.hasBinding(lVal.name)) {
+        binding.name = generateUid(lVal.name);
+      }
       break;
     }
     case "ObjectPattern": {

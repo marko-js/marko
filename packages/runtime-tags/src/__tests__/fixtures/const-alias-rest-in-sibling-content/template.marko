@@ -1,0 +1,18 @@
+<for|user| of=input.users>
+  <let/editing=true/>
+  <button onClick() { editing = !editing }>toggle</button>
+  <if=editing>
+    <input value=user.name>
+  </if>
+  <else>
+    <const/{ name, ...attrs }=user/>
+    <p ...attrs>${name}</p>
+  </else>
+  <define/Card>
+    <const/{ name, ...cardAttrs }=user/>
+    <b ...cardAttrs>${name}</b>
+  </define>
+  <if=editing>
+    <Card/>
+  </if>
+</for>
