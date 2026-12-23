@@ -33,6 +33,7 @@ _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _comp
 	out.w("</title>");
 	(0, import_load_tag.flushHead)(out);
 	out.w("</head>");
+	(0, import_load_tag.flushHead)(out);
 	out.w("<body>");
 	(0, import_render_tag.default)(_marko_load_Child, { "value": input.value }, out, _componentDef, "4");
 	(0, import_render_tag.default)(import_init_components_tag.default, {}, out, _componentDef, "5");

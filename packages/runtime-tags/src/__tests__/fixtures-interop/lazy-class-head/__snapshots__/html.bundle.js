@@ -22,7 +22,9 @@ const _marko_load_Child = (0, import_load_tag.withLoadAssets)("a", () => _marko_
 _marko_template._ = (0, import_html.f)(function(input, out, _componentDef, _component, state, $global) {
 	out.w("<!DOCTYPE html><html><head><title>Head Flush Test</title>");
 	(0, import_load_tag.flushHead)(out);
-	out.w("</head><body>");
+	out.w("</head>");
+	(0, import_load_tag.flushHead)(out);
+	out.w("<body>");
 	(0, import_render_tag.default)(_marko_load_Child, { "value": input.value }, out, _componentDef, "4");
 	(0, import_render_tag.default)(import_init_components_tag.default, {}, out, _componentDef, "5");
 	(0, import_render_tag.default)(import_init_components_tag.default, {}, out, _componentDef, "6");

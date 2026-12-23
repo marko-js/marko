@@ -1,12 +1,12 @@
 import {
   getTagDef,
   importDefault,
-  importNamed,
   normalizeTemplateString,
 } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
 import SELF_CLOSING from "self-closing-tags";
 
+import flushHead from "../../util/flush-head";
 import { getClassState } from "../../util/get-component-files";
 import write from "../../util/html-out-write";
 import { hasUserKey } from "../../util/key-manager";
@@ -135,7 +135,9 @@ export default function (path, isNullable) {
     }
   }
 
-  const isEmpty = isSelfClosing || !body.length;
+  const { linkAssets } = file.markoOpts;
+  const isAssetHead = linkAssets && t.isStringLiteral(name, { value: "head" });
+  const isEmpty = isSelfClosing || !(body.length || isAssetHead);
   let writeStartNode = normalizeTemplateString`<${name}${dataMarko}${translatedAttrs}${openTagEnding}`;
 
   writeStartNode = withPreviousLocation(
@@ -215,24 +217,11 @@ export default function (path, isNullable) {
     }
   }
 
-  if (
-    t.isStringLiteral(name) &&
-    name.value === "head" &&
-    file.markoOpts.linkAssets
-  ) {
-    nodes.push(
-      t.expressionStatement(
-        t.callExpression(
-          importNamed(
-            file,
-            "marko/src/runtime/helpers/load-tag.js",
-            "flushHead",
-            "marko_flush_head",
-          ),
-          [t.identifier("out")],
-        ),
-      ),
-    );
+  if (isAssetHead) {
+    nodes.push(flushHead(file));
+  } else if (linkAssets && t.isStringLiteral(name, { value: "body" })) {
+    // Browsers move these into the head, which may have been left out.
+    nodes.unshift(flushHead(file));
   }
 
   nodes.push(writeEndNode);
