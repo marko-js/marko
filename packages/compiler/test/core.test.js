@@ -3619,6 +3619,34 @@ describe("compiler/core", () => {
       }
     });
 
+    it("reports a Class API template's component modules as side-effect imports in browser output", () => {
+      write({
+        "split/index.marko": "<div onClick('go')>x</div>\n",
+        "split/component-browser.js": "export default { go() {} };\n",
+        "stateful/index.marko": "<div>x</div>\n",
+        "stateful/component.js": "export default { onMount() {} };\n",
+        "implicit/index.marko": "<div onClick('go')>x</div>\n",
+      });
+      const marko = new Compiler({
+        translator: createRequire(import.meta.url)("marko/translator"),
+        root: tmp,
+      });
+      for (const [template, request] of [
+        ["split/index.marko", "./component-browser.js"],
+        ["stateful/index.marko", "./component.js"],
+        ["implicit/index.marko"],
+      ]) {
+        assert.deepEqual(
+          marko.compileSync(template, { output: "dom" }).sideEffectImports,
+          request ? [request] : [],
+        );
+        assert.deepEqual(
+          marko.compileSync(template, { output: "html" }).sideEffectImports,
+          [],
+        );
+      }
+    });
+
     it("compiles a Class API client entry to its imports and the call initializing them", async () => {
       write({
         "components/x/index.marko": "<div onClick('go')>x</div>\n",
@@ -3634,7 +3662,9 @@ describe("compiler/core", () => {
         { entry: "client" },
       );
       assert.deepEqual(files, []);
-      assert.deepEqual(sideEffectImports, []);
+      assert.deepEqual(sideEffectImports, [
+        "./components/x/component-browser.js",
+      ]);
       assert.match(
         code,
         /import component_0 from "\.\/components\/x\/component-browser\.js"/,

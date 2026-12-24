@@ -205,9 +205,10 @@ export const entryBuilder = {
       const splitComponentId = t.identifier(
         `component_${state.splitComponentIndex++}`,
       );
-      const splitComponentImport = importPath(
-        resolveEntryImport(file, fileMeta.component),
-      );
+      const request = resolveEntryImport(file, fileMeta.component);
+      // Imported bare too, so bundlers keep the effects of what it imports.
+      addImport(imports, body, request);
+      const splitComponentImport = importPath(request);
       splitComponentImport.specifiers.push(
         t.importDefaultSpecifier(splitComponentId),
       );

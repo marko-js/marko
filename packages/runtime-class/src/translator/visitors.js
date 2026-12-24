@@ -332,6 +332,19 @@ export const translate = {
       const { componentFile, componentBrowserFile } = state.componentFiles;
       const isHTML = markoOpts.output === "html";
 
+      if (!isHTML) {
+        // Imported bare too, so bundlers keep the effects of what they import.
+        if (componentFile) {
+          importSideEffects(path, resolveRelativePath(file, componentFile));
+        }
+        if (componentBrowserFile && !state.implicitSplitComponent) {
+          importSideEffects(
+            path,
+            resolveRelativePath(file, componentBrowserFile),
+          );
+        }
+      }
+
       const renderBlock = file._renderBlock;
       const componentClass =
         (componentFile &&
@@ -653,4 +666,12 @@ function resolveRelativeTagEntry(file, tagDef) {
   // TODO: support transform and other entries.
   const entry = tagDef.template || tagDef.renderer;
   return entry && resolveRelativePath(file, entry, tagDef);
+}
+
+// Kept apart from the import helpers' declarations, which gain specifiers.
+function importSideEffects(program, request) {
+  program.pushContainer(
+    "body",
+    t.importDeclaration([], t.stringLiteral(request)),
+  );
 }

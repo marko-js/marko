@@ -4,6 +4,7 @@ const _marko_componentType = "qSkLj9X",
 export default _marko_template;
 import _marko_constElement from "marko/dist/runtime/vdom/helpers/const-element.js";
 const _marko_node = _marko_constElement("div", null, 0);
+import "./template.component.js";
 import _marko_component from "./template.component.js";
 import { f as _marko_renderer } from "marko/dist/runtime/vdom/index.js";
 import { r as _marko_registerComponent } from "marko/dist/runtime/components/registry.js";

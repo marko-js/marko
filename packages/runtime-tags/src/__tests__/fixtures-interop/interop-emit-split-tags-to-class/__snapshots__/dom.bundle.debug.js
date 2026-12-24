@@ -7,7 +7,6 @@ import_components.register("__tests__/components/split-button/index.marko", comp
 var v_template_marko_hydrate_5_default = () => (0, import_components.init)();
 
 // components/split-button/component-browser.js
-var import_registry = require_registry();
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 var import_vdom = require_vdom();
 var component_browser_default = class {
@@ -17,6 +16,7 @@ var component_browser_default = class {
 };
 
 // components/split-button/index.marko
+var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "__tests__/components/split-button/index.marko";
 const _marko_template = import_vdom.t(_marko_componentType);

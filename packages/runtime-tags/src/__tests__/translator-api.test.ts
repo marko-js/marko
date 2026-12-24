@@ -606,7 +606,7 @@ describe("runtime-tags/translator-api", () => {
         return dep.virtualPath;
       });
       assert.equal(
-        classEntry.match(/"\.\/lib\/x\/component-browser\.js"/g)?.length,
+        classEntry.match(/ from "\.\/lib\/x\/component-browser\.js"/g)?.length,
         1,
         classEntry,
       );

@@ -42,7 +42,6 @@ const $input_onPing = /*@__PURE__*/ _const("input_onPing");
 var tags_pinger_default = /*@__PURE__*/ _template("__tests__/components/tags-pinger.marko", $template, $walks, $setup, $input);
 
 // components/class-host/component-browser.js
-var import_registry = require_registry();
 var import_dynamic_tag = /* @__PURE__ */ __toESM(require_dynamic_tag());
 var component_browser_default = class {
 	handlePing(count) {
@@ -51,6 +50,7 @@ var component_browser_default = class {
 };
 
 // components/class-host/index.marko
+var import_registry = require_registry();
 var import_defineComponent = /* @__PURE__ */ __toESM(require_defineComponent());
 const _marko_componentType = "__tests__/components/class-host/index.marko";
 const _marko_template = import_vdom.t(_marko_componentType);
