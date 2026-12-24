@@ -1,0 +1,7 @@
+static const sizes = ["S", "M"];
+<let/items=input.items/>
+<button onClick() { items = items.toReversed() }>Reverse</button>
+<for|item| of=items by="name">
+  <const/price="$" + item.price/>
+  <p>${sizes.map((item) => item + " " + price).join(", ")}</p>
+</for>

@@ -45,6 +45,7 @@ import {
   isPureExpr,
   isRegisteredFnExtra,
   isScopeBoundFn,
+  type Read,
   type RegisteredFnExtra,
 } from "./references";
 import {
@@ -358,6 +359,7 @@ export function getSignal(
             !member.aliases &&
             !member.propertyAliases &&
             member.reads?.size === 1 &&
+            isComputedOnce(member) &&
             !getWriteReason(member) &&
             sourceSignal.values.find((v) => v.signal === memberSignal);
           if (inline) {
@@ -660,6 +662,20 @@ function pushSignalCall(
   return true;
 }
 
+// Whether a value written in place in the one expression reading it is computed
+// once: a function may run again, and a second read repeats what isn't pure.
+function isComputedOnce({ reads, derivedFrom }: Binding) {
+  const [read] = reads!.values();
+  return (
+    !some(read, isReadInFn) &&
+    (!Array.isArray(read) || every(derivedFrom || undefined, isPureExpr))
+  );
+}
+
+function isReadInFn(read: Read) {
+  return read.fnRoot !== undefined;
+}
+
 // A derived value or property alias read once has one caller, the signal
 // computing it, so its read runs there with its value in place.
 function isInlinedValue(signal: Signal) {
@@ -677,6 +693,7 @@ function isInlinedValue(signal: Signal) {
     (binding.property === undefined &&
       (binding.type !== BindingType.derived ||
         binding.aliasOf ||
+        !isComputedOnce(binding) ||
         // Moved into its read, it must not depend on running first.
         !every(binding.derivedFrom || undefined, isPureExpr)))
   ) {
