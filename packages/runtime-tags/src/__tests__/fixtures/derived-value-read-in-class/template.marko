@@ -1,0 +1,5 @@
+static const sizes = { s: "Small", l: "Large" };
+<let/size="s"/>
+<const/label=sizes[size]/>
+<button onClick() { size = "l" }>Grow</button>
+<p>${new (class { describe(sizes) { return label + sizes } })().describe("!")}</p>

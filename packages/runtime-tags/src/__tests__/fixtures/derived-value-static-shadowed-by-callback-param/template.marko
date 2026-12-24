@@ -1,0 +1,5 @@
+static const sizes = { s: "Small", l: "Large" };
+<let/size="s"/>
+<const/label=sizes[size]/>
+<button onClick() { size = "l" }>Grow</button>
+<p>${["Small", "Large"].map((sizes) => sizes === label ? `[${sizes}]` : sizes).join(" ")}</p>

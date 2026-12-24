@@ -21,7 +21,13 @@ import {
 import { forEachIdentifierPath } from "./for-each-identifier";
 import { generateUid } from "./generate-uid";
 import { getAttributeTagParent } from "./get-parent-tag";
-import { getExprRoot, getFnParent, getFnRoot, getMarkoRoot } from "./get-root";
+import {
+  getExprRoot,
+  getFnParent,
+  getFnRoot,
+  getMarkoRoot,
+  isMarkoRoot,
+} from "./get-root";
 import { isEventOrChangeHandler } from "./is-event-or-change-handler";
 import isInvokedFunction from "./is-invoked-function";
 import isStatic from "./is-static";
@@ -63,8 +69,9 @@ export interface Read {
   /** The other side's extra, when an `===` or `!==` compares it with another value. */
   comparedTo: t.NodeExtra | undefined;
   deferred: boolean;
-  /** The outermost function holding it; none when that escapes into a call. */
-  fnRoot: ReferencedFunctionExtra | undefined;
+  /** The outermost function holding it; `null` when that escapes into a call, or
+   * in a class, either of which may run it more than once. */
+  fnRoot: ReferencedFunctionExtra | null | undefined;
 }
 
 export interface ResolvedRead {
@@ -1308,6 +1315,8 @@ function addReadToExpression(
     fnExtra.section = section;
     fnExtra.exprRoot = rootExtra;
     read.fnRoot = fnExtra;
+  } else if (root.scope.parent && !isMarkoRoot(root.scope.path)) {
+    read.fnRoot = null;
   }
 }
 

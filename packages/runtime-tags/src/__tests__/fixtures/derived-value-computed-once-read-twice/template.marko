@@ -1,0 +1,6 @@
+static let ids = 0;
+static const createId = (name) => `${name}-${++ids}`;
+<let/name="a"/>
+<const/id=createId(name)/>
+<button onClick() { name = "b" }>Rename</button>
+<p>${name}: ${name && new Set([id, id]).size} id</p>
