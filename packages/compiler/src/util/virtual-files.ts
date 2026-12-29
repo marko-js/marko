@@ -109,14 +109,16 @@ export function resolveVirtualProgram(
   return request;
 }
 
-// The requests imported for their effects alone, which a tree-shaking build keeps.
+// The requests a tree-shaking build keeps the effects of: those imported for
+// their effects alone, and those a translator flags with `extra.sideEffects`.
 export function getSideEffectImports(program: t.Program) {
   let imports: string[] | undefined;
   for (const node of program.body) {
     if (
       (node.type === "ImportDeclaration" ||
         (node.type === "ExportNamedDeclaration" && node.source)) &&
-      !node.specifiers.length
+      (!node.specifiers.length ||
+        (node.extra as { sideEffects?: boolean } | undefined)?.sideEffects)
     ) {
       (imports ||= []).push(node.source!.value);
     }
