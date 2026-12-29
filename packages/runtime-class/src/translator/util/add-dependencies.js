@@ -208,6 +208,8 @@ export const entryBuilder = {
       const splitComponentImport = importPath(
         resolveEntryImport(file, fileMeta.component),
       );
+      // Flagged so the compile result lists it in `sideEffectImports`.
+      splitComponentImport.extra = { sideEffects: true };
       splitComponentImport.specifiers.push(
         t.importDefaultSpecifier(splitComponentId),
       );

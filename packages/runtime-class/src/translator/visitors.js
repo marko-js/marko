@@ -596,6 +596,19 @@ export const translate = {
         );
       }
 
+      if (!isHTML) {
+        // Component modules keep the effects of their own imports in the browser.
+        if (componentFile) {
+          keepImportEffects(path, resolveRelativePath(file, componentFile));
+        }
+        if (componentBrowserFile && !state.implicitSplitComponent) {
+          keepImportEffects(
+            path,
+            resolveRelativePath(file, componentBrowserFile),
+          );
+        }
+      }
+
       optimizeHTMLWrites(path);
     },
   },
@@ -653,4 +666,14 @@ function resolveRelativeTagEntry(file, tagDef) {
   // TODO: support transform and other entries.
   const entry = tagDef.template || tagDef.renderer;
   return entry && resolveRelativePath(file, entry, tagDef);
+}
+
+// Flags the import so the compile result lists it in `sideEffectImports`.
+function keepImportEffects(program, request) {
+  for (const node of program.node.body) {
+    if (node.type === "ImportDeclaration" && node.source.value === request) {
+      (node.extra ??= {}).sideEffects = true;
+      return;
+    }
+  }
 }
