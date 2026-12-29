@@ -4086,6 +4086,7 @@ describe("compiler/core", () => {
         opts.filenameRelative,
         path.relative(process.cwd(), filename),
       );
+      assert.equal(opts.sourceFileName, path.basename(filename));
       assert.equal(opts.plugins, undefined);
       assert.equal(opts.presets, undefined);
     });

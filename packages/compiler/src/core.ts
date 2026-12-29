@@ -828,6 +828,8 @@ function createFileOptions(
     filenameRelative: config.optimize
       ? undefined
       : path.relative(cwd, filename),
+    // Read by tag transformers, such as `@marko-tags/context`'s.
+    sourceFileName: path.basename(filename),
     sourceMaps: config.sourceMaps,
     parserOpts,
   };
