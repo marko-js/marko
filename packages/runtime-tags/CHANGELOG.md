@@ -1,5 +1,21 @@
 # @marko/runtime-tags
 
+## 6.6.2
+
+### Patch Changes
+
+- [#4871](https://github.com/marko-js/marko/pull/4871) [`b41725a`](https://github.com/marko-js/marko/commit/b41725ad75e6bdc11ad634bf3356459cbe2e7a57) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Render a template on the server when a rest variable, including one inside a nested pattern, is only destructured or aliased.
+
+- [#4873](https://github.com/marko-js/marko/pull/4873) [`10a4fbb`](https://github.com/marko-js/marko/commit/10a4fbb11117386c9008a9ce7ddca2a33d97d19c) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Compute a value outside a callback that reads it, so it runs once per update in the browser and keeps reading the names it was written with.
+
+- [#4871](https://github.com/marko-js/marko/pull/4871) [`b41725a`](https://github.com/marko-js/marko/commit/b41725ad75e6bdc11ad634bf3356459cbe2e7a57) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Destructuring an array's rest with an object pattern, such as `{ length, ...rest }`, reads the remaining items.
+
+- [#4870](https://github.com/marko-js/marko/pull/4870) [`65c1bc0`](https://github.com/marko-js/marko/commit/65c1bc0620597827e12cfaa7bee28ba58dd727dd) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Compile a template that gives content to an attribute tag which a `<define>` names but never reads.
+
+- [#4870](https://github.com/marko-js/marko/pull/4870) [`65c1bc0`](https://github.com/marko-js/marko/commit/65c1bc0620597827e12cfaa7bee28ba58dd727dd) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Compile a template that reads an attribute from a rest that leaves it out, such as `<tile ...rest/>` after `<const/{ name, ...rest }=input/>` where the tile reads `name`, and keep that attribute `undefined` in the browser.
+- Updated dependencies [[`c4b1b79`](https://github.com/marko-js/marko/commit/c4b1b79e4071a46e141166ad0c8d7ce331cbab3a), [`91fd9c5`](https://github.com/marko-js/marko/commit/91fd9c51c3b8ad3b171dcb413d79c54daae66fa5)]:
+  - @marko/compiler@5.47.1
+
 ## 6.6.1
 
 ### Patch Changes

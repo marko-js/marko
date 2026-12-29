@@ -1,5 +1,13 @@
 # Change Log
 
+## 5.47.1
+
+### Patch Changes
+
+- [#4874](https://github.com/marko-js/marko/pull/4874) [`c4b1b79`](https://github.com/marko-js/marko/commit/c4b1b79e4071a46e141166ad0c8d7ce331cbab3a) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Set `file.opts.sourceFileName` for a tag's transformer again. Without it, templates using `<context>` from `@marko-tags/context` failed to compile.
+
+- [#4865](https://github.com/marko-js/marko/pull/4865) [`91fd9c5`](https://github.com/marko-js/marko/commit/91fd9c51c3b8ad3b171dcb413d79c54daae66fa5) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Report Class API component modules as side-effect imports so tree-shaking bundlers keep the effects of their imports.
+
 ## 5.47.0
 
 ### Minor Changes

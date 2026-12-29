@@ -1,5 +1,14 @@
 # Change Log
 
+## 5.44.2
+
+### Patch Changes
+
+- [#4865](https://github.com/marko-js/marko/pull/4865) [`91fd9c5`](https://github.com/marko-js/marko/commit/91fd9c51c3b8ad3b171dcb413d79c54daae66fa5) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Report Class API component modules as side-effect imports so tree-shaking bundlers keep the effects of their imports.
+- Updated dependencies [[`b41725a`](https://github.com/marko-js/marko/commit/b41725ad75e6bdc11ad634bf3356459cbe2e7a57), [`c4b1b79`](https://github.com/marko-js/marko/commit/c4b1b79e4071a46e141166ad0c8d7ce331cbab3a), [`91fd9c5`](https://github.com/marko-js/marko/commit/91fd9c51c3b8ad3b171dcb413d79c54daae66fa5), [`10a4fbb`](https://github.com/marko-js/marko/commit/10a4fbb11117386c9008a9ce7ddca2a33d97d19c), [`b41725a`](https://github.com/marko-js/marko/commit/b41725ad75e6bdc11ad634bf3356459cbe2e7a57), [`65c1bc0`](https://github.com/marko-js/marko/commit/65c1bc0620597827e12cfaa7bee28ba58dd727dd), [`65c1bc0`](https://github.com/marko-js/marko/commit/65c1bc0620597827e12cfaa7bee28ba58dd727dd)]:
+  - @marko/runtime-tags@6.6.2
+  - @marko/compiler@5.47.1
+
 ## 5.44.1
 
 ### Patch Changes
