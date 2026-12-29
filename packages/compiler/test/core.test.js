@@ -4121,6 +4121,42 @@ describe("compiler/core", () => {
       assert.equal(opts.presets, undefined);
     });
 
+    it("gives transforms the file names of the template a tag loads too", async () => {
+      write({
+        "page.marko": "<child/>",
+        "tags/child.marko": "<div/>",
+      });
+      const names = {};
+      await new Compiler({
+        root: tmp,
+        translator,
+        optimize: false,
+        taglibs: [
+          [
+            path.join(tmp, "marko.json"),
+            {
+              transform: {
+                Program(program) {
+                  const { opts } = program.hub.file;
+                  names[opts.sourceFileName] = opts.filenameRelative;
+                },
+              },
+            },
+          ],
+        ],
+      }).compile("page.marko");
+      assert.deepEqual(names, {
+        "page.marko": path.relative(
+          process.cwd(),
+          path.join(tmp, "page.marko"),
+        ),
+        "child.marko": path.relative(
+          process.cwd(),
+          path.join(tmp, "tags/child.marko"),
+        ),
+      });
+    });
+
     it("reports the plugin a taglib file names, and not one a taglib registered by name does", async () => {
       write({ "plugin.js": "module.exports = { Program() {} };" });
       const plugin = path.join(tmp, "plugin.js");

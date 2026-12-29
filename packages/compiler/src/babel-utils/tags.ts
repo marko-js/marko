@@ -1,4 +1,4 @@
-import { dirname, isAbsolute, join, relative, resolve } from "path";
+import { basename, dirname, isAbsolute, join, relative, resolve } from "path";
 
 import type { TagDefinition } from "@marko/compiler/babel-utils";
 import * as t from "@marko/compiler/types";
@@ -359,6 +359,9 @@ function resolveMarkoFile(
     : {
         filename,
         cwd,
+        // Tag transformers read these, as `createFileOptions` in `core.ts` sets them.
+        filenameRelative: opts.filenameRelative && relative(cwd, filename),
+        sourceFileName: basename(filename),
         parserOpts: opts.parserOpts,
         sourceMaps: opts.sourceMaps,
       };
