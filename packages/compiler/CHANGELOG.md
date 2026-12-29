@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.47.2
+
+### Patch Changes
+
+- [#4875](https://github.com/marko-js/marko/pull/4875) [`735e319`](https://github.com/marko-js/marko/commit/735e3195942265962ecf991885e8840b3e2e420a) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Set `file.opts.sourceFileName` for the templates that tags load as well, so one that uses `@marko-tags/context` compiles as part of another.
+
 ## 5.47.1
 
 ### Patch Changes
