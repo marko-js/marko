@@ -354,10 +354,10 @@ function hashTagFiles(hash: Hash, tag: TagDefinition, root: string) {
 export class TagsDir implements TagSource {
   #path: string;
   #taglib: Taglib;
-  #tags: Map<string, TagDefinition | BrokenDir> | undefined;
+  #tags: Map<string, TagDefinition | BrokenDir | UnreadDir> | undefined;
   #shared = false;
   /** The tag definition and any hook selected by its filename, by tag name. */
-  #hashes: Map<string, number> | undefined;
+  #hashes = new Map<string, number>();
 
   constructor(path: string, taglib: Taglib) {
     this.#path = path;
@@ -367,9 +367,31 @@ export class TagsDir implements TagSource {
   }
 
   get(name: string): TagDefinition | undefined {
-    const tag = (this.#tags ||= this.#load()).get(name);
+    const tag = this.#read(name);
     if (tag instanceof BrokenDir) throw tag.error;
     return tag && this.#shared ? bindTag(tag, this.#taglib) : tag;
+  }
+
+  #read(name: string) {
+    const tags = (this.#tags ||= this.#load());
+    let tag = tags.get(name);
+    if (tag instanceof UnreadDir) {
+      const { taglib, path, entries } = tag;
+      const entry: TagDirEntry = { root: this.#path, hash: undefined };
+      try {
+        tag = readTagDir(name, path, entries, taglib, entry)!;
+        if (tag.name !== name) {
+          throw new Error(
+            `A marko-tag.json can not rename its tag: rename its directory to "${tag.name}" instead. (${tag.filePath})`,
+          );
+        }
+      } catch (err) {
+        tag = new BrokenDir(err);
+      }
+      tags.set(name, tag);
+      if (entry.hash !== undefined) this.#hashes.set(name, entry.hash);
+    }
+    return tag;
   }
 
   *names() {
@@ -398,12 +420,13 @@ export class TagsDir implements TagSource {
 
     const tags = (this.#tags ||= this.#load());
     hash.updateNumber(tags.size);
-    for (const [name, tag] of tags) {
+    for (const name of tags.keys()) {
+      const tag = this.#read(name)!;
       hash.update(name).update("\0");
       if (tag instanceof BrokenDir)
         hash.update(String(tag.error).replaceAll(root + nodePath.sep, "./"));
       else hashTagFiles(hash, tag, root);
-      hash.updateNumber(this.#hashes?.get(name) ?? 0);
+      hash.updateNumber(this.#hashes.get(name) ?? 0);
     }
   }
 
@@ -423,7 +446,7 @@ export class TagsDir implements TagSource {
       }
     }
 
-    const tags = new Map<string, TagDefinition | BrokenDir>();
+    const tags = new Map<string, TagDefinition | BrokenDir | UnreadDir>();
     let entries: string[];
     try {
       // Any template or directory added or removed changes its tags.
@@ -445,7 +468,7 @@ export class TagsDir implements TagSource {
   // of the same name at its level, and a level above winning over both. At the
   // top level, other directories are groups to read next.
   #addLevel(
-    tags: Map<string, TagDefinition | BrokenDir>,
+    tags: Map<string, TagDefinition | BrokenDir | UnreadDir>,
     level: Listed[],
     groups: Listed[] | undefined,
   ) {
@@ -497,14 +520,17 @@ export class TagsDir implements TagSource {
           path,
           taglib.classTaglibs ? classTagDirFiles : tagDirFiles,
         );
-        tag = taglib.classTaglibs
-          ? loadClassTagDir(name, path, entries, taglib, entry)
-          : loadTagDir(name, path, entries, taglib, entry);
+        // A `Project`'s tag has its directory's name, so its definition can wait.
+        if (stateOf(fs).taglibs && entries.includes("marko-tag.json")) {
+          tags.set(name, new UnreadDir(taglib, path, entries));
+          continue;
+        }
+        tag = readTagDir(name, path, entries, taglib, entry);
       } catch (err) {
         if (tags.has(name)) continue;
         tags.set(name, new BrokenDir(err));
         if (entry.hash !== undefined) {
-          (this.#hashes ||= new Map()).set(name, entry.hash);
+          this.#hashes.set(name, entry.hash);
         }
         continue;
       }
@@ -517,7 +543,7 @@ export class TagsDir implements TagSource {
           if (groups && tag.name !== name)
             (renamed ||= new Set()).add(tag.name);
           if (entry.hash !== undefined) {
-            (this.#hashes ||= new Map()).set(tag.name, entry.hash);
+            this.#hashes.set(tag.name, entry.hash);
           }
         }
       } else if (groups && name !== "tags" && name !== "components") {
@@ -541,6 +567,31 @@ class BrokenDir {
   constructor(error: unknown) {
     this.error = error;
   }
+}
+
+// A tag directory with a definition, read when its tag is used.
+class UnreadDir {
+  readonly taglib: Taglib;
+  readonly path: string;
+  readonly entries: string[];
+
+  constructor(taglib: Taglib, path: string, entries: string[]) {
+    this.taglib = taglib;
+    this.path = path;
+    this.entries = entries;
+  }
+}
+
+function readTagDir(
+  name: string,
+  path: string,
+  entries: string[],
+  taglib: Taglib,
+  entry: TagDirEntry,
+) {
+  return taglib.classTaglibs
+    ? loadClassTagDir(name, path, entries, taglib, entry)
+    : loadTagDir(name, path, entries, taglib, entry);
 }
 
 // Each `taglib-imports` entry is a taglib file resolved from the importer.
@@ -755,8 +806,8 @@ function loadClassTagDir(
   taglib: Taglib,
   selected: TagDirEntry,
 ) {
-  const tagJson = findEntry(entries, "marko-tag.json");
-  const tagJsonPath = tagJson && nodePath.join(dir, tagJson);
+  const tagJsonPath =
+    entries.includes("marko-tag.json") && nodePath.join(dir, "marko-tag.json");
   const props = tagJsonPath ? readTagJSON(taglib, tagJsonPath, selected) : {};
   let template: string | undefined;
   if (!hasEntry(props, taglib)) {
