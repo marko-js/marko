@@ -1,5 +1,13 @@
 # Change Log
 
+## 5.48.0
+
+### Minor Changes
+
+- [#4877](https://github.com/marko-js/marko/pull/4877) [`dfdb0f0`](https://github.com/marko-js/marko/commit/dfdb0f0a2c7e30c022ec1cbd153bb2c6e734c3a8) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - With the `Project` and `Compiler` APIs, which the latest Vite, webpack, Rollup, Jest and Lasso integrations use, a tag in a tag directory is always named by its own directory. `name` in its `marko-tag.json` can no longer rename it: rename the directory instead, as the error for using such a tag says. The older `taglib` API still renames tags.
+  
+  Looking up a tag by name no longer reads the `marko-tag.json` of every other tag, which about halves the time it takes in an app with large component libraries. A copy left beside a Class API tag, such as `marko-tag.json.bak`, is no longer read as its definition.
+
 ## 5.47.2
 
 ### Patch Changes
