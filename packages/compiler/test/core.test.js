@@ -1154,6 +1154,67 @@ describe("compiler/core", () => {
       assert.notEqual(project.lookup("src").digest, before);
     });
 
+    it("names a tag by its directory, reading its definition once it is used", () => {
+      write({
+        "package.json": '{"name":"app","dependencies":{"ui":"*"}}',
+        "node_modules/ui/package.json": '{"name":"ui","version":"1"}',
+        "node_modules/ui/marko.json": '{"exports":"./tags"}',
+        "node_modules/ui/tags/card/marko-tag.json": '{"@size":"string"}',
+        "node_modules/ui/tags/card/index.marko": "<div/>",
+        "node_modules/ui/tags/group/item/marko-tag.json": '{"name":"ui-item"}',
+        "node_modules/ui/tags/group/item/index.marko": "<div/>",
+      });
+      const reads = [];
+      const project = new Project({
+        root: tmp,
+        translator,
+        immutablePackages: true,
+        fileSystem: {
+          ...fs,
+          readFileSync(file, encoding) {
+            if (file.endsWith("marko-tag.json"))
+              reads.push(path.basename(path.dirname(file)));
+            return fs.readFileSync(file, encoding);
+          },
+        },
+      });
+      const lookup = project.lookup(".");
+      assert.equal(lookup.get("ui-item"), undefined);
+      assert.deepEqual(reads, []);
+      assert.ok(lookup.get("card"));
+      assert.deepEqual(reads, ["card"]);
+      assert.throws(
+        () =>
+          new Compiler(project).compileSync("page.marko", {
+            source: "<item/>",
+          }),
+        /rename its directory to "ui-item" instead/,
+      );
+    });
+
+    it("digests an installed tag alike whichever of its names reads it first", () => {
+      write({
+        "package.json": '{"name":"app"}',
+        "a/package.json": '{"dependencies":{"ui":"*"}}',
+        "b/package.json": '{"dependencies":{"alias":"*"}}',
+        "node_modules/ui/package.json": '{"name":"ui","version":"1"}',
+        "node_modules/ui/marko.json": '{"exports":"./tags"}',
+        "node_modules/ui/tags/card/marko-tag.json": '{"@size":"string"}',
+        "node_modules/ui/tags/card/index.marko": "<div/>",
+      });
+      fs.symlinkSync(
+        path.join(tmp, "node_modules/ui"),
+        path.join(tmp, "node_modules/alias"),
+        "junction",
+      );
+      const open = () => new Project({ root: tmp, translator });
+      const project = open();
+      assert.equal(project.lookup("a").get("missing"), undefined);
+      assert.equal(project.lookup("b").get("missing"), undefined);
+      assert.ok(project.lookup("a").get("card"));
+      assert.equal(project.lookup("b").digest, open().lookup("b").digest);
+    });
+
     it("shares versions with imported definitions, including nested and redirected packages", () => {
       const manifest = (version) =>
         JSON.stringify({

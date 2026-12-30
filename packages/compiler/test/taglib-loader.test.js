@@ -1228,6 +1228,16 @@ describe("compiler/taglib-loader", () => {
       assert.equal(card.attributes.item, undefined);
     });
 
+    it("does not read a copy left beside a tag as its marko-tag.json", () => {
+      write({
+        "components/card/index.marko": "",
+        "components/card/marko-tag.json.bak": { name: "old-card" },
+      });
+      const tags = lookup("", classTranslator);
+      assert.ok(tags.getTag("card"));
+      assert.equal(tags.getTag("old-card"), undefined);
+    });
+
     it("names a tag from its marko-tag.json even without an entry", () => {
       write({ "components/tag-a/marko-tag.json": { "@x": "string" } });
       const tag = lookup("", classTranslator).getTag("tag-a");
