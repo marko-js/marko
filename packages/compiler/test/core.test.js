@@ -4182,6 +4182,29 @@ describe("compiler/core", () => {
       assert.equal(opts.presets, undefined);
     });
 
+    // `@marko/babel-utils` before 6.6.4 names its imports with it.
+    it("gives taglib hooks the scope of the file", async () => {
+      let name;
+      await new Compiler({
+        translator,
+        taglibs: [
+          [
+            path.join(tmp, "marko.json"),
+            {
+              translate: {
+                Program: {
+                  enter(program) {
+                    name = program.hub.file.scope.generateUid("data");
+                  },
+                },
+              },
+            },
+          ],
+        ],
+      }).compile(filename, { source: counter });
+      assert.equal(name, "_data");
+    });
+
     it("gives transforms the file names of the template a tag loads too", async () => {
       write({
         "page.marko": "<child/>",

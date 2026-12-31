@@ -34,6 +34,10 @@ export class MarkoFile implements t.HubInterface {
     }).setContext() as t.NodePath<t.Program>);
   }
 
+  get scope() {
+    return this.path.scope;
+  }
+
   getCode() {
     return this.code;
   }
