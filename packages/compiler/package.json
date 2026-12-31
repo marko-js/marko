@@ -1,6 +1,6 @@
 {
   "name": "@marko/compiler",
-  "version": "5.48.0",
+  "version": "5.48.1",
   "description": "Marko template to JS compiler.",
   "keywords": [
     "babel",
