@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.48.1
+
+### Patch Changes
+
+- [#4879](https://github.com/marko-js/marko/pull/4879) [`306a681`](https://github.com/marko-js/marko/commit/306a681854272c33b29c08610a15fee679be5f13) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Provide `file.scope` to tag hooks compiled through `@marko/compiler/core`, as Babel does. `importDefault` and `importNamed` from `@marko/babel-utils` before 6.6.4 read it, so tags using them failed to compile with `@marko/vite` 7 and `@marko/webpack` 11.
+
 ## 5.48.0
 
 ### Minor Changes
