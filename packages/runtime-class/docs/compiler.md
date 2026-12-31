@@ -455,7 +455,7 @@ To hook into the `translate` stage, [use the `translate` option in the `marko.js
 
 ## Utilities
 
-[The `@marko/babel-utils` package](https://github.com/marko-js/marko/tree/master/packages/babel-utils/index.d.ts) exposes a handful of utilities for various tasks on [Marko ASTs](#marko-ast).
+[`@marko/compiler/babel-utils`](https://github.com/marko-js/marko/blob/main/packages/compiler/babel-utils.d.ts) exposes a handful of utilities for various tasks on [Marko ASTs](#marko-ast).
 
 ### Marko AST
 
