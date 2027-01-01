@@ -29,9 +29,11 @@ function listen(out, callback, getResult) {
     .on("finish", function () {
       if (!failed) callback(null, getResult(), out);
     })
-    .once("error", function (err) {
-      failed = true;
-      callback(err);
+    .on("error", function (err) {
+      if (!failed) {
+        failed = true;
+        callback(err);
+      }
     });
 }
 

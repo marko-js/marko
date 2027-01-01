@@ -907,6 +907,18 @@ describe("AsyncStream", function () {
       assert.match(caught.message, /early/);
     });
 
+    it("reports the first of several errors raised before the first read", async function () {
+      var out = new AsyncStream();
+      var iterator = out[Symbol.asyncIterator]();
+      var first = out.beginAsync();
+      var second = out.beginAsync();
+      out.end();
+      first.error(new Error("first"));
+      second.error(new Error("second"));
+
+      await assert.rejects(iterator.next(), /^Error: first/);
+    });
+
     it("ends the iteration on return", async function () {
       var out = new AsyncStream();
       var iterator = out[Symbol.asyncIterator]();
