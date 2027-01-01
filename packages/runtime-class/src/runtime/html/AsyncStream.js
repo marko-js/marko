@@ -26,6 +26,11 @@ var voidWriter = {
   },
 };
 
+var closedStream = {
+  write: noop,
+  end: noop,
+};
+
 function State(root, stream, writer, events) {
   this.root = root;
   this.stream = stream;
@@ -193,16 +198,7 @@ var proto = (AsyncStream.prototype = {
         }
       });
 
-      const writer = new BufferedWriter(stream);
-      writer.stream = originalWriter.stream;
-      writer.stream.writer = writer;
-      writer.next = originalWriter.next;
-      writer.state = this._state;
-      writer.merge(originalWriter);
-      writer.scheduleFlush();
-
-      this._state.stream = stream;
-      this._state.writer = writer;
+      writeTo(this._state, stream);
 
       iteratorNextFn = async () => {
         if (error !== noop) {
@@ -619,7 +615,35 @@ var proto = (AsyncStream.prototype = {
   },
 
   pipe: function (stream) {
-    this._state.stream.pipe(stream);
+    const state = this._state;
+
+    if (state.stream.pipe) {
+      state.stream.pipe(stream);
+    } else if (state.finished) {
+      const html = this.toString();
+      if (html) stream.write(html);
+      stream.end();
+    } else {
+      const writer = writeTo(state, stream);
+
+      this.on("error", (err) => {
+        if (writer._wrapped === closedStream) return;
+        writer._wrapped = closedStream;
+
+        if (stream.socket && stream.socket.destroySoon) {
+          stream.socket.destroySoon();
+        } else if (stream.destroy) {
+          stream.destroy();
+        } else {
+          stream.end();
+        }
+
+        if (!stream.emit || !stream.emit("error", err)) {
+          throw err;
+        }
+      });
+    }
+
     return this;
   },
 
@@ -813,6 +837,20 @@ proto.w = proto.write;
 proto.___endElement = proto.endElement;
 
 module.exports = AsyncStream;
+
+// Sends what an unfinished render has written, and everything it writes next, to `stream`.
+function writeTo(state, stream) {
+  const from = state.writer;
+  const writer = new BufferedWriter(stream);
+  writer.stream = from.stream;
+  writer.stream.writer = writer;
+  writer.next = from.next;
+  writer.state = state;
+  writer.merge(from);
+  writer.scheduleFlush();
+  state.stream = stream;
+  return (state.writer = writer);
+}
 
 function getNonMarkoStack(error) {
   return error.stack
