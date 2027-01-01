@@ -182,12 +182,14 @@ var proto = (AsyncStream.prototype = {
         },
       };
 
-      this.once("error", (err) => {
-        error = err;
+      this.on("error", (err) => {
+        if (error === noop) {
+          error = err;
 
-        if (pending) {
-          pending.reject(error);
-          pending = undefined;
+          if (pending) {
+            pending.reject(error);
+            pending = undefined;
+          }
         }
       });
 
