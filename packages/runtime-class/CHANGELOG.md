@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.44.4
+
+### Patch Changes
+
+- [#4884](https://github.com/marko-js/marko/pull/4884) [`5f48154`](https://github.com/marko-js/marko/commit/5f48154d3a37d45c6b37f6573038de96fe5152d5) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Support `template.render(input).pipe(stream)`, as in Marko 6. Until now it threw, and only `template.stream(input).pipe(stream)` worked.
+
 ## 5.44.3
 
 ### Patch Changes
