@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.44.3
+
+### Patch Changes
+
+- [#4882](https://github.com/marko-js/marko/pull/4882) [`237aabf`](https://github.com/marko-js/marko/commit/237aabf9ada872a1787dfbf5901e81cc13a4fb9b) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Fix a render that fails more than once (for example two rejected `<await>` tags) throwing an uncaught error when it is read with a callback, `for await`, `toReadable`, or `stream` in a worker.
+
 ## 5.44.2
 
 ### Patch Changes
