@@ -1,5 +1,20 @@
 # @marko/runtime-tags
 
+## 6.7.0
+
+### Minor Changes
+
+- [#4881](https://github.com/marko-js/marko/pull/4881) [`efe45fb`](https://github.com/marko-js/marko/commit/efe45fb97e15af046f48bb4e30e48ac0a1deca0e) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Add the experimental `patches` compiler option for persisted pages. Enable it in Marko Run to update the current page as the server streams a navigation or form response. Components that stay on the page keep their state, focus and event handlers. A submitted form resets when its content arrives. Uncontrolled fields take the new defaults and controlled fields follow their bound values.
+  
+  Use Marko Run with Tags API templates to try this feature. Patch builds reject Class API templates and legacy taglib renderers. The integration entry points `@marko/runtime-tags/dom/patch` and `@marko/runtime-tags/html/patch` may change in any release during the experiment.
+  
+  Rebuild the server and client together, even with patches disabled. The compiler now percent-encodes `=` and `!` in template IDs because they delimit entries in the patch protocol. This affects paths containing either character and the optimized IDs derived from them.
+
+### Patch Changes
+
+- Updated dependencies [[`efe45fb`](https://github.com/marko-js/marko/commit/efe45fb97e15af046f48bb4e30e48ac0a1deca0e)]:
+  - @marko/compiler@5.49.0
+
 ## 6.6.2
 
 ### Patch Changes
