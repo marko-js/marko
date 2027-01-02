@@ -297,8 +297,8 @@ importers:
         specifier: ^30.5.1
         version: 30.5.1
       resolve-sync:
-        specifier: ^1.3.0
-        version: 1.3.0
+        specifier: ^2.0.0
+        version: 2.0.0
       rolldown:
         specifier: ^1.5.1
         version: 1.5.1
@@ -327,8 +327,8 @@ importers:
         specifier: ^1.5.1
         version: 1.5.1
       resolve-sync:
-        specifier: ^1.3.0
-        version: 1.3.0
+        specifier: ^2.0.0
+        version: 2.0.0
       resolve.exports:
         specifier: ^2.0.3
         version: 2.0.4
@@ -2234,8 +2234,9 @@ packages:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
     engines: {node: '>=0.10.0'}
 
-  resolve-sync@1.3.0:
-    resolution: {integrity: sha512-ya+kf0m+C4k12q4vo2D5hxob3nSFMkKJb8BZh7RU9KME3iLLcX0BCPnFt3neduTlZqUiJtsG1vThsKw9EE7z3w==}
+  resolve-sync@2.0.0:
+    resolution: {integrity: sha512-Yjz28y8Lg+OEvsTxOuktyTQxH+evgVMlxVFRlgoQgmmjmlOXcz+cFCHH4WbheftiPCdH8vO0DHQ5ihgltvbJMg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
 
   resolve.exports@2.0.4:
     resolution: {integrity: sha512-zepuGL0ulf+nt+XaFrlKeaiTJeyPFPLLY62+ncq1/VTHBdt3HsfXOH60priZ6tnXQozdGcDeIF5JVTanvIcYWQ==}
@@ -4222,7 +4223,7 @@ snapshots:
 
   require-from-string@2.0.2: {}
 
-  resolve-sync@1.3.0:
+  resolve-sync@2.0.0:
     dependencies:
       resolve.exports: 2.0.4
 
