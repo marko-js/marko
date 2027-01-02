@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.49.1
+
+### Patch Changes
+
+- [#4888](https://github.com/marko-js/marko/pull/4888) [`16665f4`](https://github.com/marko-js/marko/commit/16665f49357916aabd14c571fa7e17c924143d69) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Update `resolve-sync` to 2.0, which publishes only ES modules.
+
 ## 5.49.0
 
 ### Minor Changes
