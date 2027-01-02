@@ -8,7 +8,7 @@ Marko promotes self-contained components that:
 - Encapsulate the view, client-side behavior (like event handling) and styling
 - Can easily be combined to create composite UI components.
 
-Marko components compile into small, efficient JavaScript modules that hide implementation details from consumers. Components can be published to [npm](https://www.npmjs.com) for reuse across applications.
+Marko compiles components into small, efficient JavaScript modules that hide implementation details from consumers. Components can be published to [npm](https://www.npmjs.com) for reuse across applications. Published packages ship `.marko` files, not compiled JavaScript, so the installing application compiles them.
 
 ## UI component diagram
 
